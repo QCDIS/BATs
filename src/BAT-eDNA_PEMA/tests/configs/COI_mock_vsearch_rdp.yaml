@@ -1,0 +1,37 @@
+# Test 3: the same COI mock community, OTUs with VSEARCH (97 %) and an RDPClassifier database
+# trained from PEMA's sanity_check/custom_rdp reference files
+raw_reads: /data/COI_mock
+marker_gene: COI
+threads: 4
+outdir: /runs/COI_mock_vsearch_rdp
+clustering_algo: vsearch
+classifier: rdp
+min_oligotons: 10
+
+cutadapt:
+  enabled: true
+  forward_primer: GGTCAACAAATCATAAAGATATTGG
+  reverse_primer: TAAACTTCAGGGTGACCAAAAAATCA
+  discard-untrimmed: true
+  # cutadapt -O: with the default (3) and PEMA's -n 2, a second pass trims the first bases of an amplicon
+  # that match the end of the forward primer (here TGG after ...ATTGG); require 10 bases
+  overlap: 10
+
+fastp:
+  correction: true
+  length_required: 100
+
+vsearch:
+  threshold: 0.97
+  min_oligotons: 2
+
+rdp:
+  database: amvrakikos_rdp
+  databases_dir: /runs/built_dbs/rdp
+  confidence: 0.8
+  memory: 2 GB
+  train:
+    taxonomy: /pema/sanity_check/custom_rdp/custom_ref_db/amvrakikos_species_2019_taxonomy_file.tsv
+    sequences: /pema/sanity_check/custom_rdp/custom_ref_db/amvrakikos_species_2019_sequences_file.fasta
+    rename_duplicates: true
+    memory: 2 GB

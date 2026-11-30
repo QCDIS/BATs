@@ -1,0 +1,42 @@
+services:
+  r_gbif:
+    platform: linux/amd64
+    image: ghcr.io/lenipe/freshwater-sdm:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /
+    volumes:
+      - ./outputs:/freshwater_sdm_IAS/outputs
+    command:
+      ["Rscript", "freshwater_sdm_IAS/scripts/01_download.R", "--target_species=Gambusia holbrooki"]
+    environment:
+      - GBIF_USER=${GBIF_USER}
+      - GBIF_PASSWORD=${GBIF_PASSWORD}
+      - GBIF_MAIL=${GBIF_MAIL}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      - AWS_SESSION_TOKEN=${AWS_SESSION_TOKEN}
+
+  r_sdm:
+    platform: linux/amd64
+    image: ghcr.io/lenipe/freshwater-sdm:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /
+    volumes:
+      - ./outputs:/freshwater_sdm_IAS/outputs
+    command:
+      [
+        "Rscript",
+        "freshwater_sdm_IAS/scripts/02_sdm.R",
+        "--target_species=Eriocheir sinensis",
+        "--climate_period=1981-2010",
+        "--spatial_scale=Natura2000",
+        "--selection=Lunnarna"
+      ]
+    environment:
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      - AWS_SESSION_TOKEN=${AWS_SESSION_TOKEN}

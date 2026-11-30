@@ -1,0 +1,29 @@
+# Marker test: Bacteria, 16S V4; RDPClassifier's own 16S training set (independent of SILVA)
+# Mock community of 12 taxa drawn from the reference database (test/make_test_data.py --markers), 2 samples
+raw_reads: /data/markers/16S
+marker_gene: 16S
+threads: 4
+outdir: /runs/markers_16S_vsearch_rdp
+clustering_algo: vsearch
+classifier: rdp
+min_oligotons: 10
+
+cutadapt:
+  enabled: true            # PEMA removes primers only for ITS
+  forward_primer: GTGYCAGCMGCCGCGGTAA
+  reverse_primer: GGACTACNVGGGTWTCTAAT
+  discard-untrimmed: true
+  overlap: 10
+
+fastp:
+  correction: true
+  length_required: 50
+
+vsearch:
+  threshold: 0.97
+  min_oligotons: 2
+
+rdp:
+  database: 16srrna
+  confidence: 0.8
+  memory: 3 GB

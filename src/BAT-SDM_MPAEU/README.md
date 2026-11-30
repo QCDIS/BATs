@@ -1,0 +1,173 @@
+# BAT-SDM_MPAEU — MPA Europe marine SDM analysis (Python, Docker)
+
+A single-file Python BAT (`mpa_sdm_analysis.py`) that **consumes the published
+MPA Europe species distribution models** (OBIS, WP3: 12,039 marine species,
+European waters) from the public bucket `s3://obis-maps/sdm/`. It does not
+re-run the R modelling pipeline. That pipeline is not portable: it needs a
+40–110-core server, full OBIS/GBIF exports and hardcoded paths.
+
+For one species (AphiaID), algorithm, scenario and decade, the tool:
+
+1. Reads **only the window it needs** of the cloud-optimised GeoTIFF over anonymous HTTPS
+   (`/vsicurl/https://obis-maps.s3.amazonaws.com/...`).
+2. Optionally applies one of the published **mask** bands and a published **threshold** (P10 / MTP / MaxSSS, or a number you give).
+3. Clips to an **area of interest**: the European study area (default), a bbox, or a GeoJSON/GPKG polygon.
+4. Computes the **mean, median and SD** of habitat suitability and the **area above the threshold** in km².
+   Cell areas are exact cell areas on the WGS84 ellipsoid.
+5. For future scenarios, fetches the **current** layer and computes the **gain / loss / stable area and % change**.
+6. Writes clipped **COGs**, `summary.json`, `summary.csv` and a **quick-look PNG**.
+
+## Data layout (verified 2026-11-30)
+
+```
+s3://obis-maps/sdm/species/taxonid={ID}/model=mpaeu/
+  predictions/taxonid={ID}_model=mpaeu_method={METHOD}_scen={current|sspXXX_decNN}_cog.tif
+  predictions/taxonid={ID}_model=mpaeu_what=mask_cog.tif        (7 bands, see --mask)
+  metrics/taxonid={ID}_model=mpaeu_what=thresholds.parquet      (rows maxent/rf/xgboost/ensemble; values 0-1)
+  taxonid={ID}_model=mpaeu_what=log.json | fitocc.parquet
+```
+`METHOD` is `ensemble`, `maxent`, `rf_classification_ds` or `xgboost`. The
+predictions are global 0.05° EPSG:4326 grids (7200×3600) in **uint8 on a 0–100 suitability scale, nodata 255**.
+Ensemble files also carry an SD band; the tool uses band 1 only.
+Thresholds are stored on a 0–1 scale. They are converted with `round(th*100)`,
+the same convention as the MPA Europe map platform.
+The file names have **no depth token**, so depth is not a parameter. All published layers use the species' modelled habitat depth.
+The R notebook in `mpaeu_maps` uses `results/species` and `_mask_cog.tif`; both are wrong. The Python notebook's `sdm/species` + `_what=mask_cog.tif` is correct.
+
+## Input parameters
+
+Every parameter can be given as a CLI flag **or** an environment variable.
+The CLI flag wins over the environment variable, and the environment variable wins over the default.
+Boolean environment values accept `true/false/1/0/yes/no/on/off`.
+
+| Name | CLI flag | Environment variable | Type | Default | Allowed values | Description |
+|---|---|---|---|---|---|---|
+| taxonid | `--taxonid` | `MPA_TAXONID` | int | — (**required**) | positive WoRMS AphiaID in the MPA Europe list | Species to analyse |
+| model | `--model` | `MPA_MODEL` | str | `ensemble` | `ensemble`, `maxent`, `rf`, `xgboost` | SDM algorithm (`rf` → file token `rf_classification_ds`) |
+| scenario | `--scenario` | `MPA_SCENARIO` | str | `current` | `current`, `ssp126`, `ssp245`, `ssp370`, `ssp460`, `ssp585` | Climate scenario |
+| decade | `--decade` | `MPA_DECADE` | str | `dec50` | `dec50` (2050), `dec100` (2100) | Future period; ignored for `current` |
+| aoi | `--aoi` | `MPA_AOI` | str | `europe` | `europe`, `global`, bbox `minx,miny,maxx,maxy` (EPSG:4326 degrees), path to `.geojson`/`.json`/`.gpkg`/`.shp` | Area of interest. `europe` = study-area extent `-41,20,47,89` (from `mpaeu_sdm/codes/prepare_envdata.R`). Polygon files are reprojected to EPSG:4326 and cells are kept when their centre falls inside |
+| mask | `--mask` | `MPA_MASK` | str | `fit_region_max_depth` | `none`, `native_ecoregions`, `fit_ecoregions`, `fit_region`, `fit_region_max_depth`, `convex_hull`, `minbounding_circle`, `buffer100m` | Published mask band; only cells with mask = 1 are kept (the default matches the map platform) |
+| threshold | `--threshold` | `MPA_THRESHOLD` | str | `p10` | `p10`, `mtp`, `max_spec_sens`, `none`, or a number 0–100 | Suitability threshold for the binary map, the suitable area and the change. `none` disables area/binary/change |
+| binary | `--binary` | `MPA_BINARY` | bool | `true` | true/false | Write `binary_cog.tif` |
+| compare_current | `--compare-current` | `MPA_COMPARE_CURRENT` | bool | `true` | true/false | Future scenarios: compare against current (gain/loss/stable) |
+| png | `--png` | `MPA_PNG` | bool | `true` | true/false | Write `quicklook.png` |
+| output_dir | `--output-dir` | `MPA_OUTPUT_DIR` | path | `./output` (`/output` in the image) | writable directory | Output directory (created if missing) |
+| species_csv | `--species-csv` | `MPA_SPECIES_CSV` | path | `/app/data/species-details.csv` (bundled, 12,039 species) | path or `none` | Checks the AphiaID and supplies the species name, taxonomy and licence. `none` skips the check |
+| base_url | `--base-url` | `MPA_BASE_URL` | str | `https://obis-maps.s3.amazonaws.com/sdm/species` | HTTPS URL or local directory | Root of the species tree (`https://obis-maps.s3.us-east-1.amazonaws.com/sdm/species` also works) |
+| model_acro | `--model-acro` | `MPA_MODEL_ACRO` | str | `mpaeu` | as published | Model realisation acronym in the paths |
+| log_level | `--log-level` | `MPA_LOG_LEVEL` | str | `INFO` | `DEBUG`, `INFO`, `WARNING`, `ERROR` | Logging verbosity (logs go to stderr) |
+
+Exit codes: `0` success · `2` invalid input (bad choice, bbox, threshold, missing taxonid) ·
+`3` not found (AphiaID not in the species list, or prediction/mask/thresholds returns 404/403) · `1` other error.
+
+## Outputs (in `--output-dir`)
+
+| File | Content |
+|---|---|
+| `suitability_cog.tif` | Clipped and masked habitat suitability. COG, EPSG:4326, uint8 0–100, nodata 255 |
+| `binary_cog.tif` | 1 = suitability ≥ threshold, 0 = below, 255 = nodata (when `binary` is on and a threshold is set) |
+| `change_cog.tif` | Future scenarios only: 0 unsuitable in both, 1 loss, 2 stable, 3 gain, 255 nodata |
+| `summary.json` | Parameters, species (name, family, class, licence), source URLs, grid, threshold (label and value), `statistics`, and for future scenarios `statistics_current` and `change` |
+| `summary.csv` | The same content flattened to one row (`statistics.mean`, `change.gain_area_km2`, …) |
+| `quicklook.png` | Suitability map, plus the change map (future) or the binary map (current) |
+
+`statistics` holds: `n_cells`, `valid_area_km2`, `mean`, `median`, `sd`
+(population), `min`, `max`, `area_weighted_mean`, `suitable_cells`,
+`suitable_area_km2` and `suitable_fraction`.
+
+`change` holds: `current_suitable_area_km2`, `future_suitable_area_km2`,
+`gain/loss/stable_area_km2` (and `_cells`), `net_change_km2`, `pct_change`
+and `mean_suitability_change`. They are computed on the cells valid in both
+layers, so that gain + stable = future and loss + stable = current.
+
+## Build and run
+
+```powershell
+cd C:\DockerShare\BATs\src\BAT-SDM_MPAEU
+docker build -t bmd-bat-sdm-mpaeu:1.0.0 .
+```
+
+```powershell
+# current, North Sea bbox
+docker run --rm --name bmd-bat-sdm-mpaeu -v ${PWD}\output:/output bmd-bat-sdm-mpaeu:1.0.0 --taxonid 151324 --aoi=-4,51,9,61
+```
+
+```powershell
+# SSP2-4.5 2050 vs current, whole European study area, maxent, MTP threshold
+docker run --rm --name bmd-bat-sdm-mpaeu -v ${PWD}\output:/output bmd-bat-sdm-mpaeu:1.0.0 --taxonid 151324 --model maxent --scenario ssp245 --decade dec50 --threshold mtp
+```
+
+```powershell
+# environment-only (Argo / BAT workflow step style)
+docker run --rm --name bmd-bat-sdm-mpaeu -e MPA_TAXONID=151324 -e MPA_SCENARIO=ssp585 -e MPA_DECADE=dec100 -e MPA_AOI=-4,51,9,61 -v ${PWD}\output:/output bmd-bat-sdm-mpaeu:1.0.0
+```
+
+```powershell
+# polygon AOI: mount the file read-only
+docker run --rm --name bmd-bat-sdm-mpaeu -v ${PWD}\aoi:/aoi:ro -v ${PWD}\output:/output bmd-bat-sdm-mpaeu:1.0.0 --taxonid 151324 --aoi /aoi/my_area.geojson
+```
+
+The container is named after the image (`--name bmd-bat-sdm-mpaeu`), and `--rm` removes it when the run ends.
+Docker allows only one container per name at a time. To run several analyses in parallel, give each one a suffix, e.g. `--name bmd-bat-sdm-mpaeu-151324-ssp245`.
+
+A bbox that starts with a minus sign works both as `--aoi=-4,51,9,61` and as `--aoi -4,51,9,61`.
+The container runs as the non-root user `bat` (uid 1000). On Linux hosts, make the output directory writable for that uid.
+
+Running without Docker needs Python ≥ 3.10 and `pip install -r requirements.txt`:
+`python mpa_sdm_analysis.py --taxonid 151324 --output-dir out`.
+
+### Tests
+
+```powershell
+# offline unit tests (synthetic rasters in a local mirror of the bucket layout)
+docker run --rm --name bmd-bat-sdm-mpaeu --network none --entrypoint python -w /app bmd-bat-sdm-mpaeu:1.0.0 -m pytest -q
+```
+
+```powershell
+# plus the integration tests that hit S3
+docker run --rm --name bmd-bat-sdm-mpaeu --entrypoint python -w /app -e MPA_RUN_INTEGRATION=1 bmd-bat-sdm-mpaeu:1.0.0 -m pytest -q
+```
+
+`run_all_scenarios.sh [OUT_DIR] [TAXONID] [MODEL]` runs current + all 5 SSPs × 2 decades on the North Sea bbox and the European extent, validates every run and writes `all_scenarios_summary.csv`.
+
+`run_validation.sh [OUT_DIR]` (Git Bash; default `OUT_DIR` = `validation_runs`, which is wiped first) runs the complete validation recorded in [VALIDATION.md](VALIDATION.md).
+It covers the build, both pytest modes, the real runs, the error cases and the independent output checks (`tests/validate_outputs.py`).
+
+## Files
+
+| Path | Purpose |
+|---|---|
+| `mpa_sdm_analysis.py` | The tool (argparse CLI + `MPA_*` environment variables) |
+| `data/species-details.csv` | Species list copied from `BIO-MPA-mpaeu_maps-main` (AphiaID, taxonomy, `possibleLicense`) |
+| `Dockerfile`, `requirements.txt` | `python:3.12-slim-bookworm`, pinned rasterio/numpy/pandas/pyarrow/matplotlib/geopandas; non-root user; `ENTRYPOINT` = the script |
+| `tests/` | `test_unit.py` (offline), `test_integration_s3.py` (`MPA_RUN_INTEGRATION=1`), `validate_outputs.py` (independent checker) |
+| `run_validation.sh`, `VALIDATION.md`, `validation_runs/` | Validation script, its record, and its outputs |
+
+## Caveats
+
+- `europe` is the rectangular study-area extent, not the irregular study-area polygon.
+  For the exact polygon, pass it as a GeoJSON/GPKG file.
+- Statistics are computed on the 0–100 integer values as published. The rounding to integers by the publishers limits the precision to 1 unit.
+- The threshold value comes from the species' `thresholds.parquet` for the selected algorithm.
+  For the ensemble, P10 can be high (0.71 for *Sebastes norvegicus*).
+- Masks and thresholds are those chosen by the MPA Europe team. Follow their documentation and expert evaluations before using a model.
+
+## Data source and licence
+
+Data: MPA Europe project, WP3 species distribution models, produced by OBIS (IOC-UNESCO). The data are hosted in the public AWS bucket `s3://obis-maps` (anonymous read).
+Landing page and notebooks: <https://github.com/iobis/mpaeu_maps>; viewer: `mpaeu_map_platform`; methods: R package `obissdm` (`mpaeu_msdm`).
+
+**Licence:** the dataset as a whole is licensed under **CC BY-NC 4.0**, which respects the licences of the OBIS and GBIF occurrence data used to fit the models.
+Many species were fitted with CC BY (or CC0) data only and may instead be used under **CC BY 4.0**.
+Check `species.licence` in `summary.json`, which comes from the `possibleLicense` column in `species-details.csv`.
+The upstream modelling pipeline (`iobis/mpaeu_sdm`) is licensed under CC BY 4.0.
+The code in this folder is MIT-licensed. That licence does not change the data licence.
+
+## Citation
+
+Cite the dataset as:
+
+> Principe, S. C., Provoost, P., Appeltans, W., Assis, J., Burrows, M. T., Stephenson, F., Addamo, A., Costello, M. J., & IOC-UNESCO (2025). *MPA Europe species range maps* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.23018410
+
+The author list and date come from `BIO-MPA-mpaeu_maps-main/CITATION.cff`, released 2025-10-21.

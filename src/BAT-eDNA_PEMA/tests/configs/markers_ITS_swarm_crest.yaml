@@ -1,0 +1,24 @@
+# Marker test: Fungi, ITS1; crest4 unite2025 (PEMA's Zenodo database), BLAST
+# Mock community of 12 taxa drawn from the reference database (test/make_test_data.py --markers), 2 samples
+raw_reads: /data/markers/ITS
+marker_gene: ITS
+threads: 4
+outdir: /runs/markers_ITS_swarm_crest
+clustering_algo: swarm
+classifier: crest
+min_oligotons: 10
+
+cutadapt:
+  forward_primer: CTTGGTCATTTAGAGGAAGTAA
+  reverse_primer: GCTGCGTTCTTCATCGATGC
+  discard-untrimmed: true
+  overlap: 10
+
+fastp:
+  correction: true
+  length_required: 50
+
+crest:
+  database: unite2025
+  mount_crest_dbs: /data/dbs/crest4
+  search_algo: blast

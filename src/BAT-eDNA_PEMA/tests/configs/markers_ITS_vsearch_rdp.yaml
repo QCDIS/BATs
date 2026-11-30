@@ -1,0 +1,28 @@
+# Marker test: Fungi, ITS1; RDPClassifier's own UNITE ITS training set
+# Mock community of 12 taxa drawn from the reference database (test/make_test_data.py --markers), 2 samples
+raw_reads: /data/markers/ITS
+marker_gene: ITS
+threads: 4
+outdir: /runs/markers_ITS_vsearch_rdp
+clustering_algo: vsearch
+classifier: rdp
+min_oligotons: 10
+
+cutadapt:
+  forward_primer: CTTGGTCATTTAGAGGAAGTAA
+  reverse_primer: GCTGCGTTCTTCATCGATGC
+  discard-untrimmed: true
+  overlap: 10
+
+fastp:
+  correction: true
+  length_required: 50
+
+vsearch:
+  threshold: 0.97
+  min_oligotons: 2
+
+rdp:
+  database: fungalits_unite
+  confidence: 0.8
+  memory: 3 GB

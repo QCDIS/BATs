@@ -1,0 +1,26 @@
+# Marker test: fish, 12S MiFish; PEMA's RDP 12S_v200 database (Zenodo, independent training set)
+# Mock community of 12 taxa drawn from the reference database (test/make_test_data.py --markers), 2 samples
+raw_reads: /data/markers/12S
+marker_gene: 12S
+threads: 4
+outdir: /runs/markers_12S_swarm_rdp
+clustering_algo: swarm
+classifier: rdp
+min_oligotons: 10
+
+cutadapt:
+  enabled: true            # PEMA removes primers only for ITS
+  forward_primer: GTCGGTAAAACTCGTGCCAGC
+  reverse_primer: CATAGTGGGGTATCTAATCCCAGTTTG
+  discard-untrimmed: true
+  overlap: 10
+
+fastp:
+  correction: true
+  length_required: 50
+
+rdp:
+  database: 12S_v200
+  databases_dir: /data/dbs/rdp
+  confidence: 0.8
+  memory: 4 GB

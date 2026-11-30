@@ -1,0 +1,16 @@
+services:
+  pema-runtime:
+    image: vre-bio-pema-runtime:latest
+    container_name: VRE-BIO-pema-runtime-container
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ..:/workspace/tool:ro
+      - VRE-BIO-pema-runtime-data:/workspace/outputs
+    working_dir: /workspace
+    command: ["python3", "/workspace/verify_runtime.py"]
+
+volumes:
+  VRE-BIO-pema-runtime-data:
+    name: VRE-BIO-pema-runtime-data

@@ -1,0 +1,45 @@
+Package: obissdm
+Title: Tools for generating SDMs used within the MPA Europe project
+Version: 1.2.0
+Authors@R: 
+    c(person("Silas", "Principe", , "s.principe@unesco.org", role = c("aut", "cre"),
+           comment = c(ORCID = "0000-0002-8059-6304")),
+    person("Pieter", "Provoost", , "p.provoost@unesco.org", role = "aut"))
+Description: This package was created to hold the functions used to generate the SDMs for the MPA Europe project. Although the package was created to fulfill the targets of MPA Europe, the functions may be useful for other large scale projects aiming to produce SDMs of marine species. You can both use the package as is or download and edit the functions to build your own package.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.1
+Depends: 
+    R (>= 3.5.0)
+LazyData: true
+Imports:
+    cli,
+    arrow,
+    dplyr,
+    rgbif,
+    tidyr,
+    terra,
+    modEvA,
+    precrec,
+    robis,
+    rgbif,
+    geohashTools,
+    sf,
+    blockCV (>= 3.1.3),
+    glue,
+    maxnet,
+    glmnet,
+    randomForest,
+    dismo,
+    lightgbm,
+    mgcv,
+    fs,
+    yaml,
+    ecodist,
+    spThin,
+    future,
+    furrr,
+    reticulate
+Suggests:
+    ggplot2

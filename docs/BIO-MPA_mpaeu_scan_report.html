@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MPA Europe SDM Scan</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d2329; --muted:#5b6670; --line:#e3e0d8;
+  --accent:#1f6f8b; --accent-soft:#e3f0f4;
+  --high:#b3261e; --high-soft:#fbe9e7; --med:#a15c00; --med-soft:#fdf1df; --low:#4a5b68; --low-soft:#eceff1;
+  --ok:#2e7d32; --code:#f2f0ea;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15191d; --surface:#1d2227; --ink:#e6e8ea; --muted:#9aa5ae; --line:#2e353c;
+    --accent:#6cc0dc; --accent-soft:#1c3440;
+    --high:#ff8a80; --high-soft:#3a1f1d; --med:#ffc46b; --med-soft:#3a2d17; --low:#b0bec5; --low-soft:#263038;
+    --ok:#81c784; --code:#252b31;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15191d; --surface:#1d2227; --ink:#e6e8ea; --muted:#9aa5ae; --line:#2e353c;
+  --accent:#6cc0dc; --accent-soft:#1c3440;
+  --high:#ff8a80; --high-soft:#3a1f1d; --med:#ffc46b; --med-soft:#3a2d17; --low:#b0bec5; --low-soft:#263038;
+  --ok:#81c784; --code:#252b31;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:32px 16px 80px}
+h1{font-size:28px;line-height:1.25;margin:0 0 6px}
+h2{font-size:20px;margin:44px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:16px;margin:24px 0 8px}
+p{margin:8px 0}
+.sub{color:var(--muted);margin:0 0 20px}
+code,.mono{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-size:13px}
+code{background:var(--code);padding:1px 5px;border-radius:4px}
+nav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:12px 0 8px}
+nav a{color:var(--accent);text-decoration:none}
+nav a:hover{text-decoration:underline}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.card .v{font-size:22px;font-weight:650;margin-top:2px}
+.card .v.h{color:var(--high)} .card .v.m{color:var(--med)} .card .v.l{color:var(--low)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:14px 0}
+.step{flex:1 1 170px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:10px 12px;font-size:13.5px}
+.step b{display:block;font-size:14px;margin-bottom:2px}
+.step.off{border-left-color:var(--muted);border-style:dashed}
+.arrow{align-self:center;color:var(--muted);font-size:20px}
+@media (max-width:640px){.arrow{display:none}}
+.finding{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.finding h4{margin:0 0 4px;font-size:15px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.finding .loc{font-size:12.5px;color:var(--muted)}
+.finding p{margin:6px 0;font-size:14px}
+.finding .fix{color:var(--muted)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:1px 8px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
+.tag.h{background:var(--high-soft);color:var(--high)}
+.tag.m{background:var(--med-soft);color:var(--med)}
+.tag.l{background:var(--low-soft);color:var(--low)}
+.tag.v{background:var(--accent-soft);color:var(--accent)}
+.tag.q{background:var(--low-soft);color:var(--muted)}
+ul{padding-left:20px;margin:6px 0} li{margin:3px 0}
+.muted{color:var(--muted)}
+footer{margin-top:48px;font-size:13px;color:var(--muted)}
+</style>
+
+</head>
+<body>
+<main>
+<h1>BIO-MPA (MPA Europe SDMs): project and regression scan</h1>
+<p class="sub">Scan of the four <code>BATs\BIO-MPA-*</code> folders (296 files, about 35 MB) · 24 Nov 2026 · static reading of all source files, with the key findings re-checked line by line. 3 were confirmed by running small R checks locally (R 4.5.1, terra 1.9.50).</p>
+
+<nav>
+<a href="#what">1. What it is</a><a href="#repos">2. The four repos</a><a href="#pipeline">3. Pipeline</a><a href="#data">4. Data &amp; outputs</a><a href="#model">5. Modelling method</a><a href="#platform">6. Platform &amp; access</a><a href="#stack">7. Stack</a><a href="#findings">8. Findings</a><a href="#tests">9. Regression tests</a><a href="#bat">10. Notes for BAT packaging</a>
+</nav>
+
+<div class="cards">
+  <div class="card"><div class="k">Repos</div><div class="v">4</div></div>
+  <div class="card"><div class="k">Species modelled</div><div class="v">12,039</div></div>
+  <div class="card"><div class="k">Habitats (stacked SDMs)</div><div class="v">6</div></div>
+  <div class="card"><div class="k">High findings</div><div class="v h">17</div></div>
+  <div class="card"><div class="k">Medium findings</div><div class="v m">32</div></div>
+  <div class="card"><div class="k">Automated tests</div><div class="v h">0</div></div>
+</div>
+
+<h2 id="what">1. What this project is</h2>
+<div class="panel">
+<p><b>MPA Europe WP3</b> is led by <b>OBIS</b> (IOC-UNESCO), with S. Principe and P. Provoost as authors. It produces species distribution models (SDMs) for marine species in European waters, to inform the design of marine protected areas. The 6 biogenic-habitat maps are stacked from groups of SDMs: seagrass, kelp, corals, bivalve beds, maerl and polychaete reefs. Diversity and richness layers and Zonation-ready layers come from the same stack.</p>
+<p>The models are fitted to occurrence records from OBIS and GBIF, using Bio-ORACLE v3 environmental layers. They project current conditions and SSP1–SSP5 futures for 2050 and 2100, at surface and mean depth. All outputs are cloud-optimised GeoTIFFs (COGs) and parquet files. They are published openly in the <code>s3://obis-maps/sdm/</code> bucket with a STAC catalogue, and the dataset has Zenodo DOI 10.5281/zenodo.23018410, licensed CC-BY-NC 4.0, with some species under CC-BY. The maps can be explored in a Shiny app at shiny.obis.org/distmaps.</p>
+</div>
+
+<h2 id="repos">2. The four repos and how they fit</h2>
+<div class="tablewrap"><table>
+<tr><th>Folder</th><th>Role</th><th>Content</th><th>Size</th></tr>
+<tr><td><code>BIO-MPA-mpaeu_msdm-main</code></td><td><b>Methods library</b>: the R package <code>obissdm</code> 1.2.0 (MIT)</td><td>26 R files and 63 Rd files. Data download (OBIS, GBIF, WoRMS, Bio-ORACLE), QC, spatial blocking, model fitting for 10+ algorithms, evaluation, ensembling, bootstrap, COG output</td><td>101 files · 0.8 MB</td></tr>
+<tr><td><code>BIO-MPA-mpaeu_sdm-main</code></td><td><b>Operational pipeline</b>: runs <code>obissdm</code> across all species</td><td>34 scripts in <code>codes/</code> (p1–p4, model_*, post_*, pre_tests_*) and 11 helper files in <code>functions/</code>, plus <code>sdm_conf.yml</code> and side analyses. About 10.5k lines of R</td><td>73 files · 16 MB</td></tr>
+<tr><td><code>BIO-MPA-mpaeu_map_platform-main</code></td><td><b>Viewer</b>: a Quarto document with <code>server: shiny</code> (server-side Shiny, not shinylive)</td><td><code>index.qmd</code> with its UI partials, 12 server components, build and pre/post-render scripts, a deploy workflow, and committed data/library zips</td><td>102 files · 13 MB</td></tr>
+<tr><td><code>BIO-MPA-mpaeu_maps-main</code></td><td><b>Dataset landing page</b>: GitHub Pages site and data-access notebooks</td><td><code>index.qmd</code>/<code>index.html</code>, 4 notebooks (an R and a Python version each of reading data from S3 and browsing the STAC catalogue), <code>species-details.csv</code> (12,039 rows), citation metadata</td><td>20 files · 5 MB</td></tr>
+</table></div>
+<div class="flow">
+  <div class="step"><b>obissdm</b>functions (library)</div><div class="arrow">→</div>
+  <div class="step"><b>mpaeu_sdm</b>runs the models for each species, then post-processes</div><div class="arrow">→</div>
+  <div class="step"><b>s3://obis-maps/sdm</b>COGs, parquet and STAC</div><div class="arrow">→</div>
+  <div class="step"><b>map_platform</b>Shiny viewer</div><div class="arrow">+</div>
+  <div class="step"><b>mpaeu_maps</b>DOI landing page and notebooks</div>
+</div>
+
+<h2 id="pipeline">3. Pipeline (mpaeu_sdm)</h2>
+<div class="flow">
+  <div class="step"><b>p1 · prepare</b><code>requirements.R</code> installs the CRAN, GitHub and Bioconductor packages, polars, Python rio-cogeo/xarray/zarr and the minio client. <code>check.R</code> checks the folder structure.</div>
+  <div class="step"><b>p2 · download</b>Builds the species list from H3 res-7 grids queried with DuckDB on <code>s3://obis-products</code>, matched to WoRMS and the GBIF backbone. Downloads the full OBIS export and a GBIF AWS subset, Bio-ORACLE v3, extra layers and habitat info.</div>
+  <div class="step"><b>p3 · prepare</b>Runs <code>mp_standardize</code> (in parallel, tracked with storr), outlier QC, and a VIF collinearity screen with usdm.</div>
+  <div class="step"><b>p4 · model</b><code>model_fit.R</code> runs <code>model_species()</code> for each species with furrr on 40 workers. <code>model_fit_esm.R</code> refits low-data species with ESMs.</div>
+  <div class="step"><b>post_*</b>bootstrap → restrict (dispersal masks) → habitat stacks → diversity → Zonation layers → dataset citations → STAC, then <code>aws s3 sync</code></div>
+</div>
+<p class="muted">The README also describes a <code>p5_stack_habitats.R</code>, which does not exist. Habitat stacking is done in <code>codes/post_habitat.R</code>. <code>model_subset.R</code> runs the models for a list of selected species, and <code>pre_tests_*</code> holds experiments with virtual species, Gaussian random fields (INLA) and sampling effort.</p>
+
+<h2 id="data">4. Data sources and outputs</h2>
+<div class="tablewrap"><table>
+<tr><th>Input</th><th>Source / access</th></tr>
+<tr><td>Occurrences</td><td>OBIS full export, obtained with <code>robis</code> or the export API. GBIF data comes from the AWS open-data snapshot (arrow, duckdb or gbifdb) or from the rgbif download API.</td></tr>
+<tr><td>Taxonomy</td><td>WoRMS (<code>worrms</code>), GBIF backbone keys, and AphiaID as the primary key</td></tr>
+<tr><td>Environment</td><td>Bio-ORACLE v3 via <code>biooracler</code>/ERDDAP: 14 variables at surface and mean depth, ssp126/245/370/460/585, dec50/dec100, plus terrain (bathymetry, slope, rugosity)</td></tr>
+<tr><td>Extra layers</td><td>Wave fetch (figshare), distance to coast, distance to estuaries (UNEP-WCMC, <b>manual download</b>), distance to sea ice</td></tr>
+<tr><td>Ecology</td><td>Mode of life and depth from WoRMS, FishBase and SeaLifeBase</td></tr>
+<tr><td>Study area</td><td><code>mpa_europe_starea_v2.shp</code> and <code>…_v3.gpkg</code>. Both versions are referenced; see the findings.</td></tr>
+</table></div>
+<p><b>Outputs</b> follow the pattern <code>results/taxonid={id}/model={acro}/{predictions,models,metrics,figures}/</code>, with files such as <code>taxonid=X_model=Y_method=Z_scen=S[_decN]_cog.tif</code>. Each model also gets <code>_what=fitocc.parquet</code>, <code>_what=log.json</code>, threshold tables and masks. They are published to <code>s3://obis-maps/sdm/species/</code>, <code>…/habitat/</code>, <code>…/diversity/</code> and <code>…/stac/catalog.json</code>, with anonymous read access via <code>--no-sign-request</code>.</p>
+
+<h2 id="model">5. Modelling method (obissdm)</h2>
+<ul>
+<li><b>QC:</b> duplicates are removed with geohash plus year. Geographic outliers are found from precomputed sea distances, using IQR, MAD or isolation forest; the distances are stored as zarr and read through reticulate/xarray. Environmental outliers use the same three methods. Spatial autocorrelation is assessed with correlograms.</li>
+<li><b>Groups and hypotheses:</b> <code>sdm_conf.yml</code> defines the groups (seabirds, photosynthesizers, mammals, others) and the variable sets for each group (basevars, coastal, complexity). <code>sdm_multhypo</code> uses RF to choose between the hypotheses.</li>
+<li><b>Algorithms in production:</b> maxent (maxnet), rf (down-sampled classification) and xgboost. The package also supports glm, gam, brt, lasso, ridge, elasticnet, lgbm and ESM.</li>
+<li><b>Validation:</b> spatial-grid block cross-validation. Metrics are AUC, PR-AUC, CBI, AUC-PRG, TSS, kappa, F1 and others. A model is kept if its CBI is at least 0.3.</li>
+<li><b>Ensemble and post-processing:</b> the kept models are combined by mean, median or committee averaging. Predictions are masked by depth with a 50 m buffer, and bias is assessed. Uncertainty comes from bootstrap, followed by thermal-range, niche and hypervolume checks and dispersal-restriction masks.</li>
+</ul>
+
+<h2 id="platform">6. Map platform and data access</h2>
+<ul>
+<li><b>Build</b> (<code>build.R</code>): pulls the parquet DBs and the STAC catalogue from S3 and builds <code>species_db</code>, <code>habitat_db</code> and <code>diversity_db</code>, then unzips <code>app_bundle.zip</code> and <code>app_libraries.zip</code>. <code>pre-render.R</code> adds common names (WoRMS), IHO seas mapped to H3 cells, and IUCN Red List status.</li>
+<li><b>Runtime:</b> COGs are streamed via <code>/vsicurl/</code> (GDAL <code>AWS_NO_SIGN_REQUEST</code>), occurrence and threshold parquets are read from S3, and basemap vector tiles come from tiles.obis.org.</li>
+<li><b>Tabs:</b> SPECIES (model, SSP scenario, year, split view, bootstrap uncertainty, threshold), THERMAL, HABITAT, and ATLAS (links out). DIVERSITY is hidden in the UI, but its server code still runs.</li>
+<li><b>Deploy:</b> a GitHub Action SSHes into shiny.obis.org and runs <code>git pull &amp;&amp; docker restart shiny</code>. Nothing is rendered or tested in CI.</li>
+<li><b>mpaeu_maps notebooks:</b> show reading predictions, masks, fitocc and thresholds straight from S3 (R: terra/arrow; Python: rasterio/pandas), and walking the STAC catalogue.</li>
+</ul>
+
+<h2 id="stack">7. Stack and reproducibility</h2>
+<div class="tablewrap"><table>
+<tr><th>Aspect</th><th>Status</th></tr>
+<tr><td>Language</td><td>R (main), with small Python parts (rio-cogeo, xarray/zarr, pystac) and one C++ file (<code>classify_raster.cpp</code>, Rcpp)</td></tr>
+<tr><td>Version pinning</td><td><span class="tag h">none</span> No renv, lockfile or Docker image. <code>flexsdm@HEAD</code>, <code>iobis/mpaeu_msdm</code> HEAD and r-universe polars are installed unpinned.</td></tr>
+<tr><td>Dependency declarations</td><td><span class="tag h">incomplete</span> About 30 packages used by <code>obissdm</code> are missing from DESCRIPTION. About 15 used by the pipeline are missing from <code>requirements.R</code>. 7 used by the platform are missing from its <code>requirements.R</code>.</td></tr>
+<tr><td>Tests / CI</td><td><span class="tag h">none</span> No <code>tests/</code> in any repo. The only CI is the deploy job.</td></tr>
+<tr><td>Portability</td><td>Hardcoded <code>/data/scps/v5/…</code> server paths in 7 post-processing scripts, sibling-repo paths (<code>../mpaeu_sdm</code>), <code>method="wget"</code>, <code>system("clear")</code>, <code>View()</code>, and core counts of 40–110</td></tr>
+<tr><td>Secrets</td><td><span class="tag h">1 found</span> A hardcoded IUCN API key in the map platform (redacted below). No secrets in the other repos.</td></tr>
+</table></div>
+
+<h2 id="findings">8. Findings</h2>
+<p class="muted">Severity reflects the effect on correctness or on a clean run. Paths are relative to each repo. <span class="tag v">verified</span> means the finding was confirmed by running a small R check locally. All other findings were confirmed by reading the cited line; <span class="tag q">verify</span> marks items that need a real run to confirm.</p>
+
+<h3>8.1 obissdm package (mpaeu_msdm): wrong results</h3>
+
+<div class="finding">
+<h4><span class="tag h">High</span><span class="tag v">verified</span> Committee averaging does not average</h4>
+<div class="loc mono">R/sdm_addons.R:525–526</div>
+<p><code>ensemble/length(to_ensemble)</code> divides by <code>length()</code> of a SpatRaster. In terra 1.9.50 that returns <b>1</b>, so <code>comm_average</code> returns the vote count (0…n) instead of a fraction (0…1). In older terra, <code>length()</code> was cells × layers, which pushed the result towards 0. Neither is correct.</p>
+<p class="fix">Fix: divide by <code>nlyr(to_ensemble)</code>, i.e. use <code>mean(to_ensemble)</code>.</p>
+</div>
+
+<div class="finding">
+<h4><span class="tag h">High</span> The MAD geographic-outlier branch writes to the IQR result</h4>
+<div class="loc mono">R/outqc_geographic.R:81, 83</div>
+<p>This is a copy-paste error. The MAD branch reads <code>is.na(mdist_iqr_res)</code> and writes NA into <code>mdist_iqr_res</code>. With <code>methods = "mdist_mad"</code> alone, the variable does not exist and the call errors. When both methods run, the NA masking lands on the wrong vector.</p>
+<p class="fix">Fix: use <code>mdist_mad_res</code> in both lines.</p>
+</div>
+
+<div class="finding">
+<h4><span class="tag h">High</span> Random blocking ignores <code>nfolds</code></h4>
+<div class="loc mono">R/mp_prepare_blocks.R:131, 270</div>
+<p><code>sample(1:5, nrow(sf_pts), replace = T)</code> always produces 5 folds, whatever <code>nfolds</code> is set to.</p>
+</div>
+
+<div class="finding">
+<h4><span class="tag h">High</span> <code>deband()</code> always errors</h4>
+<div class="loc mono">R/post_tools.R:150</div>
+<p><code>save_file</code> is never defined (it is neither an argument nor a local variable), so every call fails at the save step.</p>
+</div>
+
+<div class="finding">
+<h4><span class="tag h">High</span> <code>find_file()</code> only works in the authors' folder layout</h4>
+<div class="loc mono">R/post_tools.R:58, 65</div>
+<p>The path is hardcoded as <code>"../mpaeu_sdm/{results_path}"</code>, so <code>results_path</code> is always resolved relative to a sibling folder named mpaeu_sdm.</p>
+</div>
+
+<div class="finding">
+<h4><span class="tag h">High</span> Namespace is broken: terra and sf are not imported, and many packages are undeclared</h4>
+<div class="loc mono">NAMESPACE:85–97 · DESCRIPTION</div>
+<p>Calls such as <code>rast</code>, <code>nlyr</code>, <code>mask</code>, <code>writeRaster</code> and <code>st_as_sf</code> are bare, without a <code>terra::</code> or <code>sf::</code> prefix, so they only work if the user has attached those packages. <code>import(parallel)</code> is in NAMESPACE but not in DESCRIPTION. About 30 packages used via <code>::</code> are undeclared, among them worrms, duckdb, xgboost, gbm, storr, polars and Rarr; <code>biooracler</code> is GitHub-only and has no <code>Remotes</code> entry. A clean install will fail in many places, and <code>R CMD check</code> fails.</p>
+</div>
+
+<div class="finding">
+<h4><span class="tag h">High</span> <code>wm_record()</code> is called without its namespace</h4>
+<div class="loc mono">R/taxon_matching.R:76</div>
+<p><code>worrms</code> is not imported, so the <code>try_valid</code> path errors. Related: line 68, <code>wmr[wmr$match_type == "exact"]</code>, is missing a comma, so it selects columns rather than rows.</p>
+</div>
+
+<h3>8.2 Operational pipeline (mpaeu_sdm): fails on a clean run</h3>
+
+<div class="finding">
+<h4><span class="tag h">High</span> p2 sources a file that does not exist</h4>
+<div class="loc mono">codes/p2_download_data.R:17</div>
+<p>It calls <code>source("codes/get_species_lists_grid.R")</code>, but the file is named <code>get_species_list_grid.R</code>. Step 2 stops immediately.</p>
+</div>
+
+<div class="finding">
+<h4><span class="tag h">High</span> The OBIS export endpoint used is deprecated</h4>
+<div class="loc mono">codes/get_species_data_full.R:19–22</div>
+<p>The code's own comment notes that the DigitalOcean export API was deprecated in January 2026, so the full OBIS download will not work on a rerun.</p>
+</div>
+
+<div class="finding">
+<h4><span class="tag h">High</span> Missing requirements stop p2 and p3, and STAC generation</h4>
+<div class="loc mono">get_species_list_grid.R:12 (h3jsr) · prepare_envdata.R:47 (usdm) · post_generate_stac.R:15, 73 (pystac, progress)</div>
+<p>None of these packages are installed by <code>requirements.R</code>. About 10 more are also missing, among them data.table, tidyverse, vegan, adespatial, INLA, httr and Rcpp.</p>
+</div>
+
+<div class="finding">
+<h4><span class="tag h">High</span> Post-processing only works on the original server</h4>
+<div class="loc mono">post_bootstrap.R:29 · post_habitat.R:14–15 · post_div_richness.R:17–18 · post_generate_stac.R:22–24 · post_prep_layers_zonation.R:15,17 · post_restrict.R:12 · model_thermal.R:20</div>
+<p>These scripts hardcode <code>/data/scps/v5/…</code>, while <code>model_fit</code> writes to the relative path <code>results/</code>. Every post_* step fails anywhere else.</p>
+</div>
+
+<div class="finding">
+<h4><span class="tag h">High</span> STAC generation pushes to the production bucket unconditionally</h4>
+<div class="loc mono">codes/post_generate_stac.R:728–731</div>
+<p>The comment calls the sync “optional”, but <code>aws s3 sync … s3://obis-maps/sdm</code> runs anyway. If credentials are present, a rerun overwrites the published catalogue.</p>
+</div>
+
+<div class="finding">
+<h4><span class="tag h">High</span> <code>View()</code> in a script sourced by p2</h4>
+<div class="loc mono">codes/get_habitat_information.R:70</div>
+<p>This fails or blocks in headless Rscript and in containers.</p>
+</div>
+
+<div class="finding">
+<h4><span class="tag h">High</span> Subset run reads a gitignored input, and dependencies are unpinned</h4>
+<div class="loc mono">codes/model_subset.R:14–15 · requirements.R:77, 79, 119</div>
+<p><code>analysis/wwf_2024/new/*.csv</code> is excluded by .gitignore, so the subset route described in the README fails. The obissdm, flexsdm and polars installs track HEAD, and NEWS.md already records a behaviour change in <code>mp_prepare_blocks</code>, so results are not reproducible.</p>
+</div>
+
+<h3>8.3 Map platform and maps site</h3>
+
+<div class="finding">
+<h4><span class="tag h">High</span> Hardcoded IUCN Red List API key</h4>
+<div class="loc mono">mpaeu_map_platform/pre-render.R:209</div>
+<p><code>rl_sp(page, key = "&lt;REDACTED 64-hex&gt;")</code>: a live key is committed in the public repo. It should be rotated and read from an environment variable.</p>
+</div>
+
+<div class="finding">
+<h4><span class="tag h">High</span> A fresh deploy fails at server start</h4>
+<div class="loc mono">components/serverstart.R:120, 139</div>
+<p>The server reads <code>data/MarineRealms_BO.shp</code> and <code>data/atlas_layers_info.csv</code>. Neither file is in <code>app_bundle.zip</code>, which holds only app_splist.rds, studyarea.fgb, the EEZ_IHO parquet and world_shape.gpkg. Neither is produced by build.R, and <code>data/</code> is gitignored.</p>
+</div>
+
+<div class="finding">
+<h4><span class="tag h">High</span> Deploy is insecure and does not build</h4>
+<div class="loc mono">.github/workflows/deploy.yml:21</div>
+<p>The deploy uses <code>sshpass -p</code> with <code>StrictHostKeyChecking=no</code>, which is password authentication open to a man-in-the-middle. It then runs only <code>git pull &amp;&amp; docker restart</code>, so neither build.R nor a Quarto render runs. The committed <code>index.html</code> and the server-side DBs can therefore drift from the code.</p>
+</div>
+
+<div class="finding">
+<h4><span class="tag m">Medium</span> R notebook uses a different S3 layout from the Python one</h4>
+<div class="loc mono">mpaeu_maps/notebooks/access_sdm_aws.ipynb:80, 129, 43</div>
+<p>The R notebook uses <code>…/results/species</code> and <code>_mask_cog.tif</code>. The Python notebook and the README use <code>sdm/species</code> and <code>_what=mask_cog.tif</code>, so one of the two will return 404. The text also cites AphiaID 126426, which is <i>Engraulis encrasicolus</i>, while the code uses 151324 (<i>Sebastes norvegicus</i>).</p>
+</div>
+
+<h3>8.4 Medium findings (summary)</h3>
+<div class="tablewrap"><table>
+<tr><th>Repo</th><th>Location</th><th>Issue</th></tr>
+<tr><td>sdm</td><td class="mono">codes/model_fit.R:159–160</td><td>The skip list leaves out <code>all_failed</code> and <code>no_data</code>, so those species are refitted on every rerun.</td></tr>
+<tr><td>sdm</td><td class="mono">functions/model_species.R:103–104</td><td><code>cleanup</code> deletes the whole <code>taxonid=X</code> folder, including other <code>model=</code> runs such as ESM or bootstrap.</td></tr>
+<tr><td>sdm</td><td class="mono">functions/model_species.R:136 vs 430</td><td>A species with ≥30 rows but &lt;30 fit points is labelled <code>no_data</code> instead of <code>low_data</code>, so it is routed to ESM by mistake.</td></tr>
+<tr><td>sdm</td><td class="mono">post_restrict.R:15 · post_proc_functions.R:85</td><td>These use <code>rf_ds_classification</code>; the rest of the code uses <code>rf_classification_ds</code>. The RF restriction masks are silently skipped.</td></tr>
+<tr><td>sdm</td><td class="mono">post_restrict.R:14</td><td>The species is hardcoded as 124287 (a debugging leftover).</td></tr>
+<tr><td>sdm</td><td class="mono">functions/post_div_functions.R:228</td><td><span class="tag v">verified</span> <code>get_done_species()</code> is called without its required <code>results_folder</code> argument.</td></tr>
+<tr><td>sdm</td><td class="mono">functions/post_div_functions.R:960, 970</td><td><span class="tag v">verified</span> <code>if (!all.equal(...))</code>: on a mismatch this errors with “invalid argument type” rather than stopping with the intended message.</td></tr>
+<tr><td>sdm</td><td class="mono">codes/model_fit_esm.R:247</td><td>Empty glue expression <code>{.val {}}</code> in the final report.</td></tr>
+<tr><td>sdm</td><td class="mono">codes/prepare_envdata.R:146, 149</td><td>The VIF names vector is shorter than the list. <code>-which()</code> on an empty match drops every element.</td></tr>
+<tr><td>sdm</td><td class="mono">codes/get_env_data.R:96–103</td><td>The rugosity rename is not idempotent, so a rerun errors.</td></tr>
+<tr><td>sdm</td><td class="mono">get_species_data_full.R:28 · get_add_env_data.R:17, 80</td><td><code>method="wget"</code> needs a wget binary. The UNEP-WCMC estuary layer must be downloaded by hand.</td></tr>
+<tr><td>sdm</td><td class="mono">model_fit.R:64, post_*.R</td><td>Hardcoded core counts of 40, 80 and 110 will oversubscribe a container or run it out of memory.</td></tr>
+<tr><td>sdm</td><td class="mono">multiple</td><td>Both versions of the study area are used: <code>starea_v2.shp</code> (download/prepare) and <code>v3.gpkg</code> (habitat/diversity).</td></tr>
+<tr><td>sdm</td><td class="mono">README.md:21–22, 93–94, 196</td><td>Cites scripts that do not exist: p4_model_distribution, p5_stack_habitats, prepare_env_data, prepare_data_qc.</td></tr>
+<tr><td>sdm</td><td class="mono">pre_tests_realsp.R:20–21 · check_obis_species.R:30</td><td>Sources functions/get_block_n.R and get_hab_info.R, which do not exist. <code>cli_progress_bar</code> is called without cli loaded.</td></tr>
+<tr><td>msdm</td><td class="mono">R/sdm_modules.R:36–58</td><td><code>"esm"</code> passes validation, but the switch has no branch for it, so <code>sdm_fit</code> silently returns NULL.</td></tr>
+<tr><td>msdm</td><td class="mono">R/sdm_modules.R:1097 · sdm_addons.R:819–981</td><td><code>rf_regression_ds</code> has no case in <code>predict</code>, which silently returns NULL.</td></tr>
+<tr><td>msdm</td><td class="mono">R/sdm_modules.R:1003</td><td><code>ncol()</code> of a scalar gives <code>floor(NULL)</code>, so rf regression with a custom mtry errors.</td></tr>
+<tr><td>msdm</td><td class="mono">R/mp_get.R:305, 322</td><td><code>dir_delete</code> is called on a file, and <code>non_match</code> is undefined on the geometry-only path. Both make a successful download look like a failure.</td></tr>
+<tr><td>msdm</td><td class="mono">R/gbif_download.R:103, 186–197</td><td>Credentials are resolved but never passed on. <code>absence=FALSE</code> applies no filter, which contradicts the docs.</td></tr>
+<tr><td>msdm</td><td class="mono">R/split_dataset.R:118</td><td><code>seq(batch_size, n, by = 100)</code> ignores <code>batch_size</code> as the step.</td></tr>
+<tr><td>msdm</td><td class="mono">R/outqc_environmental.R:74–97</td><td>Only high-side outliers can be flagged; low-side ones are always reset to 0.</td></tr>
+<tr><td>msdm</td><td class="mono">R/sdm_tools.R:149–157</td><td><code>cogeo_optim</code> treats only exit status 1 as a failure.</td></tr>
+<tr><td>msdm</td><td class="mono">various</td><td>Global state is changed inside functions: <code>library()</code>, <code>sf_use_s2(FALSE)</code> and <code>future::plan()</code> are not restored. Output paths are relative to getwd().</td></tr>
+<tr><td>platform</td><td class="mono">post-render.R:16 → index.html:1073</td><td>Emits malformed HTML: <code>&lt;i &lt;i class="fa-solid fa-shrimp"&gt;</code>.</td></tr>
+<tr><td>platform</td><td class="mono">scripts/mapreactive_functions.R:397, 408, 430</td><td>A missing model/scenario combination produces the bare path <code>"/vsicurl/"</code> instead of a “no layer” state.</td></tr>
+<tr><td>platform</td><td class="mono">components/dataloaders.R:12–19</td><td><code>sel_obj</code> is undefined for any tab other than species or thermal.</td></tr>
+<tr><td>platform</td><td class="mono">www/addons.js:17–67</td><td>Tabs are mapped to state by position, so reordering them breaks state silently. Since DIVERSITY was hidden, tab 5 is dead code.</td></tr>
+<tr><td>platform</td><td class="mono">index.qmd:175</td><td><code>debug = T</code> is set in production.</td></tr>
+<tr><td>platform</td><td class="mono">scripts/download_*.R</td><td>Still points users to the legacy <code>mpaeu-dist</code> bucket; the app uses <code>obis-maps</code>.</td></tr>
+<tr><td>platform</td><td class="mono">pre-render.R:11, 95, 170, 242–256</td><td>Depends on the dated, uncommitted <code>all_splist_20240724.csv</code> and on sibling-repo paths. The bundle zips are rebuilt only when forced, so the committed ones go stale.</td></tr>
+<tr><td>maps</td><td class="mono">species-details.csv</td><td>12 species names appear under 2–3 AphiaIDs (25 rows), so joining on the name is ambiguous.</td></tr>
+</table></div>
+
+<h3>8.5 Low findings (grouped)</h3>
+<ul>
+<li><b>Headless and portability:</b> <code>system("clear")</code> in 5 scripts. <code>plot()</code> calls in scripts write Rplots.pdf. <code>install_mc(force=TRUE)</code> re-downloads on every run. <code>check.R</code> requires <code>data/</code> before any download has run.</li>
+<li><b>Package hygiene:</b> rgbif is listed twice. <code>LazyData</code> is set but there is no data/. 19 dot-functions are exported without documentation. S3 methods do not match their generics. <code>data-raw/sdmdata.R</code> cannot run (retired sdmpredictors, <code>~/Research</code> paths). <code>:::</code> calls into gbifdb internals. The README is stale (“only download functions available”).</li>
+<li><b>Dead code:</b> large commented-out blocks in mp_get.R (≈360 lines), mp_prepare_blocks.R and get_species_data_full.R. 10 <code>drafts/</code> files in the platform. <code>s3_exists()</code> is unused. The diversity server code runs although its tab is hidden.</li>
+<li><b>Metadata drift:</b> species count is 12,684 in the platform NEWS but 12,039 in the maps README and Zenodo record. Footer says v0.1.0 while post-render says 1.0.1. Two platform URLs are in use (shiny.obis.org/distmaps vs iobis.github.io/mpaeu_map_plat_static). Licence is CC-BY-IGO-4.0 in the CITATION.cff of mpaeu_sdm but CC-BY-NC 4.0 in the dataset README. CITATION.cff has no DOI or version. <code>_quarto.yml</code> title is still “quarto_test”.</li>
+<li><b>Committed binaries:</b> app_bundle.zip (3.7 MB), app_libraries.zip (1.1 MB; it bypasses the .gitignore), 2 unused screenshots (3.6 MB), generated index.html files, notebooks with embedded PNG outputs, and datasets_citation.json (6.7 MB).</li>
+</ul>
+
+<h2 id="tests">9. Suggested regression tests</h2>
+<div class="tablewrap"><table>
+<tr><th>#</th><th>Test</th><th>Catches</th></tr>
+<tr><td>1</td><td><b>Static source graph:</b> parse every <code>source("…")</code> and assert that the target file exists.</td><td>p2:17, pre_tests_realsp, README script names</td></tr>
+<tr><td>2</td><td><b>Dependency audit:</b> collect <code>library()</code>, <code>require()</code> and <code>pkg::</code> uses and compare them with DESCRIPTION and both requirements.R files; do the same for Python imports. Run <code>R CMD check</code> on obissdm.</td><td>The namespace and requirements gaps</td></tr>
+<tr><td>3</td><td><b>obissdm unit tests</b> (testthat, synthetic data): <code>ensemble_models("comm_average")</code> equals (r1+r2)/2; random blocks have exactly <code>nfolds</code> levels; <code>outqc_geo(methods="mdist_mad")</code> runs; <code>deband()</code> saves to a temp file; <code>eval_metrics</code> on toy vectors with a known AUC.</td><td>8.1 High findings</td></tr>
+<tr><td>4</td><td><b>Fit/predict round-trip</b> for every algorithm in <code>sdm_options()</code>, including esm and rf regression with down-sampling: the result is non-NULL and predicts on both a data.frame and a SpatRaster.</td><td>Silent NULL returns</td></tr>
+<tr><td>5</td><td><b>Status contract:</b> every status <code>model_species()</code> can return is handled by the skip list and the monitor. Use fixtures with 0, 20 and 40 points.</td><td>Refits; low_data/no_data mislabel</td></tr>
+<tr><td>6</td><td><b>Naming consistency</b> lint: one spelling for the method tokens (<code>rf_classification_ds</code>) and for scenario/decade tokens across all repos.</td><td>Masks silently skipped</td></tr>
+<tr><td>7</td><td><b>End-to-end container smoke test:</b> 2–3 species on a small raster stack, with <code>RESULTS_DIR</code> set by environment variable. Run p4 → post_restrict → post_habitat and assert the COG names, that <code>rio cogeo validate</code> passes, and that log.json matches its schema. Run it twice to check idempotency.</td><td>Hardcoded paths, cleanup deleting other runs, rerun errors</td></tr>
+<tr><td>8</td><td><b>Headless and safety lint</b> as a CI gate: <code>View(</code>, <code>system("clear")</code>, absolute <code>/data/</code> paths, unconditional <code>aws s3 sync</code>, 64-character hex keys, <code>StrictHostKeyChecking=no</code>.</td><td>Secret leak, production overwrite</td></tr>
+<tr><td>9</td><td><b>Platform server smoke test:</b> build.R → <code>quarto render</code> → <code>shiny::testServer</code>. Assert that every file serverstart reads exists, that the extract_* functions never return <code>"/vsicurl/"</code>, and that the HTML is well-formed.</td><td>Missing data files, malformed icons</td></tr>
+<tr><td>10</td><td><b>Live data contract</b> (nightly): HEAD-request the prediction, mask, fitocc and threshold files of one sample taxon, using both notebook path templates, plus the STAC <code>catalog.json</code>. Execute the 4 notebooks with nbconvert. Validate the schema of species-details.csv: 9 columns, unique AphiaID, licence values in {CC-BY, CC-BY-NC}.</td><td>Notebook path drift, broken S3 links</td></tr>
+</table></div>
+
+<h2 id="bat">10. Notes for packaging as a BAT / workflow</h2>
+<ul>
+<li><b>Recommended scope:</b> wrap the <b>consumption</b> side. Reading published COGs and parquets from <code>s3://obis-maps/sdm</code> for a given AphiaID, scenario and year needs no credentials, is light, and is already shown in the Python notebook. Re-running the full pipeline is a large-server job (40–110 cores, full OBIS and GBIF exports) and is currently not portable.</li>
+<li><b>To containerise the modelling for one or a few species</b> (via <code>model_subset.R</code>), you need to: pin obissdm to a commit; add the missing dependencies; replace <code>/data/scps/v5</code> with an environment variable; drop <code>View()</code> and <code>system("clear")</code>; make <code>n_cores</code> a parameter; disable the S3 sync; and pre-stage Bio-ORACLE, the study area and the distance grids from <code>s3://obis-maps/sdm/source/model=mpaeu/</code>.</li>
+<li>Fix the 6 obissdm correctness bugs in 8.1 first. Committee averaging and MAD QC affect results, not just whether runs succeed.</li>
+<li>Expose these workflow parameters: <code>taxonid</code> (AphiaID), <code>model</code> (maxent / rf / xgboost / ensemble), <code>scenario</code> (current, ssp126…ssp585), <code>decade</code> (dec50 / dec100), <code>depth</code> (depthsurf / depthmean), and <code>output</code> (prediction / mask / threshold / uncertainty).</li>
+</ul>
+
+<h2 id="files">File inventory</h2>
+<div class="tablewrap"><table>
+<tr><th>Repo</th><th>Main file types</th><th>Key entry points</th></tr>
+<tr><td>mpaeu_msdm</td><td>63 .Rd · 26 .R · DESCRIPTION/NAMESPACE</td><td class="mono">R/sdm_modules.R, sdm_addons.R, mp_get.R, mp_prepare_blocks.R, outqc_*.R, post_tools.R</td></tr>
+<tr><td>mpaeu_sdm</td><td>51 .R · 4 .csv · 2 .xlsx · 2 .json · 1 .cpp · 1 .yml</td><td class="mono">codes/p1–p4, model_fit.R, post_*.R, functions/model_species.R, components_model_species.R, sdm_conf.yml</td></tr>
+<tr><td>mpaeu_map_platform</td><td>34 .R · 11 .qmd · 11 .js · 9 .css · fonts · 2 .zip</td><td class="mono">index.qmd, build.R, pre-render.R, post-render.R, components/serverstart.R, .github/workflows/deploy.yml</td></tr>
+<tr><td>mpaeu_maps</td><td>4 .ipynb · 1 .csv · 1 .qmd · logos</td><td class="mono">index.qmd, notebooks/access_sdm_aws*.ipynb, explore_stac_catalogue*.ipynb, species-details.csv</td></tr>
+</table></div>
+
+<footer>Generated 24 Nov 2026 from a read-only scan; no files in the BIO-MPA-* folders were modified. The IUCN key value is deliberately left out of this report.</footer>
+</main>
+</body>
+</html>

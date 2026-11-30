@@ -1,0 +1,43 @@
+# Test 1: real 16S V3-V4 reads (PEMA tests/data/fastp, split into 2 samples)
+# fastp (parameters of PEMA's tests/configs/fastp.yaml) -> VSEARCH derep -> Swarm (d=1, fastidious)
+# -> RDPClassifier with its built-in 16S rRNA model -> NCBI Taxonomy mapping
+raw_reads: /data/16S_real
+marker_gene: 16S
+threads: 4
+outdir: /runs/16S_swarm_rdp
+clustering_algo: swarm
+classifier: rdp
+min_oligotons: 10
+
+fastp:
+  detect_adapter_for_pe: true
+  adapter_sequence: AGATCGGAAGAGCACACGTCTGAACTCCAGTCA
+  adapter_sequence_r2: AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT
+  correction: true
+  overlap_len_require: 30
+  overrepresentation_analysis: true
+  overrepresentation_sampling: 20
+  overlap_diff_percent_limit: 20
+  low_complexity_filter: true
+  complexity_threshold: 30
+  disable_length_filtering: false
+  length_limit: 0
+  length_required: 15
+  n_base_limit: 5          # forced to 0 for swarm, as in PEMA
+  trim_poly_g: true
+  poly_g_min_len: 10
+
+swarm:
+  differences: 1
+  fastidious: true
+  boundary:
+  ceiling:
+  bloom-bits:
+
+rdp:
+  database: 16srrna        # model shipped with RDPClassifier 2.13 (extension of pema_edna.py)
+  confidence: 0.8
+  memory: 3 GB
+
+ncbi_taxonomy:
+  get_ncbi_taxonomy: true

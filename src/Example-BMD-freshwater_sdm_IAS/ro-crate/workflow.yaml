@@ -1,0 +1,131 @@
+kind: Workflow
+metadata:
+  generateName: freshwater-sdm-
+spec:
+  arguments:
+    parameters:
+      - name: target_species
+        description: Scientific name of the species for which habitat suitability is predicted. Species are limited to those included in the relevant BMD project species lists (e.g. species covered by the EU IAS Regulation).
+        value: "Gambusia holbrooki"
+      - name: climate_period
+        description: Climate period used for the habitat suitability prediction. Supported values are "1981-2010" (current), "2041-2070" (future), and "2071-2100" (future).
+        value: "1981-2010"
+      - name: spatial_scale
+        description: Spatial scale used to display the habitat suitability prediction. Supported values are "Europe", "Country" and "Natura 2000 sites".
+        value: "Country"
+      - name: selection
+        description: Spatial unit selected for display at the specified spatial scale (e.g. "Germany" when spatial scale is "Country"). Supported values are European country names or Natura2000 site names. 
+        value: "Germany"
+  artifactGC:
+    forceFinalizerRemoval: true
+  podGC:
+    strategy: OnWorkflowSuccess
+  entrypoint: main-workflow
+  volumes:
+    - name: workflow-inputs
+      persistentVolumeClaim:
+        claimName: workflow-inputs-pvc
+  templates:
+    - name: main-workflow
+      steps:
+        - - name: download-occurences
+            template: download-occurences
+            arguments:
+              parameters:
+                - name: target_species
+                  value: "{{workflow.parameters.target_species}}"
+        - - name: run-sdm
+            template: run-sdm
+            arguments:
+              artifacts:
+                - name: gbif-occurences
+                  from: "{{steps.download-occurences.outputs.artifacts.gbif-occurences}}"
+              parameters:
+                - name: target_species
+                  value: "{{workflow.parameters.target_species}}"
+                - name: climate_period
+                  value: "{{workflow.parameters.climate_period}}"
+                - name: spatial_scale
+                  value: "{{workflow.parameters.spatial_scale}}"
+                - name: selection
+                  value: "{{workflow.parameters.selection}}"
+    - name: download-occurences
+      inputs:
+        parameters:
+          - name: target_species
+      container:
+        image: ghcr.io/lenipe/freshwater-sdm:latest
+        workingDir: /
+        env:
+          - name: GBIF_USER
+            valueFrom:
+              secretKeyRef:
+                name: gbif
+                key: user
+          - name: GBIF_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: gbif
+                key: password
+          - name: GBIF_MAIL
+            valueFrom:
+              secretKeyRef:
+                name: gbif
+                key: mail
+          - name: AWS_ACCESS_KEY_ID
+            valueFrom:
+              secretKeyRef:
+                name: bmd-dataspace-s3
+                key: accessKey
+          - name: AWS_SECRET_ACCESS_KEY
+            valueFrom:
+              secretKeyRef:
+                name: bmd-dataspace-s3
+                key: secretKey
+        command: ["Rscript", "freshwater_sdm_IAS/scripts/01_download.R"]
+        args:
+          - "--target_species={{inputs.parameters.target_species}}"
+      outputs:
+        artifacts:
+          - name: gbif-occurences
+            path: /freshwater_sdm_IAS/outputs/presence_subcatchments.csv
+            archive:
+              none: {}
+            artifactGC:
+              strategy: "OnWorkflowCompletion"
+    - name: run-sdm
+      inputs:
+        artifacts:
+          - name: gbif-occurences
+            path: /freshwater_sdm_IAS/outputs/presence_subcatchments.csv
+        parameters:
+          - name: target_species
+          - name: climate_period
+          - name: spatial_scale
+          - name: selection
+      container:
+        image: ghcr.io/lenipe/freshwater-sdm:latest
+        command: ["Rscript", "freshwater_sdm_IAS/scripts/02_sdm.R"]
+        workingDir: /
+        args:
+          - "--target_species={{inputs.parameters.target_species}}"
+          - "--climate_period={{inputs.parameters.climate_period}}"
+          - "--spatial_scale={{inputs.parameters.spatial_scale}}"
+          - "--selection={{inputs.parameters.selection}}"
+        env:
+          - name: AWS_ACCESS_KEY_ID
+            valueFrom:
+              secretKeyRef:
+                name: bmd-dataspace-s3
+                key: accessKey
+          - name: AWS_SECRET_ACCESS_KEY
+            valueFrom:
+              secretKeyRef:
+                name: bmd-dataspace-s3
+                key: secretKey
+      outputs:
+        artifacts:
+          - name: sdm-results
+            path: /freshwater_sdm_IAS/outputs/
+            archive:
+              none: {}

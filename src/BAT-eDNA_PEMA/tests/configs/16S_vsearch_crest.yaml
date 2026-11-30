@@ -1,0 +1,26 @@
+# Test 4: the real 16S data with VSEARCH OTUs and crest4's built-in silvamod138pr2
+# database (142 MB, downloaded by crest4 once into data/dbs/crest4)
+raw_reads: /data/16S_real
+marker_gene: 16S
+threads: 4
+outdir: /runs/16S_vsearch_crest
+clustering_algo: vsearch
+classifier: crest
+min_oligotons: 10
+
+fastp:
+  detect_adapter_for_pe: true
+  correction: true
+  overlap_len_require: 30
+  length_required: 15
+  trim_poly_g: true
+
+vsearch:
+  threshold: 0.97
+  min_oligotons: 2
+
+crest:
+  database: silvamod138pr2
+  mount_crest_dbs: /data/dbs/crest4
+  search_algo: vsearch
+  min_score: 0.75

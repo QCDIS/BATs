@@ -1,0 +1,27 @@
+# Optional DADA2 test (needs the image built with --build-arg WITH_DADA2=true, e.g. bmd-bat-edna-pema:1.0.0-dada2):
+# the real 16S data, fastp filtering + truncation (no merging) -> DADA2 -> RDPClassifier built-in 16S model
+raw_reads: /data/16S_real
+marker_gene: 16S
+threads: 4
+outdir: /runs/16S_dada2_rdp
+clustering_algo: dada2
+classifier: rdp
+min_oligotons: 10
+
+fastp:
+  detect_adapter_for_pe: true
+  length_required: 15
+
+dada2:
+  trunc_len_forward: 280
+  trunc_len_reverse: 220
+  pool: false
+  min_overlap: 12
+  max_mismatch: 0
+  chimera_method: consensus
+  nbases: 1e7
+
+rdp:
+  database: 16srrna
+  confidence: 0.8
+  memory: 3 GB

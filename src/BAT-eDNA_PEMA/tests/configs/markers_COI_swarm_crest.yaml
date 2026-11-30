@@ -1,0 +1,25 @@
+# Marker test: Metazoa, COI Leray; crest4 MIDORI2 253
+# Mock community of 12 taxa drawn from the reference database (test/make_test_data.py --markers), 2 samples
+raw_reads: /data/markers/COI
+marker_gene: COI
+threads: 4
+outdir: /runs/markers_COI_swarm_crest
+clustering_algo: swarm
+classifier: crest
+min_oligotons: 10
+
+cutadapt:
+  enabled: true            # PEMA removes primers only for ITS
+  forward_primer: GGWACWGGWTGAACWGTWTAYCCYCC
+  reverse_primer: TANACYTCNGGRTGNCCRAARAAYCA
+  discard-untrimmed: true
+  overlap: 10
+
+fastp:
+  correction: true
+  length_required: 50
+
+crest:
+  database: midori253darn
+  mount_crest_dbs: /data/dbs/crest4
+  search_algo: vsearch

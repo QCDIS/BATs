@@ -1,0 +1,25 @@
+# Marker test: fish, 12S MiFish; crest4 mitofish, BLAST
+# Mock community of 12 taxa drawn from the reference database (test/make_test_data.py --markers), 2 samples
+raw_reads: /data/markers/12S
+marker_gene: 12S
+threads: 4
+outdir: /runs/markers_12S_swarm_crest
+clustering_algo: swarm
+classifier: crest
+min_oligotons: 10
+
+cutadapt:
+  enabled: true            # PEMA removes primers only for ITS
+  forward_primer: GTCGGTAAAACTCGTGCCAGC
+  reverse_primer: CATAGTGGGGTATCTAATCCCAGTTTG
+  discard-untrimmed: true
+  overlap: 10
+
+fastp:
+  correction: true
+  length_required: 50
+
+crest:
+  database: mitofish
+  mount_crest_dbs: /data/dbs/crest4
+  search_algo: blast

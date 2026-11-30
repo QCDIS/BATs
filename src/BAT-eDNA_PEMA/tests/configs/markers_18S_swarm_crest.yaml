@@ -1,0 +1,25 @@
+# Marker test: Metazoa, 18S V4; crest4 SILVA/PR2
+# Mock community of 12 taxa drawn from the reference database (test/make_test_data.py --markers), 2 samples
+raw_reads: /data/markers/18S
+marker_gene: 18S
+threads: 4
+outdir: /runs/markers_18S_swarm_crest
+clustering_algo: swarm
+classifier: crest
+min_oligotons: 10
+
+cutadapt:
+  enabled: true            # PEMA removes primers only for ITS
+  forward_primer: CCAGCASCYGCGGTAATTCC
+  reverse_primer: ACTTTCGTTCTTGATYRA
+  discard-untrimmed: true
+  overlap: 10
+
+fastp:
+  correction: true
+  length_required: 50
+
+crest:
+  database: silvamod138pr2
+  mount_crest_dbs: /data/dbs/crest4
+  search_algo: vsearch

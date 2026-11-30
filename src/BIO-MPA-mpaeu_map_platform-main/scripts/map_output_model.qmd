@@ -1,0 +1,287 @@
+---
+title: "MPA Europe - Species Distribution Models"
+format:
+  html:
+    toc: true
+    number-sections: false
+    highlight-style: github
+    self-contained: true
+header-includes: |
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+mainfont: Noto Sans
+---
+
+# Model for species _{SPECIES_NAME}_
+
+```{r message=FALSE, warning=FALSE, include=FALSE}
+library(terra)
+library(ggplot2)
+library(dplyr)
+setGDALconfig("AWS_NO_SIGN_REQUEST", "YES")
+setGDALconfig("GDAL_DISABLE_READDIR_ON_OPEN", "EMPTY_DIR")
+
+wd_path <- "{WD_PATH}"
+
+source(file.path(wd_path, "/scripts/auxiliary_modelfit.R"))
+outfolder <- file.path(wd_path, "/data/maps")#"../data/maps/"
+model_acro <- "{ACRO_CODE}"
+
+sp <- {SPECIES_CODE}
+
+wrld <- terra::vect(file.path(wd_path, "data/world_shape.gpkg"))
+
+mask_file <- paste0("/vsicurl/", "{MASK_FILE}")
+masks <- terra::rast(mask_file, lyrs = 4)
+terra::NAflag(masks) <- 0
+
+e <- masks |>
+    trim(value = NA) |>
+    ext()
+
+wrld <- crop(wrld, e)
+
+logf <- jsonlite::read_json("{LOG_FILE}")
+
+plot_map <- function(r, wrld_pol = NULL, title = "Current", leg_title = "Habitat suitability", brewer_pal = "Blues") {
+    #layout(matrix(c(1, 2), ncol = 1), heights = c(9, 1))
+    layout(matrix(c(1, 2), ncol = 1), heights = c(4, 1))
+
+    e <- ext(r)
+    pal <- RColorBrewer::brewer.pal(9, brewer_pal)
+
+    plot(r,
+        col = pal,
+        axes = T, box = T, frame = FALSE,
+        legend = FALSE, #mar = c(0, 3.1, 4.1, 2.1),
+        main = title#, loc.main = c(e[1] - (e[1] * .1), e[4] + (e[4] * 0.05))
+    )
+    if (!is.null(wrld_pol)) {
+        plot(wrld, col = "grey80", add = TRUE)
+    }
+    
+    grid(col = rgb(0.5, 0.5, 0.5, 0.5), lty = 1, lwd = 1)
+
+    #par(mar = c(3.5, 20, 0.1, 20))
+    par(mar = c(5.1, 8.1, 0.1, 8.1), mgp=c(3,0.2,0))
+    pal <- colorRampPalette(pal)(200)
+    rng <- c(0, 100)
+    n <- length(pal)
+    z <- matrix(seq(rng[1], rng[2], length.out = n), ncol = 1)
+    xv <- seq(rng[1], rng[2], length.out = n + 1)
+    yv <- c(0, .1)
+
+    image(xv, yv, z, col = pal, axes = FALSE, xlab = "", ylab = "", useRaster = TRUE)
+    rect(rng[1], yv[1], rng[2], yv[2], border = "grey30")
+    axis(1, at = seq(rng[1], rng[2], by = 20), labels = seq(rng[1], rng[2], by = 20), lwd = 0, lwd.ticks = 1, cex.axis = 0.6, line = -0.05)
+    mtext(leg_title, side = 1, line = -2, cex = 0.7)
+    return(invisible(NULL))
+}
+
+which_model <- "{MODEL_CODE}"
+
+var_names <- unlist(logf$model_details$variables)
+var_names_full <- dplyr::case_when(
+  grepl("tas", var_names) ~ "Air temperature",
+  grepl("siconc", var_names) ~ "Sea Ice",
+  grepl("thetao", var_names) ~ "SST",
+  grepl("bathy", var_names) ~ "Bathymetry",
+  grepl("dist", var_names) ~ "Distance to coast",
+  grepl("sws", var_names) ~ "Sea water speed",
+  grepl("wave", var_names) ~ "Wave Fetch",
+  grepl("so", var_names) ~ "Salinity",
+  grepl("o2", var_names) ~ "Oxygen",
+  grepl("par", var_names) ~ "PAR",
+  grepl("thetao", var_names) ~ "SST",
+  grepl("rugo", var_names) ~ "Rugosity",
+  .default = var_names
+)
+
+var_names <- paste(var_names_full, paste0("(", var_names, ")"), collapse = ", ")
+
+timings <- lapply(logf$timings, function(x) data.frame(what = x$what[[1]], time = x$time_mins[[1]]))
+timings <- do.call("rbind", timings)
+timings <- timings %>%
+  mutate(diff = time - lag(time))
+timings$diff[1] <- timings$time[1]
+
+uf <- function(x) {unlist(x, recursive = TRUE, use.names = F)}
+
+new_plot_rc <- function (response_curves) {
+    if (!any(colnames(response_curves) %in% c("variable", "response", 
+        "base"))) {
+        stop("response_curves should be an object with columns 'variable', 'response' and 'base'")
+    }
+    require(ggplot2)
+    if ("in_range" %in% colnames(response_curves)) {
+        fake <- data.frame(x = c(0, 0), y = c(0, 0), rg = factor(c(0, 
+            1), levels = c(0, 1)))
+        rc_temp <- response_curves[response_curves$in_range == 
+            1, ]
+        ab_dat <- tapply(rc_temp$base, rc_temp$variable, function(x) data.frame(min = range(x)[1], 
+            max = range(x)[2]))
+        n_ab_dat <- names(ab_dat)
+        ab_dat <- do.call("rbind", ab_dat)
+        ab_dat$variable <- n_ab_dat
+        ggplot(response_curves) + geom_line(aes(x = base, y = response, 
+            color = in_range), show.legend = FALSE) + scale_color_gradientn(colors = c("darkblue", 
+            "#7AAC1D")) + geom_vline(data = ab_dat, aes(xintercept = min), 
+            color = "darkblue", linetype = 3, alpha = 0.5) + 
+            geom_vline(data = ab_dat, aes(xintercept = max), 
+                color = "darkblue", linetype = 3, alpha = 0.5) + 
+            geom_point(data = fake, aes(x = x, y = y, fill = rg), 
+                shape = 22, alpha = 0) + scale_fill_manual(values = c("darkblue", 
+            "#7AAC1D"), labels = c("Extrapolation", "Fit data"), 
+            drop = FALSE, name = "") + guides(fill = guide_legend(override.aes = list(alpha = 1, 
+            size = 4))) + theme_light() + xlab("Value") + ylab("Response") + 
+            facet_wrap(~variable, scales = "free")
+    }
+    else {
+        ggplot(response_curves) + geom_line(aes(x = base, y = response), 
+            color = "darkblue") + theme_light() + xlab("Value") + 
+            ylab("Response") + facet_wrap(~variable, scales = "free")
+    }
+}
+```
+
+
+## Species data
+
+```{r echo=FALSE}
+pts <- arrow::read_parquet("{PTS_FILE}")
+
+ext_dat <- terra::ext(terra::vect(pts, geom = c("decimalLongitude", "decimalLatitude"), crs = "EPSG:4326"))
+
+ggplot() +
+  geom_sf(data = sf::st_as_sf(wrld), color = "grey70", fill = "grey80") +
+  #geom_sf(data = ecoreg, color = "grey60", fill = NA) +
+  geom_point(data = pts, aes(x = decimalLongitude, y = decimalLatitude), alpha = .4, size = 0.5,
+             color = "darkblue") +
+  ylab(NULL) + xlab(NULL) +
+  coord_sf(crs = "EPSG:4326", xlim = c(ext_dat[1:2]), ylim = c(ext_dat[3:4])) +
+  theme(panel.background = element_blank(),
+        panel.grid.major = element_line(color = "grey90"))
+```
+
+## Model details
+
+**Species:** _`r uf(logf$scientificName[[1]])`_   
+**AphiaID:** `r uf(logf$taxonID[[1]])`   
+**OBIS taxon page:** `r paste0('<a href="', "https://www.obis.org/taxon/", uf(logf$taxonID[[1]]), '">', "https://www.obis.org/taxon/", uf(logf$taxonID[[1]]), '</a>')`   
+**WoRMS link:** `r paste0('<a href="', "https://www.marinespecies.org/aphia.php?p=taxdetails&id=", uf(logf$taxonID[[1]]), '">', "https://marinespecies.org/aphia.php?p=taxdetails&id=", uf(logf$taxonID[[1]]), '</a>')`   
+**Run acronym:** `r uf(logf$model_acro[[1]])`   
+**Date:** `r uf(logf$model_date[[1]])`   
+**Number of records:** `r uf(logf$model_fit_points[[1]])`    
+**Number of quadrature points:** `r uf(logf$model_details$background_size[[1]])`   
+**Model selected (this page):** `r stringr::str_to_title(which_model)`  
+**Models executed (succeeded):** `r paste(names(unlist(logf$model_result)[which(unlist(logf$model_result) == "succeeded")]), collapse = ", ")`   
+**Variables:** `r var_names`   
+**Time (in minutes):** Model fit - `r round(sum(timings$diff[timings$what %in% c("Model selection", "Model fit")]),1)` | Predictions - `r round(sum(timings$diff[timings$what %in% c("Model prediction")]),1)` | Others - `r round(sum(timings$diff[!timings$what %in% c("Model selection", "Model fit", "Model prediction")]),1)`   
+   
+::: {.callout-tip}
+## Learn how to interpret SDMs
+
+Species distribution models (SDMs) are valuable tools, but it's important to understand how to interpret their results correctly. Check [this article](https://iobis.github.io/mpaeu_docs/understanding.html) to learn more.
+:::
+
+## Model evaluation
+
+### Metrics
+
+```{r echo=FALSE, message=FALSE, warning=FALSE}
+cv <- arrow::read_parquet("{CV_FILE}")
+if (which_model == "ensemble" | which_model == "esm") {
+  cols <- colnames(cv)[!colnames(cv) %in% c("what", "origin")]
+  cv <- cv %>%
+    group_by(what, origin) %>%
+    summarise(across(all_of(cols), ~ round(mean(.x, na.rm = TRUE), 2))) %>%
+    ungroup() %>%
+    filter(what == "mean") %>%
+    dplyr::select(-what)
+  if (any(grepl("eval", cv$origin))) cv$origin[grepl("eval", cv$origin)] <- "Evaluation dataset"
+  cv$origin[grepl("fit", cv$origin)] <- "Cross-validation"
+} else {
+  cv <- cv %>% summarise(across(1:ncol(.), ~ round(mean(.x, na.rm = TRUE), 2)))
+}
+colnames(cv) <- toupper(gsub("_", " ", colnames(cv)))
+knitr::kable(cv)
+```
+
+
+### Variable importance
+
+```{r echo=FALSE, message=FALSE, warning=FALSE}
+imp <- arrow::read_parquet("{VARIMP_FILE}")
+colnames(imp) <- stringr::str_to_title(colnames(imp))
+colnames(imp) <- gsub("Sd", "SD", colnames(imp))
+knitr::kable(imp)
+```
+
+### Response curves
+
+```{r echo=FALSE, message=FALSE, warning=FALSE}
+rc <- arrow::read_parquet("{RC_FILE}")
+new_plot_rc(rc)
+```
+
+
+## Predictions
+
+{PREDICTIONS}
+
+## Model post-evaluation
+
+```{r message=FALSE, warning=FALSE, include=FALSE}
+# Temporary, to be removed after name fixing
+if (grepl("rf", which_model)) which_model <- "rf"
+if (grepl("maxnet", which_model)) which_model <- "maxent"
+
+D <- try(round(unlist(logf$model_posteval$niche[which(unlist(lapply(logf$model_posteval$niche, function(x) x[[1]]), use.names = FALSE) == which_model)][[1]]$D, use.names = FALSE),1), silent = T)
+I_m <- try(round(unlist(logf$model_posteval$niche[which(unlist(lapply(logf$model_posteval$niche, function(x) x[[1]]), use.names = FALSE) == which_model)][[1]]$D, use.names = FALSE),1), silent = T)
+jacc <- try(round(unlist(logf$model_posteval$hyperniche[which(unlist(lapply(logf$model_posteval$hyperniche, function(x) x$model), use.names = FALSE) == which_model)][[1]]$hyperniche_jaccard, use.names = FALSE),1), silent = T)
+sore <- try(round(unlist(logf$model_posteval$hyperniche[which(unlist(lapply(logf$model_posteval$hyperniche, function(x) x$model), use.names = FALSE) == which_model)][[1]]$hyperniche_sorensen, use.names = FALSE),1), silent = T)
+
+if (inherits(D, "try-error")) {
+  D <- "Not available"
+}
+if (inherits(I_m, "try-error")) {
+  I_m <- "Not available"
+}
+if (inherits(jacc, "try-error")) {
+  jacc <- "Not available"
+}
+if (inherits(sore, "try-error")) {
+  sore <- "Not available"
+}
+
+```
+
+
+**Thermal range (Q0.05 / Q0.95):** `r round(unlist(logf$model_posteval[[which_model]]$thermal_range[[2]], use.names = FALSE),1)` / `r round(unlist(logf$model_posteval[[which_model]]$thermal_range[[4]], use.names = FALSE), 1)`   
+**Inside thermal envelope?** `r ifelse(grepl("inside", unlist(logf$model_posteval[[which_model]]$thermal_envelope[[1]]$status, use.names = FALSE)), "Yes", "No")` (`r unlist(logf$model_posteval[[which_model]]$thermal_envelope[[1]]$percentage, use.names = FALSE)`%)   
+**Niche metrics (overlay between points and predicted sample of points):**  
+
+* **D:** `r D`   
+* **I:** `r I_m`   
+* **Jaccard (hypervolume):** `r jacc`   
+* **Sorensen (hypervolume):** `r sore`   
+
+<br>
+
+-----
+
+Produced by the [OBIS](https://obis.org/) team.  
+`obissdm` version `r logf$obissdm_version[[1]]`  
+
+<div style="font-size: smaller;">
+
+**MPA Europe project**  
+
+Using a holistic range of measures that include the range of biodiversity from species to ecosystems, including habitats, areas will be prioritised using systematic conservation planning software. This enables alternative weighting of variables and multiple scenarios and thus support wider marine spatial planning.
+
+Grant Agreement 101059988 – MPA Europe | MPA Europe project has been approved under HORIZON-CL6-2021-BIODIV-01-12 — Improved science based maritime spatial planning and identification of marine protected areas.
+
+Co-funded by the European Union. Views and opinions expressed are however those of the authors only and do not necessarily reflect those of the European Union or UK Research and Innovation. Neither the European Union nor the granting authority can be held responsible for them.
+
+</div>

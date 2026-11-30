@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freshwater SDM Scan</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d2329; --muted:#5b6670; --line:#e3e0d8;
+  --accent:#1f6f8b; --accent-soft:#e3f0f4;
+  --high:#b3261e; --high-soft:#fbe9e7; --med:#a15c00; --med-soft:#fdf1df; --low:#4a5b68; --low-soft:#eceff1;
+  --ok:#2e7d32; --code:#f2f0ea;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15191d; --surface:#1d2227; --ink:#e6e8ea; --muted:#9aa5ae; --line:#2e353c;
+    --accent:#6cc0dc; --accent-soft:#1c3440;
+    --high:#ff8a80; --high-soft:#3a1f1d; --med:#ffc46b; --med-soft:#3a2d17; --low:#b0bec5; --low-soft:#263038;
+    --ok:#81c784; --code:#252b31;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15191d; --surface:#1d2227; --ink:#e6e8ea; --muted:#9aa5ae; --line:#2e353c;
+  --accent:#6cc0dc; --accent-soft:#1c3440;
+  --high:#ff8a80; --high-soft:#3a1f1d; --med:#ffc46b; --med-soft:#3a2d17; --low:#b0bec5; --low-soft:#263038;
+  --ok:#81c784; --code:#252b31;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:32px 16px 80px}
+h1{font-size:28px;line-height:1.25;margin:0 0 6px}
+h2{font-size:20px;margin:44px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:16px;margin:24px 0 8px}
+p{margin:8px 0}
+.sub{color:var(--muted);margin:0 0 20px}
+code,.mono{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-size:13px}
+code{background:var(--code);padding:1px 5px;border-radius:4px}
+nav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:12px 0 8px}
+nav a{color:var(--accent);text-decoration:none}
+nav a:hover{text-decoration:underline}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.card .v{font-size:22px;font-weight:650;margin-top:2px}
+.card .v.h{color:var(--high)} .card .v.m{color:var(--med)} .card .v.l{color:var(--low)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:14px 0}
+.step{flex:1 1 170px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:10px 12px;font-size:13.5px}
+.step b{display:block;font-size:14px;margin-bottom:2px}
+.step.off{border-left-color:var(--muted);border-style:dashed}
+.arrow{align-self:center;color:var(--muted);font-size:20px}
+@media (max-width:640px){.arrow{display:none}}
+.finding{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.finding h4{margin:0 0 4px;font-size:15px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.finding .loc{font-size:12.5px;color:var(--muted)}
+.finding p{margin:6px 0;font-size:14px}
+.finding .fix{color:var(--muted)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:1px 8px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
+.tag.h{background:var(--high-soft);color:var(--high)}
+.tag.m{background:var(--med-soft);color:var(--med)}
+.tag.l{background:var(--low-soft);color:var(--low)}
+.tag.v{background:var(--accent-soft);color:var(--accent)}
+.tag.q{background:var(--low-soft);color:var(--muted)}
+ul{padding-left:20px;margin:6px 0} li{margin:3px 0}
+.muted{color:var(--muted)}
+footer{margin-top:48px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+
+<h1>BMD-freshwater_sdm_IAS: project and regression scan</h1>
+<p class="sub">Scan of <code>C:\DockerShare\BMD\BATs\BMD-freshwater_sdm_IAS</code> (15 files, about 0.3 MB) · 24 Nov 2026 · static reading of all source files, plus small R checks run locally to confirm 5 of the findings</p>
+
+<nav>
+  <a href="#what">What it is</a><a href="#pipeline">Pipeline</a><a href="#params">Parameters</a><a href="#data">Data sources</a>
+  <a href="#model">Model</a><a href="#outputs">Outputs</a><a href="#stack">Stack</a><a href="#findings">Findings</a><a href="#tests">Suggested tests</a><a href="#files">Files</a>
+</nav>
+
+<div class="cards">
+  <div class="card"><div class="k">Language</div><div class="v">R 4.3.3</div></div>
+  <div class="card"><div class="k">Algorithm</div><div class="v">Random Forest</div></div>
+  <div class="card"><div class="k">Predictors</div><div class="v">19</div></div>
+  <div class="card"><div class="k">High findings</div><div class="v h">5</div></div>
+  <div class="card"><div class="k">Medium</div><div class="v m">8</div></div>
+  <div class="card"><div class="k">Low</div><div class="v l">9</div></div>
+</div>
+
+<h2 id="what">1. What this project is</h2>
+<div class="panel">
+<p><b>Freshwater SDM</b> is a containerised <b>species distribution modelling (SDM)</b> workflow for <b>invasive alien species (IAS) in European freshwater</b>. It is one of the Biodiversity Analysis Tools (BATs) in the <b>Biodiversity Meets Data (BMD)</b> project, and runs on the BMD Argo Workflows engine.</p>
+<p>A user picks a species, a climate period, a spatial scale and an area. The workflow then:</p>
+<ul>
+  <li>downloads European GBIF occurrences for the species (1980 onward),</li>
+  <li>assigns each occurrence to a <b>Hydrography90m sub-catchment</b> (the modelling unit),</li>
+  <li>trains a balanced Random Forest on presences against 10,000 background sub-catchments, using climate, hydrography and land-cover predictors,</li>
+  <li>predicts habitat suitability (0 to 100) for every sub-catchment in the chosen area, for current climate (1981–2010) or future climate (SSP3-7.0, 2041–2070 or 2071–2100),</li>
+  <li>writes a GeoTIFF map, response-curve plots, a variable-importance plot and a plain-language model-confidence summary.</li>
+</ul>
+<p>The defaults point at EU IAS Regulation species: <i>Gambusia holbrooki</i> (eastern mosquitofish) and <i>Eriocheir sinensis</i> (Chinese mitten crab). Authors listed in the RO-Crate are Marie Gutgesell and Namsrai Jargal, under the MIT licence. The image is published as <code>ghcr.io/lenipe/freshwater-sdm</code>.</p>
+</div>
+
+<h2 id="pipeline">2. Pipeline</h2>
+<div class="flow">
+  <div class="step off"><b>0 · env.data.preprocessing.R</b>Offline, run once. hydrographr downloads 12 tiles of sub-catchments, CHELSA bioclim (3 periods), ESA-CCI land cover 2020 and Hydrography90m stream variables, then writes txt/tif files.</div>
+  <div class="arrow">→</div>
+  <div class="step off"><b>(not in repo) · S3 upload</b>Files are converted to Parquet and COG and put in <code>s3://bii-bmd-workflow-engine-production</code> (eu-north-1).</div>
+  <div class="arrow">→</div>
+  <div class="step"><b>1 · 01_download.R</b>GBIF download (Europe bbox, 1980+), cleaning, ≥30 records check, sub-catchment ID lookup, one presence per sub-catchment, output <code>presence_subcatchments.csv</code>.</div>
+  <div class="arrow">→</div>
+  <div class="step"><b>2 · 02_sdm.R</b>Load AOI and predictors from S3, sample background, 70/30 split, 5-fold tuning, RF fit, evaluation, importance, response curves, prediction, outputs.</div>
+</div>
+<p class="muted">Orchestration: <code>ro-crate/workflow.yaml</code> (Argo) runs step 1, then passes the CSV as an artifact to step 2. Credentials come from the k8s secrets <code>gbif</code> and <code>bmd-dataspace-s3</code>. To run locally, <code>docker-compose.yml</code> defines the services <code>r_gbif</code> and <code>r_sdm</code>, which read a <code>.env</code> file.</p>
+
+<h2 id="params">3. Workflow parameters</h2>
+<div class="tablewrap"><table>
+<tr><th>Parameter</th><th>Argo default</th><th>Values the code accepts</th><th>Used by</th></tr>
+<tr><td><code>target_species</code></td><td>Gambusia holbrooki</td><td>Any GBIF name. Falls back to the genus if no species key is found.</td><td>01, 02</td></tr>
+<tr><td><code>climate_period</code></td><td>1981-2010</td><td><code>1981-2010</code>, <code>2041-2070</code>, <code>2071-2100</code> (SSP3-7.0 only)</td><td>02</td></tr>
+<tr><td><code>spatial_scale</code></td><td>Country</td><td><code>Europe</code>, <code>Country</code>, <code>Natura2000</code>. The YAML documents “Natura 2000 sites”, which does not match (see H3).</td><td>02</td></tr>
+<tr><td><code>selection</code></td><td>Germany</td><td>Exact <code>name</code> in countries.parquet or exact <code>SITENAME</code> in Natura2000</td><td>02</td></tr>
+</table></div>
+
+<h2 id="data">4. Data sources</h2>
+<div class="tablewrap"><table>
+<tr><th>Data</th><th>Location</th><th>Origin</th></tr>
+<tr><td>Occurrences</td><td>GBIF API (<code>rgbif::occ_download</code>, SIMPLE_CSV)</td><td>GBIF, filtered: has coordinates, no geospatial issue, PRESENT, human/machine observation or preserved specimen, year ≥ 1980, inside the Europe bbox</td></tr>
+<tr><td>Sub-catchment raster</td><td><code>hydrography90m/subcatchments_europe_cog.tif</code></td><td>Hydrography90m tiles h14–h20 × v00–v04, cropped to −24.6…35.65 E, 34.6…72 N</td></tr>
+<tr><td>Climate</td><td><code>hydrography90m/climate/chelsa_{1981_2010_observed | 2041_2070_ssp370 | 2071_2100_ssp370}.parquet</code></td><td>CHELSA v2.1 bioclim aggregated per sub-catchment. Future periods use MPI-ESM1-2-HR SSP3-7.0.</td></tr>
+<tr><td>Hydrography</td><td><code>hydrography90m/hydrography/hydrography_v1.parquet</code></td><td>Hydrography90m v1.0: cti, spi, slope, Strahler order, elevation to outlet</td></tr>
+<tr><td>Land cover</td><td><code>hydrography90m/landcover/landcover_2020.parquet</code></td><td>ESA-CCI 2020 classes grouped into cropland (10, 20), forest (50–90), shrub (120), grassland (130), urban (190) and bare (200)</td></tr>
+<tr><td>Countries</td><td><code>countries/countries.parquet</code></td><td>WKB geometry, EPSG:4326</td></tr>
+<tr><td>Natura 2000</td><td><code>natura2000/Natura2000_end2024/NaturaSite_polygon.parquet</code></td><td>EEA Natura 2000 end-2024, EPSG:3035</td></tr>
+</table></div>
+
+<h2 id="model">5. Modelling method</h2>
+<div class="tablewrap"><table>
+<tr><th>Stage</th><th>What the code does</th><th>Where</th></tr>
+<tr><td>Cleaning</td><td>Drop missing or (0,0) coordinates, drop records with uncertainty > 5 km, drop records before 1980, de-duplicate by lon/lat/year, drop points with no sub-catchment ID (marine or coastal), keep one presence per sub-catchment. Stops if fewer than 30 records remain.</td><td>zzz_functions.R:132; 01_download.R:76–199</td></tr>
+<tr><td>Background</td><td>10,000 random sub-catchments from all of Europe, excluding presence sub-catchments. <code>set.seed(123)</code>.</td><td>02_sdm.R:298–307</td></tr>
+<tr><td>Split</td><td><code>caret::createDataPartition</code>, 70 % train, 30 % test</td><td>02_sdm.R:327</td></tr>
+<tr><td>Tuning</td><td>Grid of mtry {4, 6, 8} × ntree {500, 1000, 1500} × nodesize {1, 5, 10} = 27 combinations × 5 folds = 135 forests, each on a stratified subsample of up to 1,000 per class. Selection is by mean CV AUC.</td><td>zzz_functions.R:203</td></tr>
+<tr><td>Final model</td><td><code>randomForest</code>, stratified balanced <code>sampsize</code> = min(n presences, 10,000) per class, importance on</td><td>zzz_functions.R:274</td></tr>
+<tr><td>Evaluation</td><td>Test AUC; Youden-best threshold; accuracy, sensitivity, specificity, precision, F1, TSS; train/test AUC gap</td><td>02_sdm.R:357–420</td></tr>
+<tr><td>Stakeholder summary</td><td>Known-occurrence detection (sensitivity %); background separation (AUC ≥ 0.8 Good, ≥ 0.7 Moderate); overfitting risk (AUC gap &lt; 0.05 Low, &lt; 0.10 Moderate); overall confidence</td><td>02_sdm.R:423–445</td></tr>
+<tr><td>Interpretation</td><td>MeanDecreaseAccuracy as % importance. Partial-dependence-style response curves with all other predictors held at their medians.</td><td>02_sdm.R:452–527</td></tr>
+<tr><td>Prediction</td><td>Chunked predict (1M rows per chunk) on AOI sub-catchments. Probability × 100 is written back onto the AOI raster.</td><td>02_sdm.R:533–558</td></tr>
+</table></div>
+<h3>Predictors (19)</h3>
+<div class="tablewrap"><table>
+<tr><th>Group</th><th>Variables</th></tr>
+<tr><td>Bioclimatic (8)</td><td>bio02 mean diurnal range · bio07 temperature annual range · bio08 mean temperature of wettest quarter · bio09 of driest quarter · bio10 of warmest quarter · bio15 precipitation seasonality · bio16 precipitation of wettest quarter · bio17 of driest quarter. Chosen to avoid collinearity: |r| &gt; 0.8 screening in preprocessing.</td></tr>
+<tr><td>Hydrotopographic (5)</td><td>cti compound topographic index · spi stream power index · str_slope · str_order (Strahler) · elev_to_outlet</td></tr>
+<tr><td>Land cover (6)</td><td>cropland · forest · shrub · grassland · urban · bare</td></tr>
+</table></div>
+
+<h2 id="outputs">6. Outputs</h2>
+<p>All outputs go to <code>freshwater_sdm_IAS/outputs/</code>, named <code>&lt;species&gt;_&lt;period&gt;_…</code> (the species name keeps its space):</p>
+<ul>
+  <li><code>_habitat_suitability.tif</code>: integer suitability 0–100 per cell (BigTIFF)</li>
+  <li><code>_climate_predictor_suitability.tif</code>, <code>_hydrography_…</code>, <code>_landuse_…</code>: response-curve panels saved with ggsave as TIFF images</li>
+  <li><code>_variable_importance_plot.tif</code></li>
+  <li><code>_suitability_summary.csv</code>: the stakeholder confidence table</li>
+  <li><code>presence_subcatchments.csv</code> (from step 1): subcID, species, lon, lat, presence</li>
+</ul>
+
+<h2 id="stack">7. Stack and reproducibility</h2>
+<ul>
+  <li>Docker base image <code>rocker/geospatial:4.3.3</code>. Packages are restored with <code>renv::restore()</code> from <code>scripts/renv.lock</code>, which pins 110 packages, all from CRAN. Examples: rgbif 3.8.2, terra 1.8-60, sf 1.1-1, arrow 24.0.0, randomForest 4.7-1.2, caret 7.0-1, pROC 1.19.0.1, paws.storage 0.10.0, dotenv 1.0.3.</li>
+  <li>Every package the two pipeline scripts load is in the lockfile. <code>hydrographr</code>, which the preprocessing script needs, is not. That script also needs GRASS GIS, GDAL and pktools.</li>
+  <li>Metadata: a Workflow RO-Crate 1.0 with Process/Workflow Run Crate profiles. Its mainEntity is the Argo <code>workflow.yaml</code>.</li>
+  <li>No tests, no CI configuration and no version tag: both compose and Argo use <code>:latest</code>.</li>
+  <li>The sibling repository <code>BMD-bat-workflow-manifests-main/sdm-freshwater/</code> contains only a <code>.gitkeep</code>. The freshwater manifest has not been registered there yet, while <code>sdm-terrestrial</code> has been.</li>
+</ul>
+
+<h2 id="findings">8. Findings</h2>
+<p class="muted">Severity reflects the effect on correctness or on a successful run. <span class="tag v">verified</span> means confirmed by running a small R reproduction locally (R 4.5.1). The rest come from reading the code; <span class="tag q">verify</span> marks items that need an actual container run to confirm.</p>
+
+<h3>High</h3>
+
+<div class="finding">
+<h4><span class="tag h">High</span><span class="tag v">verified</span> “Overfitting risk” is High, and confidence Low, on essentially every run</h4>
+<div class="loc mono">scripts/02_sdm.R:390–445</div>
+<p>The train AUC is computed with <code>predict(rf_model, train_data)</code>, which uses in-bag predictions. A Random Forest scores almost perfectly on its own training rows. In the local reproduction, in-bag AUC was <b>1.000</b>, OOB AUC 0.602 and test AUC 0.570. As a result <code>auc_gap</code> is about 1 − test AUC, which exceeds 0.10 for any realistic model. <code>overfitting_risk</code> is then always “High” and <code>overall_confidence</code> always “Low”, which is the main stakeholder-facing output.</p>
+<p class="fix">Fix: use the OOB votes, <code>rf_model$votes[, "1"]</code>, or the best CV AUC from tuning as the “train” score.</p>
+</div>
+
+<div class="finding">
+<h4><span class="tag h">High</span> The docker-compose defaults model one species using another species’ occurrences</h4>
+<div class="loc mono">docker-compose.yml:12, :34 · scripts/02_sdm.R:117–120</div>
+<p><code>r_gbif</code> downloads <i>Gambusia holbrooki</i>, but <code>r_sdm</code> runs with <i>Eriocheir sinensis</i>. Both write and read the same species-agnostic file, <code>outputs/presence_subcatchments.csv</code>, and 02 never checks its <code>species</code> column. Following the README as written produces a mosquitofish model labelled as a mitten crab. Argo passes the same parameter to both steps, so this only affects local runs.</p>
+<p class="fix">Fix: align the compose defaults, and in 02 stop if <code>unique(sp_presence$species) != target_species</code>. Better still, put the species in the CSV filename.</p>
+</div>
+
+<div class="finding">
+<h4><span class="tag h">High</span><span class="tag v">verified</span> Spatial-scale value documented in workflow.yaml crashes the code</h4>
+<div class="loc mono">ro-crate/workflow.yaml:14 · scripts/02_sdm.R:133–186</div>
+<p>The parameter description lists “Natura 2000 sites”, but the code only matches <code>"Natura2000"</code>. Any value outside the 3 the code matches leaves <code>aoi</code> and <code>aoi_rast</code> undefined, and the run fails later with “object 'aoi_rast' not found”, after the S3 downloads.</p>
+<p class="fix">Fix: validate all parameters at start-up with <code>match.arg</code> and a clear error, and make the YAML description match the code.</p>
+</div>
+
+<div class="finding">
+<h4><span class="tag h">High</span><span class="tag q">verify</span> The “Europe” scale will probably run out of memory</h4>
+<div class="loc mono">scripts/02_sdm.R:135, 189, 553–558</div>
+<p>For <code>Europe</code>, <code>aoi_rast</code> is the full 90 m raster: about 60.25° × 37.4° at 3″, roughly 72k × 45k ≈ <b>3.2 billion cells</b>. <code>values(aoi_rast)</code> is called twice, once as double (~26 GB) and once into a data.table join, and then the whole raster is filled in memory. Country and Natura 2000 runs are cropped first and are fine.</p>
+<p class="fix">Fix: for Europe, use <code>terra::classify</code> or <code>subst</code> with a subcID → value table, or process block-wise with <code>terra::app</code> and <code>writeStart</code>, instead of pulling all values into R.</p>
+</div>
+
+<div class="finding">
+<h4><span class="tag h">High</span> The preprocessing script fails at its last step</h4>
+<div class="loc mono">env.data.preprocessing.R:228 → 638</div>
+<p><code>climate_1981_2010</code> is deleted with <code>rm()</code> at line 228, but the correlation analysis at line 638 uses it, so <code>object not found</code>. The collinearity screening that justifies the 8 bioclim predictors cannot be reproduced by running the script top to bottom.</p>
+<p class="fix">Fix: move the correlation block to just after line 220, or re-read the file with <code>fread</code>.</p>
+</div>
+
+<h3>Medium</h3>
+
+<div class="finding">
+<h4><span class="tag m">Medium</span> The genus fallback silently relabels genus data as the species</h4>
+<div class="loc mono">scripts/zzz_functions.R:34–42, 188</div>
+<p>If <code>name_backbone</code> finds no species key, the code downloads the whole <b>genus</b>. <code>clean_gbif_data</code> then overwrites <code>species</code> with the requested name. A misspelled species name therefore yields a model built on every congener, with no warning in the outputs.</p>
+<p class="fix">Fix: stop, or require an explicit opt-in; also check <code>backbone$matchType</code> and <code>confidence</code>.</p>
+</div>
+
+<div class="finding">
+<h4><span class="tag m">Medium</span><span class="tag v">verified</span> NULL results from download or cleaning give unclear errors</h4>
+<div class="loc mono">scripts/01_download.R:64–79</div>
+<p><code>download_gbif_data</code> returns <code>NULL</code> on timeout, failure or no key, and the script pipes that straight into <code>occ_download_import()</code>. <code>clean_gbif_data</code> can also return <code>NULL</code>, and then <code>if (nrow(NULL) &lt; 30)</code> fails with “argument is of length zero” instead of the intended “fewer than 30 records” message.</p>
+<p class="fix">Fix: check <code>is.null()</code> explicitly before each step and give a clear error.</p>
+</div>
+
+<div class="finding">
+<h4><span class="tag m">Medium</span> The threshold is chosen on the test set it is then evaluated on</h4>
+<div class="loc mono">scripts/02_sdm.R:368–385</div>
+<p>The “best” ROC threshold is picked on <code>test_data</code>, and sensitivity, specificity, TSS and the stakeholder “known_occurrence_detection” are then computed on the same data, which biases them upward. <code>coords(..., "best")</code> can also return several thresholds when they tie, and the vector then recycles in <code>ifelse</code>.</p>
+<p class="fix">Fix: choose the threshold on OOB or CV predictions, and use <code>best.policy = "random"</code> or take <code>[1]</code>.</p>
+</div>
+
+<div class="finding">
+<h4><span class="tag m">Medium</span> No validation of climate_period or selection</h4>
+<div class="loc mono">scripts/02_sdm.R:155–160, 179–185, 199–240</div>
+<p>An unknown <code>climate_period</code> leaves <code>climate_file</code> as <code>NULL</code>, and the error only appears in <code>left_join</code>. A <code>selection</code> with a typo or different casing gives an empty AOI and a terra crop error. The check runs after several large S3 downloads.</p>
+</div>
+
+<div class="finding">
+<h4><span class="tag m">Medium</span> Output names ignore the area, so runs overwrite each other</h4>
+<div class="loc mono">scripts/02_sdm.R:565–592</div>
+<p>Filenames are only <code>species_period_*</code>. Running Germany and then a Natura 2000 site for the same species and period overwrites the first result. The names also contain a space (“Eriocheir sinensis_…”). The README’s naming description does not mention either point.</p>
+</div>
+
+<div class="finding">
+<h4><span class="tag m">Medium</span> Preprocessing merges tables by row position, not subcID</h4>
+<div class="loc mono">env.data.preprocessing.R:118–151</div>
+<p><code>merge_bioclim_variables</code> takes rows <i>i…j</i> from each of the 19 tables and merges those chunks on subcID. That is only correct if every table has the same subcIDs in the same order. If they differ at all, the result has duplicated partial rows with NAs, which 02 later removes silently with <code>na.omit()</code>.</p>
+<p class="fix">Fix: key all tables by subcID with <code>setkey</code> and merge them once, or <code>cbind</code> after asserting identical subcID vectors.</p>
+</div>
+
+<div class="finding">
+<h4><span class="tag m">Medium</span> The path from preprocessing to S3 is not in the repo</h4>
+<div class="loc mono">env.data.preprocessing.R:18, 51, 65 · scripts/02_sdm.R:60–276</div>
+<p>Preprocessing writes <code>inputs/*.txt</code> and <code>subcatchments_europe.tif</code> under <code>BAT_sdm_IAS/</code>, a name that does not match the repo. The workflow reads <code>*.parquet</code> and <code>subcatchments_europe_cog.tif</code> from S3, and the conversion and upload steps are not documented anywhere. There are smaller problems too: <code>unlink("r.watershed")</code> targets the working directory, not <code>env</code>, so cleanup does nothing; <code>inputs/</code> is never created before <code>writeRaster</code>; and <code>hydrographr</code> is not in renv.lock.</p>
+</div>
+
+<div class="finding">
+<h4><span class="tag m">Medium</span><span class="tag q">verify</span> renv library activation inside the container</h4>
+<div class="loc mono">Dockerfile:6–12 · docker-compose.yml:8</div>
+<p><code>renv::restore()</code> runs in <code>/freshwater_sdm_IAS</code>, a project with no <code>.Rprofile</code> or activation, while the scripts run with <code>working_dir: /</code>. Depending on the renv version, packages go either to the project library, which Rscript run from <code>/</code> will not see, or to the user or site library. If the image works today, it may be because rocker/geospatial already ships many of the packages, at versions other than the pinned ones. Worth checking with <code>Rscript -e '.libPaths(); packageVersion("rgbif")'</code> in the image.</p>
+<p class="fix">Fix: restore explicitly into the site library with <code>renv::restore(library = .libPaths()[1])</code>, or set <code>RENV_PATHS_LIBRARY</code> and activate the project.</p>
+</div>
+
+<h3>Low</h3>
+<div class="tablewrap"><table>
+<tr><th>#</th><th>Issue</th><th>Where</th></tr>
+<tr><td>L1</td><td><span class="tag v">verified</span> Typo <code>args_list$aoi_wkt.</code>, with a trailing dot, always returns NULL. The variable is unused, and its comment mixes it up with the SSP scenario.</td><td class="mono">02_sdm.R:33</td></tr>
+<tr><td>L2</td><td><span class="tag v">verified</span> <code>parse_args</code> claims to split on the first “=”, but it splits on every “=”, so <code>--selection=A=B</code> becomes “A”. Script 01 also splits values on commas and 02 on semicolons, which is inconsistent.</td><td class="mono">01:10–28, 02:8–26</td></tr>
+<tr><td>L3</td><td><code>createDataPartition</code> gets numeric 0/1 rather than a factor, so it splits on quantiles instead of class labels. The comment says “stratified”.</td><td class="mono">02_sdm.R:327</td></tr>
+<tr><td>L4</td><td>The tuning comment says sqrt(17), but there are 19 predictors. The best CV AUC is computed and then discarded. The 135-forest grid is slow and its subsampling never triggers below 10k rows.</td><td class="mono">zzz_functions.R:204–268</td></tr>
+<tr><td>L5</td><td><code>conf_matrix[2,2]</code> errors if the model never predicts one class, because the table is then 2×1.</td><td class="mono">02_sdm.R:372–378</td></tr>
+<tr><td>L6</td><td>Helpers depend on globals: <code>europe_bbox</code>, <code>predictors</code>, <code>response_curves</code>, <code>var_labels</code>, <code>base_font_size</code>. Also <code>rf_model &lt;- rf_model(...)</code> overwrites the function with its own result.</td><td class="mono">zzz_functions.R, 02_sdm.R:350</td></tr>
+<tr><td>L7</td><td>Each GBIF retry issues a <i>new</i> download request. “Records downloaded: nrow(dat)” prints nothing, because <code>dat</code> is a download object, not a data frame.</td><td class="mono">zzz_functions.R:28–102</td></tr>
+<tr><td>L8</td><td>Auto-printing plots in Rscript (<code>p_importance</code>, <code>grid.arrange</code>) writes a stray <code>Rplots.pdf</code>. Plots are saved as TIFF images rather than PNG.</td><td class="mono">02_sdm.R:494, 518–527</td></tr>
+<tr><td>L9</td><td>The <code>:latest</code> image tag, plus a dependency on mutable S3 objects, means a run cannot be reproduced exactly. No input data versions are recorded in the RO-Crate.</td><td class="mono">docker-compose.yml, workflow.yaml</td></tr>
+</table></div>
+
+<h2 id="tests">9. Suggested regression tests</h2>
+<p>The repo has no tests. This short <code>testthat</code> suite would cover the findings above and protect future changes:</p>
+<ul>
+  <li><b>Argument parsing:</b> values containing “=”, “;” and “,”; reject unknown <code>spatial_scale</code> or <code>climate_period</code> values.</li>
+  <li><b>clean_gbif_data:</b> a small fixture data frame with (0,0) points, uncertainty over 5 km, pre-1980 records and duplicates, with an exact expected row count; NULL or empty input.</li>
+  <li><b>Species consistency:</b> 02 refuses a presence CSV whose species differs from <code>target_species</code>.</li>
+  <li><b>Synthetic end-to-end run:</b> a tiny raster (for example 50×50 sub-catchments) and parquet predictors written locally, with S3 access behind a switchable function. Assert the outputs exist, suitability lies in [0, 100], and the summary CSV schema is unchanged.</li>
+  <li><b>Metric sanity:</b> on a synthetic signal, assert OOB-based <code>auc_gap</code> &lt; 0.1 and <code>overall_confidence</code> ≠ “Low”. This guards H1.</li>
+  <li><b>Golden outputs:</b> with fixed seeds, snapshot the test AUC (within a tolerance) and the hash of the suitability raster for one reference species and area, and fail on drift after package bumps.</li>
+  <li><b>Container smoke test:</b> <code>Rscript -e 'for (p in c("rgbif","terra","randomForest","paws.storage","dotenv")) print(packageVersion(p))'</code>, checked against renv.lock.</li>
+</ul>
+
+<h2 id="files">10. File inventory</h2>
+<div class="tablewrap"><table>
+<tr><th>File</th><th>Bytes</th><th>Role</th></tr>
+<tr><td class="mono">README.md</td><td>1,551</td><td>Requirements (Docker, GBIF and AWS credentials), run commands, list of outputs</td></tr>
+<tr><td class="mono">Dockerfile</td><td>640</td><td>rocker/geospatial 4.3.3, renv restore, copies scripts</td></tr>
+<tr><td class="mono">docker-compose.yml</td><td>1,243</td><td>Local services <code>r_gbif</code> and <code>r_sdm</code></td></tr>
+<tr><td class="mono">env.data.preprocessing.R</td><td>27,040</td><td>Offline predictor build with hydrographr (sub-catchments, CHELSA, ESA-CCI, Hydrography90m)</td></tr>
+<tr><td class="mono">scripts/01_download.R</td><td>6,802</td><td>Step 1: GBIF download, cleaning, sub-catchment assignment</td></tr>
+<tr><td class="mono">scripts/02_sdm.R</td><td>20,744</td><td>Step 2: RF SDM, evaluation, plots, map</td></tr>
+<tr><td class="mono">scripts/zzz_functions.R</td><td>16,828</td><td>Shared helpers: download, cleaning, tuning, RF, plots, chunked predict</td></tr>
+<tr><td class="mono">scripts/renv.lock</td><td>220,849</td><td>R 4.3.3, 110 pinned CRAN packages</td></tr>
+<tr><td class="mono">scripts/renv/*, scripts/.Rprofile</td><td>~40k</td><td>Standard renv bootstrap</td></tr>
+<tr><td class="mono">ro-crate/workflow.yaml</td><td>4,810</td><td>Argo workflow: download-occurences → run-sdm</td></tr>
+<tr><td class="mono">ro-crate/ro-crate-metadata.json</td><td>4,510</td><td>Workflow RO-Crate metadata: authors, licence, 4 formal parameters</td></tr>
+<tr><td class="mono">.gitignore</td><td>140</td><td>Ignores inputs/, outputs/, env.data/, .env</td></tr>
+</table></div>
+
+<footer>Generated by Claude Code from a static scan of all project files. Verified items were reproduced with standalone R snippets (R 4.5.1, randomForest); the full workflow was not run, because that needs GBIF and BMD S3 credentials.</footer>
+</main>
+</body>
+</html>

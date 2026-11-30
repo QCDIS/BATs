@@ -1,0 +1,438 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Marine SDM for NaaVRE</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap">
+<style>
+/* Layout: single reading column (~72ch) with full-width tables in scroll boxes; section rail of small caps labels. */
+:root{
+  --bg:#f5f8f8; --surface:#ffffff; --fg:#14232a; --muted:#566a72; --line:#d5e0e2;
+  --accent:#0f6f78; --accent-soft:#e0f0f1; --kelp:#6b6a1f; --kelp-soft:#f1f0dc;
+  --warn:#9a5b00; --warn-soft:#fbf0dc; --bad:#a3302a; --bad-soft:#f8e3e1; --good:#2f7a3b; --good-soft:#e3f2e5;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1619; --surface:#132126; --fg:#dce8ea; --muted:#93a8ae; --line:#26393f;
+  --accent:#5cc3cc; --accent-soft:#163338; --kelp:#c9c66a; --kelp-soft:#2a2a14;
+  --warn:#e8b260; --warn-soft:#33270f; --bad:#ec8a83; --bad-soft:#3a1a18; --good:#86d093; --good-soft:#15301a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1619; --surface:#132126; --fg:#dce8ea; --muted:#93a8ae; --line:#26393f;
+  --accent:#5cc3cc; --accent-soft:#163338; --kelp:#c9c66a; --kelp-soft:#2a2a14;
+  --warn:#e8b260; --warn-soft:#33270f; --bad:#ec8a83; --bad-soft:#3a1a18; --good:#86d093; --good-soft:#15301a; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--body)}
+.wrap{max-width:980px;margin:0 auto;padding-block:2.5rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:2.75rem}
+header{display:grid;gap:.75rem}
+.eyebrow{font:500 .75rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font:700 clamp(1.9rem,4.5vw,2.8rem)/1.08 var(--display);margin:0;text-wrap:balance}
+h2{font:700 1.45rem/1.2 var(--display);margin:0;text-wrap:balance}
+h3{font:600 1.05rem/1.3 var(--body);margin:0}
+p{margin:0;max-width:72ch}
+section{display:grid;gap:1rem}
+.lede{font-size:1.06rem;color:var(--muted);max-width:68ch}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;font:400 .8rem/1.4 var(--mono);color:var(--muted)}
+a{color:var(--accent);text-underline-offset:2px}
+code{font:400 .86em var(--mono);background:var(--accent-soft);padding:.05em .3em;border-radius:3px;overflow-wrap:anywhere}
+ul,ol{margin:0;padding-left:1.25rem;display:grid;gap:.35rem;max-width:74ch}
+.decision{background:var(--surface);border:1px solid var(--accent);border-radius:8px;padding:1.25rem 1.4rem;display:grid;gap:.8rem}
+.decision h2{color:var(--accent)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1rem 1.1rem;display:grid;gap:.55rem;align-content:start;min-width:0}
+.panel.kelp{border-color:var(--kelp)}
+.tag{display:inline-block;font:500 .7rem/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:.3em .55em;border-radius:3px}
+.tag.ok{background:var(--good-soft);color:var(--good)}
+.tag.scale{background:var(--warn-soft);color:var(--warn)}
+.tag.no{background:var(--bad-soft);color:var(--bad)}
+.tag.src{background:var(--accent-soft);color:var(--accent)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:640px}
+th,td{text-align:left;vertical-align:top;padding:.55rem .7rem;border-bottom:1px solid var(--line)}
+th{font:600 .74rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+td code{white-space:nowrap}
+.note{font-size:.88rem;color:var(--muted);max-width:74ch}
+.callout{border-left:3px solid var(--warn);background:var(--warn-soft);padding:.75rem 1rem;border-radius:0 6px 6px 0;max-width:78ch}
+.callout.info{border-color:var(--accent);background:var(--accent-soft)}
+pre.mermaid{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1rem;overflow-x:auto;margin:0}
+.q{display:grid;gap:.4rem;counter-reset:q}
+footer{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:1rem;display:grid;gap:.4rem}
+</style>
+
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">Phase 1 · research · NaaVRE sandbox</span>
+  <h1>Marine species and habitat SDM as NaaVRE workflows</h1>
+  <p class="lede">A reading of the MPA Europe / OBIS distribution-mapping paper and its two code repositories, and a plan for turning them into one or two NaaVRE workflows that run on a laptop sandbox. Nothing has been built yet.</p>
+  <div class="meta">
+    <span>Prepared 2026-11-25</span>
+    <span>mpaeu_sdm @ 120d80d (2026-09-30)</span>
+    <span>mpaeu_msdm (obissdm 1.2.0) @ ee9d973 (2026-09-29)</span>
+    <span>Target: user · test-virtual-lab-1 · Marine-SDM/</span>
+  </div>
+</header>
+
+<section class="decision" aria-labelledby="dec">
+  <h2 id="dec">Decision needed</h2>
+  <p><strong>Recommendation: two workflows built from one shared R base image.</strong></p>
+  <ul>
+    <li><strong>A · Species SDM.</strong> Occurrences from OBIS (and optionally GBIF), Bio-ORACLE layers, QC, MaxEnt + RF + XGBoost with spatial-block CV, a median ensemble, thresholds, masks and SSP projections, per species. This is the heavy one: minutes to tens of minutes per species.</li>
+    <li><strong>B · Biogenic habitat (stacked SDM).</strong> Stacks thresholded species maps into habitat richness maps for current and future scenarios. It takes either A's results or the maps OBIS already published (about 0.2 MB per cropped COG), so it runs in seconds and can be demoed with no model fitting at all.</li>
+  </ul>
+  <p>A combined graph (A's cells feeding B's) costs only one extra <code>.naavrewf</code> file once both exist, because cells are reusable. So "two" does not rule out "one" later.</p>
+  <p><strong>Proposed demo scope:</strong> the <em>kelp</em> habitat (5 species: <em>Laminaria hyperborea, L. digitata, L. ochroleuca, Saccharina latissima, Saccorhiza polyschides</em>) on the north-west European shelf, lon −15…15, lat 43…62, current climate plus SSP1-2.6 and SSP5-8.5 for 2050 and 2100. Defaults: account <code>user</code>, lab <code>test-virtual-lab-1</code>.</p>
+</section>
+
+<section aria-labelledby="src">
+  <span class="eyebrow">Sources</span>
+  <h2 id="src">What was read, and how</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Source</th><th>How</th><th>Coverage</th></tr></thead>
+    <tbody>
+      <tr><td>Principe et al., <em>Mapping marine species distributions to inform the design of protected areas in Europe</em>, Scientific Data, 18 Nov 2026, <a href="https://doi.org/10.1038/s41597-026-08549-6">doi:10.1038/s41597-026-08549-6</a></td><td>Article-in-press PDF (13 pages) supplied by you</td><td><span class="tag ok">full</span> Methods, Data Record, Data Overview, Technical Validation, Code availability. The web page shows only the abstract. Where the paper and the code disagree, both are stated below.</td></tr>
+      <tr><td><a href="https://github.com/iobis/mpaeu_sdm">iobis/mpaeu_sdm</a></td><td>Shallow clone (scratch)</td><td><span class="tag ok">full</span> README, config, all <code>codes/</code> entry scripts, model and habitat functions. Nothing executed.</td></tr>
+      <tr><td><a href="https://github.com/iobis/mpaeu_msdm">iobis/mpaeu_msdm</a></td><td>Shallow clone (scratch)</td><td><span class="tag ok">full</span> README, DESCRIPTION, algorithm modules, metrics, ensemble, env download. Nothing executed.</td></tr>
+      <tr><td><a href="https://iobis.github.io/mpaeu_docs">mpaeu_docs</a>, <a href="https://github.com/iobis/mpaeu_maps">mpaeu_maps</a>, Zenodo record</td><td>Web fetch</td><td><span class="tag ok">read</span> Study area, QC, modelling, data use, interpretation.</td></tr>
+      <tr><td>OBIS API, WoRMS API, OBIS S3 listings</td><td>Read-only queries</td><td><span class="tag src">counts</span> Record counts, AphiaID names and file sizes for the demo scope. No data downloaded.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="prod">
+  <span class="eyebrow">The publication</span>
+  <h2 id="prod">The product</h2>
+  <p>A data descriptor for modelled range maps of <strong>more than 12,000 marine species</strong> (12,039 in version 2, August 2025) across pan-European seas, made to feed Marine Protected Area prioritisation under the 30-by-30 target. It ships an open-source R SDM framework, current maps, and projections under <strong>five SSP scenarios for 2050 and 2100</strong>, plus <strong>six biogenic-habitat maps</strong> built by stacking species maps. The authors stress that the workflow transfers to other regions.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Funnel (from the paper)</th><th>Count</th></tr></thead>
+    <tbody>
+      <tr><td>Candidate marine species in pan-European seas (speciesgrids, H3 res 6)</td><td class="num">30,043</td></tr>
+      <tr><td>OBIS + GBIF records entering QC (post-1950, not fossil or living specimen)</td><td class="num">977,319,436</td></tr>
+      <tr><td>Gridded occurrences after QC and thinning</td><td class="num">11,966,792 across 26,159 species</td></tr>
+      <tr><td>Species with ≥10 records (modelled)</td><td class="num">16,667</td></tr>
+      <tr><td>Species with ≥30 records (MaxEnt + RF + XGBoost)</td><td class="num">12,358</td></tr>
+      <tr><td>Species with a published map (89 % standard, 11 % ESM)</td><td class="num">12,039 (≈40 % of European marine species)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Of the species without a map, 52 % lacked records and 48 % had no algorithm reaching CBI ≥ 0.3 or failed. The paper names AquaMaps and AquaX as comparable products and lists JSDMs, temporal weighting and sampling-bias covariates as future work.</p>
+  <div class="grid2">
+    <div class="panel"><h3>Spatial frame</h3><p>Global 0.05° grid (about 5 km, EPSG:4326, 7200 × 3600 cells), cropped to the MPA Europe study area (EEZs × IHO seas). Surface layers for pelagic species; mean-depth ("depthmean") layers for benthic and demersal ones.</p></div>
+    <div class="panel"><h3>Species groups</h3><p>Four groups from <code>sdm_conf.yml</code>: seabirds (Aves), mammals, photosynthesizers (Plantae + Chromista) and others. Each group has its own candidate variables and two or three "hypotheses" (basevars, coastal, complexity).</p></div>
+    <div class="panel"><h3>Published outputs</h3><p>7,228 species have MaxEnt + RF + XGBoost + ensemble; 1,284 have only ESM (small-sample) models; the rest have one or two algorithms. Everything is on the public S3 bucket <code>obis-maps</code> under <code>sdm/species</code>, <code>sdm/habitat</code>, <code>sdm/diversity</code>, plus a STAC 1.1 catalogue.</p></div>
+    <div class="panel"><h3>Licences and DOIs</h3><p>Article: CC BY 4.0. Map dataset: <strong>CC BY-NC 4.0</strong> (paper's Data availability; Zenodo 10.5281/zenodo.23018411), because OBIS/GBIF source datasets mix CC0, CC BY and CC BY-NC. Pipeline code <code>mpaeu_sdm</code>: CC BY-IGO 4.0 per its LICENSE (Zenodo 10.5281/zenodo.23058401). <code>obissdm</code>: MIT (Zenodo 10.5281/zenodo.23036003).</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="meth">
+  <span class="eyebrow">Methods, from the paper and the code</span>
+  <h2 id="meth">How each species is modelled</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Step</th><th>What the pipeline does</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>Species list</td><td>OBIS "speciesgrids" product (H3 res 7) intersected with the study area; WoRMS-matched, species rank only, no microbes/fungi, marine habitat required.</td><td><code>get_species_list_grid.R</code></td></tr>
+      <tr><td>Occurrences</td><td>OBIS full export (snapshot 25 Jun 2024) and a GBIF monthly AWS export subset through DuckDB (26 Jul 2024, &gt;3 h). The OBIS export path was deprecated in Jan 2026; the new route is <code>obis-open-data</code>.</td><td><code>get_species_data_full.R</code></td></tr>
+      <tr><td>QC / standardise</td><td>Drop pre-1950, fossil, living-specimen and coordinate-less records; move land points to a random valid neighbour cell (queen's case); environmental outliers where bathymetry is beyond 6 × MAD; geographic outliers by isolation forest on land-barrier distances computed on a 0.8° grid; at most 1 % of records removed per filter. One dataset from the top 50 % by spatial spread is held out for independent evaluation if that costs &lt;10 % of training records. The rest is thinned to one record per 0.05° cell.</td><td><code>obissdm::mp_standardize</code></td></tr>
+      <tr><td>Habitat depth</td><td>Mode of life from WoRMS, SeaLifeBase, FishBase (gap-filled from genus/family) picks surface vs depth-mean layers.</td><td><code>get_habitat_information.R</code></td></tr>
+      <tr><td>Study-area limits</td><td>Fitted on each species' <strong>full global range</strong>, not just Europe, to limit niche truncation. Environment masked to the Costello et al. (2017) realms holding records (0.2° buffer around points pulls in adjacent realms) and to the maximum record depth + 50 m. Species found only at ≤50 m lose bathymetry and distance to coast. The coastal set (wave fetch, which only reaches 5 km from shore) is dropped if it loses &gt;5 % of records or leaves &lt;15.</td><td><code>.cm_check_ecoregions</code></td></tr>
+      <tr><td>Thinning</td><td>Mantel tests (adapted from ecospat, on up to 1,000 sampled records) find the distance where autocorrelation fades; <code>spThin</code> then prunes at that distance, between 10 and 200 km. Residual bias is reported with spatstat K and L functions.</td><td><code>outqc_sac_mantel</code></td></tr>
+      <tr><td>Background</td><td>Point-process models, so no pseudo-absences: quadrature points = 1 % of available cells, minimum 10,000 (all cells if fewer). Output is a relative occurrence rate, not a probability of presence.</td><td><code>mp_prepare_data</code></td></tr>
+      <tr><td>Minimum data</td><td>≥30 fit points for the full model set; 10–29 points go to ESM (bivariate MaxEnt ensembles weighted by Somers' D).</td><td><code>model_fit.R</code>, <code>model_fit_esm.R</code></td></tr>
+      <tr><td>Cross-validation</td><td>Spatial blocks sized from the environmental autocorrelation range (<code>blockCV</code>), constrained to 0.2–20°, randomly assigned to 5 folds; parameters tuned on mean CBI across folds. The code retries with 800 iterations if a fold has no presences.</td><td><code>mp_prepare_blocks</code></td></tr>
+      <tr><td>Variable set</td><td>Set testing instead of stepwise removal: up to three sets (base, coastal, complexity) compared with Random Forest only, best CBI wins and is used for all algorithms. Candidate sets were screened beforehand by VIF (usdm, th = 5) and fixed by hand.</td><td><code>prepare_envdata.R</code>, <code>sdm_multhypo</code></td></tr>
+      <tr><td>Algorithms</td><td>MaxEnt via <code>maxnet</code> (features lq and h, regularisation 1–4), Random Forest down-sampled classification (500 trees, mtry tuned), XGBoost (shrinkage, gamma, depth, rounds, class weighting tuned). The package also has GLM, GAM, LASSO, BRT, LightGBM, unused in the final run.</td><td><code>obissdm::sdm_module_*</code></td></tr>
+      <tr><td>Metrics</td><td>AUC, PR-AUC, PRG, <strong>Continuous Boyce Index</strong>, TSS and others. A model counts as good if mean CBI ≥ 0.3; species with no good model get no map.</td><td><code>eval_metrics</code></td></tr>
+      <tr><td>Ensemble</td><td>Built when more than one algorithm passes, with an SD band. The paper says "averaging"; the code calls <code>ensemble_models("median")</code>. Values scaled 0–100 and stored as integers in COGs (rio-cogeo).</td><td><code>ensemble_models("median")</code></td></tr>
+      <tr><td>Thresholds</td><td>P10, MTP and max-SSS stored per model in <code>thresholds.parquet</code>; P10 is the documented default for binary maps.</td><td><code>.cm_save_bin_info</code></td></tr>
+      <tr><td>Masks</td><td>Predictions are global; a multi-band mask COG lets users cut them: native ecoregions, fit ecoregions, fit region (with depth buffer), fit region max depth, convex hull, minimum bounding circle, 100 km buffer. MESS and SHAPE flag extrapolation. An optional function removes suitable patches not connected to records.</td><td><code>.cm_save_masks</code></td></tr>
+      <tr><td>Post-evaluation</td><td>Thermal-niche agreement (kernel density), hypervolume comparison, ecospat niche equivalency. Response curves vary one variable at a time; variable importance is biomod2-style permutation (20×, 1 − Pearson r). A subset was checked by experts.</td><td><code>.cm_posteval_all</code></td></tr>
+      <tr><td>Uncertainty</td><td>20 bootstrap refits with the best parameters, predicted at 0.2° to save compute, then downscaled to 0.05° (<code>what=bootcv</code>). The framework was also tested on 4 virtual species × 4 sampling designs × 10 replicates: MaxEnt and RF were stable, XGBoost more variable.</td><td><code>post_bootstrap.R</code></td></tr>
+      <tr><td>Future</td><td>Bio-ORACLE v3.0 SSP1–SSP5 (ensemble of ten CMIP6 Earth System Models) for 2050 and 2100; baseline 2000–2020. Where a variable has no future layer, the current one is reused. An XGBoost variant with monotonic constraints exists as an extension.</td><td><code>get_env_data.R</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="env">
+  <span class="eyebrow">Predictors</span>
+  <h2 id="env">Environmental layers</h2>
+  <p>All dynamic layers come from <strong>Bio-ORACLE (v3 ERDDAP, via the <code>biooracler</code> package)</strong>: min, mean and max of 14 datasets at surface and mean depth, for baseline and every SSP/decade. Terrain adds bathymetry, slope and rugosity. Extra layers (<code>get_add_env_data.R</code>) add distance to coast and wave fetch. The final variable sets per group:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Group</th><th>basevars</th><th>coastal adds</th><th>complexity adds</th></tr></thead>
+    <tbody>
+      <tr><td>Photosynthesizers (kelp, seagrass, maerl)</td><td><code>thetao_max bathymetry_mean sws_max so_min no3_min par_min</code></td><td><code>wavefetch rugosity</code></td><td><code>rugosity</code></td></tr>
+      <tr><td>Others (corals, bivalves, polychaetes, fish…)</td><td><code>thetao_max thetao_range bathymetry_mean sws_max so_min o2_min</code></td><td><code>wavefetch rugosity</code></td><td><code>rugosity</code></td></tr>
+      <tr><td>Mammals</td><td><code>siconc_max thetao_max bathymetry_mean sws_max so_min</code></td><td><code>wavefetch</code></td><td><code>rugosity</code></td></tr>
+      <tr><td>Seabirds</td><td><code>tas_mean siconc_max thetao_max bathymetry_mean distcoast sws_max</code></td><td><code>wavefetch</code></td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Species shallower than 50 m drop bathymetry and distance to coast. Wave fetch is not a Bio-ORACLE product: it is Burrows' 100 m European layer on figshare (about 0.9 GB), which the project resampled and keeps in its S3 source folder. The paper's Table 1 names the same sets ("current speed" is <code>sws</code>).</p>
+</section>
+
+<section aria-labelledby="hab">
+  <span class="eyebrow">Habitats</span>
+  <h2 id="hab">Biogenic habitats are stacked SDMs</h2>
+  <p>Six habitats, each a hard-coded list of AphiaIDs in <code>codes/post_habitat.R</code> (names resolved against WoRMS). For each species, the chosen model's map is cut at a threshold (P10 or max-SSS), masked by the fit region ("std") or by the max-depth region plus a 100 km dispersal buffer around records ("const"). The habitat map is then the <strong>sum of the thresholded continuous layers</strong> ("continuous") and the <strong>count of species present</strong> ("binary"), for current and all 10 future scenarios, saved as UInt16 COGs. The paper's main stacked product is the first kind (thresholded but not binarised, P10), which it cites as performing well; it warns that these maps show where habitat-forming species could live, not where beds, meadows or forests actually form.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Habitat</th><th>Species (AphiaID)</th></tr></thead>
+    <tbody>
+      <tr><td>Seagrass</td><td><em>Posidonia oceanica</em> 145794, <em>Cymodocea nodosa</em> 145793, <em>Zostera marina</em> 145795</td></tr>
+      <tr><td>Kelp</td><td><em>Laminaria hyperborea</em> 145725, <em>L. ochroleuca</em> 145728, <em>Saccharina latissima</em> 234483, <em>Saccorhiza polyschides</em> 145735, <em>L. digitata</em> 145724</td></tr>
+      <tr><td>Cold-water corals</td><td><em>Desmophyllum pertusum</em> 1245747, <em>Madrepora oculata</em> 135209, <em>Solenosmilia variabilis</em> 135168</td></tr>
+      <tr><td>Bivalve beds</td><td><em>Mytilus edulis</em> 140480, <em>M. galloprovincialis</em> 140481, <em>Modiolus modiolus</em> 140467, <em>Ostrea edulis</em> 140658</td></tr>
+      <tr><td>Maerl</td><td><em>Lithothamnion corallioides</em> 145165, <em>L. glaciale</em> 145170, <em>Phymatolithon calcareum</em> 145199</td></tr>
+      <tr><td>Polychaete reefs</td><td><em>Sabellaria alveolata</em> 130866, <em>S. spinulosa</em> 130867</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The README mentions a <code>p5_stack_habitats.R</code> that is not in the repository; the logic lives in <code>post_habitat.R</code> and <code>functions/post_div_functions.R</code>, with absolute paths from the authors' server (<code>/data/scps/v5</code>).</p>
+</section>
+
+<section aria-labelledby="repos">
+  <span class="eyebrow">The two repositories</span>
+  <h2 id="repos">SDM vs MSDM</h2>
+  <div class="callout info"><p><strong>MSDM is not multi-species or joint modelling.</strong> The <code>mpaeu_sdm</code> README says the name comes from "methods" SDM. <code>mpaeu_msdm</code> is the R package <code>obissdm</code>, a library of functions; <code>mpaeu_sdm</code> is the project pipeline that calls it. Every model is a single-species model. The "multi" part of the product (habitats, richness) is plain stacking in <code>mpaeu_sdm</code>'s post-processing. The paper confirms this split in its Code availability section and lists joint models (JSDMs) as future work.</p></div>
+  <div class="grid2">
+    <div class="panel">
+      <h3>iobis/mpaeu_sdm: the pipeline</h3>
+      <p><strong>Role:</strong> runs the paper's production. Five numbered stages: <code>p1_prepare_wd.R</code> (install + check), <code>p2_download_data.R</code>, <code>p3_prepare_data.R</code> (QC + VIF), <code>p4_model_distributions.R</code> → <code>model_fit.R</code>, then post-processing (<code>post_bootstrap</code>, <code>post_habitat</code>, <code>post_div_richness</code>, <code>post_generate_stac</code>, Zonation prep). <code>model_subset.R</code> runs a chosen list of AphiaIDs.</p>
+      <p><strong>Config:</strong> <code>sdm_conf.yml</code> (groups, variables) plus settings at the top of each script: algorithms, depth buffer 50 m, quadrature 1 %, CBI ≥ 0.3, 40 cores.</p>
+      <p><strong>Language:</strong> R, about 60 CRAN packages (terra, sf, arrow, duckdb, polars, blockCV, maxnet, randomForest, xgboost, lightgbm, mgcv, glmnet, modEvA, precrec, hypervolume, ecospat, robis, rgbif, worrms, rfishbase…), GitHub packages <code>obissdm</code>, <code>flexsdm</code>, <code>prg</code>, <code>obistools</code>, <code>biooracler</code>, Bioconductor <code>Rarr</code>, and Python <code>rio-cogeo</code>, <code>xarray</code>, <code>zarr</code> via reticulate.</p>
+      <p><strong>Data:</strong> OBIS full export plus GBIF subset (hundreds of GB of raw parquet), Bio-ORACLE global layers for 11 time/scenario slices, a "source" folder on S3 with shapefiles and the distances-with-barriers grid (thousands of 0.15 MB RDS tiles).</p>
+      <p><strong>Compute:</strong> designed for a 40-core server, parallel by species with <code>furrr</code>, checkpointed in <code>storr</code> folders.</p>
+      <p><strong>Outputs:</strong> <code>results/taxonid=&lt;AphiaID&gt;/model=mpaeu/{predictions,metrics,models,figures}</code>; COG predictions per method and scenario, parquet metrics/thresholds/response curves, RDS models, a JSON log and the fit points as parquet.</p>
+    </div>
+    <div class="panel">
+      <h3>iobis/mpaeu_msdm: the obissdm package</h3>
+      <p><strong>Role:</strong> the reusable core: data acquisition (<code>mp_get_obis</code>, <code>mp_get_gbif</code>, <code>occurrence_gbif_db</code>, <code>get_env_data</code>), standardisation and QC (<code>mp_standardize</code>, <code>outqc_*</code>), data and block preparation, model modules, evaluation, ensembles, response curves, variable importance, bootstrap, COG writing (<code>cogeo_optim</code>) and logging.</p>
+      <p><strong>Language:</strong> R package, version 1.2.0, MIT; about 11,300 lines in <code>R/</code>. Imports terra, sf, arrow, blockCV ≥ 3.1.3, maxnet, glmnet, randomForest, dismo, lightgbm, mgcv, modEvA, precrec, robis, rgbif, spThin, ecodist, future/furrr, reticulate.</p>
+      <p><strong>Entry points:</strong> none of its own; it is installed with <code>remotes::install_github("iobis/mpaeu_msdm")</code> and called by the pipeline.</p>
+      <p><strong>Data / compute / outputs:</strong> whatever the caller asks for. Reading or fitting one species is laptop-sized.</p>
+      <p><strong>Consequence for NaaVRE:</strong> the package goes into the base image; it is not a workflow of its own.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="feas">
+  <span class="eyebrow">Sandbox fit</span>
+  <h2 id="feas">What runs on a laptop, and what does not</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Part</th><th>Verdict</th><th>Plan</th></tr></thead>
+    <tbody>
+      <tr><td>12,039 species</td><td><span class="tag no">infeasible</span></td><td>3–5 species per run, chosen by AphiaID.</td></tr>
+      <tr><td>OBIS full export / GBIF AWS subset</td><td><span class="tag no">infeasible</span></td><td>OBIS API per species and bounding box (<code>robis::occurrence</code>). Kelp in the demo box: 1,257–25,551 records per species, roughly 5–10 MB as parquet. GBIF optional through <code>rgbif::occ_search</code> (100k cap).</td></tr>
+      <tr><td>Global Bio-ORACLE stack</td><td><span class="tag scale">scale down</span></td><td>ERDDAP subset to the box: 600 × 380 cells ≈ 0.9 MB per layer; ~70 layers (8 variables × current + 4 future slices, plus terrain) ≈ 60 MB. Two SSPs instead of five unless you want all.</td></tr>
+      <tr><td>Distances-with-barriers grid for QC</td><td><span class="tag scale">scale down</span></td><td>Skip the barrier-distance outlier step, or fetch only the tiles that cover the fit extent (0.8° grid, 0.15 MB per tile). Keep the year, duplicate, land and MAD-bathymetry filters.</td></tr>
+      <tr><td>Wave fetch, realms shapefile, study-area mask</td><td><span class="tag scale">small download</span></td><td>From <code>s3://obis-maps/sdm/source/</code> (public, no account). Exact sizes to be checked before download.</td></tr>
+      <tr><td>MaxEnt + RF + XGBoost with block CV, ensemble, thresholds, masks</td><td><span class="tag ok">feasible</span></td><td>Unchanged <code>model_species()</code>, 2–4 cores. Estimate a few minutes per species on the cropped grid; to be measured.</td></tr>
+      <tr><td>Bootstrap (20 refits × methods)</td><td><span class="tag scale">optional</span></td><td>Off by default; a <code>param_n_boot</code> switch for a small run.</td></tr>
+      <tr><td>Hypervolume / niche-equivalency post-evaluation</td><td><span class="tag scale">optional</span></td><td>Keep the thermal check; skip hypervolume (slow).</td></tr>
+      <tr><td>STAC catalogue, Zonation layers, richness for 12k species</td><td><span class="tag no">out of scope</span></td><td>A small STAC item per output could come later.</td></tr>
+      <tr><td>Truncated niche</td><td><span class="tag scale">choice</span></td><td>The paper fits on each species' global range to avoid niche truncation. Two options: (a) fit on the demo box only (smallest, but truncated), or (b) fit on the project's clip extent lon −41…47, lat 20…89 (from <code>prepare_envdata.R</code>), which holds nearly all NE-Atlantic kelp records: about 9.7 MB per layer, ≈ 0.7 GB for the full layer set. Predictions and habitat maps are then cut to the demo box. I recommend (b); the published COGs give a like-for-like comparison.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="img">
+  <span class="eyebrow">Base image</span>
+  <h2 id="img">One R cell image for both workflows</h2>
+  <p><code>naavre-bases/marine-sdm-cell-build:v1</code>, built FROM the sandbox's <code>naavre-cell-build-r</code> (or the MarcoBolo image, which already has GDAL/NetCDF and tidyverse), the same way MarcoBolo, eDNA and ECVs added theirs:</p>
+  <ul>
+    <li>conda-forge: <code>r-terra r-sf r-arrow r-dplyr r-yaml r-glue r-fs r-cli r-jsonlite r-maxnet r-randomforest r-xgboost r-glmnet r-mgcv r-blockcv r-modeva r-precrec r-ecodist r-spthin r-isotree r-robis r-rgbif r-worrms r-storr r-furrr r-lubridate r-ggplot2 r-patchwork r-ragg r-remotes</code>, and GDAL with COG support.</li>
+    <li>GitHub at pinned commits: <code>iobis/mpaeu_msdm@ee9d973</code>, <code>bio-oracle/biooracler</code>, <code>meeliskull/prg</code>, <code>iobis/obistools</code>.</li>
+    <li>A read-only copy of <code>iobis/mpaeu_sdm@120d80d</code> <code>functions/</code> and <code>sdm_conf.yml</code> in <code>/opt/mpaeu_sdm</code>, so cells call the paper's own <code>model_species()</code> instead of a rewrite.</li>
+    <li>Swap the Python <code>rio-cogeo</code> step for GDAL's COG driver, or install <code>rio-cogeo</code> in the image.</li>
+    <li>Watch the <code>xgboost</code> R API version (2.x vs 1.7) and <code>polars</code> (r-universe only); pin both once a cell runs.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="wfa">
+  <span class="eyebrow">Workflow A</span>
+  <h2 id="wfa">Species SDM: cell breakdown</h2>
+  <p>R cells passing file paths through <code>/tmp/data</code>, like MarcoBolo. Titles use only letters, digits and <code>-</code>.</p>
+<pre class="mermaid">
+flowchart LR
+  A1[sdm-species-list] --> A2[sdm-get-occurrences]
+  A1 --> A3[sdm-get-environment]
+  A2 --> A4[sdm-qc-standardize]
+  A3 --> A4
+  A4 --> A5[sdm-fit-predict]
+  A3 --> A5
+  A5 --> A6[sdm-summary]
+</pre>
+  <div class="tbl"><table>
+    <thead><tr><th>Cell</th><th>Inputs</th><th>Outputs</th><th>conf_ / param_</th><th>Code it reuses</th></tr></thead>
+    <tbody>
+      <tr><td><code>sdm-species-list</code></td><td>—</td><td><code>species_list_path</code> (CSV: AphiaID, name, group, habitat depth)</td><td><code>param_aphia_ids</code>, <code>conf_workdir</code></td><td><code>worrms</code>, <code>mp_get_ecoinfo</code>, <code>get_listbygroup</code></td></tr>
+      <tr><td><code>sdm-get-occurrences</code></td><td><code>species_list_path</code></td><td><code>occ_raw_path</code> (parquet)</td><td><code>param_bbox</code>, <code>param_use_gbif</code>, <code>param_min_year</code></td><td><code>robis::occurrence</code>, <code>rgbif</code></td></tr>
+      <tr><td><code>sdm-get-environment</code></td><td><code>species_list_path</code></td><td><code>env_dir</code> (GeoTIFFs current/terrain/future)</td><td><code>param_bbox</code>, <code>param_scenarios</code>, <code>param_decades</code></td><td><code>obissdm::get_env_data</code> → <code>biooracler</code></td></tr>
+      <tr><td><code>sdm-qc-standardize</code></td><td><code>occ_raw_path</code>, <code>env_dir</code></td><td><code>species_dataset_path</code> (parquet with fit/eval split)</td><td><code>param_barrier_qc</code></td><td><code>obissdm::mp_standardize</code></td></tr>
+      <tr><td><code>sdm-fit-predict</code></td><td><code>species_dataset_path</code>, <code>env_dir</code></td><td><code>results_dir</code> (taxonid=… layout)</td><td><code>param_algorithms</code>, <code>param_cbi_threshold</code> (0.3), <code>param_n_cores</code>, <code>param_n_boot</code> (0)</td><td><code>model_species()</code> / <code>model_species_esm()</code></td></tr>
+      <tr><td><code>sdm-summary</code></td><td><code>results_dir</code></td><td><code>summary_path</code> (metrics CSV + PNG maps)</td><td><code>param_compare_published</code></td><td>new, small</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Validation: the same notebook run directly in the cell image must give the same files as the Argo run (<code>set.seed(2023)</code>, as in the pipeline). As an extra check, <code>sdm-summary</code> can report the correlation of our ensemble with OBIS's published one in the box.</p>
+</section>
+
+<section aria-labelledby="wfb">
+  <span class="eyebrow">Workflow B</span>
+  <h2 id="wfb">Biogenic habitat: cell breakdown</h2>
+<pre class="mermaid">
+flowchart LR
+  B1[habitat-species] --> B2[habitat-fetch-sdms]
+  B2 --> B3[habitat-threshold-mask]
+  B3 --> B4[habitat-stack]
+  B4 --> B5[habitat-report]
+</pre>
+  <div class="tbl"><table>
+    <thead><tr><th>Cell</th><th>Inputs</th><th>Outputs</th><th>conf_ / param_</th><th>Code it reuses</th></tr></thead>
+    <tbody>
+      <tr><td><code>habitat-species</code></td><td>—</td><td><code>habitat_list_path</code></td><td><code>param_habitat</code> (kelp, seagrass, …), <code>conf_biogenic_groups</code></td><td>list from <code>post_habitat.R</code></td></tr>
+      <tr><td><code>habitat-fetch-sdms</code></td><td><code>habitat_list_path</code></td><td><code>sdm_dir</code> (predictions, masks, thresholds per species)</td><td><code>param_source</code> (<code>obis-s3</code> or <code>workflow-a</code>), <code>param_bbox</code>, <code>param_scenarios</code></td><td>window reads over <code>/vsicurl/</code>, or A's <code>results_dir</code> on the PVC</td></tr>
+      <tr><td><code>habitat-threshold-mask</code></td><td><code>sdm_dir</code></td><td><code>preproc_dir</code></td><td><code>param_threshold</code> (p10, mss), <code>param_mask_type</code> (std, const)</td><td><code>prepare_layers()</code> from <code>post_div_functions.R</code></td></tr>
+      <tr><td><code>habitat-stack</code></td><td><code>preproc_dir</code></td><td><code>habitat_dir</code> (continuous + binary COGs per scenario)</td><td>—</td><td>stacking loop of <code>post_habitat.R</code></td></tr>
+      <tr><td><code>habitat-report</code></td><td><code>habitat_dir</code></td><td><code>report_path</code> (area table, change maps PNG)</td><td>—</td><td>new, small</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">With <code>param_source = obis-s3</code> the run needs only the published maps: about 0.15–0.23 MB per COG, so ~5 species × 5 scenarios × (prediction + mask) ≈ 10–15 MB. The published kelp habitat COGs give a direct check of our stacking.</p>
+</section>
+
+<section aria-labelledby="cmp">
+  <span class="eyebrow">Trade-off</span>
+  <h2 id="cmp">One combined workflow or two</h2>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>One combined</th><th>Two separate (recommended)</th></tr></thead>
+    <tbody>
+      <tr><td>Shared stages</td><td>One image, one graph.</td><td>Same image; B reads A's <code>results_dir</code> layout, so nothing is duplicated.</td></tr>
+      <tr><td>Run time</td><td>Every habitat rerun refits every species (minutes per species).</td><td>B reruns in seconds over saved SDMs or published maps; A runs only when species or data change.</td></tr>
+      <tr><td>Demo value</td><td>Shows the full chain in one Argo run.</td><td>B gives a fast visual demo; A shows the modelling; a third graph can chain them.</td></tr>
+      <tr><td>Maintainability</td><td>One large graph with many parameters.</td><td>Two small graphs with clear contracts; failures stay local.</td></tr>
+      <tr><td>Matches the paper</td><td>Partly: the paper fits species first and stacks later.</td><td>Yes: species SDMs, then stacked habitats.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="dl">
+  <span class="eyebrow">Before Phase 2</span>
+  <h2 id="dl">Downloads that need your OK</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Data</th><th>Source</th><th>Estimated size</th></tr></thead>
+    <tbody>
+      <tr><td>Kelp occurrences, 5 species, demo box</td><td>OBIS API (<code>api.obis.org</code>)</td><td class="num">≈ 5–10 MB</td></tr>
+      <tr><td>Bio-ORACLE layers, current + 2 SSPs × 2 decades</td><td>Bio-ORACLE ERDDAP (<code>erddap.bio-oracle.org</code>)</td><td class="num">≈ 60 MB demo box, or ≈ 0.7 GB on the fit extent (≈ 1.6 GB with all 5 SSPs)</td></tr>
+      <tr><td>Kelp occurrences on the fit extent (option b)</td><td>OBIS API</td><td class="num">≈ 15–30 MB</td></tr>
+      <tr><td>Realms shapefile, study-area mask, wave fetch (cropped)</td><td><code>s3://obis-maps/sdm/source/</code></td><td class="num">to be measured, expected &lt; 50 MB</td></tr>
+      <tr><td>Published kelp species + habitat COGs (B, validation)</td><td><code>s3://obis-maps/sdm/</code></td><td class="num">≈ 10–15 MB</td></tr>
+      <tr><td>R packages and GitHub sources for the base image</td><td>conda-forge, GitHub</td><td class="num">image ≈ 5–6 GB</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Large data stays git-ignored under <code>Marine-SDM/.work/</code>; only notebooks, graphs, scripts, README and small results go into <code>DEMO-Files</code>.</p>
+</section>
+
+<section aria-labelledby="qs">
+  <span class="eyebrow">Your call</span>
+  <h2 id="qs">Questions for you</h2>
+  <ol class="q">
+    <li>One combined workflow, or two (species SDM + habitat stacking), as recommended?</li>
+    <li>Account and lab: <code>user</code> in <code>test-virtual-lab-1</code>?</li>
+    <li>Demo scope: kelp (5 species) on the NW European shelf with SSP1-2.6 and SSP5-8.5? Alternatives: seagrass in a box that includes the western Mediterranean, or a single species first.</li>
+    <li>Fit extent: the demo box only, or the project's clip extent (closer to the paper, ≈ 0.7 GB of layers)?</li>
+    <li>OBIS only, or OBIS plus GBIF?</li>
+    <li>OK to download the data listed above?</li>
+  </ol>
+</section>
+
+<footer>
+  <p>Sources: Principe S.C., Provoost P., Appeltans W., Assis J., Burrows M.T., Stephenson F., Addamo A.M., Costello M.J. (2026) Sci. Data, doi:10.1038/s41597-026-08549-6, article in press (CC BY 4.0); github.com/iobis/mpaeu_sdm; github.com/iobis/mpaeu_msdm; iobis.github.io/mpaeu_docs; OBIS and WoRMS APIs. Counts and sizes are from live queries on 2026-11-25.</p>
+  <p>Data acknowledgement as requested by the authors: OBIS and GBIF data providers and nodes.</p>
+</footer>
+</div>
+
+<!--claude-mermaid-runtime-begin:3847-->
+<style>.mermaid-diagram{margin-block:4px}.mermaid-diagram svg{display:block;margin:0 auto;max-width:100%;height:auto}</style>
+<script src="/_runtime/mermaid-11.16.1.min.js"></script>
+<script>(function(){
+var CFG={"palettes":{"light":{"surface":"#f4efe4","text":"#42392e","line":"#8a7f6d","border":"#7a6c52","bg":"#fffdf8"},"dark":{"surface":"#262b34","text":"#f2f3f5","line":"#a8adb8","border":"#9aa4b8","bg":"#1f232b"}}};
+if(typeof mermaid==='undefined')return;
+var pres=Array.prototype.slice.call(document.querySelectorAll('pre.mermaid')).filter(function(p){if(p.hasAttribute('data-claude-mermaid-claimed'))return false;p.setAttribute('data-claude-mermaid-claimed','1');return true;});
+if(!pres.length)return;
+var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+var root=document.documentElement;
+function source(el){
+var out='';
+for(var n=el.firstChild;n;n=n.nextSibling){
+if(n.nodeType===3)out+=n.data;
+else if(n.nodeName==='BR')out+='<br>';
+else if(n.nodeType===1)out+=(out.slice(-1)==='<'&&n.textContent[0]==='>'?'<'+n.localName+'>':'')+source(n);
+}
+return out;
+}
+var items=pres.map(function(pre){
+var mount=document.createElement('div');mount.className='mermaid-diagram';
+return {pre:pre,mount:mount,src:source(pre),text:pre.textContent};
+});
+var seq=0;
+var renderGen=0;
+var lastKey='';
+function pageBg(fallback){
+var els=[document.body,document.documentElement];
+for(var i=0;i<els.length;i++){
+var c=els[i]&&getComputedStyle(els[i]).backgroundColor;
+if(c&&c!=='transparent'&&c!=='rgba(0, 0, 0, 0)')return c;
+}
+return fallback;
+}
+function render(){
+var theme=root.getAttribute('data-theme');
+var dark=theme==='dark'||(!!(mq&&mq.matches)&&theme!=='light');
+var pal=dark?CFG.palettes.dark:CFG.palettes.light;
+var bg=pageBg(pal.bg);
+var key=(dark?'d':'l')+'|'+bg;
+if(key===lastKey)return;
+lastKey=key;
+var gen=++renderGen;
+var font=getComputedStyle(document.body).fontFamily||'sans-serif';
+var nat={useMaxWidth:false};
+mermaid.initialize({
+startOnLoad:false,securityLevel:'strict',theme:'base',
+flowchart:nat,sequence:nat,er:nat,state:nat,class:nat,pie:nat,
+gantt:nat,journey:nat,timeline:nat,gitGraph:nat,mindmap:nat,xyChart:nat,
+quadrantChart:nat,sankey:nat,c4:nat,requirement:nat,block:nat,
+packet:nat,kanban:nat,architecture:nat,radar:nat,
+themeVariables:{background:bg,mainBkg:pal.surface,primaryColor:pal.surface,
+primaryTextColor:pal.text,lineColor:pal.line,primaryBorderColor:pal.border,
+nodeBorder:pal.border,clusterBorder:pal.border,edgeLabelBackground:bg,
+clusterBkg:'rgba(127,127,127,0.07)',titleColor:pal.text,
+darkMode:dark,rowOdd:bg,rowEven:'rgba(127,127,127,0.07)',
+attributeBackgroundColorOdd:bg,attributeBackgroundColorEven:'rgba(127,127,127,0.07)',
+fontSize:'16px',fontFamily:font},
+themeCSS:'.node rect, .node circle, .node polygon, .node path, .cluster rect { stroke-width: 2px; }'
+});
+items.forEach(function(it){
+var id='claude-mermaid-'+seq++;
+mermaid.render(id,it.src).catch(function(e){
+if(it.src===it.text)throw e;
+return mermaid.render(id,it.text);
+}).then(function(r){
+if(gen!==renderGen)return;
+var prev=it.pre.previousElementSibling;
+if(prev&&prev.className==='mermaid-diagram'&&prev!==it.mount)return;
+it.mount.innerHTML=r.svg;
+if(!it.mount.parentNode)it.pre.parentNode.insertBefore(it.mount,it.pre);
+it.pre.style.display='none';
+},function(){
+var scratch=document.getElementById(id);
+if(scratch)scratch.parentNode.removeChild(scratch);
+scratch=document.getElementById('d'+id);
+if(scratch)scratch.parentNode.removeChild(scratch);
+if(gen!==renderGen)return;
+if(it.mount.parentNode)it.mount.parentNode.removeChild(it.mount);
+it.pre.style.display='';
+});
+});
+}
+render();
+if(mq&&mq.addEventListener)mq.addEventListener('change',render);
+if(typeof MutationObserver!=='undefined')new MutationObserver(render).observe(root,{attributes:true,attributeFilter:['data-theme']});
+})();</script>
+<!--claude-mermaid-runtime-end-->
+
+</body></html>

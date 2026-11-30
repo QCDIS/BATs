@@ -1,0 +1,232 @@
+1 
+OSPAR Commission OSPAR Agreement 2008-06 
+OS
+PAR List of Threatened and/or Declining Species and Habitats 
+(OSPAR Agreement 2008-06)1 2 
+Introduction 
+1. The OSPAR Biological Diversity and Ecosystems S trategy sets out that the OSPAR Commission will
+assess which species and habitats need to be protected. This work is to guide the setting of priorities by the
+OSPAR Commission for i ts activities in i mplementing Annex V to the Convention ("On the Protection and
+Conservation of the Ecosystems and Biological Diversity of the Maritime Area").
+2. This OSPAR List of Threatened and/or Declining Species and Habitats has been developed to fulfil this
+commitment. It i s based upon nominations by Contracting Parties and observers to the Commission of
+species and habitats that they consider to be priorities for protection. The evidence in support of those
+nominations has been collectively examined by the OSPAR Commission and i ts subordinate bodies on the
+basis of the relevant Texel/Faial criteria for the identification of species in need of protection (Reference
+number 2019-03). The data used has been reviewed by the International Council  for the Exploration of the
+Sea (ICES), in order to give assurance that its quality is suitable for the purpose for which it has been used 3.
+The information used has been compiled into a justification report, which is being published separately (Case
+reports
+ for the OSPAR List of Threatened and/or Declining S pecies and Habitats (OSPAR publication
+2008/358).
+3. The
+ purpose of the l ist is to guide the OSPAR Commission in setting priorities for its further work on
+the conservation and protection of marine biodiversity. The inclusion of a species or of a type of habitat on
+this list has no other significance.
+4. Fish species affected by fishing in this list are marked with an asterisk (*). These species are subject to
+management by an international or national fisheries authority or body. The OSPAR Commission has no
+competence to adopt programmes or measures on questions relating to the management of fisheries.
+Where the OSPAR Commission considers that action is desirable in relation to such a question,  it is to
+draw that question to the attention of the authority or i nternational body competent for that question.
+The inclusion of species affected by fishing in this list must be read in this context.
+5. In order to avoid duplication of work, other international agreements (in particular, EC Directives
+(including the Council Directive 92/43/EEC on the conservation of natural habitats and wild flora and fauna
+and
+ the Council Directive 79/409/EEC on the conservation of birds) and measures under the Berne
+Convention, the Bonn Convention (including its regional agreements) and the Ramsar Convention, amongst
+1
+2
+3
+Replaces agreement 2004-6. See OSPAR 08/24/1, §7.12. Amended in 2021 to include Haploops habitat and Kelp 
+forest habitat as new features; to update Black-legged kittiwake, Ostrea edulis, Ocean quahog and Sturgeon as  
+considered threatened in Region III; to  change the name of Lesser black -backed gull (Larus fuscus fuscus) to 
+Lesser black-backed gull (Larus fuscus fuscus) Fuscus sub-species and Little shearwater (Puffinus assimilis baroli) 
+to Macaronesian shearwater (Puffinus baroli)  
+Corrections made by OSPAR 2014 to t he naming of Gadus morhua stocks to align with the standard naming of 
+the ICES cod divisions. 
+The assessments of that data by the OSPAR Commission and by ICES differ in respect of Polysticta stelleri, Puffinus 
+assimilis baroli, Thunnus thynnus  and Oceanic ridges with hydrothermal vents/fields. The justification for the 
+OSPAR assessment of these species and habitats is set out in the justification report. 
+
+2 
+OSPAR Commission OSPAR Agreement 2008-06 
+other relevant instruments) should also be taken into account by Contracting Parties to the extent that they 
+are bound by them or committed to them. 
+6. The OSPAR Biodiversity and Ecosystems Strategy makes clear that it may be necessary to consider
+separate populations of species for the purposes of the strategy on the same basis as whole species. This list
+therefore specifies certain populations of species where separate treatment is justified, because the different 
+populations are subject to differing pressures. Where this is done, there is no implication that o ther
+populations of the same species may be threatened and/or declining.
+7. The OSPAR Commission wishes to consider any information that could improve the basis for the
+judgements that have been made in drawing up this list.
+8. This OSPAR List of Threate ned and/or Declining Species and Habitats will be subject to further
+development. Species and habitats will be added to or removed from the list, in the light of changes to their
+conservation status and to the threats they face and in the light of the latest scientific assessments, according 
+to the Texel/Faial criteria.
+9. The footnotes form an integral part of the list.
+3 
+OSPAR Commission OSPAR Agreement 2008-06 
+PART I : SPECIES 
+SCIENTIFIC NAME 
+Common name OSPAR Regions4 
+where the species 
+occurs 
+OSPAR Regions where 
+the species is under 
+threat and/or in decline 
+English French 
+INVERTEBRATES 
+Arctica islandica O cean quahog Cyprine d'Islande 
+(Praire d’Islande) 
+(Clam d’Islande) 
+I, II, III, IV II, III5 
+Megabalanus azoricus Azorean barnacle Balane des Azores V All where it occurs 
+Nucella lapillus Dog whelk Pourpre petite pierre All II, III, IV 
+Ostrea edulis Flat oyster Huître plate I, II, III, IV II, III5 
+Patella ulyssiponensis aspera Azorean limpet Patelle des Azores V All where it occurs 
+BIRDS 
+Larus fuscus fuscus , Fuscus sub -
+species 
+Lesser black-backed 
+gull Fuscus sub-
+species 
+Goéland brun I All where it occurs 
+Pagophila eburnea Ivory gull Mouette blanche I All where it occurs 
+Polysticta stelleri Steller's eider Eider de Steller I All where it occurs 
+Puffinus baroli 
+Macaronesian 
+shearwater 
+Puffin de 
+Macaronésie 
+V All where it occurs 
+Puffinus mauretanicus  Balearic shearwater Puffin des Baléares II, III, IV, V All where it occurs 
+Rissa tridactyla Black-legged kittiwake Mouette tridactyle I, II, III, IV, V I, II, III5 
+Sterna dougallii Roseate tern Sterne de dougall II, III, IV, V All where it occurs 
+Uria aalge  – Iberian population 
+(synonyms: Uria aalge albionis, 
+Uria aalge ibericus) 
+Iberian guillemot Guillemot de Troïl IV All where it occurs 
+Uria lomvia Thick-billed murre Guillemot de Brünich I All where it occurs 
+FISH 
+*Acipenser sturio Sturgeon Esturgeon d’Europe II, III5, IV All where it occurs 
+*Alosa alosa
+Allis shad Alose vraie ou 
+Grande Alose II, III, IV All where it occurs 
+*Anguilla anguilla European eel Anguille européenne I, II, III, IV All where it occurs 
+*Centroscymnus coelolepis Portuguese dogfish Pailona commun All All where it occurs 
+*Centrophorus granulosus Gulper shark Squale-chagrin 
+commun 
+IV, V All where it occurs 
+*Centrophorus squamosus Leafscale gulper shark Petit squale All All where it occurs 
+*Cetorhinus maximus Basking shark Requin pèlerin All All where it occurs 
+4 The OSPAR Regions as defined in OSPAR Joint Assessment and Monitoring Programme (JAMP) Agreement 2014- 02 
+Annex 2 are: 
+I - Arctic Waters; 
+II -  Greater North Sea; 
+III - Celtic Seas; 
+IV - Bay of Biscay and Iberian coasts; 
+V - Wider Atlantic. 
+5  The part of Region III eastwards of 5° West of the OSPAR maritime area 
+4 
+OSPAR Commission  OSPAR Agreement 2008-06 
+Coregonus lavaretus oxyrinchus 
+(Linnæus, 1758) 
+Houting Corégone oxyringue II All where it occurs 
+*Dipturus batis  (synonym: Raja 
+batis)  
+Common Skate Pocheteau gris All All where it occurs 
+*Raja montagui  (synonym: 
+Dipturus montagui) 
+Spotted Ray Raie douce II, III, IV, V All where it occurs 
+*Gadus morhua– populations in 
+the OSPAR regions II and III6 
+Cod Cabillaud (morue) All II, III 
+Hippocampus guttulatus  
+(synonym: Hippocampus 
+ramulosus) 
+Long-snouted 
+seahorse 
+Cheval de 
+mer(hippocampe) à 
+long bec 
+II, III, IV, V All where it occurs 
+Hippocampus hippocampus  Short-snouted 
+seahorse 
+Cheval de mer 
+(hippocampe) à 
+museau court 
+II, III, IV, V All where it occurs 
+*Hoplostethus atlanticus  Orange roughy Hoplostète orange I, V All where it occurs 
+*Lamna nasus  Porbeagle Requin taupe All All where it occurs 
+Petromyzon marinus  Sea lamprey Lamproie marine I, II, III, IV All where it occurs 
+*Raja clavata  Thornback skate / ray Raie bouclée I, II, III, IV, V II 
+*Rostroraja alba  White skate Raie à bec pointu II, III, IV All where it occurs 
+*Salmo salar Salmon Saumon de 
+l’Atlantique 
+I, II, III, IV All where it occurs7 
+*Squalus acanthias  [Northeast Atlantic] 
+spurdog 
+Aiguillat commun All All where it occurs 
+*Squatina squatina  Angel shark Ange de mer II, III, IV All where it occurs 
+*Thunnus thynnus  Bluefin tuna Thon rouge V All where it occurs8 
+REPTILES      
+Caretta caretta  Loggerhead turtle Tortue caouanne IV, V All where it occurs 
+Dermochelys coriacea  Leatherback turtle Tortue luth All All where it occurs 
+MAMMALS        
+Balaena mysticetus  
+Bowhead whale Baleine franche 
+boréale 
+I All where it occurs 
+Balaenoptera musculus  Blue whale Baleine bleue All All where it occurs 
+Eubalaena glacialis  Northern right 
+whale 
+Baleine franche 
+noire 
+All All where it occurs 
+Phocoena phocoena  Harbour porpoise Marsouin commun All II, III 
+ 
+ 
+6 That is, the populations/stocks referred to in ICES advice as the North Sea, Eastern Channel and Skagerrak cod stock; 
+Kattegat cod stock; Cod west of Scotland; Cod in the Irish Sea; Cod in the Celtic Sea. (The naming of the stocks was 
+corrected by OSPAR 2014 to align with ICES cod divisions). 
+7 In accordance with the comments of ICES in its review, the varying states of the numerous different stocks hav e to 
+be taken into account. 
+8 The main threat is the high rate of catch of juvenile fish of the species (SCRS Report, page 59).  
+5 
+OSPAR Commission  OSPAR Agreement 2008-06 
+PART II - HABITATS 
+ 
+DESCRIPTION OSPAR Regions where the 
+habitat occurs 
+OSPAR Regions where such habitats 
+are under threat and/or in decline 
+HABITATS     
+Carbonate mounds I, V V9 
+Coral Gardens I, II, III, IV, V All where they occur 
+Cymodocea meadows IV All where they occur 
+Deep-sea sponge aggregations I, III, IV, V All where they occur 
+Haploops habitat II, IV II 
+Intertidal Mytilus edulis beds on mixed and 
+sandy sediments 
+II, III All where they occur 
+Intertidal mudflats I, II, III, IV All where they occur 
+Kelp forests10 All II, III, IV 
+Littoral chalk communities II All where they occur 
+Lophelia pertusa reefs All All where they occur 
+Maerl beds All III 
+Modiolus modiolus beds All All where they occur 
+Oceanic ridges with hydrothermal vents/fields I, V V 
+Ostrea edulis beds II, III, IV All where they occur 
+Sabellaria spinulosa reefs All II, III 
+Seamounts I, IV, V All where they occur 
+Sea-pen and burrowing megafauna 
+communities 
+I, II, III, IV II, III 
+Zostera beds I, II, III, IV All where they occur 
+ 
+ 
+ 
+ 
+ 
+9 To be confirmed in the light of further survey work being undertaken by Ireland  
+10  Defined by specific species of kelp in decline in specific Regions as identified in the case report  

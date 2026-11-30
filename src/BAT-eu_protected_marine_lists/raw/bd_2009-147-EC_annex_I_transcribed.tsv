@@ -1,0 +1,200 @@
+# Birds Directive 2009/147/EC, Annex I (complete list, all taxa as printed, grouped by family).
+# Source: EUR-Lex consolidated text CELEX 02009L0147-20190626 (latest consolidation).
+#   https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02009L0147-20190626
+# Transcribed 2026-11-30 from the page text read in a browser (EUR-Lex blocks scripted downloads).
+# Marine dependence is decided per taxon with the WoRMS isMarine/isBrackish flags of the accepted name.
+# Columns: family<TAB>entry_as_printed
+family	entry
+Gaviidae	Gavia stellata
+Gaviidae	Gavia arctica
+Gaviidae	Gavia immer
+Podicipedidae	Podiceps auritus
+Procellariidae	Pterodroma madeira
+Procellariidae	Pterodroma feae
+Procellariidae	Bulweria bulwerii
+Procellariidae	Calonectris diomedea
+Procellariidae	Puffinus puffinus mauretanicus (Puffinus mauretanicus)
+Procellariidae	Puffinus yelkouan
+Procellariidae	Puffinus assimilis
+Hydrobatidae	Pelagodroma marina
+Hydrobatidae	Hydrobates pelagicus
+Hydrobatidae	Oceanodroma leucorhoa
+Hydrobatidae	Oceanodroma castro
+Pelecanidae	Pelecanus onocrotalus
+Pelecanidae	Pelecanus crispus
+Phalacrocoracidae	Phalacrocorax aristotelis desmarestii
+Phalacrocoracidae	Phalacrocorax pygmeus
+Ardeidae	Botaurus stellaris
+Ardeidae	Ixobrychus minutus
+Ardeidae	Nycticorax nycticorax
+Ardeidae	Ardeola ralloides
+Ardeidae	Egretta garzetta
+Ardeidae	Egretta alba (Ardea alba)
+Ardeidae	Ardea purpurea
+Ciconiidae	Ciconia nigra
+Ciconiidae	Ciconia ciconia
+Threskiornithidae	Plegadis falcinellus
+Threskiornithidae	Platalea leucorodia
+Phoenicopteridae	Phoenicopterus ruber
+Anatidae	Cygnus bewickii (Cygnus columbianus bewickii)
+Anatidae	Cygnus cygnus
+Anatidae	Anser albifrons flavirostris
+Anatidae	Anser erythropus
+Anatidae	Branta leucopsis
+Anatidae	Branta ruficollis
+Anatidae	Tadorna ferruginea
+Anatidae	Marmaronetta angustirostris
+Anatidae	Aythya nyroca
+Anatidae	Polysticta stelleri
+Anatidae	Mergus albellus (Mergellus albellus)
+Anatidae	Oxyura leucocephala
+Pandionidae	Pandion haliaetus
+Accipitridae	Pernis apivorus
+Accipitridae	Elanus caeruleus
+Accipitridae	Milvus migrans
+Accipitridae	Milvus milvus
+Accipitridae	Haliaeetus albicilla
+Accipitridae	Gypaetus barbatus
+Accipitridae	Neophron percnopterus
+Accipitridae	Gyps fulvus
+Accipitridae	Aegypius monachus
+Accipitridae	Circaetus gallicus
+Accipitridae	Circus aeruginosus
+Accipitridae	Circus cyaneus
+Accipitridae	Circus macrourus
+Accipitridae	Circus pygargus
+Accipitridae	Accipiter gentilis arrigonii
+Accipitridae	Accipiter nisus granti
+Accipitridae	Accipiter brevipes
+Accipitridae	Buteo rufinus
+Accipitridae	Aquila pomarina
+Accipitridae	Aquila clanga
+Accipitridae	Aquila heliaca
+Accipitridae	Aquila adalberti
+Accipitridae	Aquila chrysaetos
+Accipitridae	Hieraaetus pennatus
+Accipitridae	Hieraaetus fasciatus
+Falconidae	Falco naumanni
+Falconidae	Falco vespertinus
+Falconidae	Falco columbarius
+Falconidae	Falco eleonorae
+Falconidae	Falco biarmicus
+Falconidae	Falco cherrug
+Falconidae	Falco rusticolus
+Falconidae	Falco peregrinus
+Tetraonidae	Bonasa bonasia
+Tetraonidae	Lagopus mutus pyrenaicus
+Tetraonidae	Lagopus mutus helveticus
+Tetraonidae	Tetrao tetrix tetrix
+Tetraonidae	Tetrao urogallus
+Phasianidae	Alectoris graeca
+Phasianidae	Alectoris barbara
+Phasianidae	Perdix perdix italica
+Phasianidae	Perdix perdix hispaniensis
+Turnicidae	Turnix sylvatica
+Gruidae	Grus grus
+Rallidae	Porzana porzana
+Rallidae	Porzana parva
+Rallidae	Porzana pusilla
+Rallidae	Crex crex
+Rallidae	Porphyrio porphyrio
+Rallidae	Fulica cristata
+Otididae	Tetrax tetrax
+Otididae	Chlamydotis undulata
+Otididae	Otis tarda
+Recurvirostridae	Himantopus himantopus
+Recurvirostridae	Recurvirostra avosetta
+Burhinidae	Burhinus oedicnemus
+Glareolidae	Cursorius cursor
+Glareolidae	Glareola pratincola
+Charadriidae	Charadrius alexandrinus
+Charadriidae	Charadrius morinellus (Eudromias morinellus)
+Charadriidae	Pluvialis apricaria
+Charadriidae	Hoplopterus spinosus
+Scolopacidae	Calidris alpina schinzii
+Scolopacidae	Philomachus pugnax
+Scolopacidae	Gallinago media
+Scolopacidae	Limosa lapponica
+Scolopacidae	Numenius tenuirostris
+Scolopacidae	Tringa glareola
+Scolopacidae	Xenus cinereus (Tringa cinerea)
+Scolopacidae	Phalaropus lobatus
+Laridae	Larus melanocephalus
+Laridae	Larus genei
+Laridae	Larus audouinii
+Laridae	Larus minutus
+Sternidae	Gelochelidon nilotica (Sterna nilotica)
+Sternidae	Sterna caspia
+Sternidae	Sterna sandvicensis
+Sternidae	Sterna dougallii
+Sternidae	Sterna hirundo
+Sternidae	Sterna paradisaea
+Sternidae	Sterna albifrons
+Sternidae	Chlidonias hybridus
+Sternidae	Chlidonias niger
+Alcidae	Uria aalge ibericus
+Pteroclididae	Pterocles orientalis
+Pteroclididae	Pterocles alchata
+Columbidae	Columba palumbus azorica
+Columbidae	Columba trocaz
+Columbidae	Columba bollii
+Columbidae	Columba junoniae
+Strigidae	Bubo bubo
+Strigidae	Nyctea scandiaca
+Strigidae	Surnia ulula
+Strigidae	Glaucidium passerinum
+Strigidae	Strix nebulosa
+Strigidae	Strix uralensis
+Strigidae	Asio flammeus
+Strigidae	Aegolius funereus
+Caprimulgidae	Caprimulgus europaeus
+Apodidae	Apus caffer
+Alcedinidae	Alcedo atthis
+Coraciidae	Coracias garrulus
+Picidae	Picus canus
+Picidae	Dryocopus martius
+Picidae	Dendrocopos major canariensis
+Picidae	Dendrocopos major thanneri
+Picidae	Dendrocopos syriacus
+Picidae	Dendrocopos medius
+Picidae	Dendrocopos leucotos
+Picidae	Picoides tridactylus
+Alaudidae	Chersophilus duponti
+Alaudidae	Melanocorypha calandra
+Alaudidae	Calandrella brachydactyla
+Alaudidae	Galerida theklae
+Alaudidae	Lullula arborea
+Motacillidae	Anthus campestris
+Troglodytidae	Troglodytes troglodytes fridariensis
+Muscicapidae (Turdinae)	Luscinia svecica
+Muscicapidae (Turdinae)	Saxicola dacotiae
+Muscicapidae (Turdinae)	Oenanthe leucura
+Muscicapidae (Turdinae)	Oenanthe cypriaca
+Muscicapidae (Turdinae)	Oenanthe pleschanka
+Muscicapidae (Sylviinae)	Acrocephalus melanopogon
+Muscicapidae (Sylviinae)	Acrocephalus paludicola
+Muscicapidae (Sylviinae)	Hippolais olivetorum
+Muscicapidae (Sylviinae)	Sylvia sarda
+Muscicapidae (Sylviinae)	Sylvia undata
+Muscicapidae (Sylviinae)	Sylvia melanothorax
+Muscicapidae (Sylviinae)	Sylvia rueppelli
+Muscicapidae (Sylviinae)	Sylvia nisoria
+Muscicapidae (Muscicapinae)	Ficedula parva
+Muscicapidae (Muscicapinae)	Ficedula semitorquata
+Muscicapidae (Muscicapinae)	Ficedula albicollis
+Paridae	Parus ater cypriotes
+Sittidae	Sitta krueperi
+Sittidae	Sitta whiteheadi
+Certhiidae	Certhia brachydactyla dorotheae
+Laniidae	Lanius collurio
+Laniidae	Lanius minor
+Laniidae	Lanius nubicus
+Corvidae	Pyrrhocorax pyrrhocorax
+Fringillidae (Fringillinae)	Fringilla coelebs ombriosa
+Fringillidae (Fringillinae)	Fringilla teydea
+Fringillidae (Carduelinae)	Loxia scotica
+Fringillidae (Carduelinae)	Bucanetes githagineus
+Fringillidae (Carduelinae)	Pyrrhula murina (Pyrrhula pyrrhula murina)
+Emberizidae (Emberizinae)	Emberiza cineracea
+Emberizidae (Emberizinae)	Emberiza hortulana
+Emberizidae (Emberizinae)	Emberiza caesia

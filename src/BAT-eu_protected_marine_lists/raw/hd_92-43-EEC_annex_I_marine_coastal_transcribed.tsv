@@ -1,0 +1,23 @@
+# Habitats Directive 92/43/EEC, Annex I: marine and coastal habitat types (section 1.1 Open sea and tidal areas,
+# section 1.2 Sea cliffs and shingle or stony beaches) and 8330 (section 8.3 Other rocky habitats).
+# Source: EUR-Lex consolidated text CELEX 01992L0043-20250714 (Annex I unchanged since 2013-07-01).
+#   https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:01992L0043-20250714
+# Transcribed 2026-11-30 from the page text read in a browser. '*' = priority habitat type, as printed.
+# Section 1.3-1.6 coastal types (salt marshes, salt steppes, Baltic archipelago types 16xx) are out of scope
+# except where HELCOM lists them (see HELCOM rows in the habitat CSV).
+# Columns: code<TAB>name_as_printed<TAB>section
+code	name	section
+1110	Sandbanks which are slightly covered by sea water all the time	11 Open sea and tidal areas
+1120	* Posidonia beds (Posidonion oceanicae)	11 Open sea and tidal areas
+1130	Estuaries	11 Open sea and tidal areas
+1140	Mudflats and sandflats not covered by seawater at low tide	11 Open sea and tidal areas
+1150	* Coastal lagoons	11 Open sea and tidal areas
+1160	Large shallow inlets and bays	11 Open sea and tidal areas
+1170	Reefs	11 Open sea and tidal areas
+1180	Submarine structures made by leaking gases	11 Open sea and tidal areas
+1210	Annual vegetation of drift lines	12 Sea cliffs and shingle or stony beaches
+1220	Perennial vegetation of stony banks	12 Sea cliffs and shingle or stony beaches
+1230	Vegetated sea cliffs of the Atlantic and Baltic Coasts	12 Sea cliffs and shingle or stony beaches
+1240	Vegetated sea cliffs of the Mediterranean coasts with endemic Limonium spp.	12 Sea cliffs and shingle or stony beaches
+1250	Vegetated sea cliffs with endemic flora of the Macaronesian coasts	12 Sea cliffs and shingle or stony beaches
+8330	Submerged or partially submerged sea caves	83 Other rocky habitats

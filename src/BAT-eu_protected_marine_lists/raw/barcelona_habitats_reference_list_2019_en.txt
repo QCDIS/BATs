@@ -1,0 +1,696 @@
+ Updated Classiﬁcation of
+ Benthic Marine Habitat Types
+for the Mediterranean Region
+ TUNISIA - 2019
+
+Legal notice: The designations employed and the presentation of the material in this document do not 
+imply the expression of any opinion whatsoever on the part of the Specially Protected Areas Regional 
+Activity Centre (SPA/RAC) and UN Environment/Mediterranean Action Plan (MAP) and those of the 
+Lebanese Ministry of Environment concerning the legal status of any State, Territory, city or area, or of 
+its authorities, or concerning the delimitation of their frontiers or boundaries.
+This publication was produced with the ﬁ nancial support of the European Union in the framework of the 
+MedMPA Network Project. Its contents are the sole responsibility of SPA/RAC and do not necessarily 
+reﬂ ect the views of the European Union.
+Copyright : All property rights of texts and content of different types of this publication belong to 
+SPA/RAC. Reproduction of these texts and contents, in whole or in part, and in any form, is prohibited 
+without prior written permission from SPA/RAC, except for educational and other non-commercial 
+purposes, provided that the source is fully acknowledged.
+© 2019 - United Nations Environment Programme
+                 Mediterranean Action Plan
+                 Specially Protected Areas Regional Activity Centre (SPA/RAC) 
+                 Boulevard du Leader Yasser Arafat 
+                 B.P . 337 
+                 1080 Tunis Cedex - Tunisia.
+                 car-asp@spa-rac.org 
+  
+For bibliographic purposes, this document may be cited as:
+SPA/RAC–UN Environment/MAP , 2019: Updated Classiﬁ cation of Benthic Marine Habitat Types for the 
+Mediterranean Region
+Layout : 
+A
+tef OUERGHI
+Cover photos credit: 
+© SPA/RAC, University of Seville, University of Alicante, Trainito E. 
+         
+For more information:
+www.spa-rac.org
+Decision IG.24/7 
+Strategies and Action Plans under the Protocol concerning Specially Protected  Areas and 
+Biological Diversity in the Mediterranean, including the SAP BIO, the Strategy on Monk Seal, 
+and the Action Plans concerning Marine Turtles, Cartilaginous  Fishes and Marine Vegetation; 
+Classification of Benthic Marine Habitat Types for the Mediterranean Region, and Reference 
+List of Marine and Coastal Habitat Types in the Mediterranean 
+T
+he Contracting Parties to the Convention for the Protection of the Marine Environment and the 
+Coastal Region of the Mediterranean and its Protocols at their 21st Meeting, 
+Recalling th e outcome document of the United Nations Conference on Sustainable 
+Development, entitled “The fut ure we want”, endorsed by the General Assembly in its resolution 
+66/288 of 27 July 2012, in particular those paragraphs relevant to biodiversity,  
+Recalling also General Assembly resolution 70/1 of 25 September 2015, entitled 
+“Transforming our world: the 2030 Agenda for Sustainable Development”, and acknowledging the 
+importance of conservation, the sustainable use and management of biodiversity in achieving the 
+Sustainable Development Goals,  
+Recalling further the United Nations Environment Assembly resolutions UNEP/EA.4/Res.10 
+of 15 March 2019, entitled “Innovation on biodiversity and land degradation”,  
+Bearing in mind the international community’s commitment expressed in the Ministerial 
+Declaration of the United Nations Environment Assembly at its fourth session to implement 
+sustainable ecosystems restoration, conservation and landscape management measures to combat 
+biodiversity loss, as well as to dev elop an ambitious and r ealistic post-2020 global biodiversity 
+framework,  
+Noting with appreciation the comprehensive and preparatory process for the development of 
+an ambitious and transformational post-2020 global biodiversity framework, 
+Having regard to the Protocol concerning Specially Protected Areas and Biological 
+Diversity in the Mediterranean, in particular Articles 11 and 12 thereof, addressing national and 
+cooperative measures for the protection and conservation of species, 
+Recalling the Strategic Action Programme for the Conservation of Biological Diversity in the 
+Mediterranean Region (SAP BIO), adopted by the Contracting Parties at their 13th Meeting (COP 13) 
+(Catania, Italy, 11-14 November 2003), 
+Recalling also the Catania Declaration, adopted by the Contracting Parties at their 13th 
+Meeting (COP 13), by which the Contracting Parties agreed, inter alia, that the Strategic Action 
+Programme for the Conservation of Biological Diversity in the Mediterranean Region (SAP BIO) 
+constitutes a major contribution to the sustainable development in the Mediterranean and should be 
+implemented, as appropriate, and followed up effectively with adequate support and resources, 
+Recalling further Decision IG.22/7, adopted by the Contracting Parties at their 19th Meeting 
+(COP 19) (Athens, Greece, 9-12 February 2016), on the Integrated Monitoring and Assessment 
+Programme of the Mediterranean Sea and Coast and Related Assessment Criteria, 
+Rec
+alling Decision IG.23/8, adopted by the Contracting Parties at their 20th Meeting (COP 20) 
+(Tirana, Albania, 17-20 December 2017), on Updated Action Plan for the Conservation of Marine and 
+Coastal Bird Species listed in annex II to the Protocol concerning Specially Protected Areas and 
+Biological Diversity in the Mediterranean and Updated Reference List of Marine and Coastal Habitat 
+Types in the Mediterranean, which requested the Specially Protected Areas Regional Activity Centre 
+to finalize, in consultation with Focal Points, the classification of benthic marine habitat types for the 
+Mediterranean region and the Reference List of Marine and Coastal Habitat Types in the 
+
+Medi
+terranean, with a view of submitting them to the Contracting Parties at their 21st Meeting (Naples, 
+Italy, 2-5 December 2019), 
+Recalling also the mandate of SPA/RAC within the MAP-Barcelona Convention System and 
+its relevance to the implementation of this Decision, 
+Noting with appreciation the efforts so far undertaken by the Contracting Parties and relevant 
+organisations to the implementation of the Strategic Action Programme for the Conservation of 
+Biological Diversity in the Mediterranean Region (SAP BIO), stressing the need to continue to 
+concentrate efforts and resources to ensure an effective implementation of the SAP BIO, 
+Bearing in mind the developments in the Mediterranean Action Plan-Barcelona Convention 
+work since the adoption of the Conservation of Biological Diversity in the Mediterranean Region 
+(SAP BIO), as well as ongoing biodiversity-driven global processes, such as the Post-2020 Global 
+Biodiversity Framework,  
+Taking into account the results of the assessment of the implementation of the Regional 
+Strategy for the Conservation of Monk Seal in the Mediterranean, the Action Plan for the 
+Conservation of Mediterranean Marine Turtles, the Action Plan for the Conservation of 
+Cartilaginous Fishes (Chondrichthyans) in the Mediterranean Sea and the Action Plan for the 
+Conservation of Marine Vegetation in the Mediterranean Sea, 
+Committed to further streamlining the Mediterranean Action Plan Ecological Objectives and 
+associated Good Environmental Status and Targets, as well as the Integrated Monitoring and 
+Assessment Programme of the Mediterranean Sea and Coast and Related Assessment Criteria into 
+the Regional Action Plans for the conservation of endangered and threatened species and key 
+habitats adopted within the framework of the Protocol concerning Specially Protected Areas and 
+Biological Diversity in the Mediterranean, 
+Having considered the outcomes of the 14th Meeting of Specially Protected Areas and 
+Biological Diversity Thematic Focal Points (Portoroz, Slovenia, 18-21 June 2019) 1,  
+1. Re
+quest the Secretariat  to prepare in 2020-2021 the “Post-2020 Strategic Action
+Programme for the Conservation of Biodiversity and Sustainable Management of Natural Resources in 
+the Mediterranean Region” (Post-2020 SAP BIO), aligned with the Sustainable Development Goals, 
+harmonised with the CBD Post-2020 Global Biodiversity Framework through the optic of the 
+Mediterranean context, and following the recommendations and roadmap proposed in the evaluation 
+document2, as set out in the Annex I to the present Decision, and submit it for consideration by the 
+Contracting Parties at their 22nd Meeting (COP 22); 
+2. Invite the relevant organisations, in particular the members of the SAP BIO Advisory
+Committee, to contribute in developing the new Post-2020 SAP BIO; 
+3. Adopt the Updated Strategy for the Conservation of Monk Seal in the Mediterranean,
+the Updated Action Plan for the Conservation of Mediterranean Marine Turtles, the Updated Action 
+Plan for the Conservation of Cartilaginous Fishes (Chondrichthyans) in the Mediterranean Sea and the 
+Updated Action Plan for the Conservation of Marine Vegetation in the Mediterranean Sea, as set out 
+in Annexes II, III, IV and V to the present Decision;  
+4. Request the Contracting Parties to take the necessary measures for the implementation
+of the updated Strategy and Action Plans and to report on their implementation in a timely manner, 
+using the online Barcelona Convention reporting system; 
+1 See UNEP/MED WG.468/Inf.7 (“Reports of the MAP Components’ Focal Points Meetings (April -June 2019)”: Report of the Fourteenth 
+Meeting of SPA/BD Thematic Focal Points (UNEP/MED WG.461/28))
+2 See UNEP/MED WG.468/Inf.11, (“Evaluation of the implementation of the Strategic Action Programme for the Conservation of Biological 
+Diversity in the Mediterranean Region (SAP BIO) and orientations for the elaboration of a post-2020 SAP BIO, as reviewed by the Fourteenth 
+Meeting of SPA/BD Thematic Focal Points”) 
+
+5. Al
+so request the Secretariat, to continue to provide technical support and capacity
+building for the full and effective implementation of the updated Strategy and Action Plans; 
+6. Further request the Secretariat to update the Action Plan for the conservation of
+cetaceans in the Mediterranean Sea and the Action Plan for the conservation of habitats and species 
+associated with seamounts, underwater caves and canyons, aphotic hard beds and chemo-synthetic 
+phenomena in the Mediterranean Sea and submit them for adoption by the Contracting Parties at their 
+22nd Meeting (COP 22); 
+7. Adopt the Updated Classification of benthic marine habitat types for the
+Mediterranean region and the Updated Reference List of Marine Habitat Types for the Selection of 
+Sites to be included in National Inventories of Natural Sites of Conservation Interest in the 
+Mediterranean, as set out in annexes VI and VII to the present Decision; 
+8. Encourage the Contracting Parties to use the Reference List of Marine Habitat Types
+for the Selection of Sites to be included in National Inventories of Natural Sites of Conservation 
+Interest in the Mediterranean, where necessary, as a basis for identifying reference habitats to be 
+monitored at the national level under the Integrated Monitoring and Assessment Programme of the 
+Mediterranean Sea and Coast and Related Assessment Criteria. 
+
+Updated classification  
+of benthic marine habitat types  
+for the Mediterranean region 
+
+LITTORAL
+MA1.5 Littoral rock
+MA1.51 Supralittoral rock
+MA1.511 Association with Cyanobacteria and lichens (e.g.Verrucariaspp.)
+MA1.512Association with Ochrophyta
+MA1.513 Facies with Gastropoda (e.g. Littorinidae, Patellidae) and
+Chthamalidae
+MA1.51a Supralittoral euryhaline and eurythermal pools (enclave ofmediolittoral)
+MA1.51bWracks of dead leaves ofmacrophytes
+MA1.52 Mediolittoral caves
+MA1.521Association with encrustingCorallinales or other Rodophyta
+MA1.53 Upper mediolittoral rock
+MA1.531 Association with en crusting Corallinales cr eating belts (e.g.
+Lithophyllumbissoides,Neogoniolithonspp.)
+MA1.532Association with Bangialesor other Rodophyta, orChlorophyta
+MA1.533 Facies with Bivalvia (e.g.Mytilus spp.)
+MA1.534 Facies with Gastropoda(e.g.Patella spp.) and with Chthamalidae
+MA1.54 Lower mediolittoral rock
+MA1.541 Association with en crusting Corallinales cr eating belts (e.g.
+Lithophyllumbissoides,Neogoniolithonspp.)
+MA1.542Association with Fucales
+MA1.543Association with algae (algal belts), except Fucalesand Corallinales
+MA1.544 Facies withPollicipespollicipes
+MA1.545 Facies with Vermetidae (Dendropomaspp.) (vermetid reefs)
+MA1.546 Facies with Bivalvia (e.g.Mytilus spp.)
+MA1.547 Facies with Gastropoda (e.g.Patellaspp.)
+MA1.54a Mediolittoraleuryhaline and eurythermal pools(enclave of infralittoral)
+MA2.5 Littoral biogenic habitat
+MA2.51 Lower mediolittoral biogenic habitat
+MA2.511 Association with encrustingCorallinales creatingplatforms
+MA2.512 Facies withSabellaria spp. (reefsofSabellaria)
+MA2.513 Facies with Vermetidae (Dendropomaspp.) (vermetid reefs)
+MA2.51a Banks of dead leaves ofmacrophytes (banquette)
+MA3.5 Littoral coarse sediment
+MA3.51 Supralittoral coarse sediment
+Page 1
+MA3.511 Association with macrophytes
+MA3.51a Deposit of dead leaves ofmacrophytes
+MA3.51b Beaches with slowly-dryingwracks
+MA3.52 Mediolittoral coarse sediment
+MA3.521Association with indigenous marineangiosperms
+MA3.522Association withHalophilastipulacea
+MA3.52a Deposit of dead leaves ofmacrophytes
+MA4.5 Littoral mixed sediment
+MA4.51 Supralittoral mixed sediment
+MA4.511 Association with macrophytes
+MA4.51a Deposit of dead leaves ofmacrophytes
+MA4.51b Beaches with slowly-dryingwracks
+MA4.52 Mediolittoral mixed sediment
+MA4.521Association with indigenous marineangiosperms
+MA4.522Association withHalophilastipulacea
+MA4.52a Deposit of dead leaves ofmacrophytes
+MA5.5 Littoral sand
+MA5.51 Supralittoral sands
+MA5.511 Association with macrophytes
+MA5.51a Deposit of dead leaves ofmacrophytes
+MA5.51b Beaches with slowly-dryingwracks
+MA5.52 Mediolittoral sands
+MA5.521Association with indigenous marineangiosperms
+MA5.522Association withHalophilastipulacea
+MA5.523 Facies with Polychaeta
+MA5.524 Facies with Bivalvia
+MA5.52a Deposit of dead leaves ofmacrophytes
+MA6.5 Littoral mud
+MA6.51 Supralittoral mud
+MA6.511 Association with macrophytes
+MA6.51a Beaches with slowly-dryingwracks underglassworts
+MA6.52 Mediolittoral mud
+MA6.52a Habitats of transitional waters (e.g. estuaries andlagoons)
+MA6.521a Association with halophytes (Salicornia spp.) or marine
+angiosperms (e.g.Zosteranoltei,Ruppiamaritima)
+MA6.522a Habitats of salinas
+Page 2
+INFRALITTORAL
+MB1.5Infralittoral rock
+MB1.51Algal-dominated infralittoral rock
+MB1.51a Well illuminated infralittoralrock, exposed
+MB1.511a Association with Fucales
+MB1.512a Association with photophilic algae, except Fucales, Corallinales
+and Caulerpales
+MB1.513a Association with encrustingCorallinalescreatingbelts (e.g.
+Titanodermatrochanter,Tenareatortuosa)
+MB1.514aAssociation with indigenous MediterraneanCaulerpa spp.
+MB1.515aAssociation with non-indigenous MediterraneanCaulerpa spp.
+MB1.516a Facies with Scleractinia (e.g.Cladocoracaespitosa)
+MB1.517aFacies with Bivalvia (e.g.Mytilus spp.)
+MB1.518aFacies with Echinoidea on encrustingCorallinales (barren ground)
+MB1.51bModeratelyilluminated infralittoral rock, exposed
+MB1.511b Associationwith encrustingCorallinales
+MB1.512bAssociationwith indigenous MediterraneanCaulerpa spp.
+MB1.513bAssociationwith non-indigenous MediterraneanCaulerpa spp.
+MB1.514bFacies with Hydrozoa
+MB1.515bFacies with Scleractinia (e.g.Astroidescalycularis)
+MB1.51c Well illuminated infralittoralrock, sheltered
+MB1.511c Association with Fucales
+MB1.512c Association with photophilic algae, except Fucales, Corallinales
+and Caulerpales
+MB1.513cAssociation with encrustingCorallinales
+MB1.514cAssociation with indigenous MediterraneanCaulerpa spp.
+MB1.515cAssociation with non-indigenous MediterraneanCaulerpa spp.
+MB1.516c Facies with Scleractinia (e.g.Cladocoracaespitosa)
+MB1.51dModeratelyilluminated infralittoral rock, sheltered
+MB1.511d Associationwith encrustingCorallinales
+MB1.512dAssociationwith indigenous MediterraneanCaulerpa spp.
+MB1.513dAssociationwith non-indigenous MediterraneanCaulerpa spp.
+MB1.514dFacies with Alcyonacea (e.g.Eunicella spp.)
+MB1.51e Lower infralittoral rockmoderatelyilluminated
+MB1.511e Association with Fucales
+MB1.512eAssociation with Laminariales (kelpbeds)
+MB1.513eAssociation with indigenous MediterraneanCaulerpa spp.
+Page 3
+MB1.514e Association with non-indigenous MediterraneanCaulerpa spp.
+MB1.515e Facies withAlcyonacea (e.g.Eunicella spp.)
+MB1.516e Facies with Scleractinia (e.g.Cladocoracaespitosa)
+MB1.52Invertebrate-dominatedinfralittoral rock
+MB1.52a Moderatelyilluminated infralittoral rock, sheltered
+MB1.521aAssociation with indigenous MediterraneanCaulerpa spp.
+MB1.522aAssociation with non-indigenous MediterraneanCaulerpa spp.
+MB1.523a Facies with small sponges (sponge ground)
+MB1.524a Facies with Scleractinia (e.g.Astroidescalycularis,Cladocora
+caespitosa,Polycyathusmuellerae,Pourtalosmiliaanthophyllites)
+MB1.525a Facies with Alcyonacea (e.g.Eunicella spp.,Paramuriceaclavata,
+Coralliumrubrum)
+MB1.53Infralittoralrockaffected bysediments
+MB1.531 Facies with smallsponges (sponge ground)
+MB1.532 Facies with large anderect sponges (e.g.Axinellapolypoides,
+Axinellacannabina)
+MB1.533 Facies with Scleractinia(e.g.Cladocoracaespitosa)
+MB1.534 Facies with Alcyonacea (e.g.Eunicella spp.,Leptogorgia spp.)
+MB1.535 Facies with Ascidiacea
+MB1.536 Facies with Bivalvia (e.g.Pholasdactylus)
+MB1.537 Facies with endolitic species (e.g.Lithophagalithophaga,Cliona
+spp.)
+MB1.54 Habitatsof transitional waters (e.g. estuaries and lagoons)
+MB1.541Association with marine angiosperms orother halophytes
+MB1.542Association with Fucales
+MB1.55 Coralligenous (enclave ofcircalittoral, see MC1.51)
+MB1.56 Semi-darkcaves and overhangs (see MC1.53)
+MB2.5Infralittoral biogenic habitat
+MB2.51 Reefs inalgal-dominated habitat
+MB2.511 Facies with Vermetidae (Dendropomaspp.) (vermetid reefs)
+MB2.52 Reefs onfine sandin veryshallow waters
+MB2.521 Facies withSabellaria spp. (reefs ofSabellaria)
+MB2.53 Reefs ofCladocoracaespitosa
+MB2.54Posidoniaoceanica meadows
+MB2.541Posidoniaoceanica meadow onrock
+MB2.542Posidoniaoceanica meadow onmatte
+MB2.543Posidoniaoceanica meadow onsand, coarseor mixed sediment
+Page 4
+MB2.544 Dead matte ofPosidoniaoceanica
+MB2.545 Natural monuments/Ecomorphoses ofPosidoniaoceanica (fringing
+reef, barrierreef, atolls)
+MB2.546Association ofPosidoniaoceanica withCymodoceanodosa or
+Caulerpa spp.
+MB2.547Association ofCymodoceanodosaorCaulerpa spp.with dead
+matte ofPosidoniaoceanica
+MB3.5Infralittoral coarse sediment
+MB3.51Infralittoralcoarsesediment mixed bywaves
+MB3.511 Association with maërl or rhodolithes(e.g.Lithothamnion spp.,
+Neogoniolithon spp.,Lithophyllumspp.,Spongitesfruticulosa)
+MB3.52Infralittoralcoarsesediment underthe influence of bottomcurrents
+MB3.521Association with maërl orrhodolithes (e.g.Lithothamnion spp.,
+Neogoniolithon spp.,Lithophyllumspp.,Spongitesfruticulosa)
+MB3.522 Facies with Polychaeta
+MB3.53Infralittoralpebbles
+MB3.531 Facies withGouaniawilldenowi
+MB4.5Infralittoral mixed sediment
+MB5.5Infralittoral sand
+MB5.51Fine sand inveryshallow waters
+MB5.511 Facies with Bivalvia (e.g.Lentidiummediterraneum)
+MB5.52Well sorted finesand
+MB5.521Association with indigenous marine angiosperms
+MB5.522Association withHalophilastipulacea
+MB5.523Association with photophilic algae
+MB5.53Fine sand in sheltered waters
+MB5.531Association with indigenous marine angiosperms
+MB5.532Association withHalophilastipulacea
+MB5.533Association with indigenous MediterraneanCaulerpa spp.
+MB5.534Association with non-indigenous MediterraneanCaulerpa spp.
+MB5.535Association with photophilic algae,except Caulerpales
+MB5.536 Facies with Bivalvia
+MB5.537 Facies with Polychaeta
+MB5.538 Facies with Crustacea Decapoda
+MB5.539 Facies ofTritianeritea and nematodes (in hydrothermal vents)
+MB5.54 Habitatsof transitional waters (e.g. estuaries and lagoons)
+MB5.541Association with marine angiosperms orother halophytes
+Page 5
+MB5.542Association with Fucales
+MB5.543Association with photophilic algae,except Fucales
+MB5.544 Facies with Polychaeta
+MB5.545 Facies with Bivalvia (e.g.Mytilus spp.)
+MB6.5Infralittoral mud sediment
+MB6.51 Habitatsof transitional waters (e.g. estuaries andlagoons)
+MB6.511 Association with marine angiosperms orother halophytes
+CIRCALITTORAL
+MC1.5 Circalittoral rock
+MC1.51 Coralligenous
+MC1.51a Algal-dominated coralligenous
+MC1.511a Association with encrustingCorallinales
+MC1.512aAssociation with Fucales or Laminariales
+MC1.513a Association with algae, except Fucales, Laminariales, Corallinales
+and Caulerpales
+MC1.514aAssociation with non-indigenous MediterraneanCaulerpa spp.
+MC1.51bInvertebrate-dominated coralligenous
+MC1.511bFacies with small sponges (sponge ground, e.g.Irciniaspp.)
+MC1.512bFacies with large anderect sponges (e.g.Spongialamella,
+Sarcotragusfoetidus,Axinella spp.)
+MC1.513bFacies with Hydrozoa
+MC1.514b Facies with Alcyonacea (e.g. Eunicella spp., Leptogorgia spp.,
+Paramuriceaspp.,Coralliumrubrum)
+MC1.515bFacies with Ceriantharia (e.g.Cerianthus spp.)
+MC1.516b Facies with Zoantharia (e.g. Parazoanthus axinellae, Savalia
+savaglia)
+MC1.517b Facies with Scleractinia (e.g. Dendrophyllia spp., Leptopsammia
+pruvoti,Madracispharensis)
+MC1.518bFacies withVermetidae and/or Serpulidae
+MC1.519b Facies with Bryozoa (e.g. Reteporella grimaldii, Pentapora
+fascialis)
+MC1.51Ab Facies with Ascidiacea
+MC1.51c Invertebrate-dominated coralligenous covered bysediment
+See MC1.51b for examplesof facies
+MC1.52 Shelfedge rock
+MC1.52a Coralligenous outcrops
+Page 6
+MC1.521a Facies with small sponges (sponge ground)
+MC1.522aFacies with Hydrozoa
+MC1.523a Facies with Alcyonacea (e.g. Alcyonium spp., Eunicella spp.,
+Leptogorgia spp.,Paramuriceaspp.,Coralliumrubrum)
+MC1.524a Facies with Antipatharia (e.g.Antipathellasubpinnata)
+MC1.525a Facies with Scleractinia (e.g. Dendrophyllia spp., Madracis
+pharensis)
+MC1.526a Facies with Bryozoa (e.g. Reteporella grimaldii, Pentapora
+fascialis)
+MC1.527aFacies with Polychaeta
+MC1.528aFacies with Bivalvia
+MC1.529aFacies with Brachiopoda
+MC1.52b Coralligenous outcrops covered bysediment
+See MC1.52a for examples of facies
+MC1.52c Deep banks
+MC1.521cFacies with Antipatharia (e.g.Antipathellasubpinnata)
+MC1.522c Facies with Alcyonacea (e.g.Nidaliastuderi)
+MC1.523c Facies with Scleractinia (e.g.Dendrophylliaspp.)
+MC1.53 Semi-darkcaves and overhangs
+MC1.53a Wallsand tunnels
+MC1.531a Facies with sponges (e.g. Axinella spp., Chondrosia reniformis,
+Petrosiaficiformis)
+MC1.532aFacies with Hydrozoa
+MC1.533a Facies with Alcyonacea (e.g. Eunicella spp., Paramuricea spp.,
+Coralliumrubrum)
+MC1.534a Facies with Scleractinia (e.g. Leptopsammia pruvoti, Phyllangia
+mouchezii)
+MC1.535aFacies with Zoantharia(e.g.Parazoanthusaxinellae)
+MC1.536a Facies with Bryozoa (e.g. Reteporella grimaldii, Pentapora
+fascialis)
+MC1.537a Facies with Ascidiacea
+MC1.53b Ceilings
+See MC1.53a for examples of facies
+MC1.53c Detritic bottom
+See MC3.51 for examples of associations andfacies
+MC1.53d Brackish water caves orcaves subjected tofreshwater runoff
+MC1.531dFacies withHeteroscleromorpha spp. sponges
+Page 7
+MC2.5 Circalittoral biogenic habitat
+MC2.51 Coralligenous platforms
+MC2.511 Association with encrustingCorallinales
+MC2.512Association with Fucales
+MC2.513Association with non-indigenous MediterraneanCaulerpa spp.
+MC2.514 Facies with smallsponges (sponge ground, e.g.Ircinia spp.)
+MC2.515 Facies with large and erect sponges (e.g. Spongia lamella,
+Sarcotragusfoetidus,Axinella spp.)
+MC2.516 Facies with Hydrozoa
+MC2.517 Facies with Alcyonacea (e.g. Alcyonium spp., Eunicella spp.,
+Leptogorgia spp.,Paramuriceaspp.,Coralliumrubrum)
+MC2.518 Facies with Zoantharia (e.g. Parazoanthus axinellae, Savalia
+savaglia)
+MC2.519 Facies with Scleractinia (e.g. Dendrophyllia spp., Madracis
+pharensis,Phyllangiamouchezii)
+MC2.51A Facies with Vermetidae and/or Serpulidae
+MC2.51B Facies with Bryozoa (e.g. Reteporella grimaldii, Pentapora
+fascialis)
+MC2.51C Facies with Ascidiacea
+MC3.5 Circalittoral coarse sediment
+MC3.51 Coastal detriticbottoms (without rhodoliths)
+MC3.511 Association with Laminariales
+MC3.512 Facies with large anderect sponges (e.g.Spongialamella,
+Sarcotragusfoetidus,Axinella spp.)
+MC3.513 Facies with Hydrozoa
+MC3.514 Facies with Alcyonacea (e.g. Alcyonium spp., Eunicella spp.,
+Leptogorgiaspp.)
+MC3.515 Facies with Pennatulacea (e.g.Pennatula spp.,Virgulariamirabilis)
+MC3.516 Facies with Polychaeta (Salmacina-Filograna complex included)
+MC3.517 Facies with Bivalvia (e.g.Pectenjacobaeus)
+MC3.518 Facies with Bryozoa (e.g. Turbicellepora incrassata, Frondipora
+verrucosa,Pentaporafascialis)
+MC3.519 Facies with Crinoidea(e.g.Leptometra spp.)
+MC3.51A Facies with Ophiuroidea (e.g.Ophiura spp.,Ophiothrix spp.)
+MC3.51B Facies withEchinoidea (e.g.Neolampas spp.,Spatanguspurpureus)
+MC3.51C Facies with Ascidiacea
+MC3.52 Coastal detriticbottoms with rhodoliths
+Page 8
+MC3.521 Association with maërl (e.g. Lithothamnion spp., Neogoniolithon
+spp.,Lithophyllumspp.,Spongitesfruticulosa)
+MC3.522Association withPeyssonnelia spp.
+MC3.523Association with Laminariales
+MC3.524 Facies with large and erect sponges (e.g. Spongia lamella,
+Sarcotragusfoetidus,Axinella spp.)
+MC3.525 Facies with Hydrozoa
+MC3.526 Facies with Alcyonacea (e.g. Alcyonium spp., Paralcyonium
+spinulosum)
+MC3.527 Facies with Pennatulacea (e.g.Veretillumcynomorium)
+MC3.528 Facies with Zoantharia (e.g.Epizoanthus spp.)
+MC3.529 Facies with Ascidiacea
+MC4.5 Circalittoral mixed sediment
+MC4.51 Muddydetritic bottoms
+MC4.511 Facies with Hydrozoa(e.g. Lytocarpia myriophyllum, Nemertesia
+spp.)
+MC4.512 Facies with Alcyonacea (e.g.Alcyoniumspp.,Spinimuricea spp.)
+MC4.513 Facies with Pennatulacea (e.g.Veretillumcynomorium)
+MC4.514 Facies with Polychaeta
+MC4.515 Facies with Ophiuroidea (e.g.Ophiothrix spp.)
+MC4.516 Facies with Ascidiacea
+MC5.5 Circalittoral sand
+MC6.5 Circalittoral mud sediment
+MC6.51 Coastal terrigenous muds
+MC6.511 Facies with Alcyonacea (e.g. Alcyonium spp.) and Holothuroidea
+(e.g.Parastichopus spp.)
+MC6.512 Facies with Pennatulacea (e.g.Pennatula spp.,Virgulariamirabilis)
+MC6.513 Facies with Gastropoda (e.g.Turritellaspp.)
+OFFSHORECIRCALITTORAL
+MD1.5 Offshore circalittoral rock
+MD1.51 Offshore circalittoral rockinvertebrate-dominated
+MD1.511 Facies with smallsponges (sponge ground, e.g.Haliconaspp.,
+Phakellia spp.,Poecillastraspp.)
+MD1.512 Facies with largeand erect sponges (e.g.Spongialamella,Axinella
+spp.)
+Page 9
+MD1.513 Facies with Alcyonacea (e.g.Alcyoniumspp.,Callogorgia
+verticillata,Ellisellaparaplexauroides,Eunicella spp.,Leptogorgia spp.,
+Paramuriceaspp.,Swiftiapallida,Coralliumrubrum)
+MD1.514 Facies with Antipatharia (e.g.Antipathellasubpinnata)
+MD1.515 Facies with Scleractinia (e.g.Dendrophyllia spp.,Madracis
+pharensis)
+MD1.516 Facies with Ceriantharia(e.g.Cerianthus spp.)
+MD1.517 Facies with Zoantharia (e.g.Savaliasavaglia)
+MD1.518 Facies with Polychaeta
+MD1.519 Facies with Bivalvia
+MD1.51A Facies with Brachiopoda
+MD1.51B Facies with Bryozoa (e.g.Myriaporatruncata,Pentaporafascialis)
+MD1.52 Offshore circalittoral rockinvertebrate-dominated covered bysediments
+See MD1.51 for examples of facies
+MD1.53 Deep offshore circalittoral banks
+MD1.531 Facies with Antipatharia (e.g.Antipathellasubpinnata)
+MD1.532 Facies with Alcyonacea (e.g.Nidalia spp.)
+MD1.533 Facies with Scleractinia (yellowcorals forest, e.g.Dendrophyllia
+spp.)
+MD2.5 Offshore circalittoral biogenic habitat
+MD2.51 Offshore reefs
+MD2.511 Facies with Vermetidae and/or Serpulidae
+MD2.52Thanatocoenosis of corals, or Brachiopoda, orBivalvia (e.g.Modiolusmodiolus)
+See MD1.51 for examples of facies
+MD3.5 Offshore circalittoral coarse sediment
+MD3.51 Offshore circalittoral detritic bottoms
+MD3.511 Facies with Bivalvia (e.g.Neopycnodonte spp.)
+ME2.512 Facies with Brachiopoda
+MD3.513 Facies with Polychaeta
+MD3.514 Facies with Crinoidea(e.g.Leptometra spp.)
+MD3.515 Facies with Ophiuroidea
+MD3.516 Facies with Echinoidea
+MD4.5 Offshore circalittoral mixed sediment
+MD4.51 Offshore circalittoral detritic bottoms
+See MD3.51 for examples of facies
+MD5.5 Offshore circalittoral sand
+MD5.51 Offshore circalittoral sand
+Page 10
+See MD3.51 for examples of facies
+MD6.5 Offshore circalittoral mud
+MD6.51 Offshore terrigenous stickymuds
+MD6.511 Facies with Pennatulacea (e.g.Pennatula spp.,Virgularia
+mirabilis)
+MD6.512 Facies with Polychaeta
+MD6.513 Facies with Bivalvia (e.g.Neopycnodonte spp.)
+MD6.514 Facies with Brachiopoda
+MD6.515 Facies with Ceriantharia(e.g.Cerianthus spp.,Arachnanthus spp.)
+UPPERBATHYAL
+ME1.5 Upper bathyal rock
+ME1.51 Upper bathyal rockinvertebrate-dominated
+ME1.511 Facies with smallsponges (sponge ground;e.g.Farreabowerbanki,
+Halicona spp.,Podospongialoveni,Tretodictyumspp.)
+ME1.512 Facies with large anderect sponges (e.g.Spongialamella,Axinella
+spp.)
+ME1.513 Facies with Antipatharia (e.g.Antipathes spp.,Leiopathes
+glaberrima,Parantipatheslarix)
+ME1.514 Facies with Alcyonacea (e.g.Acanthogorgiaspp.,Callogorgia
+verticillata,Placogorgia spp.,Swiftiapallida,Coralliumrubrum)
+ME1.515Facies with Scleractinia (e.g.Dendrophyllia spp.,Madrepora
+oculata,Desmophyllumcristagalli,Desmophyllumpertusum,Madracis
+pharensis)
+ME1.516 Facies with Cirripeda (e.g.Megabalanus spp.,Pachylasma
+giganteum)
+ME1.517 Facies with Crinoidea (e.g.Leptometra spp.)
+ME1.518 Facies with Bivalvia (e.g.Neopycnodonte spp.)
+ME1.519 Facies with Brachiopoda
+ME1.52 Caves and ducts intotal darkness
+ME2.5Upper bathyal biogenic habitat
+ME2.51 Upper bathyal reefs
+ME2.511 Facies with smallsponges (sponge ground)
+ME2.512 Facies with large anderect sponges (e.g.Leiodermatiumspp.)
+ME2.513 Facies with Scleractinia (e.g.Madreporaoculata,Desmophyllum
+cristagalli)
+ME2.514 Facies with Bivalvia (e.g.Neopycnodonte spp.)
+Page 11
+ME2.515 Facies with Serpulidae reefs (e.g.Serpulavermicularis)
+ME2.516 Facies with Brachiopoda
+ME2.52Thanatocoenosis of corals, or Brachiopoda, orBivalvia, or sponges
+See ME1.51 for examples of facies
+ME3.5 Upper bathyal coarse sediment
+ME3.51 Upper bathyal coarse sediment
+ME3.511 Facies with Alcyonacea (e.g.Alcyoniumspp.,Chironephthya
+mediterranea, Paralcyoniumspinulosum,Paramuricea spp.,Villogorgia
+bebrycoides)
+ME4.5 Upper bathyal mixed sediment
+ME4.51 Upper bathyal mixed sediment
+ME4.511 Facies with Bivalvia (e.g.Neopycnodonte spp.)
+ME4.512 Facies with Brachiopoda
+ME5.5 Upper bathyal sand
+ME5.51Upper bathyal detritic sand
+ME5.511 Facies with smallsponges (sponge ground, e.g.Rhizaxinella spp.)
+ME5.512 Facies with Pennatulacea (e.g.Pennatula spp.,Pteroeidesgriseum)
+ME5.513 Facies with Crinoidea (e.g.Leptometra spp.)
+ME5.514 Facies with Echinoidea
+ME5.515 Facies with Bivalvia (e.g.Neopycnodonte spp.)
+ME5.516 Facies with Brachiopoda
+ME5.517 Facies with Bryozoa
+ME5.518Facies with Scleractinia (e.g.Caryophylliacyathus)
+ME6.5 Upper bathyal muds
+ME6.51 Upper bathyal muds
+ME6.511 Facies with smallsponges (sponge ground, e.g.Pheronema spp.,
+Thenea spp.)
+ME6.512Facies with Pennatulacea (e.g.Pennatula spp.,Funiculina
+quadrangularis)
+ME6.513 Facies with Alcyonacea (e.g.Isidellaelongata)
+ME6.514 Facies with Scleractinia (e.g.Dendrophyllia spp.,Madrepora
+oculata,Desmophyllumcristagalli)
+ME6.515 Facies with Crustacea Decapoda (e.g.Aristeusantennatus,
+Nephropsnorvegicus)
+ME6.516 Facies with Crinoidea (e.g.Leptometra spp.)
+ME6.517 Facies with Echinoidea (e.g.Brissopsis spp.)
+ME6.518 Facies with Bivalvia (e.g.Neopycnodonte spp.)
+Page 12
+ME6.519Facies with Brachiopoda
+ME6.51A Facies with Ceriantharia (e.g.Cerianthus spp.,Arachnanthus spp.)
+ME6.51B Facies with Bryozoa (e.g.Candidae spp.,Kinetoskias spp.)
+ME6.51C Facies with giantForaminifera (e.g.Astrorhizida)
+LOWERBATHYAL
+MF1.5 Lower bathyal rock
+MF1.51 Lower bathyal rock
+MF1.511 Facies with smallsponges (e.g.Stylocordyla spp.)
+MF1.512 Facies with Alcyonacea (e.g.Dendrobrachia spp.)
+MF1.513FacieswithScleractinia(e.g.Dendrophylliaspp.,Madreporaoculata,
+Desmophyllumcristagalli,Desmophyllumpertusum)
+MF1.514 Facies with chemiosynthetic benthic species (e.g. Siboglinidae,
+Lucinomaspp.)
+MF2.5 Lower bathyal biogenic habitat
+MF2.51 Lower bathyal reefs
+MF2.511Facies withScleractinia (e.g.Dendrophylliaspp.,Madreporaoculata,
+Desmophyllumcristagalli,Desmophyllumpertusum)
+MF2.52Thanatocoenosis of corals, or Brachiopoda, orBivalvia, or sponges
+See MF1.51 for examples of facies
+MF6.5 Lower bathyal muds
+MF6.51 Sandymuds
+MF6.511 Facies with smallsponges (e.g.Thenea spp.)
+MF6.512 Facies with Alcyonacea (e.g.Isidellaelongata)
+MF6.513 Facies with Echinoidea(e.g.Brissopsis spp.)
+MF6.514 Facies with P ennatulacea (e.g. Pennatula spp., Funiculina
+quadrangularis)
+MF6.515 Facies with bioturbations
+ABYSSAL
+MG1.5Abyssal rock
+MG1.51Abyssal rock
+MG1.511 Facies with smallsponges
+MG1.512 Facies with Alcyonacea
+MG1.513 Facies with Polychaeta
+MG1.514 Facies with Crustacea (Amphipoda, Isopoda,Tanaidacea)
+MG6.5Abyssal muds
+MG6.51Abyssal muds
+MG6.511 Facies with smallsponges
+Page 13
+MG6.512 Facies with Alcyonacea (e.g.Isidellaelongata)
+MG6.513 Facies with Polychaeta
+MG6.514 Facies with Crustacea (Amphipoda, Isopoda,Tanaidacea)
+MG6.515 Facies with bioturbations
+There aresome geomorphologic / hydrologicfeatures notincluded inthe above list because their
+presence is independent fromthe depthzone andthe substrate type, but theymust also be considered
+due to therole theyplayin the Mediterranean ecosystem14.Theycan hold a “complex ofhabitats”and
+geoforms that cannot be treated inisolation,and therefore, theydo not fit inside othercategories.
+Amongthem:
+• Hydrothermal vents
+• Cold seeps (sulfide, methane – e.g. pockmarks, mud volcanoes)
+• Brine pools
+• Freshwater resurgences
+• Seamounts (includingbanks, hills, etc.)
+• Submarine canyons
+• Escarpments
+• Boulders fields
+14Action Plan for the conservation of habitats and species associated with seamounts, underwater caves and canyons, aphotic hardbeds and
+chemo-syntheticphenomenain theMediterranean Sea (Dark HabitatsAction Plan)
+Page 14
+AnnexI:the revisedmarinesectionoftheEUNIS habitatclassification15
+Table 1.Level 2 units of themarine component of the revised EUNIS habitatsclassification, including
+proposed level 2codes
+Table 2.Updated EUNIS habitat classification
+Level 1: Marinehabitats (code M)
+Level 2:Depth zone
+LITTORAL (codeA)
+INFRALITTORAL (codeB)
+CIRACLITTORAL(code C)
+OFFSHORECIRCALITTORAL(code D)
+UPPER BATHYAL(code E)
+LOWER BATHYAL(codeF)
+ABYSSAL (code G)
+Substrate type
+ROCK (includingsoft rock, marls, clays, artificial hard substrata) (code 1)
+BIOGENIC HABITAT (code 2)
+COARSE(code 3)
+MIXED(code 4)
+SAND(code 5)
+MUD(code 6)
+Level 3:Regions: Atlantic,Baltic, BlackSea, Artic and Mediterranean (the latter correspondingto the
+code 5).
+15Evans D., Aish A., Boon A., Condé S., Connor D., Gelabert E., MichezN., ParryM., Richard D., Salvati E., Tunesi L. 2016. Revising the
+marine section ofthe EUNIS habitat classification. Report ofa workshop held at the European Topic Centre onBiological Diversity, 12-13
+May2016. ETC/BD report totheEEA:8 pp.
+Page 15
+
+Specially Protected Areas Regional Activity Centre (SPA/RAC)
+Boulevard du Leader Yasser Arafat - B.P . 337 - 1080 Tunis Cedex - Tunisia
+Tel: +216 71 206 649 / 485 | car-asp@spa-rac.org | www.spa-rac.org
+The Mediterranean
+Biodiversity
+Centre

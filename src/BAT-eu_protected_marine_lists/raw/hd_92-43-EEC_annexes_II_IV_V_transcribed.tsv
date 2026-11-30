@@ -1,0 +1,213 @@
+# Habitats Directive 92/43/EEC, Annexes II, IV and V (animals and algae).
+# Source: EUR-Lex consolidated text CELEX 01992L0043-20250714 (latest consolidation, after Directive (EU) 2025/1237).
+#   https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:01992L0043-20250714
+# Transcribed 2026-11-30 from the page text (EUR-Lex blocks scripted downloads, so the page was read in a browser).
+# The 2025-07-14 and 2013-07-01 consolidations were diffed: the only change in Annexes I-VI is the Canis lupus entry.
+# Scope of transcription: every entry of the taxonomic groups that contain marine or brackish taxa
+#   (mammals: Phocidae, Mustelidae Lutra, Cetacea; reptiles: Cheloniidae, Dermochelyidae; all fish (Petromyzontiformes to
+#   Scorpaeniformes); invertebrates: Crustacea Decapoda, all Mollusca, Echinodermata, Cnidaria, Annelida; plants: Algae).
+#   Groups with no marine representatives in these annexes (insects, arachnids, amphibians, lizards, snakes,
+#   terrestrial tortoises/freshwater terrapins, terrestrial mammal orders, bats, mosses, lichens, vascular plants)
+#   were not transcribed. Marine status is then decided per taxon with the WoRMS isMarine/isBrackish flags.
+# Columns: annex<TAB>group<TAB>entry_as_printed
+# Symbols kept as printed: '*' = priority species (Annex II), '(o)' = Annex II only, '(V)' = also Annex V.
+annex	group	entry
+II	Mammalia: Mustelidae	Lutra lutra
+II	Mammalia: Phocidae	Halichoerus grypus (V)
+II	Mammalia: Phocidae	* Monachus monachus
+II	Mammalia: Phocidae	Phoca hispida bottnica (V)
+II	Mammalia: Phocidae	* Phoca hispida saimensis
+II	Mammalia: Phocidae	Phoca vitulina (V)
+II	Mammalia: Cetacea	Phocoena phocoena
+II	Mammalia: Cetacea	Tursiops truncatus
+II	Reptilia: Cheloniidae	* Caretta caretta
+II	Reptilia: Cheloniidae	* Chelonia mydas
+II	Pisces: Petromyzonidae	Eudontomyzon spp. (o)
+II	Pisces: Petromyzonidae	Lampetra fluviatilis (V) (except the Finnish and Swedish populations)
+II	Pisces: Petromyzonidae	Lampetra planeri (o) (except the Estonian, Finnish, and Swedish populations)
+II	Pisces: Petromyzonidae	Lethenteron zanandreai (V)
+II	Pisces: Petromyzonidae	Petromyzon marinus (o) (except the Swedish populations)
+II	Pisces: Acipenseridae	* Acipenser naccarii
+II	Pisces: Acipenseridae	* Acipenser sturio
+II	Pisces: Clupeidae	Alosa spp. (V)
+II	Pisces: Salmonidae	Hucho hucho (natural populations) (V)
+II	Pisces: Salmonidae	Salmo macrostigma (o)
+II	Pisces: Salmonidae	Salmo marmoratus (o)
+II	Pisces: Salmonidae	Salmo salar (only in fresh water) (V) (except the Finnish populations)
+II	Pisces: Salmonidae	Salmothymus obtusirostris (o)
+II	Pisces: Coregonidae	* Coregonus oxyrhynchus (anadromous populations in certain sectors of the North Sea)
+II	Pisces: Umbridae	Umbra krameri (o)
+II	Pisces: Cyprinidae	Alburnus albidus (o) (Alburnus vulturius)
+II	Pisces: Cyprinidae	Aulopyge huegelii (o)
+II	Pisces: Cyprinidae	Anaecypris hispanica
+II	Pisces: Cyprinidae	Aspius aspius (V) (except the Finnish populations)
+II	Pisces: Cyprinidae	Barbus comiza (V)
+II	Pisces: Cyprinidae	Barbus meridionalis (V)
+II	Pisces: Cyprinidae	Barbus plebejus (V)
+II	Pisces: Cyprinidae	Chalcalburnus chalcoides (o)
+II	Pisces: Cyprinidae	Chondrostoma genei (o)
+II	Pisces: Cyprinidae	Chondrostoma knerii (o)
+II	Pisces: Cyprinidae	Chondrostoma lusitanicum (o)
+II	Pisces: Cyprinidae	Chondrostoma phoxinus (o)
+II	Pisces: Cyprinidae	Chondrostoma polylepis (o) (including C. willkommi)
+II	Pisces: Cyprinidae	Chondrostoma soetta (o)
+II	Pisces: Cyprinidae	Chondrostoma toxostoma (o)
+II	Pisces: Cyprinidae	Gobio albipinnatus (o)
+II	Pisces: Cyprinidae	Gobio kessleri (o)
+II	Pisces: Cyprinidae	Gobio uranoscopus (o)
+II	Pisces: Cyprinidae	Iberocypris palaciosi (o)
+II	Pisces: Cyprinidae	* Ladigesocypris ghigii (o)
+II	Pisces: Cyprinidae	Leuciscus lucumonis (o)
+II	Pisces: Cyprinidae	Leuciscus souffia (o)
+II	Pisces: Cyprinidae	Pelecus cultratus (V)
+II	Pisces: Cyprinidae	Phoxinellus spp. (o)
+II	Pisces: Cyprinidae	* Phoxinus percnurus
+II	Pisces: Cyprinidae	Rhodeus sericeus amarus (o)
+II	Pisces: Cyprinidae	Rutilus pigus (V)
+II	Pisces: Cyprinidae	Rutilus rubilio (o)
+II	Pisces: Cyprinidae	Rutilus arcasii (o)
+II	Pisces: Cyprinidae	Rutilus macrolepidotus (o)
+II	Pisces: Cyprinidae	Rutilus lemmingii (o)
+II	Pisces: Cyprinidae	Rutilus frisii meidingeri (V)
+II	Pisces: Cyprinidae	Rutilus alburnoides (o)
+II	Pisces: Cyprinidae	Scardinius graecus (o)
+II	Pisces: Cyprinidae	Squalius microlepis (o)
+II	Pisces: Cyprinidae	Squalius svallize (o)
+II	Pisces: Cobitidae	Cobitis elongata (o)
+II	Pisces: Cobitidae	Cobitis taenia (o) (except the Finnish populations)
+II	Pisces: Cobitidae	Cobitis trichonica (o)
+II	Pisces: Cobitidae	Misgurnus fossilis (o)
+II	Pisces: Cobitidae	Sabanejewia aurata (o)
+II	Pisces: Cobitidae	Sabanejewia larvata (o) (Cobitis larvata and Cobitis conspersa)
+II	Pisces: Siluridae	Silurus aristotelis (V)
+II	Pisces: Cyprinodontidae	Aphanius iberus (o)
+II	Pisces: Cyprinodontidae	Aphanius fasciatus (o)
+II	Pisces: Cyprinodontidae	* Valencia hispanica
+II	Pisces: Cyprinodontidae	* Valencia letourneuxi (Valencia hispanica)
+II	Pisces: Percidae	Gymnocephalus baloni
+II	Pisces: Percidae	Gymnocephalus schraetzer (V)
+II	Pisces: Percidae	* Romanichthys valsanicola
+II	Pisces: Percidae	Zingel spp. ((o) except Zingel asper and Zingel zingel (V))
+II	Pisces: Gobiidae	Knipowitschia croatica (o)
+II	Pisces: Gobiidae	Knipowitschia (Padogobius) panizzae (o)
+II	Pisces: Gobiidae	Padogobius nigricans (o)
+II	Pisces: Gobiidae	Pomatoschistus canestrini (o)
+II	Pisces: Cottidae	Cottus gobio (o) (except the Finnish populations)
+II	Pisces: Cottidae	Cottus petiti (o)
+II	Crustacea: Decapoda	Austropotamobius pallipes (V)
+II	Crustacea: Decapoda	* Austropotamobius torrentium (V)
+II	Mollusca: Gastropoda	Anisus vorticulus
+II	Mollusca: Gastropoda	Caseolus calculus
+II	Mollusca: Gastropoda	Caseolus commixta
+II	Mollusca: Gastropoda	Caseolus sphaerula
+II	Mollusca: Gastropoda	Chilostoma banaticum
+II	Mollusca: Gastropoda	Discula leacockiana
+II	Mollusca: Gastropoda	Discula tabellata
+II	Mollusca: Gastropoda	Discus guerinianus
+II	Mollusca: Gastropoda	Elona quimperiana
+II	Mollusca: Gastropoda	Geomalacus maculosus
+II	Mollusca: Gastropoda	Geomitra moniziana
+II	Mollusca: Gastropoda	Gibbula nivosa
+II	Mollusca: Gastropoda	* Helicopsis striata austriaca (o)
+II	Mollusca: Gastropoda	Hygromia kovacsi
+II	Mollusca: Gastropoda	Idiomela (Helix) subplicata
+II	Mollusca: Gastropoda	Lampedusa imitatrix
+II	Mollusca: Gastropoda	* Lampedusa melitensis
+II	Mollusca: Gastropoda	Leiostyla abbreviata
+II	Mollusca: Gastropoda	Leiostyla cassida
+II	Mollusca: Gastropoda	Leiostyla corneocostata
+II	Mollusca: Gastropoda	Leiostyla gibba
+II	Mollusca: Gastropoda	Leiostyla lamellosa
+II	Mollusca: Gastropoda	* Paladilhia hungarica
+II	Mollusca: Gastropoda	Sadleriana pannonica
+II	Mollusca: Gastropoda	Theodoxus transversalis
+II	Mollusca: Gastropoda	Vertigo angustior (o)
+II	Mollusca: Gastropoda	Vertigo genesii (o)
+II	Mollusca: Gastropoda	Vertigo geyeri (o)
+II	Mollusca: Gastropoda	Vertigo moulinsiana (o)
+II	Mollusca: Bivalvia	Margaritifera durrovensis (Margaritifera margaritifera) (V)
+II	Mollusca: Bivalvia	Margaritifera margaritifera (V)
+II	Mollusca: Bivalvia	Unio crassus
+II	Mollusca: Bivalvia	Congeria kusceri
+IV	Mammalia: Mustelidae	Lutra lutra
+IV	Mammalia: Phocidae	Monachus monachus
+IV	Mammalia: Phocidae	Phoca hispida saimensis
+IV	Mammalia: Cetacea	CETACEA All species
+IV	Reptilia: Cheloniidae	Caretta caretta
+IV	Reptilia: Cheloniidae	Chelonia mydas
+IV	Reptilia: Cheloniidae	Lepidochelys kempii
+IV	Reptilia: Cheloniidae	Eretmochelys imbricata
+IV	Reptilia: Dermochelyidae	Dermochelys coriacea
+IV	Pisces: Acipenseridae	Acipenser naccarii
+IV	Pisces: Acipenseridae	Acipenser sturio
+IV	Pisces: Coregonidae	Coregonus oxyrhynchus (anadromous populations in certain sectors of the North Sea, except the Finnish populations)
+IV	Pisces: Cyprinidae	Anaecypris hispanica
+IV	Pisces: Cyprinidae	Phoxinus percnurus
+IV	Pisces: Cyprinodontidae	Valencia hispanica
+IV	Pisces: Percidae	Gymnocephalus baloni
+IV	Pisces: Percidae	Romanichthys valsanicola
+IV	Pisces: Percidae	Zingel asper
+IV	Mollusca: Gastropoda	Anisus vorticulus
+IV	Mollusca: Gastropoda	Caseolus calculus
+IV	Mollusca: Gastropoda	Caseolus commixta
+IV	Mollusca: Gastropoda	Caseolus sphaerula
+IV	Mollusca: Gastropoda	Chilostoma banaticum
+IV	Mollusca: Gastropoda	Discula leacockiana
+IV	Mollusca: Gastropoda	Discula tabellata
+IV	Mollusca: Gastropoda	Discula testudinalis
+IV	Mollusca: Gastropoda	Discula turricula
+IV	Mollusca: Gastropoda	Discus defloratus
+IV	Mollusca: Gastropoda	Discus guerinianus
+IV	Mollusca: Gastropoda	Elona quimperiana
+IV	Mollusca: Gastropoda	Geomalacus maculosus
+IV	Mollusca: Gastropoda	Geomitra moniziana
+IV	Mollusca: Gastropoda	Gibbula nivosa
+IV	Mollusca: Gastropoda	Hygromia kovacsi
+IV	Mollusca: Gastropoda	Idiomela (Helix) subplicata
+IV	Mollusca: Gastropoda	Lampedusa imitatrix
+IV	Mollusca: Gastropoda	Lampedusa melitensis
+IV	Mollusca: Gastropoda	Leiostyla abbreviata
+IV	Mollusca: Gastropoda	Leiostyla cassida
+IV	Mollusca: Gastropoda	Leiostyla corneocostata
+IV	Mollusca: Gastropoda	Leiostyla gibba
+IV	Mollusca: Gastropoda	Leiostyla lamellosa
+IV	Mollusca: Gastropoda	Paladilhia hungarica
+IV	Mollusca: Gastropoda	Patella ferruginea
+IV	Mollusca: Gastropoda	Sadleriana pannonica
+IV	Mollusca: Gastropoda	Theodoxus prevostianus
+IV	Mollusca: Gastropoda	Theodoxus transversalis
+IV	Mollusca: Bivalvia	Lithophaga lithophaga
+IV	Mollusca: Bivalvia	Pinna nobilis
+IV	Mollusca: Bivalvia	Margaritifera auricularia
+IV	Mollusca: Bivalvia	Unio crassus
+IV	Mollusca: Bivalvia	Congeria kusceri
+IV	Echinodermata: Echinoidea	Centrostephanus longispinus
+V	Mammalia: Phocidae	Phocidae All species not mentioned in Annex IV
+V	Pisces: Petromyzonidae	Lampetra fluviatilis
+V	Pisces: Petromyzonidae	Lethenteron zanandrai
+V	Pisces: Acipenseridae	Acipenseridae All species not mentioned in Annex IV
+V	Pisces: Clupeidae	Alosa spp.
+V	Pisces: Salmonidae	Thymallus thymallus
+V	Pisces: Salmonidae	Coregonus spp. (except Coregonus oxyrhynchus - anadromous populations in certain sectors of the North Sea)
+V	Pisces: Salmonidae	Hucho hucho
+V	Pisces: Salmonidae	Salmo salar (only in fresh water)
+V	Pisces: Cyprinidae	Aspius aspius
+V	Pisces: Cyprinidae	Barbus spp.
+V	Pisces: Cyprinidae	Pelecus cultratus
+V	Pisces: Cyprinidae	Rutilus friesii meidingeri
+V	Pisces: Cyprinidae	Rutilus pigus
+V	Pisces: Siluridae	Silurus aristotelis
+V	Pisces: Percidae	Gymnocephalus schraetzer
+V	Pisces: Percidae	Zingel zingel
+V	Cnidaria	Corallium rubrum
+V	Mollusca: Gastropoda	Helix pomatia
+V	Mollusca: Bivalvia	Margaritifera margaritifera
+V	Mollusca: Bivalvia	Microcondylaea compressa
+V	Mollusca: Bivalvia	Unio elongatulus
+V	Annelida: Hirudinidae	Hirudo medicinalis
+V	Crustacea: Decapoda	Astacus astacus
+V	Crustacea: Decapoda	Austropotamobius pallipes
+V	Crustacea: Decapoda	Austropotamobius torrentium
+V	Crustacea: Decapoda	Scyllarides latus
+V	Algae: Rhodophyta	Lithothamnium coralloides Crouan frat.
+V	Algae: Rhodophyta	Phymatholithon calcareum (Poll.) Adey & McKibbin

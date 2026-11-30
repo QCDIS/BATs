@@ -1,0 +1,68 @@
+# OSPAR List of Threatened and/or Declining Species and Habitats, OSPAR Agreement 2008-06
+# (current version on ospar.org; footnote 1: amended 2021 to add Haploops habitat and Kelp forests;
+#  footnote 2: 2014 correction of Gadus morhua stock naming).
+# Source PDF: https://www.ospar.org/documents?v=32794  (cached: raw/ospar_agreement_2008-06_list_current.pdf)
+# Transcribed 2026-11-30 from the PDF text (raw/ospar_agreement_2008-06_list_current.txt).
+# '*' before a fish name = species affected by fishing (managed by fisheries bodies), as printed.
+# Columns: part<TAB>group<TAB>entry_as_printed<TAB>common_name_en<TAB>regions_occurs<TAB>regions_threat_decline
+part	group	entry	common_name_en	regions_occurs	regions_threat_decline
+species	Invertebrates	Arctica islandica	Ocean quahog	I, II, III, IV	II, III (eastwards of 5°W)
+species	Invertebrates	Megabalanus azoricus	Azorean barnacle	V	All where it occurs
+species	Invertebrates	Nucella lapillus	Dog whelk	All	II, III, IV
+species	Invertebrates	Ostrea edulis	Flat oyster	I, II, III, IV	II, III (eastwards of 5°W)
+species	Invertebrates	Patella ulyssiponensis aspera	Azorean limpet	V	All where it occurs
+species	Birds	Larus fuscus fuscus, Fuscus sub-species	Lesser black-backed gull (fuscus sub-species)	I	All where it occurs
+species	Birds	Pagophila eburnea	Ivory gull	I	All where it occurs
+species	Birds	Polysticta stelleri	Steller's eider	I	All where it occurs
+species	Birds	Puffinus baroli	Macaronesian shearwater	V	All where it occurs
+species	Birds	Puffinus mauretanicus	Balearic shearwater	II, III, IV, V	All where it occurs
+species	Birds	Rissa tridactyla	Black-legged kittiwake	I, II, III, IV, V	I, II, III (eastwards of 5°W)
+species	Birds	Sterna dougallii	Roseate tern	II, III, IV, V	All where it occurs
+species	Birds	Uria aalge - Iberian population (synonyms: Uria aalge albionis, Uria aalge ibericus)	Iberian guillemot	IV	All where it occurs
+species	Birds	Uria lomvia	Thick-billed murre	I	All where it occurs
+species	Fish	*Acipenser sturio	Sturgeon	II, III (eastwards of 5°W), IV	All where it occurs
+species	Fish	*Alosa alosa	Allis shad	II, III, IV	All where it occurs
+species	Fish	*Anguilla anguilla	European eel	I, II, III, IV	All where it occurs
+species	Fish	*Centroscymnus coelolepis	Portuguese dogfish	All	All where it occurs
+species	Fish	*Centrophorus granulosus	Gulper shark	IV, V	All where it occurs
+species	Fish	*Centrophorus squamosus	Leafscale gulper shark	All	All where it occurs
+species	Fish	*Cetorhinus maximus	Basking shark	All	All where it occurs
+species	Fish	Coregonus lavaretus oxyrinchus (Linnaeus, 1758)	Houting	II	All where it occurs
+species	Fish	*Dipturus batis (synonym: Raja batis)	Common skate	All	All where it occurs
+species	Fish	*Raja montagui (synonym: Dipturus montagui)	Spotted ray	II, III, IV, V	All where it occurs
+species	Fish	*Gadus morhua - populations in the OSPAR regions II and III	Cod	All	II, III
+species	Fish	Hippocampus guttulatus (synonym: Hippocampus ramulosus)	Long-snouted seahorse	II, III, IV, V	All where it occurs
+species	Fish	Hippocampus hippocampus	Short-snouted seahorse	II, III, IV, V	All where it occurs
+species	Fish	*Hoplostethus atlanticus	Orange roughy	I, V	All where it occurs
+species	Fish	*Lamna nasus	Porbeagle	All	All where it occurs
+species	Fish	Petromyzon marinus	Sea lamprey	I, II, III, IV	All where it occurs
+species	Fish	*Raja clavata	Thornback skate / ray	I, II, III, IV, V	II
+species	Fish	*Rostroraja alba	White skate	II, III, IV	All where it occurs
+species	Fish	*Salmo salar	Salmon	I, II, III, IV	All where it occurs
+species	Fish	*Squalus acanthias	[Northeast Atlantic] spurdog	All	All where it occurs
+species	Fish	*Squatina squatina	Angel shark	II, III, IV	All where it occurs
+species	Fish	*Thunnus thynnus	Bluefin tuna	V	All where it occurs
+species	Reptiles	Caretta caretta	Loggerhead turtle	IV, V	All where it occurs
+species	Reptiles	Dermochelys coriacea	Leatherback turtle	All	All where it occurs
+species	Mammals	Balaena mysticetus	Bowhead whale	I	All where it occurs
+species	Mammals	Balaenoptera musculus	Blue whale	All	All where it occurs
+species	Mammals	Eubalaena glacialis	Northern right whale	All	All where it occurs
+species	Mammals	Phocoena phocoena	Harbour porpoise	All	II, III
+habitat	Habitats	Carbonate mounds		I, V	V (to be confirmed, footnote 9)
+habitat	Habitats	Coral Gardens		I, II, III, IV, V	All where they occur
+habitat	Habitats	Cymodocea meadows		IV	All where they occur
+habitat	Habitats	Deep-sea sponge aggregations		I, III, IV, V	All where they occur
+habitat	Habitats	Haploops habitat		II, IV	II
+habitat	Habitats	Intertidal Mytilus edulis beds on mixed and sandy sediments		II, III	All where they occur
+habitat	Habitats	Intertidal mudflats		I, II, III, IV	All where they occur
+habitat	Habitats	Kelp forests		All	II, III, IV
+habitat	Habitats	Littoral chalk communities		II	All where they occur
+habitat	Habitats	Lophelia pertusa reefs		All	All where they occur
+habitat	Habitats	Maerl beds		All	III
+habitat	Habitats	Modiolus modiolus beds		All	All where they occur
+habitat	Habitats	Oceanic ridges with hydrothermal vents/fields		I, V	V
+habitat	Habitats	Ostrea edulis beds		II, III, IV	All where they occur
+habitat	Habitats	Sabellaria spinulosa reefs		All	II, III
+habitat	Habitats	Seamounts		I, IV, V	All where they occur
+habitat	Habitats	Sea-pen and burrowing megafauna communities		I, II, III, IV	II, III
+habitat	Habitats	Zostera beds		I, II, III, IV	All where they occur

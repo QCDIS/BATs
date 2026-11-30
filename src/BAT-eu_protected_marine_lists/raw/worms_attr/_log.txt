@@ -1,0 +1,10 @@
+key 25 off 1 n 50
+key 25 off 51 n 21
+key 26 off 1 n 50
+key 26 off 51 n 0
+key 27 off 1 n 49
+key 131 off 1 n 50
+key 131 off 51 n 50
+key 131 off 101 n 50
+key 131 off 151 n 50
+key 131 off 201 n 11

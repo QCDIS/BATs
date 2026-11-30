@@ -5,7 +5,7 @@ description: Query, rebuild or extend the EU protected marine species and habita
 
 # EU protected marine lists
 
-Reference: `src/BAT-eu_protected_marine_lists/README.md` (column definitions, sources, coverage), `IMPLEMENTATION_PLAN.md` (design decisions), `VALIDATION.md` (unresolved names, fuzzy matches, exclusions). Background on name handling: `docs/GBIF-OBIS_WoRMS.md`.
+Reference: `src/BAT-eu_protected_marine_lists/README.md` (column definitions, sources, coverage), `REPORT.md` (design decisions), `VALIDATION.md` (unresolved names, fuzzy matches, exclusions). Background on name handling: `docs/GBIF-OBIS_WoRMS.md`.
 
 ## Query
 

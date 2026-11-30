@@ -11,7 +11,7 @@ This folder holds two CSV files of the **marine** species and habitats protected
 | `export_eunis_crosswalk.R` | Exports the EUNIS 2022 ↔ Annex I crosswalk from the CRAN package (already run, output in `raw/eunis/`) |
 | `VALIDATION.md` | The checks and their actual results, the unresolved names, the exclusions and the cross-checks |
 | `build_log.json` | Machine-readable build log: unresolved names, fuzzy matches, expansions, exclusions |
-| `IMPLEMENTATION_PLAN.md` | The task plan, the design decisions and the detailed build steps |
+| `REPORT.md` | The task plan, the design decisions and the detailed build steps |
 | `raw/` | Every source as downloaded (PDF/XLSX/text), transcriptions of web-only texts, the WoRMS cache, and the EUNIS data |
 
 Build date: 2026-11-30. Nothing here has been pushed or published.

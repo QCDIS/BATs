@@ -1,0 +1,42 @@
+---
+name: bat-validate
+description: Build and validate a BAT in Docker and update its VALIDATION.md from the real results. Use when the user asks to validate, re-run validation, test, or check a BAT (BAT-SDM_MPAEU, BAT-eDNA_PEMA, BAT-eu_protected_marine_lists) after a change.
+---
+
+# Validate a BAT
+
+Each BAT has a `VALIDATION.md` that records what was actually run. Never edit numbers in it without running.
+
+## Per-BAT commands (run from Git Bash via the Bash tool; long runs with `run_in_background`)
+
+| BAT | Command | Needs | Time |
+|---|---|---|---|
+| `src/BAT-SDM_MPAEU` | `bash run_validation.sh validation_runs_<UTC>` | Docker, internet (S3 `obis-maps`) | minutes |
+| `src/BAT-SDM_MPAEU` (all scenarios) | `bash run_all_scenarios.sh [OUT] [TAXONID] [MODEL]` | same | longer |
+| `src/BAT-eDNA_PEMA` | `bash run_validation.sh [--skip-build] [--no-markers] [--no-dada2] --out validation_runs_<UTC>` | Docker, internet first time (~1.3 GB DBs into `data/dbs/`), `../BIO-PEMA` | long (DADA2 build adds 5.3 GB image) |
+| `src/BAT-eu_protected_marine_lists` | `python validate_lists.py` (rewrites `VALIDATION.md`) | pandas; AWS CLI for the S3 spot check | short |
+
+Use a new timestamped folder (`validation_runs_$(date -u +%Y%m%dT%H%M%SZ)`) unless the user wants `validation_runs/` replaced — the scripts **wipe** the target folder first. Output folders are git-ignored.
+
+Quick checks without the full script (SDM):
+
+```bash
+docker run --rm --name bmd-bat-sdm-mpaeu --network none --entrypoint python -w /app bmd-bat-sdm-mpaeu:1.0.0 -m pytest -q
+docker run --rm --name bmd-bat-sdm-mpaeu --entrypoint python -w /app -e MPA_RUN_INTEGRATION=1 bmd-bat-sdm-mpaeu:1.0.0 -m pytest -q
+```
+
+## Windows/Git Bash gotchas
+
+- `export MSYS_NO_PATHCONV=1` and mount with `$(pwd -W)` paths, as the scripts do.
+- Only one container per `--name`; for parallel runs add a suffix (`--name bmd-bat-sdm-mpaeu-151324-ssp245`).
+- After a run, `docker ps -a --filter name=bmd-bat` should show no leftovers.
+
+## Reading the results
+
+- `OUT/commands_and_results.txt`: build exit, pytest counts, per-run exit codes, error-case messages, validator summary.
+- SDM: expect build 0, pytest 31 passed online / 29 passed + 2 skipped offline, real runs 0, error cases 3/3/2/2/2, validator "ALL CHECKS PASSED" (191 PASS at last record). Differences from these are findings to report.
+- eDNA: `OUT/validation_report.md` — "ALL CHECKS PASSED" and the `| PASS |` count.
+
+## Updating VALIDATION.md
+
+Add a dated re-run entry (UTC time, exact command, output folder, build/pytest/run/validator results, leftover containers) under the existing re-run notes. If results changed versus the previous run, say what changed and compare `summary.json` sections. Report failures plainly with the log excerpt.

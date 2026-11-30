@@ -77,6 +77,6 @@ work/
 Rplots.pdf
 
 # ---------- AI Session Exports ----------
-session/
+.session/
 session-export-*.zip
 session-export-*/

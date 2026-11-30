@@ -1,1 +1,3 @@
-# BMD
+# BATs
+
+Biodiversity Analysis Tools

@@ -68,3 +68,6 @@ work/
 *.tmp
 *.bak
 Rplots.pdf
+
+# ---------- AI Session Exports ----------
+session-export-*.zip

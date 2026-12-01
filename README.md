@@ -12,11 +12,12 @@ engine (Argo in BMD, or NaaVRE).
 | [BAT-SDM_MPAEU](./src/BAT-SDM_MPAEU/README.md) | Marine species distribution and habitat suitability: reads the published MPA Europe SDMs (12,039 species) from the public `s3://obis-maps/sdm/` bucket, clips them to an area of interest, and reports suitability statistics, suitable area in km², and gain/loss under future climate: SSP1-2.6, SSP2-4.5, SSP3-7.0, SSP4-6.0 and SSP5-8.5, each for 2030–2050 (`dec50`) and 2080–2100 (`dec100`). `build_species_list.py` lists every taxon with published outputs in the bucket in `data/mpaeu_sdm_species.csv` (12,039 taxa, with taxonomy, available methods and scenarios, and an EU-protected flag; 333 are EU-protected). | [MPA Europe](https://mpa-europe.eu/) SDMs by OBIS |
 | [BAT-eu_protected_marine_lists](./src/BAT-eu_protected_marine_lists/README.md) | Input lists for BAT-SDM_MPAEU: 406 EU-protected marine species (one row per WoRMS AphiaID, with GBIF Backbone keys, OBIS taxon ids and Catalogue of Life ids) and 314 protected or threatened marine habitat types (with EUNIS 2022 codes and key species ids), merged from the Habitats and Birds Directives, OSPAR, the Barcelona Convention and the HELCOM Red List. `build_lists.py` rebuilds both CSVs from the official sources in `raw/`; `validate_lists.py` checks them. `mpaeu_s3_sdm_species.csv` is a copy of the SDM BAT's species list, for cross-referencing. | Official texts, WoRMS, GBIF, OBIS, Catalogue of Life, EUNIS 2022 |
 | [BAT-marine_habitat_diversity](./src/BAT-marine_habitat_diversity/README.md) | Marine habitat and seafloor heterogeneity: for an area of interest, derives seabed morphology (slope, VRM rugosity, BPI, landform classes) from EMODnet bathymetry, adds EUSeaMap 2025 substrate / biozone / EUNIS habitats and Bio-ORACLE seafloor temperature, salinity and currents, builds habitat class maps (incl. combined and k-means classes) and computes habitat richness, Shannon and Simpson diversity for the whole area and in a moving window. Ships with a small Iroise Sea sample dataset for offline tests. | EMODnet Bathymetry, EMODnet Seabed Habitats, Bio-ORACLE v3 |
+| [BAT-temporal_trends](./src/BAT-temporal_trends/README.md) | Temporal trends in marine biodiversity: per time bin and taxonomic group, effort-standardised species richness (rarefaction), Shannon/Simpson, community shares and abundance, Mann-Kendall/Sen trend tests, compositional turnover (Jaccard, Baselga, Bray-Curtis), species gained/lost and winners/losers, from OBIS, GBIF or your own Darwin Core data, optionally limited to EU-protected species. | OBIS and GBIF APIs, Darwin Core |
 
-BAT-eDNA_PEMA, BAT-SDM_MPAEU and BAT-marine_habitat_diversity each contain a `Dockerfile` and a `run_validation.sh` that builds the image and runs
-every test configuration in Docker. All four folders have a `VALIDATION.md` with the results.
+BAT-eDNA_PEMA, BAT-SDM_MPAEU, BAT-marine_habitat_diversity and BAT-temporal_trends each contain a `Dockerfile` and a `run_validation.sh` that builds the image and runs
+every test configuration in Docker. All five folders have a `VALIDATION.md` with the results.
 
-Planned marine BATs (see [BMD-Slack.md](./BMD-Slack.md)): temporal trends in marine biodiversity.
+Planned marine BATs (see [BMD-Slack.md](./BMD-Slack.md)): a fifth marine BAT is still open.
 
 ## Repository layout
 
@@ -28,6 +29,7 @@ BATs/
 │   ├── BAT-eu_protected_marine_lists/        # BAT input: EU-protected marine species and habitat lists (CSV)
 │   ├── BAT-marine_habitat_diversity/         # BAT: marine habitat / seafloor diversity (Python + Docker)
 │   ├── BAT-Policy/                           # plan: BAT outputs for policy makers (indicators, briefs, roadmap)
+│   ├── BAT-temporal_trends/                  # BAT: temporal trends in marine biodiversity (Python + Docker)
 │   ├── BIO-PEMA/                             # upstream: PEMA Nextflow pipeline (reference for BAT-eDNA_PEMA)
 │   ├── BIO-MPA-mpaeu_sdm-main/               # upstream: MPA Europe SDM modelling code (R)
 │   ├── BIO-MPA-mpaeu_msdm-main/              # upstream: obissdm R package (OBIS/GBIF data functions)

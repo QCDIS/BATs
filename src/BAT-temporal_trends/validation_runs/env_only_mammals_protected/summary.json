@@ -1,0 +1,250 @@
+{
+  "tool": {
+    "name": "temporal_trends_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T07:01:21+00:00"
+  },
+  "parameters": {
+    "source": "obis",
+    "input": "",
+    "event_file": "",
+    "aoi": "europe",
+    "taxon": "1837",
+    "start_year": 1990,
+    "end_year": 2019,
+    "bin_years": 5,
+    "group_rank": "family",
+    "groups": "",
+    "weight": "records",
+    "effort": "rarefy",
+    "rarefy_n": 0,
+    "min_records_bin": 50,
+    "min_bins_species": 3,
+    "min_bins_trend": 4,
+    "alpha": 0.05,
+    "dedupe": true,
+    "protected_only": true,
+    "protected_csv": "eu_protected_marine_species.csv",
+    "obis_mode": "auto",
+    "max_records": 100000,
+    "obis_url": "https://api.obis.org/v3",
+    "gbif_url": "https://api.gbif.org/v1",
+    "write_records": true,
+    "png": true,
+    "output_dir": "/output",
+    "aoi_kind": "bbox",
+    "aoi_bounds": [
+      -41.0,
+      20.0,
+      47.0,
+      89.0
+    ],
+    "obis_mode_used": "checklist"
+  },
+  "sources": {
+    "api": "https://api.obis.org/v3",
+    "query_total_records": 1116812,
+    "queries": [
+      {
+        "taxon": "1837",
+        "geometry": "POLYGON((-41.0 20.0,47.0 20.0,47.0 89.0,-41.0 89.0,-41.0 20.0))",
+        "absence": "false",
+        "taxonid": "1837"
+      }
+    ],
+    "records_all_ranks_per_bin": {
+      "1990-1994": 59000,
+      "1995-1999": 53520,
+      "2000-2004": 89491,
+      "2005-2009": 197040,
+      "2010-2014": 401512,
+      "2015-2019": 316249
+    }
+  },
+  "licence_note": "Records keep the licences of their source datasets (CC0 / CC-BY / CC-BY-NC); see the dataset column / dataset pages and cite the datasets used.",
+  "filtering": {
+    "note": "checklist mode: OBIS aggregates per taxon; no record-level filtering or dedupe"
+  },
+  "bins": [
+    "1990-1994",
+    "1995-1999",
+    "2000-2004",
+    "2005-2009",
+    "2010-2014",
+    "2015-2019"
+  ],
+  "totals": {
+    "records": 1063040,
+    "species": 46,
+    "groups": [
+      "Balaenidae",
+      "Balaenopteridae",
+      "Delphinidae",
+      "Eschrichtiidae",
+      "Kogiidae",
+      "Monodontidae",
+      "Mustelidae",
+      "Phocidae",
+      "Phocoenidae",
+      "Physeteridae",
+      "Ziphiidae"
+    ],
+    "sufficient_bins_all": 6,
+    "datasets": null,
+    "events": null,
+    "protected_species": 46
+  },
+  "trends_all_groups": {
+    "n_records": {
+      "trend": "no trend",
+      "mk_p": 0.060289,
+      "mk_tau": 0.733333,
+      "sen_slope_per_year": 12430.65,
+      "n_bins": 6
+    },
+    "n_species": {
+      "trend": "increasing",
+      "mk_p": 0.012899,
+      "mk_tau": 0.933333,
+      "sen_slope_per_year": 0.2,
+      "n_bins": 6
+    },
+    "richness_rarefied": {
+      "trend": "no trend",
+      "mk_p": 0.132855,
+      "mk_tau": 0.6,
+      "sen_slope_per_year": 0.182233,
+      "n_bins": 6
+    },
+    "chao1": {
+      "trend": "no trend",
+      "mk_p": 0.56609,
+      "mk_tau": 0.266667,
+      "sen_slope_per_year": 0.033333,
+      "n_bins": 6
+    },
+    "shannon": {
+      "trend": "no trend",
+      "mk_p": 1.0,
+      "mk_tau": -0.066667,
+      "sen_slope_per_year": -0.004005,
+      "n_bins": 6
+    },
+    "simpson": {
+      "trend": "no trend",
+      "mk_p": 0.707114,
+      "mk_tau": -0.2,
+      "sen_slope_per_year": -0.001642,
+      "n_bins": 6
+    },
+    "pielou": {
+      "trend": "no trend",
+      "mk_p": 0.45237,
+      "mk_tau": -0.333333,
+      "sen_slope_per_year": -0.001924,
+      "n_bins": 6
+    }
+  },
+  "significant_group_trends": [
+    {
+      "group": "Balaenopteridae",
+      "metric": "n_records",
+      "trend": "increasing",
+      "mk_p": 0.008535,
+      "sen_slope_per_year": 533.266667
+    },
+    {
+      "group": "Balaenopteridae",
+      "metric": "richness_rarefied",
+      "trend": "increasing",
+      "mk_p": 0.012899,
+      "sen_slope_per_year": 0.066667
+    },
+    {
+      "group": "Delphinidae",
+      "metric": "n_records",
+      "trend": "increasing",
+      "mk_p": 0.008535,
+      "sen_slope_per_year": 2409.4
+    },
+    {
+      "group": "Phocidae",
+      "metric": "richness_rarefied",
+      "trend": "increasing",
+      "mk_p": 0.024171,
+      "sen_slope_per_year": 0.04
+    },
+    {
+      "group": "Phocoenidae",
+      "metric": "n_records",
+      "trend": "increasing",
+      "mk_p": 0.024171,
+      "sen_slope_per_year": 2689.3
+    },
+    {
+      "group": "Physeteridae",
+      "metric": "n_records",
+      "trend": "increasing",
+      "mk_p": 0.008535,
+      "sen_slope_per_year": 706.04
+    },
+    {
+      "group": "Physeteridae",
+      "metric": "share_records",
+      "trend": "increasing",
+      "mk_p": 0.008535,
+      "sen_slope_per_year": 0.001117
+    },
+    {
+      "group": "ALL",
+      "metric": "n_species",
+      "trend": "increasing",
+      "mk_p": 0.012899,
+      "sen_slope_per_year": 0.2
+    }
+  ],
+  "species_status_all": {
+    "stable": 36,
+    "winner": 6,
+    "insufficient data": 4
+  },
+  "winners": [
+    "Physeter macrocephalus",
+    "Lutra lutra",
+    "Balaenoptera musculus",
+    "Balaenoptera edeni",
+    "Steno bredanensis",
+    "Monachus monachus"
+  ],
+  "losers": [],
+  "gained_lost_all": {
+    "persistent": 34,
+    "gained": 9
+  },
+  "turnover_all": {
+    "bin_first": "1990-1994",
+    "bin_second": "2015-2019",
+    "comparison": "first_last",
+    "n_shared": 34,
+    "n_only_first": 0,
+    "n_only_second": 9,
+    "jaccard": 0.209302,
+    "sorensen": 0.116883,
+    "beta_sim_turnover": 0.0,
+    "beta_sne_nestedness": 0.116883,
+    "bray_curtis": 0.37705
+  },
+  "outputs": {
+    "bin_metrics": "bin_metrics.csv",
+    "trends": "trends.csv",
+    "species_trends": "species_trends.csv",
+    "species_by_bin": "species_by_bin.csv",
+    "turnover": "turnover.csv",
+    "species_changes": "species_changes.csv",
+    "timeseries_png": "timeseries.png",
+    "species_trends_png": "species_trends.png",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "runtime_s": 5.6
+}

@@ -1,0 +1,240 @@
+{
+  "tool": {
+    "name": "temporal_trends_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T07:00:09+00:00"
+  },
+  "parameters": {
+    "source": "csv",
+    "input": "/data/test_data/synthetic_occurrence.csv",
+    "event_file": "",
+    "aoi": "0,50,10,56",
+    "taxon": "",
+    "start_year": 2000,
+    "end_year": 2017,
+    "bin_years": 3,
+    "group_rank": "class",
+    "groups": "",
+    "weight": "records",
+    "effort": "rarefy",
+    "rarefy_n": 0,
+    "min_records_bin": 20,
+    "min_bins_species": 3,
+    "min_bins_trend": 4,
+    "alpha": 0.05,
+    "dedupe": true,
+    "protected_only": false,
+    "protected_csv": "eu_protected_marine_species.csv",
+    "obis_mode": "auto",
+    "max_records": 100000,
+    "obis_url": "https://api.obis.org/v3",
+    "gbif_url": "https://api.gbif.org/v1",
+    "write_records": true,
+    "png": true,
+    "output_dir": "/output",
+    "aoi_kind": "bbox",
+    "aoi_bounds": [
+      0.0,
+      50.0,
+      10.0,
+      56.0
+    ],
+    "obis_mode_used": null
+  },
+  "sources": {
+    "input": "synthetic_occurrence.csv",
+    "event_file": null
+  },
+  "licence_note": "Records keep the licences of their source datasets (CC0 / CC-BY / CC-BY-NC); see the dataset column / dataset pages and cite the datasets used.",
+  "filtering": {
+    "input_rows": 765,
+    "absence_records": 1,
+    "not_species_level": 1,
+    "no_year": 0,
+    "outside_period": 1,
+    "no_coordinates": 1,
+    "outside_aoi": 1,
+    "duplicates": 0
+  },
+  "bins": [
+    "2000-2002",
+    "2003-2005",
+    "2006-2008",
+    "2009-2011",
+    "2012-2014",
+    "2015-2017"
+  ],
+  "totals": {
+    "records": 760,
+    "species": 6,
+    "groups": [
+      "Elasmobranchii",
+      "Teleostei"
+    ],
+    "sufficient_bins_all": 6,
+    "datasets": 3,
+    "events": 760,
+    "protected_species": 2
+  },
+  "trends_all_groups": {
+    "n_records": {
+      "trend": "no trend",
+      "mk_p": 0.1806,
+      "mk_tau": -0.533333,
+      "sen_slope_per_year": -1.666667,
+      "n_bins": 6
+    },
+    "n_species": {
+      "trend": "no trend",
+      "mk_p": 1.0,
+      "mk_tau": 0.0,
+      "sen_slope_per_year": 0.0,
+      "n_bins": 6
+    },
+    "richness_rarefied": {
+      "trend": "no trend",
+      "mk_p": 0.241567,
+      "mk_tau": 0.333333,
+      "sen_slope_per_year": 0.0,
+      "n_bins": 6
+    },
+    "chao1": {
+      "trend": "no trend",
+      "mk_p": 1.0,
+      "mk_tau": 0.0,
+      "sen_slope_per_year": 0.0,
+      "n_bins": 6
+    },
+    "shannon": {
+      "trend": "no trend",
+      "mk_p": 0.848312,
+      "mk_tau": 0.133333,
+      "sen_slope_per_year": 0.005396,
+      "n_bins": 6
+    },
+    "simpson": {
+      "trend": "no trend",
+      "mk_p": 0.56609,
+      "mk_tau": 0.266667,
+      "sen_slope_per_year": 0.001126,
+      "n_bins": 6
+    },
+    "pielou": {
+      "trend": "no trend",
+      "mk_p": 0.848312,
+      "mk_tau": 0.133333,
+      "sen_slope_per_year": 0.003353,
+      "n_bins": 6
+    },
+    "abundance_total": {
+      "trend": "no trend",
+      "mk_p": 0.45237,
+      "mk_tau": -0.333333,
+      "sen_slope_per_year": -3.466667,
+      "n_bins": 6
+    }
+  },
+  "significant_group_trends": [
+    {
+      "group": "Elasmobranchii",
+      "metric": "n_records",
+      "trend": "decreasing",
+      "mk_p": 0.008535,
+      "sen_slope_per_year": -1.666667
+    },
+    {
+      "group": "Elasmobranchii",
+      "metric": "shannon",
+      "trend": "decreasing",
+      "mk_p": 0.024171,
+      "sen_slope_per_year": -0.021416
+    },
+    {
+      "group": "Elasmobranchii",
+      "metric": "simpson",
+      "trend": "decreasing",
+      "mk_p": 0.024171,
+      "sen_slope_per_year": -0.02
+    },
+    {
+      "group": "Elasmobranchii",
+      "metric": "abundance_total",
+      "trend": "decreasing",
+      "mk_p": 0.024171,
+      "sen_slope_per_year": -3.733333
+    },
+    {
+      "group": "Elasmobranchii",
+      "metric": "share_records",
+      "trend": "decreasing",
+      "mk_p": 0.008535,
+      "sen_slope_per_year": -0.010033
+    },
+    {
+      "group": "Teleostei",
+      "metric": "shannon",
+      "trend": "increasing",
+      "mk_p": 0.035378,
+      "sen_slope_per_year": 0.025316
+    },
+    {
+      "group": "Teleostei",
+      "metric": "simpson",
+      "trend": "increasing",
+      "mk_p": 0.035378,
+      "sen_slope_per_year": 0.011904
+    },
+    {
+      "group": "Teleostei",
+      "metric": "share_records",
+      "trend": "increasing",
+      "mk_p": 0.008535,
+      "sen_slope_per_year": 0.010033
+    }
+  ],
+  "species_status_all": {
+    "stable": 2,
+    "loser": 2,
+    "winner": 1,
+    "insufficient data": 1
+  },
+  "winners": [
+    "Mullus surmuletus"
+  ],
+  "losers": [
+    "Gadus morhua",
+    "Raja clavata"
+  ],
+  "gained_lost_all": {
+    "persistent": 4,
+    "lost": 1,
+    "gained": 1
+  },
+  "turnover_all": {
+    "bin_first": "2000-2002",
+    "bin_second": "2015-2017",
+    "comparison": "first_last",
+    "n_shared": 4,
+    "n_only_first": 1,
+    "n_only_second": 1,
+    "jaccard": 0.333333,
+    "sorensen": 0.2,
+    "beta_sim_turnover": 0.2,
+    "beta_sne_nestedness": 0.0,
+    "bray_curtis": 0.53022
+  },
+  "outputs": {
+    "records": "records.csv",
+    "bin_metrics": "bin_metrics.csv",
+    "trends": "trends.csv",
+    "species_trends": "species_trends.csv",
+    "species_by_bin": "species_by_bin.csv",
+    "turnover": "turnover.csv",
+    "species_changes": "species_changes.csv",
+    "timeseries_png": "timeseries.png",
+    "species_trends_png": "species_trends.png",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "runtime_s": 1.79
+}

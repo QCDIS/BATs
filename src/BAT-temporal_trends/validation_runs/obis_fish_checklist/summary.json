@@ -1,0 +1,562 @@
+{
+  "tool": {
+    "name": "temporal_trends_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T07:01:14+00:00"
+  },
+  "parameters": {
+    "source": "obis",
+    "input": "",
+    "event_file": "",
+    "aoi": "-4,51,9,61",
+    "taxon": "10194",
+    "start_year": 1980,
+    "end_year": 2019,
+    "bin_years": 5,
+    "group_rank": "order",
+    "groups": "",
+    "weight": "records",
+    "effort": "rarefy",
+    "rarefy_n": 0,
+    "min_records_bin": 50,
+    "min_bins_species": 3,
+    "min_bins_trend": 4,
+    "alpha": 0.05,
+    "dedupe": true,
+    "protected_only": false,
+    "protected_csv": "eu_protected_marine_species.csv",
+    "obis_mode": "checklist",
+    "max_records": 100000,
+    "obis_url": "https://api.obis.org/v3",
+    "gbif_url": "https://api.gbif.org/v1",
+    "write_records": true,
+    "png": true,
+    "output_dir": "/output",
+    "aoi_kind": "bbox",
+    "aoi_bounds": [
+      -4.0,
+      51.0,
+      9.0,
+      61.0
+    ],
+    "obis_mode_used": "checklist"
+  },
+  "sources": {
+    "api": "https://api.obis.org/v3",
+    "query_total_records": 4150674,
+    "queries": [
+      {
+        "taxon": "10194",
+        "geometry": "POLYGON((-4.0 51.0,9.0 51.0,9.0 61.0,-4.0 61.0,-4.0 51.0))",
+        "absence": "false",
+        "taxonid": "10194"
+      }
+    ],
+    "records_all_ranks_per_bin": {
+      "1980-1984": 212300,
+      "1985-1989": 290790,
+      "1990-1994": 667354,
+      "1995-1999": 609691,
+      "2000-2004": 640544,
+      "2005-2009": 613865,
+      "2010-2014": 567839,
+      "2015-2019": 548291
+    }
+  },
+  "licence_note": "Records keep the licences of their source datasets (CC0 / CC-BY / CC-BY-NC); see the dataset column / dataset pages and cite the datasets used.",
+  "filtering": {
+    "note": "checklist mode: OBIS aggregates per taxon; no record-level filtering or dedupe"
+  },
+  "bins": [
+    "1980-1984",
+    "1985-1989",
+    "1990-1994",
+    "1995-1999",
+    "2000-2004",
+    "2005-2009",
+    "2010-2014",
+    "2015-2019"
+  ],
+  "totals": {
+    "records": 4066604,
+    "species": 276,
+    "groups": [
+      "Acanthuriformes",
+      "Acipenseriformes",
+      "Alepocephaliformes",
+      "Anguilliformes",
+      "Argentiniformes",
+      "Atheriniformes",
+      "Aulopiformes",
+      "Beloniformes",
+      "Blenniiformes",
+      "Callionymiformes",
+      "Carangaria incertae sedis",
+      "Carangiformes",
+      "Clupeiformes",
+      "Cypriniformes",
+      "Eupercaria incertae sedis",
+      "Gadiformes",
+      "Gobiesociformes",
+      "Gobiiformes",
+      "Lampriformes",
+      "Lophiiformes",
+      "Mugiliformes",
+      "Mulliformes",
+      "Myctophiformes",
+      "Notacanthiformes",
+      "Ophidiiformes",
+      "Osmeriformes",
+      "Perciformes",
+      "Pleuronectiformes",
+      "Salmoniformes",
+      "Scombriformes",
+      "Siluriformes",
+      "Stomiiformes",
+      "Syngnathiformes",
+      "Tetraodontiformes",
+      "Trachichthyiformes",
+      "Zeiformes"
+    ],
+    "sufficient_bins_all": 8,
+    "datasets": null,
+    "events": null,
+    "protected_species": 24
+  },
+  "trends_all_groups": {
+    "n_records": {
+      "trend": "no trend",
+      "mk_p": 1.0,
+      "mk_tau": 0.0,
+      "sen_slope_per_year": 1569.3,
+      "n_bins": 8
+    },
+    "n_species": {
+      "trend": "increasing",
+      "mk_p": 0.009375,
+      "mk_tau": 0.785714,
+      "sen_slope_per_year": 1.7,
+      "n_bins": 8
+    },
+    "richness_rarefied": {
+      "trend": "increasing",
+      "mk_p": 0.009375,
+      "mk_tau": 0.785714,
+      "sen_slope_per_year": 1.305411,
+      "n_bins": 8
+    },
+    "chao1": {
+      "trend": "increasing",
+      "mk_p": 0.018741,
+      "mk_tau": 0.714286,
+      "sen_slope_per_year": 1.884375,
+      "n_bins": 8
+    },
+    "shannon": {
+      "trend": "no trend",
+      "mk_p": 0.063487,
+      "mk_tau": 0.571429,
+      "sen_slope_per_year": 0.012818,
+      "n_bins": 8
+    },
+    "simpson": {
+      "trend": "no trend",
+      "mk_p": 0.536187,
+      "mk_tau": 0.214286,
+      "sen_slope_per_year": 0.000561,
+      "n_bins": 8
+    },
+    "pielou": {
+      "trend": "no trend",
+      "mk_p": 0.26551,
+      "mk_tau": 0.357143,
+      "sen_slope_per_year": 0.001136,
+      "n_bins": 8
+    }
+  },
+  "significant_group_trends": [
+    {
+      "group": "Argentiniformes",
+      "metric": "shannon",
+      "trend": "increasing",
+      "mk_p": 0.004434,
+      "sen_slope_per_year": 0.008479
+    },
+    {
+      "group": "Argentiniformes",
+      "metric": "simpson",
+      "trend": "increasing",
+      "mk_p": 0.004434,
+      "sen_slope_per_year": 0.00676
+    },
+    {
+      "group": "Argentiniformes",
+      "metric": "pielou",
+      "trend": "increasing",
+      "mk_p": 0.004434,
+      "sen_slope_per_year": 0.012233
+    },
+    {
+      "group": "Atheriniformes",
+      "metric": "pielou",
+      "trend": "increasing",
+      "mk_p": 0.027486,
+      "sen_slope_per_year": 0.021497
+    },
+    {
+      "group": "Beloniformes",
+      "metric": "n_records",
+      "trend": "decreasing",
+      "mk_p": 0.009375,
+      "sen_slope_per_year": -44.151429
+    },
+    {
+      "group": "Beloniformes",
+      "metric": "share_records",
+      "trend": "decreasing",
+      "mk_p": 0.009375,
+      "sen_slope_per_year": -0.000162
+    },
+    {
+      "group": "Blenniiformes",
+      "metric": "n_records",
+      "trend": "increasing",
+      "mk_p": 0.024171,
+      "sen_slope_per_year": 12.0
+    },
+    {
+      "group": "Blenniiformes",
+      "metric": "share_records",
+      "trend": "increasing",
+      "mk_p": 0.024171,
+      "sen_slope_per_year": 2e-05
+    },
+    {
+      "group": "Callionymiformes",
+      "metric": "shannon",
+      "trend": "increasing",
+      "mk_p": 0.001982,
+      "sen_slope_per_year": 0.00991
+    },
+    {
+      "group": "Callionymiformes",
+      "metric": "simpson",
+      "trend": "increasing",
+      "mk_p": 0.001982,
+      "sen_slope_per_year": 0.00589
+    },
+    {
+      "group": "Callionymiformes",
+      "metric": "pielou",
+      "trend": "increasing",
+      "mk_p": 0.004434,
+      "sen_slope_per_year": 0.010034
+    },
+    {
+      "group": "Callionymiformes",
+      "metric": "share_records",
+      "trend": "increasing",
+      "mk_p": 0.035448,
+      "sen_slope_per_year": 0.000665
+    },
+    {
+      "group": "Clupeiformes",
+      "metric": "share_records",
+      "trend": "decreasing",
+      "mk_p": 0.001982,
+      "sen_slope_per_year": -0.00468
+    },
+    {
+      "group": "Eupercaria incertae sedis",
+      "metric": "n_records",
+      "trend": "increasing",
+      "mk_p": 0.004434,
+      "sen_slope_per_year": 154.966667
+    },
+    {
+      "group": "Eupercaria incertae sedis",
+      "metric": "shannon",
+      "trend": "increasing",
+      "mk_p": 0.009375,
+      "sen_slope_per_year": 0.019966
+    },
+    {
+      "group": "Eupercaria incertae sedis",
+      "metric": "simpson",
+      "trend": "increasing",
+      "mk_p": 0.009375,
+      "sen_slope_per_year": 0.008361
+    },
+    {
+      "group": "Eupercaria incertae sedis",
+      "metric": "pielou",
+      "trend": "increasing",
+      "mk_p": 0.009375,
+      "sen_slope_per_year": 0.005172
+    },
+    {
+      "group": "Eupercaria incertae sedis",
+      "metric": "share_records",
+      "trend": "increasing",
+      "mk_p": 0.004434,
+      "sen_slope_per_year": 0.000229
+    },
+    {
+      "group": "Gadiformes",
+      "metric": "share_records",
+      "trend": "decreasing",
+      "mk_p": 0.001982,
+      "sen_slope_per_year": -0.006956
+    },
+    {
+      "group": "Gobiiformes",
+      "metric": "n_records",
+      "trend": "increasing",
+      "mk_p": 0.009375,
+      "sen_slope_per_year": 175.575
+    },
+    {
+      "group": "Gobiiformes",
+      "metric": "n_species",
+      "trend": "increasing",
+      "mk_p": 0.006091,
+      "sen_slope_per_year": 0.2
+    },
+    {
+      "group": "Gobiiformes",
+      "metric": "richness_rarefied",
+      "trend": "increasing",
+      "mk_p": 0.018741,
+      "sen_slope_per_year": 0.062461
+    },
+    {
+      "group": "Gobiiformes",
+      "metric": "chao1",
+      "trend": "increasing",
+      "mk_p": 0.006091,
+      "sen_slope_per_year": 0.2125
+    },
+    {
+      "group": "Gobiiformes",
+      "metric": "shannon",
+      "trend": "increasing",
+      "mk_p": 0.001982,
+      "sen_slope_per_year": 0.043754
+    },
+    {
+      "group": "Gobiiformes",
+      "metric": "simpson",
+      "trend": "increasing",
+      "mk_p": 0.004434,
+      "sen_slope_per_year": 0.018672
+    },
+    {
+      "group": "Gobiiformes",
+      "metric": "pielou",
+      "trend": "increasing",
+      "mk_p": 0.004434,
+      "sen_slope_per_year": 0.014313
+    },
+    {
+      "group": "Gobiiformes",
+      "metric": "share_records",
+      "trend": "increasing",
+      "mk_p": 0.018741,
+      "sen_slope_per_year": 0.00029
+    },
+    {
+      "group": "Lophiiformes",
+      "metric": "n_species",
+      "trend": "increasing",
+      "mk_p": 0.04852,
+      "sen_slope_per_year": 0.0
+    },
+    {
+      "group": "Lophiiformes",
+      "metric": "richness_rarefied",
+      "trend": "increasing",
+      "mk_p": 0.035448,
+      "sen_slope_per_year": 0.030344
+    },
+    {
+      "group": "Lophiiformes",
+      "metric": "chao1",
+      "trend": "increasing",
+      "mk_p": 0.04852,
+      "sen_slope_per_year": 0.0
+    },
+    {
+      "group": "Mugiliformes",
+      "metric": "shannon",
+      "trend": "increasing",
+      "mk_p": 0.009375,
+      "sen_slope_per_year": 0.01785
+    },
+    {
+      "group": "Mugiliformes",
+      "metric": "simpson",
+      "trend": "increasing",
+      "mk_p": 0.009375,
+      "sen_slope_per_year": 0.011368
+    },
+    {
+      "group": "Mugiliformes",
+      "metric": "share_records",
+      "trend": "decreasing",
+      "mk_p": 0.018741,
+      "sen_slope_per_year": -0.000106
+    },
+    {
+      "group": "Perciformes",
+      "metric": "n_species",
+      "trend": "increasing",
+      "mk_p": 0.046063,
+      "sen_slope_per_year": 0.436667
+    },
+    {
+      "group": "Perciformes",
+      "metric": "richness_rarefied",
+      "trend": "increasing",
+      "mk_p": 0.035448,
+      "sen_slope_per_year": 0.191369
+    },
+    {
+      "group": "Perciformes",
+      "metric": "chao1",
+      "trend": "increasing",
+      "mk_p": 0.046063,
+      "sen_slope_per_year": 0.466667
+    },
+    {
+      "group": "Perciformes",
+      "metric": "share_records",
+      "trend": "increasing",
+      "mk_p": 0.009375,
+      "sen_slope_per_year": 0.002374
+    },
+    {
+      "group": "Pleuronectiformes",
+      "metric": "shannon",
+      "trend": "increasing",
+      "mk_p": 0.004434,
+      "sen_slope_per_year": 0.007755
+    },
+    {
+      "group": "Pleuronectiformes",
+      "metric": "simpson",
+      "trend": "increasing",
+      "mk_p": 0.009375,
+      "sen_slope_per_year": 0.001221
+    },
+    {
+      "group": "Salmoniformes",
+      "metric": "n_records",
+      "trend": "increasing",
+      "mk_p": 0.035448,
+      "sen_slope_per_year": 24.946667
+    },
+    {
+      "group": "Syngnathiformes",
+      "metric": "n_records",
+      "trend": "increasing",
+      "mk_p": 0.009375,
+      "sen_slope_per_year": 48.675
+    },
+    {
+      "group": "Syngnathiformes",
+      "metric": "n_species",
+      "trend": "increasing",
+      "mk_p": 0.048885,
+      "sen_slope_per_year": 0.073333
+    },
+    {
+      "group": "Syngnathiformes",
+      "metric": "richness_rarefied",
+      "trend": "increasing",
+      "mk_p": 0.035448,
+      "sen_slope_per_year": 0.069132
+    },
+    {
+      "group": "ALL",
+      "metric": "n_species",
+      "trend": "increasing",
+      "mk_p": 0.009375,
+      "sen_slope_per_year": 1.7
+    },
+    {
+      "group": "ALL",
+      "metric": "richness_rarefied",
+      "trend": "increasing",
+      "mk_p": 0.009375,
+      "sen_slope_per_year": 1.305411
+    },
+    {
+      "group": "ALL",
+      "metric": "chao1",
+      "trend": "increasing",
+      "mk_p": 0.018741,
+      "sen_slope_per_year": 1.884375
+    }
+  ],
+  "species_status_all": {
+    "stable": 112,
+    "insufficient data": 99,
+    "winner": 53,
+    "loser": 12
+  },
+  "winners": [
+    "Ammodytes marinus",
+    "Callionymus lyra",
+    "Buglossidium luteum",
+    "Solea solea",
+    "Arnoglossus laterna",
+    "Echiichthys vipera",
+    "Agonus cataphractus",
+    "Pungitius pungitius",
+    "Dicentrarchus labrax",
+    "Gasterosteus aculeatus"
+  ],
+  "losers": [
+    "Melanogrammus aeglefinus",
+    "Clupea harengus",
+    "Merlangius merlangus",
+    "Sprattus sprattus",
+    "Trisopterus esmarkii",
+    "Belone belone",
+    "Alosa fallax",
+    "Chelon labrosus",
+    "Ciliata mustela",
+    "Anarhichas lupus"
+  ],
+  "gained_lost_all": {
+    "persistent": 117,
+    "gained": 71,
+    "lost": 18
+  },
+  "turnover_all": {
+    "bin_first": "1980-1984",
+    "bin_second": "2015-2019",
+    "comparison": "first_last",
+    "n_shared": 117,
+    "n_only_first": 18,
+    "n_only_second": 71,
+    "jaccard": 0.432039,
+    "sorensen": 0.275542,
+    "beta_sim_turnover": 0.133333,
+    "beta_sne_nestedness": 0.142208,
+    "bray_curtis": 0.577626
+  },
+  "outputs": {
+    "bin_metrics": "bin_metrics.csv",
+    "trends": "trends.csv",
+    "species_trends": "species_trends.csv",
+    "species_by_bin": "species_by_bin.csv",
+    "turnover": "turnover.csv",
+    "species_changes": "species_changes.csv",
+    "timeseries_png": "timeseries.png",
+    "species_trends_png": "species_trends.png",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "runtime_s": 6.85
+}

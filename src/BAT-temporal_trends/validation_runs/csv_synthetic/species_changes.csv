@@ -1,0 +1,13 @@
+group,species,bin_first,bin_last,records_first,records_last,rate_first,rate_last,change,protection
+Elasmobranchii,Raja clavata,2000-2002,2015-2017,25,0,0.5555555556,0,lost,OSPAR; HELCOM VU
+Elasmobranchii,Scyliorhinus canicula,2000-2002,2015-2017,20,20,0.4444444444,1,persistent,
+Teleostei,Clupea harengus,2000-2002,2015-2017,30,30,0.3157894737,0.2727272727,persistent,
+Teleostei,Gadus morhua,2000-2002,2015-2017,60,10,0.6315789474,0.09090909091,persistent,OSPAR; HELCOM EN
+Teleostei,Mullus surmuletus,2000-2002,2015-2017,5,50,0.05263157895,0.4545454545,persistent,
+Teleostei,Sardina pilchardus,2000-2002,2015-2017,0,20,0,0.1818181818,gained,
+ALL,Clupea harengus,2000-2002,2015-2017,30,30,0.2142857143,0.2307692308,persistent,
+ALL,Gadus morhua,2000-2002,2015-2017,60,10,0.4285714286,0.07692307692,persistent,OSPAR; HELCOM EN
+ALL,Mullus surmuletus,2000-2002,2015-2017,5,50,0.03571428571,0.3846153846,persistent,
+ALL,Raja clavata,2000-2002,2015-2017,25,0,0.1785714286,0,lost,OSPAR; HELCOM VU
+ALL,Sardina pilchardus,2000-2002,2015-2017,0,20,0,0.1538461538,gained,
+ALL,Scyliorhinus canicula,2000-2002,2015-2017,20,20,0.1428571429,0.1538461538,persistent,

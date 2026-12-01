@@ -1,0 +1,201 @@
+{
+  "tool": {
+    "name": "temporal_trends_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T07:00:29+00:00"
+  },
+  "parameters": {
+    "source": "obis",
+    "input": "",
+    "event_file": "",
+    "aoi": "3,51.5,5,53.5",
+    "taxon": "1806",
+    "start_year": 1990,
+    "end_year": 2019,
+    "bin_years": 5,
+    "group_rank": "class",
+    "groups": "",
+    "weight": "records",
+    "effort": "rarefy",
+    "rarefy_n": 0,
+    "min_records_bin": 50,
+    "min_bins_species": 3,
+    "min_bins_trend": 4,
+    "alpha": 0.05,
+    "dedupe": true,
+    "protected_only": false,
+    "protected_csv": "eu_protected_marine_species.csv",
+    "obis_mode": "auto",
+    "max_records": 100000,
+    "obis_url": "https://api.obis.org/v3",
+    "gbif_url": "https://api.gbif.org/v1",
+    "write_records": true,
+    "png": true,
+    "output_dir": "/output",
+    "aoi_kind": "bbox",
+    "aoi_bounds": [
+      3.0,
+      51.5,
+      5.0,
+      53.5
+    ],
+    "obis_mode_used": "records"
+  },
+  "sources": {
+    "api": "https://api.obis.org/v3",
+    "query_total_records": 32300,
+    "queries": [
+      {
+        "taxon": "1806",
+        "geometry": "POLYGON((3.0 51.5,5.0 51.5,5.0 53.5,3.0 53.5,3.0 51.5))",
+        "absence": "false",
+        "taxonid": "1806"
+      }
+    ]
+  },
+  "licence_note": "Records keep the licences of their source datasets (CC0 / CC-BY / CC-BY-NC); see the dataset column / dataset pages and cite the datasets used.",
+  "filtering": {
+    "input_rows": 32300,
+    "absence_records": 0,
+    "not_species_level": 3695,
+    "no_year": 0,
+    "outside_period": 0,
+    "no_coordinates": 0,
+    "outside_aoi": 0,
+    "duplicates": 4792
+  },
+  "bins": [
+    "1990-1994",
+    "1995-1999",
+    "2000-2004",
+    "2005-2009",
+    "2010-2014",
+    "2015-2019"
+  ],
+  "totals": {
+    "records": 23813,
+    "species": 20,
+    "groups": [
+      "Asteroidea",
+      "Echinoidea",
+      "Holothuroidea",
+      "Ophiuroidea"
+    ],
+    "sufficient_bins_all": 6,
+    "datasets": 37,
+    "events": 15071,
+    "protected_species": 1
+  },
+  "trends_all_groups": {
+    "n_records": {
+      "trend": "no trend",
+      "mk_p": 0.132855,
+      "mk_tau": 0.6,
+      "sen_slope_per_year": 229.4,
+      "n_bins": 6
+    },
+    "n_species": {
+      "trend": "no trend",
+      "mk_p": 0.848312,
+      "mk_tau": -0.133333,
+      "sen_slope_per_year": -0.066667,
+      "n_bins": 6
+    },
+    "richness_rarefied": {
+      "trend": "no trend",
+      "mk_p": 1.0,
+      "mk_tau": -0.066667,
+      "sen_slope_per_year": -0.070058,
+      "n_bins": 6
+    },
+    "chao1": {
+      "trend": "no trend",
+      "mk_p": 0.848312,
+      "mk_tau": -0.133333,
+      "sen_slope_per_year": -0.066667,
+      "n_bins": 6
+    },
+    "shannon": {
+      "trend": "no trend",
+      "mk_p": 0.707114,
+      "mk_tau": -0.2,
+      "sen_slope_per_year": -0.004037,
+      "n_bins": 6
+    },
+    "simpson": {
+      "trend": "no trend",
+      "mk_p": 0.707114,
+      "mk_tau": -0.2,
+      "sen_slope_per_year": -0.000307,
+      "n_bins": 6
+    },
+    "pielou": {
+      "trend": "no trend",
+      "mk_p": 0.707114,
+      "mk_tau": -0.2,
+      "sen_slope_per_year": -0.001672,
+      "n_bins": 6
+    },
+    "abundance_total": {
+      "trend": "no trend",
+      "mk_p": 0.45237,
+      "mk_tau": 0.333333,
+      "sen_slope_per_year": 86673.146667,
+      "n_bins": 6
+    }
+  },
+  "significant_group_trends": [
+    {
+      "group": "Ophiuroidea",
+      "metric": "abundance_total",
+      "trend": "increasing",
+      "mk_p": 0.008535,
+      "sen_slope_per_year": 13898.78
+    }
+  ],
+  "species_status_all": {
+    "stable": 9,
+    "insufficient data": 8,
+    "loser": 2,
+    "winner": 1
+  },
+  "winners": [
+    "Ophiura ophiura"
+  ],
+  "losers": [
+    "Echinocardium cordatum",
+    "Acrocnida brachiata"
+  ],
+  "gained_lost_all": {
+    "persistent": 11,
+    "lost": 5,
+    "gained": 2
+  },
+  "turnover_all": {
+    "bin_first": "1990-1994",
+    "bin_second": "2015-2019",
+    "comparison": "first_last",
+    "n_shared": 11,
+    "n_only_first": 5,
+    "n_only_second": 2,
+    "jaccard": 0.388889,
+    "sorensen": 0.241379,
+    "beta_sim_turnover": 0.153846,
+    "beta_sne_nestedness": 0.087533,
+    "bray_curtis": 0.376359
+  },
+  "outputs": {
+    "records": "records.csv",
+    "bin_metrics": "bin_metrics.csv",
+    "trends": "trends.csv",
+    "species_trends": "species_trends.csv",
+    "species_by_bin": "species_by_bin.csv",
+    "turnover": "turnover.csv",
+    "species_changes": "species_changes.csv",
+    "timeseries_png": "timeseries.png",
+    "species_trends_png": "species_trends.png",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "runtime_s": 13.09
+}

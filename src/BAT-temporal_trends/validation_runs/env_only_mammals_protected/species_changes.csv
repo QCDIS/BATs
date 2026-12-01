@@ -1,0 +1,83 @@
+group,species,bin_first,bin_last,records_first,records_last,rate_first,rate_last,change,protection
+Balaenopteridae,Balaenoptera acutorostrata,1990-1994,2015-2019,1751,3965,0.5217520858,0.2036989468,persistent,HD IV; Barcelona II
+Balaenopteridae,Balaenoptera borealis,1990-1994,2015-2019,6,1083,0.00178784267,0.0556383252,persistent,HD IV; Barcelona II
+Balaenopteridae,Balaenoptera edeni,1990-1994,2015-2019,0,406,0,0.02085795017,gained,HD IV
+Balaenopteridae,Balaenoptera musculus,1990-1994,2015-2019,0,1617,0,0.08307218084,gained,HD IV; OSPAR
+Balaenopteridae,Balaenoptera physalus,1990-1994,2015-2019,642,6550,0.1912991657,0.3365014128,persistent,HD IV; Barcelona II
+Balaenopteridae,Megaptera novaeangliae,1990-1994,2015-2019,957,5844,0.2851609058,0.3002311842,persistent,HD IV; Barcelona II
+Delphinidae,Delphinus delphis,1990-1994,2015-2019,2729,23831,0.1736667939,0.3313911447,persistent,HD IV; Barcelona II
+Delphinidae,Feresa attenuata,1990-1994,2015-2019,0,4,0,5.562353988e-05,gained,HD IV
+Delphinidae,Globicephala macrorhynchus,1990-1994,2015-2019,9,2790,0.0005727376861,0.03879741907,persistent,HD IV
+Delphinidae,Globicephala melas,1990-1994,2015-2019,419,1161,0.02666412117,0.01614473245,persistent,HD IV; Barcelona II
+Delphinidae,Grampus griseus,1990-1994,2015-2019,485,5828,0.03086419753,0.08104349761,persistent,HD IV; Barcelona II
+Delphinidae,Lagenorhynchus albirostris,1990-1994,2015-2019,1346,1556,0.08565610284,0.02163755701,persistent,HD IV
+Delphinidae,Orcinus orca,1990-1994,2015-2019,455,1692,0.02895507191,0.02352875737,persistent,HD IV; Barcelona II
+Delphinidae,Pseudorca crassidens,1990-1994,2015-2019,2,430,0.0001272750414,0.005979530537,persistent,HD IV; Barcelona II
+Delphinidae,Stenella attenuata,1990-1994,2015-2019,4,9,0.0002545500827,0.0001251529647,persistent,HD IV
+Delphinidae,Stenella clymene,1990-1994,2015-2019,1,17,6.363752068e-05,0.0002364000445,persistent,HD IV
+Delphinidae,Stenella coeruleoalba,1990-1994,2015-2019,1491,4626,0.09488354334,0.06432862387,persistent,HD IV; Barcelona II
+Delphinidae,Stenella frontalis,1990-1994,2015-2019,33,7212,0.002100038183,0.1002892424,persistent,HD IV
+Delphinidae,Stenella longirostris,1990-1994,2015-2019,1,58,6.363752068e-05,0.0008065413283,persistent,HD IV
+Delphinidae,Steno bredanensis,1990-1994,2015-2019,0,287,0,0.003990988987,gained,HD IV; Barcelona II
+Delphinidae,Tursiops truncatus,1990-1994,2015-2019,8739,22411,0.5561282932,0.3116447881,persistent,HD II;IV; Barcelona II
+Monodontidae,Delphinapterus leucas,2010-2014,2015-2019,118,269,0.9147286822,0.9817518248,persistent,HD IV
+Monodontidae,Monodon monoceros,2010-2014,2015-2019,11,5,0.08527131783,0.01824817518,persistent,HD IV
+Mustelidae,Lutra lutra,2005-2009,2015-2019,351,17496,1,1,persistent,HD II;IV
+Phocidae,Cystophora cristata,1990-1994,2015-2019,11,729,0.0006017176303,0.0108900242,persistent,HD V
+Phocidae,Erignathus barbatus,1990-1994,2015-2019,48,223,0.002625676932,0.003331241971,persistent,HD V
+Phocidae,Halichoerus grypus,1990-1994,2015-2019,16620,25076,0.9091406378,0.3745929312,persistent,HD II;V
+Phocidae,Monachus monachus,1990-1994,2015-2019,0,91,0,0.001359385737,gained,HD II;IV; Barcelona II
+Phocidae,Pagophilus groenlandicus,1990-1994,2015-2019,518,849,0.02833543023,0.01268262078,persistent,HD V
+Phocidae,Phoca vitulina,1990-1994,2015-2019,1022,38476,0.05590503802,0.5747662155,persistent,HD II;V
+Phocidae,Pusa hispida,1990-1994,2015-2019,62,1498,0.003391499371,0.02237758059,persistent,HD II;V; HELCOM EN
+Phocoenidae,Phocoena phocoena,1990-1994,2015-2019,15664,100165,1,1,persistent,HD II;IV; OSPAR; Barcelona II; HELCOM CR
+Physeteridae,Physeter macrocephalus,1990-1994,2015-2019,615,18266,1,1,persistent,HD IV; Barcelona II
+Ziphiidae,Hyperoodon ampullatus,1995-1999,2015-2019,213,842,0.7269624573,0.5322376738,persistent,HD IV
+Ziphiidae,Mesoplodon bidens,1995-1999,2015-2019,14,333,0.04778156997,0.2104930468,persistent,HD IV
+Ziphiidae,Mesoplodon densirostris,1995-1999,2015-2019,4,75,0.01365187713,0.04740834387,persistent,HD IV; Barcelona II
+Ziphiidae,Mesoplodon europaeus,1995-1999,2015-2019,8,12,0.02730375427,0.007585335019,persistent,HD IV
+Ziphiidae,Mesoplodon mirus,1995-1999,2015-2019,1,9,0.003412969283,0.005689001264,persistent,HD IV
+Ziphiidae,Ziphius cavirostris,1995-1999,2015-2019,53,311,0.180887372,0.1965865992,persistent,HD IV; Barcelona II
+ALL,Balaena mysticetus,1990-1994,2015-2019,1,407,1.862474857e-05,0.001372519264,persistent,HD IV; OSPAR
+ALL,Balaenoptera acutorostrata,1990-1994,2015-2019,1751,3965,0.03261193474,0.01337110291,persistent,HD IV; Barcelona II
+ALL,Balaenoptera borealis,1990-1994,2015-2019,6,1083,0.0001117484914,0.00365218271,persistent,HD IV; Barcelona II
+ALL,Balaenoptera edeni,1990-1994,2015-2019,0,406,0,0.001369146981,gained,HD IV
+ALL,Balaenoptera musculus,1990-1994,2015-2019,0,1617,0,0.005452981941,gained,HD IV; OSPAR
+ALL,Balaenoptera physalus,1990-1994,2015-2019,642,6550,0.01195708858,0.02208845499,persistent,HD IV; Barcelona II
+ALL,Cystophora cristata,1990-1994,2015-2019,11,729,0.0002048722342,0.002458394456,persistent,HD V
+ALL,Delphinapterus leucas,1990-1994,2015-2019,1,269,1.862474857e-05,0.000907144182,persistent,HD IV
+ALL,Delphinus delphis,1990-1994,2015-2019,2729,23831,0.05082693884,0.08036488104,persistent,HD IV; Barcelona II
+ALL,Erignathus barbatus,1990-1994,2015-2019,48,223,0.0008939879312,0.0007520191546,persistent,HD V
+ALL,Eubalaena glacialis,1990-1994,2015-2019,0,6,0,2.023369923e-05,gained,HD IV; OSPAR; Barcelona II
+ALL,Feresa attenuata,1990-1994,2015-2019,0,4,0,1.348913282e-05,gained,HD IV
+ALL,Globicephala macrorhynchus,1990-1994,2015-2019,9,2790,0.0001676227371,0.00940867014,persistent,HD IV
+ALL,Globicephala melas,1990-1994,2015-2019,419,1161,0.007803769649,0.0039152208,persistent,HD IV; Barcelona II
+ALL,Grampus griseus,1990-1994,2015-2019,485,5828,0.009033003054,0.01965366651,persistent,HD IV; Barcelona II
+ALL,Halichoerus grypus,1990-1994,2015-2019,16620,25076,0.3095433212,0.08456337363,persistent,HD II;V
+ALL,Hyperoodon ampullatus,1990-1994,2015-2019,24,842,0.0004469939656,0.002839462458,persistent,HD IV
+ALL,Kogia breviceps,1990-1994,2015-2019,4,18,7.449899426e-05,6.070109768e-05,persistent,HD IV
+ALL,Kogia sima,1990-1994,2015-2019,1,2,1.862474857e-05,6.744566409e-06,persistent,Barcelona II
+ALL,Lagenorhynchus albirostris,1990-1994,2015-2019,1346,1556,0.02506891157,0.005247272666,persistent,HD IV
+ALL,Lutra lutra,1990-1994,2015-2019,7,17496,0.00013037324,0.05900146694,persistent,HD II;IV
+ALL,Megaptera novaeangliae,1990-1994,2015-2019,957,5844,0.01782388438,0.01970762305,persistent,HD IV; Barcelona II
+ALL,Mesoplodon bidens,1990-1994,2015-2019,12,333,0.0002234969828,0.001122970307,persistent,HD IV
+ALL,Mesoplodon densirostris,1990-1994,2015-2019,1,75,1.862474857e-05,0.0002529212403,persistent,HD IV; Barcelona II
+ALL,Mesoplodon europaeus,1990-1994,2015-2019,0,12,0,4.046739845e-05,gained,HD IV
+ALL,Mesoplodon mirus,1990-1994,2015-2019,0,9,0,3.035054884e-05,gained,HD IV
+ALL,Monachus monachus,1990-1994,2015-2019,0,91,0,0.0003068777716,gained,HD II;IV; Barcelona II
+ALL,Monodon monoceros,1990-1994,2015-2019,0,5,0,1.686141602e-05,gained,HD IV
+ALL,Orcinus orca,1990-1994,2015-2019,455,1692,0.008474260597,0.005705903182,persistent,HD IV; Barcelona II
+ALL,Pagophilus groenlandicus,1990-1994,2015-2019,518,849,0.009647619757,0.00286306844,persistent,HD V
+ALL,Phoca vitulina,1990-1994,2015-2019,1022,38476,0.01903449303,0.1297519686,persistent,HD II;V
+ALL,Phocoena phocoena,1990-1994,2015-2019,15664,100165,0.2917380615,0.3377847472,persistent,HD II;IV; OSPAR; Barcelona II; HELCOM CR
+ALL,Physeter macrocephalus,1990-1994,2015-2019,615,18266,0.01145422037,0.06159812501,persistent,HD IV; Barcelona II
+ALL,Pseudorca crassidens,1990-1994,2015-2019,2,430,3.724949713e-05,0.001450081778,persistent,HD IV; Barcelona II
+ALL,Pusa hispida,1990-1994,2015-2019,62,1498,0.001154734411,0.00505168024,persistent,HD II;V; HELCOM EN
+ALL,Stenella attenuata,1990-1994,2015-2019,4,9,7.449899426e-05,3.035054884e-05,persistent,HD IV
+ALL,Stenella clymene,1990-1994,2015-2019,1,17,1.862474857e-05,5.732881447e-05,persistent,HD IV
+ALL,Stenella coeruleoalba,1990-1994,2015-2019,1491,4626,0.02776950011,0.0156001821,persistent,HD IV; Barcelona II
+ALL,Stenella frontalis,1990-1994,2015-2019,33,7212,0.0006146167027,0.02432090647,persistent,HD IV
+ALL,Stenella longirostris,1990-1994,2015-2019,1,58,1.862474857e-05,0.0001955924259,persistent,HD IV
+ALL,Steno bredanensis,1990-1994,2015-2019,0,287,0,0.0009678452796,gained,HD IV; Barcelona II
+ALL,Tursiops truncatus,1990-1994,2015-2019,8739,22411,0.1627616777,0.07557623889,persistent,HD II;IV; Barcelona II
+ALL,Ziphius cavirostris,1990-1994,2015-2019,11,311,0.0002048722342,0.001048780077,persistent,HD IV; Barcelona II

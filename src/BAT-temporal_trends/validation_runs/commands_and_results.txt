@@ -1,0 +1,208 @@
+### docker build
+build exit=0
+bmd-bat-temporal-trends:1.0.0 750MB
+### pytest offline (--network none)
+testpaths: tests
+collecting ... collected 35 items
+
+tests/test_unit.py::test_defaults PASSED                                 [  2%]
+tests/test_unit.py::test_env_vars_and_cli_precedence PASSED              [  5%]
+tests/test_unit.py::test_bad_values[env0] PASSED                         [  8%]
+tests/test_unit.py::test_bad_values[env1] PASSED                         [ 11%]
+tests/test_unit.py::test_bad_values[env2] PASSED                         [ 14%]
+tests/test_unit.py::test_bad_values[env3] PASSED                         [ 17%]
+tests/test_unit.py::test_bad_values[env4] PASSED                         [ 20%]
+tests/test_unit.py::test_bad_values[env5] PASSED                         [ 22%]
+tests/test_unit.py::test_bad_values[env6] PASSED                         [ 25%]
+tests/test_unit.py::test_bad_values[env7] PASSED                         [ 28%]
+tests/test_unit.py::test_bad_values[env8] PASSED                         [ 31%]
+tests/test_unit.py::test_bad_values[env9] PASSED                         [ 34%]
+tests/test_unit.py::test_bad_values[env10] PASSED                        [ 37%]
+tests/test_unit.py::test_bad_values[env11] PASSED                        [ 40%]
+tests/test_unit.py::test_bad_cli_choice_exits PASSED                     [ 42%]
+tests/test_unit.py::test_aoi_wkt_and_geojson PASSED                      [ 45%]
+tests/test_unit.py::test_bins PASSED                                     [ 48%]
+tests/test_unit.py::test_rarefaction_matches_enumeration PASSED          [ 51%]
+tests/test_unit.py::test_chao1_and_diversity PASSED                      [ 54%]
+tests/test_unit.py::test_mann_kendall_and_sen PASSED                     [ 57%]
+tests/test_unit.py::test_beta_pair PASSED                                [ 60%]
+tests/test_unit.py::test_binomial PASSED                                 [ 62%]
+tests/test_unit.py::test_normalise_records PASSED                        [ 65%]
+tests/test_unit.py::test_join_events_with_parents PASSED                 [ 68%]
+tests/test_unit.py::test_read_dwca_event_core PASSED                     [ 71%]
+tests/test_unit.py::test_run_csv_synthetic PASSED                        [ 74%]
+tests/test_unit.py::test_protected_only_groups_and_abundance PASSED      [ 77%]
+tests/test_unit.py::test_taxon_filter_csv_and_effort_none PASSED         [ 80%]
+tests/test_unit.py::test_obis_records_mode PASSED                        [ 82%]
+tests/test_unit.py::test_obis_checklist_mode PASSED                      [ 85%]
+tests/test_unit.py::test_gbif_limit_and_records PASSED                   [ 88%]
+tests/test_unit.py::test_main_exit_codes PASSED                          [ 91%]
+tests/test_unit.py::test_bundled_protected_list PASSED                   [ 94%]
+tests/test_unit.py::test_independent_validator_on_synthetic PASSED       [ 97%]
+tests/test_unit.py::test_trend_ignores_float_noise PASSED                [100%]
+
+============================== 35 passed in 2.77s ==============================
+### synthetic Darwin Core inputs
+wrote 765 rows to /data/test_data
+### real runs
+csv_synthetic exit=0 (4 s)  args: --source csv --input /data/test_data/synthetic_occurrence.csv --start-year 2000 --end-year 2017 --bin-years 3 --min-records-bin 20 --aoi 0,50,10,56
+dwca_synthetic exit=0 (4 s)  args: --source csv --input /data/test_data/synthetic_event_dwca.zip --start-year 2000 --end-year 2017 --bin-years 3 --min-records-bin 20 --aoi 0,50,10,56
+obis_echinodermata exit=0 (15 s)  args: --source obis --taxon 1806 --aoi 3,51.5,5,53.5 --start-year 1990 --end-year 2019 --bin-years 5
+gbif_echinodermata exit=0 (36 s)  args: --source gbif --taxon 50 --aoi 3,51.5,5,53.5 --start-year 2000 --end-year 2019 --bin-years 4
+obis_fish_checklist exit=0 (9 s)  args: --source obis --taxon 10194 --aoi -4,51,9,61 --start-year 1980 --end-year 2019 --bin-years 5 --obis-mode checklist --group-rank order
+### env-only run (Argo style): marine mammals, European extent, EU-protected species only
+env_only_mammals_protected exit=0 (7 s)
+### error handling
+missing_input exit=3 (2 s)  args: --source csv --input /data/nope.csv
+csv_no_input exit=2 (2 s)  args: --source csv
+bad_bbox exit=2 (2 s)  args: --aoi 10,50,5,60
+bad_years exit=2 (3 s)  args: --start-year 2010 --end-year 2000
+unknown_taxon exit=3 (2 s)  args: --source obis --taxon Notarealus speciesus
+gbif_too_many exit=2 (3 s)  args: --source gbif --taxon 50 --aoi -4,51,9,61 --max-records 1000
+bad_env exit=2
+  missing_input: ERROR not found: input file not found: /data/nope.csv
+  csv_no_input: ERROR invalid input: source=csv needs --input (or TT_INPUT)
+  bad_bbox: ERROR invalid input: bbox must satisfy minx<maxx and miny<maxy, got '10,50,5,60'
+  bad_years: ERROR invalid input: start-year 2010 is after end-year 2000
+  unknown_taxon: ERROR not found: taxon 'Notarealus speciesus' not found in OBIS
+  gbif_too_many: ERROR invalid input: GBIF query matches 293409 records > limit 1000 (max-records, GBIF search API cap 100000); narrow aoi/taxon/years, or use a GBIF download as --source csv
+  bad_env: ERROR invalid input: bad value for TT_BIN_YEARS='abc': invalid literal for int() with base 10: 'abc'
+### key results
+csv_synthetic: records 760 species 6 groups 2 mode None | rarefied richness no trend 0.241567 | shannon no trend | status {'stable': 2, 'loser': 2, 'winner': 1, 'insufficient data': 1} | gained/lost {'persistent': 4, 'lost': 1, 'gained': 1} | winners ['Mullus surmuletus'] losers ['Gadus morhua', 'Raja clavata'] | protected 2 | runtime 1.79
+dwca_synthetic: records 760 species 6 groups 2 mode None | rarefied richness no trend 0.241567 | shannon no trend | status {'stable': 2, 'loser': 2, 'winner': 1, 'insufficient data': 1} | gained/lost {'persistent': 4, 'lost': 1, 'gained': 1} | winners ['Mullus surmuletus'] losers ['Gadus morhua', 'Raja clavata'] | protected 2 | runtime 1.81
+obis_echinodermata: records 23813 species 20 groups 4 mode records | rarefied richness no trend 1.0 | shannon no trend | status {'stable': 9, 'insufficient data': 8, 'loser': 2, 'winner': 1} | gained/lost {'persistent': 11, 'lost': 5, 'gained': 2} | winners ['Ophiura ophiura'] losers ['Echinocardium cordatum', 'Acrocnida brachiata'] | protected 1 | runtime 13.09
+gbif_echinodermata: records 24791 species 26 groups 3 mode None | rarefied richness no trend 1.0 | shannon no trend | status {'insufficient data': 14, 'stable': 12} | gained/lost {'persistent': 12, 'gained': 4, 'lost': 2} | winners [] losers [] | protected 1 | runtime 33.75
+obis_fish_checklist: records 4066604 species 276 groups 36 mode checklist | rarefied richness increasing 0.009375 | shannon no trend | status {'stable': 112, 'insufficient data': 99, 'winner': 53, 'loser': 12} | gained/lost {'persistent': 117, 'gained': 71, 'lost': 18} | winners ['Ammodytes marinus', 'Callionymus lyra', 'Buglossidium luteum'] losers ['Melanogrammus aeglefinus', 'Clupea harengus', 'Merlangius merlangus'] | protected 24 | runtime 6.85
+env_only_mammals_protected: records 1063040 species 46 groups 11 mode checklist | rarefied richness no trend 0.132855 | shannon no trend | status {'stable': 36, 'winner': 6, 'insufficient data': 4} | gained/lost {'persistent': 34, 'gained': 9} | winners ['Physeter macrocephalus', 'Lutra lutra', 'Balaenoptera musculus'] losers [] | protected 46 | runtime 5.6
+### independent validation (tests/validate_outputs.py)
+== /runs/csv_synthetic
+  PASS output records.csv exists
+  PASS output bin_metrics.csv exists
+  PASS output trends.csv exists
+  PASS output species_trends.csv exists
+  PASS output species_by_bin.csv exists
+  PASS output turnover.csv exists
+  PASS output species_changes.csv exists
+  PASS output timeseries.png exists
+  PASS output species_trends.png exists
+  PASS output summary.json exists
+  PASS output summary.csv exists
+  PASS summary.json has no NaN/inf
+  PASS records.csv rows 760 == totals.records
+  PASS species count matches records.csv
+  PASS all records inside the period
+  PASS all records inside the AOI bounds
+  PASS n_records/n_species/Shannon/Simpson/Chao1 match records.csv for all group-bins; rarefied richness matches Monte Carlo (12 group-bins)
+  PASS reporting rates sum to 1 in each of 18 group-bins
+  PASS Sen slope (theilslopes), OLS (polyfit), MK sign (kendalltau) and trend label agree for 26 group-metric tests
+  PASS Jaccard and Bray-Curtis (scipy) agree for 18 bin pairs
+  PASS species gained/lost equal the set differences in 3 groups
+  PASS summary gained_lost_all matches species_changes.csv
+== /runs/dwca_synthetic
+  PASS output records.csv exists
+  PASS output bin_metrics.csv exists
+  PASS output trends.csv exists
+  PASS output species_trends.csv exists
+  PASS output species_by_bin.csv exists
+  PASS output turnover.csv exists
+  PASS output species_changes.csv exists
+  PASS output timeseries.png exists
+  PASS output species_trends.png exists
+  PASS output summary.json exists
+  PASS output summary.csv exists
+  PASS summary.json has no NaN/inf
+  PASS records.csv rows 760 == totals.records
+  PASS species count matches records.csv
+  PASS all records inside the period
+  PASS all records inside the AOI bounds
+  PASS n_records/n_species/Shannon/Simpson/Chao1 match records.csv for all group-bins; rarefied richness matches Monte Carlo (12 group-bins)
+  PASS reporting rates sum to 1 in each of 18 group-bins
+  PASS Sen slope (theilslopes), OLS (polyfit), MK sign (kendalltau) and trend label agree for 26 group-metric tests
+  PASS Jaccard and Bray-Curtis (scipy) agree for 18 bin pairs
+  PASS species gained/lost equal the set differences in 3 groups
+  PASS summary gained_lost_all matches species_changes.csv
+== /runs/obis_echinodermata
+  PASS output records.csv exists
+  PASS output bin_metrics.csv exists
+  PASS output trends.csv exists
+  PASS output species_trends.csv exists
+  PASS output species_by_bin.csv exists
+  PASS output turnover.csv exists
+  PASS output species_changes.csv exists
+  PASS output timeseries.png exists
+  PASS output species_trends.png exists
+  PASS output summary.json exists
+  PASS output summary.csv exists
+  PASS summary.json has no NaN/inf
+  PASS records.csv rows 23813 == totals.records
+  PASS species count matches records.csv
+  PASS all records inside the period
+  PASS all records inside the AOI bounds
+  PASS n_records/n_species/Shannon/Simpson/Chao1 match records.csv for all group-bins; rarefied richness matches Monte Carlo (12 group-bins)
+  PASS reporting rates sum to 1 in each of 24 group-bins
+  PASS Sen slope (theilslopes), OLS (polyfit), MK sign (kendalltau) and trend label agree for 35 group-metric tests
+  PASS Jaccard and Bray-Curtis (scipy) agree for 24 bin pairs
+  PASS species gained/lost equal the set differences in 4 groups
+  PASS summary gained_lost_all matches species_changes.csv
+== /runs/gbif_echinodermata
+  PASS output records.csv exists
+  PASS output bin_metrics.csv exists
+  PASS output trends.csv exists
+  PASS output species_trends.csv exists
+  PASS output species_by_bin.csv exists
+  PASS output turnover.csv exists
+  PASS output species_changes.csv exists
+  PASS output timeseries.png exists
+  PASS output species_trends.png exists
+  PASS output summary.json exists
+  PASS output summary.csv exists
+  PASS summary.json has no NaN/inf
+  PASS records.csv rows 24791 == totals.records
+  PASS species count matches records.csv
+  PASS all records inside the period
+  PASS all records inside the AOI bounds
+  PASS n_records/n_species/Shannon/Simpson/Chao1 match records.csv for all group-bins; rarefied richness matches Monte Carlo (12 group-bins)
+  PASS reporting rates sum to 1 in each of 20 group-bins
+  PASS Sen slope (theilslopes), OLS (polyfit), MK sign (kendalltau) and trend label agree for 35 group-metric tests
+  PASS Jaccard and Bray-Curtis (scipy) agree for 20 bin pairs
+  PASS species gained/lost equal the set differences in 4 groups
+  PASS summary gained_lost_all matches species_changes.csv
+== /runs/obis_fish_checklist
+  PASS output bin_metrics.csv exists
+  PASS output trends.csv exists
+  PASS output species_trends.csv exists
+  PASS output species_by_bin.csv exists
+  PASS output turnover.csv exists
+  PASS output species_changes.csv exists
+  PASS output timeseries.png exists
+  PASS output species_trends.png exists
+  PASS output summary.json exists
+  PASS output summary.csv exists
+  PASS summary.json has no NaN/inf
+  PASS n_records/n_species/Shannon/Simpson/Chao1 match species_by_bin.csv for all group-bins; rarefied richness matches Monte Carlo (12 group-bins)
+  PASS reporting rates sum to 1 in each of 187 group-bins
+  PASS Sen slope (theilslopes), OLS (polyfit), MK sign (kendalltau) and trend label agree for 179 group-metric tests
+  PASS Jaccard and Bray-Curtis (scipy) agree for 184 bin pairs
+  PASS species gained/lost equal the set differences in 26 groups
+  PASS summary gained_lost_all matches species_changes.csv
+== /runs/env_only_mammals_protected
+  PASS output bin_metrics.csv exists
+  PASS output trends.csv exists
+  PASS output species_trends.csv exists
+  PASS output species_by_bin.csv exists
+  PASS output turnover.csv exists
+  PASS output species_changes.csv exists
+  PASS output timeseries.png exists
+  PASS output species_trends.png exists
+  PASS output summary.json exists
+  PASS output summary.csv exists
+  PASS summary.json has no NaN/inf
+  PASS n_records/n_species/Shannon/Simpson/Chao1 match species_by_bin.csv for all group-bins; rarefied richness matches Monte Carlo (12 group-bins)
+  PASS reporting rates sum to 1 in each of 47 group-bins
+  PASS Sen slope (theilslopes), OLS (polyfit), MK sign (kendalltau) and trend label agree for 53 group-metric tests
+  PASS Jaccard and Bray-Curtis (scipy) agree for 45 bin pairs
+  PASS species gained/lost equal the set differences in 9 groups
+  PASS summary gained_lost_all matches species_changes.csv
+
+ALL PASS
+validate exit=0

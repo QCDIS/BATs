@@ -79,6 +79,8 @@ work/
 *.tmp
 *.bak
 Rplots.pdf
+# GDAL statistics sidecars written by QGIS/GDAL when a GeoTIFF is opened
+*.aux.xml
 
 # ---------- graphify knowledge graph: keep the outputs, ignore cache and machine-local state ----------
 graphify-out/cache/

@@ -9,8 +9,8 @@ engine (Argo in BMD, or NaaVRE).
 | BAT | What it does | Based on |
 |---|---|---|
 | [BAT-eDNA_PEMA](./src/BAT-eDNA_PEMA/README.md) | eDNA metabarcoding: turns paired-end amplicon reads (16S/18S, COI, ITS, 12S) into an ASV/OTU abundance table with a taxonomy for each ASV/OTU. Re-implements PEMA's Nextflow pipeline as one Python file (`pema_edna.py`) and one Docker image. | [PEMA](https://github.com/hariszaf/pema) v3.0.0 |
-| [BAT-SDM_MPAEU](./src/BAT-SDM_MPAEU/README.md) | Marine species distribution and habitat suitability: reads the published MPA Europe SDMs (12,039 species) from the public `s3://obis-maps/sdm/` bucket, clips them to an area of interest, and reports suitability statistics, suitable area in km², and gain/loss under future climate: SSP1-2.6, SSP2-4.5, SSP3-7.0, SSP4-6.0 and SSP5-8.5, each for 2030–2050 (`dec50`) and 2080–2100 (`dec100`). | [MPA Europe](https://mpa-europe.eu/) SDMs by OBIS |
-| [BAT-eu_protected_marine_lists](./src/BAT-eu_protected_marine_lists/README.md) | Input lists for BAT-SDM_MPAEU: 406 EU-protected marine species (one row per WoRMS AphiaID, with GBIF Backbone keys, OBIS taxon ids and Catalogue of Life ids) and 314 protected or threatened marine habitat types (with EUNIS 2022 codes and key species ids), merged from the Habitats and Birds Directives, OSPAR, the Barcelona Convention and the HELCOM Red List. `build_lists.py` rebuilds both CSVs from the official sources in `raw/`; `validate_lists.py` checks them. | Official texts, WoRMS, GBIF, OBIS, Catalogue of Life, EUNIS 2022 |
+| [BAT-SDM_MPAEU](./src/BAT-SDM_MPAEU/README.md) | Marine species distribution and habitat suitability: reads the published MPA Europe SDMs (12,039 species) from the public `s3://obis-maps/sdm/` bucket, clips them to an area of interest, and reports suitability statistics, suitable area in km², and gain/loss under future climate: SSP1-2.6, SSP2-4.5, SSP3-7.0, SSP4-6.0 and SSP5-8.5, each for 2030–2050 (`dec50`) and 2080–2100 (`dec100`). `build_species_list.py` lists every taxon with published outputs in the bucket in `data/mpaeu_sdm_species.csv` (12,039 taxa, with taxonomy, available methods and scenarios, and an EU-protected flag; 333 are EU-protected). | [MPA Europe](https://mpa-europe.eu/) SDMs by OBIS |
+| [BAT-eu_protected_marine_lists](./src/BAT-eu_protected_marine_lists/README.md) | Input lists for BAT-SDM_MPAEU: 406 EU-protected marine species (one row per WoRMS AphiaID, with GBIF Backbone keys, OBIS taxon ids and Catalogue of Life ids) and 314 protected or threatened marine habitat types (with EUNIS 2022 codes and key species ids), merged from the Habitats and Birds Directives, OSPAR, the Barcelona Convention and the HELCOM Red List. `build_lists.py` rebuilds both CSVs from the official sources in `raw/`; `validate_lists.py` checks them. `mpaeu_s3_sdm_species.csv` is a copy of the SDM BAT's species list, for cross-referencing. | Official texts, WoRMS, GBIF, OBIS, Catalogue of Life, EUNIS 2022 |
 | [BAT-marine_habitat_diversity](./src/BAT-marine_habitat_diversity/README.md) | Marine habitat and seafloor heterogeneity: for an area of interest, derives seabed morphology (slope, VRM rugosity, BPI, landform classes) from EMODnet bathymetry, adds EUSeaMap 2025 substrate / biozone / EUNIS habitats and Bio-ORACLE seafloor temperature, salinity and currents, builds habitat class maps (incl. combined and k-means classes) and computes habitat richness, Shannon and Simpson diversity for the whole area and in a moving window. Ships with a small Iroise Sea sample dataset for offline tests. | EMODnet Bathymetry, EMODnet Seabed Habitats, Bio-ORACLE v3 |
 
 BAT-eDNA_PEMA, BAT-SDM_MPAEU and BAT-marine_habitat_diversity each contain a `Dockerfile` and a `run_validation.sh` that builds the image and runs
@@ -74,20 +74,32 @@ summary and main communities. Rebuild it with `/graphify` in Claude Code.
 - [GBIF vs. OBIS](./docs/GBIF-OBIS_WoRMS.md): how the two handle taxonomic names and identifiers (WoRMS).
 - The MPA Europe data paper (PDF) the SDM BAT is based on.
 
+## Validation results and test data
+
+The validation and scenario outputs are kept in Git, so the numbers in each `VALIDATION.md` can be checked
+against the actual files:
+
+| Folder | Content | Size |
+|---|---|---|
+| `src/BAT-eDNA_PEMA/validation_runs/`, `validation_runs_rerun_20261130-1151/`, `validation_runs_rerun_20261130-1631/` | Three full validation runs of every test configuration | ~385 MB each |
+| `src/BAT-SDM_MPAEU/validation_runs/`, `validation_runs_20261130T115116Z/` | SDM validation runs | ~2 MB each |
+| `src/BAT-SDM_MPAEU/scenario_runs_20261130_all_ssp/` | Europe and North Sea runs for every SSP and period, with `all_scenarios_summary.csv` | ~10 MB |
+| `src/BAT-marine_habitat_diversity/validation_runs/` | Habitat diversity validation runs | ~8 MB |
+
+Test inputs are in Git too: the eDNA test reads (`src/BAT-eDNA_PEMA/data/16S_real/`, `COI_mock/`, and `markers/`
+for 12S, 16S, 18S, COI and ITS), the Iroise sample for the habitat diversity BAT, and the cached WoRMS, GBIF, OBIS
+and Catalogue of Life API responses in `src/BAT-eu_protected_marine_lists/raw/{worms,gbif,obis,col}_cache/`
+(~5,700 files), so `build_lists.py` rebuilds the lists offline with exactly the same taxonomy.
+
 ## Not in Git
 
-Large and generated files are excluded by [.gitignore](./.gitignore):
+Excluded by [.gitignore](./.gitignore):
 
-- `src/BAT-eDNA_PEMA/data/`: reference databases (~8 GB, downloaded by `run_validation.sh`) and test datasets
-  (regenerated by `tests/make_test_data.py`).
-- `validation_runs*/` and `scenario_runs*/` output folders.
+- `src/BAT-eDNA_PEMA/data/dbs/`: reference databases (~8 GB, single files up to 3 GB, downloaded by `run_validation.sh`).
 - `archive/*.zip`.
+- `*.aux.xml`: GDAL statistics files that GIS tools write next to GeoTIFFs.
 - `.session/` and `session-export-*`: AI session exports.
 - `graphify-out/cache/` and graphify's machine-local state files.
-
-The cached WoRMS, GBIF, OBIS and Catalogue of Life API responses in
-`src/BAT-eu_protected_marine_lists/raw/{worms,gbif,obis,col}_cache/` *are* in Git (~5,700 files), so
-`build_lists.py` rebuilds the lists offline with exactly the same taxonomy.
 
 ## License
 

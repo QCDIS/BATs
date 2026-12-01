@@ -213,7 +213,7 @@ def env(name: str, default):
 
 def truthy(v) -> bool:
     """CSV booleans are written as True/False; accept the usual spellings."""
-    return str(v).strip().lower() in {"1", "true", "yes", "on"}
+    return str(v).strip().lower() in TRUE_STRINGS
 
 
 def fnum(v):
@@ -285,7 +285,7 @@ def instruments_of(row: dict) -> list[str]:
     for key, col, kind, _ in INSTRUMENTS:
         v = row.get(col, "")
         if (kind == "bool" and truthy(v)) or (kind == "text" and str(v).strip()):
-            out.append(f"{key} {v}".strip() if kind == "text" and key in ("HD", "Barcelona", "HELCOM") else key)
+            out.append(f"{key} {v}".strip() if kind == "text" and key in INSTRUMENTS_WITH_CATEGORY else key)
     return out
 
 
@@ -293,34 +293,38 @@ def instruments_of(row: dict) -> list[str]:
 def sdm_confidence(model: str, fit_points, signs: list[int], cur_area: float) -> tuple[str, str]:
     """High / medium / low label for a species' SDM result in one AOI (plan section 6.5).
 
-    high:   ensemble model, >= 100 fitting records, and all SSPs agree on the sign of change in both periods;
-    low:    < 30 fitting records, or the species has no suitable habitat in the AOI today (change is undefined);
+    high:   ensemble model, >= CONF_MIN_RECORDS_HIGH (100) fitting records, and all SSPs agree on the sign of change
+            in both periods;
+    low:    < CONF_MIN_RECORDS_LOW (30) fitting records, or the species has no suitable habitat in the AOI today
+            (change is undefined);
     medium: everything else (single algorithm, 30-99 records, or SSPs disagree on the sign).
     """
     fp = fnum(fit_points)       # number of occurrence records MPA Europe used to fit the model
     reasons = []
-    if fp is not None and fp < 30:
+    if fp is not None and fp < CONF_MIN_RECORDS_LOW:
         return "low", f"only {int(fp)} fitting records"
     if not cur_area:
         return "low", "no suitable habitat in the area today"
     # signs: +1 / -1 / 0 per scenario run. The scenarios "agree" when no run gains while another loses.
     agree = len({s for s in signs if s != 0}) <= 1
-    if model != "ensemble":
+    if model != ENSEMBLE_MODEL:
         reasons.append(f"single algorithm ({model})")
-    if fp is None or fp < 100:
-        reasons.append("fewer than 100 fitting records" if fp is not None else "fitting records unknown")
+    if fp is None or fp < CONF_MIN_RECORDS_HIGH:
+        reasons.append(f"fewer than {CONF_MIN_RECORDS_HIGH} fitting records" if fp is not None
+                       else "fitting records unknown")
     if not agree:
         reasons.append("scenarios disagree on the direction of change")
     if not reasons:
-        return "high", "ensemble, >= 100 records, scenarios agree"
+        return "high", f"ensemble, >= {CONF_MIN_RECORDS_HIGH} records, scenarios agree"
     return "medium", "; ".join(reasons)
 
 
 def edna_confidence(rank: str, n_classifiers_agree: int | None = None) -> str:
     """Fallback eDNA confidence from the assigned rank, used only when no best-hit identity is available
-    (edna_detections() normally labels by identity: >= 99 % high, >= 97 % medium, else low)."""
+    (edna_detections() normally labels by identity: >= EDNA_IDENTITY_HIGH (99 %) high, >= EDNA_IDENTITY_MEDIUM
+    (97 %) medium, else low)."""
     r = (rank or "").lower()
-    if r == "species" and (n_classifiers_agree is None or n_classifiers_agree >= 2):
+    if r == "species" and (n_classifiers_agree is None or n_classifiers_agree >= EDNA_MIN_CLASSIFIERS_AGREE):
         return "high" if n_classifiers_agree else "medium"
     if r in ("species", "genus"):
         return "medium"
@@ -405,10 +409,10 @@ def write_cog(path: str, arr: np.ndarray, profile: dict, nodata, dtype: str) -> 
     rio = _rio()
     p = dict(profile)
     p.update(driver="GTiff", dtype=dtype, count=1, nodata=nodata, compress="deflate", tiled=True,
-             blockxsize=256, blockysize=256)
+             blockxsize=COG_TILE, blockysize=COG_TILE)
     for k in ("photometric",):
         p.pop(k, None)
-    if arr.shape[0] < 256 or arr.shape[1] < 256:
+    if arr.shape[0] < COG_TILE or arr.shape[1] < COG_TILE:
         p.update(tiled=False)
         p.pop("blockxsize", None)
         p.pop("blockysize", None)
@@ -444,7 +448,7 @@ class Context:
 
     def __init__(self, a):
         self.a = a
-        self.aois = {r["aoi_id"]: r for r in read_csv(os.path.join(a.aoi_dir, "aois.csv"))}
+        self.aois = {r["aoi_id"]: r for r in read_csv(os.path.join(a.aoi_dir, AOI_INDEX_CSV))}
         self.species = read_csv(a.species_csv)
         self.habitats = read_csv(a.habitats_csv)
         self.sdm_species = {}
@@ -487,7 +491,7 @@ def load_sdm_runs(root: str, aid: str) -> dict:
         if not os.path.isdir(tdir):
             continue
         for tag in os.listdir(tdir):
-            p = os.path.join(tdir, tag, "summary.json")
+            p = os.path.join(tdir, tag, SUMMARY_JSON)
             if os.path.exists(p):
                 try:
                     d = load_json(p)
@@ -555,7 +559,8 @@ def species_table(ctx: Context, aid: str, runs: dict, ref_runs: dict) -> list[di
                 row[f"stable_area_km2_{ssp}_{dec}"] = fnum(ch.get("stable_area_km2"))
                 if pct is not None:
                     vals.append(pct)
-                    signs.append(int(np.sign(round(pct, 1))))   # changes below 0.05 % count as no change
+                    # changes below 0.05 % (rounded to CHANGE_SIGN_DECIMALS) count as no change
+                    signs.append(int(np.sign(round(pct, CHANGE_SIGN_DECIMALS))))
             if vals:
                 row[f"pct_change_min_{dec}"] = min(vals)
                 row[f"pct_change_max_{dec}"] = max(vals)
@@ -569,7 +574,8 @@ def species_table(ctx: Context, aid: str, runs: dict, ref_runs: dict) -> list[di
 
 def future_prospects(row: dict) -> str:
     """Plain-language reading of the projected change (supporting the Art. 17 'future prospects' parameter)."""
-    # The thresholds (50 %, 30 %, +-5 %) are this tool's reading of the model output; see README "Rules".
+    # The thresholds (PROSPECTS_POOR_PCT -50 %, PROSPECTS_INADEQUATE_PCT -30 %, PROSPECTS_STABLE_PCT +-5 %) are this
+    # tool's reading of the model output; see README "Rules".
     if not row.get("present_now"):
         gain = [row.get(f"future_area_km2_{s}_dec50") or 0 for s in SSPS]
         return "not suitable now; suitable under some scenarios by 2050" if any(g > 0 for g in gain) \
@@ -580,15 +586,17 @@ def future_prospects(row: dict) -> str:
         return "current only (no scenario runs)"
     worst = min(x for x in (lo, lo2) if x is not None)
     best = max(x for x in (hi, hi2) if x is not None)
-    if worst <= -50:
+    stable = PROSPECTS_STABLE_PCT
+    if worst <= PROSPECTS_POOR_PCT:
         return "poor: loses more than half of suitable habitat under at least one scenario"
-    if worst <= -30:
-        return "inadequate: loses 30-50 % of suitable habitat under at least one scenario"
-    if worst < -5 and best > 5:
+    if worst <= PROSPECTS_INADEQUATE_PCT:
+        return (f"inadequate: loses {-PROSPECTS_INADEQUATE_PCT:.0f}-{-PROSPECTS_POOR_PCT:.0f} % of suitable habitat "
+                f"under at least one scenario")
+    if worst < -stable and best > stable:
         return "uncertain: scenarios disagree (loss and gain)"
-    if best >= -5 and worst >= -5:
+    if best >= -stable and worst >= -stable:
         return "good: stable or increasing under all scenarios"
-    return "slight decline (< 30 %) under some scenarios"
+    return f"slight decline (< {-PROSPECTS_INADEQUATE_PCT:.0f} %) under some scenarios"
 
 
 # --------------------------------------------------------------------------------------------- SDM rasters
@@ -596,8 +604,7 @@ def stack_sdm_rasters(runs: dict, outdir: str, scen_tags: list[str]) -> dict:
     """Protected-species richness (sum of binary maps) now and per scenario, and refugia (count of species whose
     habitat stays suitable) per scenario. Returns {name: (array, profile, transform, crs)} and writes COGs."""
     # All runs of one area share the same SDM grid (same AOI window), so their rasters can be added cell by cell.
-    # binary_cog.tif: 1 suitable, 0 not suitable, 255 no data (outside the species' mask);
-    # change_cog.tif: 0 unsuitable in both, 1 loss, 2 stable, 3 gain, 255 no data.
+    # Raster codes: see SDM_SUITABLE, SDM_NODATA and CHANGE_STABLE at the top of the file.
     out = {}
     tags = ["current"] + scen_tags
     for tag in tags:
@@ -608,7 +615,7 @@ def stack_sdm_rasters(runs: dict, outdir: str, scen_tags: list[str]) -> dict:
             d = t.get(tag)
             if not d:
                 continue
-            p = os.path.join(d["_dir"], "binary_cog.tif")
+            p = os.path.join(d["_dir"], SDM_BINARY_MAP)
             if not os.path.exists(p):
                 continue
             arr, profile, tr, crs, _ = read_band(p)
@@ -619,14 +626,14 @@ def stack_sdm_rasters(runs: dict, outdir: str, scen_tags: list[str]) -> dict:
             if arr.shape != acc.shape:
                 LOG.warning("grid mismatch for %s %s; skipped", tid, tag)
                 continue
-            acc += (arr == 1)          # one more taxon with suitable habitat in this cell
-            valid |= arr != 255        # a cell has data when at least one taxon's model covers it
+            acc += (arr == SDM_SUITABLE)      # one more taxon with suitable habitat in this cell
+            valid |= arr != SDM_NODATA        # a cell has data when at least one taxon's model covers it
             n += 1
         if acc is None:
             continue
-        acc = np.where(valid, acc, -1)     # -1 = no taxon modelled here (nodata of the output)
+        acc = np.where(valid, acc, OUTPUT_NODATA)     # no taxon modelled here
         name = "richness_" + tag
-        write_cog(os.path.join(outdir, f"{name}_cog.tif"), acc, prof, -1, "int16")
+        write_cog(os.path.join(outdir, f"{name}_cog.tif"), acc, prof, OUTPUT_NODATA, "int16")
         out[name] = (acc, prof, trans, crs0, n)
         if tag != "current":
             ref = None
@@ -634,17 +641,17 @@ def stack_sdm_rasters(runs: dict, outdir: str, scen_tags: list[str]) -> dict:
                 d = t.get(tag)
                 if not d:
                     continue
-                p = os.path.join(d["_dir"], "change_cog.tif")
+                p = os.path.join(d["_dir"], SDM_CHANGE_MAP)
                 if not os.path.exists(p):
                     continue
                 arr, _, _, _, _ = read_band(p)
                 if ref is None:
                     ref = np.zeros(arr.shape, np.int32)
                 if arr.shape == ref.shape:
-                    ref += (arr == 2)          # habitat suitable now and still suitable under this scenario
+                    ref += (arr == CHANGE_STABLE)   # habitat suitable now and still suitable under this scenario
             if ref is not None:
-                ref = np.where(valid, ref, -1)
-                write_cog(os.path.join(outdir, f"refugia_{tag}_cog.tif"), ref, prof, -1, "int16")
+                ref = np.where(valid, ref, OUTPUT_NODATA)
+                write_cog(os.path.join(outdir, f"refugia_{tag}_cog.tif"), ref, prof, OUTPUT_NODATA, "int16")
                 out["refugia_" + tag] = (ref, prof, trans, crs0, n)
     return out
 
@@ -698,11 +705,10 @@ def heterogeneity(hsum: dict) -> dict:
     Pielou evenness) from the habitat diversity summary."""
     dv = hsum.get("diversity") or {}
     out = {}
-    for scheme in ("combined", "eunis", "substrate", "landform", "biozone", "depth_zone", "kmeans"):
+    for scheme in HETEROGENEITY_SCHEMES:
         s = dv.get(scheme)
         if s:
-            out[scheme] = {k: s.get(k) for k in ("richness", "shannon", "simpson", "effective_number", "evenness",
-                                                 "classified_fraction")}
+            out[scheme] = {k: s.get(k) for k in HETEROGENEITY_METRICS}
     return out
 
 
@@ -745,7 +751,7 @@ def sdm_value_at(sdm_root: str, aoi_ids: list, tid: str, lon: float, lat: float)
     for aid in aoi_ids:
         if not aid:
             continue
-        p = os.path.join(sdm_root, aid, tid, "current", "binary_cog.tif")
+        p = os.path.join(sdm_root, aid, tid, "current", SDM_BINARY_MAP)
         if not os.path.exists(p):
             continue
         with _rio().open(p) as ds:
@@ -755,7 +761,7 @@ def sdm_value_at(sdm_root: str, aoi_ids: list, tid: str, lon: float, lat: float)
             r, c = ds.index(lon, lat)      # row/column of the cell containing the point
             r, c = min(max(r, 0), ds.height - 1), min(max(c, 0), ds.width - 1)
             v = int(ds.read(1, window=((r, r + 1), (c, c + 1)))[0, 0])
-            return None if v == 255 else v
+            return None if v == SDM_NODATA else v
     return None
 
 
@@ -779,19 +785,19 @@ def edna_detections(ctx: Context, folder: str, aid: str, sdm_root: str) -> dict:
     detection x sample, with coordinates). For each protected taxon: how many of its samples lie inside the area
     polygon, and how many sample points fall in modelled suitable habitat (SDM current binary map of the area,
     else of its reference region)."""
-    det_p = os.path.join(folder, "detection", "protected_species_detected.tsv")
+    det_p = os.path.join(folder, EDNA_PROTECTED_TSV)
     if not os.path.exists(det_p):
-        raise NotFound(f"no detection/protected_species_detected.tsv in eDNA folder {folder} "
+        raise NotFound(f"no {EDNA_PROTECTED_TSV} in eDNA folder {folder} "
                        f"(run edna_biodiversity.py with --protected-list)")
     prot_rows = read_table(det_p)
-    sp_p = os.path.join(folder, "detection", "species_detections.tsv")
+    sp_p = os.path.join(folder, EDNA_SPECIES_TSV)
     quality = {}
     if os.path.exists(sp_p):
         for r in read_table(sp_p):
             quality[str(r.get("aphia_id") or "").split(".")[0]] = r
-    pts_p = os.path.join(folder, "occurrence", "sdm_presence_points.csv")
+    pts_p = os.path.join(folder, EDNA_POINTS_CSV)
     points = read_table(pts_p) if os.path.exists(pts_p) else []
-    summ_p = os.path.join(folder, "summary.json")
+    summ_p = os.path.join(folder, SUMMARY_JSON)
     summ = load_json(summ_p) if os.path.exists(summ_p) else {}
     rings = aoi_rings(ctx.aoi_file(aid))
     ref = ctx.aois[aid].get("reference_aoi") or ""
@@ -834,7 +840,7 @@ def edna_detections(ctx: Context, folder: str, aid: str, sdm_root: str) -> dict:
         q = quality.get(aph, {})
         ident = fnum(q.get("mean_best_hit_identity"))
         if ident is not None:
-            conf = "high" if ident >= 99 else "medium" if ident >= 97 else "low"
+            conf = "high" if ident >= EDNA_IDENTITY_HIGH else "medium" if ident >= EDNA_IDENTITY_MEDIUM else "low"
         else:
             conf = edna_confidence(q.get("taxonRank", "species"))
         if checked == 0:
@@ -862,12 +868,12 @@ def load_trends(ctx: Context, specs: list) -> dict:
     """{aoi_id: {'summary': summary.json, 'protected': [species_trends rows of protected taxa], 'trends': [...]}}."""
     out = {}
     for aid, folder in specs:
-        sp = os.path.join(folder, "summary.json")
+        sp = os.path.join(folder, SUMMARY_JSON)
         if not os.path.exists(sp):
-            raise NotFound(f"no summary.json in trends folder {folder}")
+            raise NotFound(f"no {SUMMARY_JSON} in trends folder {folder}")
         summ = load_json(sp)
         prot = []
-        st = os.path.join(folder, "species_trends.csv")
+        st = os.path.join(folder, TRENDS_SPECIES_CSV)
         if os.path.exists(st):
             for r in read_csv(st):
                 aph = str(r.get("aphiaid") or "").split(".")[0]
@@ -885,7 +891,7 @@ def load_trends(ctx: Context, specs: list) -> dict:
                              "rate_last_bin": fnum(r.get("rate_last_bin")),
                              "sen_slope_per_decade": fnum(r.get("sen_slope_per_decade")), "mk_p": fnum(r.get("mk_p")),
                              "status": r.get("status")})
-        tp = os.path.join(folder, "trends.csv")
+        tp = os.path.join(folder, TRENDS_CSV)
         out[aid] = {"summary": summ, "protected": prot, "trends": read_csv(tp) if os.path.exists(tp) else [],
                     "folder": folder}
     return out
@@ -894,7 +900,7 @@ def load_trends(ctx: Context, specs: list) -> dict:
 def trend_headline(summ: dict) -> list:
     """(metric, plain text) pairs from summary.json 'trends_all_groups', species status counts and totals."""
     out = []
-    for metric in ("n_species", "richness_rarefied", "shannon", "n_records"):
+    for metric in TREND_METRICS:
         d = (summ.get("trends_all_groups") or {}).get(metric)
         if not d:
             continue
@@ -929,48 +935,49 @@ def _plt():
 # crs_is_geographic=False is used for the habitat rasters (EPSG:3035): the outline is then drawn from
 # extra_rings_proj, the area polygon projected to that CRS. The PNG bytes are returned (embedded in the brief) and,
 # with `path`, also written to disk.
-def map_png(arr, transform, title, rings, cmap="viridis", vmin=None, vmax=None, label="", categorical=None,
+def map_png(arr, transform, title, rings, cmap=CMAP_RICHNESS, vmin=None, vmax=None, label="", categorical=None,
             path=None, crs_is_geographic=True, extra_rings_proj=None):
     plt = _plt()
     from matplotlib.colors import ListedColormap
     h, w = arr.shape
     x0, y0 = transform.c, transform.f
     x1, y1 = x0 + transform.a * w, y0 + transform.e * h
-    fig, ax = plt.subplots(figsize=(5.2, 4.4), dpi=110)
+    fig, ax = plt.subplots(figsize=MAP_FIGSIZE, dpi=MAP_DPI)
     data = np.ma.masked_less(arr.astype(float), 0) if categorical is None else np.ma.masked_equal(arr, 0)
     if categorical is not None:
         cm = ListedColormap([c for _, c in categorical])
         im = ax.imshow(data, extent=(x0, x1, y1, y0), cmap=cm, vmin=0.5, vmax=len(categorical) + 0.5,
                        interpolation="nearest")
         from matplotlib.patches import Patch
-        ax.legend(handles=[Patch(color=c, label=l) for l, c in categorical], loc="lower left", fontsize=6,
-                  framealpha=0.85)
+        ax.legend(handles=[Patch(color=c, label=l) for l, c in categorical], loc="lower left",
+                  fontsize=MAP_FONT_NOTE, framealpha=0.85)
     else:
         im = ax.imshow(data, extent=(x0, x1, y1, y0), cmap=cmap, vmin=vmin, vmax=vmax, interpolation="nearest")
         cb = fig.colorbar(im, ax=ax, shrink=0.8)
-        cb.set_label(label, fontsize=8)
+        cb.set_label(label, fontsize=MAP_FONT_LABEL)
     outline = rings if crs_is_geographic else (extra_rings_proj or [])
     for r in outline:
-        ax.plot(r[:, 0], r[:, 1], color="#d62728", lw=1.1)
+        ax.plot(r[:, 0], r[:, 1], color=MAP_OUTLINE_COLOUR, lw=MAP_OUTLINE_WIDTH)
     # show the whole area outline, also where the grid stops short of it (SDM cells keep only centres inside)
     xs = [x0, x1] + [float(v) for r in outline for v in r[:, 0]]
     ys = [y0, y1] + [float(v) for r in outline for v in r[:, 1]]
-    px, py = 0.03 * (max(xs) - min(xs)), 0.03 * (max(ys) - min(ys))
+    px, py = MAP_PAD_FRACTION * (max(xs) - min(xs)), MAP_PAD_FRACTION * (max(ys) - min(ys))
     ax.set_xlim(min(xs) - px, max(xs) + px)
     ax.set_ylim(min(ys) - py, max(ys) + py)
-    ax.set_title(title, fontsize=9)
-    ax.tick_params(labelsize=7)
+    ax.set_title(title, fontsize=MAP_FONT_TITLE)
+    ax.tick_params(labelsize=MAP_FONT_TICK)
     if crs_is_geographic:
-        ax.set_xlabel("longitude", fontsize=7)
-        ax.set_ylabel("latitude", fontsize=7)
-        ax.set_aspect(1 / max(math.cos(math.radians((y0 + y1) / 2)), 0.2))
+        ax.set_xlabel("longitude", fontsize=MAP_FONT_TICK)
+        ax.set_ylabel("latitude", fontsize=MAP_FONT_TICK)
+        ax.set_aspect(1 / max(math.cos(math.radians((y0 + y1) / 2)), MIN_COS_LAT))
     else:
         ax.ticklabel_format(style="plain", useOffset=False)
         ax.set_xticks(ax.get_xticks()[1:-1:2])
-        ax.set_xlabel("ETRS89-LAEA x (m)", fontsize=7)
-        ax.set_ylabel("ETRS89-LAEA y (m)", fontsize=7)
+        ax.set_xlabel("ETRS89-LAEA x (m)", fontsize=MAP_FONT_TICK)
+        ax.set_ylabel("ETRS89-LAEA y (m)", fontsize=MAP_FONT_TICK)
         ax.set_aspect("equal")
-    fig.text(0.01, 0.005, "Red line: area boundary. Modelled data, see caveats.", fontsize=6, color="#555")
+    fig.text(0.01, 0.005, "Red line: area boundary. Modelled data, see caveats.", fontsize=MAP_FONT_NOTE,
+             color=MAP_NOTE_COLOUR)
     fig.tight_layout()
     buf = io.BytesIO()
     fig.savefig(buf, format="png")
@@ -999,7 +1006,7 @@ def habitat_map(ctx, hdir, classes, rings, path):
 
     `classes` is the habitat_types table of habitat_tables() with the raster code of each class added in
     report_aoi(); every class with a candidate protected habitat type is drawn blue."""
-    p = os.path.join(hdir, "class_eunis_cog.tif")
+    p = os.path.join(hdir, HABITAT_EUNIS_MAP)
     if not os.path.exists(p):
         return None
     arr, prof, tr, crs, _ = read_band(p)
@@ -1012,7 +1019,8 @@ def habitat_map(ctx, hdir, classes, rings, path):
     for code, v in lut.items():
         out[arr == code] = v
     return map_png(out, tr, "EUNIS habitats: protected types highlighted", rings,
-                   categorical=[("other habitat", "#c7c7c7"), ("listed protected habitat type", "#2b8cbe")],
+                   categorical=[("other habitat", HABITAT_OTHER_COLOUR),
+                                ("listed protected habitat type", HABITAT_PROTECTED_COLOUR)],
                    path=path, crs_is_geographic=False, extra_rings_proj=project_rings(rings, crs))
 
 
@@ -1046,6 +1054,7 @@ def report_aoi(ctx: Context, aid: str, edna: dict, trends: dict, key_scen: list[
     runs = load_sdm_runs(a.sdm_runs, aid) if a.sdm_runs else {}
     ref_runs = load_sdm_runs(a.sdm_runs, ref_id) if a.sdm_runs and ref_id else {}
     sp = species_table(ctx, aid, runs, ref_runs)
+    scen = []     # scenarios drawn as maps; stays empty when the area has no SDM runs
     if sp:
         fields = (["aphiaid", "mpaeu_taxonid", "scientific_name", "common_name_en", "group", "instruments",
                    "hd_annex", "bd_annex_i", "ospar", "barcelona_annex", "helcom_category", "model", "fit_n_points",
@@ -1083,17 +1092,18 @@ def report_aoi(ctx: Context, aid: str, edna: dict, trends: dict, key_scen: list[
         if shares:
             ind["median_share_of_region_pct"] = float(np.median(shares))
         ind["confidence_counts"] = {c: sum(1 for r in present if r["confidence"] == c)
-                                    for c in ("high", "medium", "low")}
+                                    for c in CONFIDENCE_LEVELS}
         # rasters: richness and refugia GeoTIFFs for every scenario that was run; PNG maps only for the key
-        # scenarios (--key-scenarios, or the first two available when none of them was run, e.g. the compare set)
+        # scenarios (--key-scenarios, or the first N_MAP_SCENARIOS_FALLBACK available when none of them was run,
+        # e.g. the compare set)
         tags_avail = sorted({t for v in runs.values() for t in v if t != "current"})
-        scen = [t for t in key_scen if t in tags_avail] or tags_avail[:2]
+        scen = [t for t in key_scen if t in tags_avail] or tags_avail[:N_MAP_SCENARIOS_FALLBACK]
         stacks = stack_sdm_rasters(runs, outdir, tags_avail)
         if "richness_current" in stacks:
             arr, prof, tr, crs, n = stacks["richness_current"]
             vmax = max(int(arr.max()), 1)
             pngs["richness_current"] = map_png(arr, tr, f"Protected taxa with suitable habitat now (of {n})", rings,
-                                               cmap="viridis", vmin=0, vmax=vmax, label="number of taxa",
+                                               cmap=CMAP_RICHNESS, vmin=0, vmax=vmax, label="number of taxa",
                                                path=os.path.join(outdir, "map_richness_current.png"))
             for t in scen:
                 if f"richness_{t}" in stacks:
@@ -1113,7 +1123,7 @@ def report_aoi(ctx: Context, aid: str, edna: dict, trends: dict, key_scen: list[
                     rf = stacks[f"refugia_{t}"][0]
                     pngs[f"refugia_{t}"] = map_png(rf, tr, f"Climate refugia: taxa whose habitat stays suitable, "
                                                            f"{SSP_LABEL[t.split('_')[0]]} {DECADES[t.split('_')[1]]}",
-                                                   rings, cmap="YlGn", vmin=0, vmax=max(int(rf.max()), 1),
+                                                   rings, cmap=CMAP_REFUGIA, vmin=0, vmax=max(int(rf.max()), 1),
                                                    label="number of taxa",
                                                    path=os.path.join(outdir, f"map_refugia_{t}.png"))
     else:
@@ -1143,8 +1153,8 @@ def report_aoi(ctx: Context, aid: str, edna: dict, trends: dict, key_scen: list[
 
     # ---- habitats
     hdir = os.path.join(a.habitat_runs, aid) if a.habitat_runs else ""
-    hsum = load_json(os.path.join(hdir, "summary.json")) if hdir and os.path.exists(
-        os.path.join(hdir, "summary.json")) else None
+    hsum = load_json(os.path.join(hdir, SUMMARY_JSON)) if hdir and os.path.exists(
+        os.path.join(hdir, SUMMARY_JSON)) else None
     classes, prot_hab, bht = [], [], []
     if hsum:
         classes, prot_hab, bht = habitat_tables(ctx, hsum)
@@ -1177,7 +1187,7 @@ def report_aoi(ctx: Context, aid: str, edna: dict, trends: dict, key_scen: list[
                                                              if h["match"] == "not inferable"})
         prot_hab = cand
         ind["habitat_warnings"] = hsum.get("warnings", [])
-        csum_path = os.path.join(a.habitat_runs, ctx_id, "summary.json") if ctx_id else ""
+        csum_path = os.path.join(a.habitat_runs, ctx_id, SUMMARY_JSON) if ctx_id else ""
         if csum_path and os.path.exists(csum_path):
             csum = load_json(csum_path)
             # The site / context comparison is only meaningful with identical parameters (diversity is scale-dependent).
@@ -1187,7 +1197,7 @@ def report_aoi(ctx: Context, aid: str, edna: dict, trends: dict, key_scen: list[
                 ch = heterogeneity(csum)
                 ind["context_heterogeneity"] = ch
                 ratios = {}
-                for scheme in ("combined", "eunis"):
+                for scheme in CONTEXT_RATIO_SCHEMES:
                     if scheme in het and scheme in ch and ch[scheme]["effective_number"]:
                         ratios[scheme] = het[scheme]["effective_number"] / ch[scheme]["effective_number"]
                 ind["heterogeneity_ratio_to_context"] = ratios
@@ -1203,12 +1213,12 @@ def report_aoi(ctx: Context, aid: str, edna: dict, trends: dict, key_scen: list[
         if os.path.exists(hdiv):
             rio = _rio()
             with rio.open(hdiv) as ds:
-                sh = ds.read(2)
+                sh = ds.read(HABITAT_SHANNON_BAND)
                 trh, crs = ds.transform, ds.crs
                 nd = ds.nodata
-            sh = np.where(sh == nd, -1, sh) if nd is not None else sh
+            sh = np.where(sh == nd, OUTPUT_NODATA, sh) if nd is not None else sh
             pngs["heterogeneity"] = map_png(sh, trh, "Habitat heterogeneity hotspots (moving-window Shannon)", rings,
-                                            cmap="magma", vmin=0, label="Shannon H'",
+                                            cmap=CMAP_HETEROGENEITY, vmin=0, label="Shannon H'",
                                             path=os.path.join(outdir, "map_heterogeneity.png"),
                                             crs_is_geographic=False, extra_rings_proj=project_rings(rings, crs))
     else:
@@ -1277,21 +1287,22 @@ def _diff_png(diff, tr, title, rings, lim, path):
     h, w = diff.shape
     x0, y0 = tr.c, tr.f
     x1, y1 = x0 + tr.a * w, y0 + tr.e * h
-    fig, ax = plt.subplots(figsize=(5.2, 4.4), dpi=110)
-    im = ax.imshow(np.ma.masked_invalid(diff), extent=(x0, x1, y1, y0), cmap="RdBu", vmin=-lim, vmax=lim,
+    fig, ax = plt.subplots(figsize=MAP_FIGSIZE, dpi=MAP_DPI)
+    im = ax.imshow(np.ma.masked_invalid(diff), extent=(x0, x1, y1, y0), cmap=CMAP_CHANGE, vmin=-lim, vmax=lim,
                    interpolation="nearest")
     cb = fig.colorbar(im, ax=ax, shrink=0.8)
-    cb.set_label("taxa gained (+) / lost (-)", fontsize=8)
+    cb.set_label("taxa gained (+) / lost (-)", fontsize=MAP_FONT_LABEL)
     for r in rings:
-        ax.plot(r[:, 0], r[:, 1], color="#222", lw=1.1)
+        ax.plot(r[:, 0], r[:, 1], color=MAP_OUTLINE_COLOUR_DIFF, lw=MAP_OUTLINE_WIDTH)
     xs = [x0, x1] + [float(v) for r in rings for v in r[:, 0]]
     ys = [y0, y1] + [float(v) for r in rings for v in r[:, 1]]
-    ax.set_xlim(min(xs) - 0.02, max(xs) + 0.02)
-    ax.set_ylim(min(ys) - 0.02, max(ys) + 0.02)
-    ax.set_title(title, fontsize=9)
-    ax.tick_params(labelsize=7)
-    ax.set_aspect(1 / max(math.cos(math.radians((y0 + y1) / 2)), 0.2))
-    fig.text(0.01, 0.005, "Black line: area boundary. Modelled data, see caveats.", fontsize=6, color="#555")
+    ax.set_xlim(min(xs) - MAP_DIFF_PAD_DEG, max(xs) + MAP_DIFF_PAD_DEG)
+    ax.set_ylim(min(ys) - MAP_DIFF_PAD_DEG, max(ys) + MAP_DIFF_PAD_DEG)
+    ax.set_title(title, fontsize=MAP_FONT_TITLE)
+    ax.tick_params(labelsize=MAP_FONT_TICK)
+    ax.set_aspect(1 / max(math.cos(math.radians((y0 + y1) / 2)), MIN_COS_LAT))
+    fig.text(0.01, 0.005, "Black line: area boundary. Modelled data, see caveats.", fontsize=MAP_FONT_NOTE,
+             color=MAP_NOTE_COLOUR)
     fig.tight_layout()
     buf = io.BytesIO()
     fig.savefig(buf, format="png")
@@ -1305,27 +1316,27 @@ def edna_map(ed, det, rings, path):
     """eDNA sample points (coloured by number of protected taxa detected) with the area outline."""
     plt = _plt()
     pts = [s for s in ed["samples"] if s["latitude"] is not None and s["longitude"] is not None]
-    fig, ax = plt.subplots(figsize=(5.2, 4.4), dpi=110)
+    fig, ax = plt.subplots(figsize=MAP_FIGSIZE, dpi=MAP_DPI)
     for r in rings:
-        ax.plot(r[:, 0], r[:, 1], color="#d62728", lw=1.1, label="area boundary")
+        ax.plot(r[:, 0], r[:, 1], color=MAP_OUTLINE_COLOUR, lw=MAP_OUTLINE_WIDTH, label="area boundary")
     xs = [s["longitude"] for s in pts]
     ys = [s["latitude"] for s in pts]
     cs = [s.get("protected_taxa", 0) for s in pts]
-    sc = ax.scatter(xs, ys, c=cs, cmap="viridis", s=60, edgecolor="k", zorder=3, vmin=0)
+    sc = ax.scatter(xs, ys, c=cs, cmap=CMAP_RICHNESS, s=60, edgecolor="k", zorder=3, vmin=0)
     for s in pts:
-        ax.annotate(s["sample"], (s["longitude"], s["latitude"]), fontsize=6, xytext=(3, 3),
+        ax.annotate(s["sample"], (s["longitude"], s["latitude"]), fontsize=MAP_FONT_NOTE, xytext=(3, 3),
                     textcoords="offset points")
     cb = fig.colorbar(sc, ax=ax, shrink=0.8)
-    cb.set_label("protected taxa detected", fontsize=8)
+    cb.set_label("protected taxa detected", fontsize=MAP_FONT_LABEL)
     allx = xs + [float(v) for r in rings for v in r[:, 0]]
     ally = ys + [float(v) for r in rings for v in r[:, 1]]
     if allx:
-        pad = 0.3
+        pad = EDNA_MAP_PAD_DEG
         ax.set_xlim(min(allx) - pad, max(allx) + pad)
         ax.set_ylim(min(ally) - pad, max(ally) + pad)
-        ax.set_aspect(1 / max(math.cos(math.radians(sum(ally) / len(ally))), 0.2))
-    ax.set_title("eDNA samples and protected detections", fontsize=9)
-    ax.tick_params(labelsize=7)
+        ax.set_aspect(1 / max(math.cos(math.radians(sum(ally) / len(ally))), MIN_COS_LAT))
+    ax.set_title("eDNA samples and protected detections", fontsize=MAP_FONT_TITLE)
+    ax.tick_params(labelsize=MAP_FONT_TICK)
     fig.tight_layout()
     buf = io.BytesIO()
     fig.savefig(buf, format="png")
@@ -1340,7 +1351,7 @@ def edna_map(ed, det, rings, path):
 # match its summary.json areas.
 def _cell_area_km2(tr, shape):
     """Area of each cell of a regular EPSG:4326 grid on the WGS84 ellipsoid (zone formula), km2."""
-    a, f = 6378137.0, 1 / 298.257223563
+    a, f = WGS84_A, WGS84_F
     e = math.sqrt(f * (2 - f))
     h, w = shape
     lat_edges = np.radians(tr.f + tr.e * np.arange(h + 1))
@@ -1371,8 +1382,7 @@ def assessability_gaps(ctx: Context, runs: dict) -> list[dict]:
             reason = "no MPA Europe SDM"
         else:
             meta = ctx.sdm_species.get(tid)
-            if meta is not None and not any(m in (meta.get("methods") or "")
-                                            for m in ("ensemble", "maxent", "rf", "xgboost")):
+            if meta is not None and not any(m in (meta.get("methods") or "") for m in READABLE_SDM_MODELS):
                 reason = "only an ESM model (not readable by BAT-SDM_MPAEU)"
             elif runs and tid not in runs:
                 reason = "SDM exists but no run for this area (batch incomplete or failed)"
@@ -1464,7 +1474,7 @@ def brief(ctx, aid, ind, sp, prot_hab, bht, det, tr, pngs, scen, outdir):
     present = [r for r in sp if r["present_now"]]
     at_risk = sorted([r for r in present if r.get("pct_change_min_dec50") is not None],
                      key=lambda r: min(x for x in (r.get("pct_change_min_dec50"), r.get("pct_change_min_dec100"))
-                                       if x is not None))[:10]
+                                       if x is not None))[:BRIEF_TOP_AT_RISK]
     tiles = [
         (ind.get("protected_taxa_with_suitable_habitat_now"),
          f"protected taxa with suitable habitat now (of {ind.get('sdm_taxa_assessed', 0) - ind.get('sdm_taxa_outside_model_extent', 0)}"
@@ -1502,7 +1512,8 @@ def brief(ctx, aid, ind, sp, prot_hab, bht, det, tr, pngs, scen, outdir):
     sections = []
     if at_risk:
         sections.append(f"<section><h2>Protected taxa most exposed to climate change</h2>"
-                        f"<p class='muted'>Ten taxa with the largest projected loss of suitable habitat in the area "
+                        f"<p class='muted'>The {BRIEF_TOP_AT_RISK} taxa with the largest projected loss of suitable "
+                        f"habitat in the area "
                         f"(worst scenario). Full table: species_indicators.csv; reporting format: art17_support.csv."
                         f"</p>{_table(at_risk, risk_cols, num={'suitable_area_km2', 'share_of_region_pct', 'pct_change_min_dec50', 'pct_change_max_dec50', 'pct_change_min_dec100'})}</section>")
     if prot_hab:
@@ -1515,7 +1526,8 @@ def brief(ctx, aid, ind, sp, prot_hab, bht, det, tr, pngs, scen, outdir):
         sections.append(f"<section><h2>Listed habitat types: candidates</h2><p class='muted'>EUSeaMap EUNIS classes "
                         f"matched to the EUNIS codes of the protected lists. A candidate means the seabed type of the "
                         f"listed habitat is mapped here, not that the listed habitat is confirmed.{html.escape(extra)}"
-                        f"</p>{_table(prot_hab[:25], hab_cols, num={'area_km2', 'pct_of_aoi'})}</section>")
+                        f"</p>{_table(prot_hab[:BRIEF_MAX_HABITATS], hab_cols, num={'area_km2', 'pct_of_aoi'})}"
+                        f"</section>")
     if bht:
         sections.append(f"<section><h2>MSFD broad habitat types</h2>{_table(bht, bht_cols, num={'area_km2', 'pct_of_aoi'})}"
                         f"</section>")
@@ -1534,7 +1546,8 @@ def brief(ctx, aid, ind, sp, prot_hab, bht, det, tr, pngs, scen, outdir):
         sections.append("<section><h2>Observed trends (occurrence records)</h2>"
                         + (_table(rows, [("metric", "Metric"), ("value", "Trend")]) if rows else
                            "<p class='muted'>See the temporal-trends outputs.</p>")
-                        + _table([r for r in tr["protected"] if r.get("status") in ("winner", "loser")][:15],
+                        + _table([r for r in tr["protected"]
+                                  if r.get("status") in ("winner", "loser")][:BRIEF_MAX_TREND_TAXA],
                                  [("scientific_name", "Taxon"), ("instruments", "Listed under"),
                                   ("status", "Status"), ("sen_slope_per_decade", "Reporting-rate slope per decade"),
                                   ("mk_p", "p"), ("n_records", "Records")],
@@ -1579,7 +1592,7 @@ def network_outputs(ctx: Context, inds: dict) -> list[dict]:
     sets = {}
     for aid, ind in inds.items():
         p = os.path.join(ctx.a.output_dir, aid, "species_indicators.csv")
-        taxa = {r["aphiaid"] for r in read_csv(p) if r["present_now"] in ("True", "true", "1")} if os.path.exists(p) else set()
+        taxa = {r["aphiaid"] for r in read_csv(p) if truthy(r["present_now"])} if os.path.exists(p) else set()
         hp = os.path.join(ctx.a.output_dir, aid, "protected_habitat_types.csv")
         habs = {r["habitat_id"] for r in read_csv(hp) if r.get("match") == "candidate"} if os.path.exists(hp) else set()
         sets[aid] = (taxa, habs)
@@ -1670,7 +1683,7 @@ def build_parser():
     ap.add_argument("--habitat-runs", default=env("POL_HABITAT_RUNS", os.path.join(here, "pilot_runs", "habitat")))
     ap.add_argument("--edna", default=env("POL_EDNA", ""), help="AOI_ID=FOLDER,... edna_biodiversity.py outputs")
     ap.add_argument("--trends", default=env("POL_TRENDS", ""), help="AOI_ID=FOLDER,... temporal_trends outputs")
-    ap.add_argument("--key-scenarios", default=env("POL_KEY_SCENARIOS", "ssp245_dec50,ssp585_dec100"),
+    ap.add_argument("--key-scenarios", default=env("POL_KEY_SCENARIOS", DEFAULT_KEY_SCENARIOS),
                     help="scenarios shown as maps in the brief")
     ap.add_argument("--output-dir", default=env("POL_OUTPUT_DIR", os.path.join(here, "output")))
     ap.add_argument("--log-level", default=env("POL_LOG_LEVEL", "INFO"))
@@ -1692,7 +1705,7 @@ def main(argv=None) -> int:
                 raise InputError(f"bad scenario '{s}' in --key-scenarios (e.g. ssp245_dec50)")
         ctx = Context(a)
         aois = [x.strip() for x in a.aois.split(",") if x.strip()] or \
-            [k for k, v in ctx.aois.items() if v.get("role") in ("pilot", "compare")]
+            [k for k, v in ctx.aois.items() if v.get("role") in REPORTED_ROLES]
         bad = [x for x in aois if x not in ctx.aois]
         if bad:
             raise InputError(f"unknown AOI(s) {bad}; known: {sorted(ctx.aois)}")

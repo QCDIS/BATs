@@ -268,6 +268,18 @@ def test_end_to_end(world):
     assert "Read this first" in html_text and "not an official assessment" in html_text
 
 
+def test_area_without_sdm_runs(world):
+    """An area with habitat data but no SDM runs still gets a brief (no maps of scenarios, a warning instead)."""
+    empty = world["tmp"] / "no_sdm"
+    empty.mkdir()
+    code, out = _run(world, ["--sdm-runs", str(empty)])
+    assert code == 0
+    ind = json.loads((out / "SITE" / "indicators.json").read_text())
+    assert "no SDM runs for this area" in ind["warnings"]
+    assert ind["protected_habitat_types_present"] >= 1
+    assert (out / "SITE" / "brief.html").stat().st_size > 0
+
+
 def test_exit_codes(world):
     assert _run(world, ["--key-scenarios", "ssp999_dec50"])[0] == 2
     assert _run(world, ["--aois", "NOPE"])[0] == 2

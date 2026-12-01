@@ -1,13 +1,29 @@
 #!/usr/bin/env python3
 """Build the standard AOI library in aoi/ (Phase 1 of PLAN-BATs_for_policy.md).
 
-Natura 2000 site boundaries come from the EMODnet Human Activities WFS (layer
-emodnet:natura2000areas, a copy of the EEA Natura 2000 end-of-year dataset).
-Reference/context regions are rectangles defined here; they are approximations
-(see aoi/aois.csv, column `kind` = reference_bbox) and not official MSFD
-sub-region boundaries.
+An AOI (area of interest) is the area a policy question is about. Every BAT in the chain runs on the same AOIs, so
+they are fetched once and stored as GeoJSON files plus one index table, ``aoi/aois.csv``.
 
-Standard library only:  python fetch_aois.py [--out aoi] [--timeout 120]
+Three kinds of AOI:
+
+* ``natura2000``      a Natura 2000 site polygon, downloaded from the EMODnet Human Activities WFS (layer
+                      ``emodnet:natura2000areas``, a copy of the EEA Natura 2000 end-of-year dataset);
+* ``reference_bbox``  a rectangle for the region a site belongs to (used for "% of regional habitat inside the
+                      site"). These are approximations, not official MSFD sub-region boundaries;
+* ``context_bbox``    a rectangle around a site (site envelope + a margin), used to compare the site's habitat
+                      heterogeneity with that of its surroundings.
+
+Two modes:
+
+* default: the pilot set defined in ``AOIS`` below (2 pilot sites, 2 comparison sites, 2 regions, 2 context boxes);
+* ``--site CODE``: one site, with its reference region (``--reference-bbox``) and context box (``--context-pad``).
+  This is what the Argo workflow uses.
+
+Standard library only:
+    python fetch_aois.py [--out aoi] [--timeout 120]
+    python fetch_aois.py --site NL2008001 --reference-bbox -4,51,9,61 --context-pad 0.5 --out aoi
+Every option also has an environment variable (POL_AOI_DIR, POL_TIMEOUT, POL_SITE, POL_REFERENCE_BBOX,
+POL_CONTEXT_PAD); the CLI flag wins.
 Exit codes: 0 ok, 1 service error, 2 invalid input, 3 site not found.
 """
 from __future__ import annotations
@@ -22,10 +38,15 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
+# EMODnet Human Activities publishes the EEA Natura 2000 sites as an OGC Web Feature Service (WFS).
 WFS = "https://ows.emodnet-humanactivities.eu/wfs"
 LAYER = "emodnet:natura2000areas"
 
-# id, kind, name, role, sitecode or bbox, reference id, note
+# The pilot AOI set. One tuple per AOI:
+#   (aoi_id, kind, name, role, sitecode or bbox "minx,miny,maxx,maxy", reference aoi_id, note)
+# role: "pilot" = full analysis (all scenarios, context box), "compare" = comparison site for use case B,
+#       "reference" = regional denominator, "context" = surroundings of a pilot site.
+# An empty bbox for a context box means "compute it from the site's envelope" (see main()).
 AOIS = [
     ("NL2008001", "natura2000", "Doggersbank (NL)", "pilot", "NL2008001", "REF_NORTHSEA",
      "Pilot A: SCI, 100 % marine; sandbank habitat 1110"),
@@ -47,10 +68,16 @@ AOIS = [
 
 
 def log(msg: str) -> None:
+    """Progress and errors go to stderr, so stdout stays clean for pipelines."""
     print(msg, file=sys.stderr, flush=True)
 
 
 def fetch_site(code: str, timeout: int) -> dict:
+    """Download one Natura 2000 site as GeoJSON (EPSG:4326) from the WFS.
+
+    The site is selected with a CQL filter on its sitecode. The request is tried three times with a growing pause,
+    because the public WFS is sometimes slow. Returns {"url": request URL, "data": GeoJSON FeatureCollection}; the
+    URL is kept so aois.csv can record exactly where the polygon came from."""
     q = {
         "service": "WFS", "version": "2.0.0", "request": "GetFeature", "typeNames": LAYER,
         "outputFormat": "application/json", "srsName": "EPSG:4326",
@@ -66,11 +93,15 @@ def fetch_site(code: str, timeout: int) -> dict:
         except Exception as e:  # noqa: BLE001 - retried, then reported
             last = e
             log(f"WARNING {code}: attempt {attempt + 1} failed: {e}")
-            time.sleep(2 * (attempt + 1))
+            time.sleep(2 * (attempt + 1))   # 2 s, 4 s, 6 s
     raise RuntimeError(f"WFS request for {code} failed: {last}")
 
 
 def bounds(geom: dict) -> list[float]:
+    """Bounding box [minx, miny, maxx, maxy] of any GeoJSON geometry.
+
+    Coordinates are nested to a different depth for Polygon and MultiPolygon, so walk() recurses until it reaches a
+    [x, y] pair (a list whose first element is a number)."""
     xs, ys = [], []
 
     def walk(a):
@@ -84,6 +115,7 @@ def bounds(geom: dict) -> list[float]:
 
 
 def bbox_feature(bbox: list[float], props: dict) -> dict:
+    """A rectangle as a one-feature GeoJSON FeatureCollection (closed ring: first point repeated at the end)."""
     x0, y0, x1, y1 = bbox
     return {"type": "FeatureCollection", "features": [{
         "type": "Feature", "properties": props,
@@ -91,6 +123,7 @@ def bbox_feature(bbox: list[float], props: dict) -> dict:
 
 
 def main(argv=None) -> int:
+    # ---- parameters: CLI flag > environment variable > default
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default=os.environ.get("POL_AOI_DIR", "aoi"))
     ap.add_argument("--timeout", type=int, default=int(os.environ.get("POL_TIMEOUT", "120")))
@@ -100,6 +133,10 @@ def main(argv=None) -> int:
     ap.add_argument("--reference-bbox", default=os.environ.get("POL_REFERENCE_BBOX", "-4,51,9,61"))
     ap.add_argument("--context-pad", type=float, default=float(os.environ.get("POL_CONTEXT_PAD", "0.5")))
     a = ap.parse_args(argv)
+
+    # ---- which AOIs to build: the pilot set, or one site with its own reference region and context box.
+    # In single-site mode the AOI ids are derived from the sitecode (REF_<code>, CTX_<code>), which is how the
+    # Argo workflow refers to them.
     aois = AOIS
     if a.site:
         code = a.site.strip().upper()
@@ -110,9 +147,12 @@ def main(argv=None) -> int:
                  "Computed from the site envelope")]
     os.makedirs(a.out, exist_ok=True)
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    # rows = lines of aois.csv; envelopes = site bounding boxes, needed later for the context boxes.
+    # The order of AOIS matters: a site must come before its CTX_ box.
     rows, envelopes = [], {}
     for aid, kind, name, role, spec, ref, note in aois:
         if kind == "natura2000":
+            # -- a real site: download its polygon and keep the official attributes
             try:
                 res = fetch_site(spec, a.timeout)
             except RuntimeError as e:
@@ -124,6 +164,8 @@ def main(argv=None) -> int:
                 return 3
             f = feats[0]
             p = f["properties"]
+            # The WFS attribute names are short (ms = member state, mar_perc = marine share in %,
+            # release_da = release date of the Natura 2000 dataset).
             props = {"aoi_id": aid, "sitecode": p.get("sitecode"), "sitename": p.get("sitename"),
                      "ms": p.get("ms"), "sitetype": p.get("sitetype"), "sitedesc": p.get("sitedesc"),
                      "area_ha": p.get("area_ha"), "mar_perc": p.get("mar_perc"),
@@ -135,9 +177,12 @@ def main(argv=None) -> int:
             envelopes[aid] = bb
             src, lic = res["url"], "EEA Natura 2000 data: free reuse with attribution (EEA standard re-use policy)"
             area = p.get("area_ha")
+            # In --site mode the name is just the code; replace it by the official site name.
             if name == spec and p.get("sitename"):
                 name = f"{p['sitename']} ({p.get('ms') or spec[:2]})"
         else:
+            # -- a rectangle (reference region or context box)
+            # A context box without an explicit bbox = envelope of its site (CTX_<site id>) + context_pad degrees.
             if not spec and aid.startswith("CTX_") and aid[4:] in envelopes:
                 e, pad = envelopes[aid[4:]], a.context_pad
                 spec = ",".join(f"{v:.2f}" for v in (e[0] - pad, e[1] - pad, e[2] + pad, e[3] + pad))
@@ -154,14 +199,17 @@ def main(argv=None) -> int:
             fc = bbox_feature(bb, {"aoi_id": aid, "name": name, "source": "defined in fetch_aois.py",
                                    "retrieved": now})
             src, lic, area = "fetch_aois.py", "CC0 (rectangle defined here)", ""
+        # -- write the GeoJSON and remember its row for aois.csv
         path = os.path.join(a.out, f"{aid}.geojson")
         with open(path, "w", encoding="utf-8") as fh:
             json.dump(fc, fh, ensure_ascii=False)
+        # Only pilot sites get a context box (CTX_<id>); every site names its reference region.
         rows.append({"aoi_id": aid, "kind": kind, "role": role, "name": name, "file": f"{aid}.geojson",
                      "bbox": ",".join(f"{v:.4f}" for v in bb), "area_ha_official": area,
                      "reference_aoi": ref, "context_aoi": f"CTX_{aid}" if role == "pilot" else "",
                      "source_url": src, "licence": lic, "retrieved": now, "note": note})
         log(f"wrote {path}")
+    # ---- the index table read by run_sdm_batch.py and policy_aggregator.py
     with open(os.path.join(a.out, "aois.csv"), "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
         w.writeheader()

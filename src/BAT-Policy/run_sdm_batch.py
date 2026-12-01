@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Batch-run BAT-SDM_MPAEU over the EU protected species list for a set of AOIs.
 
-Runs *inside* the SDM image (bmd-bat-sdm-mpaeu:1.0.0), which already has the tool and
-its dependencies; this script itself needs only the Python standard library. It does
-not change the SDM BAT: it calls `python /app/mpa_sdm_analysis.py` once per
-(taxon, AOI, scenario) with a thread pool, resumes where a previous batch stopped
-(skips runs that already have a summary.json) and writes a manifest `runs.csv`.
+Why: a policy question is about *all* protected species in an area, not one. This script turns the protected list
+(BAT-eu_protected_marine_lists) into thousands of single-species SDM runs, one per (taxon, AOI, scenario), whose
+outputs policy_aggregator.py then combines.
+
+How: it runs *inside* the SDM image (bmd-bat-sdm-mpaeu:1.0.0), which already has the tool and its dependencies; this
+script itself needs only the Python standard library. It does not change the SDM BAT: it calls
+`python /app/mpa_sdm_analysis.py` once per run with a thread pool. It resumes where a previous batch stopped (a run
+with summary.json and binary_cog.tif is skipped) and writes two manifests: `runs.csv` (one row per run, exit code,
+runtime) and `not_modelled.csv` (selected taxa that have no model the SDM BAT can read).
 
     docker run --rm --name bmd-bat-policy-sdm-batch --entrypoint python \
       -v <BAT-Policy>:/policy -v <BAT-eu_protected_marine_lists>:/lists:ro \
@@ -13,7 +17,12 @@ not change the SDM BAT: it calls `python /app/mpa_sdm_analysis.py` once per
       bmd-bat-sdm-mpaeu:1.0.0 /policy/run_sdm_batch.py \
       --plan NL2008001:full,REF_NORTHSEA:current --workers 12
 
+--plan lists AOI_ID:SET pairs. SET is a scenario set (see SCENARIO_SETS): `current`, `compare` (current + SSP2-4.5
+and SSP5-8.5 for 2030-2050) or `full` (current + 5 SSPs x 2 periods = 11 layers). Typically a site gets `full` and its
+reference region `current` (only needed for "% of regional habitat").
+
 Output layout: <out>/<aoi_id>/<taxonid>/<scenario>[_<decade>]/{summary.json, *.tif}
+Every option has a POL_* environment variable (CLI flag wins), so the script runs as an Argo step.
 Exit codes: 0 all runs ok (or skipped as not modelled), 1 some runs failed, 2 invalid input, 3 input file missing.
 """
 from __future__ import annotations
@@ -28,17 +37,21 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 SSPS = ["ssp126", "ssp245", "ssp370", "ssp460", "ssp585"]
+# Scenario sets: lists of (scenario, decade) passed to mpa_sdm_analysis.py. decade None = the current baseline
+# (2000-2020); dec50 = 2030-2050; dec100 = 2080-2100.
 SCENARIO_SETS = {
     "current": [("current", None)],
     "compare": [("current", None), ("ssp245", "dec50"), ("ssp585", "dec50")],
     "full": [("current", None)] + [(s, d) for s in SSPS for d in ("dec50", "dec100")],
 }
+# --instruments keyword -> column of eu_protected_marine_species.csv that marks a taxon as listed there.
+# bd_annex_i and ospar are booleans; the others hold the annex / category text (empty = not listed).
 INSTRUMENT_COLUMNS = {"hd": "hd_annex", "bd": "bd_annex_i", "ospar": "ospar", "barcelona": "barcelona_annex",
                       "helcom": "helcom_category", "eu1241": "other_lists"}
 
 
 class InputError(Exception):
-    pass
+    """Invalid parameter or input content (exit code 2)."""
 
 
 def env(name, default):
@@ -46,6 +59,7 @@ def env(name, default):
 
 
 def truthy(v: str) -> bool:
+    """CSV booleans are written as True/False; accept the usual spellings."""
     return str(v).strip().lower() in {"1", "true", "yes", "on"}
 
 
@@ -57,7 +71,11 @@ def read_csv(path):
 
 
 def pick_model(methods: str, has_ensemble: str) -> str | None:
-    """Ensemble when published, else the first single algorithm; None for ESM-only taxa."""
+    """Which SDM algorithm to read for a taxon.
+
+    `methods` comes from mpaeu_sdm_species.csv (e.g. "ensemble;maxent;rf;xgboost"). The ensemble is preferred when
+    MPA Europe published one (it is what their map platform shows); otherwise the first single algorithm. Rare taxa
+    modelled only with ESM (ensemble of small models) return None: the SDM BAT cannot read those files."""
     ms = [m for m in (methods or "").split(";") if m]
     if truthy(has_ensemble) or "ensemble" in ms:
         return "ensemble"
@@ -68,6 +86,7 @@ def pick_model(methods: str, has_ensemble: str) -> str | None:
 
 
 def select_species(rows, instruments: list[str]):
+    """Protected taxa that have an MPA Europe SDM, optionally only those listed under one of `instruments`."""
     out = []
     for r in rows:
         if not truthy(r.get("has_mpaeu_sdm", "")):
@@ -84,6 +103,7 @@ def select_species(rows, instruments: list[str]):
 
 
 def parse_plan(spec: str):
+    """"NL2008001:full,REF_NORTHSEA:current" -> [("NL2008001", "full"), ("REF_NORTHSEA", "current")]."""
     plan = []
     for item in [s for s in spec.split(",") if s.strip()]:
         if ":" not in item:
@@ -98,6 +118,7 @@ def parse_plan(spec: str):
 
 
 def main(argv=None) -> int:
+    # ---- parameters (defaults are the mount points used in the docker run example above)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--plan", default=env("POL_PLAN", ""), help="AOI_ID:SET,... (SET = current|compare|full)")
     ap.add_argument("--aoi-dir", default=env("POL_AOI_DIR", "/policy/aoi"))
@@ -113,6 +134,8 @@ def main(argv=None) -> int:
     ap.add_argument("--output-dir", default=env("POL_OUTPUT_DIR", "/output"))
     ap.add_argument("--timeout", type=int, default=int(env("POL_RUN_TIMEOUT", "600")))
     a = ap.parse_args(argv)
+
+    # ---- validate everything before starting thousands of runs
     try:
         plan = parse_plan(a.plan)
         instruments = [s.strip() for s in a.instruments.split(",") if s.strip()]
@@ -125,8 +148,8 @@ def main(argv=None) -> int:
         for aid, _ in plan:
             if aid not in aois:
                 raise InputError(f"AOI '{aid}' not in {a.aoi_dir}/aois.csv")
-        prot = read_csv(a.species_csv)
-        sdm = {r["taxonid"]: r for r in read_csv(a.sdm_species_csv)}
+        prot = read_csv(a.species_csv)                                  # EU protected list
+        sdm = {r["taxonid"]: r for r in read_csv(a.sdm_species_csv)}    # what MPA Europe published per taxon
     except InputError as e:
         print(f"ERROR invalid input: {e}", file=sys.stderr)
         return 2
@@ -134,6 +157,7 @@ def main(argv=None) -> int:
         print(f"ERROR not found: {e}", file=sys.stderr)
         return 3
 
+    # ---- which taxa: all protected taxa with an SDM, filtered by instrument; --taxa overrides; --limit for tests
     sel = select_species(prot, instruments)
     if a.taxa:
         want = {t.strip() for t in a.taxa.split(",")}
@@ -141,8 +165,11 @@ def main(argv=None) -> int:
     if a.limit:
         sel = sel[: a.limit]
 
+    # ---- build the job list: one job = one call of mpa_sdm_analysis.py
     jobs, skipped = [], []
     for r in sel:
+        # mpaeu_taxonid is the id the model is published under on S3; it differs from the accepted AphiaID for a
+        # few taxa (see the protected lists README), so it must be used for the SDM BAT.
         tid = (r.get("mpaeu_taxonid") or r["aphiaid"]).strip()
         meta = sdm.get(tid)
         model = pick_model(meta["methods"], meta["has_ensemble"]) if meta else None
@@ -151,6 +178,7 @@ def main(argv=None) -> int:
             continue
         for aid, sset in plan:
             row = aois[aid]
+            # rectangles are passed to the SDM BAT as a bbox string, sites as their GeoJSON polygon file
             aoi_arg = row["bbox"] if row["kind"].endswith("bbox") else os.path.join(a.aoi_dir, row["file"])
             for scen, dec in SCENARIO_SETS[sset]:
                 tag = scen if dec is None else f"{scen}_{dec}"
@@ -162,16 +190,20 @@ def main(argv=None) -> int:
     print(f"{len(sel)} taxa selected, {len(skipped)} without a readable model, {len(jobs)} runs planned, "
           f"{a.workers} workers", file=sys.stderr, flush=True)
 
-    lock = threading.Lock()
+    lock = threading.Lock()                    # protects the counters and results list shared by the threads
     done = {"n": 0, "fail": 0, "skip": 0}
     t0 = time.time()
 
     def run(j):
-        # resume: a run is done when its summary and binary map exist (the rasters are not kept in Git)
+        """Run one SDM analysis in a subprocess; returns (job, status, exit code, seconds, last stderr line)."""
+        # resume: a run is done when its summary and binary map exist (the rasters are not kept in Git, so a
+        # checkout with only summary.json files re-creates them)
         if os.path.exists(os.path.join(j["out"], "summary.json")) and (
                 a.threshold == "none" or os.path.exists(os.path.join(j["out"], "binary_cog.tif"))):
             return j, "exists", 0, 0.0, ""
         os.makedirs(j["out"], exist_ok=True)
+        # --aoi=VALUE is glued to its flag so a bbox starting with "-" is not read as an option; no quick-look PNG
+        # (thousands of runs); WARNING log level keeps stderr short (its last line is kept as the message).
         cmd = [sys.executable, a.sdm_script, "--taxonid", j["taxonid"], "--model", j["model"],
                "--scenario", j["scenario"], f"--aoi={j['aoi']}", f"--threshold={a.threshold}",
                "--png", "false", "--output-dir", j["out"], "--log-level", "WARNING"]
@@ -185,6 +217,8 @@ def main(argv=None) -> int:
             code, err = 124, ["timeout"]
         return j, "run", code, time.time() - t, (err[0] if err else "")
 
+    # ---- run in parallel. The work is mostly waiting for S3 (windowed COG reads), so threads are enough: each
+    # thread only waits on its own subprocess.
     results = []
     with ThreadPoolExecutor(max_workers=a.workers) as ex:
         futs = [ex.submit(run, j) for j in jobs]
@@ -199,11 +233,12 @@ def main(argv=None) -> int:
                 results.append({**{k: j[k] for k in ("aoi_id", "taxonid", "name", "model", "scenario", "decade")},
                                 "status": status, "exit_code": code, "runtime_s": round(dt, 2), "message": err,
                                 "output": os.path.relpath(j["out"], a.output_dir)})
-                if done["n"] % 200 == 0 or done["n"] == len(jobs):
+                if done["n"] % 200 == 0 or done["n"] == len(jobs):     # progress line every 200 runs
                     el = time.time() - t0
                     print(f"{done['n']}/{len(jobs)} done ({done['skip']} existing, {done['fail']} failed), "
                           f"{el:.0f} s", file=sys.stderr, flush=True)
 
+    # ---- manifests: every run with its exit code, and the selected taxa that could not be run
     results.sort(key=lambda r: (r["aoi_id"], r["taxonid"], r["scenario"], r["decade"]))
     fields = ["aoi_id", "taxonid", "name", "model", "scenario", "decade", "status", "exit_code", "runtime_s",
               "message", "output"]

@@ -77,6 +77,34 @@ UNASSIGNED = "Unassigned"
 PALETTE = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"]
 OTHER_COLOR, UNASSIGNED_COLOR, INK, MUTED = "#8c8c8c", "#d0d0d0", "#1f1f1e", "#6b6b66"
 MARKERS = ["o", "s", "^", "D", "v", "P", "X", "*"]
+GRID_COLOR, AXIS_ZERO_COLOR, STEM_COLOR = "#e6e6e3", "#d6d6d2", "#c9c9c4"
+MANY_CURVES_COLOR = "#7a9cc6"          # one colour for all rarefaction curves when there are more than len(PALETTE)
+
+# ---------------------------------------------------------------------------------------------
+# FIXED SETTINGS: numbers used by the steps below. These are not user options (those are in OPTIONS);
+# they are gathered here so that every number in the code has a name.
+# ---------------------------------------------------------------------------------------------
+PEMA_RDP_CONFIDENCE = 0.8              # pema_edna.py's rdp.confidence, used when parameters_used.json does not give it
+RAREFACTION_CURVE_POINTS = 40          # read depths per sample on a rarefaction curve (+ the full depth)
+SUMMARY_TOP_PHYLA = 5                  # phyla listed per sample in summary.json
+DECIMALS = 6                           # rounding of floats in the output tables and summary.json
+CURVE_DECIMALS = 4                     # rounding of expected richness on the rarefaction curves
+DELIMITER_SNIFF_CHARS = 4096           # characters read to guess the delimiter of a metadata/table file
+LATITUDE_RANGE, LONGITUDE_RANGE = (-90.0, 90.0), (-180.0, 180.0)   # decimal degrees, WGS84
+
+# Numerical tolerances
+PCOA_EIGENVALUE_TOL = 1e-10            # eigenvalues below this x the largest one count as 0 (axis left out)
+CHECK_PERCENT_TOL = 1e-6               # relative abundances of a sample must sum to 100 % within this
+CHECK_DISTANCE_TOL = 1e-12             # distance matrices must be symmetric and within 0..1 within this
+
+# Plots
+PLOT_DPI = 150
+PLOT_FONT_SIZE = 9
+LEGEND_LABEL_MAX_CHARS = 40            # longer taxon names are shortened with '...' in the legend
+UPRIGHT_LABELS_MAX_COMPOSITION = 6     # more samples than this: x labels of the composition chart are rotated
+UPRIGHT_LABELS_MAX_ALPHA = 4           # ... and of the alpha diversity chart
+LABEL_ROTATION = 60                    # degrees
+PCOA_LABELS_MAX_SAMPLES = 30           # samples are named on the PCoA plot up to this many
 
 
 class BioError(Exception):
@@ -333,7 +361,7 @@ def read_delimited(path):
         delim = ","
     else:
         try:
-            delim = csv.Sniffer().sniff(text[:4096], delimiters=",;\t").delimiter
+            delim = csv.Sniffer().sniff(text[:DELIMITER_SNIFF_CHARS], delimiters=",;\t").delimiter
         except csv.Error:
             delim = ","
     rows = list(csv.reader(text.splitlines(), delimiter=delim))
@@ -733,7 +761,7 @@ def parse_taxonomy(table, found, p):
     if labels:
         method_default = "rank_labels"
     elif found["classifier"] == "rdp" and found["rdp_assignments"] and any(seeds):
-        conf = float(((found["params"] or {}).get("rdp") or {}).get("confidence", 0.8) or 0.8)
+        conf = float(((found["params"] or {}).get("rdp") or {}).get("confidence", PEMA_RDP_CONFIDENCE) or PEMA_RDP_CONFIDENCE)
         rdp = read_rdp_assignments(found["rdp_assignments"], conf)
         log(f"RDP ranks and bootstrap confidences from {found['rdp_assignments']} (run confidence {conf})")
     ident = {}
@@ -815,8 +843,8 @@ def composition(table, parsed, out):
             a = agg[k]
             rel = [100.0 * a["counts"][j] / totals[j] if totals[j] else 0.0 for j in range(len(samples))]
             rows_c.append([k, a["lineage"], a["n"], sum(a["counts"])] + a["counts"])
-            rows_r.append([k, a["lineage"], a["n"], round(100.0 * sum(a["counts"]) / max(sum(totals), 1), 6)]
-                          + [round(x, 6) for x in rel])
+            rows_r.append([k, a["lineage"], a["n"], round(100.0 * sum(a["counts"]) / max(sum(totals), 1), DECIMALS)]
+                          + [round(x, DECIMALS) for x in rel])
             a["relative"] = rel
         write_tsv(out / "composition" / f"{rank}_counts.tsv", ["taxon", "lineage", "n_asvs", "total_reads"]
                   + samples, rows_c)
@@ -905,7 +933,7 @@ def pcoa(dist):
     vals, vecs = vals[idx], vecs[:, idx]
     # non-Euclidean distances such as Bray-Curtis can give negative eigenvalues: those axes are left out and
     # their size is reported (`negative`) so the reader can judge how well the plot represents the distances
-    tol = 1e-10 * max(1.0, abs(vals).max())
+    tol = PCOA_EIGENVALUE_TOL * max(1.0, abs(vals).max())
     pos = vals > tol
     coords = vecs[:, pos] * np.sqrt(vals[pos])
     # sign convention: largest absolute loading positive (stable output between runs)
@@ -1022,15 +1050,15 @@ def diversity(table, parsed, comp, p, out, metadata):
     for name, fn in (("braycurtis", bray_curtis), ("jaccard", jaccard)):
         mat = [[0.0 if a == b else fn(cols[a], cols[b]) for b in used] for a in used]
         write_tsv(out / "diversity" / f"beta_{name}.tsv", ["sample"] + used,
-                  [[a] + [round(x, 6) for x in mat[i]] for i, a in enumerate(used)])
+                  [[a] + [round(x, DECIMALS) for x in mat[i]] for i, a in enumerate(used)])
         entry = OrderedDict(matrix=mat, pcoa=None)
         if len(used) >= 2:
             coords, expl, neg = pcoa(mat)
             k = len(expl)
             write_tsv(out / "diversity" / f"pcoa_{name}.tsv", ["sample"] + [f"PC{i + 1}" for i in range(k)],
-                      [[s] + [round(x, 6) for x in coords[i]] for i, s in enumerate(used)])
+                      [[s] + [round(x, DECIMALS) for x in coords[i]] for i, s in enumerate(used)])
             entry["pcoa"] = OrderedDict(coordinates=coords, explained_percent=[round(x, 2) for x in expl],
-                                        negative_eigenvalue_sum=round(neg, 6))
+                                        negative_eigenvalue_sum=round(neg, DECIMALS))
         beta[name] = entry
 
     # rarefaction curves (on the unrarefied counts)
@@ -1040,9 +1068,10 @@ def diversity(table, parsed, comp, p, out, metadata):
         n = sum(col)
         if n == 0:
             continue
-        steps = sorted({max(1, int(round(n * k / 40.0))) for k in range(1, 41)} | {n})
+        steps = sorted({max(1, int(round(n * k / float(RAREFACTION_CURVE_POINTS))))
+                        for k in range(1, RAREFACTION_CURVE_POINTS + 1)} | {n})
         curves[s] = expected_richness(col, steps)
-        curve_rows += [[s, d, round(e, 4)] for d, e in curves[s]]
+        curve_rows += [[s, d, round(e, CURVE_DECIMALS)] for d, e in curves[s]]
     write_tsv(out / "diversity" / "rarefaction_curves.tsv", ["sample", "reads", "expected_richness"], curve_rows)
     return OrderedDict(info=info, samples=used, alpha=alpha, beta=beta, curves=curves)
 
@@ -1184,7 +1213,8 @@ def load_metadata(path, samples, p):
         lon = to_float(r.get(cols["longitude"] or "", ""), "longitude", s)
         if (lat is None) != (lon is None):
             raise BioError(f"metadata: sample '{s}': latitude and longitude must both be given.")
-        if lat is not None and not (-90 <= lat <= 90 and -180 <= lon <= 180):
+        if lat is not None and not (LATITUDE_RANGE[0] <= lat <= LATITUDE_RANGE[1]
+                                    and LONGITUDE_RANGE[0] <= lon <= LONGITUDE_RANGE[1]):
             raise BioError(f"metadata: sample '{s}': coordinates ({lat}, {lon}) out of range "
                            "(latitude -90..90, longitude -180..180, decimal degrees WGS84).")
         date = r.get(cols["date"] or "", "")
@@ -1448,10 +1478,10 @@ def plt_setup():
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     plt.rcParams.update({
-        "font.size": 9, "axes.edgecolor": MUTED, "axes.labelcolor": INK, "xtick.color": MUTED,
+        "font.size": PLOT_FONT_SIZE, "axes.edgecolor": MUTED, "axes.labelcolor": INK, "xtick.color": MUTED,
         "ytick.color": MUTED, "text.color": INK, "axes.spines.top": False, "axes.spines.right": False,
-        "axes.grid": True, "grid.color": "#e6e6e3", "grid.linewidth": 0.6, "axes.axisbelow": True,
-        "legend.frameon": False, "savefig.dpi": 150, "figure.facecolor": "white", "axes.facecolor": "white"})
+        "axes.grid": True, "grid.color": GRID_COLOR, "grid.linewidth": 0.6, "axes.axisbelow": True,
+        "legend.frameon": False, "savefig.dpi": PLOT_DPI, "figure.facecolor": "white", "axes.facecolor": "white"})
     return plt
 
 
@@ -1490,13 +1520,14 @@ def plot_composition(comp, rank, samples, totals, p, path):
         bottom = [b + v for b, v in zip(bottom, vals)]
     ax.set_xticks(x)
     ax.set_xticklabels([f"{s}\n{totals[j]:,} reads" for j, s in enumerate(samples)],
-                       rotation=0 if len(samples) <= 6 else 60, ha="center" if len(samples) <= 6 else "right")
+                       rotation=0 if len(samples) <= UPRIGHT_LABELS_MAX_COMPOSITION else LABEL_ROTATION,
+                       ha="center" if len(samples) <= UPRIGHT_LABELS_MAX_COMPOSITION else "right")
     ax.set_ylim(0, 100)
     ax.set_ylabel("Relative abundance (% of reads)")
     ax.grid(axis="x", visible=False)
     ax.set_title(f"Community composition by {rank} (top {len(top)})", loc="left", fontsize=10)
     handles, labels = ax.get_legend_handles_labels()
-    ax.legend(handles[::-1], [l if len(l) < 40 else l[:37] + "..." for l in labels[::-1]],
+    ax.legend(handles[::-1], [l if len(l) < LEGEND_LABEL_MAX_CHARS else l[:LEGEND_LABEL_MAX_CHARS - 3] + "..." for l in labels[::-1]],
               loc="center left", bbox_to_anchor=(1.01, 0.5), fontsize=8)
     fig.tight_layout()
     fig.savefig(path)
@@ -1518,14 +1549,14 @@ def plot_alpha(div, metadata, path):
     x = list(range(len(samples)))
     for ax, (key, title) in zip(axes, metrics):
         vals = [div["alpha"][s][key] for s in samples]
-        ax.vlines(x, 0, vals, color="#c9c9c4", linewidth=2)
+        ax.vlines(x, 0, vals, color=STEM_COLOR, linewidth=2)
         for xi, s, v in zip(x, samples, vals):
             ax.scatter([xi], [v], s=48, color=style[s][0], marker=style[s][1], edgecolor="white", linewidth=1.5,
                        zorder=3)
         ax.set_title(title, loc="left", fontsize=9)
         ax.set_xticks(x)
-        ax.set_xticklabels(samples, rotation=0 if len(samples) <= 4 else 60,
-                           ha="center" if len(samples) <= 4 else "right", fontsize=8)
+        ax.set_xticklabels(samples, rotation=0 if len(samples) <= UPRIGHT_LABELS_MAX_ALPHA else LABEL_ROTATION,
+                           ha="center" if len(samples) <= UPRIGHT_LABELS_MAX_ALPHA else "right", fontsize=8)
         ax.set_ylim(bottom=0)
         ax.set_xlim(-0.6, len(samples) - 0.4)
         ax.grid(axis="x", visible=False)
@@ -1557,11 +1588,11 @@ def plot_pcoa(div, name, title, metadata, path):
     for s, xv, yv in zip(samples, xs, ys):
         ax.scatter([xv], [yv], s=64, color=style[s][0], marker=style[s][1], edgecolor="white", linewidth=2,
                    zorder=3)
-    if len(samples) <= 30:
+    if len(samples) <= PCOA_LABELS_MAX_SAMPLES:
         for s, xv, yv in zip(samples, xs, ys):
             ax.annotate(s, (xv, yv), textcoords="offset points", xytext=(6, 5), fontsize=7.5, color=MUTED)
-    ax.axhline(0, color="#d6d6d2", linewidth=0.8, zorder=1)
-    ax.axvline(0, color="#d6d6d2", linewidth=0.8, zorder=1)
+    ax.axhline(0, color=AXIS_ZERO_COLOR, linewidth=0.8, zorder=1)
+    ax.axvline(0, color=AXIS_ZERO_COLOR, linewidth=0.8, zorder=1)
     ax.set_xlabel(f"PCoA 1 ({expl[0]:.1f} %)" if expl else "PCoA 1")
     ax.set_ylabel(f"PCoA 2 ({expl[1]:.1f} %)" if len(expl) > 1 else "PCoA 2 (no variance: 2 samples)")
     ax.set_title(f"{title} PCoA ({len(samples)} samples)", loc="left", fontsize=10)
@@ -1583,7 +1614,7 @@ def plot_rarefaction(div, path):
     fig, ax = plt.subplots(figsize=(6.4, 4.2))
     many = len(curves) > len(PALETTE)
     for i, (s, pts) in enumerate(curves.items()):
-        color = "#7a9cc6" if many else PALETTE[i]
+        color = MANY_CURVES_COLOR if many else PALETTE[i]
         ax.plot([0] + [d for d, _ in pts], [0] + [e for _, e in pts], color=color, linewidth=2 if not many else 1.2,
                 label=None if many else s)
         if pts:
@@ -1640,11 +1671,11 @@ def make_plots(comp, div, samples, totals, p, metadata, out):
 # MAIN
 # ---------------------------------------------------------------------------------------------
 def nan_to_none(x):
-    """JSON-friendly value: NaN -> None (null in JSON), floats rounded to 6 decimals."""
+    """JSON-friendly value: NaN -> None (null in JSON), floats rounded to DECIMALS decimals."""
     if isinstance(x, float) and math.isnan(x):
         return None
     if isinstance(x, float):
-        return round(x, 6)
+        return round(x, DECIMALS)
     return x
 
 
@@ -1720,10 +1751,10 @@ def run(p, started):
     checks = OrderedDict()
     checks["rank_totals_match_sample_totals"] = comp_ok
     checks["relative_abundance_sums_to_100"] = all(
-        abs(sum(comp[r][k]["relative"][j] for k in comp[r]) - 100.0) < 1e-6
+        abs(sum(comp[r][k]["relative"][j] for k in comp[r]) - 100.0) < CHECK_PERCENT_TOL
         for r in RANKS for j in range(len(samples)) if totals[j] > 0)
     checks["beta_matrices_symmetric_and_in_range"] = all(
-        all(abs(m[i][j] - m[j][i]) < 1e-12 and 0 <= m[i][j] <= 1 + 1e-12 and m[i][i] == 0
+        all(abs(m[i][j] - m[j][i]) < CHECK_DISTANCE_TOL and 0 <= m[i][j] <= 1 + CHECK_DISTANCE_TOL and m[i][i] == 0
             for i in range(len(m)) for j in range(len(m)))
         for m in (div["beta"][b]["matrix"] for b in div["beta"]))
     checks["alpha_richness_not_above_units"] = all(m["richness"] <= div["info"]["units"] for m in div["alpha"].values())
@@ -1739,7 +1770,7 @@ def run(p, started):
     top_phyla = OrderedDict()
     for j, s in enumerate(samples):
         agg = comp["phylum"]
-        best = sorted((k for k in agg if k != UNASSIGNED), key=lambda k: -agg[k]["relative"][j])[:5]
+        best = sorted((k for k in agg if k != UNASSIGNED), key=lambda k: -agg[k]["relative"][j])[:SUMMARY_TOP_PHYLA]
         top_phyla[s] = OrderedDict((k, round(agg[k]["relative"][j], 2)) for k in best if agg[k]["relative"][j] > 0)
     detected_info = []
     for n in det["detected"]:
@@ -1778,11 +1809,11 @@ def run(p, started):
         ("diversity", OrderedDict([
             ("info", div["info"]),
             ("braycurtis", OrderedDict(samples=div["samples"],
-                                       matrix=[[round(x, 6) for x in r] for r in div["beta"]["braycurtis"]["matrix"]],
+                                       matrix=[[round(x, DECIMALS) for x in r] for r in div["beta"]["braycurtis"]["matrix"]],
                                        pcoa_explained_percent=(div["beta"]["braycurtis"]["pcoa"] or {})
                                        .get("explained_percent"))),
             ("jaccard", OrderedDict(samples=div["samples"],
-                                    matrix=[[round(x, 6) for x in r] for r in div["beta"]["jaccard"]["matrix"]],
+                                    matrix=[[round(x, DECIMALS) for x in r] for r in div["beta"]["jaccard"]["matrix"]],
                                     pcoa_explained_percent=(div["beta"]["jaccard"]["pcoa"] or {})
                                     .get("explained_percent"))),
         ])),

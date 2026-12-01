@@ -45,7 +45,7 @@ Boolean environment values accept `true/false/1/0/yes/no/on/off`.
 | taxonid | `--taxonid` | `MPA_TAXONID` | int | — (**required**) | positive WoRMS AphiaID in the MPA Europe list | Species to analyse |
 | model | `--model` | `MPA_MODEL` | str | `ensemble` | `ensemble`, `maxent`, `rf`, `xgboost` | SDM algorithm (`rf` → file token `rf_classification_ds`) |
 | scenario | `--scenario` | `MPA_SCENARIO` | str | `current` | `current`, `ssp126`, `ssp245`, `ssp370`, `ssp460`, `ssp585` | Climate scenario |
-| decade | `--decade` | `MPA_DECADE` | str | `dec50` | `dec50` (2050), `dec100` (2100) | Future period; ignored for `current` |
+| decade | `--decade` | `MPA_DECADE` | str | `dec50` | `dec50` (2030–2050), `dec100` (2080–2100) | Future period; ignored for `current`. See [SSP scenarios](#ssp-scenarios) |
 | aoi | `--aoi` | `MPA_AOI` | str | `europe` | `europe`, `global`, bbox `minx,miny,maxx,maxy` (EPSG:4326 degrees), path to `.geojson`/`.json`/`.gpkg`/`.shp` | Area of interest. `europe` = study-area extent `-41,20,47,89` (from `mpaeu_sdm/codes/prepare_envdata.R`). Polygon files are reprojected to EPSG:4326 and cells are kept when their centre falls inside |
 | mask | `--mask` | `MPA_MASK` | str | `fit_region_max_depth` | `none`, `native_ecoregions`, `fit_ecoregions`, `fit_region`, `fit_region_max_depth`, `convex_hull`, `minbounding_circle`, `buffer100m` | Published mask band; only cells with mask = 1 are kept (the default matches the map platform) |
 | threshold | `--threshold` | `MPA_THRESHOLD` | str | `p10` | `p10`, `mtp`, `max_spec_sens`, `none`, or a number 0–100 | Suitability threshold for the binary map, the suitable area and the change. `none` disables area/binary/change |
@@ -60,6 +60,64 @@ Boolean environment values accept `true/false/1/0/yes/no/on/off`.
 
 Exit codes: `0` success · `2` invalid input (bad choice, bbox, threshold, missing taxonid) ·
 `3` not found (AphiaID not in the species list, or prediction/mask/thresholds returns 404/403) · `1` other error.
+
+## SSP scenarios
+
+The tool reads the scenarios that MPA Europe published: `current` plus five
+CMIP6 Shared Socioeconomic Pathway (SSP) scenarios, each for two future periods.
+That is 11 prediction layers per species and algorithm.
+It does not project anything itself.
+Select a scenario with `--scenario` / `MPA_SCENARIO` and a period with `--decade` / `MPA_DECADE`.
+The tool maps them to the file token `scen=current` or `scen={scenario}_{decade}`, e.g.
+`.../predictions/taxonid=151324_model=mpaeu_method=ensemble_scen=ssp245_dec50_cog.tif`.
+
+| `--scenario` | Scenario | Narrative (SSP) | Radiative forcing in 2100 | Periods in this BAT |
+|---|---|---|---|---|
+| `current` | Baseline | Present-day conditions | — | 2000–2020 (no `--decade`) |
+| `ssp126` | SSP1-2.6 | SSP1, Sustainability | ≈ 2.6 W m⁻² (low) | `dec50`, `dec100` |
+| `ssp245` | SSP2-4.5 | SSP2, Middle of the road | ≈ 4.5 W m⁻² (intermediate) | `dec50`, `dec100` |
+| `ssp370` | SSP3-7.0 | SSP3, Regional rivalry | ≈ 7.0 W m⁻² (high) | `dec50`, `dec100` |
+| `ssp460` | SSP4-6.0 | SSP4, Inequality | ≈ 6.0 W m⁻² (intermediate-high) | `dec50`, `dec100` |
+| `ssp585` | SSP5-8.5 | SSP5, Fossil-fuelled development | ≈ 8.5 W m⁻² (very high) | `dec50`, `dec100` |
+
+**Periods.** The environmental layers come from **Bio-ORACLE v3.0**, which provides
+decadal layers derived from CMIP6 Earth System Models. The upstream pipeline
+(`BIO-MPA-mpaeu_sdm-main/codes/get_env_data.R`, `time_steps`, `average_time = T`)
+averages two Bio-ORACLE decades for each period:
+
+- `current`: decades 2000–2010 and 2010–2020, i.e. **2000–2020** (baseline datasets `*_baseline_2000_20xx`);
+- `dec50`: decades 2030–2040 and 2040–2050, i.e. **2030–2050** ("2050");
+- `dec100`: decades 2080–2090 and 2090–2100, i.e. **2080–2100** ("2100").
+
+**Notes.**
+
+- `--decade` is ignored for `current`, but it must still be `dec50` or `dec100`; any other value (or an unknown `--scenario`) exits with code 2.
+- For future scenarios the tool also reads the `current` layer of the same algorithm to compute gain / loss / stable area (`--compare-current`, default on).
+- Only these 11 combinations exist in the bucket. Other SSPs (e.g. SSP1-1.9, SSP4-3.4, SSP5-3.4-OS) and other periods are not available.
+- The scenarios are not guaranteed to be ordered by severity for a given species and area.
+  For example, ssp460 is more severe than ssp585 for some runs of *S. norvegicus* (see [VALIDATION.md](VALIDATION.md)).
+- `run_all_scenarios.sh` runs all 11 combinations (see [Tests](#tests)).
+
+### References
+
+- O'Neill, B. C., Tebaldi, C., van Vuuren, D. P., Eyring, V., Friedlingstein, P., Hurtt, G., et al. (2016).
+  The Scenario Model Intercomparison Project (ScenarioMIP) for CMIP6. *Geoscientific Model Development*, 9, 3461–3482.
+  <https://doi.org/10.5194/gmd-9-3461-2016>
+- Riahi, K., van Vuuren, D. P., Kriegler, E., Edmonds, J., O'Neill, B. C., Fujimori, S., et al. (2017).
+  The Shared Socioeconomic Pathways and their energy, land use, and greenhouse gas emissions implications: An overview.
+  *Global Environmental Change*, 42, 153–168. <https://doi.org/10.1016/j.gloenvcha.2016.05.009>
+- Eyring, V., Bony, S., Meehl, G. A., Senior, C. A., Stevens, B., Stouffer, R. J., & Taylor, K. E. (2016).
+  Overview of the Coupled Model Intercomparison Project Phase 6 (CMIP6) experimental design and organization.
+  *Geoscientific Model Development*, 9, 1937–1958. <https://doi.org/10.5194/gmd-9-1937-2016>
+- Assis, J., Fernández Bejarano, S. J., Salazar, V. W., Schepers, L., Gouvêa, L., Fragkopoulou, E., et al. (2024).
+  Bio-ORACLE v3.0. Pushing marine data layers to the CMIP6 Earth System Models of climate change research.
+  *Global Ecology and Biogeography*, 33(4), e13813. <https://doi.org/10.1111/geb.13813>.
+  Data: <https://bio-oracle.org>; R client used by the pipeline: <https://github.com/bio-oracle/biooracler>
+- Principe, S. C., Provoost, P., Appeltans, W., Assis, J., Burrows, M. T., Stephenson, F., et al. (2025).
+  *MPA Europe species range maps* [Data set]. Zenodo. <https://doi.org/10.5281/zenodo.23018410>
+  (see [Citation](#citation)).
+- MPA Europe SDM pipeline (environmental data, scenarios, model fitting): <https://github.com/iobis/mpaeu_sdm>;
+  documentation: <https://iobis.github.io/mpaeu_docs/>.
 
 ## Outputs (in `--output-dir`)
 

@@ -25,6 +25,28 @@ Usage:
     python edna_biodiversity.py --input results/ --outdir biodiversity
     python edna_biodiversity.py --input results/ --metadata samples.csv --protected-list eu_protected_marine_species.csv \
         --species-list species-details.csv --rarefy min
+
+How to read this file (top to bottom = the order of a run; run() calls the steps, main() handles errors):
+    PARAMETERS          OPTIONS table -> CLI flags, EDNA_BIO_* env vars and config keys; resolve/validate_params()
+    LOGGING, FILES      log(), step(), small readers/writers
+    STEP 1  input       locate_inputs(), read_abundance_table(): the ASV/OTU x sample table + PEMA's side files
+    STEP 2  ranks       parse_taxonomy(): each ASV's name at domain ... species (+ RDP confidence, crest4 identity)
+    STEP 3  composition reads and % per taxon, sample and rank
+    STEP 4  diversity   alpha, beta (Bray-Curtis, Jaccard), PCoA, rarefaction
+    STEP 5  lists       offline reference lists (protected species, MPA Europe species with AphiaIDs)
+    STEP 6  metadata    sample coordinates, dates, depths, sites
+    STEP 7  detection   presence/absence per taxon and sample; Darwin Core occurrence records
+    STEP 8  plots       PNG quick-looks
+    MAIN                run(): the steps in order + consistency checks + summary.json; main(): exit codes
+
+Data passed between the steps:
+    table     dict from read_abundance_table(): ids (ASV/OTU names), samples, counts (one list of reads per ASV,
+              in sample order), taxonomy (the Taxonomy text), extra (other columns)
+    parsed    list (same order as table['ids']) of dicts: ranks {rank: name}, confidence {rank: RDP bootstrap},
+              identity (crest4 best hit %), ncbi_taxid, seed (SHA1 of the sequence), method (how ranks were found)
+    comp      {rank: {taxon: {counts, n, lineage, relative}}} from composition()
+    det       dict from detections(): taxa {name: reads per sample, ASVs, detected flags, AphiaID, ...}
+    p         the resolved parameters; written to <outdir>/parameters_used.json
 """
 
 import argparse
@@ -133,6 +155,11 @@ def convert(key, value):
 
 
 def load_config_file(path):
+    """Read a YAML or JSON config whose keys are option names (dashes allowed: min-reads = min_reads).
+
+    An unknown key is an error (exit 2) so that a typo is not silently ignored; a list value becomes comma-separated
+    text (e.g. plot_ranks: [phylum, genus]).
+    """
     p = Path(path)
     if not p.is_file():
         raise OptionError(f"Config file '{path}' not found.")
@@ -158,6 +185,10 @@ def load_config_file(path):
 
 
 def build_parser():
+    """Command-line options, generated from OPTIONS: --<key> for every option, plus --no-<key> for booleans.
+
+    All defaults are None here so that resolve_params() can tell 'not given on the command line' from a real value.
+    """
     ap = argparse.ArgumentParser(
         prog="edna_biodiversity.py",
         description="Community composition, diversity, species detections and Darwin Core occurrences from an "
@@ -185,6 +216,9 @@ def build_parser():
 
 
 def resolve_params(args, environ=None):
+    """Merge the parameters in order of precedence: DEFAULTS < config file < EDNA_BIO_* env vars < CLI options, then
+    convert each value to its type and validate it (OptionError -> exit 2).
+    """
     environ = os.environ if environ is None else environ
     cfg = OrderedDict(DEFAULTS)
     config_path = args.config or environ.get(ENV_PREFIX + "CONFIG")
@@ -202,6 +236,9 @@ def resolve_params(args, environ=None):
 
 
 def validate_params(p):
+    """Check the ranges and choices of the parameters and normalise them (lower case; rarefy -> int, 'min' or None;
+    cleaned rank lists). Raises OptionError with a message that names the parameter.
+    """
     if not p["input"]:
         raise OptionError(f"input is required (--input or {ENV_PREFIX}INPUT).")
     p["classifier"] = (p["classifier"] or "auto").lower()
@@ -263,6 +300,9 @@ WARNINGS = []
 
 
 def log(msg, level="INFO"):
+    """Write a timestamped line '[date time] LEVEL message' to stderr and to <outdir>/edna_biodiversity.log; WARN lines
+    are also collected in WARNINGS for summary.json.
+    """
     line = f"[{_dt.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] {level:5s} {msg}"
     print(line, file=sys.stderr, flush=True)
     if LOG_HANDLE:
@@ -273,6 +313,7 @@ def log(msg, level="INFO"):
 
 
 def step(title):
+    """Log a section banner (===== title =====) so that each step is easy to find in the log."""
     log("=" * 12 + f" {title} " + "=" * 12)
 
 
@@ -306,6 +347,7 @@ def read_delimited(path):
 
 
 def write_tsv(path, header, rows, delimiter="\t"):
+    """Write a table (tab-separated, or `delimiter`), creating its folder; each cell is formatted with fmt()."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, delimiter=delimiter, lineterminator="\n")
@@ -316,6 +358,8 @@ def write_tsv(path, header, rows, delimiter="\t"):
 
 
 def fmt(x):
+    """Format one cell: booleans as true/false, NaN as NA, floats with 6 significant digits, anything else with str().
+    """
     if isinstance(x, bool):
         return "true" if x else "false"
     if isinstance(x, float):
@@ -326,6 +370,7 @@ def fmt(x):
 
 
 def fasta_dict(path):
+    """Read a FASTA file into {id: sequence}; the id is the first word of the header, without ';size=...'."""
     seqs, name, buf = {}, None, []
     with open(path) as f:
         for line in f:
@@ -342,6 +387,7 @@ def fasta_dict(path):
 
 
 def load_json(path):
+    """Read a JSON file; None if it is missing or invalid (PEMA's side files are optional)."""
     try:
         with open(path) as f:
             return json.load(f)
@@ -353,6 +399,14 @@ def load_json(path):
 # STEP 1: locate and read the PEMA outputs
 # ---------------------------------------------------------------------------------------------
 def locate_inputs(p):
+    """Find the abundance table and PEMA's optional side files for --input.
+
+    --input may be a PEMA outdir, an rdp_assignment/ or crest_assignment/ folder, or a table file. Returns a dict
+    with: table, run_dir (the PEMA outdir, or None), classifier (rdp / crest / generic), params
+    (parameters_used.json), run_summary (run_summary.json), hash_table (ASV id -> Seed hash), representatives
+    (sequences by Seed), rdp_assignments (RDP ranks + confidences), crest_hits (crest4 search hits), ncbi_table
+    (NCBI taxids). A side file that does not exist is None; only the table is required.
+    """
     src = Path(p["input"])
     found = OrderedDict(table=None, run_dir=None, classifier=None)
     if src.is_file():
@@ -467,18 +521,24 @@ Marinimicrobia Tenericutes Mycoplasmatota Lentisphaerae Elusimicrobia Fibrobacte
 Thaumarchaeota Euryarchaeota Crenarchaeota Nanoarchaeota Thermoproteota Halobacteriota Methanobacteriota
 Asgardarchaeota Cyanobacteria/Chloroplast
 """.split())
+# Name patterns used by parse_lineage_heuristic() to give a rank to the levels of a lineage without rank labels
 PHYLUM_SUFFIX = re.compile(r"(ota|mycota|phyta)$")
 FAMILY_SUFFIX = re.compile(r"(idae|aceae)$")
 ORDER_SUFFIX = re.compile(r"(iformes|ales)$")
+# levels that are not taxa: database roots, 'No hits', UNITE species-hypothesis codes, clades without a rank
 NOT_A_TAXON = re.compile(r"(?i)^(root|meta|main genome|cellular organisms|no hits|unassigned|unclassified.*|"
                          r"sh\d+\.\d+fu|unknown.*|incertae sedis|environmental samples|.*\b(group|clade|superphylum|"
                          r"subkingdom|superkingdom)\b.*)$")
+# a binomial: 'Genus epithet' (optionally a third, subspecies word); NOT_SPECIES_EPITHET rules out 'Gadus sp.' etc.
 SPECIES_RE = re.compile(r"^[A-Z][a-z]+(?:-[a-z]+)? [a-z][a-z-]+(?: [a-z][a-z-]+)?$")
 NOT_SPECIES_EPITHET = {"sp", "spp", "cf", "aff", "environmental", "uncultured", "bacterium", "metagenome",
                        "symbiont", "endosymbiont", "unidentified", "incertae", "clone", "sample"}
 
 
 def clean_name(name):
+    """Normalise a taxon name: drop RDP/UNITE rank prefixes (g__, s__), the UNITE '|SH...' suffix, underscores and
+    repeated spaces.
+    """
     name = re.sub(r"^[a-z]{1,3}__", "", name.strip())     # RDP/UNITE prefixes s__, g__ ...
     name = name.split("|")[0]                              # UNITE |SH... suffix
     name = name.replace("_", " ").strip()
@@ -486,6 +546,9 @@ def clean_name(name):
 
 
 def is_species_name(name):
+    """True for a binomial ('Gadus morhua', also with a subspecies); False for 'Gadus sp.', 'uncultured bacterium',
+    'Bacillaceae 2' etc.
+    """
     if not SPECIES_RE.match(name):
         return False
     words = name.split()
@@ -493,7 +556,13 @@ def is_species_name(name):
 
 
 def parse_lineage_heuristic(taxonomy):
-    """Ranks from a lineage without rank labels (crest4 / generic). Returns {rank: name}."""
+    """Ranks from a lineage without rank labels (crest4 / generic). Returns {rank: name}.
+
+    Example: 'root; Cellular organisms; Eukaryota; Amorphea; Metazoa; Chordata; Actinopteri; Siluriformes;
+    Plotosidae; Plotosus; Plotosus canius' -> domain Eukaryota, kingdom Metazoa, phylum Chordata, class Actinopteri,
+    order Siluriformes, family Plotosidae, genus Plotosus, species Plotosus canius ('Amorphea', a clade, gets no rank).
+    """
+    # 1. clean the levels: drop non-taxa (root, clades, 'Genus sp.') and repeats such as 'Bacteria (superkingdom)'
     tokens, seen = [], set()
     for t in taxonomy.split(";"):
         name = clean_name(t)
@@ -506,18 +575,21 @@ def parse_lineage_heuristic(taxonomy):
         seen.add(base.lower())
         tokens.append(base)
     ranks = {}
-    used = set()
+    used = set()                     # indexes of the levels that already have a rank
+    # 2. domain and kingdom: recognised by name
     for i, t in enumerate(tokens):
         if t.lower() in DOMAINS and "domain" not in ranks:
             ranks["domain"], _ = DOMAINS[t.lower()], used.add(i)
         elif t.lower() in KINGDOMS and "kingdom" not in ranks:
             ranks["kingdom"], _ = KINGDOMS[t.lower()], used.add(i)
+    # 3. species: the last level if it is a binomial; its genus is the first word
     if tokens and is_species_name(tokens[-1]):
         ranks["species"] = tokens[-1]
         ranks["genus"] = tokens[-1].split()[0]
         used.add(len(tokens) - 1)
         if len(tokens) > 1 and tokens[-2] == ranks["genus"]:
             used.add(len(tokens) - 2)
+    # 4. phylum: the first known phylum name, else the first name with a phylum suffix (-ota, -mycota, -phyta)
     phylum_i = next((i for i, t in enumerate(tokens) if i not in used and t in PHYLA), None)
     if phylum_i is None:
         phylum_i = next((i for i, t in enumerate(tokens) if i not in used and PHYLUM_SUFFIX.search(t)
@@ -525,6 +597,8 @@ def parse_lineage_heuristic(taxonomy):
     if phylum_i is not None:
         ranks["phylum"] = tokens[phylum_i]
         used.add(phylum_i)
+    # 5. family: the last name below the phylum ending in -idae (animals) or -aceae (bacteria, plants, fungi);
+    #    a single name after the family (and no species) is the genus
     family_i = None
     for i, t in enumerate(tokens):
         if i not in used and FAMILY_SUFFIX.search(t) and " " not in t and (phylum_i is None or i > phylum_i):
@@ -536,6 +610,9 @@ def parse_lineage_heuristic(taxonomy):
         if "genus" not in ranks and last > family_i and last not in used and " " not in tokens[last]:
             ranks["genus"] = tokens[last]
             used.add(last)
+    # 6. class and order: the levels between phylum and family ('mids'). With two or more, the first is the class
+    #    and the last the order (crest4 lineages are ordered top-down). With one, or no family, an -iformes/-ales
+    #    name is the order and a name above it the class; otherwise the first one is the class.
     if phylum_i is not None:
         end = family_i if family_i is not None else len(tokens)
         mids = [i for i in range(phylum_i + 1, end) if i not in used and " " not in tokens[i]]
@@ -554,6 +631,9 @@ def parse_lineage_heuristic(taxonomy):
 
 
 def parse_lineage_labels(taxonomy, labels):
+    """Ranks of a lineage whose levels have fixed ranks, given with --rank-labels (one label per level, '-' to skip). A
+    species level that holds only the epithet ('morhua') is joined to the genus ('Gadus morhua').
+    """
     tokens = [clean_name(t) for t in taxonomy.split(";")]
     tokens = [t for t in tokens if t]
     if len(tokens) == 1 and NOT_A_TAXON.match(tokens[0]):
@@ -694,6 +774,7 @@ def parse_taxonomy(table, found, p):
 
 
 def lineage_string(ranks, upto):
+    """'; '-joined names of the ranks above `upto`, e.g. the lineage written next to a genus."""
     return "; ".join(ranks[r] for r in RANKS[:RANKS.index(upto)] if r in ranks)
 
 
@@ -716,6 +797,13 @@ def aggregate(table, parsed, rank):
 
 
 def composition(table, parsed, out):
+    """Step 3: reads and relative abundance of every taxon in every sample, at each rank (domain ... species).
+
+    Relative abundance = % of all reads of the sample; reads without a name at a rank are counted as 'Unassigned' at
+    that rank. Writes composition/<rank>_counts.tsv, <rank>_relative_abundance.tsv and assigned_share_by_rank.tsv.
+    Returns (aggregates per rank, % of reads assigned per rank and sample, reads per sample, True if every rank adds
+    up to the sample totals).
+    """
     samples = table["samples"]
     totals = [sum(c[j] for c in table["counts"]) for j in range(len(samples))]
     result, assigned_share, checks_ok = OrderedDict(), OrderedDict(), True
@@ -751,6 +839,17 @@ def composition(table, parsed, out):
 # STEP 4: diversity
 # ---------------------------------------------------------------------------------------------
 def alpha_metrics(counts):
+    """Alpha diversity of one sample from its read counts per unit (ASV/OTU, or taxon).
+
+      richness S         number of units with reads
+      Shannon H          -sum(p ln p), p = share of the reads of each unit
+      Simpson            1 - sum(p^2): probability that two random reads come from different units
+      inverse Simpson    1 / sum(p^2): effective number of equally common units
+      Pielou evenness    H / ln S (1 = all units equally common)
+      Chao1              S + F1(F1 - 1) / (2(F2 + 1)), F1 / F2 = units with exactly 1 / 2 reads
+      Good's coverage    1 - F1 / N: share of the reads from units seen more than once
+    An empty sample gives NaN.
+    """
     c = [int(x) for x in counts if x > 0]
     n, s = sum(c), len(c)
     if n == 0:
@@ -773,6 +872,9 @@ def alpha_metrics(counts):
 
 
 def bray_curtis(a, b):
+    """Bray-Curtis dissimilarity of two samples, computed on proportions: 0 = same composition, 1 = no unit in common.
+    Proportions make it independent of how many reads each sample has.
+    """
     sa, sb = sum(a), sum(b)
     if sa == 0 or sb == 0:
         return float("nan")
@@ -781,6 +883,7 @@ def bray_curtis(a, b):
 
 
 def jaccard(a, b):
+    """Jaccard dissimilarity on presence/absence: 1 - (units in both samples) / (units in either sample)."""
     A = {i for i, x in enumerate(a) if x > 0}
     B = {i for i, x in enumerate(b) if x > 0}
     union = A | B
@@ -792,12 +895,16 @@ def pcoa(dist):
     import numpy as np
     d = np.asarray(dist, dtype=float)
     n = d.shape[0]
+    # Gower (1966): double-centre -d^2/2; the eigenvectors of the result, scaled by sqrt(eigenvalue), are sample
+    # coordinates whose Euclidean distances reproduce `dist` as closely as possible
     a = -0.5 * d ** 2
-    j = np.eye(n) - np.ones((n, n)) / n
+    j = np.eye(n) - np.ones((n, n)) / n           # centring matrix
     b = j @ a @ j
     vals, vecs = np.linalg.eigh(b)
-    idx = np.argsort(vals)[::-1]
+    idx = np.argsort(vals)[::-1]                  # largest eigenvalue (most variance) first
     vals, vecs = vals[idx], vecs[:, idx]
+    # non-Euclidean distances such as Bray-Curtis can give negative eigenvalues: those axes are left out and
+    # their size is reported (`negative`) so the reader can judge how well the plot represents the distances
     tol = 1e-10 * max(1.0, abs(vals).max())
     pos = vals > tol
     coords = vecs[:, pos] * np.sqrt(vals[pos])
@@ -821,6 +928,8 @@ def rarefy_counts(matrix, samples, depth, seed):
         if col.sum() < depth:
             continue
         keep.append(j)
+        # draw `depth` reads without replacement from the sample's reads (as picking reads out of a bag), so no
+        # unit can get more reads than it had; the seed makes the subsample reproducible
         out_cols.append(rng.multivariate_hypergeometric(col, depth))
     if not keep:
         return [], []
@@ -835,12 +944,14 @@ def expected_richness(counts, depths):
     lg = math.lgamma
 
     def lnchoose(n, k):
+        """Natural log of the binomial coefficient C(n, k), via log-gamma (no overflow for large read numbers)."""
         return lg(n + 1) - lg(k + 1) - lg(n - k + 1)
 
     out = []
     for n in depths:
         if n > n_tot:
             break
+        # E[S_n] = sum over units of P(unit present in n reads) = 1 - C(N - N_i, n) / C(N, n)  (computed in logs)
         base = lnchoose(n_tot, n)
         e = sum(1.0 - (math.exp(lnchoose(n_tot - x, n) - base) if n_tot - x >= n else 0.0) for x in c)
         out.append((n, e))
@@ -848,6 +959,14 @@ def expected_richness(counts, depths):
 
 
 def diversity(table, parsed, comp, p, out, metadata):
+    """Step 4: alpha and beta diversity, PCoA and rarefaction curves.
+
+    The unit is ASVs/OTUs (diversity_level asv) or the taxa of a rank (reads not assigned at that rank left out).
+    Samples without reads are left out. With --rarefy every sample is first subsampled to the same number of reads;
+    samples with fewer reads are dropped. Writes diversity/alpha_diversity.tsv, beta_braycurtis.tsv,
+    beta_jaccard.tsv, pcoa_*.tsv, rarefaction_curves.tsv (and rarefied_table.tsv). Returns a dict: info, samples
+    (those used), alpha, beta (matrix + PCoA per metric), curves.
+    """
     samples = table["samples"]
     level = p["diversity_level"]
     if level == "asv":
@@ -932,11 +1051,17 @@ def diversity(table, parsed, comp, p, out, metadata):
 # STEP 5: reference lists (offline)
 # ---------------------------------------------------------------------------------------------
 def name_key(name):
+    """Key used to match names with the reference lists: lower-case 'genus epithet' (the first two words), so that
+    author names, subspecies and RDP/UNITE formatting do not prevent a match.
+    """
     words = clean_name(name or "").lower().split()
     return " ".join(words[:2]) if len(words) >= 2 else (words[0] if words else "")
 
 
 def load_species_list(path):
+    """Read a species list with AphiaIDs (MPA Europe species-details.csv, or any CSV with AphiaID/taxonid and
+    species/scientificName columns) into {name_key: {aphia_id, name, licence}}.
+    """
     header, rows = read_delimited(path)
     hl = {h.lower(): h for h in header}
     id_col = hl.get("aphiaid") or hl.get("taxonid")
@@ -954,6 +1079,12 @@ def load_species_list(path):
 
 
 def load_protected_list(path):
+    """Read eu_protected_marine_species.csv into {name_key: record}.
+
+    The accepted name, the name as printed in the legal text and the GBIF name all point to the same record, so a
+    detection under a synonym still matches. The annex/list columns are summarised in one 'lists' text, e.g. 'HD
+    Annex II;V; Barcelona Annex III'.
+    """
     header, rows = read_delimited(path)
     hl = {h.lower(): h for h in header}
     if "aphiaid" not in hl or "scientific_name" not in hl:
@@ -962,6 +1093,7 @@ def load_protected_list(path):
     out = {}
 
     def g(r, col):
+        """Stripped value of a column of the protected list ('' when the column does not exist)."""
         return (r.get(hl.get(col, ""), "") or "").strip()
 
     for r in rows:
@@ -1009,6 +1141,9 @@ DATE_RE = re.compile(r"^\d{4}(-\d{2}(-\d{2})?)?([T ]\d{2}:\d{2}(:\d{2})?.*)?(/\d
 
 
 def to_float(value, what, sample):
+    """Parse a number from the metadata (empty or NA -> None; a decimal comma such as '54,75' is accepted); anything
+    else is a BioError naming the sample.
+    """
     if value in ("", None) or str(value).strip().upper() in ("NA", "NAN", "NULL"):
         return None
     try:
@@ -1019,6 +1154,15 @@ def to_float(value, what, sample):
 
 
 def load_metadata(path, samples, p):
+    """Read and check the sample metadata (CSV, TSV or ;-separated).
+
+    Columns are recognised by name (META_ALIASES, case-insensitive). Errors (exit 1): no sample column, a sample
+    listed twice, latitude without longitude, coordinates out of range, a value that is not a number. A date that is
+    not ISO 8601 only gives a WARN. Each sample's record gets parsed fields (_lat, _lon, _date, _min_depth,
+    _max_depth, _site, _ecosystem, _uncertainty) used for the occurrence records; samples found on only one side
+    (table or metadata) are reported. Returns the records, the recognised columns and the column used to group the
+    plots.
+    """
     header, rows = read_delimited(path)
     lower = {h.lower().replace(" ", "_"): h for h in header}
     cols = OrderedDict()
@@ -1083,10 +1227,22 @@ def load_metadata(path, samples, p):
 # STEP 7: species detections and occurrences
 # ---------------------------------------------------------------------------------------------
 def slug(text):
+    """Text usable inside an identifier: every run of other characters becomes '_' (used to build occurrenceID)."""
     return re.sub(r"[^A-Za-z0-9]+", "_", text).strip("_")
 
 
 def detections(table, parsed, totals, p, refs, out):
+    """Step 5: which taxa (species, or genera) were detected in which sample.
+
+      1. keep the ASVs/OTUs with a name at the detection rank
+      2. drop those below min_confidence (RDP bootstrap) or min_identity (crest4 best hit)
+      3. sum the remaining ASVs per taxon and sample
+      4. a taxon is detected in a sample when its reads >= min_reads and
+         >= min_relative_abundance % of all reads of the sample
+      5. match the names to the protected list and species list (AphiaID, protection lists, MPA Europe taxonid)
+    Writes detection/<rank>_reads.tsv, <rank>_presence_absence.tsv, <rank>_detections.tsv and
+    protected_species_detected.tsv. Returns the taxa, their order, the detected names and what was left out.
+    """
     rank = p["detection_rank"]
     samples = table["samples"]
     ns = len(samples)
@@ -1129,6 +1285,8 @@ def detections(table, parsed, totals, p, refs, out):
     if p["min_confidence"] > 0 and conf_unknown:
         log(f"min_confidence: no bootstrap confidence for {conf_unknown} ASVs/OTUs (not RDP); not filtered by it",
             "WARN")
+    # the detection rule: enough reads in absolute terms AND as a share of the sample (totals = all reads of the
+    # sample, unrarefied); raising either threshold trades false positives (tag jumps, errors) for missed rare taxa
     for t in taxa.values():
         t["detected"] = [c >= p["min_reads"] and totals[j] > 0 and
                          100.0 * c / totals[j] >= p["min_relative_abundance"] for j, c in enumerate(t["counts"])]
@@ -1189,6 +1347,7 @@ def detections(table, parsed, totals, p, refs, out):
 
 
 def t_sum(t):
+    """Total reads of a taxon over all samples."""
     return sum(t["counts"])
 
 
@@ -1204,6 +1363,14 @@ DNA_FIELDS = ["occurrenceID", "DNA_sequence", "target_gene", "otu_class_appr", "
 
 
 def occurrences(table, det, totals, found, p, metadata, out):
+    """Step 6: Darwin Core occurrence records, one per detected taxon and sample.
+
+    Each detection is joined to its sample's metadata (coordinates, date, depth, site, habitat) and to the method of
+    the PEMA run (marker, clustering, classifier, database, primers from parameters_used.json). Writes
+    occurrence/occurrences_dwc.csv, dna_derived_data.csv (GBIF/OBIS DNA-derived data extension, with the sample's
+    most abundant ASV sequence of the taxon) and sdm_presence_points.csv (records with coordinates only). Returns
+    the counts for summary.json.
+    """
     samples, rank = table["samples"], p["detection_rank"]
     params = found["params"] or {}
     marker = p["marker_gene"] or params.get("marker_gene") or ""
@@ -1274,6 +1441,9 @@ def occurrences(table, det, totals, found, p, metadata, out):
 # STEP 8: plots
 # ---------------------------------------------------------------------------------------------
 def plt_setup():
+    """Import matplotlib with the non-interactive Agg backend (no display needed) and set a quiet plot style; raises
+    ImportError when matplotlib is missing.
+    """
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -1297,6 +1467,9 @@ def group_colors(samples, metadata):
 
 
 def plot_composition(comp, rank, samples, totals, p, path):
+    """Stacked bar chart of the relative abundance at `rank`: the top_taxa taxa (by mean relative abundance) in fixed
+    palette order, then 'Other' and 'Not assigned at <rank>' in greys.
+    """
     plt = plt_setup()
     agg = comp[rank]
     named = [k for k in agg if k != UNASSIGNED]
@@ -1331,6 +1504,9 @@ def plot_composition(comp, rank, samples, totals, p, path):
 
 
 def plot_alpha(div, metadata, path):
+    """Four panels (richness, Chao1, Shannon, Simpson) with one point per sample, coloured and shaped by the metadata
+    group.
+    """
     plt = plt_setup()
     samples = div["samples"]
     style, legend = group_colors(samples, metadata)
@@ -1366,6 +1542,9 @@ def plot_alpha(div, metadata, path):
 
 
 def plot_pcoa(div, name, title, metadata, path):
+    """Scatter plot of the first two PCoA axes of one distance (axis labels give the % of variance), samples labelled
+    and grouped as in plot_alpha().
+    """
     plt = plt_setup()
     pc = div["beta"][name]["pcoa"]
     samples = div["samples"]
@@ -1396,6 +1575,9 @@ def plot_pcoa(div, name, title, metadata, path):
 
 
 def plot_rarefaction(div, path):
+    """Expected richness against the number of reads sampled, one line per sample; a dashed line marks the rarefaction
+    depth when --rarefy is used.
+    """
     plt = plt_setup()
     curves = div["curves"]
     fig, ax = plt.subplots(figsize=(6.4, 4.2))
@@ -1423,6 +1605,7 @@ def plot_rarefaction(div, path):
 
 
 def make_plots(comp, div, samples, totals, p, metadata, out):
+    """Write all plots to <outdir>/plots/ and return their paths (none, with a WARN, when matplotlib is missing)."""
     try:
         plt_setup()
     except ImportError:
@@ -1457,6 +1640,7 @@ def make_plots(comp, div, samples, totals, p, metadata, out):
 # MAIN
 # ---------------------------------------------------------------------------------------------
 def nan_to_none(x):
+    """JSON-friendly value: NaN -> None (null in JSON), floats rounded to 6 decimals."""
     if isinstance(x, float) and math.isnan(x):
         return None
     if isinstance(x, float):
@@ -1465,6 +1649,10 @@ def nan_to_none(x):
 
 
 def run(p, started):
+    """The whole analysis, in order: input -> ranks -> composition -> diversity -> detections -> occurrences -> plots
+    -> consistency checks -> summary.json and summary.csv. Raises BioError/OptionError for bad input; returns the
+    summary dict.
+    """
     out = Path(p["outdir"])
     step("Input")
     found = locate_inputs(p)
@@ -1628,6 +1816,12 @@ def run(p, started):
 
 
 def main(argv=None, environ=None):
+    """Entry point: parse the options, run the analysis and turn the outcome into an exit code.
+
+    0 = ok, 1 = input error, 2 = invalid option, 3 = finished but a consistency check failed. Errors are logged as
+    one ERROR line; an unexpected exception also writes its traceback to the log. `environ` lets the tests pass
+    their own environment variables.
+    """
     global LOG_HANDLE
     started = time.time()
     WARNINGS.clear()

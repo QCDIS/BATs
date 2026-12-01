@@ -22,6 +22,29 @@ overridden by command-line options (e.g. --raw-reads, --clustering-algo) and by 
 Usage:
     python pema_edna.py --config pema.yaml
     python pema_edna.py --raw-reads reads/ --marker-gene 16S --classifier rdp --set rdp.database=16srrna
+
+How to read this file (top to bottom = the order of a run; main() at the end ties it together):
+    DEFAULT PARAMETERS        DEFAULTS: every parameter with PEMA's default (None = not passed to the tool)
+    LOGGING AND SUBPROCESSES  log(), step(), run(): every external tool goes through run(), its stderr to the log
+    PARAMETERS                config file + CLI + --set -> resolve_params(): checks and PEMA's rules between them
+    INPUT READ PAIRS          find_read_pairs(): <sample>_R1/_R2.fastq[.gz] -> [(sample, R1, R2)]
+    STEP 1   cutadapt         primer removal (ITS, or cutadapt.enabled)
+    STEP 2   fastp            quality control + merging of each read pair
+    STEP 3   VSEARCH + SHA1   dereplication; every distinct sequence is named by its SHA1 hash from here on
+    STEP 4   a/b/c            ASVs (Swarm) | OTUs (VSEARCH) | ASVs (DADA2): the ASV/OTU x sample read table
+    STEP 5   a/b              taxonomy of each ASV/OTU: crest4 | RDPClassifier -> tax_assigned_table.tsv
+    STEP 6   NCBI             optional: NCBI Taxonomy ids for the assigned taxa
+    SUMMARY                   run_summary.json with consistency checks between the output files
+
+Data passed between the steps:
+    samples   [(sample, read1_path, read2_path), ...]   (after fastp: [(sample, merged_path), ...])
+    amp       dict from dereplicate_and_hash(): per_sample {sample: {hash: reads}}, totals, sequences, order
+    clusters  dict from run_swarm / run_vsearch_otus / run_dada2: paths of the ASV/OTU tables and representative
+              sequences, id_col ('ASV' or 'OTU'), expected_total (reads the clustering tool reported)
+    p         the resolved parameters (pema.yaml layout); written to <outdir>/parameters_used.json
+
+The result most users want: <outdir>/<crest|rdp>_assignment/tax_assigned_table.tsv (ASV/OTU, reads per sample,
+Taxonomy). edna_biodiversity.py (same folder) turns it into diversity, species detections and occurrence records.
 """
 
 import argparse
@@ -175,6 +198,9 @@ LOG_HANDLE = None
 
 
 def log(msg, level="INFO"):
+    """Write a timestamped line '[date time] LEVEL message' to stderr and, once the run has started, to
+    <outdir>/pema_edna.log.
+    """
     line = f"[{_dt.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] {level:5s} {msg}"
     print(line, file=sys.stderr, flush=True)
     if LOG_HANDLE:
@@ -183,6 +209,7 @@ def log(msg, level="INFO"):
 
 
 def step(title):
+    """Log a section banner (===== title =====) so that each pipeline step is easy to find in the log."""
     log("=" * 12 + f" {title} " + "=" * 12)
 
 
@@ -213,6 +240,7 @@ def run(cmd, cwd=None, stdin_path=None, stdout_path=None, env=None, quiet=False)
 
 
 def _shell_quote(s):
+    """Quote one command argument for display in the log only (the tools are run without a shell)."""
     return s if re.fullmatch(r"[\w@%+=:,./-]+", s) else "'" + s.replace("'", "'\\''") + "'"
 
 
@@ -231,6 +259,7 @@ def deep_merge(base, override):
 
 
 def load_config_file(path):
+    """Read a YAML or JSON parameters file (pema.yaml layout) into a dict; an empty file gives {}."""
     p = Path(path)
     if not p.is_file():
         raise PemaError(f"Config file '{path}' not found.")
@@ -249,6 +278,9 @@ def load_config_file(path):
 
 
 def parse_value(text):
+    """Turn the text after '=' in --set section.key=value into a Python value with YAML rules (true -> True, 0.97 ->
+    0.97, null -> None, 'abc' -> 'abc'); falls back to JSON, then to the plain text.
+    """
     if yaml is not None:
         try:
             return yaml.safe_load(text)
@@ -261,6 +293,10 @@ def parse_value(text):
 
 
 def apply_set(cfg, assignment):
+    """Apply one --set section.key=value to the config dict, creating nested sections when needed.
+
+    Example: --set fastp.length_required=100 sets cfg['fastp']['length_required'] = 100.
+    """
     if "=" not in assignment:
         raise PemaError(f"--set expects section.key=value, not '{assignment}'.")
     key, value = assignment.split("=", 1)
@@ -274,10 +310,13 @@ def apply_set(cfg, assignment):
 
 
 def value_or(value, fallback):
+    """Return `value`, or `fallback` when it is None (None means 'not set' everywhere in this file)."""
     return value if value is not None else fallback
 
 
 def as_bool(value):
+    """Interpret a config value as a boolean: True for true/yes/1/on (any case), False for anything else and for None.
+    """
     if isinstance(value, bool):
         return value
     if value is None:
@@ -286,6 +325,9 @@ def as_bool(value):
 
 
 def is_primer(seq):
+    """True if `seq` contains only nucleotide or IUPAC ambiguity codes (A, C, G, T, U, R, Y, S, W, K, M, B, D, H, V, N,
+    I).
+    """
     return bool(re.fullmatch(r"(?i)[ACGTURYSWKMBDHVNI]+", str(seq).strip()))
 
 
@@ -390,6 +432,15 @@ def resolve_params(cfg):
 
 
 def resolve_crest(p, warnings):
+    """Check the crest4 settings and decide where the reference database comes from.
+
+    Fills in the defaults (min_score 155 for BLAST or 0.75 for VSEARCH, score_drop 2.0, threads) and sets the fields
+    that run_crest() acts on:
+      needs_training  build a custom database from crest.train.taxonomy/sequences into mount_crest_dbs/<name>/
+      needs_download  fetch a PEMA database (unite2025) from crest.download_url into mount_crest_dbs/
+      search_db       what crest4 searches: a built-in name, a database folder path, or mount_crest_dbs/<name>
+    Raises PemaError when the combination of settings cannot work.
+    """
     c = dict(p.get("crest") or {})
     c["train"] = dict(c.get("train") or {})
     c["search_algo"] = c.get("search_algo") or "blast"
@@ -408,6 +459,7 @@ def resolve_crest(p, warnings):
     c["needs_training"] = c["needs_download"] = False
 
     def built(name):
+        """True if the database `name` is already built in mount_crest_dbs (its .names file exists)."""
         return bool(mount) and (Path(mount) / name / f"{name}.names").is_file()
 
     if c["train"].get("taxonomy") or c["train"].get("sequences"):
@@ -447,6 +499,13 @@ def resolve_crest(p, warnings):
 
 
 def resolve_rdp(p, warnings):
+    """Check the RDPClassifier settings and decide where the trained model comes from.
+
+    Checked in this order: train a custom model (rdp.train.*, saved in databases_dir) -> a model shipped with
+    RDPClassifier (builtin_gene, e.g. 16srrna) -> download a PEMA model (needs_download) -> an existing trained
+    folder (with rRNAClassifier.properties). Also fills in confidence (0.8), memory and database_path. Raises
+    PemaError when none applies.
+    """
     r = dict(p.get("rdp") or {})
     r["train"] = dict(r.get("train") or {})
     db = r.get("database")
@@ -514,6 +573,7 @@ def params_to_cli_args(params):
 
 
 def memory_mb(text):
+    """Convert a memory text such as '8 GB', '512M' or '16GiB' to megabytes (used for Java's -Xmx heap size)."""
     m = re.fullmatch(r"\s*([\d.]+)\s*([KMGT]?)i?B?\s*", str(text), flags=re.I)
     if not m:
         raise PemaError(f"Cannot read the memory value '{text}' (e.g. '8 GB').")
@@ -526,10 +586,19 @@ def memory_mb(text):
 # INPUT READ PAIRS (port of utils.nf findReadPairs)
 # ---------------------------------------------------------------------------------------------
 FASTQ_EXT = re.compile(r"(?i)\.(fastq|fq)(\.gz)?$")
+# Read marker in a file name without its extension: group 1 = text before it (the sample name, separator removed
+# later), group 3 = 1 or 2 (which read), group 4 = text after it. The greedy (.*) takes the LAST 1/2 marker, so
+# 'S1_S1_L001_R1_001' -> sample 'S1_S1_L001', read 1, suffix '_001'.
 MATE_MARKER = re.compile(r"(?i)^(.*)(?:^|([._-]))R?([12])(?=[._-]|$)(.*)$")
 
 
 def find_read_pairs(directory):
+    """Find the paired-end fastq files in `directory`; returns [(sample, read1, read2), ...] sorted by sample.
+
+    The read marker (_1/_2, _R1/_R2, .R1, -1, ...) is found with MATE_MARKER and the text before it is the sample
+    name (S1_S1_L001_R1_001.fastq.gz -> S1_S1_L001). All problems (a file without a mate, two pairs with the same
+    sample name, names with spaces) are collected and reported together in one PemaError.
+    """
     folder = Path(directory)
     if not folder.is_dir():
         raise PemaError(f"raw_reads: '{directory}' is not a directory.")
@@ -580,6 +649,9 @@ def find_read_pairs(directory):
 # SMALL HELPERS
 # ---------------------------------------------------------------------------------------------
 def fasta_iter(path):
+    """Yield (header without '>', sequence) for each record of a FASTA file (plain or .gz); wrapped sequence lines are
+    joined.
+    """
     opener = gzip.open if str(path).endswith(".gz") else open
     header, chunks = None, []
     with opener(path, "rt") as f:
@@ -596,6 +668,7 @@ def fasta_iter(path):
 
 
 def count_fastq_reads(path):
+    """Number of reads in a FASTQ file (plain or .gz): number of lines / 4."""
     opener = gzip.open if str(path).endswith(".gz") else open
     n = 0
     with opener(path, "rb") as f:
@@ -605,6 +678,9 @@ def count_fastq_reads(path):
 
 
 def reverse_complement(seq):
+    """Reverse complement of a primer, IUPAC codes included (R<->Y, K<->M, B<->V, D<->H; S, W, N and inosine I
+    unchanged).
+    """
     comp = {"A": "T", "T": "A", "U": "A", "G": "C", "C": "G", "R": "Y", "Y": "R", "S": "S", "W": "W",
             "K": "M", "M": "K", "B": "V", "V": "B", "D": "H", "H": "D", "N": "N", "I": "I"}
     try:
@@ -614,6 +690,7 @@ def reverse_complement(seq):
 
 
 def write_tsv(path, header, rows):
+    """Write a tab-separated file: the header row, then the rows (every value converted with str)."""
     with open(path, "w", newline="") as out:
         out.write("\t".join(map(str, header)) + "\n")
         for row in rows:
@@ -621,6 +698,7 @@ def write_tsv(path, header, rows):
 
 
 def read_tsv(path):
+    """Read a tab-separated file; returns (header, rows), empty lines skipped."""
     with open(path, newline="") as f:
         reader = csv.reader(f, delimiter="\t")
         header = next(reader)
@@ -628,6 +706,7 @@ def read_tsv(path):
 
 
 def download(url, dest):
+    """Download `url` to the file `dest`; retries up to 10 times, 10 s apart, before giving up with a PemaError."""
     log(f"Downloading {url}")
     for attempt in range(1, 11):
         try:
@@ -643,6 +722,8 @@ def download(url, dest):
 
 
 def safe_extract(tar_path, dest):
+    """Extract a tar archive into `dest`, refusing any member whose path would end up outside `dest` (path traversal).
+    """
     with tarfile.open(tar_path) as tar:
         root = Path(dest).resolve()
         for member in tar.getmembers():
@@ -656,6 +737,13 @@ def safe_extract(tar_path, dest):
 # STEP 1: PRIMER REMOVAL (cutadapt.nf)
 # ---------------------------------------------------------------------------------------------
 def run_cutadapt(samples, p, out, work):
+    """Step 1: remove the PCR primers from each read pair with cutadapt.
+
+    Read 1 starts with the forward primer (-g) and, when the amplicon is shorter than the read, ends with the
+    reverse complement of the reverse primer (-a); read 2 the other way round (-G, -A). -n 2 lets cutadapt remove a
+    primer at both ends of a read. Any other cutadapt.* key is passed as a long option. Trimmed reads go to the work
+    folder, the JSON reports to <outdir>/cutadapt/. Returns [(sample, trimmed_R1, trimmed_R2)].
+    """
     step("Primer removal (cutadapt)")
     ca = p["cutadapt"]
     fwd, rev = ca["forward_primer"].strip().upper(), ca["reverse_primer"].strip().upper()
@@ -676,6 +764,12 @@ def run_cutadapt(samples, p, out, work):
 # STEP 2: QUALITY CONTROL AND MERGING (fastp.nf)
 # ---------------------------------------------------------------------------------------------
 def run_fastp(samples, p, out, work, merge):
+    """Step 2: quality control of each read pair with fastp, and merging of the two reads into one amplicon sequence.
+
+    merge=True (Swarm, VSEARCH): returns [(sample, merged.fastq.gz)]; reads that could not be merged are deleted.
+    merge=False (DADA2 merges after denoising): returns [(sample, filtered_R1, filtered_R2)].
+    Every fastp.* parameter is passed as a fastp option; HTML/JSON reports go to <outdir>/fastp/qc/.
+    """
     step("Quality control" + (" and merging" if merge else " (no merging, for DADA2)") + " (fastp)")
     qc, merged_dir, filt_dir = out / "fastp" / "qc", out / "fastp" / "merged", out / "fastp" / "filtered"
     qc.mkdir(parents=True, exist_ok=True)
@@ -703,6 +797,16 @@ def run_fastp(samples, p, out, work, merge):
 # STEP 3: DEREPLICATION, HASHING, CONTINGENCY TABLE (vsearch.nf, hash.nf, contingency.nf)
 # ---------------------------------------------------------------------------------------------
 def dereplicate_and_hash(merged, out):
+    """Step 3: dereplicate each sample, name every distinct sequence by its SHA1 hash, build the contingency table.
+
+    The SHA1 of a sequence is its name in every later file (the 'Seed' of an ASV/OTU), so the same sequence has the
+    same name in all samples and all runs. Writes per sample derep_samples/, linearized/ and hashing/ files, then
+    hash_all_samples.fa (every amplicon as '>hash_totalabundance', by decreasing abundance: the input of Swarm and
+    VSEARCH) and amplicon_contingency_table.tsv (amplicon x sample reads).
+
+    Returns a dict: samples, per_sample {sample: {hash: reads}}, totals {hash: reads}, sequences {hash: sequence},
+    order (hashes by decreasing abundance).
+    """
     step("Dereplication per sample (VSEARCH), hashing, amplicon contingency table")
     derep_dir, lin_dir, hash_dir = out / "derep_samples", out / "linearized", out / "hashing"
     for d in (derep_dir, lin_dir, hash_dir):
@@ -714,6 +818,8 @@ def dereplicate_and_hash(merged, out):
         derep = derep_dir / f"{sample}.fasta"
         run(["vsearch", "--fastx_uniques", fq, "--fastaout", derep, "--sizeout"])
         counts = OrderedDict()
+        # for each distinct sequence: its abundance (from VSEARCH's ';size=N') and its SHA1 hash, which becomes
+        # its name in all later files (.hash: '>hash_abundance' + sequence; .tsv: hash, original name, sequence)
         with open(lin_dir / f"{sample}.fa", "w") as lin, open(hash_dir / f"{sample}.hash", "w") as hsh, \
                 open(hash_dir / f"{sample}.tsv", "w") as hmap:
             for header, seq in fasta_iter(derep):
@@ -752,6 +858,17 @@ SWARM_STATS_COLS = ["unique_amplicons", "total_abundance", "initial_seed", "init
 
 
 def run_swarm(amp, p, out):
+    """Step 4a: cluster the amplicons into ASVs with Swarm, remove the oligotons, write the ASV tables.
+
+    Swarm reads hash_all_samples.fa (abundance in the header) and writes one line per cluster listing its amplicons,
+    seed (most abundant) first. With min_oligotons > 0, clusters with a total abundance below it are removed
+    (filtered copies in oligos/). The reads of an ASV in a sample = sum of the reads of its amplicons in that
+    sample.
+
+    Writes asvs_contingency_hash.tsv (ASV, Seed, samples), asvs_contingency_table.tsv (without Seed) and
+    asvs_representatives.fa (seed sequences named by their hash). Returns these paths and the read total reported by
+    Swarm (for the consistency check in summarize()).
+    """
     step("ASV inference (Swarm)")
     sdir = out / "swarm"
     sdir.mkdir(parents=True, exist_ok=True)
@@ -759,6 +876,8 @@ def run_swarm(amp, p, out):
     run(["swarm", "--threads", p["threads"], "--statistics-file", stats, "--seeds", seeds,
          *params_to_cli_args(p["swarm"])], stdin_path=out / "hash_all_samples.fa", stdout_path=swarms)
 
+    # oligotons = ASVs with very few reads in all samples together, mostly sequencing errors: keep only the seeds
+    # of clusters with >= min_oligotons reads (column 2 of the stats file), then filter the other files to them
     if p["min_oligotons"] > 0:
         step(f"Oligoton removal (ASVs with a total abundance < {p['min_oligotons']})")
         odir = out / "oligos"
@@ -813,6 +932,7 @@ def run_swarm(amp, p, out):
 # STEP 4b: VSEARCH OTUs (vsearch.nf workflow VSEARCH_OTUS, map_vsearch.py, otu_contingency_table.py)
 # ---------------------------------------------------------------------------------------------
 def _clean_id(s):
+    """Bare sequence id from a FASTA header or UC field: first word, without ';size=...' and without '*'."""
     return s.split()[0].split(";")[0].replace("*", "")
 
 
@@ -835,6 +955,16 @@ def map_back(original, uc, accepted_fasta, dest):
 
 
 def run_vsearch_otus(amp, p, out):
+    """Step 4b: cluster the amplicons into OTUs with VSEARCH, as PEMA's VSEARCH_OTUS workflow.
+
+      1. dereplicate all samples together; drop amplicons seen fewer than vsearch.min_oligotons times
+      2. precluster at the identity threshold
+      3. remove chimeras de novo (UCHIME)
+      4. map the non-chimeric preclusters back to their member amplicons (map_back, twice)
+      5. cluster again at the threshold: the centroids are the OTUs, otus.uc says which amplicon is in which OTU
+    The reads of an OTU in a sample = sum of the reads of its amplicons. Writes otus_contingency_hash.tsv,
+    otus_contingency_table.tsv and otus_representatives.fa, OTUs numbered by decreasing abundance.
+    """
     step("OTU clustering (VSEARCH)")
     vs, t = p["vsearch"], p["vsearch"]["threshold"]
     vdir = out / "vsearch"
@@ -857,6 +987,8 @@ def run_vsearch_otus(amp, p, out):
          "--strand", "both", "--sizein", "--sizeout", "--fasta_width", 0, "--uc", vdir / "otus.uc",
          "--centroids", vdir / "otus.fasta"])
 
+    # otus.uc: an 'S' line = a centroid (it is its own OTU), an 'H' line = an amplicon (column 9) assigned to the
+    # centroid in column 10 -> centroid_of maps every clustered amplicon hash to its OTU's centroid hash
     centroid_of = {}
     with open(vdir / "otus.uc") as f:
         for line in f:
@@ -955,6 +1087,13 @@ write.table(out, "dada2_seqtab.tsv", sep = "\t", quote = FALSE, row.names = FALS
 
 
 def run_dada2(filtered, p, out, work):
+    """Step 4c: denoise the filtered read pairs into ASVs with DADA2 (the R script DADA2_R above).
+
+    The R script learns the error rates, denoises each read direction, merges the pairs, removes chimeras and writes
+    the sequence table, a read-tracking table and error plots (moved to <outdir>/dada2/). Each ASV is then named by
+    the SHA1 of its sequence, as for Swarm, and the same three ASV files are written. Needs Rscript, i.e. the
+    :1.0.0-dada2 image.
+    """
     step("ASV inference (DADA2)")
     if not shutil.which("Rscript"):
         raise PemaError("clustering_algo dada2 needs R and DADA2: build the image with --build-arg WITH_DADA2=true.")
@@ -1090,6 +1229,8 @@ def make_new_crest_db(tsv_path):
                 path.append(a.taxa)
                 a = a.parent
             raise PemaError(f"Leaf node {leaf.num} ({leaf.taxa}) is missing an accession ('{'/'.join(reversed(path))}').")
+    # minimum similarity per tree depth (crest4's min_smlrty filter): 0.99 at the deepest level, 0.02 less for each
+    # level up, 0 for the top 3 levels (as make_new_crest_db.py)
     max_depth = max(d for _, d in leaves)
     smlrty = {d: round(0.99 - 0.02 * (max_depth - d), 2) for d in range(3, max_depth + 1)}
     smlrty.update({0: 0.0, 1: 0.0, 2: 0.0})
@@ -1103,6 +1244,7 @@ def make_new_crest_db(tsv_path):
                 o.write(f"{node.num},{acc}\n")
 
     def newick(node):                        # ete3 format 8 with the root named
+        """Newick text of the subtree under `node`; leaves and internal nodes are named by their node number."""
         if not node.children:
             return str(node.num)
         return "(" + ",".join(newick(c) for c in node.children) + ")" + str(node.num)
@@ -1129,6 +1271,9 @@ Classify(fasta=cfg["fasta"], search_algo=cfg["search_algo"], num_threads=cfg["th
 
 
 def crest_env(c):
+    """Environment for crest4: CREST4_DIR points to crest.mount_crest_dbs (created if needed), the folder where crest4
+    keeps and downloads its databases.
+    """
     env = dict(os.environ)
     if c.get("mount_crest_dbs"):
         Path(c["mount_crest_dbs"]).mkdir(parents=True, exist_ok=True)
@@ -1137,6 +1282,11 @@ def crest_env(c):
 
 
 def download_crest_db(c):
+    """Download a PEMA crest4 database (e.g. unite2025) from crest.download_url into mount_crest_dbs/<name>/.
+
+    The files are renamed to <name>.fasta/.map/.names/.tre/.tsv as crest4 expects, and the root of the tree gets the
+    node id 0 when the .names file starts with node 0.
+    """
     db, mount = c["database"], Path(c["mount_crest_dbs"])
     url = str(c.get("download_url") or DEFAULTS["crest"]["download_url"]).rstrip("/") + f"/{PEMA_CREST_DBS[db]}.tar.gz"
     with tempfile.TemporaryDirectory(dir=mount) as tmp:
@@ -1162,6 +1312,13 @@ def download_crest_db(c):
 
 
 def run_crest(clusters, p, out):
+    """Step 5a: assign a taxonomy to each ASV/OTU representative sequence with crest4.
+
+    If needed, first builds the database (prepare_crest_training + make_new_crest_db + the search index) or
+    downloads it. crest4 runs in a child Python process (CREST_RUNNER) so that its own output stays separate. Its
+    assignments.txt (seed -> lineage) becomes the Taxonomy column of crest_assignment/tax_assigned_table.tsv; an ASV
+    without a hit gets an empty Taxonomy.
+    """
     c = p["crest"]
     env = crest_env(c)
     if c["needs_training"]:
@@ -1208,7 +1365,15 @@ def build_tax_table(clusters, taxonomy_by_seed, dest, missing):
 # STEP 5b: RDPClassifier (rdpclassifier.nf, rdp_training_files.py, rdp_tax_table.py)
 # ---------------------------------------------------------------------------------------------
 def prepare_rdp_training(taxonomy, sequences, rename, out_tax, out_seqs):
+    """Convert a user taxonomy table + FASTA into RDPClassifier training files (PEMA's rdp_training_files.py).
+
+    Input: a tsv with a header (id, then one column per rank) and a FASTA with the same ids. Output: `out_tax` in
+    RDP's format, one line per taxon 'taxid*name*parent_taxid*depth*rank' starting with the Root, and `out_seqs`
+    with 'Root;...;lowest' lineages in the headers. RDP does not allow the same name under two different parents:
+    that is an error, or, with rename=True, those names get _1, _2, ... suffixes.
+    """
     def clean(s):
+        """Strip spaces, including non-breaking spaces, around a cell of the taxonomy table."""
         return s.strip().strip(" ").strip()
 
     with open(taxonomy, encoding="utf-8") as f:
@@ -1296,6 +1461,8 @@ classifierVersion=RDP Naive Bayesian rRNA Classifier Version 2.13
 
 def rdp_taxonomy(fields, confidence):
     """Lineage from the (name, rank, confidence) triples of an RDP output line; the root triple is skipped."""
+    # fields = [root name, 'rootrank', conf, name, rank, conf, ...]: start at index 3 to skip the root triple;
+    # stop at the first rank below the confidence (deeper ranks are even less certain); skip 'undef_' placeholders
     names = []
     for i in range(3, len(fields) - 2, 3):
         name = re.sub(r"^[a-z]{1,3}__", "", fields[i]).replace("_", " ")
@@ -1307,6 +1474,14 @@ def rdp_taxonomy(fields, confidence):
 
 
 def run_rdp(clusters, p, out, work):
+    """Step 5b: assign a taxonomy to each ASV/OTU representative sequence with RDPClassifier.
+
+    If needed, first trains the model (prepare_rdp_training + 'rdp_classifier train') or downloads it; a model
+    shipped with RDPClassifier (16srrna, ...) is selected with -g. The Java heap is 90 % of rdp.memory.
+    rdp_assignments.txt lists, per sequence, every rank with its bootstrap confidence; rdp_taxonomy() keeps the
+    ranks down to the first one below rdp.confidence. Result: rdp_assignment/tax_assigned_table.tsv ('Unassigned'
+    when not even the first rank passes).
+    """
     r = p["rdp"]
     db_path = Path(r["database_path"])
     if r["needs_training"]:
@@ -1357,6 +1532,11 @@ NCBI_RANKS = ["domain", "kingdom", "phylum", "class", "order", "family", "genus"
 
 
 def ncbi_get(path, api_key):
+    """GET one NCBI Datasets v2 endpoint and return its JSON.
+
+    Retries rate-limit and server errors (429, 5xx) and network errors 3 times with a growing pause; never raises: a
+    failure is returned as {'error': ...}.
+    """
     url = f"{NCBI_DATASETS_API}/{path}"
     headers = {"Accept": "application/json", "User-Agent": "bmd-bat-edna-pema"}
     if api_key:
@@ -1402,6 +1582,7 @@ def ncbi_lookup(taxon, nc):
 
 
 def _classification(report):
+    """From an NCBI taxonomy report: ('name;name;...', 'id;id;...', tax_id) over the ranks in NCBI_RANKS."""
     cl = (report or {}).get("taxonomy", {}).get("classification", {})
     names = [cl[r]["name"] for r in NCBI_RANKS if cl.get(r) and cl[r].get("name")]
     ids = [str(cl[r]["id"]) for r in NCBI_RANKS if cl.get(r) and cl[r].get("id") is not None]
@@ -1409,6 +1590,9 @@ def _classification(report):
 
 
 def _similarity(t1, t2, min_prefix=5):
+    """Score how well two lineages agree: shared names, + 2 for each name with a 5-letter prefix in common. Used to
+    pick one of several NCBI matches.
+    """
     a = [x.strip().lower() for x in t1.split(";") if x.strip()]
     b = [x.strip().lower() for x in t2.split(";") if x.strip()]
     score = len(set(a) & set(b))
@@ -1424,6 +1608,13 @@ def _similarity(t1, t2, min_prefix=5):
 
 
 def run_ncbi(tax_table, p, out):
+    """Step 6 (optional, needs internet): map the lowest taxon of each assignment to NCBI Taxonomy.
+
+    Each distinct lowest taxon is looked up once (in parallel, within NCBI's rate limits). A unique match gives its
+    NCBI lineage and taxid; when a name matches several taxa, the candidate whose lineage is most similar to ours
+    wins (_similarity). Writes ncbi_taxonomy/taxonomies.json, not_found.tsv, ambiguous_candidates.tsv and
+    tax_assigned_with_ncbi.tsv (the table + last_taxon, ncbi_taxonomy, ncbi_taxonomy_ids, ncbi_taxid).
+    """
     step("NCBI Taxonomy mapping (NCBI Datasets API)")
     nc = p["ncbi_taxonomy"]
     ndir = out / "ncbi_taxonomy"
@@ -1432,6 +1623,7 @@ def run_ncbi(tax_table, p, out):
     ti = header.index("Taxonomy")
 
     def last(t):
+        """Lowest taxon of a '; '-separated lineage ('' when empty)."""
         parts = [x.strip() for x in t.split(";")] if t else []
         return parts[-1] if parts else ""
 
@@ -1474,6 +1666,9 @@ def run_ncbi(tax_table, p, out):
 # SUMMARY AND CONSISTENCY CHECKS
 # ---------------------------------------------------------------------------------------------
 def summarize(p, samples, merged_counts, amp, clusters, tax_table, out, started):
+    """Write run_summary.json: reads per sample at each step, ASV/OTU counts, reads with a taxonomy, and consistency
+    checks between the output files (main() exits with code 3 if one fails).
+    """
     header, rows = read_tsv(clusters["table"])
     samples_cols = header[1:]
     col_sums = {s: sum(int(r[i + 1]) for r in rows) for i, s in enumerate(samples_cols)}
@@ -1483,6 +1678,8 @@ def summarize(p, samples, merged_counts, amp, clusters, tax_table, out, started)
     assigned = [r for r in trows if r[ti] not in ("", "No hits", "Unassigned")]
     reads_assigned = sum(sum(int(x) for x in r[1:ti]) for r in assigned)
     reps = sum(1 for _ in fasta_iter(clusters["representatives"]))
+    # each check compares two files written by different steps; a False means reads or ASVs were lost or
+    # duplicated between them (main() then exits with 3)
     checks = OrderedDict()
     checks["clusters_not_empty"] = len(rows) > 0
     checks["representatives_match_clusters"] = reps == len(rows)
@@ -1522,6 +1719,9 @@ def summarize(p, samples, merged_counts, amp, clusters, tax_table, out, started)
 # MAIN
 # ---------------------------------------------------------------------------------------------
 def build_parser():
+    """Command-line options. Each one maps to a key of the config file (shown in its help); --set reaches any other
+    key.
+    """
     ap = argparse.ArgumentParser(
         prog="pema_edna.py",
         description="PEMA eDNA metabarcoding analysis (fastp, VSEARCH, Swarm/VSEARCH/DADA2, crest4/RDPClassifier) "
@@ -1553,6 +1753,7 @@ def build_parser():
 
 
 def build_config(args):
+    """Merge the parameters in order of precedence: DEFAULTS < --config file < CLI options < --set."""
     cfg = copy.deepcopy(DEFAULTS)
     if args.config:
         cfg = deep_merge(cfg, load_config_file(args.config))
@@ -1582,6 +1783,13 @@ def build_config(args):
 
 
 def main(argv=None):
+    """Run the whole pipeline and return the exit code: 0 ok, 1 error (PemaError, see the log), 3 finished but a
+    consistency check failed.
+
+    Order: resolve the parameters -> find the read pairs -> [cutadapt] -> fastp -> dereplication/hashing -> Swarm |
+    VSEARCH | DADA2 -> crest4 | RDPClassifier -> [NCBI Taxonomy] -> run_summary.json. The temporary work_* folder is
+    deleted at the end unless keep_work is set.
+    """
     global LOG_HANDLE
     args = build_parser().parse_args(argv)
     started = time.time()

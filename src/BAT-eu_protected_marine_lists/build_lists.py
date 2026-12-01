@@ -7,11 +7,15 @@ Outputs (UTF-8, comma-separated):
     build_log.json            (machine-readable counts and unresolved names, used by VALIDATION.md)
 
 Inputs are cached under raw/ (official texts, transcriptions of web/PDF-only sources, HELCOM XLSX files,
-EUNIS crosswalks). Taxon names are resolved with the public WoRMS REST API; every response is cached in
-raw/worms_cache/ so re-runs are offline and reproducible. Delete that folder to refresh taxonomy.
+EUNIS crosswalks). Taxon names are resolved with the public WoRMS REST API and then matched to GBIF, OBIS and the
+Catalogue of Life (ChecklistBank); every response is cached in raw/{worms,gbif,obis,col}_cache/ so re-runs are offline
+and reproducible. Delete a cache folder to refresh that source.
 
 Usage:
-    python build_lists.py [--mpaeu-csv PATH] [--delay SECONDS]
+    python build_lists.py [--mpaeu-csv PATH] [--delay SECONDS] [--col-dataset 3LR] [--col-xr-dataset 3LXR]
+
+Env vars: MPAEU_SPECIES_CSV, PROTECTED_LISTS_DELAY, COL_DATASET, COL_XR_DATASET.
+Exit codes: 0 ok, 1 API/other error, 2 invalid input (missing or malformed input file).
 
 Only the Python standard library and openpyxl are needed (pandas is NOT used here on purpose).
 """
@@ -323,6 +327,241 @@ def gbif_for(aid: int) -> dict:
     out = {"gbif_taxon_key": key or "", "gbif_scientific_name": gname, "gbif_rank": grank, "gbif_match_type": mt,
            "gbif_confidence": conf if conf is not None else "", "xcheck": xcheck, "xkey": xk, "notes": notes}
     _gbif_cache_mem[aid] = out
+    return out
+
+
+# --------------------------------------------------------------------------------------------- OBIS + Catalogue of Life
+OBIS = "https://api.obis.org/v3/"
+OBIS_CACHE = os.path.join(RAW, "obis_cache")
+CLB = "https://api.checklistbank.org/"
+COL_CACHE = os.path.join(RAW, "col_cache")
+COL_DATASET = "3LR"        # alias of the latest Catalogue of Life release (resolved once to a numeric key and cached)
+COL_XR_DATASET = "3LXR"    # latest COL eXtended Release, queried only when the base release has no usable match
+COL_ACCEPT = ("exact", "variant", "canonical")   # ChecklistBank match types that count as the same name
+# COL source datasets whose ids are known to WoRMS as external ids (AphiaExternalIDByAphiaID?type=...)
+COL_SOURCE_WORMS_XREF = {"ITIS": "tsn", "AlgaeBase": "algaebase", "FishBase": "fishbase"}
+
+
+def _cached_get(url: str, cache_dir: str, label: str, none_codes=(400, 404, 410)):
+    """GET a JSON endpoint with an on-disk cache (key = sha1(url)), shared polite delay and retries."""
+    fn = os.path.join(cache_dir, hashlib.sha1(url.encode("utf-8")).hexdigest() + ".json")
+    if os.path.exists(fn):
+        with open(fn, encoding="utf-8") as f:
+            return json.load(f)["data"]
+    data, last_err = None, None
+    for attempt in range(6):
+        time.sleep(_DELAY * (1 + 2 * attempt))
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "eu-protected-marine-lists/1.0 (research build script)",
+                                                       "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                body = r.read()
+            data, last_err = (json.loads(body) if body.strip() else None), None
+            break
+        except urllib.error.HTTPError as e:
+            if e.code in none_codes:
+                data, last_err = None, None
+                break
+            last_err = f"HTTP {e.code}"
+        except Exception as e:
+            last_err = repr(e)
+    if last_err is not None:
+        raise RuntimeError(f"{label} request failed after retries: {url}: {last_err}")
+    os.makedirs(cache_dir, exist_ok=True)
+    with open(fn, "w", encoding="utf-8") as f:
+        json.dump({"url": url, "data": data}, f)
+    return data
+
+
+def obis(path: str, params: dict | None = None):
+    return _cached_get(OBIS + path + ("?" + urllib.parse.urlencode(params) if params else ""), OBIS_CACHE, "OBIS")
+
+
+def clb(path: str, params: dict | None = None):
+    return _cached_get(CLB + path + ("?" + urllib.parse.urlencode(params) if params else ""), COL_CACHE, "ChecklistBank")
+
+
+def pick_obis(results: list, aid: int) -> dict | None:
+    """Choose the OBIS taxon among the results of a name lookup: the one whose accepted id is the AphiaID, else the first
+    accepted one, else the first one (homonyms across kingdoms come back as several results)."""
+    if not results:
+        return None
+    for r in results:
+        if r.get("acceptedNameUsageID") == aid or r.get("taxonID") == aid:
+            return r
+    acc = [r for r in results if r.get("taxonomicStatus") == "accepted"]
+    return (acc or results)[0]
+
+
+_obis_mem: dict[int, dict] = {}
+
+
+def obis_for(aid: int) -> dict:
+    """OBIS taxon for a WoRMS accepted AphiaID, looked up by the accepted name (GET /v3/taxon/{name}).
+
+    OBIS uses WoRMS as its backbone, so the OBIS taxonID of the accepted name should equal the AphiaID: anything else is
+    flagged MISMATCH. When the name is unknown to OBIS, /v3/taxon/{aphiaid} is tried (match type BY_ID). obis_records is the
+    number of OBIS occurrence records of that taxon (GET /v3/statistics?taxonid=..., children included)."""
+    if aid in _obis_mem:
+        return _obis_mem[aid]
+    rec = record(aid) or {}
+    name = rec.get("scientificname") or ""
+    notes = []
+    res = (obis("taxon/" + urllib.parse.quote(name)) or {}).get("results") or [] if name else []
+    hit, mt = pick_obis(res, aid), ""
+    if hit:
+        mt = "EXACT" if hit.get("taxonomicStatus") == "accepted" else "SYNONYM"
+        if mt == "SYNONYM":
+            notes.append(f"OBIS lists '{name}' as {hit.get('taxonomicStatus')} (taxonID {hit.get('taxonID')}); "
+                         f"its accepted id {hit.get('acceptedNameUsageID')} is used")
+    else:
+        byid = (obis(f"taxon/{aid}") or {}).get("results") or []
+        hit = byid[0] if byid else None
+        if hit:
+            mt = "BY_ID"
+            notes.append(f"OBIS has no taxon named '{name}'; found by AphiaID as '{hit.get('scientificName')}'")
+    tid = (hit.get("acceptedNameUsageID") or hit.get("taxonID")) if hit else None
+    oname = ""
+    if tid:
+        if tid != hit.get("taxonID"):
+            acc = ((obis(f"taxon/{tid}") or {}).get("results") or [{}])[0]
+            oname = acc.get("scientificName") or hit.get("acceptedNameUsage") or ""
+        else:
+            oname = hit.get("scientificName") or ""
+    nrec = ""
+    if tid:
+        st = obis("statistics", {"taxonid": tid}) or {}
+        nrec = st.get("records", "")
+    xcheck = "no OBIS taxon" if not tid else ("agrees" if int(tid) == aid else "MISMATCH")
+    if xcheck == "MISMATCH":
+        notes.append(f"OBIS cross-check: OBIS taxonID {tid} ({oname}) differs from the WoRMS accepted AphiaID {aid}")
+    if not tid:
+        notes.append(f"OBIS: no taxon for '{name}' or AphiaID {aid} (no OBIS occurrence records indexed under it)")
+    out = {"obis_taxon_id": tid or "", "obis_scientific_name": oname, "obis_match_type": mt or "NONE", "obis_records": nrec,
+           "obis_xcheck": xcheck, "notes": notes}
+    _obis_mem[aid] = out
+    return out
+
+
+_col_ds: dict[str, dict] = {}
+
+
+def col_dataset(alias: str) -> dict:
+    """Resolve a ChecklistBank release alias (3LR / 3LXR) to {key, alias, version, doi}. Cached, so a build keeps using the
+    release it first saw until raw/col_cache is deleted."""
+    if alias not in _col_ds:
+        d = clb(f"dataset/{alias}") or {}
+        if not d.get("key"):
+            raise RuntimeError(f"ChecklistBank dataset {alias} could not be resolved")
+        _col_ds[alias] = {"key": d["key"], "alias": d.get("alias") or alias, "version": d.get("version") or "",
+                          "doi": d.get("doi") or "", "title": d.get("title") or ""}
+    return _col_ds[alias]
+
+
+def col_decision(m: dict | None) -> tuple[str, str | None, str | None]:
+    """From a ChecklistBank match response return (match_type, matched usage id, ACCEPTED usage id or None).
+    Only exact/variant/canonical matches are accepted; a synonym usage resolves to its parent (the accepted usage)."""
+    if not m:
+        return "none", None, None
+    mt = (m.get("type") or "none").lower()
+    u = m.get("usage") or {}
+    if mt not in COL_ACCEPT or not u.get("id"):
+        return mt, u.get("id"), None
+    st = (u.get("status") or "").lower()
+    if st in ("accepted", "provisionally accepted"):
+        return mt, u["id"], u["id"]
+    return mt, u["id"], u.get("parentId")   # synonyms: parentId is the accepted name usage
+
+
+_source_ds: dict[int, dict] = {}
+
+
+def col_source_check(ds_key: int, col_id: str, aid: int) -> tuple[str, str, list]:
+    """Cross-check a COL taxon against WoRMS through COL's own provenance (GET /dataset/{key}/taxon/{id}/source).
+    WoRMS-hosted source datasets carry the AphiaID; ITIS/AlgaeBase/FishBase source ids are compared with the external ids
+    WoRMS stores for the AphiaID. Returns (col_source, xcheck, notes)."""
+    src = clb(f"dataset/{ds_key}/taxon/{urllib.parse.quote(col_id)}/source") or {}
+    sk, sid = src.get("sourceDatasetKey"), str(src.get("sourceId") or "")
+    if not sk:
+        return "", "no source record", []
+    if sk not in _source_ds:
+        d = clb(f"dataset/{sk}") or {}
+        _source_ds[sk] = {"alias": d.get("alias") or d.get("title") or str(sk), "url": d.get("url") or ""}
+    s = _source_ds[sk]
+    label = s["alias"]
+    if "marinespecies.org" in s["url"] or label.startswith("WoRMS") or "marinespecies.org:taxname:" in sid:
+        num = sid.rsplit(":", 1)[-1]
+        if num.isdigit() and int(num) == aid:
+            return label, "agrees (WoRMS AphiaID)", []
+        syn = synonym_ids(aid) if num.isdigit() else set()
+        if num.isdigit() and int(num) in syn:
+            return label, "agrees (WoRMS synonym)", [f"COL cross-check: COL source record is WoRMS AphiaID {num}, a synonym of {aid}"]
+        return label, "MISMATCH", [f"COL cross-check: COL taxon {col_id} comes from {label} id {sid}, not AphiaID {aid}"]
+    xt = COL_SOURCE_WORMS_XREF.get(label)
+    if xt:
+        ext = [str(x) for x in (worms(f"AphiaExternalIDByAphiaID/{aid}", {"type": xt}) or [])]
+        if not ext:
+            return label, f"no WoRMS {xt} id", []
+        if sid in ext:
+            return label, f"agrees ({label} {xt})", []
+        return label, "MISMATCH", [f"COL cross-check: COL taxon {col_id} comes from {label} id {sid}; WoRMS links AphiaID "
+                                   f"{aid} to {xt} {', '.join(ext)}"]
+    return label, "no cross-reference", []
+
+
+_col_mem: dict[int, dict] = {}
+
+
+def col_for(aid: int) -> dict:
+    """Catalogue of Life match for a WoRMS accepted AphiaID (ChecklistBank GET /dataset/{key}/match/nameusage with the
+    accepted name, its WoRMS authority, rank and kingdom). Base release first, then COL XR; kingdom-free retry like GBIF."""
+    if aid in _col_mem:
+        return _col_mem[aid]
+    rec = record(aid) or {}
+    name, auth = rec.get("scientificname") or "", rec.get("authority") or ""
+    rank, kingdom = (rec.get("rank") or "").lower(), rec.get("kingdom") or ""
+    notes, best = [], None
+    for alias in (COL_DATASET, COL_XR_DATASET):
+        ds = col_dataset(alias)
+        for k in (kingdom, None):
+            p = {"q": name, "rank": rank}
+            if auth:
+                p["authorship"] = auth
+            if k:
+                p["kingdom"] = k
+            m = clb(f"dataset/{ds['key']}/match/nameusage", p)
+            mt, uid, acc = col_decision(m)
+            if best is None or (acc and not best[3]):
+                best = (ds, m, mt, acc, uid, k)
+            if acc:
+                break
+        if best and best[3]:
+            break
+    ds, m, mt, acc, uid, k = best
+    u = (m or {}).get("usage") or {}
+    cname, crank, src, xcheck = "", "", "", "no COL id"
+    if acc:
+        if acc != uid:
+            an = (clb(f"dataset/{ds['key']}/taxon/{urllib.parse.quote(acc)}") or {}).get("name") or {}
+            cname = " ".join(x for x in (an.get("scientificName"), an.get("authorship")) if x)
+            crank = an.get("rank") or ""
+            notes.append(f"COL matched synonym '{u.get('label') or u.get('name')}' ({uid}); accepted id {acc} used")
+        else:
+            cname, crank = u.get("label") or u.get("name") or "", u.get("rank") or ""
+        if ds["alias"] != col_dataset(COL_DATASET)["alias"]:
+            notes.append(f"COL id from the eXtended Release ({ds['alias']}): not in the base Catalogue of Life")
+        if k is None and kingdom:
+            notes.append(f"COL match needed no kingdom hint (kingdom differs between WoRMS and COL)")
+        if (u.get("name") or "") and u.get("name") != name and acc == uid:
+            notes.append(f"COL accepted name is the variant '{u.get('name')}' of WoRMS '{name}'")
+        src, xcheck, xn = col_source_check(ds["key"], acc, aid)
+        notes.extend(xn)
+    else:
+        notes.append(f"COL: no accepted match for '{name}' ({mt}" + (f" -> {u.get('label')}" if u.get("label") else "") +
+                     "): col_id left empty")
+    out = {"col_id": acc or "", "col_scientific_name": cname, "col_rank": crank, "col_match_type": mt,
+           "col_dataset": ds["alias"] if acc else "", "col_source": src, "col_xcheck": xcheck, "notes": notes}
+    _col_mem[aid] = out
     return out
 
 
@@ -807,6 +1046,15 @@ def build_species(resolved, mpa_ids, mpa_names, mpa_lic):
         LOG.setdefault("gbif", []).append({"aphiaid": aid, "name": r["scientific_name"], "match_type": g["gbif_match_type"],
                                            "confidence": g["gbif_confidence"], "key": g["gbif_taxon_key"],
                                            "gbif_name": g["gbif_scientific_name"], "xcheck": g["xcheck"], "xkey": g["xkey"]})
+        o, cl = obis_for(aid), col_for(aid)
+        r["notes"].extend(o["notes"] + cl["notes"])
+        LOG.setdefault("obis", []).append({"aphiaid": aid, "name": r["scientific_name"], "match_type": o["obis_match_type"],
+                                           "id": o["obis_taxon_id"], "obis_name": o["obis_scientific_name"],
+                                           "records": o["obis_records"], "xcheck": o["obis_xcheck"]})
+        LOG.setdefault("col", []).append({"aphiaid": aid, "name": r["scientific_name"], "match_type": cl["col_match_type"],
+                                          "id": cl["col_id"], "col_name": cl["col_scientific_name"], "dataset": cl["col_dataset"],
+                                          "source": cl["col_source"], "xcheck": cl["col_xcheck"],
+                                          "synonym": any(n.startswith("COL matched synonym") for n in cl["notes"])})
         out.append(OrderedDict([
             ("aphiaid", aid),
             ("scientific_name", r["scientific_name"]),
@@ -830,6 +1078,18 @@ def build_species(resolved, mpa_ids, mpa_names, mpa_lic):
             ("gbif_rank", g["gbif_rank"]),
             ("gbif_match_type", g["gbif_match_type"]),
             ("gbif_confidence", g["gbif_confidence"]),
+            ("obis_taxon_id", o["obis_taxon_id"]),
+            ("obis_scientific_name", o["obis_scientific_name"]),
+            ("obis_match_type", o["obis_match_type"]),
+            ("obis_records", o["obis_records"]),
+            ("obis_xcheck", o["obis_xcheck"]),
+            ("col_id", cl["col_id"]),
+            ("col_scientific_name", cl["col_scientific_name"]),
+            ("col_rank", cl["col_rank"]),
+            ("col_match_type", cl["col_match_type"]),
+            ("col_dataset", cl["col_dataset"]),
+            ("col_source", cl["col_source"]),
+            ("col_xcheck", cl["col_xcheck"]),
         ]))
     out.sort(key=lambda x: (x["group"], x["scientific_name"]))
     return out
@@ -956,6 +1216,10 @@ def build_habitats(mpa_ids):
                                  ("key_species_aphiaids", ";".join(str(x) for x in OrderedDict.fromkeys(keytaxa))),
                                  ("key_species_gbif_keys", ";".join(str(gbif_for(int(x))["gbif_taxon_key"])
                                                                     for x in OrderedDict.fromkeys(keytaxa))),
+                                 ("key_species_obis_ids", ";".join(str(obis_for(int(x))["obis_taxon_id"])
+                                                                  for x in OrderedDict.fromkeys(keytaxa))),
+                                 ("key_species_col_ids", ";".join(str(col_for(int(x))["col_id"])
+                                                                 for x in OrderedDict.fromkeys(keytaxa))),
                                  ("sources", " | ".join(sources)), ("notes", "; ".join(n for n in notes if n))]))
 
     # --- HD Annex I
@@ -1112,12 +1376,18 @@ def load_helcom_habitats():
 
 # --------------------------------------------------------------------------------------------- main
 def main():
-    global _DELAY
+    global _DELAY, COL_DATASET, COL_XR_DATASET
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--mpaeu-csv", default=os.environ.get("MPAEU_SPECIES_CSV", DEFAULT_MPAEU_CSV))
-    ap.add_argument("--delay", type=float, default=0.3, help="seconds between uncached WoRMS requests")
+    ap.add_argument("--delay", type=float, default=float(os.environ.get("PROTECTED_LISTS_DELAY", 0.3)),
+                    help="seconds between uncached WoRMS/GBIF/OBIS/ChecklistBank requests (env PROTECTED_LISTS_DELAY)")
+    ap.add_argument("--col-dataset", default=os.environ.get("COL_DATASET", COL_DATASET),
+                    help="ChecklistBank dataset (alias or key) of the Catalogue of Life release (env COL_DATASET; default 3LR)")
+    ap.add_argument("--col-xr-dataset", default=os.environ.get("COL_XR_DATASET", COL_XR_DATASET),
+                    help="ChecklistBank dataset of the COL eXtended Release used as fallback (env COL_XR_DATASET; default 3LXR)")
     a = ap.parse_args()
     _DELAY = a.delay
+    COL_DATASET, COL_XR_DATASET = a.col_dataset, a.col_xr_dataset
     os.makedirs(CACHE, exist_ok=True)
 
     mpa_ids, mpa_names, mpa_lic = set(), {}, {}
@@ -1158,10 +1428,23 @@ def main():
     LOG["counts"]["species_rows"] = len(species)
     LOG["counts"]["habitat_rows"] = len(habitats)
     LOG["build_date"] = BUILD_DATE
+    LOG["col_releases"] = {k: v for k, v in _col_ds.items()}
     with open(os.path.join(HERE, "build_log.json"), "w", encoding="utf-8") as f:
         json.dump(LOG, f, indent=1, ensure_ascii=False)
     print("[build] done", flush=True)
 
 
+def _run() -> int:
+    try:
+        main()
+    except (FileNotFoundError, KeyError, ValueError) as e:
+        print(f"ERROR invalid input: {e!r}", file=sys.stderr)
+        return 2
+    except RuntimeError as e:
+        print(f"ERROR {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(_run())

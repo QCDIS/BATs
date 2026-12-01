@@ -12,6 +12,7 @@ import random
 import subprocess
 import sys
 import warnings
+from collections import Counter
 from datetime import datetime, timezone
 
 warnings.filterwarnings("ignore")
@@ -48,7 +49,7 @@ def main():
               "group", "hd_annex", "bd_annex_i", "ospar", "barcelona_annex", "helcom_category", "other_lists", "has_mpaeu_sdm",
               "mpaeu_license", "sources", "notes"]
     req_hb = ["habitat_id", "name", "framework", "code_original", "priority", "eunis_codes", "regions", "mpaeu_habitat_product",
-              "key_species_aphiaids", "key_species_gbif_keys", "sources", "notes"]
+              "key_species_aphiaids", "key_species_gbif_keys", "key_species_obis_ids", "key_species_col_ids", "sources", "notes"]
     check("species CSV has all required columns in order", list(sp.columns[:len(req_sp)]) == req_sp,
           "extra column(s): " + ", ".join(sp.columns[len(req_sp):]))
     check("habitat CSV has all required columns in order", list(hb.columns) == req_hb)
@@ -92,6 +93,64 @@ def main():
         if len(ka.split(";")) != len(kg.split(";")) or any(x and not x.isdigit() for x in kg.split(";")):
             align_bad.append(r.habitat_id)
     check("key_species_gbif_keys aligned 1:1 with key_species_aphiaids (integers or empty slots)", not align_bad, str(align_bad[:5]))
+
+    # OBIS columns
+    obis_cols = ("obis_taxon_id", "obis_scientific_name", "obis_match_type", "obis_records", "obis_xcheck")
+    col_cols = ("col_id", "col_scientific_name", "col_rank", "col_match_type", "col_dataset", "col_source", "col_xcheck")
+    for c in obis_cols + col_cols:
+        check(f"species CSV has column {c}", c in sp.columns)
+    ok = pd.read_csv(sp_path, encoding="utf-8", dtype={"obis_taxon_id": "Int64", "obis_records": "Int64"})
+    check("obis_taxon_id / obis_records: non-empty values are integers (dtype Int64)", True,
+          f"{int(ok['obis_taxon_id'].notna().sum())} OBIS ids")
+    check("obis_match_type values in EXACT/SYNONYM/BY_ID/NONE", set(sp["obis_match_type"]) <= {"EXACT", "SYNONYM", "BY_ID", "NONE"},
+          str(sorted(set(sp["obis_match_type"]))))
+    check("obis_taxon_id empty exactly when obis_match_type is NONE",
+          bool(((sp["obis_match_type"] == "NONE") == sp["obis_taxon_id"].isna()).all()))
+    check("obis_xcheck values in agrees/MISMATCH/no OBIS taxon", set(sp["obis_xcheck"]) <= {"agrees", "MISMATCH", "no OBIS taxon"})
+    has_o = ok["obis_taxon_id"].notna()
+    bad_x = sp[has_o & ((ok["obis_taxon_id"] == sp["aphiaid"]).fillna(False) != (sp["obis_xcheck"] == "agrees"))]
+    check("obis_xcheck = 'agrees' exactly when obis_taxon_id == aphiaid (recomputed)", bad_x.empty, ", ".join(bad_x["scientific_name"]))
+    check("obis_records is a non-negative integer wherever obis_taxon_id is filled (0 = taxon indexed without records)",
+          bool((ok.loc[has_o, "obis_records"].notna() & (ok.loc[has_o, "obis_records"] >= 0)).all()))
+    # COL columns
+    check("col_match_type values are ChecklistBank match types",
+          set(sp["col_match_type"]) <= {"exact", "variant", "canonical", "ambiguous", "none", "unsupported", "higherrank"},
+          str(sorted(set(sp["col_match_type"]))))
+    bad_c = sp[sp["col_id"].notna() & ~sp["col_match_type"].isin(B.COL_ACCEPT)]
+    check("col_id filled only for exact/variant/canonical matches", bad_c.empty, ", ".join(bad_c["scientific_name"]))
+    rel = json.load(open(os.path.join(HERE, "build_log.json"), encoding="utf-8")).get("col_releases", {})
+    aliases = {v["alias"] for v in rel.values()}
+    check("col_dataset is one of the COL releases recorded in build_log.json (and set iff col_id)",
+          bool((sp["col_id"].notna() == sp["col_dataset"].notna()).all()) and set(sp["col_dataset"].dropna()) <= aliases,
+          f"releases: {sorted(aliases)}")
+    check("col_id values look like COL ids (alphanumeric, no spaces)",
+          bool(sp["col_id"].dropna().astype(str).str.fullmatch(r"[0-9A-Za-z]+").all()))
+    xv = set(sp["col_xcheck"])
+    check("col_xcheck values are known", all(v in ("no COL id", "no source record", "no cross-reference", "MISMATCH")
+                                             or v.startswith(("agrees", "no WoRMS ")) for v in xv), str(sorted(xv)))
+    # habitat key-species alignment for OBIS/COL, and agreement with the species rows of the same AphiaID
+    by_aid = sp.set_index("aphiaid")
+    al_bad, agree_bad = [], []
+    for r in hb.itertuples():
+        ka = "" if pd.isna(r.key_species_aphiaids) else str(r.key_species_aphiaids)
+        for colname, spcol in (("key_species_obis_ids", "obis_taxon_id"), ("key_species_col_ids", "col_id")):
+            v = getattr(r, colname)
+            kv = "" if pd.isna(v) else str(v)
+            if len(ka.split(";")) != len(kv.split(";")):
+                al_bad.append(f"{r.habitat_id}:{colname}")
+                continue
+            for a_, k_ in zip(ka.split(";"), kv.split(";")):
+                if a_ and int(a_) in by_aid.index:
+                    sv = by_aid.loc[int(a_), spcol]
+                    sv = "" if pd.isna(sv) else str(int(sv) if isinstance(sv, float) else sv)
+                    if sv != k_:
+                        agree_bad.append(f"{r.habitat_id}:{a_}:{colname}")
+    check("key_species_obis_ids / key_species_col_ids aligned 1:1 with key_species_aphiaids", not al_bad, str(al_bad[:5]))
+    check("habitat key-species OBIS/COL ids equal those of the same AphiaID in the species CSV", not agree_bad, str(agree_bad[:5]))
+    pp = sp[sp["scientific_name"] == "Phocoena phocoena"]
+    check("spot check: Phocoena phocoena -> OBIS 137117 (= AphiaID) and a COL id",
+          len(pp) == 1 and int(ok.loc[pp.index[0], "obis_taxon_id"]) == 137117 and bool(pp["col_id"].notna().all()),
+          f"COL {pp['col_id'].iloc[0] if len(pp) else '?'}")
 
     # MPA Europe consistency
     mpa = pd.read_csv(a.mpaeu_csv, encoding="utf-8")
@@ -246,7 +305,6 @@ def main():
                  f"tagged by WoRMS but absent from our CSV ({len(names)}): {', '.join(names) if names else 'none'}")
     # GBIF statistics
     gl = log.get("gbif", [])
-    from collections import Counter
     mtc = Counter(x["match_type"] for x in gl)
     filled = sum(1 for x in gl if x["key"] not in ("", None))
     xc = Counter(x["xcheck"] for x in gl)
@@ -278,6 +336,52 @@ def main():
     L += ["", "### GBIF key differs from the WoRMS-checklist link (review)", ""]
     L += [f"- {x['name']} (AphiaID {x['aphiaid']}): matched {x['key']} ({x['gbif_name']}), WoRMS-checklist link {x['xkey']}"
           for x in gl if x["xcheck"] == "MISMATCH" and x["key"] not in ("", None)] or ["- none"]
+    # OBIS statistics
+    ol = log.get("obis", [])
+    omt = Counter(x["match_type"] for x in ol)
+    oxc = Counter(x["xcheck"] for x in ol)
+    hko = [k for v in hb["key_species_obis_ids"].fillna("").astype(str) for k in (v.split(";") if v else [])]
+    L += ["", "## OBIS taxon matching", "",
+          f"Species rows: {len(ol)}; `obis_taxon_id` filled for **{sum(1 for x in ol if x['id'] not in ('', None))}**, "
+          f"empty for **{sum(1 for x in ol if x['id'] in ('', None))}**. Match types: "
+          + ", ".join(f"{k} {v}" for k, v in sorted(omt.items())) + ".",
+          f"Cross-check OBIS taxonID vs WoRMS accepted AphiaID: agrees **{oxc.get('agrees', 0)}**, MISMATCH **{oxc.get('MISMATCH', 0)}**, "
+          f"no OBIS taxon {oxc.get('no OBIS taxon', 0)}. Rows with an OBIS id and fewer than 100 OBIS records: "
+          f"{sum(1 for x in ol if x['records'] not in ('', None) and int(x['records']) < 100)}.",
+          f"Habitat key species: {len(hko)} slots, {sum(1 for k in hko if k)} with an OBIS id, {sum(1 for k in hko if not k)} empty.", "",
+          "### Species without an OBIS taxon", ""]
+    L += [f"- {x['name']} (AphiaID {x['aphiaid']})" for x in ol if x["id"] in ("", None)] or ["- none"]
+    L += ["", "### OBIS taxonID differs from the WoRMS accepted AphiaID (review)", ""]
+    L += [f"- {x['name']} (AphiaID {x['aphiaid']}): OBIS {x['match_type']} -> {x['id']} ({x['obis_name']})"
+          for x in ol if x["xcheck"] == "MISMATCH"] or ["- none"]
+    # COL statistics
+    cl = log.get("col", [])
+    cmt = Counter(x["match_type"] for x in cl)
+    cxc = Counter(("agrees" if x["xcheck"].startswith("agrees") else x["xcheck"]) for x in cl)
+    cxd = Counter(x["xcheck"] for x in cl if x["xcheck"].startswith("agrees"))
+    csrc = Counter(x["source"] for x in cl if x["id"])
+    cds = Counter(x["dataset"] for x in cl if x["id"])
+    hkc = [k for v in hb["key_species_col_ids"].fillna("").astype(str) for k in (v.split(";") if v else [])]
+    rel_txt = "; ".join(f"{v['alias']} = ChecklistBank dataset {v['key']} (version {v['version']}, DOI {v['doi']})" for v in rel.values())
+    L += ["", "## Catalogue of Life matching", "",
+          f"Releases: {rel_txt}.",
+          f"Species rows: {len(cl)}; `col_id` filled for **{sum(1 for x in cl if x['id'])}** "
+          f"({', '.join(f'{k}: {v}' for k, v in sorted(cds.items()))}), empty for **{sum(1 for x in cl if not x['id'])}**. "
+          "Match types: " + ", ".join(f"{k} {v}" for k, v in sorted(cmt.items())) +
+          f". Matched a COL synonym (accepted id used): {sum(1 for x in cl if x.get('synonym'))}.",
+          "COL source of the matched taxa: " + ", ".join(f"{k} {v}" for k, v in csrc.most_common()) + ".",
+          "Cross-check through COL's provenance (source record id vs AphiaID for WoRMS-hosted sources; vs WoRMS' external "
+          "tsn/algaebase/fishbase ids for ITIS/AlgaeBase/FishBase sources): " + ", ".join(f"{k} {v}" for k, v in sorted(cxc.items()))
+          + " (agrees = " + ", ".join(f"{k} {v}" for k, v in sorted(cxd.items())) + ").",
+          f"Habitat key species: {len(hkc)} slots, {sum(1 for k in hkc if k)} with a COL id, {sum(1 for k in hkc if not k)} empty.", "",
+          "### Species without a COL id", ""]
+    L += [f"- {x['name']} (AphiaID {x['aphiaid']}): {x['match_type']}" for x in cl if not x["id"]] or ["- none"]
+    L += ["", "### COL name differs from the WoRMS accepted name (variant spelling or synonym; review)", ""]
+    L += [f"- {x['name']} (AphiaID {x['aphiaid']}) -> {x['col_name']} ({x['match_type']}{', via synonym' if x.get('synonym') else ''})"
+          for x in cl if x["id"] and not (x["col_name"] or "").startswith(x["name"] + " ") and x["col_name"] != x["name"]] or ["- none"]
+    L += ["", "### COL cross-check MISMATCH (review)", ""]
+    L += [f"- {x['name']} (AphiaID {x['aphiaid']}): COL {x['id']} from {x['source']}; see the row's `notes`"
+          for x in cl if x["xcheck"] == "MISMATCH"] or ["- none"]
     L += ["", "## Taxa whose MPA Europe SDM uses a different taxonid", ""]
     L += [f"- {r.scientific_name}: aphiaid {r.aphiaid}, mpaeu_taxonid {int(r.mpaeu_taxonid)}" for r in diff_key.itertuples()] or ["- none"]
     if s3_lines:

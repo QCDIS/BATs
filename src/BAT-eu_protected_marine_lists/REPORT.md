@@ -162,6 +162,75 @@ The request: add GBIF unique IDs for the scientific names of the species and of 
    - Cross-check: 377 agree, 0 mismatches among filled keys, 28 with no WoRMS-checklist link.
    - Habitat key species: 276/301 slots keyed.
 
+### Step 8: OBIS and Catalogue of Life identifiers (follow-up request, 2026-12-01)
+
+**Task.** Add OBIS and Catalogue of Life (COL) identifiers as extra columns, looked up by the accepted scientific name and reconciled with the existing WoRMS, GBIF and EUNIS ids. Cache responses and respect rate limits, keeping to the single-file BAT conventions (CLI + env vars, exit codes, tests). Rebuild, test and document with real numbers. For habitats, leave the columns empty and explain why if OBIS/COL have no meaningful id. Do not commit.
+
+**Plan.**
+
+| # | Step | Result |
+|---|---|---|
+| 1 | Read the skill, the README/REPORT/VALIDATION, `build_lists.py` and `docs/GBIF-OBIS_WoRMS.md` | done |
+| 2 | Probe the OBIS and ChecklistBank APIs on known cases (accepted, synonym, genus, missing name, algae) | done |
+| 3 | Implement `obis_for()` / `col_for()` with caches, cross-checks, CLI options and exit codes | done |
+| 4 | Add validator checks and offline unit tests | done (63/63 checks, 12/12 tests) |
+| 5 | Rebuild (cached WoRMS/GBIF, about 2,900 new OBIS/ChecklistBank requests) and validate | done |
+| 6 | Update README (columns, sources, method, coverage, references), this report, VALIDATION.md (generated) | done |
+
+**API probing (findings that shaped the design).**
+- `GET https://api.obis.org/v3/taxon/{name}` returns OBIS taxa with `taxonID` (= AphiaID), `taxonomicStatus` and `acceptedNameUsageID`. `/v3/taxon/{id}` works by AphiaID. `/v3/statistics?taxonid=` gives a record count. OBIS knows only taxa it indexes; *Boreolithothamnion corallioides* returns nothing.
+- OBIS's WoRMS snapshot can differ from live WoRMS. It already had *Zostera noltei* as a "superseded combination" of *Nanozostera noltei*, while WoRMS (live, 2026-12-01) still accepts *Z. noltei*.
+- ChecklistBank `GET /dataset/3LR/match/nameusage` returns a match `type` (`exact`, `variant`, `canonical`, `ambiguous`, `none`, `unsupported`, `higherrank`, per `/vocab/matchtype`) and a usage. A synonym usage's `parentId` is its accepted usage. Passing `authorship` turns `variant` into `exact` when the authors agree.
+- Some algae (e.g. *Phymatolithon calcareum*) are only `higherrank` in the base COL release but `variant` in the eXtended Release (3LXR), so XR is used as a fallback.
+- COL records carry no WoRMS or GBIF cross-reference field. `GET /dataset/{key}/taxon/{id}/source` gives the source dataset and its record id: an LSID/AphiaID for WoRMS-hosted global species databases, a TSN for ITIS. WoRMS stores TSN/AlgaeBase/FishBase ids (`AphiaExternalIDByAphiaID?type=`), which makes a cross-check possible.
+
+**Implementation (`build_lists.py`).**
+1. `_cached_get()` is a generic cached GET (sha1(url) file cache, shared `--delay`, 6 retries with back-off, 400/404/410 → `None`). It backs the new clients `obis()` (`raw/obis_cache/`) and `clb()` (`raw/col_cache/`). The existing WoRMS and GBIF clients are unchanged, so their caches stay valid.
+2. `obis_for(aphiaid)`:
+   - name lookup; `pick_obis()` prefers the result whose accepted id is the AphiaID, then the first accepted result;
+   - an unaccepted name → its accepted id (`SYNONYM`); no name hit → lookup by AphiaID (`BY_ID`);
+   - record count from `/statistics`;
+   - `obis_xcheck` = `agrees` / `MISMATCH` / `no OBIS taxon`, with mismatches explained in `notes`.
+3. `col_for(aphiaid)`:
+   - resolves `3LR`/`3LXR` once to release keys (cached, recorded in `build_log.json` → `col_releases`, so the build is pinned to COL26.11);
+   - matches with name, WoRMS authority, rank and kingdom; then retries without kingdom; then tries XR;
+   - `col_decision()` accepts exact/variant/canonical only and maps synonyms to their accepted parent;
+   - `col_source_check()` runs the provenance cross-check described in the README (WoRMS-hosted → AphiaID or a WoRMS synonym; ITIS/AlgaeBase/FishBase → WoRMS external id).
+4. New columns:
+   - species CSV (after `gbif_confidence`): `obis_taxon_id`, `obis_scientific_name`, `obis_match_type`, `obis_records`, `obis_xcheck`, `col_id`, `col_scientific_name`, `col_rank`, `col_match_type`, `col_dataset`, `col_source`, `col_xcheck`;
+   - habitat CSV: `key_species_obis_ids`, `key_species_col_ids`, aligned with `key_species_aphiaids`.
+
+   Existing columns were not changed: all 406 rows are identical apart from `notes`.
+5. CLI/env:
+   - `--delay` / `PROTECTED_LISTS_DELAY`, `--col-dataset` / `COL_DATASET`, `--col-xr-dataset` / `COL_XR_DATASET`;
+   - exit codes 0 ok, 1 API/other error (`ERROR` line on stderr), 2 invalid input;
+   - the two new caches are git-ignored.
+
+**Habitats: why no habitat-level OBIS/COL id.** OBIS and COL are taxonomic indexes. Natura 2000 codes, EUNIS 2022 codes, OSPAR/Barcelona/HELCOM habitat names and syntaxa such as *Posidonion oceanicae* are not taxa, and neither service has an identifier for them. Mapping a habitat to a taxon id would invent a relation that does not exist. The habitat rows therefore get OBIS/COL ids only for their key species, which are real taxa that are already resolved in WoRMS.
+
+**Tests.**
+- `validate_lists.py` has 26 new checks. They cover:
+  - column presence and dtypes, and controlled vocabularies;
+  - an id only where the match rules allow it;
+  - `obis_xcheck` recomputed from `obis_taxon_id == aphiaid`;
+  - `col_dataset` ∈ the recorded releases;
+  - habitat slot alignment, and habitat key-species ids equal to the species-row ids of the same AphiaID;
+  - a *Phocoena phocoena* spot check.
+- `tests/test_unit.py` holds 12 offline tests (every API call patched): OBIS pick/exact/synonym/by-id/none, the COL decision table, the provenance cross-check, the XR fallback, and the no-match case.
+
+**Iteration.** The first validation failed 1 check (`obis_records >= 1`): *Antipathes fragilis* (AphiaID 103311) is an OBIS taxon with 0 records. That is a legitimate state, so the check was relaxed to "non-negative integer". After that, 63/63 checks pass.
+
+**Result (real numbers, also in README "Coverage" and VALIDATION.md).**
+- OBIS:
+  - 404/406 species have an id (EXACT 392, SYNONYM 12; NONE 2: *Boreolithothamnion corallioides*, *Felicinia spathulata*);
+  - cross-check: 394 agree, 10 MISMATCH. All 10 are OBIS-side synonymies of names that live WoRMS still accepts (six *Acipenser* → *Huso*, *Acipenser huso* → *Huso huso*, *Thalasseus* → *Sterna* ×2, *Zostera noltei* → *Nanozostera noltei*);
+  - 71 rows have fewer than 100 OBIS records;
+  - habitat key species: 297/302 slots.
+- COL:
+  - 397/406 species have an id (base release 378, XR 19; exact 367, variant 30; 5 via a COL synonym). The 9 unmatched are all algae matched only at genus (higherrank);
+  - provenance cross-check: 370 agree (233 WoRMS AphiaID, 137 ITIS TSN), 4 MISMATCH, 4 ITIS-sourced rows without a WoRMS TSN, 19 from sources with no cross-reference, 9 without a COL id. The 4 MISMATCH are ITIS-based genus changes that COL accepts and WoRMS does not (*Hydrobates*, *Microcarbo*, *Calidris*, *Ichthyaetus*);
+  - habitat key species: 295/302 slots.
+
 ## 4. Decisions worth knowing
 
 - **`mpaeu_taxonid` extra column.** For 7 taxa, MPA Europe publishes the SDM under a non-accepted AphiaID. Passing the accepted `aphiaid` would fail on S3, so batch runs should use `mpaeu_taxonid`.
@@ -180,5 +249,8 @@ python build_lists.py
 ```powershell
 python validate_lists.py
 ```
+```powershell
+python -m pytest -q tests
+```
 
-Delete `raw\worms_cache` to refresh the taxonomy from WoRMS; a full uncached run takes about 20–30 minutes.
+Delete `raw\worms_cache` to refresh the taxonomy from WoRMS; a full uncached run takes about 20–30 minutes. Delete `raw\obis_cache` or `raw\col_cache` to refresh OBIS or COL; about 2,900 requests, roughly an hour at the default delay.

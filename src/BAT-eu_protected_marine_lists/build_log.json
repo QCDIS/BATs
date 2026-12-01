@@ -7222,5 +7222,8145 @@
    "xkey": 2221608
   }
  ],
- "build_date": "2026-11-30"
+ "obis": [
+  {
+   "aphiaid": 137076,
+   "name": "Lutra lutra",
+   "match_type": "EXACT",
+   "id": 137076,
+   "obis_name": "Lutra lutra",
+   "records": 47950,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137080,
+   "name": "Halichoerus grypus",
+   "match_type": "EXACT",
+   "id": 137080,
+   "obis_name": "Halichoerus grypus",
+   "records": 355581,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137081,
+   "name": "Monachus monachus",
+   "match_type": "EXACT",
+   "id": 137081,
+   "obis_name": "Monachus monachus",
+   "records": 413,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 159021,
+   "name": "Pusa hispida",
+   "match_type": "EXACT",
+   "id": 159021,
+   "obis_name": "Pusa hispida",
+   "records": 23567,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137084,
+   "name": "Phoca vitulina",
+   "match_type": "EXACT",
+   "id": 137084,
+   "obis_name": "Phoca vitulina",
+   "records": 286879,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137117,
+   "name": "Phocoena phocoena",
+   "match_type": "EXACT",
+   "id": 137117,
+   "obis_name": "Phocoena phocoena",
+   "records": 472665,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137111,
+   "name": "Tursiops truncatus",
+   "match_type": "EXACT",
+   "id": 137111,
+   "obis_name": "Tursiops truncatus",
+   "records": 189052,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137205,
+   "name": "Caretta caretta",
+   "match_type": "EXACT",
+   "id": 137205,
+   "obis_name": "Caretta caretta",
+   "records": 177509,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137206,
+   "name": "Chelonia mydas",
+   "match_type": "EXACT",
+   "id": 137206,
+   "obis_name": "Chelonia mydas",
+   "records": 265052,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 101172,
+   "name": "Lampetra fluviatilis",
+   "match_type": "EXACT",
+   "id": 101172,
+   "obis_name": "Lampetra fluviatilis",
+   "records": 6708,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 101174,
+   "name": "Petromyzon marinus",
+   "match_type": "EXACT",
+   "id": 101174,
+   "obis_name": "Petromyzon marinus",
+   "records": 4076,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 126276,
+   "name": "Acipenser naccarii",
+   "match_type": "SYNONYM",
+   "id": 1815705,
+   "obis_name": "Huso naccarii",
+   "records": 37,
+   "xcheck": "MISMATCH"
+  },
+  {
+   "aphiaid": 126279,
+   "name": "Acipenser sturio",
+   "match_type": "EXACT",
+   "id": 126279,
+   "obis_name": "Acipenser sturio",
+   "records": 269,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 126413,
+   "name": "Alosa alosa",
+   "match_type": "EXACT",
+   "id": 126413,
+   "obis_name": "Alosa alosa",
+   "records": 475,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 126414,
+   "name": "Alosa caspia",
+   "match_type": "EXACT",
+   "id": 126414,
+   "obis_name": "Alosa caspia",
+   "records": 12,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 126415,
+   "name": "Alosa fallax",
+   "match_type": "EXACT",
+   "id": 126415,
+   "obis_name": "Alosa fallax",
+   "records": 18894,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 272251,
+   "name": "Alosa immaculata",
+   "match_type": "EXACT",
+   "id": 272251,
+   "obis_name": "Alosa immaculata",
+   "records": 24,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 272253,
+   "name": "Alosa maeotica",
+   "match_type": "EXACT",
+   "id": 272253,
+   "obis_name": "Alosa maeotica",
+   "records": 1,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 306012,
+   "name": "Salmo macrostigma",
+   "match_type": "EXACT",
+   "id": 306012,
+   "obis_name": "Salmo macrostigma",
+   "records": 9,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 127186,
+   "name": "Salmo salar",
+   "match_type": "EXACT",
+   "id": 127186,
+   "obis_name": "Salmo salar",
+   "records": 471803,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 154238,
+   "name": "Coregonus oxyrinchus",
+   "match_type": "EXACT",
+   "id": 154238,
+   "obis_name": "Coregonus oxyrinchus",
+   "records": 9,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 1015724,
+   "name": "Leuciscus aspius",
+   "match_type": "EXACT",
+   "id": 1015724,
+   "obis_name": "Leuciscus aspius",
+   "records": 29,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 307757,
+   "name": "Alburnus chalcoides",
+   "match_type": "EXACT",
+   "id": 307757,
+   "obis_name": "Alburnus chalcoides",
+   "records": 58,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 282185,
+   "name": "Pelecus cultratus",
+   "match_type": "EXACT",
+   "id": 282185,
+   "obis_name": "Pelecus cultratus",
+   "records": 6,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 154352,
+   "name": "Misgurnus fossilis",
+   "match_type": "EXACT",
+   "id": 154352,
+   "obis_name": "Misgurnus fossilis",
+   "records": 13,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 1605284,
+   "name": "Apricaphanius iberus",
+   "match_type": "EXACT",
+   "id": 1605284,
+   "obis_name": "Apricaphanius iberus",
+   "records": 17,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 126428,
+   "name": "Aphanius fasciatus",
+   "match_type": "EXACT",
+   "id": 126428,
+   "obis_name": "Aphanius fasciatus",
+   "records": 169,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 126901,
+   "name": "Knipowitschia panizzae",
+   "match_type": "EXACT",
+   "id": 126901,
+   "obis_name": "Knipowitschia panizzae",
+   "records": 1,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 1605283,
+   "name": "Ninnigobius canestrinii",
+   "match_type": "EXACT",
+   "id": 1605283,
+   "obis_name": "Ninnigobius canestrinii",
+   "records": 5,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 127196,
+   "name": "Cottus gobio",
+   "match_type": "EXACT",
+   "id": 127196,
+   "obis_name": "Cottus gobio",
+   "records": 189,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 1039848,
+   "name": "Steromphala nivosa",
+   "match_type": "EXACT",
+   "id": 1039848,
+   "obis_name": "Steromphala nivosa",
+   "records": 4,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 207899,
+   "name": "Pinctada margaritifera",
+   "match_type": "EXACT",
+   "id": 207899,
+   "obis_name": "Pinctada margaritifera",
+   "records": 1227,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137127,
+   "name": "Ziphius cavirostris",
+   "match_type": "EXACT",
+   "id": 137127,
+   "obis_name": "Ziphius cavirostris",
+   "records": 3104,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137121,
+   "name": "Mesoplodon bidens",
+   "match_type": "EXACT",
+   "id": 137121,
+   "obis_name": "Mesoplodon bidens",
+   "records": 705,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137122,
+   "name": "Mesoplodon densirostris",
+   "match_type": "EXACT",
+   "id": 137122,
+   "obis_name": "Mesoplodon densirostris",
+   "records": 52207,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137123,
+   "name": "Mesoplodon europaeus",
+   "match_type": "EXACT",
+   "id": 137123,
+   "obis_name": "Mesoplodon europaeus",
+   "records": 262,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 231407,
+   "name": "Mesoplodon ginkgodens",
+   "match_type": "EXACT",
+   "id": 231407,
+   "obis_name": "Mesoplodon ginkgodens",
+   "records": 17,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137124,
+   "name": "Mesoplodon grayi",
+   "match_type": "EXACT",
+   "id": 137124,
+   "obis_name": "Mesoplodon grayi",
+   "records": 143,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137125,
+   "name": "Mesoplodon hectori",
+   "match_type": "EXACT",
+   "id": 137125,
+   "obis_name": "Mesoplodon hectori",
+   "records": 25,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137126,
+   "name": "Mesoplodon mirus",
+   "match_type": "EXACT",
+   "id": 137126,
+   "obis_name": "Mesoplodon mirus",
+   "records": 74,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 343899,
+   "name": "Hyperoodon ampullatus",
+   "match_type": "EXACT",
+   "id": 343899,
+   "obis_name": "Hyperoodon ampullatus",
+   "records": 6868,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137119,
+   "name": "Physeter macrocephalus",
+   "match_type": "EXACT",
+   "id": 137119,
+   "obis_name": "Physeter macrocephalus",
+   "records": 118875,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137116,
+   "name": "Monodon monoceros",
+   "match_type": "EXACT",
+   "id": 137116,
+   "obis_name": "Monodon monoceros",
+   "records": 268,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137115,
+   "name": "Delphinapterus leucas",
+   "match_type": "EXACT",
+   "id": 137115,
+   "obis_name": "Delphinapterus leucas",
+   "records": 8643,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137113,
+   "name": "Kogia breviceps",
+   "match_type": "EXACT",
+   "id": 137113,
+   "obis_name": "Kogia breviceps",
+   "records": 738,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137110,
+   "name": "Steno bredanensis",
+   "match_type": "EXACT",
+   "id": 137110,
+   "obis_name": "Steno bredanensis",
+   "records": 3303,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137105,
+   "name": "Stenella attenuata",
+   "match_type": "EXACT",
+   "id": 137105,
+   "obis_name": "Stenella attenuata",
+   "records": 6926,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137106,
+   "name": "Stenella clymene",
+   "match_type": "EXACT",
+   "id": 137106,
+   "obis_name": "Stenella clymene",
+   "records": 291,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137107,
+   "name": "Stenella coeruleoalba",
+   "match_type": "EXACT",
+   "id": 137107,
+   "obis_name": "Stenella coeruleoalba",
+   "records": 25057,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137108,
+   "name": "Stenella frontalis",
+   "match_type": "EXACT",
+   "id": 137108,
+   "obis_name": "Stenella frontalis",
+   "records": 23664,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137109,
+   "name": "Stenella longirostris",
+   "match_type": "EXACT",
+   "id": 137109,
+   "obis_name": "Stenella longirostris",
+   "records": 6548,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 383586,
+   "name": "Sousa plumbea",
+   "match_type": "EXACT",
+   "id": 383586,
+   "obis_name": "Sousa plumbea",
+   "records": 1210,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137104,
+   "name": "Pseudorca crassidens",
+   "match_type": "EXACT",
+   "id": 137104,
+   "obis_name": "Pseudorca crassidens",
+   "records": 8909,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137103,
+   "name": "Peponocephala electra",
+   "match_type": "EXACT",
+   "id": 137103,
+   "obis_name": "Peponocephala electra",
+   "records": 681,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137102,
+   "name": "Orcinus orca",
+   "match_type": "EXACT",
+   "id": 137102,
+   "obis_name": "Orcinus orca",
+   "records": 38822,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137101,
+   "name": "Lagenorhynchus albirostris",
+   "match_type": "EXACT",
+   "id": 137101,
+   "obis_name": "Lagenorhynchus albirostris",
+   "records": 13347,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137099,
+   "name": "Lagenodelphis hosei",
+   "match_type": "EXACT",
+   "id": 137099,
+   "obis_name": "Lagenodelphis hosei",
+   "records": 332,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137098,
+   "name": "Grampus griseus",
+   "match_type": "EXACT",
+   "id": 137098,
+   "obis_name": "Grampus griseus",
+   "records": 33990,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137096,
+   "name": "Globicephala macrorhynchus",
+   "match_type": "EXACT",
+   "id": 137096,
+   "obis_name": "Globicephala macrorhynchus",
+   "records": 12177,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137097,
+   "name": "Globicephala melas",
+   "match_type": "EXACT",
+   "id": 137097,
+   "obis_name": "Globicephala melas",
+   "records": 18244,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137095,
+   "name": "Feresa attenuata",
+   "match_type": "EXACT",
+   "id": 137095,
+   "obis_name": "Feresa attenuata",
+   "records": 400,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137094,
+   "name": "Delphinus delphis",
+   "match_type": "EXACT",
+   "id": 137094,
+   "obis_name": "Delphinus delphis",
+   "records": 126384,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137112,
+   "name": "Eschrichtius robustus",
+   "match_type": "EXACT",
+   "id": 137112,
+   "obis_name": "Eschrichtius robustus",
+   "records": 33164,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137092,
+   "name": "Megaptera novaeangliae",
+   "match_type": "EXACT",
+   "id": 137092,
+   "obis_name": "Megaptera novaeangliae",
+   "records": 562355,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137087,
+   "name": "Balaenoptera acutorostrata",
+   "match_type": "EXACT",
+   "id": 137087,
+   "obis_name": "Balaenoptera acutorostrata",
+   "records": 281670,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137088,
+   "name": "Balaenoptera borealis",
+   "match_type": "EXACT",
+   "id": 137088,
+   "obis_name": "Balaenoptera borealis",
+   "records": 19285,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137089,
+   "name": "Balaenoptera edeni",
+   "match_type": "EXACT",
+   "id": 137089,
+   "obis_name": "Balaenoptera edeni",
+   "records": 7729,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137090,
+   "name": "Balaenoptera musculus",
+   "match_type": "EXACT",
+   "id": 137090,
+   "obis_name": "Balaenoptera musculus",
+   "records": 24546,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137091,
+   "name": "Balaenoptera physalus",
+   "match_type": "EXACT",
+   "id": 137091,
+   "obis_name": "Balaenoptera physalus",
+   "records": 284248,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 159023,
+   "name": "Eubalaena glacialis",
+   "match_type": "EXACT",
+   "id": 159023,
+   "obis_name": "Eubalaena glacialis",
+   "records": 24148,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137086,
+   "name": "Balaena mysticetus",
+   "match_type": "EXACT",
+   "id": 137086,
+   "obis_name": "Balaena mysticetus",
+   "records": 12073,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137208,
+   "name": "Lepidochelys kempii",
+   "match_type": "EXACT",
+   "id": 137208,
+   "obis_name": "Lepidochelys kempii",
+   "records": 5516,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137207,
+   "name": "Eretmochelys imbricata",
+   "match_type": "EXACT",
+   "id": 137207,
+   "obis_name": "Eretmochelys imbricata",
+   "records": 19804,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137209,
+   "name": "Dermochelys coriacea",
+   "match_type": "EXACT",
+   "id": 137209,
+   "obis_name": "Dermochelys coriacea",
+   "records": 25792,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 140679,
+   "name": "Patella ferruginea",
+   "match_type": "EXACT",
+   "id": 140679,
+   "obis_name": "Patella ferruginea",
+   "records": 24,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 140459,
+   "name": "Lithophaga lithophaga",
+   "match_type": "EXACT",
+   "id": 140459,
+   "obis_name": "Lithophaga lithophaga",
+   "records": 631,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 140780,
+   "name": "Pinna nobilis",
+   "match_type": "EXACT",
+   "id": 140780,
+   "obis_name": "Pinna nobilis",
+   "records": 2633,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 124331,
+   "name": "Centrostephanus longispinus",
+   "match_type": "EXACT",
+   "id": 124331,
+   "obis_name": "Centrostephanus longispinus",
+   "records": 856,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 159019,
+   "name": "Pagophilus groenlandicus",
+   "match_type": "EXACT",
+   "id": 159019,
+   "obis_name": "Pagophilus groenlandicus",
+   "records": 4840,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137079,
+   "name": "Erignathus barbatus",
+   "match_type": "EXACT",
+   "id": 137079,
+   "obis_name": "Erignathus barbatus",
+   "records": 12912,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137078,
+   "name": "Cystophora cristata",
+   "match_type": "EXACT",
+   "id": 137078,
+   "obis_name": "Cystophora cristata",
+   "records": 1466,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 126275,
+   "name": "Acipenser gueldenstaedtii",
+   "match_type": "SYNONYM",
+   "id": 1815704,
+   "obis_name": "Huso gueldenstaedtii",
+   "records": 104,
+   "xcheck": "MISMATCH"
+  },
+  {
+   "aphiaid": 126277,
+   "name": "Acipenser nudiventris",
+   "match_type": "SYNONYM",
+   "id": 1815706,
+   "obis_name": "Huso nudiventris",
+   "records": 1,
+   "xcheck": "MISMATCH"
+  },
+  {
+   "aphiaid": 151802,
+   "name": "Acipenser oxyrinchus",
+   "match_type": "EXACT",
+   "id": 151802,
+   "obis_name": "Acipenser oxyrinchus",
+   "records": 37501,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 238344,
+   "name": "Acipenser persicus",
+   "match_type": "SYNONYM",
+   "id": 1815707,
+   "obis_name": "Huso persicus",
+   "records": 2,
+   "xcheck": "MISMATCH"
+  },
+  {
+   "aphiaid": 233941,
+   "name": "Acipenser ruthenus",
+   "match_type": "SYNONYM",
+   "id": 1815708,
+   "obis_name": "Huso ruthenus",
+   "records": 20,
+   "xcheck": "MISMATCH"
+  },
+  {
+   "aphiaid": 126278,
+   "name": "Acipenser stellatus",
+   "match_type": "SYNONYM",
+   "id": 1815709,
+   "obis_name": "Huso stellatus",
+   "records": 36,
+   "xcheck": "MISMATCH"
+  },
+  {
+   "aphiaid": 154375,
+   "name": "Thymallus thymallus",
+   "match_type": "EXACT",
+   "id": 154375,
+   "obis_name": "Thymallus thymallus",
+   "records": 100,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 127178,
+   "name": "Coregonus albula",
+   "match_type": "EXACT",
+   "id": 127178,
+   "obis_name": "Coregonus albula",
+   "records": 279,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 127179,
+   "name": "Coregonus autumnalis",
+   "match_type": "EXACT",
+   "id": 127179,
+   "obis_name": "Coregonus autumnalis",
+   "records": 1082,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 127180,
+   "name": "Coregonus lavaretus",
+   "match_type": "EXACT",
+   "id": 127180,
+   "obis_name": "Coregonus lavaretus",
+   "records": 3565,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 712453,
+   "name": "Coregonus maraena",
+   "match_type": "EXACT",
+   "id": 712453,
+   "obis_name": "Coregonus maraena",
+   "records": 26,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 127181,
+   "name": "Coregonus sardinella",
+   "match_type": "EXACT",
+   "id": 127181,
+   "obis_name": "Coregonus sardinella",
+   "records": 1061,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 275346,
+   "name": "Rutilus frisii",
+   "match_type": "EXACT",
+   "id": 275346,
+   "obis_name": "Rutilus frisii",
+   "records": 1,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 125416,
+   "name": "Corallium rubrum",
+   "match_type": "EXACT",
+   "id": 125416,
+   "obis_name": "Corallium rubrum",
+   "records": 2569,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 107708,
+   "name": "Scyllarides latus",
+   "match_type": "EXACT",
+   "id": 107708,
+   "obis_name": "Scyllarides latus",
+   "records": 439,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 1871796,
+   "name": "Boreolithothamnion corallioides",
+   "match_type": "NONE",
+   "id": "",
+   "obis_name": "",
+   "records": "",
+   "xcheck": "no OBIS taxon"
+  },
+  {
+   "aphiaid": 145199,
+   "name": "Phymatolithon calcareum",
+   "match_type": "EXACT",
+   "id": 145199,
+   "obis_name": "Phymatolithon calcareum",
+   "records": 4453,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137188,
+   "name": "Gavia stellata",
+   "match_type": "EXACT",
+   "id": 137188,
+   "obis_name": "Gavia stellata",
+   "records": 186568,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137186,
+   "name": "Gavia arctica",
+   "match_type": "EXACT",
+   "id": 137186,
+   "obis_name": "Gavia arctica",
+   "records": 41646,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137187,
+   "name": "Gavia immer",
+   "match_type": "EXACT",
+   "id": 137187,
+   "obis_name": "Gavia immer",
+   "records": 154375,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137181,
+   "name": "Podiceps auritus",
+   "match_type": "EXACT",
+   "id": 137181,
+   "obis_name": "Podiceps auritus",
+   "records": 62434,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137198,
+   "name": "Pterodroma madeira",
+   "match_type": "EXACT",
+   "id": 137198,
+   "obis_name": "Pterodroma madeira",
+   "records": 605,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137197,
+   "name": "Pterodroma feae",
+   "match_type": "EXACT",
+   "id": 137197,
+   "obis_name": "Pterodroma feae",
+   "records": 257,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137193,
+   "name": "Bulweria bulwerii",
+   "match_type": "EXACT",
+   "id": 137193,
+   "obis_name": "Bulweria bulwerii",
+   "records": 11659,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137194,
+   "name": "Calonectris diomedea",
+   "match_type": "EXACT",
+   "id": 137194,
+   "obis_name": "Calonectris diomedea",
+   "records": 43586,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 445503,
+   "name": "Puffinus mauretanicus",
+   "match_type": "EXACT",
+   "id": 445503,
+   "obis_name": "Puffinus mauretanicus",
+   "records": 13171,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137204,
+   "name": "Puffinus yelkouan",
+   "match_type": "EXACT",
+   "id": 137204,
+   "obis_name": "Puffinus yelkouan",
+   "records": 2967,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137200,
+   "name": "Puffinus assimilis",
+   "match_type": "EXACT",
+   "id": 137200,
+   "obis_name": "Puffinus assimilis",
+   "records": 6999,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 212700,
+   "name": "Pelagodroma marina",
+   "match_type": "EXACT",
+   "id": 212700,
+   "obis_name": "Pelagodroma marina",
+   "records": 21471,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137189,
+   "name": "Hydrobates pelagicus",
+   "match_type": "EXACT",
+   "id": 137189,
+   "obis_name": "Hydrobates pelagicus",
+   "records": 44827,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137192,
+   "name": "Oceanodroma leucorhoa",
+   "match_type": "EXACT",
+   "id": 137192,
+   "obis_name": "Oceanodroma leucorhoa",
+   "records": 32052,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 1806345,
+   "name": "Hydrobates castro",
+   "match_type": "EXACT",
+   "id": 1806345,
+   "obis_name": "Hydrobates castro",
+   "records": 3409,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137176,
+   "name": "Pelecanus onocrotalus",
+   "match_type": "EXACT",
+   "id": 137176,
+   "obis_name": "Pelecanus onocrotalus",
+   "records": 29458,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137175,
+   "name": "Pelecanus crispus",
+   "match_type": "EXACT",
+   "id": 137175,
+   "obis_name": "Pelecanus crispus",
+   "records": 16897,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 1704278,
+   "name": "Gulosus aristotelis",
+   "match_type": "EXACT",
+   "id": 1704278,
+   "obis_name": "Gulosus aristotelis",
+   "records": 120159,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 343953,
+   "name": "Phalacrocorax pygmaeus",
+   "match_type": "EXACT",
+   "id": 343953,
+   "obis_name": "Phalacrocorax pygmaeus",
+   "records": 4,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 159115,
+   "name": "Egretta garzetta",
+   "match_type": "EXACT",
+   "id": 159115,
+   "obis_name": "Egretta garzetta",
+   "records": 718440,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 158977,
+   "name": "Plegadis falcinellus",
+   "match_type": "EXACT",
+   "id": 158977,
+   "obis_name": "Plegadis falcinellus",
+   "records": 2950,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 416678,
+   "name": "Platalea leucorodia",
+   "match_type": "EXACT",
+   "id": 416678,
+   "obis_name": "Platalea leucorodia",
+   "records": 1303851,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 212708,
+   "name": "Phoenicopterus ruber",
+   "match_type": "EXACT",
+   "id": 212708,
+   "obis_name": "Phoenicopterus ruber",
+   "records": 543,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 416684,
+   "name": "Anser erythropus",
+   "match_type": "EXACT",
+   "id": 416684,
+   "obis_name": "Anser erythropus",
+   "records": 31467,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 416687,
+   "name": "Branta ruficollis",
+   "match_type": "EXACT",
+   "id": 416687,
+   "obis_name": "Branta ruficollis",
+   "records": 73062,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 416689,
+   "name": "Tadorna ferruginea",
+   "match_type": "EXACT",
+   "id": 416689,
+   "obis_name": "Tadorna ferruginea",
+   "records": 195868,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 416686,
+   "name": "Aythya nyroca",
+   "match_type": "EXACT",
+   "id": 416686,
+   "obis_name": "Aythya nyroca",
+   "records": 53154,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 232041,
+   "name": "Polysticta stelleri",
+   "match_type": "EXACT",
+   "id": 232041,
+   "obis_name": "Polysticta stelleri",
+   "records": 4017,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 159377,
+   "name": "Pandion haliaetus",
+   "match_type": "EXACT",
+   "id": 159377,
+   "obis_name": "Pandion haliaetus",
+   "records": 342268,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 232053,
+   "name": "Haliaeetus albicilla",
+   "match_type": "EXACT",
+   "id": 232053,
+   "obis_name": "Haliaeetus albicilla",
+   "records": 367319,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 416693,
+   "name": "Porzana porzana",
+   "match_type": "EXACT",
+   "id": 416693,
+   "obis_name": "Porzana porzana",
+   "records": 37721,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 212609,
+   "name": "Himantopus himantopus",
+   "match_type": "EXACT",
+   "id": 212609,
+   "obis_name": "Himantopus himantopus",
+   "records": 329603,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 212721,
+   "name": "Recurvirostra avosetta",
+   "match_type": "EXACT",
+   "id": 212721,
+   "obis_name": "Recurvirostra avosetta",
+   "records": 726886,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 416696,
+   "name": "Burhinus oedicnemus",
+   "match_type": "EXACT",
+   "id": 416696,
+   "obis_name": "Burhinus oedicnemus",
+   "records": 32098,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 416697,
+   "name": "Cursorius cursor",
+   "match_type": "EXACT",
+   "id": 416697,
+   "obis_name": "Cursorius cursor",
+   "records": 6507,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 212723,
+   "name": "Glareola pratincola",
+   "match_type": "EXACT",
+   "id": 212723,
+   "obis_name": "Glareola pratincola",
+   "records": 18454,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 212611,
+   "name": "Charadrius alexandrinus",
+   "match_type": "EXACT",
+   "id": 212611,
+   "obis_name": "Charadrius alexandrinus",
+   "records": 73729,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 232043,
+   "name": "Charadrius morinellus",
+   "match_type": "EXACT",
+   "id": 232043,
+   "obis_name": "Charadrius morinellus",
+   "records": 31,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 159135,
+   "name": "Pluvialis apricaria",
+   "match_type": "EXACT",
+   "id": 159135,
+   "obis_name": "Pluvialis apricaria",
+   "records": 117275,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 159047,
+   "name": "Calidris alpina",
+   "match_type": "EXACT",
+   "id": 159047,
+   "obis_name": "Calidris alpina",
+   "records": 225299,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 159046,
+   "name": "Philomachus pugnax",
+   "match_type": "EXACT",
+   "id": 159046,
+   "obis_name": "Philomachus pugnax",
+   "records": 1107,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 416701,
+   "name": "Gallinago media",
+   "match_type": "EXACT",
+   "id": 416701,
+   "obis_name": "Gallinago media",
+   "records": 3529,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 159034,
+   "name": "Limosa lapponica",
+   "match_type": "EXACT",
+   "id": 159034,
+   "obis_name": "Limosa lapponica",
+   "records": 195897,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 366864,
+   "name": "Numenius tenuirostris",
+   "match_type": "EXACT",
+   "id": 366864,
+   "obis_name": "Numenius tenuirostris",
+   "records": 68,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 212602,
+   "name": "Xenus cinereus",
+   "match_type": "EXACT",
+   "id": 212602,
+   "obis_name": "Xenus cinereus",
+   "records": 28509,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137169,
+   "name": "Phalaropus lobatus",
+   "match_type": "EXACT",
+   "id": 137169,
+   "obis_name": "Phalaropus lobatus",
+   "records": 77278,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 1584284,
+   "name": "Ichthyaetus melanocephalus",
+   "match_type": "EXACT",
+   "id": 1584284,
+   "obis_name": "Ichthyaetus melanocephalus",
+   "records": 420099,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 1488274,
+   "name": "Chroicocephalus genei",
+   "match_type": "EXACT",
+   "id": 1488274,
+   "obis_name": "Chroicocephalus genei",
+   "records": 31750,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137139,
+   "name": "Larus audouinii",
+   "match_type": "EXACT",
+   "id": 137139,
+   "obis_name": "Larus audouinii",
+   "records": 2038,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 567449,
+   "name": "Hydrocoloeus minutus",
+   "match_type": "EXACT",
+   "id": 567449,
+   "obis_name": "Hydrocoloeus minutus",
+   "records": 73483,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 148798,
+   "name": "Gelochelidon nilotica",
+   "match_type": "EXACT",
+   "id": 148798,
+   "obis_name": "Gelochelidon nilotica",
+   "records": 76608,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 567825,
+   "name": "Hydroprogne caspia",
+   "match_type": "EXACT",
+   "id": 567825,
+   "obis_name": "Hydroprogne caspia",
+   "records": 177655,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 413044,
+   "name": "Thalasseus sandvicensis",
+   "match_type": "SYNONYM",
+   "id": 137166,
+   "obis_name": "Sterna sandvicensis",
+   "records": 54287,
+   "xcheck": "MISMATCH"
+  },
+  {
+   "aphiaid": 137160,
+   "name": "Sterna dougallii",
+   "match_type": "EXACT",
+   "id": 137160,
+   "obis_name": "Sterna dougallii",
+   "records": 12782,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137162,
+   "name": "Sterna hirundo",
+   "match_type": "EXACT",
+   "id": 137162,
+   "obis_name": "Sterna hirundo",
+   "records": 664844,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137165,
+   "name": "Sterna paradisaea",
+   "match_type": "EXACT",
+   "id": 137165,
+   "obis_name": "Sterna paradisaea",
+   "records": 51737,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 567480,
+   "name": "Sternula albifrons",
+   "match_type": "EXACT",
+   "id": 567480,
+   "obis_name": "Sternula albifrons",
+   "records": 69582,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137135,
+   "name": "Chlidonias hybrida",
+   "match_type": "EXACT",
+   "id": 137135,
+   "obis_name": "Chlidonias hybrida",
+   "records": 128974,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137137,
+   "name": "Chlidonias niger",
+   "match_type": "EXACT",
+   "id": 137137,
+   "obis_name": "Chlidonias niger",
+   "records": 143832,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137133,
+   "name": "Uria aalge",
+   "match_type": "EXACT",
+   "id": 137133,
+   "obis_name": "Uria aalge",
+   "records": 806361,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 138802,
+   "name": "Arctica islandica",
+   "match_type": "EXACT",
+   "id": 138802,
+   "obis_name": "Arctica islandica",
+   "records": 38899,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 106224,
+   "name": "Megabalanus azoricus",
+   "match_type": "EXACT",
+   "id": 106224,
+   "obis_name": "Megabalanus azoricus",
+   "records": 36,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 140403,
+   "name": "Nucella lapillus",
+   "match_type": "EXACT",
+   "id": 140403,
+   "obis_name": "Nucella lapillus",
+   "records": 31327,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 140658,
+   "name": "Ostrea edulis",
+   "match_type": "EXACT",
+   "id": 140658,
+   "obis_name": "Ostrea edulis",
+   "records": 21692,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 456570,
+   "name": "Patella aspera",
+   "match_type": "SYNONYM",
+   "id": 456570,
+   "obis_name": "Patella aspera",
+   "records": 289,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137142,
+   "name": "Larus fuscus",
+   "match_type": "EXACT",
+   "id": 137142,
+   "obis_name": "Larus fuscus",
+   "records": 6293806,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137154,
+   "name": "Pagophila eburnea",
+   "match_type": "EXACT",
+   "id": 137154,
+   "obis_name": "Pagophila eburnea",
+   "records": 3625,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 514084,
+   "name": "Puffinus baroli",
+   "match_type": "EXACT",
+   "id": 514084,
+   "obis_name": "Puffinus baroli",
+   "records": 569,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137156,
+   "name": "Rissa tridactyla",
+   "match_type": "EXACT",
+   "id": 137156,
+   "obis_name": "Rissa tridactyla",
+   "records": 544892,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137134,
+   "name": "Uria lomvia",
+   "match_type": "EXACT",
+   "id": 137134,
+   "obis_name": "Uria lomvia",
+   "records": 39253,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 126281,
+   "name": "Anguilla anguilla",
+   "match_type": "EXACT",
+   "id": 126281,
+   "obis_name": "Anguilla anguilla",
+   "records": 374483,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105907,
+   "name": "Centroscymnus coelolepis",
+   "match_type": "EXACT",
+   "id": 105907,
+   "obis_name": "Centroscymnus coelolepis",
+   "records": 1844,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105899,
+   "name": "Centrophorus granulosus",
+   "match_type": "EXACT",
+   "id": 105899,
+   "obis_name": "Centrophorus granulosus",
+   "records": 1252,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105901,
+   "name": "Centrophorus squamosus",
+   "match_type": "EXACT",
+   "id": 105901,
+   "obis_name": "Centrophorus squamosus",
+   "records": 3533,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105837,
+   "name": "Cetorhinus maximus",
+   "match_type": "EXACT",
+   "id": 105837,
+   "obis_name": "Cetorhinus maximus",
+   "records": 43543,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105869,
+   "name": "Dipturus batis",
+   "match_type": "EXACT",
+   "id": 105869,
+   "obis_name": "Dipturus batis",
+   "records": 6665,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105887,
+   "name": "Raja montagui",
+   "match_type": "EXACT",
+   "id": 105887,
+   "obis_name": "Raja montagui",
+   "records": 50013,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 126436,
+   "name": "Gadus morhua",
+   "match_type": "EXACT",
+   "id": 126436,
+   "obis_name": "Gadus morhua",
+   "records": 3234483,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 154776,
+   "name": "Hippocampus guttulatus",
+   "match_type": "EXACT",
+   "id": 154776,
+   "obis_name": "Hippocampus guttulatus",
+   "records": 1532,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 127380,
+   "name": "Hippocampus hippocampus",
+   "match_type": "EXACT",
+   "id": 127380,
+   "obis_name": "Hippocampus hippocampus",
+   "records": 3821,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 126402,
+   "name": "Hoplostethus atlanticus",
+   "match_type": "EXACT",
+   "id": 126402,
+   "obis_name": "Hoplostethus atlanticus",
+   "records": 69339,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105841,
+   "name": "Lamna nasus",
+   "match_type": "EXACT",
+   "id": 105841,
+   "obis_name": "Lamna nasus",
+   "records": 5634,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105883,
+   "name": "Raja clavata",
+   "match_type": "EXACT",
+   "id": 105883,
+   "obis_name": "Raja clavata",
+   "records": 79551,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105896,
+   "name": "Rostroraja alba",
+   "match_type": "EXACT",
+   "id": 105896,
+   "obis_name": "Rostroraja alba",
+   "records": 2056,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105923,
+   "name": "Squalus acanthias",
+   "match_type": "EXACT",
+   "id": 105923,
+   "obis_name": "Squalus acanthias",
+   "records": 364262,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105928,
+   "name": "Squatina squatina",
+   "match_type": "EXACT",
+   "id": 105928,
+   "obis_name": "Squatina squatina",
+   "records": 987,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 127029,
+   "name": "Thunnus thynnus",
+   "match_type": "EXACT",
+   "id": 127029,
+   "obis_name": "Thunnus thynnus",
+   "records": 11229,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 145793,
+   "name": "Cymodocea nodosa",
+   "match_type": "EXACT",
+   "id": 145793,
+   "obis_name": "Cymodocea nodosa",
+   "records": 997,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 145794,
+   "name": "Posidonia oceanica",
+   "match_type": "EXACT",
+   "id": 145794,
+   "obis_name": "Posidonia oceanica",
+   "records": 11906,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 495077,
+   "name": "Zostera marina",
+   "match_type": "SYNONYM",
+   "id": 495077,
+   "obis_name": "Zostera marina",
+   "records": 36136,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 145796,
+   "name": "Zostera noltei",
+   "match_type": "SYNONYM",
+   "id": 1873041,
+   "obis_name": "Nanozostera noltei",
+   "records": 18358,
+   "xcheck": "MISMATCH"
+  },
+  {
+   "aphiaid": 144471,
+   "name": "Caulerpa prolifera",
+   "match_type": "EXACT",
+   "id": 144471,
+   "obis_name": "Caulerpa prolifera",
+   "records": 2754,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 145515,
+   "name": "Cystoseira crinitophylla",
+   "match_type": "EXACT",
+   "id": 145515,
+   "obis_name": "Cystoseira crinitophylla",
+   "records": 86,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 145518,
+   "name": "Cystoseira foeniculacea",
+   "match_type": "EXACT",
+   "id": 145518,
+   "obis_name": "Cystoseira foeniculacea",
+   "records": 336,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 145520,
+   "name": "Cystoseira humilis",
+   "match_type": "EXACT",
+   "id": 145520,
+   "obis_name": "Cystoseira humilis",
+   "records": 195,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 145527,
+   "name": "Cystoseira pelagosae",
+   "match_type": "EXACT",
+   "id": 145527,
+   "obis_name": "Cystoseira pelagosae",
+   "records": 7,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 145529,
+   "name": "Cystoseira platyclada",
+   "match_type": "EXACT",
+   "id": 145529,
+   "obis_name": "Cystoseira platyclada",
+   "records": 5,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 145531,
+   "name": "Cystoseira schiffneri",
+   "match_type": "EXACT",
+   "id": 145531,
+   "obis_name": "Cystoseira schiffneri",
+   "records": 48,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 145549,
+   "name": "Fucus virsoides",
+   "match_type": "EXACT",
+   "id": 145549,
+   "obis_name": "Fucus virsoides",
+   "records": 186,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 145729,
+   "name": "Laminaria rodriguezii",
+   "match_type": "EXACT",
+   "id": 145729,
+   "obis_name": "Laminaria rodriguezii",
+   "records": 176,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 145552,
+   "name": "Sargassum acinarium",
+   "match_type": "EXACT",
+   "id": 145552,
+   "obis_name": "Sargassum acinarium",
+   "records": 113,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 145556,
+   "name": "Sargassum flavifolium",
+   "match_type": "EXACT",
+   "id": 145556,
+   "obis_name": "Sargassum flavifolium",
+   "records": 18,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 494809,
+   "name": "Sargassum hornschuchii",
+   "match_type": "EXACT",
+   "id": 494809,
+   "obis_name": "Sargassum hornschuchii",
+   "records": 60,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 145564,
+   "name": "Sargassum trichocarpum",
+   "match_type": "EXACT",
+   "id": 145564,
+   "obis_name": "Sargassum trichocarpum",
+   "records": 24,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 145656,
+   "name": "Gymnogongrus crenulatus",
+   "match_type": "EXACT",
+   "id": 145656,
+   "obis_name": "Gymnogongrus crenulatus",
+   "records": 1883,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 1871814,
+   "name": "Felicinia spathulata",
+   "match_type": "NONE",
+   "id": "",
+   "obis_name": "",
+   "records": "",
+   "xcheck": "no OBIS taxon"
+  },
+  {
+   "aphiaid": 145140,
+   "name": "Lithophyllum byssoides",
+   "match_type": "EXACT",
+   "id": 145140,
+   "obis_name": "Lithophyllum byssoides",
+   "records": 573,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 1535048,
+   "name": "Ptilophora dentata",
+   "match_type": "EXACT",
+   "id": 1535048,
+   "obis_name": "Ptilophora dentata",
+   "records": 3,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 145234,
+   "name": "Schimmelmannia schousboei",
+   "match_type": "EXACT",
+   "id": 145234,
+   "obis_name": "Schimmelmannia schousboei",
+   "records": 32,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 145909,
+   "name": "Sphaerococcus rhizophylloides",
+   "match_type": "EXACT",
+   "id": 145909,
+   "obis_name": "Sphaerococcus rhizophylloides",
+   "records": 16,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 239047,
+   "name": "Tenarea tortuosa",
+   "match_type": "EXACT",
+   "id": 239047,
+   "obis_name": "Tenarea tortuosa",
+   "records": 182,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 1359379,
+   "name": "Lithophyllum woelkerlingii",
+   "match_type": "EXACT",
+   "id": 1359379,
+   "obis_name": "Lithophyllum woelkerlingii",
+   "records": 9,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 376538,
+   "name": "Titanoderma trochanter",
+   "match_type": "EXACT",
+   "id": 376538,
+   "obis_name": "Titanoderma trochanter",
+   "records": 13,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 131975,
+   "name": "Aplysina",
+   "match_type": "EXACT",
+   "id": 131975,
+   "obis_name": "Aplysina",
+   "records": 8708,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 863529,
+   "name": "Lycopodina hypogea",
+   "match_type": "EXACT",
+   "id": 863529,
+   "obis_name": "Lycopodina hypogea",
+   "records": 14,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 132470,
+   "name": "Axinella cannabina",
+   "match_type": "EXACT",
+   "id": 132470,
+   "obis_name": "Axinella cannabina",
+   "records": 115,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 132487,
+   "name": "Axinella polypoides",
+   "match_type": "EXACT",
+   "id": 132487,
+   "obis_name": "Axinella polypoides",
+   "records": 450,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 134025,
+   "name": "Geodia cydonium",
+   "match_type": "EXACT",
+   "id": 134025,
+   "obis_name": "Geodia cydonium",
+   "records": 316,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 164644,
+   "name": "Petrobiona massiliana",
+   "match_type": "EXACT",
+   "id": 164644,
+   "obis_name": "Petrobiona massiliana",
+   "records": 23,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 132371,
+   "name": "Sarcotragus foetidus",
+   "match_type": "EXACT",
+   "id": 132371,
+   "obis_name": "Sarcotragus foetidus",
+   "records": 248,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 165085,
+   "name": "Sarcotragus pipetta",
+   "match_type": "EXACT",
+   "id": 165085,
+   "obis_name": "Sarcotragus pipetta",
+   "records": 8,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 132077,
+   "name": "Tethya",
+   "match_type": "EXACT",
+   "id": 132077,
+   "obis_name": "Tethya",
+   "records": 149793,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 289447,
+   "name": "Antipathella subpinnata",
+   "match_type": "EXACT",
+   "id": 289447,
+   "obis_name": "Antipathella subpinnata",
+   "records": 61,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 103309,
+   "name": "Antipathes dichotoma",
+   "match_type": "EXACT",
+   "id": 103309,
+   "obis_name": "Antipathes dichotoma",
+   "records": 378,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 103311,
+   "name": "Antipathes fragilis",
+   "match_type": "EXACT",
+   "id": 103311,
+   "obis_name": "Antipathes fragilis",
+   "records": 0,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 135178,
+   "name": "Astroides calycularis",
+   "match_type": "EXACT",
+   "id": 135178,
+   "obis_name": "Astroides calycularis",
+   "records": 538,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 125405,
+   "name": "Callogorgia verticillata",
+   "match_type": "EXACT",
+   "id": 125405,
+   "obis_name": "Callogorgia verticillata",
+   "records": 335,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 135146,
+   "name": "Cladocora caespitosa",
+   "match_type": "EXACT",
+   "id": 135146,
+   "obis_name": "Cladocora caespitosa",
+   "records": 2579,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 135147,
+   "name": "Cladocora debilis",
+   "match_type": "EXACT",
+   "id": 135147,
+   "obis_name": "Cladocora debilis",
+   "records": 486,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 135185,
+   "name": "Dendrophyllia cornigera",
+   "match_type": "EXACT",
+   "id": 135185,
+   "obis_name": "Dendrophyllia cornigera",
+   "records": 140,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 135187,
+   "name": "Dendrophyllia ramea",
+   "match_type": "EXACT",
+   "id": 135187,
+   "obis_name": "Dendrophyllia ramea",
+   "records": 116,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 135159,
+   "name": "Desmophyllum dianthus",
+   "match_type": "EXACT",
+   "id": 135159,
+   "obis_name": "Desmophyllum dianthus",
+   "records": 9209,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 125358,
+   "name": "Ellisella paraplexauroides",
+   "match_type": "EXACT",
+   "id": 125358,
+   "obis_name": "Ellisella paraplexauroides",
+   "records": 18,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 117957,
+   "name": "Errina aspera",
+   "match_type": "EXACT",
+   "id": 117957,
+   "obis_name": "Errina aspera",
+   "records": 5,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 125373,
+   "name": "Isidella elongata",
+   "match_type": "EXACT",
+   "id": 125373,
+   "obis_name": "Isidella elongata",
+   "records": 51,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 103326,
+   "name": "Leiopathes glaberrima",
+   "match_type": "EXACT",
+   "id": 103326,
+   "obis_name": "Leiopathes glaberrima",
+   "records": 2235,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 1245747,
+   "name": "Desmophyllum pertusum",
+   "match_type": "EXACT",
+   "id": 1245747,
+   "obis_name": "Desmophyllum pertusum",
+   "records": 20422,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 135209,
+   "name": "Madrepora oculata",
+   "match_type": "EXACT",
+   "id": 135209,
+   "obis_name": "Madrepora oculata",
+   "records": 5305,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 103328,
+   "name": "Parantipathes larix",
+   "match_type": "EXACT",
+   "id": 103328,
+   "obis_name": "Parantipathes larix",
+   "records": 17,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 383014,
+   "name": "Savalia savaglia",
+   "match_type": "EXACT",
+   "id": 383014,
+   "obis_name": "Savalia savaglia",
+   "records": 252,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 111723,
+   "name": "Hornera lichenoides",
+   "match_type": "EXACT",
+   "id": 111723,
+   "obis_name": "Hornera lichenoides",
+   "records": 296,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 141101,
+   "name": "Charonia lampas",
+   "match_type": "EXACT",
+   "id": 141101,
+   "obis_name": "Charonia lampas",
+   "records": 2054,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 181006,
+   "name": "Charonia variegata",
+   "match_type": "EXACT",
+   "id": 181006,
+   "obis_name": "Charonia variegata",
+   "records": 433,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 195911,
+   "name": "Dendropoma cristatum",
+   "match_type": "EXACT",
+   "id": 195911,
+   "obis_name": "Dendropoma cristatum",
+   "records": 59,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 1075013,
+   "name": "Naria spurca",
+   "match_type": "EXACT",
+   "id": 1075013,
+   "obis_name": "Naria spurca",
+   "records": 641,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 139499,
+   "name": "Luria lurida",
+   "match_type": "EXACT",
+   "id": 139499,
+   "obis_name": "Luria lurida",
+   "records": 689,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 1060402,
+   "name": "Episcomitra zonata",
+   "match_type": "EXACT",
+   "id": 1060402,
+   "obis_name": "Episcomitra zonata",
+   "records": 27,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 456662,
+   "name": "Cymbula safiana",
+   "match_type": "EXACT",
+   "id": 456662,
+   "obis_name": "Cymbula safiana",
+   "records": 194,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 140770,
+   "name": "Pholas dactylus",
+   "match_type": "EXACT",
+   "id": 140770,
+   "obis_name": "Pholas dactylus",
+   "records": 2020,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 140781,
+   "name": "Pinna rudis",
+   "match_type": "EXACT",
+   "id": 140781,
+   "obis_name": "Pinna rudis",
+   "records": 262,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 141115,
+   "name": "Ranella olearium",
+   "match_type": "EXACT",
+   "id": 141115,
+   "obis_name": "Ranella olearium",
+   "records": 240,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 1510192,
+   "name": "Schilderina achatidea",
+   "match_type": "EXACT",
+   "id": 1510192,
+   "obis_name": "Schilderina achatidea",
+   "records": 19,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 141687,
+   "name": "Tonna galea",
+   "match_type": "EXACT",
+   "id": 141687,
+   "obis_name": "Tonna galea",
+   "records": 941,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 139502,
+   "name": "Zonaria pyrum",
+   "match_type": "EXACT",
+   "id": 139502,
+   "obis_name": "Zonaria pyrum",
+   "records": 114,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 107464,
+   "name": "Ocypode cursor",
+   "match_type": "EXACT",
+   "id": 107464,
+   "obis_name": "Ocypode cursor",
+   "records": 494,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 106240,
+   "name": "Pachylasma giganteum",
+   "match_type": "EXACT",
+   "id": 106240,
+   "obis_name": "Pachylasma giganteum",
+   "records": 8,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 123989,
+   "name": "Asterina pancerii",
+   "match_type": "EXACT",
+   "id": 123989,
+   "obis_name": "Asterina pancerii",
+   "records": 31,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 124101,
+   "name": "Ophidiaster ophidianus",
+   "match_type": "EXACT",
+   "id": 124101,
+   "obis_name": "Ophidiaster ophidianus",
+   "records": 1028,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 871951,
+   "name": "Aetomylaeus bovinus",
+   "match_type": "EXACT",
+   "id": 871951,
+   "obis_name": "Aetomylaeus bovinus",
+   "records": 3228,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105835,
+   "name": "Alopias superciliosus",
+   "match_type": "EXACT",
+   "id": 105835,
+   "obis_name": "Alopias superciliosus",
+   "records": 1319,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 1018707,
+   "name": "Bathytoshia lata",
+   "match_type": "EXACT",
+   "id": 1018707,
+   "obis_name": "Bathytoshia lata",
+   "records": 997,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105843,
+   "name": "Carcharias taurus",
+   "match_type": "EXACT",
+   "id": 105843,
+   "obis_name": "Carcharias taurus",
+   "records": 4194,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105838,
+   "name": "Carcharodon carcharias",
+   "match_type": "EXACT",
+   "id": 105838,
+   "obis_name": "Carcharodon carcharias",
+   "records": 15002,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105851,
+   "name": "Dasyatis pastinaca",
+   "match_type": "EXACT",
+   "id": 105851,
+   "obis_name": "Dasyatis pastinaca",
+   "records": 1631,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105820,
+   "name": "Galeorhinus galeus",
+   "match_type": "EXACT",
+   "id": 105820,
+   "obis_name": "Galeorhinus galeus",
+   "records": 124087,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105856,
+   "name": "Gymnura altavela",
+   "match_type": "EXACT",
+   "id": 105856,
+   "obis_name": "Gymnura altavela",
+   "records": 2513,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 299295,
+   "name": "Acipenser huso",
+   "match_type": "SYNONYM",
+   "id": 126280,
+   "obis_name": "Huso huso",
+   "records": 21,
+   "xcheck": "MISMATCH"
+  },
+  {
+   "aphiaid": 105839,
+   "name": "Isurus oxyrinchus",
+   "match_type": "EXACT",
+   "id": 105839,
+   "obis_name": "Isurus oxyrinchus",
+   "records": 10896,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105873,
+   "name": "Leucoraja circularis",
+   "match_type": "EXACT",
+   "id": 105873,
+   "obis_name": "Leucoraja circularis",
+   "records": 1305,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105875,
+   "name": "Leucoraja melitensis",
+   "match_type": "EXACT",
+   "id": 105875,
+   "obis_name": "Leucoraja melitensis",
+   "records": 28,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105858,
+   "name": "Mobula mobular",
+   "match_type": "EXACT",
+   "id": 105858,
+   "obis_name": "Mobula mobular",
+   "records": 1089,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105860,
+   "name": "Myliobatis aquila",
+   "match_type": "EXACT",
+   "id": 105860,
+   "obis_name": "Myliobatis aquila",
+   "records": 2403,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105844,
+   "name": "Odontaspis ferox",
+   "match_type": "EXACT",
+   "id": 105844,
+   "obis_name": "Odontaspis ferox",
+   "records": 130,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105914,
+   "name": "Oxynotus centrina",
+   "match_type": "EXACT",
+   "id": 105914,
+   "obis_name": "Oxynotus centrina",
+   "records": 860,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 126932,
+   "name": "Pomatoschistus tortonesei",
+   "match_type": "EXACT",
+   "id": 126932,
+   "obis_name": "Pomatoschistus tortonesei",
+   "records": 2,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105848,
+   "name": "Pristis pectinata",
+   "match_type": "EXACT",
+   "id": 105848,
+   "obis_name": "Pristis pectinata",
+   "records": 948,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105849,
+   "name": "Pristis pristis",
+   "match_type": "EXACT",
+   "id": 105849,
+   "obis_name": "Pristis pristis",
+   "records": 1366,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 1016062,
+   "name": "Glaucostegus cemiculus",
+   "match_type": "EXACT",
+   "id": 1016062,
+   "obis_name": "Glaucostegus cemiculus",
+   "records": 1737,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105862,
+   "name": "Rhinoptera marginata",
+   "match_type": "EXACT",
+   "id": 105862,
+   "obis_name": "Rhinoptera marginata",
+   "records": 734,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105898,
+   "name": "Rhinobatos rhinobatos",
+   "match_type": "EXACT",
+   "id": 105898,
+   "obis_name": "Rhinobatos rhinobatos",
+   "records": 908,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105816,
+   "name": "Sphyrna lewini",
+   "match_type": "EXACT",
+   "id": 105816,
+   "obis_name": "Sphyrna lewini",
+   "records": 8839,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105817,
+   "name": "Sphyrna mokarran",
+   "match_type": "EXACT",
+   "id": 105817,
+   "obis_name": "Sphyrna mokarran",
+   "records": 15021,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105819,
+   "name": "Sphyrna zygaena",
+   "match_type": "EXACT",
+   "id": 105819,
+   "obis_name": "Sphyrna zygaena",
+   "records": 3819,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105926,
+   "name": "Squatina aculeata",
+   "match_type": "EXACT",
+   "id": 105926,
+   "obis_name": "Squatina aculeata",
+   "records": 716,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105927,
+   "name": "Squatina oculata",
+   "match_type": "EXACT",
+   "id": 105927,
+   "obis_name": "Squatina oculata",
+   "records": 939,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 397354,
+   "name": "Trionyx triunguis",
+   "match_type": "EXACT",
+   "id": 397354,
+   "obis_name": "Trionyx triunguis",
+   "records": 1,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 212616,
+   "name": "Charadrius leschenaultii",
+   "match_type": "EXACT",
+   "id": 212616,
+   "obis_name": "Charadrius leschenaultii",
+   "records": 13503,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 343904,
+   "name": "Larus armenicus",
+   "match_type": "EXACT",
+   "id": 343904,
+   "obis_name": "Larus armenicus",
+   "records": 63788,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 413039,
+   "name": "Thalasseus bengalensis",
+   "match_type": "SYNONYM",
+   "id": 137158,
+   "obis_name": "Sterna bengalensis",
+   "records": 15413,
+   "xcheck": "MISMATCH"
+  },
+  {
+   "aphiaid": 159025,
+   "name": "Kogia sima",
+   "match_type": "EXACT",
+   "id": 159025,
+   "obis_name": "Kogia sima",
+   "records": 1366,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 132377,
+   "name": "Hippospongia communis",
+   "match_type": "EXACT",
+   "id": 132377,
+   "obis_name": "Hippospongia communis",
+   "records": 130,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 266969,
+   "name": "Spongia (Spongia) lamella",
+   "match_type": "EXACT",
+   "id": 266969,
+   "obis_name": "Spongia (Spongia) lamella",
+   "records": 121,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 165220,
+   "name": "Spongia (Spongia) officinalis",
+   "match_type": "EXACT",
+   "id": 165220,
+   "obis_name": "Spongia (Spongia) officinalis",
+   "records": 824,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 165251,
+   "name": "Spongia (Spongia) zimocca",
+   "match_type": "EXACT",
+   "id": 165251,
+   "obis_name": "Spongia (Spongia) zimocca",
+   "records": 17,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 103302,
+   "name": "Antipathes",
+   "match_type": "EXACT",
+   "id": 103302,
+   "obis_name": "Antipathes",
+   "records": 15587,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 107253,
+   "name": "Homarus gammarus",
+   "match_type": "EXACT",
+   "id": 107253,
+   "obis_name": "Homarus gammarus",
+   "records": 11936,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 107350,
+   "name": "Maja squinado",
+   "match_type": "EXACT",
+   "id": 107350,
+   "obis_name": "Maja squinado",
+   "records": 27396,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 107703,
+   "name": "Palinurus elephas",
+   "match_type": "EXACT",
+   "id": 107703,
+   "obis_name": "Palinurus elephas",
+   "records": 3106,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 107709,
+   "name": "Scyllarus arctus",
+   "match_type": "EXACT",
+   "id": 107709,
+   "obis_name": "Scyllarus arctus",
+   "records": 753,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 107712,
+   "name": "Scyllarus pygmaeus",
+   "match_type": "EXACT",
+   "id": 107712,
+   "obis_name": "Scyllarus pygmaeus",
+   "records": 65,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 124316,
+   "name": "Paracentrotus lividus",
+   "match_type": "EXACT",
+   "id": 124316,
+   "obis_name": "Paracentrotus lividus",
+   "records": 6314,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 127036,
+   "name": "Epinephelus marginatus",
+   "match_type": "EXACT",
+   "id": 127036,
+   "obis_name": "Epinephelus marginatus",
+   "records": 13473,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 271445,
+   "name": "Dasyatis marmorata",
+   "match_type": "EXACT",
+   "id": 271445,
+   "obis_name": "Dasyatis marmorata",
+   "records": 874,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105832,
+   "name": "Heptranchias perlo",
+   "match_type": "EXACT",
+   "id": 105832,
+   "obis_name": "Heptranchias perlo",
+   "records": 1833,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105833,
+   "name": "Hexanchus griseus",
+   "match_type": "EXACT",
+   "id": 105833,
+   "obis_name": "Hexanchus griseus",
+   "records": 38936,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105821,
+   "name": "Mustelus asterias",
+   "match_type": "EXACT",
+   "id": 105821,
+   "obis_name": "Mustelus asterias",
+   "records": 10565,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105822,
+   "name": "Mustelus mustelus",
+   "match_type": "EXACT",
+   "id": 105822,
+   "obis_name": "Mustelus mustelus",
+   "records": 4216,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105823,
+   "name": "Mustelus punctulatus",
+   "match_type": "EXACT",
+   "id": 105823,
+   "obis_name": "Mustelus punctulatus",
+   "records": 263,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 158540,
+   "name": "Pteroplatytrygon violacea",
+   "match_type": "EXACT",
+   "id": 158540,
+   "obis_name": "Pteroplatytrygon violacea",
+   "records": 4857,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 127010,
+   "name": "Sciaena umbra",
+   "match_type": "EXACT",
+   "id": 127010,
+   "obis_name": "Sciaena umbra",
+   "records": 3647,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 127012,
+   "name": "Umbrina cirrosa",
+   "match_type": "EXACT",
+   "id": 127012,
+   "obis_name": "Umbrina cirrosa",
+   "records": 502,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 127094,
+   "name": "Xiphias gladius",
+   "match_type": "EXACT",
+   "id": 127094,
+   "obis_name": "Xiphias gladius",
+   "records": 218160,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105902,
+   "name": "Centrophorus uyato",
+   "match_type": "EXACT",
+   "id": 105902,
+   "obis_name": "Centrophorus uyato",
+   "records": 947,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105910,
+   "name": "Dalatias licha",
+   "match_type": "EXACT",
+   "id": 105910,
+   "obis_name": "Dalatias licha",
+   "records": 4827,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105922,
+   "name": "Echinorhinus brucus",
+   "match_type": "EXACT",
+   "id": 105922,
+   "obis_name": "Echinorhinus brucus",
+   "records": 77,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 558164,
+   "name": "Neophrissospongia endoumensis",
+   "match_type": "EXACT",
+   "id": 558164,
+   "obis_name": "Neophrissospongia endoumensis",
+   "records": 2,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 382169,
+   "name": "Neophrissospongia nana",
+   "match_type": "EXACT",
+   "id": 382169,
+   "obis_name": "Neophrissospongia nana",
+   "records": 2,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 171086,
+   "name": "Neophrissospongia nolitangere",
+   "match_type": "EXACT",
+   "id": 171086,
+   "obis_name": "Neophrissospongia nolitangere",
+   "records": 3,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 558213,
+   "name": "Neophrissospongia radjae",
+   "match_type": "EXACT",
+   "id": 558213,
+   "obis_name": "Neophrissospongia radjae",
+   "records": 2,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 1535651,
+   "name": "Foraminospongia balearica",
+   "match_type": "EXACT",
+   "id": 1535651,
+   "obis_name": "Foraminospongia balearica",
+   "records": 2,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 132842,
+   "name": "Haliclona poecillastroides",
+   "match_type": "EXACT",
+   "id": 132842,
+   "obis_name": "Haliclona poecillastroides",
+   "records": 7,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 134344,
+   "name": "Leiodermatium lynceus",
+   "match_type": "EXACT",
+   "id": 134344,
+   "obis_name": "Leiodermatium lynceus",
+   "records": 5,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 134345,
+   "name": "Leiodermatium pfeifferae",
+   "match_type": "EXACT",
+   "id": 134345,
+   "obis_name": "Leiodermatium pfeifferae",
+   "records": 11,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 134378,
+   "name": "Pheronema carpenteri",
+   "match_type": "EXACT",
+   "id": 134378,
+   "obis_name": "Pheronema carpenteri",
+   "records": 241,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 134083,
+   "name": "Poecillastra compressa",
+   "match_type": "EXACT",
+   "id": 134083,
+   "obis_name": "Poecillastra compressa",
+   "records": 123,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105836,
+   "name": "Alopias vulpinus",
+   "match_type": "EXACT",
+   "id": 105836,
+   "obis_name": "Alopias vulpinus",
+   "records": 73478,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105797,
+   "name": "Carcharhinus plumbeus",
+   "match_type": "EXACT",
+   "id": 105797,
+   "obis_name": "Carcharhinus plumbeus",
+   "records": 25919,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105900,
+   "name": "Centrophorus lusitanicus",
+   "match_type": "EXACT",
+   "id": 105900,
+   "obis_name": "Centrophorus lusitanicus",
+   "records": 244,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105801,
+   "name": "Prionace glauca",
+   "match_type": "EXACT",
+   "id": 105801,
+   "obis_name": "Prionace glauca",
+   "records": 123505,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 179053,
+   "name": "Lamprothamnium papulosum",
+   "match_type": "EXACT",
+   "id": 179053,
+   "obis_name": "Lamprothamnium papulosum",
+   "records": 332,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 715970,
+   "name": "Hippuris tetraphylla",
+   "match_type": "EXACT",
+   "id": 715970,
+   "obis_name": "Hippuris tetraphylla",
+   "records": 136,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 126758,
+   "name": "Anarhichas lupus",
+   "match_type": "EXACT",
+   "id": 126758,
+   "obis_name": "Anarhichas lupus",
+   "records": 54158,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 126461,
+   "name": "Molva molva",
+   "match_type": "EXACT",
+   "id": 126461,
+   "obis_name": "Molva molva",
+   "records": 25516,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 127136,
+   "name": "Glyptocephalus cynoglossus",
+   "match_type": "EXACT",
+   "id": 127136,
+   "obis_name": "Glyptocephalus cynoglossus",
+   "records": 214961,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 127219,
+   "name": "Liparis liparis",
+   "match_type": "EXACT",
+   "id": 127219,
+   "obis_name": "Liparis liparis",
+   "records": 5947,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 126438,
+   "name": "Merlangius merlangus",
+   "match_type": "EXACT",
+   "id": 126438,
+   "obis_name": "Merlangius merlangus",
+   "records": 769468,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 127187,
+   "name": "Salmo trutta",
+   "match_type": "EXACT",
+   "id": 127187,
+   "obis_name": "Salmo trutta",
+   "records": 1103347,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 127214,
+   "name": "Cyclopterus lumpus",
+   "match_type": "EXACT",
+   "id": 127214,
+   "obis_name": "Cyclopterus lumpus",
+   "records": 47815,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 126450,
+   "name": "Enchelyopus cimbrius",
+   "match_type": "EXACT",
+   "id": 126450,
+   "obis_name": "Enchelyopus cimbrius",
+   "records": 68489,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 127123,
+   "name": "Zoarces viviparus",
+   "match_type": "EXACT",
+   "id": 127123,
+   "obis_name": "Zoarces viviparus",
+   "records": 25454,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105865,
+   "name": "Amblyraja radiata",
+   "match_type": "EXACT",
+   "id": 105865,
+   "obis_name": "Amblyraja radiata",
+   "records": 233707,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 127203,
+   "name": "Myoxocephalus scorpius",
+   "match_type": "EXACT",
+   "id": 127203,
+   "obis_name": "Myoxocephalus scorpius",
+   "records": 852897,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 101957,
+   "name": "Haploops tenuis",
+   "match_type": "EXACT",
+   "id": 101957,
+   "obis_name": "Haploops tenuis",
+   "records": 65,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 101958,
+   "name": "Haploops tubicola",
+   "match_type": "EXACT",
+   "id": 101958,
+   "obis_name": "Haploops tubicola",
+   "records": 3284,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 100854,
+   "name": "Stomphia coccinea",
+   "match_type": "EXACT",
+   "id": 100854,
+   "obis_name": "Stomphia coccinea",
+   "records": 2056,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 124043,
+   "name": "Hippasteria phrygiana",
+   "match_type": "EXACT",
+   "id": 124043,
+   "obis_name": "Hippasteria phrygiana",
+   "records": 6559,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 134121,
+   "name": "Cliona celata",
+   "match_type": "EXACT",
+   "id": 134121,
+   "obis_name": "Cliona celata",
+   "records": 17543,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 102096,
+   "name": "Corophium multisetosum",
+   "match_type": "EXACT",
+   "id": 102096,
+   "obis_name": "Corophium multisetosum",
+   "records": 657,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 146733,
+   "name": "Boreotrophon truncatus",
+   "match_type": "EXACT",
+   "id": 146733,
+   "obis_name": "Boreotrophon truncatus",
+   "records": 632,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 139738,
+   "name": "Epitonium turtonis",
+   "match_type": "EXACT",
+   "id": 139738,
+   "obis_name": "Epitonium turtonis",
+   "records": 495,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 107742,
+   "name": "Upogebia stellata",
+   "match_type": "EXACT",
+   "id": 107742,
+   "obis_name": "Upogebia stellata",
+   "records": 819,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 103220,
+   "name": "Talitrus saltator",
+   "match_type": "EXACT",
+   "id": 103220,
+   "obis_name": "Talitrus saltator",
+   "records": 1922,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 140082,
+   "name": "Hanleya hanleyi",
+   "match_type": "EXACT",
+   "id": 140082,
+   "obis_name": "Hanleya hanleyi",
+   "records": 799,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 140467,
+   "name": "Modiolus modiolus",
+   "match_type": "EXACT",
+   "id": 140467,
+   "obis_name": "Modiolus modiolus",
+   "records": 13580,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 103894,
+   "name": "Pelonaia corrugata",
+   "match_type": "EXACT",
+   "id": 103894,
+   "obis_name": "Pelonaia corrugata",
+   "records": 589,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 141774,
+   "name": "Clelandella miliaris",
+   "match_type": "EXACT",
+   "id": 141774,
+   "obis_name": "Clelandella miliaris",
+   "records": 547,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 107518,
+   "name": "Hippolyte varians",
+   "match_type": "EXACT",
+   "id": 107518,
+   "obis_name": "Hippolyte varians",
+   "records": 2317,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 139009,
+   "name": "Parvicardium hauniense",
+   "match_type": "EXACT",
+   "id": 139009,
+   "obis_name": "Parvicardium hauniense",
+   "records": 666,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 107273,
+   "name": "Atelecyclus rotundatus",
+   "match_type": "EXACT",
+   "id": 107273,
+   "obis_name": "Atelecyclus rotundatus",
+   "records": 3798,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 140536,
+   "name": "Euspira pallida",
+   "match_type": "EXACT",
+   "id": 140536,
+   "obis_name": "Euspira pallida",
+   "records": 1334,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 236548,
+   "name": "Deshayesorchestia deshayesii",
+   "match_type": "EXACT",
+   "id": 236548,
+   "obis_name": "Deshayesorchestia deshayesii",
+   "records": 236,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 141580,
+   "name": "Macoma calcarea",
+   "match_type": "EXACT",
+   "id": 141580,
+   "obis_name": "Macoma calcarea",
+   "records": 8997,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 140590,
+   "name": "Nucula nucleus",
+   "match_type": "EXACT",
+   "id": 140590,
+   "obis_name": "Nucula nucleus",
+   "records": 8272,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 141424,
+   "name": "Scrobicularia plana",
+   "match_type": "EXACT",
+   "id": 141424,
+   "obis_name": "Scrobicularia plana",
+   "records": 26343,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 124160,
+   "name": "Solaster endeca",
+   "match_type": "EXACT",
+   "id": 124160,
+   "obis_name": "Solaster endeca",
+   "records": 5104,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 140431,
+   "name": "Mya truncata",
+   "match_type": "EXACT",
+   "id": 140431,
+   "obis_name": "Mya truncata",
+   "records": 12416,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 140521,
+   "name": "Amauropsis islandica",
+   "match_type": "EXACT",
+   "id": 140521,
+   "obis_name": "Amauropsis islandica",
+   "records": 259,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 107277,
+   "name": "Corystes cassivelaunus",
+   "match_type": "EXACT",
+   "id": 107277,
+   "obis_name": "Corystes cassivelaunus",
+   "records": 14449,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 125064,
+   "name": "Amphipholis squamata",
+   "match_type": "EXACT",
+   "id": 125064,
+   "obis_name": "Amphipholis squamata",
+   "records": 34103,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 139486,
+   "name": "Roxania utriculus",
+   "match_type": "EXACT",
+   "id": 139486,
+   "obis_name": "Roxania utriculus",
+   "records": 559,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 1610477,
+   "name": "Belknapchiton alveolus",
+   "match_type": "EXACT",
+   "id": 1610477,
+   "obis_name": "Belknapchiton alveolus",
+   "records": 803,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 140579,
+   "name": "Nuculana pernula",
+   "match_type": "EXACT",
+   "id": 140579,
+   "obis_name": "Nuculana pernula",
+   "records": 1909,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 140440,
+   "name": "Crenella decussata",
+   "match_type": "EXACT",
+   "id": 140440,
+   "obis_name": "Crenella decussata",
+   "records": 2374,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 141251,
+   "name": "Alvania testae",
+   "match_type": "EXACT",
+   "id": 141251,
+   "obis_name": "Alvania testae",
+   "records": 215,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 107726,
+   "name": "Calocaris macandreae",
+   "match_type": "EXACT",
+   "id": 107726,
+   "obis_name": "Calocaris macandreae",
+   "records": 2397,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 107318,
+   "name": "Eurynome aspera",
+   "match_type": "EXACT",
+   "id": 107318,
+   "obis_name": "Eurynome aspera",
+   "records": 1829,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 110542,
+   "name": "Campylaspis costata",
+   "match_type": "EXACT",
+   "id": 110542,
+   "obis_name": "Campylaspis costata",
+   "records": 826,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 110474,
+   "name": "Diastylis cornuta",
+   "match_type": "EXACT",
+   "id": 110474,
+   "obis_name": "Diastylis cornuta",
+   "records": 7237,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 107319,
+   "name": "Eurynome spinosa",
+   "match_type": "EXACT",
+   "id": 107319,
+   "obis_name": "Eurynome spinosa",
+   "records": 632,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 124933,
+   "name": "Ophiura robusta",
+   "match_type": "EXACT",
+   "id": 124933,
+   "obis_name": "Ophiura robusta",
+   "records": 3952,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 131490,
+   "name": "Eupolymnia nesidensis",
+   "match_type": "EXACT",
+   "id": 131490,
+   "obis_name": "Eupolymnia nesidensis",
+   "records": 3063,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 140708,
+   "name": "Palliolum incomparabile",
+   "match_type": "EXACT",
+   "id": 140708,
+   "obis_name": "Palliolum incomparabile",
+   "records": 418,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 140474,
+   "name": "Musculus niger",
+   "match_type": "EXACT",
+   "id": 140474,
+   "obis_name": "Musculus niger",
+   "records": 4381,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 107473,
+   "name": "Pinnotheres pisum",
+   "match_type": "EXACT",
+   "id": 107473,
+   "obis_name": "Pinnotheres pisum",
+   "records": 1520,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137074,
+   "name": "Somateria mollissima",
+   "match_type": "EXACT",
+   "id": 137074,
+   "obis_name": "Somateria mollissima",
+   "records": 396359,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 366591,
+   "name": "Calidris temminckii",
+   "match_type": "EXACT",
+   "id": 366591,
+   "obis_name": "Calidris temminckii",
+   "records": 32072,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 159172,
+   "name": "Aythya marila",
+   "match_type": "EXACT",
+   "id": 159172,
+   "obis_name": "Aythya marila",
+   "records": 51048,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 147431,
+   "name": "Arenaria interpres",
+   "match_type": "EXACT",
+   "id": 147431,
+   "obis_name": "Arenaria interpres",
+   "records": 456247,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137072,
+   "name": "Melanitta fusca",
+   "match_type": "EXACT",
+   "id": 137072,
+   "obis_name": "Melanitta fusca",
+   "records": 86631,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 212603,
+   "name": "Actitis hypoleucos",
+   "match_type": "EXACT",
+   "id": 212603,
+   "obis_name": "Actitis hypoleucos",
+   "records": 458118,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137141,
+   "name": "Larus canus",
+   "match_type": "EXACT",
+   "id": 137141,
+   "obis_name": "Larus canus",
+   "records": 476251,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137146,
+   "name": "Larus marinus",
+   "match_type": "EXACT",
+   "id": 137146,
+   "obis_name": "Larus marinus",
+   "records": 363493,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137071,
+   "name": "Clangula hyemalis",
+   "match_type": "EXACT",
+   "id": 137071,
+   "obis_name": "Clangula hyemalis",
+   "records": 171248,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 137138,
+   "name": "Larus argentatus",
+   "match_type": "EXACT",
+   "id": 137138,
+   "obis_name": "Larus argentatus",
+   "records": 3683336,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 217374,
+   "name": "Anoxypristis cuspidata",
+   "match_type": "EXACT",
+   "id": 217374,
+   "obis_name": "Anoxypristis cuspidata",
+   "records": 491,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 271422,
+   "name": "Pristis clavata",
+   "match_type": "EXACT",
+   "id": 271422,
+   "obis_name": "Pristis clavata",
+   "records": 246,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 217375,
+   "name": "Pristis zijsron",
+   "match_type": "EXACT",
+   "id": 217375,
+   "obis_name": "Pristis zijsron",
+   "records": 257,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105912,
+   "name": "Etmopterus pusillus",
+   "match_type": "EXACT",
+   "id": 105912,
+   "obis_name": "Etmopterus pusillus",
+   "records": 1477,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 1042871,
+   "name": "Mobula alfredi",
+   "match_type": "EXACT",
+   "id": 1042871,
+   "obis_name": "Mobula alfredi",
+   "records": 9739,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 1026118,
+   "name": "Mobula birostris",
+   "match_type": "EXACT",
+   "id": 1026118,
+   "obis_name": "Mobula birostris",
+   "records": 4654,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 158530,
+   "name": "Mobula hypostoma",
+   "match_type": "EXACT",
+   "id": 158530,
+   "obis_name": "Mobula hypostoma",
+   "records": 596,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 217430,
+   "name": "Mobula thurstoni",
+   "match_type": "EXACT",
+   "id": 217430,
+   "obis_name": "Mobula thurstoni",
+   "records": 130,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 217434,
+   "name": "Mobula eregoodootenkee",
+   "match_type": "EXACT",
+   "id": 217434,
+   "obis_name": "Mobula eregoodootenkee",
+   "records": 49,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 271482,
+   "name": "Mobula munkiana",
+   "match_type": "EXACT",
+   "id": 271482,
+   "obis_name": "Mobula munkiana",
+   "records": 270,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105859,
+   "name": "Mobula tarapacana",
+   "match_type": "EXACT",
+   "id": 105859,
+   "obis_name": "Mobula tarapacana",
+   "records": 500,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 217436,
+   "name": "Mobula kuhlii",
+   "match_type": "EXACT",
+   "id": 217436,
+   "obis_name": "Mobula kuhlii",
+   "records": 118,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 105871,
+   "name": "Dipturus nidarosiensis",
+   "match_type": "EXACT",
+   "id": 105871,
+   "obis_name": "Dipturus nidarosiensis",
+   "records": 174,
+   "xcheck": "agrees"
+  },
+  {
+   "aphiaid": 107704,
+   "name": "Palinurus mauritanicus",
+   "match_type": "EXACT",
+   "id": 107704,
+   "obis_name": "Palinurus mauritanicus",
+   "records": 114,
+   "xcheck": "agrees"
+  }
+ ],
+ "col": [
+  {
+   "aphiaid": 137076,
+   "name": "Lutra lutra",
+   "match_type": "exact",
+   "id": "72PQL",
+   "col_name": "Lutra lutra (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137080,
+   "name": "Halichoerus grypus",
+   "match_type": "exact",
+   "id": "3JBV8",
+   "col_name": "Halichoerus grypus (Fabricius, 1791)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137081,
+   "name": "Monachus monachus",
+   "match_type": "exact",
+   "id": "43ZLW",
+   "col_name": "Monachus monachus (Hermann, 1779)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 159021,
+   "name": "Pusa hispida",
+   "match_type": "exact",
+   "id": "4QKSL",
+   "col_name": "Pusa hispida (Schreber, 1775)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137084,
+   "name": "Phoca vitulina",
+   "match_type": "exact",
+   "id": "4GK65",
+   "col_name": "Phoca vitulina Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137117,
+   "name": "Phocoena phocoena",
+   "match_type": "exact",
+   "id": "77C9R",
+   "col_name": "Phocoena phocoena (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137111,
+   "name": "Tursiops truncatus",
+   "match_type": "exact",
+   "id": "59R5F",
+   "col_name": "Tursiops truncatus (Montagu, 1821)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137205,
+   "name": "Caretta caretta",
+   "match_type": "exact",
+   "id": "69BHK",
+   "col_name": "Caretta caretta (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ReptileDB",
+   "xcheck": "no cross-reference",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137206,
+   "name": "Chelonia mydas",
+   "match_type": "exact",
+   "id": "TVGD",
+   "col_name": "Chelonia mydas (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ReptileDB",
+   "xcheck": "no cross-reference",
+   "synonym": false
+  },
+  {
+   "aphiaid": 101172,
+   "name": "Lampetra fluviatilis",
+   "match_type": "exact",
+   "id": "6NVLC",
+   "col_name": "Lampetra fluviatilis (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 101174,
+   "name": "Petromyzon marinus",
+   "match_type": "exact",
+   "id": "6V6DZ",
+   "col_name": "Petromyzon marinus Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 126276,
+   "name": "Acipenser naccarii",
+   "match_type": "exact",
+   "id": "9C6N",
+   "col_name": "Acipenser naccarii Bonaparte, 1836",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 126279,
+   "name": "Acipenser sturio",
+   "match_type": "exact",
+   "id": "9C7Q",
+   "col_name": "Acipenser sturio Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 126413,
+   "name": "Alosa alosa",
+   "match_type": "exact",
+   "id": "C5LK",
+   "col_name": "Alosa alosa (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 126414,
+   "name": "Alosa caspia",
+   "match_type": "exact",
+   "id": "C5LW",
+   "col_name": "Alosa caspia (Eichwald, 1838)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 126415,
+   "name": "Alosa fallax",
+   "match_type": "exact",
+   "id": "C5M6",
+   "col_name": "Alosa fallax (Lacepède, 1803)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 272251,
+   "name": "Alosa immaculata",
+   "match_type": "exact",
+   "id": "C5M9",
+   "col_name": "Alosa immaculata Bennett, 1835",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 272253,
+   "name": "Alosa maeotica",
+   "match_type": "exact",
+   "id": "5TWK7",
+   "col_name": "Alosa maeotica (Grimm, 1901)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 306012,
+   "name": "Salmo macrostigma",
+   "match_type": "exact",
+   "id": "6XCYR",
+   "col_name": "Salmo macrostigma (Duméril, 1858)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 127186,
+   "name": "Salmo salar",
+   "match_type": "exact",
+   "id": "6XCXT",
+   "col_name": "Salmo salar Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 154238,
+   "name": "Coregonus oxyrinchus",
+   "match_type": "exact",
+   "id": "6B3P8",
+   "col_name": "Coregonus oxyrinchus (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 1015724,
+   "name": "Leuciscus aspius",
+   "match_type": "exact",
+   "id": "6Q3Q4",
+   "col_name": "Leuciscus aspius (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 307757,
+   "name": "Alburnus chalcoides",
+   "match_type": "exact",
+   "id": "BGX3",
+   "col_name": "Alburnus chalcoides (Güldenstädt, 1772)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 282185,
+   "name": "Pelecus cultratus",
+   "match_type": "exact",
+   "id": "75YLX",
+   "col_name": "Pelecus cultratus (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 154352,
+   "name": "Misgurnus fossilis",
+   "match_type": "exact",
+   "id": "43NKC",
+   "col_name": "Misgurnus fossilis (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 1605284,
+   "name": "Apricaphanius iberus",
+   "match_type": "exact",
+   "id": "D559C",
+   "col_name": "Apricaphanius iberus (Valenciennes, 1846)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 126428,
+   "name": "Aphanius fasciatus",
+   "match_type": "exact",
+   "id": "FB5F",
+   "col_name": "Aphanius fasciatus (Valenciennes, 1821)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 126901,
+   "name": "Knipowitschia panizzae",
+   "match_type": "exact",
+   "id": "6NLSQ",
+   "col_name": "Knipowitschia panizzae (Verga, 1841)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 1605283,
+   "name": "Ninnigobius canestrinii",
+   "match_type": "exact",
+   "id": "D58SP",
+   "col_name": "Ninnigobius canestrinii (Ninni, 1883)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 127196,
+   "name": "Cottus gobio",
+   "match_type": "exact",
+   "id": "YYGV",
+   "col_name": "Cottus gobio Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 1039848,
+   "name": "Steromphala nivosa",
+   "match_type": "exact",
+   "id": "6ZS8K",
+   "col_name": "Steromphala nivosa (A. Adams, 1853)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 207899,
+   "name": "Pinctada margaritifera",
+   "match_type": "exact",
+   "id": "4HY7T",
+   "col_name": "Pinctada margaritifera (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137127,
+   "name": "Ziphius cavirostris",
+   "match_type": "variant",
+   "id": "5D5PZ",
+   "col_name": "Ziphius cavirostris G. Cuvier, 1823",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137121,
+   "name": "Mesoplodon bidens",
+   "match_type": "exact",
+   "id": "42569",
+   "col_name": "Mesoplodon bidens (Sowerby, 1804)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137122,
+   "name": "Mesoplodon densirostris",
+   "match_type": "variant",
+   "id": "4256C",
+   "col_name": "Mesoplodon densirostris (Blainville, 1817)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137123,
+   "name": "Mesoplodon europaeus",
+   "match_type": "exact",
+   "id": "4256D",
+   "col_name": "Mesoplodon europaeus (Gervais, 1855)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 231407,
+   "name": "Mesoplodon ginkgodens",
+   "match_type": "exact",
+   "id": "4256G",
+   "col_name": "Mesoplodon ginkgodens Nishiwaki & Kamiya, 1958",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137124,
+   "name": "Mesoplodon grayi",
+   "match_type": "exact",
+   "id": "4256H",
+   "col_name": "Mesoplodon grayi von Haast, 1876",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137125,
+   "name": "Mesoplodon hectori",
+   "match_type": "exact",
+   "id": "4256L",
+   "col_name": "Mesoplodon hectori (Gray, 1871)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137126,
+   "name": "Mesoplodon mirus",
+   "match_type": "exact",
+   "id": "4256R",
+   "col_name": "Mesoplodon mirus True, 1913",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 343899,
+   "name": "Hyperoodon ampullatus",
+   "match_type": "exact",
+   "id": "3NR6Z",
+   "col_name": "Hyperoodon ampullatus (Forster, 1770)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137119,
+   "name": "Physeter macrocephalus",
+   "match_type": "exact",
+   "id": "4HH4H",
+   "col_name": "Physeter macrocephalus Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137116,
+   "name": "Monodon monoceros",
+   "match_type": "exact",
+   "id": "446SX",
+   "col_name": "Monodon monoceros Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137115,
+   "name": "Delphinapterus leucas",
+   "match_type": "exact",
+   "id": "34HXS",
+   "col_name": "Delphinapterus leucas (Pallas, 1776)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137113,
+   "name": "Kogia breviceps",
+   "match_type": "variant",
+   "id": "3RBZN",
+   "col_name": "Kogia breviceps (Blainville, 1838)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137110,
+   "name": "Steno bredanensis",
+   "match_type": "exact",
+   "id": "4ZVS4",
+   "col_name": "Steno bredanensis (G. Cuvier in Lesson, 1828)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137105,
+   "name": "Stenella attenuata",
+   "match_type": "exact",
+   "id": "6ZJBD",
+   "col_name": "Stenella attenuata (Gray, 1846)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137106,
+   "name": "Stenella clymene",
+   "match_type": "exact",
+   "id": "6ZJDB",
+   "col_name": "Stenella clymene (Gray, 1850)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137107,
+   "name": "Stenella coeruleoalba",
+   "match_type": "exact",
+   "id": "6ZJDC",
+   "col_name": "Stenella coeruleoalba (Meyen, 1833)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137108,
+   "name": "Stenella frontalis",
+   "match_type": "variant",
+   "id": "6ZJCX",
+   "col_name": "Stenella frontalis (G. Cuvier, 1829)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137109,
+   "name": "Stenella longirostris",
+   "match_type": "exact",
+   "id": "6ZKXY",
+   "col_name": "Stenella longirostris (Gray, 1828)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 383586,
+   "name": "Sousa plumbea",
+   "match_type": "exact",
+   "id": "4YDGH",
+   "col_name": "Sousa plumbea (G. Cuvier, 1829)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137104,
+   "name": "Pseudorca crassidens",
+   "match_type": "exact",
+   "id": "4P9FG",
+   "col_name": "Pseudorca crassidens (Owen, 1846)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137103,
+   "name": "Peponocephala electra",
+   "match_type": "exact",
+   "id": "76PZV",
+   "col_name": "Peponocephala electra (Gray, 1846)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137102,
+   "name": "Orcinus orca",
+   "match_type": "exact",
+   "id": "74SZC",
+   "col_name": "Orcinus orca (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137101,
+   "name": "Lagenorhynchus albirostris",
+   "match_type": "variant",
+   "id": "3RWS7",
+   "col_name": "Lagenorhynchus albirostris (Gray, 1846)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137099,
+   "name": "Lagenodelphis hosei",
+   "match_type": "exact",
+   "id": "3RWMF",
+   "col_name": "Lagenodelphis hosei Fraser, 1956",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137098,
+   "name": "Grampus griseus",
+   "match_type": "exact",
+   "id": "3H7KR",
+   "col_name": "Grampus griseus (G. Cuvier, 1812)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137096,
+   "name": "Globicephala macrorhynchus",
+   "match_type": "exact",
+   "id": "3G9Z4",
+   "col_name": "Globicephala macrorhynchus Gray, 1846",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137097,
+   "name": "Globicephala melas",
+   "match_type": "exact",
+   "id": "3G9Z6",
+   "col_name": "Globicephala melas (Traill, 1809)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137095,
+   "name": "Feresa attenuata",
+   "match_type": "exact",
+   "id": "3DYJD",
+   "col_name": "Feresa attenuata Gray, 1874",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137094,
+   "name": "Delphinus delphis",
+   "match_type": "exact",
+   "id": "34JWM",
+   "col_name": "Delphinus delphis Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137112,
+   "name": "Eschrichtius robustus",
+   "match_type": "exact",
+   "id": "3BH49",
+   "col_name": "Eschrichtius robustus (Lilljeborg, 1861)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137092,
+   "name": "Megaptera novaeangliae",
+   "match_type": "exact",
+   "id": "3YWY2",
+   "col_name": "Megaptera novaeangliae (Borowski, 1781)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137087,
+   "name": "Balaenoptera acutorostrata",
+   "match_type": "exact",
+   "id": "KF8K",
+   "col_name": "Balaenoptera acutorostrata Lacépède, 1804",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137088,
+   "name": "Balaenoptera borealis",
+   "match_type": "exact",
+   "id": "KF8M",
+   "col_name": "Balaenoptera borealis Lesson, 1828",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137089,
+   "name": "Balaenoptera edeni",
+   "match_type": "variant",
+   "id": "KF8Q",
+   "col_name": "Balaenoptera edeni Anderson, 1879",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137090,
+   "name": "Balaenoptera musculus",
+   "match_type": "exact",
+   "id": "KF8T",
+   "col_name": "Balaenoptera musculus (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137091,
+   "name": "Balaenoptera physalus",
+   "match_type": "exact",
+   "id": "KF8W",
+   "col_name": "Balaenoptera physalus (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 159023,
+   "name": "Eubalaena glacialis",
+   "match_type": "exact",
+   "id": "3BNBR",
+   "col_name": "Eubalaena glacialis (Müller, 1776)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137086,
+   "name": "Balaena mysticetus",
+   "match_type": "exact",
+   "id": "KF7Q",
+   "col_name": "Balaena mysticetus Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137208,
+   "name": "Lepidochelys kempii",
+   "match_type": "exact",
+   "id": "3TB2G",
+   "col_name": "Lepidochelys kempii Garman, 1880",
+   "dataset": "COL26.11",
+   "source": "ReptileDB",
+   "xcheck": "no cross-reference",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137207,
+   "name": "Eretmochelys imbricata",
+   "match_type": "exact",
+   "id": "6GHZK",
+   "col_name": "Eretmochelys imbricata (Linnaeus, 1766)",
+   "dataset": "COL26.11",
+   "source": "ReptileDB",
+   "xcheck": "no cross-reference",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137209,
+   "name": "Dermochelys coriacea",
+   "match_type": "exact",
+   "id": "34XB9",
+   "col_name": "Dermochelys coriacea (Vandelli, 1761)",
+   "dataset": "COL26.11",
+   "source": "ReptileDB",
+   "xcheck": "no cross-reference",
+   "synonym": false
+  },
+  {
+   "aphiaid": 140679,
+   "name": "Patella ferruginea",
+   "match_type": "exact",
+   "id": "4DZRV",
+   "col_name": "Patella ferruginea Gmelin, 1791",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 140459,
+   "name": "Lithophaga lithophaga",
+   "match_type": "exact",
+   "id": "3VKV7",
+   "col_name": "Lithophaga lithophaga (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 140780,
+   "name": "Pinna nobilis",
+   "match_type": "exact",
+   "id": "4HYTZ",
+   "col_name": "Pinna nobilis Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 124331,
+   "name": "Centrostephanus longispinus",
+   "match_type": "exact",
+   "id": "SBM2",
+   "col_name": "Centrostephanus longispinus (Philippi, 1845)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Echinoidea",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 159019,
+   "name": "Pagophilus groenlandicus",
+   "match_type": "exact",
+   "id": "75KB3",
+   "col_name": "Pagophilus groenlandicus (Erxleben, 1777)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137079,
+   "name": "Erignathus barbatus",
+   "match_type": "exact",
+   "id": "6H29T",
+   "col_name": "Erignathus barbatus (Erxleben, 1777)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137078,
+   "name": "Cystophora cristata",
+   "match_type": "exact",
+   "id": "33PXN",
+   "col_name": "Cystophora cristata (Erxleben, 1777)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 126275,
+   "name": "Acipenser gueldenstaedtii",
+   "match_type": "exact",
+   "id": "9C5J",
+   "col_name": "Acipenser gueldenstaedtii Brandt & Ratzeburg, 1833",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 126277,
+   "name": "Acipenser nudiventris",
+   "match_type": "exact",
+   "id": "64KGK",
+   "col_name": "Acipenser nudiventris Lovetsky, 1828",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 151802,
+   "name": "Acipenser oxyrinchus",
+   "match_type": "exact",
+   "id": "9C6W",
+   "col_name": "Acipenser oxyrinchus Mitchill, 1815",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 238344,
+   "name": "Acipenser persicus",
+   "match_type": "exact",
+   "id": "9C6Y",
+   "col_name": "Acipenser persicus Borodin, 1897",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 233941,
+   "name": "Acipenser ruthenus",
+   "match_type": "exact",
+   "id": "64KGJ",
+   "col_name": "Acipenser ruthenus Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 126278,
+   "name": "Acipenser stellatus",
+   "match_type": "exact",
+   "id": "9C7L",
+   "col_name": "Acipenser stellatus Pallas, 1771",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 154375,
+   "name": "Thymallus thymallus",
+   "match_type": "exact",
+   "id": "56Q8K",
+   "col_name": "Thymallus thymallus (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 127178,
+   "name": "Coregonus albula",
+   "match_type": "exact",
+   "id": "YD7R",
+   "col_name": "Coregonus albula (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 127179,
+   "name": "Coregonus autumnalis",
+   "match_type": "exact",
+   "id": "YD8D",
+   "col_name": "Coregonus autumnalis (Pallas, 1776)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 127180,
+   "name": "Coregonus lavaretus",
+   "match_type": "exact",
+   "id": "6B298",
+   "col_name": "Coregonus lavaretus (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 712453,
+   "name": "Coregonus maraena",
+   "match_type": "exact",
+   "id": "6B28S",
+   "col_name": "Coregonus maraena (Bloch, 1779)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 127181,
+   "name": "Coregonus sardinella",
+   "match_type": "exact",
+   "id": "YDBM",
+   "col_name": "Coregonus sardinella Valenciennes, 1848",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 275346,
+   "name": "Rutilus frisii",
+   "match_type": "exact",
+   "id": "4TTH5",
+   "col_name": "Rutilus frisii (von Nordmann, 1840)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 125416,
+   "name": "Corallium rubrum",
+   "match_type": "exact",
+   "id": "5ZZLR",
+   "col_name": "Corallium rubrum (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Octocorallia",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 107708,
+   "name": "Scyllarides latus",
+   "match_type": "exact",
+   "id": "854SN",
+   "col_name": "Scyllarides latus (Latreille, 1803)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 1871796,
+   "name": "Boreolithothamnion corallioides",
+   "match_type": "higherrank",
+   "id": "",
+   "col_name": "",
+   "dataset": "",
+   "source": "",
+   "xcheck": "no COL id",
+   "synonym": false
+  },
+  {
+   "aphiaid": 145199,
+   "name": "Phymatolithon calcareum",
+   "match_type": "variant",
+   "id": "RZ7SJ",
+   "col_name": "Phymatolithon calcareum (Pallas) W.H.Adey & D.L.McKibbin, 1970",
+   "dataset": "COL26.11 XR",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137188,
+   "name": "Gavia stellata",
+   "match_type": "exact",
+   "id": "3FFP8",
+   "col_name": "Gavia stellata (Pontoppidan, 1763)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137186,
+   "name": "Gavia arctica",
+   "match_type": "exact",
+   "id": "3FFP5",
+   "col_name": "Gavia arctica (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137187,
+   "name": "Gavia immer",
+   "match_type": "exact",
+   "id": "3FFP6",
+   "col_name": "Gavia immer (Brünnich, 1764)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137181,
+   "name": "Podiceps auritus",
+   "match_type": "exact",
+   "id": "4KPNN",
+   "col_name": "Podiceps auritus (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137198,
+   "name": "Pterodroma madeira",
+   "match_type": "exact",
+   "id": "6WKJS",
+   "col_name": "Pterodroma madeira Mathews, 1934",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137197,
+   "name": "Pterodroma feae",
+   "match_type": "variant",
+   "id": "4PWKJ",
+   "col_name": "Pterodroma feae (Salvadori, 1900)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137193,
+   "name": "Bulweria bulwerii",
+   "match_type": "exact",
+   "id": "5X484",
+   "col_name": "Bulweria bulwerii (Jardine & Selby, 1828)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137194,
+   "name": "Calonectris diomedea",
+   "match_type": "exact",
+   "id": "PYXH",
+   "col_name": "Calonectris diomedea (Scopoli, 1769)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 445503,
+   "name": "Puffinus mauretanicus",
+   "match_type": "exact",
+   "id": "4QFXW",
+   "col_name": "Puffinus mauretanicus Lowe, 1921",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137204,
+   "name": "Puffinus yelkouan",
+   "match_type": "exact",
+   "id": "4QFY7",
+   "col_name": "Puffinus yelkouan (Acerbi, 1827)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137200,
+   "name": "Puffinus assimilis",
+   "match_type": "exact",
+   "id": "4QFXC",
+   "col_name": "Puffinus assimilis Gould, 1838",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 212700,
+   "name": "Pelagodroma marina",
+   "match_type": "exact",
+   "id": "6TY38",
+   "col_name": "Pelagodroma marina (Latham, 1790)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137189,
+   "name": "Hydrobates pelagicus",
+   "match_type": "exact",
+   "id": "3N5B2",
+   "col_name": "Hydrobates pelagicus (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137192,
+   "name": "Oceanodroma leucorhoa",
+   "match_type": "exact",
+   "id": "D5KF8",
+   "col_name": "Hydrobates leucorhous (Vieillot, 1818)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "MISMATCH",
+   "synonym": true
+  },
+  {
+   "aphiaid": 1806345,
+   "name": "Hydrobates castro",
+   "match_type": "exact",
+   "id": "DD8SR",
+   "col_name": "Hydrobates castro (Harcourt, 1851)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "no WoRMS tsn id",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137176,
+   "name": "Pelecanus onocrotalus",
+   "match_type": "exact",
+   "id": "75YWG",
+   "col_name": "Pelecanus onocrotalus Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137175,
+   "name": "Pelecanus crispus",
+   "match_type": "exact",
+   "id": "75Z8F",
+   "col_name": "Pelecanus crispus Bruch, 1832",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 1704278,
+   "name": "Gulosus aristotelis",
+   "match_type": "exact",
+   "id": "D5JSP",
+   "col_name": "Gulosus aristotelis (Linnaeus, 1761)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "no WoRMS tsn id",
+   "synonym": false
+  },
+  {
+   "aphiaid": 343953,
+   "name": "Phalacrocorax pygmaeus",
+   "match_type": "exact",
+   "id": "D5K8J",
+   "col_name": "Microcarbo pygmaeus (Pallas, 1773)",
+   "dataset": "COL26.11 XR",
+   "source": "ITIS",
+   "xcheck": "MISMATCH",
+   "synonym": true
+  },
+  {
+   "aphiaid": 159115,
+   "name": "Egretta garzetta",
+   "match_type": "exact",
+   "id": "6DYRB",
+   "col_name": "Egretta garzetta (Linnaeus, 1766)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 158977,
+   "name": "Plegadis falcinellus",
+   "match_type": "exact",
+   "id": "4K62L",
+   "col_name": "Plegadis falcinellus (Linnaeus, 1766)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 416678,
+   "name": "Platalea leucorodia",
+   "match_type": "exact",
+   "id": "4JMRD",
+   "col_name": "Platalea leucorodia Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 212708,
+   "name": "Phoenicopterus ruber",
+   "match_type": "exact",
+   "id": "4GKQ6",
+   "col_name": "Phoenicopterus ruber Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 416684,
+   "name": "Anser erythropus",
+   "match_type": "exact",
+   "id": "66Y94",
+   "col_name": "Anser erythropus (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 416687,
+   "name": "Branta ruficollis",
+   "match_type": "exact",
+   "id": "N74F",
+   "col_name": "Branta ruficollis (Pallas, 1769)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 416689,
+   "name": "Tadorna ferruginea",
+   "match_type": "exact",
+   "id": "54GHT",
+   "col_name": "Tadorna ferruginea (Pallas, 1764)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 416686,
+   "name": "Aythya nyroca",
+   "match_type": "exact",
+   "id": "K56Y",
+   "col_name": "Aythya nyroca (Güldenstädt, 1770)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 232041,
+   "name": "Polysticta stelleri",
+   "match_type": "exact",
+   "id": "4LNG5",
+   "col_name": "Polysticta stelleri (Pallas, 1769)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 159377,
+   "name": "Pandion haliaetus",
+   "match_type": "exact",
+   "id": "4CBTY",
+   "col_name": "Pandion haliaetus (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 232053,
+   "name": "Haliaeetus albicilla",
+   "match_type": "exact",
+   "id": "3JBJV",
+   "col_name": "Haliaeetus albicilla (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 416693,
+   "name": "Porzana porzana",
+   "match_type": "exact",
+   "id": "4M2R8",
+   "col_name": "Porzana porzana (Linnaeus, 1766)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 212609,
+   "name": "Himantopus himantopus",
+   "match_type": "exact",
+   "id": "3LXZ5",
+   "col_name": "Himantopus himantopus (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 212721,
+   "name": "Recurvirostra avosetta",
+   "match_type": "exact",
+   "id": "4RP59",
+   "col_name": "Recurvirostra avosetta Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 416696,
+   "name": "Burhinus oedicnemus",
+   "match_type": "exact",
+   "id": "NXG9",
+   "col_name": "Burhinus oedicnemus (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 416697,
+   "name": "Cursorius cursor",
+   "match_type": "exact",
+   "id": "32KMT",
+   "col_name": "Cursorius cursor (Latham, 1787)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 212723,
+   "name": "Glareola pratincola",
+   "match_type": "exact",
+   "id": "3G5XG",
+   "col_name": "Glareola pratincola (Linnaeus, 1766)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 212611,
+   "name": "Charadrius alexandrinus",
+   "match_type": "exact",
+   "id": "TMWL",
+   "col_name": "Charadrius alexandrinus Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 232043,
+   "name": "Charadrius morinellus",
+   "match_type": "exact",
+   "id": "TMX9",
+   "col_name": "Charadrius morinellus Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 159135,
+   "name": "Pluvialis apricaria",
+   "match_type": "exact",
+   "id": "4KKPV",
+   "col_name": "Pluvialis apricaria (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 159047,
+   "name": "Calidris alpina",
+   "match_type": "exact",
+   "id": "PK42",
+   "col_name": "Calidris alpina (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 159046,
+   "name": "Philomachus pugnax",
+   "match_type": "exact",
+   "id": "9HCHQ",
+   "col_name": "Calidris pugnax (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "MISMATCH",
+   "synonym": true
+  },
+  {
+   "aphiaid": 416701,
+   "name": "Gallinago media",
+   "match_type": "exact",
+   "id": "6K9FQ",
+   "col_name": "Gallinago media (Latham, 1787)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 159034,
+   "name": "Limosa lapponica",
+   "match_type": "exact",
+   "id": "6QFD3",
+   "col_name": "Limosa lapponica (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 366864,
+   "name": "Numenius tenuirostris",
+   "match_type": "exact",
+   "id": "483T8",
+   "col_name": "Numenius tenuirostris Vieillot, 1817",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 212602,
+   "name": "Xenus cinereus",
+   "match_type": "exact",
+   "id": "5CBY8",
+   "col_name": "Xenus cinereus (Güldenstädt, 1775)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137169,
+   "name": "Phalaropus lobatus",
+   "match_type": "exact",
+   "id": "4FRHS",
+   "col_name": "Phalaropus lobatus (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 1584284,
+   "name": "Ichthyaetus melanocephalus",
+   "match_type": "exact",
+   "id": "6N5PG",
+   "col_name": "Ichthyaetus melanocephalus (Temminck, 1820)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 1488274,
+   "name": "Chroicocephalus genei",
+   "match_type": "variant",
+   "id": "5YGFP",
+   "col_name": "Chroicocephalus genei (Brème, 1839)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "no WoRMS tsn id",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137139,
+   "name": "Larus audouinii",
+   "match_type": "exact",
+   "id": "6N5PM",
+   "col_name": "Ichthyaetus audouinii (Payraudeau, 1826)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "MISMATCH",
+   "synonym": true
+  },
+  {
+   "aphiaid": 567449,
+   "name": "Hydrocoloeus minutus",
+   "match_type": "exact",
+   "id": "6MJWG",
+   "col_name": "Hydrocoloeus minutus (Pallas, 1776)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 148798,
+   "name": "Gelochelidon nilotica",
+   "match_type": "variant",
+   "id": "3FJY7",
+   "col_name": "Gelochelidon nilotica (J. F. Gmelin, 1789)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 567825,
+   "name": "Hydroprogne caspia",
+   "match_type": "exact",
+   "id": "3N8ZF",
+   "col_name": "Hydroprogne caspia (Pallas, 1770)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 413044,
+   "name": "Thalasseus sandvicensis",
+   "match_type": "exact",
+   "id": "7C5FT",
+   "col_name": "Thalasseus sandvicensis (Latham, 1787)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137160,
+   "name": "Sterna dougallii",
+   "match_type": "exact",
+   "id": "6ZSB2",
+   "col_name": "Sterna dougallii Montagu, 1813",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137162,
+   "name": "Sterna hirundo",
+   "match_type": "exact",
+   "id": "6ZSCT",
+   "col_name": "Sterna hirundo Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137165,
+   "name": "Sterna paradisaea",
+   "match_type": "exact",
+   "id": "6ZSDC",
+   "col_name": "Sterna paradisaea Pontoppidan, 1763",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 567480,
+   "name": "Sternula albifrons",
+   "match_type": "exact",
+   "id": "52G25",
+   "col_name": "Sternula albifrons (Pallas, 1764)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137135,
+   "name": "Chlidonias hybrida",
+   "match_type": "exact",
+   "id": "5XX6Q",
+   "col_name": "Chlidonias hybrida (Pallas, 1811)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "no WoRMS tsn id",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137137,
+   "name": "Chlidonias niger",
+   "match_type": "exact",
+   "id": "5Y972",
+   "col_name": "Chlidonias niger (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137133,
+   "name": "Uria aalge",
+   "match_type": "exact",
+   "id": "7DS6Y",
+   "col_name": "Uria aalge (Pontoppidan, 1763)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 138802,
+   "name": "Arctica islandica",
+   "match_type": "exact",
+   "id": "5VRMB",
+   "col_name": "Arctica islandica (Linnaeus, 1767)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 106224,
+   "name": "Megabalanus azoricus",
+   "match_type": "exact",
+   "id": "QJMBB",
+   "col_name": "Megabalanus azoricus (Pilsbry, 1916)",
+   "dataset": "COL26.11 XR",
+   "source": "WoRMS",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 140403,
+   "name": "Nucella lapillus",
+   "match_type": "exact",
+   "id": "482KT",
+   "col_name": "Nucella lapillus (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 140658,
+   "name": "Ostrea edulis",
+   "match_type": "exact",
+   "id": "75CW4",
+   "col_name": "Ostrea edulis Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 456570,
+   "name": "Patella aspera",
+   "match_type": "exact",
+   "id": "75SHQ",
+   "col_name": "Patella aspera Röding, 1798",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137142,
+   "name": "Larus fuscus",
+   "match_type": "exact",
+   "id": "3SBQ9",
+   "col_name": "Larus fuscus Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137154,
+   "name": "Pagophila eburnea",
+   "match_type": "exact",
+   "id": "4BZM9",
+   "col_name": "Pagophila eburnea (Phipps, 1774)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 514084,
+   "name": "Puffinus baroli",
+   "match_type": "exact",
+   "id": "4QFXG",
+   "col_name": "Puffinus baroli (Bonaparte, 1857)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137156,
+   "name": "Rissa tridactyla",
+   "match_type": "exact",
+   "id": "4T594",
+   "col_name": "Rissa tridactyla (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137134,
+   "name": "Uria lomvia",
+   "match_type": "exact",
+   "id": "7DS6X",
+   "col_name": "Uria lomvia (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 126281,
+   "name": "Anguilla anguilla",
+   "match_type": "exact",
+   "id": "DZZN",
+   "col_name": "Anguilla anguilla (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105907,
+   "name": "Centroscymnus coelolepis",
+   "match_type": "exact",
+   "id": "SBFL",
+   "col_name": "Centroscymnus coelolepis Barbosa du Bocage & de Brito Capello, 1864",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105899,
+   "name": "Centrophorus granulosus",
+   "match_type": "exact",
+   "id": "69HMP",
+   "col_name": "Centrophorus granulosus (Bloch & Schneider, 1801)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105901,
+   "name": "Centrophorus squamosus",
+   "match_type": "exact",
+   "id": "5XHNL",
+   "col_name": "Centrophorus squamosus (Bonnaterre, 1788)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105837,
+   "name": "Cetorhinus maximus",
+   "match_type": "exact",
+   "id": "T72Q",
+   "col_name": "Cetorhinus maximus (Gunnerus, 1765)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105869,
+   "name": "Dipturus batis",
+   "match_type": "exact",
+   "id": "36R33",
+   "col_name": "Dipturus batis (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105887,
+   "name": "Raja montagui",
+   "match_type": "exact",
+   "id": "78RLW",
+   "col_name": "Raja montagui Fowler, 1910",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 126436,
+   "name": "Gadus morhua",
+   "match_type": "exact",
+   "id": "6K72F",
+   "col_name": "Gadus morhua Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 154776,
+   "name": "Hippocampus guttulatus",
+   "match_type": "exact",
+   "id": "3LZLR",
+   "col_name": "Hippocampus guttulatus Cuvier, 1829",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 127380,
+   "name": "Hippocampus hippocampus",
+   "match_type": "exact",
+   "id": "3LZLW",
+   "col_name": "Hippocampus hippocampus (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 126402,
+   "name": "Hoplostethus atlanticus",
+   "match_type": "exact",
+   "id": "3MN73",
+   "col_name": "Hoplostethus atlanticus Collett, 1889",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105841,
+   "name": "Lamna nasus",
+   "match_type": "exact",
+   "id": "3S2F7",
+   "col_name": "Lamna nasus (Bonnaterre, 1788)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105883,
+   "name": "Raja clavata",
+   "match_type": "exact",
+   "id": "793MV",
+   "col_name": "Raja clavata Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105896,
+   "name": "Rostroraja alba",
+   "match_type": "exact",
+   "id": "4TFRS",
+   "col_name": "Rostroraja alba (Lacepède, 1803)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105923,
+   "name": "Squalus acanthias",
+   "match_type": "exact",
+   "id": "6ZDWC",
+   "col_name": "Squalus acanthias Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105928,
+   "name": "Squatina squatina",
+   "match_type": "exact",
+   "id": "6ZFGH",
+   "col_name": "Squatina squatina (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 127029,
+   "name": "Thunnus thynnus",
+   "match_type": "exact",
+   "id": "56P7Q",
+   "col_name": "Thunnus thynnus (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 145793,
+   "name": "Cymodocea nodosa",
+   "match_type": "variant",
+   "id": "337QF",
+   "col_name": "Cymodocea nodosa (Ucria) Asch.",
+   "dataset": "COL26.11",
+   "source": "WCVP",
+   "xcheck": "no cross-reference",
+   "synonym": false
+  },
+  {
+   "aphiaid": 145794,
+   "name": "Posidonia oceanica",
+   "match_type": "variant",
+   "id": "4M2T9",
+   "col_name": "Posidonia oceanica (L.) Delile",
+   "dataset": "COL26.11",
+   "source": "WCVP",
+   "xcheck": "no cross-reference",
+   "synonym": false
+  },
+  {
+   "aphiaid": 495077,
+   "name": "Zostera marina",
+   "match_type": "variant",
+   "id": "5D8HT",
+   "col_name": "Zostera marina L.",
+   "dataset": "COL26.11",
+   "source": "WCVP",
+   "xcheck": "no cross-reference",
+   "synonym": false
+  },
+  {
+   "aphiaid": 145796,
+   "name": "Zostera noltei",
+   "match_type": "variant",
+   "id": "5D8J5",
+   "col_name": "Zostera noltii Hornem.",
+   "dataset": "COL26.11",
+   "source": "WCVP",
+   "xcheck": "no cross-reference",
+   "synonym": false
+  },
+  {
+   "aphiaid": 144471,
+   "name": "Caulerpa prolifera",
+   "match_type": "variant",
+   "id": "M9ZRK",
+   "col_name": "Caulerpa prolifera (P. Forsskal) Lamouroux",
+   "dataset": "COL26.11 XR",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 145515,
+   "name": "Cystoseira crinitophylla",
+   "match_type": "higherrank",
+   "id": "",
+   "col_name": "",
+   "dataset": "",
+   "source": "",
+   "xcheck": "no COL id",
+   "synonym": false
+  },
+  {
+   "aphiaid": 145518,
+   "name": "Cystoseira foeniculacea",
+   "match_type": "exact",
+   "id": "NDKZZ",
+   "col_name": "Cystoseira foeniculacea (Linnaeus) Greville, 1830",
+   "dataset": "COL26.11 XR",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 145520,
+   "name": "Cystoseira humilis",
+   "match_type": "exact",
+   "id": "NDL5K",
+   "col_name": "Cystoseira humilis Schousboe ex Kützing, 1860",
+   "dataset": "COL26.11 XR",
+   "source": "UKSI",
+   "xcheck": "no cross-reference",
+   "synonym": false
+  },
+  {
+   "aphiaid": 145527,
+   "name": "Cystoseira pelagosae",
+   "match_type": "higherrank",
+   "id": "",
+   "col_name": "",
+   "dataset": "",
+   "source": "",
+   "xcheck": "no COL id",
+   "synonym": false
+  },
+  {
+   "aphiaid": 145529,
+   "name": "Cystoseira platyclada",
+   "match_type": "exact",
+   "id": "NDLHX",
+   "col_name": "Cystoseira platyclada Sauvageau, 1912",
+   "dataset": "COL26.11 XR",
+   "source": "UKSI",
+   "xcheck": "no cross-reference",
+   "synonym": false
+  },
+  {
+   "aphiaid": 145531,
+   "name": "Cystoseira schiffneri",
+   "match_type": "variant",
+   "id": "NDLM5",
+   "col_name": "Cystoseira schiffneri",
+   "dataset": "COL26.11 XR",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 145549,
+   "name": "Fucus virsoides",
+   "match_type": "variant",
+   "id": "PGP4B",
+   "col_name": "Fucus virsoides J. Agardh",
+   "dataset": "COL26.11 XR",
+   "source": "Artsnavnebasen",
+   "xcheck": "no cross-reference",
+   "synonym": false
+  },
+  {
+   "aphiaid": 145729,
+   "name": "Laminaria rodriguezii",
+   "match_type": "higherrank",
+   "id": "",
+   "col_name": "",
+   "dataset": "",
+   "source": "",
+   "xcheck": "no COL id",
+   "synonym": false
+  },
+  {
+   "aphiaid": 145552,
+   "name": "Sargassum acinarium",
+   "match_type": "variant",
+   "id": "SQPHP",
+   "col_name": "Sargassum acinarium (Linnaeus) C. Agardh",
+   "dataset": "COL26.11 XR",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 145556,
+   "name": "Sargassum flavifolium",
+   "match_type": "exact",
+   "id": "SQQDP",
+   "col_name": "Sargassum flavifolium Kützing, 1849",
+   "dataset": "COL26.11 XR",
+   "source": "UKSI",
+   "xcheck": "no cross-reference",
+   "synonym": false
+  },
+  {
+   "aphiaid": 494809,
+   "name": "Sargassum hornschuchii",
+   "match_type": "variant",
+   "id": "VKNZP",
+   "col_name": "Sargassum hornschuchii C. Agardh",
+   "dataset": "COL26.11 XR",
+   "source": "Artsnavnebasen",
+   "xcheck": "no cross-reference",
+   "synonym": false
+  },
+  {
+   "aphiaid": 145564,
+   "name": "Sargassum trichocarpum",
+   "match_type": "variant",
+   "id": "SQS3X",
+   "col_name": "Sargassum trichocarpum J. Agardh",
+   "dataset": "COL26.11 XR",
+   "source": "Artsnavnebasen",
+   "xcheck": "no cross-reference",
+   "synonym": false
+  },
+  {
+   "aphiaid": 145656,
+   "name": "Gymnogongrus crenulatus",
+   "match_type": "exact",
+   "id": "P2RMW",
+   "col_name": "Gymnogongrus crenulatus (Turner) J.Agardh, 1851",
+   "dataset": "COL26.11 XR",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 1871814,
+   "name": "Felicinia spathulata",
+   "match_type": "higherrank",
+   "id": "",
+   "col_name": "",
+   "dataset": "",
+   "source": "",
+   "xcheck": "no COL id",
+   "synonym": false
+  },
+  {
+   "aphiaid": 145140,
+   "name": "Lithophyllum byssoides",
+   "match_type": "variant",
+   "id": "VK93S",
+   "col_name": "Lithophyllum byssoides (Lamarck) Foslie",
+   "dataset": "COL26.11 XR",
+   "source": "Artsnavnebasen",
+   "xcheck": "no cross-reference",
+   "synonym": false
+  },
+  {
+   "aphiaid": 1535048,
+   "name": "Ptilophora dentata",
+   "match_type": "higherrank",
+   "id": "",
+   "col_name": "",
+   "dataset": "",
+   "source": "",
+   "xcheck": "no COL id",
+   "synonym": false
+  },
+  {
+   "aphiaid": 145234,
+   "name": "Schimmelmannia schousboei",
+   "match_type": "variant",
+   "id": "SXBQN",
+   "col_name": "Schimmelmannia schousboei (Agardh) Agardh",
+   "dataset": "COL26.11 XR",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 145909,
+   "name": "Sphaerococcus rhizophylloides",
+   "match_type": "higherrank",
+   "id": "",
+   "col_name": "",
+   "dataset": "",
+   "source": "",
+   "xcheck": "no COL id",
+   "synonym": false
+  },
+  {
+   "aphiaid": 239047,
+   "name": "Tenarea tortuosa",
+   "match_type": "variant",
+   "id": "PVP5Q",
+   "col_name": "Lithophyllum tortuosum (Esper) Foslie, 1900",
+   "dataset": "COL26.11 XR",
+   "source": "UKSI",
+   "xcheck": "no cross-reference",
+   "synonym": true
+  },
+  {
+   "aphiaid": 1359379,
+   "name": "Lithophyllum woelkerlingii",
+   "match_type": "higherrank",
+   "id": "",
+   "col_name": "",
+   "dataset": "",
+   "source": "",
+   "xcheck": "no COL id",
+   "synonym": false
+  },
+  {
+   "aphiaid": 376538,
+   "name": "Titanoderma trochanter",
+   "match_type": "higherrank",
+   "id": "",
+   "col_name": "",
+   "dataset": "",
+   "source": "",
+   "xcheck": "no COL id",
+   "synonym": false
+  },
+  {
+   "aphiaid": 131975,
+   "name": "Aplysina",
+   "match_type": "exact",
+   "id": "84LH6",
+   "col_name": "Aplysina Nardo, 1834",
+   "dataset": "COL26.11",
+   "source": "WoRMS Porifera",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 863529,
+   "name": "Lycopodina hypogea",
+   "match_type": "exact",
+   "id": "3WLTQ",
+   "col_name": "Lycopodina hypogea (Vacelet & Boury-Esnault, 1996)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Porifera",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 132470,
+   "name": "Axinella cannabina",
+   "match_type": "exact",
+   "id": "5VYXR",
+   "col_name": "Axinella cannabina (Esper, 1794)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Porifera",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 132487,
+   "name": "Axinella polypoides",
+   "match_type": "exact",
+   "id": "K3VQ",
+   "col_name": "Axinella polypoides Schmidt, 1862",
+   "dataset": "COL26.11",
+   "source": "WoRMS Porifera",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 134025,
+   "name": "Geodia cydonium",
+   "match_type": "exact",
+   "id": "3FP9Y",
+   "col_name": "Geodia cydonium (Linnaeus, 1767)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Porifera",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 164644,
+   "name": "Petrobiona massiliana",
+   "match_type": "exact",
+   "id": "4FDVW",
+   "col_name": "Petrobiona massiliana Vacelet & Lévi, 1958",
+   "dataset": "COL26.11",
+   "source": "WoRMS Porifera",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 132371,
+   "name": "Sarcotragus foetidus",
+   "match_type": "exact",
+   "id": "79N9F",
+   "col_name": "Sarcotragus foetidus Schmidt, 1862",
+   "dataset": "COL26.11",
+   "source": "WoRMS Porifera",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 165085,
+   "name": "Sarcotragus pipetta",
+   "match_type": "exact",
+   "id": "6XMXJ",
+   "col_name": "Sarcotragus pipetta (Schmidt, 1868)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Porifera",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 132077,
+   "name": "Tethya",
+   "match_type": "exact",
+   "id": "84V5X",
+   "col_name": "Tethya Lamarck, 1815",
+   "dataset": "COL26.11",
+   "source": "WoRMS Porifera",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 289447,
+   "name": "Antipathella subpinnata",
+   "match_type": "exact",
+   "id": "F28C",
+   "col_name": "Antipathella subpinnata (Ellis & Solander, 1786)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Antipatharia",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 103309,
+   "name": "Antipathes dichotoma",
+   "match_type": "exact",
+   "id": "F29B",
+   "col_name": "Antipathes dichotoma Pallas, 1766",
+   "dataset": "COL26.11",
+   "source": "WoRMS Antipatharia",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 103311,
+   "name": "Antipathes fragilis",
+   "match_type": "exact",
+   "id": "F29N",
+   "col_name": "Antipathes fragilis Gravier, 1918",
+   "dataset": "COL26.11",
+   "source": "WoRMS Antipatharia",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 135178,
+   "name": "Astroides calycularis",
+   "match_type": "exact",
+   "id": "J4C6",
+   "col_name": "Astroides calycularis (Pallas, 1766)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Scleractinia",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 125405,
+   "name": "Callogorgia verticillata",
+   "match_type": "exact",
+   "id": "PVC4",
+   "col_name": "Callogorgia verticillata (Pallas, 1766)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Octocorallia",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 135146,
+   "name": "Cladocora caespitosa",
+   "match_type": "exact",
+   "id": "VNZC",
+   "col_name": "Cladocora caespitosa (Linnaeus, 1767)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Scleractinia",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 135147,
+   "name": "Cladocora debilis",
+   "match_type": "exact",
+   "id": "VNZF",
+   "col_name": "Cladocora debilis Milne Edwards & Haime, 1849",
+   "dataset": "COL26.11",
+   "source": "WoRMS Scleractinia",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 135185,
+   "name": "Dendrophyllia cornigera",
+   "match_type": "exact",
+   "id": "34RXW",
+   "col_name": "Dendrophyllia cornigera (Lamarck, 1816)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Scleractinia",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 135187,
+   "name": "Dendrophyllia ramea",
+   "match_type": "exact",
+   "id": "34RZ9",
+   "col_name": "Dendrophyllia ramea (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Scleractinia",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 135159,
+   "name": "Desmophyllum dianthus",
+   "match_type": "exact",
+   "id": "353YR",
+   "col_name": "Desmophyllum dianthus (Esper, 1794)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Scleractinia",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 125358,
+   "name": "Ellisella paraplexauroides",
+   "match_type": "exact",
+   "id": "39BQM",
+   "col_name": "Ellisella paraplexauroides Stiasny, 1936",
+   "dataset": "COL26.11",
+   "source": "WoRMS Octocorallia",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 117957,
+   "name": "Errina aspera",
+   "match_type": "exact",
+   "id": "3B9KK",
+   "col_name": "Errina aspera (Linnaeus, 1767)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Hydrozoa",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 125373,
+   "name": "Isidella elongata",
+   "match_type": "exact",
+   "id": "3Q759",
+   "col_name": "Isidella elongata (Esper, 1788)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Octocorallia",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 103326,
+   "name": "Leiopathes glaberrima",
+   "match_type": "exact",
+   "id": "3SYZQ",
+   "col_name": "Leiopathes glaberrima (Esper, 1792)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Antipatharia",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 1245747,
+   "name": "Desmophyllum pertusum",
+   "match_type": "exact",
+   "id": "353Z3",
+   "col_name": "Desmophyllum pertusum (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Scleractinia",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 135209,
+   "name": "Madrepora oculata",
+   "match_type": "exact",
+   "id": "3XF9L",
+   "col_name": "Madrepora oculata Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "WoRMS Scleractinia",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 103328,
+   "name": "Parantipathes larix",
+   "match_type": "exact",
+   "id": "4D6T2",
+   "col_name": "Parantipathes larix (Esper, 1788)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Antipatharia",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 383014,
+   "name": "Savalia savaglia",
+   "match_type": "exact",
+   "id": "79RH3",
+   "col_name": "Savalia savaglia (Bertoloni, 1819)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Zoantharia",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 111723,
+   "name": "Hornera lichenoides",
+   "match_type": "exact",
+   "id": "3MPWR",
+   "col_name": "Hornera lichenoides (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Bryozoa",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 141101,
+   "name": "Charonia lampas",
+   "match_type": "exact",
+   "id": "TPFQ",
+   "col_name": "Charonia lampas (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 181006,
+   "name": "Charonia variegata",
+   "match_type": "exact",
+   "id": "TPFX",
+   "col_name": "Charonia variegata (Lamarck, 1816)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 195911,
+   "name": "Dendropoma cristatum",
+   "match_type": "exact",
+   "id": "KZZGS",
+   "col_name": "Dendropoma cristatum (Biondi-Giunti, 1859)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 1075013,
+   "name": "Naria spurca",
+   "match_type": "exact",
+   "id": "6S6BV",
+   "col_name": "Naria spurca (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 139499,
+   "name": "Luria lurida",
+   "match_type": "exact",
+   "id": "6QPPC",
+   "col_name": "Luria lurida (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 1060402,
+   "name": "Episcomitra zonata",
+   "match_type": "exact",
+   "id": "6G7YV",
+   "col_name": "Episcomitra zonata (Marryat, 1819)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 456662,
+   "name": "Cymbula safiana",
+   "match_type": "exact",
+   "id": "336Z3",
+   "col_name": "Cymbula safiana (Lamarck, 1819)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 140770,
+   "name": "Pholas dactylus",
+   "match_type": "exact",
+   "id": "4GKW9",
+   "col_name": "Pholas dactylus Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 140781,
+   "name": "Pinna rudis",
+   "match_type": "exact",
+   "id": "77LKK",
+   "col_name": "Pinna rudis Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 141115,
+   "name": "Ranella olearium",
+   "match_type": "exact",
+   "id": "4RF52",
+   "col_name": "Ranella olearium (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 1510192,
+   "name": "Schilderina achatidea",
+   "match_type": "exact",
+   "id": "8H96R",
+   "col_name": "Schilderina achatidea (J. E. Gray, 1837)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 141687,
+   "name": "Tonna galea",
+   "match_type": "exact",
+   "id": "7CHZS",
+   "col_name": "Tonna galea (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 139502,
+   "name": "Zonaria pyrum",
+   "match_type": "exact",
+   "id": "5D6SX",
+   "col_name": "Zonaria pyrum (Gmelin, 1791)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 107464,
+   "name": "Ocypode cursor",
+   "match_type": "exact",
+   "id": "48LW7",
+   "col_name": "Ocypode cursor (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Brachyura",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 106240,
+   "name": "Pachylasma giganteum",
+   "match_type": "exact",
+   "id": "RFYL5",
+   "col_name": "Pachylasma giganteum (Philippi, 1836)",
+   "dataset": "COL26.11 XR",
+   "source": "WoRMS",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 123989,
+   "name": "Asterina pancerii",
+   "match_type": "exact",
+   "id": "HSQQ",
+   "col_name": "Asterina pancerii (Gasco, 1876)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Asteroidea",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 124101,
+   "name": "Ophidiaster ophidianus",
+   "match_type": "exact",
+   "id": "49VRD",
+   "col_name": "Ophidiaster ophidianus (Lamarck, 1816)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Asteroidea",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 871951,
+   "name": "Aetomylaeus bovinus",
+   "match_type": "exact",
+   "id": "65DPB",
+   "col_name": "Aetomylaeus bovinus (Geoffroy Saint-Hilaire, 1817)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105835,
+   "name": "Alopias superciliosus",
+   "match_type": "exact",
+   "id": "65WK9",
+   "col_name": "Alopias superciliosus Lowe, 1841",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 1018707,
+   "name": "Bathytoshia lata",
+   "match_type": "exact",
+   "id": "KYL3",
+   "col_name": "Bathytoshia lata (Garman, 1880)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105843,
+   "name": "Carcharias taurus",
+   "match_type": "exact",
+   "id": "5WZK9",
+   "col_name": "Carcharias taurus Rafinesque, 1810",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105838,
+   "name": "Carcharodon carcharias",
+   "match_type": "exact",
+   "id": "5WZLF",
+   "col_name": "Carcharodon carcharias (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105851,
+   "name": "Dasyatis pastinaca",
+   "match_type": "exact",
+   "id": "347D2",
+   "col_name": "Dasyatis pastinaca (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105820,
+   "name": "Galeorhinus galeus",
+   "match_type": "exact",
+   "id": "3F43C",
+   "col_name": "Galeorhinus galeus (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105856,
+   "name": "Gymnura altavela",
+   "match_type": "exact",
+   "id": "3HVPT",
+   "col_name": "Gymnura altavela (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 299295,
+   "name": "Acipenser huso",
+   "match_type": "exact",
+   "id": "V9VZD",
+   "col_name": "Acipenser huso Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105839,
+   "name": "Isurus oxyrinchus",
+   "match_type": "exact",
+   "id": "3QDF9",
+   "col_name": "Isurus oxyrinchus Rafinesque, 1810",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105873,
+   "name": "Leucoraja circularis",
+   "match_type": "exact",
+   "id": "6PTXJ",
+   "col_name": "Leucoraja circularis (Couch, 1838)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105875,
+   "name": "Leucoraja melitensis",
+   "match_type": "exact",
+   "id": "6Q69K",
+   "col_name": "Leucoraja melitensis (Clark, 1926)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105858,
+   "name": "Mobula mobular",
+   "match_type": "exact",
+   "id": "6RMTQ",
+   "col_name": "Mobula mobular (Bonnaterre, 1788)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105860,
+   "name": "Myliobatis aquila",
+   "match_type": "exact",
+   "id": "453C6",
+   "col_name": "Myliobatis aquila (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105844,
+   "name": "Odontaspis ferox",
+   "match_type": "exact",
+   "id": "74HN7",
+   "col_name": "Odontaspis ferox (Risso, 1810)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105914,
+   "name": "Oxynotus centrina",
+   "match_type": "exact",
+   "id": "75HCB",
+   "col_name": "Oxynotus centrina (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 126932,
+   "name": "Pomatoschistus tortonesei",
+   "match_type": "exact",
+   "id": "4LQXS",
+   "col_name": "Pomatoschistus tortonesei Miller, 1969",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105848,
+   "name": "Pristis pectinata",
+   "match_type": "exact",
+   "id": "4MK2S",
+   "col_name": "Pristis pectinata Latham, 1794",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105849,
+   "name": "Pristis pristis",
+   "match_type": "exact",
+   "id": "4MK2X",
+   "col_name": "Pristis pristis (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 1016062,
+   "name": "Glaucostegus cemiculus",
+   "match_type": "exact",
+   "id": "3G6MS",
+   "col_name": "Glaucostegus cemiculus (Geoffroy Saint-Hilaire, 1817)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105862,
+   "name": "Rhinoptera marginata",
+   "match_type": "exact",
+   "id": "4S9RD",
+   "col_name": "Rhinoptera marginata (Geoffroy Saint-Hilaire, 1817)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105898,
+   "name": "Rhinobatos rhinobatos",
+   "match_type": "exact",
+   "id": "4S7XM",
+   "col_name": "Rhinobatos rhinobatos (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105816,
+   "name": "Sphyrna lewini",
+   "match_type": "exact",
+   "id": "6YZZ2",
+   "col_name": "Sphyrna lewini (Griffith & Smith, 1834)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105817,
+   "name": "Sphyrna mokarran",
+   "match_type": "exact",
+   "id": "4Z2QK",
+   "col_name": "Sphyrna mokarran (Rüppell, 1837)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105819,
+   "name": "Sphyrna zygaena",
+   "match_type": "exact",
+   "id": "4Z2QW",
+   "col_name": "Sphyrna zygaena (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105926,
+   "name": "Squatina aculeata",
+   "match_type": "exact",
+   "id": "6ZFGD",
+   "col_name": "Squatina aculeata Cuvier, 1829",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105927,
+   "name": "Squatina oculata",
+   "match_type": "exact",
+   "id": "6ZFHW",
+   "col_name": "Squatina oculata Bonaparte, 1840",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 397354,
+   "name": "Trionyx triunguis",
+   "match_type": "variant",
+   "id": "58WKP",
+   "col_name": "Trionyx triunguis (Forskål, 1775)",
+   "dataset": "COL26.11",
+   "source": "ReptileDB",
+   "xcheck": "no cross-reference",
+   "synonym": false
+  },
+  {
+   "aphiaid": 212616,
+   "name": "Charadrius leschenaultii",
+   "match_type": "variant",
+   "id": "TMX2",
+   "col_name": "Charadrius leschenaultii R. Lesson, 1826",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 343904,
+   "name": "Larus armenicus",
+   "match_type": "exact",
+   "id": "3SBPP",
+   "col_name": "Larus armenicus Buturlin, 1934",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 413039,
+   "name": "Thalasseus bengalensis",
+   "match_type": "variant",
+   "id": "7BTFS",
+   "col_name": "Thalasseus bengalensis (R. Lesson, 1831)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 159025,
+   "name": "Kogia sima",
+   "match_type": "exact",
+   "id": "6NMP9",
+   "col_name": "Kogia sima (Owen, 1866)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 132377,
+   "name": "Hippospongia communis",
+   "match_type": "exact",
+   "id": "3M38Y",
+   "col_name": "Hippospongia communis (Lamarck, 1814)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Porifera",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 266969,
+   "name": "Spongia (Spongia) lamella",
+   "match_type": "exact",
+   "id": "6ZBN6",
+   "col_name": "Spongia (Spongia) lamella (Schulze, 1879)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Porifera",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 165220,
+   "name": "Spongia (Spongia) officinalis",
+   "match_type": "exact",
+   "id": "6ZBNB",
+   "col_name": "Spongia (Spongia) officinalis Linnaeus, 1759",
+   "dataset": "COL26.11",
+   "source": "WoRMS Porifera",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 165251,
+   "name": "Spongia (Spongia) zimocca",
+   "match_type": "exact",
+   "id": "6ZBPS",
+   "col_name": "Spongia (Spongia) zimocca Schmidt, 1862",
+   "dataset": "COL26.11",
+   "source": "WoRMS Porifera",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 103302,
+   "name": "Antipathes",
+   "match_type": "exact",
+   "id": "7NP9P",
+   "col_name": "Antipathes Pallas, 1766",
+   "dataset": "COL26.11",
+   "source": "WoRMS Antipatharia",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 107253,
+   "name": "Homarus gammarus",
+   "match_type": "exact",
+   "id": "7VDPS",
+   "col_name": "Homarus gammarus (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 107350,
+   "name": "Maja squinado",
+   "match_type": "exact",
+   "id": "3XJSR",
+   "col_name": "Maja squinado (Herbst, 1788)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Brachyura",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 107703,
+   "name": "Palinurus elephas",
+   "match_type": "exact",
+   "id": "853WK",
+   "col_name": "Palinurus elephas (Fabricius, 1787)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 107709,
+   "name": "Scyllarus arctus",
+   "match_type": "exact",
+   "id": "854T3",
+   "col_name": "Scyllarus arctus (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 107712,
+   "name": "Scyllarus pygmaeus",
+   "match_type": "variant",
+   "id": "854V5",
+   "col_name": "Scyllarus pygmaeus (Bate, 1888)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 124316,
+   "name": "Paracentrotus lividus",
+   "match_type": "exact",
+   "id": "4CP35",
+   "col_name": "Paracentrotus lividus (Lamarck, 1816)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Echinoidea",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 127036,
+   "name": "Epinephelus marginatus",
+   "match_type": "exact",
+   "id": "6FTQB",
+   "col_name": "Epinephelus marginatus (Lowe, 1834)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 271445,
+   "name": "Dasyatis marmorata",
+   "match_type": "exact",
+   "id": "347CP",
+   "col_name": "Dasyatis marmorata (Steindachner, 1892)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105832,
+   "name": "Heptranchias perlo",
+   "match_type": "exact",
+   "id": "3KX95",
+   "col_name": "Heptranchias perlo (Bonnaterre, 1788)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105833,
+   "name": "Hexanchus griseus",
+   "match_type": "exact",
+   "id": "3LGK8",
+   "col_name": "Hexanchus griseus (Bonnaterre, 1788)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105821,
+   "name": "Mustelus asterias",
+   "match_type": "exact",
+   "id": "DJ4CH",
+   "col_name": "Mustelus asterias Cloquet, 1821",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105822,
+   "name": "Mustelus mustelus",
+   "match_type": "exact",
+   "id": "44R2T",
+   "col_name": "Mustelus mustelus (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105823,
+   "name": "Mustelus punctulatus",
+   "match_type": "exact",
+   "id": "44R34",
+   "col_name": "Mustelus punctulatus Risso, 1827",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 158540,
+   "name": "Pteroplatytrygon violacea",
+   "match_type": "exact",
+   "id": "4Q2NB",
+   "col_name": "Pteroplatytrygon violacea (Bonaparte, 1832)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 127010,
+   "name": "Sciaena umbra",
+   "match_type": "exact",
+   "id": "4VH83",
+   "col_name": "Sciaena umbra Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 127012,
+   "name": "Umbrina cirrosa",
+   "match_type": "exact",
+   "id": "7DGKK",
+   "col_name": "Umbrina cirrosa (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 127094,
+   "name": "Xiphias gladius",
+   "match_type": "exact",
+   "id": "7G9C4",
+   "col_name": "Xiphias gladius Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105902,
+   "name": "Centrophorus uyato",
+   "match_type": "exact",
+   "id": "5XHNN",
+   "col_name": "Centrophorus uyato (Rafinesque, 1810)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105910,
+   "name": "Dalatias licha",
+   "match_type": "exact",
+   "id": "33YT6",
+   "col_name": "Dalatias licha (Bonnaterre, 1788)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105922,
+   "name": "Echinorhinus brucus",
+   "match_type": "exact",
+   "id": "38KNZ",
+   "col_name": "Echinorhinus brucus (Bonnaterre, 1788)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 558164,
+   "name": "Neophrissospongia endoumensis",
+   "match_type": "exact",
+   "id": "46Q9V",
+   "col_name": "Neophrissospongia endoumensis Pisera & Vacelet, 2011",
+   "dataset": "COL26.11",
+   "source": "WoRMS Porifera",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 382169,
+   "name": "Neophrissospongia nana",
+   "match_type": "exact",
+   "id": "46Q9Y",
+   "col_name": "Neophrissospongia nana Manconi & Serusi, 2008",
+   "dataset": "COL26.11",
+   "source": "WoRMS Porifera",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 171086,
+   "name": "Neophrissospongia nolitangere",
+   "match_type": "exact",
+   "id": "46Q9Z",
+   "col_name": "Neophrissospongia nolitangere (Schmidt, 1870)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Porifera",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 558213,
+   "name": "Neophrissospongia radjae",
+   "match_type": "exact",
+   "id": "6RW3F",
+   "col_name": "Neophrissospongia radjae Pisera & Vacelet, 2011",
+   "dataset": "COL26.11",
+   "source": "WoRMS Porifera",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 1535651,
+   "name": "Foraminospongia balearica",
+   "match_type": "exact",
+   "id": "8NFKT",
+   "col_name": "Foraminospongia balearica Díaz, Ramírez-Amaro & Ordines, 2021",
+   "dataset": "COL26.11",
+   "source": "WoRMS Porifera",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 132842,
+   "name": "Haliclona poecillastroides",
+   "match_type": "exact",
+   "id": "3JCPF",
+   "col_name": "Haliclona poecillastroides (Vacelet, 1969)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Porifera",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 134344,
+   "name": "Leiodermatium lynceus",
+   "match_type": "exact",
+   "id": "3SY9M",
+   "col_name": "Leiodermatium lynceus Schmidt, 1870",
+   "dataset": "COL26.11",
+   "source": "WoRMS Porifera",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 134345,
+   "name": "Leiodermatium pfeifferae",
+   "match_type": "exact",
+   "id": "3SY9R",
+   "col_name": "Leiodermatium pfeifferae (Carter, 1873)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Porifera",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 134378,
+   "name": "Pheronema carpenteri",
+   "match_type": "exact",
+   "id": "4G36V",
+   "col_name": "Pheronema carpenteri (Thomson, 1869)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Porifera",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 134083,
+   "name": "Poecillastra compressa",
+   "match_type": "exact",
+   "id": "4KSZS",
+   "col_name": "Poecillastra compressa (Bowerbank, 1866)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Porifera",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105836,
+   "name": "Alopias vulpinus",
+   "match_type": "exact",
+   "id": "C5KF",
+   "col_name": "Alopias vulpinus (Bonnaterre, 1788)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105797,
+   "name": "Carcharhinus plumbeus",
+   "match_type": "exact",
+   "id": "R3Q8",
+   "col_name": "Carcharhinus plumbeus (Nardo, 1827)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105900,
+   "name": "Centrophorus lusitanicus",
+   "match_type": "exact",
+   "id": "69HN7",
+   "col_name": "Centrophorus lusitanicus Barbosa du Bocage & de Brito Capello, 1864",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105801,
+   "name": "Prionace glauca",
+   "match_type": "exact",
+   "id": "4MF6P",
+   "col_name": "Prionace glauca (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 179053,
+   "name": "Lamprothamnium papulosum",
+   "match_type": "variant",
+   "id": "VBYM5",
+   "col_name": "Lamprothamnium papulosum (Wallroth) J.Groves",
+   "dataset": "COL26.11 XR",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 715970,
+   "name": "Hippuris tetraphylla",
+   "match_type": "variant",
+   "id": "3M3DM",
+   "col_name": "Hippuris tetraphylla L.fil.",
+   "dataset": "COL26.11",
+   "source": "World Plants",
+   "xcheck": "no cross-reference",
+   "synonym": false
+  },
+  {
+   "aphiaid": 126758,
+   "name": "Anarhichas lupus",
+   "match_type": "exact",
+   "id": "DGB7",
+   "col_name": "Anarhichas lupus Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 126461,
+   "name": "Molva molva",
+   "match_type": "exact",
+   "id": "43YSF",
+   "col_name": "Molva molva (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 127136,
+   "name": "Glyptocephalus cynoglossus",
+   "match_type": "exact",
+   "id": "3GHMM",
+   "col_name": "Glyptocephalus cynoglossus (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 127219,
+   "name": "Liparis liparis",
+   "match_type": "exact",
+   "id": "3V9PH",
+   "col_name": "Liparis liparis (Linnaeus, 1766)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 126438,
+   "name": "Merlangius merlangus",
+   "match_type": "exact",
+   "id": "3ZV5N",
+   "col_name": "Merlangius merlangus (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 127187,
+   "name": "Salmo trutta",
+   "match_type": "exact",
+   "id": "79CZL",
+   "col_name": "Salmo trutta Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 127214,
+   "name": "Cyclopterus lumpus",
+   "match_type": "exact",
+   "id": "32WFN",
+   "col_name": "Cyclopterus lumpus Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 126450,
+   "name": "Enchelyopus cimbrius",
+   "match_type": "exact",
+   "id": "39NMN",
+   "col_name": "Enchelyopus cimbrius (Linnaeus, 1766)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 127123,
+   "name": "Zoarces viviparus",
+   "match_type": "exact",
+   "id": "5D67P",
+   "col_name": "Zoarces viviparus (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105865,
+   "name": "Amblyraja radiata",
+   "match_type": "exact",
+   "id": "65ZNH",
+   "col_name": "Amblyraja radiata (Donovan, 1808)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 127203,
+   "name": "Myoxocephalus scorpius",
+   "match_type": "exact",
+   "id": "456LW",
+   "col_name": "Myoxocephalus scorpius (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 101957,
+   "name": "Haploops tenuis",
+   "match_type": "exact",
+   "id": "3JN9F",
+   "col_name": "Haploops tenuis Kanneworff, 1966",
+   "dataset": "COL26.11",
+   "source": "WoRMS Amphipoda",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 101958,
+   "name": "Haploops tubicola",
+   "match_type": "exact",
+   "id": "3JN9G",
+   "col_name": "Haploops tubicola Liljeborg, 1856",
+   "dataset": "COL26.11",
+   "source": "WoRMS Amphipoda",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 100854,
+   "name": "Stomphia coccinea",
+   "match_type": "exact",
+   "id": "6ZWFX",
+   "col_name": "Stomphia coccinea (Müller, 1776)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Actiniaria",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 124043,
+   "name": "Hippasteria phrygiana",
+   "match_type": "exact",
+   "id": "3LZ4X",
+   "col_name": "Hippasteria phrygiana (Parelius, 1768)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Asteroidea",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 134121,
+   "name": "Cliona celata",
+   "match_type": "exact",
+   "id": "W7FX",
+   "col_name": "Cliona celata Grant, 1826",
+   "dataset": "COL26.11",
+   "source": "WoRMS Porifera",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 102096,
+   "name": "Corophium multisetosum",
+   "match_type": "exact",
+   "id": "YHF3",
+   "col_name": "Corophium multisetosum Stock, 1952",
+   "dataset": "COL26.11",
+   "source": "WoRMS Amphipoda",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 146733,
+   "name": "Boreotrophon truncatus",
+   "match_type": "exact",
+   "id": "MJZB",
+   "col_name": "Boreotrophon truncatus (Strøm, 1768)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 139738,
+   "name": "Epitonium turtonis",
+   "match_type": "exact",
+   "id": "6G949",
+   "col_name": "Epitonium turtonis (W. Turton, 1819)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 107742,
+   "name": "Upogebia stellata",
+   "match_type": "exact",
+   "id": "BMXLJ",
+   "col_name": "Upogebia stellata (Montagu, 1808)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 103220,
+   "name": "Talitrus saltator",
+   "match_type": "exact",
+   "id": "7BJDY",
+   "col_name": "Talitrus saltator (Montagu, 1808)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Amphipoda",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 140082,
+   "name": "Hanleya hanleyi",
+   "match_type": "exact",
+   "id": "6LC6J",
+   "col_name": "Hanleya hanleyi (W. Bean, 1844)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 140467,
+   "name": "Modiolus modiolus",
+   "match_type": "exact",
+   "id": "43TSC",
+   "col_name": "Modiolus modiolus (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 103894,
+   "name": "Pelonaia corrugata",
+   "match_type": "exact",
+   "id": "76CVQ",
+   "col_name": "Pelonaia corrugata Goodsir & Forbes, 1841",
+   "dataset": "COL26.11",
+   "source": "WoRMS Ascidiacea",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 141774,
+   "name": "Clelandella miliaris",
+   "match_type": "exact",
+   "id": "VXPB",
+   "col_name": "Clelandella miliaris (Brocchi, 1814)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 107518,
+   "name": "Hippolyte varians",
+   "match_type": "exact",
+   "id": "8V8S6",
+   "col_name": "Hippolyte varians Leach, 1814",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 139009,
+   "name": "Parvicardium hauniense",
+   "match_type": "exact",
+   "id": "764XQ",
+   "col_name": "Parvicardium hauniense (G. H. Petersen & P. Russell, 1971)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 107273,
+   "name": "Atelecyclus rotundatus",
+   "match_type": "exact",
+   "id": "J8MC",
+   "col_name": "Atelecyclus rotundatus (Olivi, 1792)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Brachyura",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 140536,
+   "name": "Euspira pallida",
+   "match_type": "exact",
+   "id": "6HGQ6",
+   "col_name": "Euspira pallida (Broderip & G. B. Sowerby I, 1829)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 236548,
+   "name": "Deshayesorchestia deshayesii",
+   "match_type": "exact",
+   "id": "34ZKC",
+   "col_name": "Deshayesorchestia deshayesii (Audouin, 1826)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Amphipoda",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 141580,
+   "name": "Macoma calcarea",
+   "match_type": "exact",
+   "id": "3WZTV",
+   "col_name": "Macoma calcarea (Gmelin, 1791)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 140590,
+   "name": "Nucula nucleus",
+   "match_type": "exact",
+   "id": "74CW2",
+   "col_name": "Nucula nucleus (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 141424,
+   "name": "Scrobicularia plana",
+   "match_type": "exact",
+   "id": "4VYNX",
+   "col_name": "Scrobicularia plana (da Costa, 1778)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 124160,
+   "name": "Solaster endeca",
+   "match_type": "exact",
+   "id": "4Y55F",
+   "col_name": "Solaster endeca (Linnaeus, 1771)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Asteroidea",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 140431,
+   "name": "Mya truncata",
+   "match_type": "exact",
+   "id": "44RLH",
+   "col_name": "Mya truncata Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 140521,
+   "name": "Amauropsis islandica",
+   "match_type": "exact",
+   "id": "CK99",
+   "col_name": "Amauropsis islandica (Gmelin, 1791)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 107277,
+   "name": "Corystes cassivelaunus",
+   "match_type": "exact",
+   "id": "YSVB",
+   "col_name": "Corystes cassivelaunus (Pennant, 1777)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Brachyura",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 125064,
+   "name": "Amphipholis squamata",
+   "match_type": "exact",
+   "id": "D4V7",
+   "col_name": "Amphipholis squamata (Delle Chiaje, 1828)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Ophiuroidea",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 139486,
+   "name": "Roxania utriculus",
+   "match_type": "exact",
+   "id": "4THJW",
+   "col_name": "Roxania utriculus (Brocchi, 1814)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 1610477,
+   "name": "Belknapchiton alveolus",
+   "match_type": "exact",
+   "id": "9WK8Q",
+   "col_name": "Belknapchiton alveolus (Lovén, 1846)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 140579,
+   "name": "Nuculana pernula",
+   "match_type": "exact",
+   "id": "74D96",
+   "col_name": "Nuculana pernula (O. F. Müller, 1779)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 140440,
+   "name": "Crenella decussata",
+   "match_type": "exact",
+   "id": "ZCBH",
+   "col_name": "Crenella decussata (Montagu, 1808)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 141251,
+   "name": "Alvania testae",
+   "match_type": "exact",
+   "id": "CBRR",
+   "col_name": "Alvania testae (Aradas & Maggiore, 1844)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 107726,
+   "name": "Calocaris macandreae",
+   "match_type": "variant",
+   "id": "BMP5W",
+   "col_name": "Calocaris macandreae Bell, 1853",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 107318,
+   "name": "Eurynome aspera",
+   "match_type": "exact",
+   "id": "3D5C9",
+   "col_name": "Eurynome aspera (Pennant, 1777)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Brachyura",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 110542,
+   "name": "Campylaspis costata",
+   "match_type": "exact",
+   "id": "QGGP",
+   "col_name": "Campylaspis costata (Sars, 1865)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Cumacea",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 110474,
+   "name": "Diastylis cornuta",
+   "match_type": "exact",
+   "id": "35FP9",
+   "col_name": "Diastylis cornuta (Boeck, 1864)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Cumacea",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 107319,
+   "name": "Eurynome spinosa",
+   "match_type": "exact",
+   "id": "3D5CL",
+   "col_name": "Eurynome spinosa Hailstone, 1835",
+   "dataset": "COL26.11",
+   "source": "WoRMS Brachyura",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 124933,
+   "name": "Ophiura robusta",
+   "match_type": "exact",
+   "id": "6SPHH",
+   "col_name": "Ophiura robusta (Ayres, 1852)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Ophiuroidea",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 131490,
+   "name": "Eupolymnia nesidensis",
+   "match_type": "exact",
+   "id": "3CWXK",
+   "col_name": "Eupolymnia nesidensis (Delle Chiaje, 1828)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Polychaeta",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 140708,
+   "name": "Palliolum incomparabile",
+   "match_type": "exact",
+   "id": "4C5P5",
+   "col_name": "Palliolum incomparabile (Risso, 1826)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 140474,
+   "name": "Musculus niger",
+   "match_type": "exact",
+   "id": "44QC2",
+   "col_name": "Musculus niger (J. E. Gray, 1824)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Mollusca",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 107473,
+   "name": "Pinnotheres pisum",
+   "match_type": "exact",
+   "id": "4HZ8P",
+   "col_name": "Pinnotheres pisum (Linnaeus, 1767)",
+   "dataset": "COL26.11",
+   "source": "WoRMS Brachyura",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137074,
+   "name": "Somateria mollissima",
+   "match_type": "exact",
+   "id": "6Z4ZB",
+   "col_name": "Somateria mollissima (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 366591,
+   "name": "Calidris temminckii",
+   "match_type": "exact",
+   "id": "PK4K",
+   "col_name": "Calidris temminckii (Leisler, 1812)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 159172,
+   "name": "Aythya marila",
+   "match_type": "exact",
+   "id": "K56W",
+   "col_name": "Aythya marila (Linnaeus, 1761)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 147431,
+   "name": "Arenaria interpres",
+   "match_type": "exact",
+   "id": "67RLB",
+   "col_name": "Arenaria interpres (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137072,
+   "name": "Melanitta fusca",
+   "match_type": "exact",
+   "id": "3Z83B",
+   "col_name": "Melanitta fusca (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 212603,
+   "name": "Actitis hypoleucos",
+   "match_type": "exact",
+   "id": "64QTG",
+   "col_name": "Actitis hypoleucos (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137141,
+   "name": "Larus canus",
+   "match_type": "exact",
+   "id": "3SBPZ",
+   "col_name": "Larus canus Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137146,
+   "name": "Larus marinus",
+   "match_type": "exact",
+   "id": "3SBQM",
+   "col_name": "Larus marinus Linnaeus, 1758",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137071,
+   "name": "Clangula hyemalis",
+   "match_type": "exact",
+   "id": "5YVVD",
+   "col_name": "Clangula hyemalis (Linnaeus, 1758)",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 137138,
+   "name": "Larus argentatus",
+   "match_type": "exact",
+   "id": "3SBPN",
+   "col_name": "Larus argentatus Pontoppidan, 1763",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 217374,
+   "name": "Anoxypristis cuspidata",
+   "match_type": "exact",
+   "id": "66XW7",
+   "col_name": "Anoxypristis cuspidata (Latham, 1794)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 271422,
+   "name": "Pristis clavata",
+   "match_type": "exact",
+   "id": "788GJ",
+   "col_name": "Pristis clavata Garman, 1906",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 217375,
+   "name": "Pristis zijsron",
+   "match_type": "exact",
+   "id": "4MK37",
+   "col_name": "Pristis zijsron Bleeker, 1851",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105912,
+   "name": "Etmopterus pusillus",
+   "match_type": "exact",
+   "id": "3BM82",
+   "col_name": "Etmopterus pusillus (Lowe, 1839)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 1042871,
+   "name": "Mobula alfredi",
+   "match_type": "exact",
+   "id": "43STZ",
+   "col_name": "Mobula alfredi (Krefft, 1868)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 1026118,
+   "name": "Mobula birostris",
+   "match_type": "exact",
+   "id": "73N5T",
+   "col_name": "Mobula birostris (Walbaum, 1792)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 158530,
+   "name": "Mobula hypostoma",
+   "match_type": "exact",
+   "id": "6RN5R",
+   "col_name": "Mobula hypostoma (Bancroft, 1831)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 217430,
+   "name": "Mobula thurstoni",
+   "match_type": "exact",
+   "id": "73MTP",
+   "col_name": "Mobula thurstoni (Lloyd, 1908)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 217434,
+   "name": "Mobula eregoodootenkee",
+   "match_type": "exact",
+   "id": "73N64",
+   "col_name": "Mobula eregoodootenkee (Bleeker, 1859)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 271482,
+   "name": "Mobula munkiana",
+   "match_type": "exact",
+   "id": "6RN5Q",
+   "col_name": "Mobula munkiana Notarbartolo-di-Sciara, 1987",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105859,
+   "name": "Mobula tarapacana",
+   "match_type": "exact",
+   "id": "6RMTP",
+   "col_name": "Mobula tarapacana (Philippi, 1892)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 217436,
+   "name": "Mobula kuhlii",
+   "match_type": "exact",
+   "id": "73N5R",
+   "col_name": "Mobula kuhlii (Müller & Henle, 1841)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 105871,
+   "name": "Dipturus nidarosiensis",
+   "match_type": "exact",
+   "id": "6CYWL",
+   "col_name": "Dipturus nidarosiensis (Storm, 1881)",
+   "dataset": "COL26.11",
+   "source": "WoRMS FishBase",
+   "xcheck": "agrees (WoRMS AphiaID)",
+   "synonym": false
+  },
+  {
+   "aphiaid": 107704,
+   "name": "Palinurus mauritanicus",
+   "match_type": "exact",
+   "id": "853WM",
+   "col_name": "Palinurus mauritanicus Gruvel, 1911",
+   "dataset": "COL26.11",
+   "source": "ITIS",
+   "xcheck": "agrees (ITIS tsn)",
+   "synonym": false
+  }
+ ],
+ "build_date": "2026-11-30",
+ "col_releases": {
+  "3LR": {
+   "key": 317005,
+   "alias": "COL26.11",
+   "version": "2026-11-11",
+   "doi": "10.48580/dgzy8",
+   "title": "Catalogue of Life"
+  },
+  "3LXR": {
+   "key": 317037,
+   "alias": "COL26.11 XR",
+   "version": "2026-11-20 XR",
+   "doi": "10.48580/dgzzc",
+   "title": "Catalogue of Life"
+  }
+ }
 }

@@ -27,6 +27,36 @@ Every CLI flag can also be set via an ``MHD_*`` environment variable
 (CLI wins over env, env wins over default). See README.md.
 
 Exit codes: 0 ok, 2 invalid input, 3 data / file not found, 1 other error.
+
+How to read this file
+---------------------
+The code runs top to bottom in the same order as the analysis. ``run()`` near the end
+calls everything else, so it is a good place to start reading:
+
+1. **Parameters** (``PARAMS``, ``parse_args``): one table defines every option, its
+   CLI flag, its environment variable, its type and its default.
+2. **Area of interest and grid** (``resolve_aoi``, ``make_grid``, ``Grid``): the AOI
+   (always lon/lat, EPSG:4326) is projected onto a regular grid in metres. The grid is
+   *padded* on every side, so neighbourhood calculations (BPI, moving windows) at the
+   AOI edge still see real seabed instead of the edge of the array. Padding cells are
+   cropped away before writing outputs (``Grid.inner``).
+3. **Data access** (``fetch_bathymetry``, ``fetch_habitats``, ``fetch_env``): download
+   or read the three inputs and resample them onto the grid. Large AOIs are split into
+   WCS tiles and WFS pages because of server limits (see the comments there).
+4. **Terrain** (``slope_deg``, ``vrm``, ``bpi``, ``landform_classes``): seabed shape
+   from the elevation grid.
+5. **Class schemes** (in ``run``): each scheme is an integer raster (0 = no data)
+   plus a ``{code: label}`` legend.
+6. **Diversity** (``diversity_from_counts``, ``window_diversity``): class counts become
+   richness, Shannon, Simpson and evenness, for the whole AOI and per moving window.
+7. **Outputs** (``write_cog``, ``quicklook_png``, end of ``run``).
+
+Conventions used throughout:
+
+* Arrays are ``numpy`` 2-D arrays shaped ``(rows, cols)``. Row 0 is the **north** edge.
+* Elevation is negative below sea level (as in EMODnet). ``depth = -elevation``.
+* Missing values are ``NaN`` in float arrays and ``0`` in class rasters.
+* ``valid`` = sea cells inside the AOI; statistics are computed over these only.
 """
 from __future__ import annotations
 
@@ -78,15 +108,20 @@ BIOORACLE = {
     "chl": ("chl_baseline_2000_2018_depthmax", "chl_mean"),
     "phyc": ("phyc_baseline_2000_2020_depthmax", "phyc_mean"),
 }
+# The habitat class schemes the tool can build (see README "Class schemes").
 ALL_SCHEMES = ["landform", "depth_zone", "substrate", "biozone", "eunis", "combined", "kmeans"]
+# Scheme name -> attribute (column) of the EUSeaMap polygons that holds its label.
 EUSM_SCHEMES = {"substrate": "substrate", "biozone": "biozone", "eunis": "eunis2019d"}
+# Landform class codes; how a cell gets each code is explained in landform_classes().
 LANDFORMS = {1: "Broad depression", 2: "Broad crest / high", 3: "Slope",
              4: "Local depression", 5: "Local crest", 6: "Flat"}
 NODATA_CLASS = 0          # class rasters: uint16, 0 = no data / outside AOI
 NODATA_F = -9999.0        # float rasters
+# Process exit codes. Workflow engines (Argo, NaaVRE) look at these to decide whether a step failed.
 EXIT_OK, EXIT_ERROR, EXIT_INPUT, EXIT_NOTFOUND = 0, 1, 2, 3
 
 
+# Two exception types carry the "kind" of failure up to main(), which maps them to exit codes.
 class InputError(Exception):
     """Invalid user input -> exit code 2."""
 
@@ -98,6 +133,8 @@ class NotFoundError(Exception):
 # --------------------------------------------------------------------------
 # Parameter parsing
 # --------------------------------------------------------------------------
+# Small argparse "type" functions. argparse calls them to convert a text value (from the command line or
+# an environment variable) and shows their error message if the value is invalid.
 def str2bool(v) -> bool:
     if isinstance(v, bool):
         return v
@@ -123,7 +160,9 @@ def pos_int(v) -> int:
     return i
 
 
-# (dest, flag, env, type, default, help, choices)
+# All options in one table, so the CLI, the environment variables and the README stay in sync.
+# Each row: (dest = attribute name on `args`, CLI flag, environment variable, type function,
+#            default, help text, allowed values or None)
 PARAMS = [
     ("aoi", "--aoi", "MHD_AOI", str, None,
      "Area of interest (required): bbox 'minx,miny,maxx,maxy' in EPSG:4326 degrees or path to a GeoJSON polygon", None),
@@ -181,6 +220,12 @@ PARAMS = [
 
 
 def build_parser(env=None) -> argparse.ArgumentParser:
+    """Build the argparse parser from PARAMS.
+
+    Precedence CLI > environment > default is achieved by using the environment value (if set)
+    as the argparse *default*; a flag given on the command line then overrides it.
+    ``env`` can be passed in for tests; it defaults to ``os.environ``.
+    """
     env = os.environ if env is None else env
     p = argparse.ArgumentParser(
         prog="habitat_diversity_analysis",
@@ -204,10 +249,16 @@ def build_parser(env=None) -> argparse.ArgumentParser:
 
 
 def parse_list(text, typ=str):
+    """'a, b,c' -> ['a', 'b', 'c'] (empty items dropped), converting each item with ``typ``."""
     return [typ(x.strip()) for x in str(text).split(",") if x.strip()]
 
 
 def parse_args(argv=None, env=None) -> argparse.Namespace:
+    """Parse and validate all options; raise InputError (exit 2) on anything invalid.
+
+    Besides the options in PARAMS this adds parsed helper attributes used later:
+    ``scheme_list``, ``env_list``, ``depth_break_list``, ``bpi_fine_m`` and ``bpi_broad_m``.
+    """
     env = os.environ if env is None else env
     p = build_parser(env)
     argv = list(sys.argv[1:] if argv is None else argv)
@@ -218,9 +269,13 @@ def parse_args(argv=None, env=None) -> argparse.Namespace:
     try:
         args = p.parse_args(argv)
     except SystemExit as e:
+        # argparse exits by itself on --help/--version (code 0) or on a bad flag (code 2);
+        # turn the latter into InputError so main() logs a clear ERROR line and returns exit code 2.
         if e.code in (0, None):
             raise
         raise InputError("invalid command line (see message above)") from None
+    # argparse checks `choices` only for values typed on the command line, not for defaults
+    # coming from environment variables, so check them all here.
     for dest, _flag, envname, _t, _d, _h, choices in PARAMS:
         if choices and getattr(args, dest) not in choices:
             raise InputError(f"{dest}={getattr(args, dest)!r} not in {choices} (check {envname})")
@@ -230,6 +285,7 @@ def parse_args(argv=None, env=None) -> argparse.Namespace:
     bad = [s for s in args.scheme_list if s not in ALL_SCHEMES]
     if bad or not args.scheme_list:
         raise InputError(f"unknown scheme(s) {bad} in --schemes; allowed: {ALL_SCHEMES}")
+    # the moving-window rasters are computed for the primary scheme, so it must be computed too
     if args.primary_scheme not in args.scheme_list:
         args.scheme_list.append(args.primary_scheme)
     args.env_list = parse_list(args.env_vars) if args.env_source.lower() != "none" else []
@@ -261,6 +317,7 @@ def parse_args(argv=None, env=None) -> argparse.Namespace:
 
 
 def parse_bbox(text: str):
+    """'minx,miny,maxx,maxy' in lon/lat degrees -> tuple of 4 floats (validated)."""
     parts = [x.strip() for x in str(text).split(",")]
     if len(parts) != 4:
         raise InputError(f"bbox must be 'minx,miny,maxx,maxy', got {text!r}")
@@ -284,6 +341,11 @@ class AOI:
 
 
 def resolve_aoi(text: str) -> AOI:
+    """Turn the --aoi value into an AOI: a bbox string, or a GeoJSON file with polygon(s).
+
+    A GeoJSON may be a FeatureCollection, a single Feature or a bare geometry; all polygons
+    are merged into one (multi)polygon. Raises NotFoundError if the file does not exist.
+    """
     s = str(text).strip()
     if "," in s and not os.path.exists(s):
         b = parse_bbox(s)
@@ -315,6 +377,12 @@ def resolve_aoi(text: str) -> AOI:
 # --------------------------------------------------------------------------
 @dataclass
 class Grid:
+    """The analysis grid: a regular raster in a projected CRS (metres), including padding.
+
+    ``transform`` is a rasterio/affine transform: column/row -> x/y of the cell's top-left corner
+    (``transform.a`` = cell width, ``transform.e`` = minus the cell height, ``c``/``f`` = origin).
+    ``extra["fetch"]`` holds the lon/lat box that data requests are limited to (see make_grid).
+    """
     crs: object
     transform: object
     width: int
@@ -333,11 +401,13 @@ class Grid:
         return a[..., p:a.shape[-2] - p, p:a.shape[-1] - p] if p else a
 
     def inner_transform(self):
+        """Transform of the cropped (unpadded) grid: the origin moves by `pad` cells right and down."""
         from rasterio.transform import Affine
         t = self.transform
         return Affine(t.a, t.b, t.c + self.pad * t.a, t.d, t.e, t.f + self.pad * t.e)
 
     def bounds_wgs84(self, margin_deg=0.0):
+        """Lon/lat box (minx, miny, maxx, maxy) to request input data for, plus ``margin_deg``."""
         from rasterio.warp import transform_bounds
         t = self.transform
         b = (t.c, t.f + self.height * t.e, t.c + self.width * t.a, t.f)
@@ -354,6 +424,12 @@ class Grid:
 
 
 def make_grid(aoi: AOI, crs_text: str, res: float, pad_m: float, max_cells: int) -> Grid:
+    """Build the padded analysis grid covering the AOI.
+
+    Steps: project the AOI box to ``crs_text``; snap its edges outwards to whole multiples of
+    ``res`` (so grids of different runs line up); add ``pad_m`` metres of padding on every side;
+    refuse grids larger than ``max_cells``.
+    """
     from rasterio.crs import CRS
     from rasterio.errors import CRSError
     from rasterio.transform import from_origin
@@ -443,6 +519,7 @@ def read_raster(path_or_bytes, band=1):
 
 
 def _read_src(src, band):
+    # float64 + NaN for missing values makes all later arithmetic NaN-aware without masks
     a = src.read(band).astype("float64")
     if src.nodata is not None:
         a[a == src.nodata] = np.nan
@@ -461,6 +538,9 @@ def eusm_layer_for(layer: str, res_m: float) -> str:
 
 def wcs_scale_factor(target_res_m: float) -> float:
     """Server-side WCS scale factor so the source is ~1/3 of the target cell (then averaged locally)."""
+    # EMODNET_RES_DEG * 111,320 m/deg = native cell size in metres (~116 m N-S). Example: 1 km target ->
+    # 3 * 116 / 1000 = 0.35, i.e. the server returns ~330 m cells; three of them are averaged per target cell.
+    # Fine grids (< ~370 m) get the full-resolution data (factor 1).
     s = 3 * EMODNET_RES_DEG * 111_320 / target_res_m
     return 1.0 if s >= 0.95 else round(s, 4)
 
@@ -491,8 +571,18 @@ def wcs_envelope(args):
 
 
 def fetch_bathymetry(args, grid: Grid, sources: dict, src_dir):
+    """Get elevation (m, negative below sea level) for the grid area.
+
+    Returns ``(array, transform, crs)`` in the *source* grid (usually lon/lat); run() resamples it
+    onto the analysis grid. With ``--bathymetry emodnet`` the data come from the EMODnet WCS:
+    one request for small AOIs, or many tiles that are mosaicked for large ones. Otherwise the
+    value is a local GeoTIFF path. Records what was used in ``sources["bathymetry"]`` and, with
+    --save-sources, writes the raw (or mosaicked) data to ``src_dir/bathymetry.tif``.
+    """
     if args.bathymetry.lower() == "emodnet":
         minx, miny, maxx, maxy = grid.bounds_wgs84(margin_deg=0.01)
+        # Large request: first shrink it to the area the DTM actually covers, so no tiles are
+        # requested over e.g. Central Asia (the server answers those with HTTP 404).
         if (maxx - minx) > WCS_TILE_DEG or (maxy - miny) > WCS_TILE_DEG:
             env = wcs_envelope(args)
             if env:
@@ -508,6 +598,8 @@ def fetch_bathymetry(args, grid: Grid, sources: dict, src_dir):
         ny = max(1, math.ceil((maxy - miny) / WCS_TILE_DEG))
         ov = 0.02 if nx * ny > 1 else 0.0        # small overlap between tiles
         dx, dy = (maxx - minx) / nx, (maxy - miny) / ny
+        # Build the list of tile URLs: an nx x ny grid of equal tiles covering the request box.
+        # Note the WCS 2.0 subset syntax: Lat(min,max) and Long(min,max) in degrees.
         todo = []
         for j in range(ny):
             for i in range(nx):
@@ -544,6 +636,8 @@ def fetch_bathymetry(args, grid: Grid, sources: dict, src_dir):
                         raise
                     deferred.append(url)
                     continue
+                # A GeoTIFF starts with "II*\0" (little-endian) or "MM\0*" (big-endian); anything else is
+                # an error page or an XML exception report.
                 if not data.startswith((b"II*\x00", b"MM\x00*")):
                     raise NotFoundError(f"WCS did not return a GeoTIFF (outside EMODnet coverage?): {data[:300]!r}")
                 urls.append(url)
@@ -561,6 +655,8 @@ def fetch_bathymetry(args, grid: Grid, sources: dict, src_dir):
             if src_dir:
                 (src_dir / "bathymetry.tif").write_bytes(tiles[0])
             return read_raster(tiles[0])
+        # Several tiles: open each downloaded GeoTIFF from memory and merge them into one array.
+        # Where tiles overlap, rasterio.merge keeps the value of the first tile.
         import rasterio
         from rasterio.io import MemoryFile
         from rasterio.merge import merge
@@ -587,6 +683,12 @@ def fetch_bathymetry(args, grid: Grid, sources: dict, src_dir):
 
 
 def warp_to_grid(arr, src_transform, src_crs, grid: Grid, method="bilinear"):
+    """Reproject/resample a source array onto the analysis grid.
+
+    ``method`` is a rasterio resampling name: 'bilinear' (smooth interpolation, for continuous data
+    on a similar or finer grid) or 'average' (mean of all source cells inside a target cell, used when
+    the target cells are much larger than the source cells). Cells without data become NaN.
+    """
     from rasterio.warp import reproject, Resampling
     dst = np.full(grid.shape, np.nan, dtype="float64")
     reproject(source=arr.astype("float64"), destination=dst, src_transform=src_transform, src_crs=src_crs,
@@ -603,7 +705,13 @@ def src_res_m(transform, crs, lat):
 
 
 def fetch_habitats(args, grid: Grid, sources: dict, src_dir, warnings: list):
-    """Return list of (shapely geometry in grid CRS, properties) or None."""
+    """Get the EUSeaMap habitat polygons for the grid area.
+
+    Returns a list of ``(shapely geometry in the grid CRS, properties dict)`` ready for rasterising,
+    or None when there are no polygons (``--habitats none``, empty area, or WFS unavailable).
+    Each polygon's properties hold the EUSeaMap attributes, e.g. ``substrate``, ``biozone`` and
+    ``eunis2019d``; see EUSM_SCHEMES for which attribute feeds which class scheme.
+    """
     h = args.habitats
     if h.lower() == "none":
         return None
@@ -618,6 +726,8 @@ def fetch_habitats(args, grid: Grid, sources: dict, src_dir, warnings: list):
         # paging parameters (paging was much slower under load); only if numberMatched exceeds what came back
         # are further pages requested with count/startIndex. Features are de-duplicated by id.
         # The unpaged order differs from the paged order, so once paging is needed it restarts at startIndex 0.
+        # byid: feature id -> feature (de-duplication); matched: total number of features the server
+        # reports for the bbox; pages: requests made; start: next startIndex; paged: paging mode on/off
         byid, matched, pages, start, paged = {}, None, 0, 0, False
         try:
             while True:
@@ -642,6 +752,8 @@ def fetch_habitats(args, grid: Grid, sources: dict, src_dir, warnings: list):
                 if not paged or not got or start >= matched:
                     break
         except (RuntimeError, TimeoutError) as exc:
+            # The WFS is the slowest and least reliable of the three services. By default the run goes on
+            # without it (terrain and depth schemes still work) and says so in summary.json "warnings".
             if args.habitats_required:
                 raise
             warnings.append(f"EUSeaMap WFS unavailable ({exc}); substrate/biozone/eunis schemes skipped and "
@@ -674,6 +786,8 @@ def fetch_habitats(args, grid: Grid, sources: dict, src_dir, warnings: list):
         warnings.append("no EUSeaMap habitat polygons in the AOI; substrate/biozone/eunis schemes skipped")
         LOG.warning(warnings[-1])
         return None
+    # Convert GeoJSON (lon/lat) to shapely geometries in the grid CRS. always_xy=True keeps the
+    # (lon, lat) axis order of GeoJSON; buffer(0) repairs self-intersecting polygons.
     from pyproj import Transformer
     from shapely.geometry import shape
     from shapely.ops import transform as stransform
@@ -705,17 +819,22 @@ def rasterize_attr(feats, attr, grid: Grid):
     from rasterio.features import rasterize
 
     def norm(p):
+        # the polygon's label, or "" if missing/placeholder
         s = str(p.get(attr) or "").strip()
         return "" if s.lower() in MISSING_LABELS else s
 
+    # 1) collect the spellings of every label (case-insensitive key) and pick one spelling per label
     variants: dict = {}
     for _, p in feats:
         s = norm(p)
         if s:
             variants.setdefault(s.lower(), set()).add(s)
     canon = {k: sorted(v, key=lambda x: (x.isupper(), x))[0] for k, v in variants.items()}
+    # 2) number the labels alphabetically from 1 (0 stays "no data")
     labels = sorted(set(canon.values()))
     lut = {lab: i + 1 for i, lab in enumerate(labels)}
+    # 3) burn every polygon into the grid with its code. A cell gets the value of the last polygon that
+    #    covers its centre; the polygons arrive sorted (large first) from fetch_habitats().
     shapes = []
     for g, p in feats:
         s = norm(p)
@@ -727,7 +846,12 @@ def rasterize_attr(feats, attr, grid: Grid):
 
 
 def fill_nearest(a):
-    """Fill NaNs with the nearest valid value (for coastal gaps in coarse env grids)."""
+    """Fill NaNs with the nearest valid value (for coastal gaps in coarse env grids).
+
+    Bio-ORACLE's 0.05 deg (~5 km) cells often have no value right at the coast, where the finer
+    bathymetry still has sea cells. distance_transform_edt returns, for every NaN cell, the index of
+    the closest valid cell, which is then copied in.
+    """
     from scipy.ndimage import distance_transform_edt
     bad = ~np.isfinite(a)
     if not bad.any() or bad.all():
@@ -737,7 +861,12 @@ def fill_nearest(a):
 
 
 def fetch_env(args, grid: Grid, sources: dict, src_dir, warnings: list):
-    """Return {var: array on grid}."""
+    """Get the seafloor environmental layers, resampled onto the grid: returns {var name: array}.
+
+    With ``--env-source biooracle`` each variable is requested from the Bio-ORACLE ERDDAP server as
+    CSV (one row per grid point: time, lat, lon, value) and rebuilt into a 2-D lon/lat array.
+    Otherwise ``--env-source`` is a folder containing one GeoTIFF per variable (``<var>.tif``).
+    """
     from rasterio.transform import from_origin
     out = {}
     src = args.env_source
@@ -751,6 +880,8 @@ def fetch_env(args, grid: Grid, sources: dict, src_dir, warnings: list):
         miny, maxy = max(miny, -89.975), min(maxy, 89.975)
         for v in args.env_list:
             ds, var = BIOORACLE[v]
+            # ERDDAP griddap query: variable[time][latitude][longitude], each as (start):stride:(stop).
+            # "(last)" = the latest time step = the 2010-2019 decade of the baseline.
             sel = (f"{var}[(last)][({miny:.4f}):1:({maxy:.4f})][({minx:.4f}):1:({maxx:.4f})]")
             url = f"{args.erddap_url}/{ds}.csv?{urllib.parse.quote(sel, safe='():,')}"
             LOG.info("fetching Bio-ORACLE %s: %s", v, url)
@@ -761,11 +892,14 @@ def fetch_env(args, grid: Grid, sources: dict, src_dir, warnings: list):
             lat = np.array([float(r[1]) for r in rows])
             lon = np.array([float(r[2]) for r in rows])
             val = np.array([float(r[3]) if r[3] not in ("", "NaN") else np.nan for r in rows])
+            # Rebuild the 2-D array from the point list: the unique latitudes/longitudes are the row/column
+            # centres. Latitudes are flipped so that row 0 is the northernmost row (raster convention).
             ulat, ulon = np.unique(lat), np.unique(lon)
             dy = float(np.median(np.diff(ulat))) if len(ulat) > 1 else 0.05
             dx = float(np.median(np.diff(ulon))) if len(ulon) > 1 else 0.05
             a = np.full((len(ulat), len(ulon)), np.nan)
             a[len(ulat) - 1 - np.searchsorted(ulat, lat), np.searchsorted(ulon, lon)] = val
+            # transform origin = top-left corner = half a cell west/north of the first cell centre
             tr = from_origin(ulon[0] - dx / 2, ulat[-1] + dy / 2, dx, dy)
             if np.isnan(a).all():
                 warnings.append(f"Bio-ORACLE {v}: all values missing in AOI; variable dropped")
@@ -798,14 +932,24 @@ def _crs(text):
 
 # --------------------------------------------------------------------------
 # Terrain
+#
+# All functions take ``z`` = elevation in metres on the analysis grid (NaN = land / no data) and
+# ``res`` = cell size in metres, and return an array of the same shape. They work on whole arrays
+# at once (no Python loops over cells), which keeps a 3-million-cell grid fast.
 # --------------------------------------------------------------------------
 def _neighbours(z):
-    """Return the 3x3 neighbourhood (a..i) of every cell.
+    """Return the 3x3 neighbourhood (a..i) of every cell, as 9 arrays named like this::
+
+        a b c        (north is up: a, b, c are the row above)
+        d e f        e = the cell itself
+        g h i
 
     A missing (NaN / off-grid) neighbour is extrapolated linearly from the opposite
     neighbour (2*centre - opposite), which is exact on a planar surface; if both are
     missing it takes the centre value. This avoids flattening slopes along coasts.
     """
+    # pad by one NaN cell so that shifting the array by one row/column stays in bounds;
+    # raw[k] is then "the value of neighbour k" for every cell at once
     zp = np.pad(z, 1, constant_values=np.nan)
     h, w = z.shape
     offs = dict(zip("abcdefghi", [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 0), (0, 1),
@@ -825,7 +969,12 @@ def _neighbours(z):
 
 
 def gradient_horn(z, res):
-    """Horn (1981) gradient. Rows run north -> south. Returns (dz/dx east, dz/dy north)."""
+    """Horn (1981) gradient. Rows run north -> south. Returns (dz/dx east, dz/dy north).
+
+    Horn's method is the standard GIS slope formula: a weighted difference across the 3x3 window
+    (weights 1-2-1, the centre row/column counted twice), which is less noisy than a plain
+    difference between two neighbours. The result is a dimensionless rise per metre.
+    """
     n = _neighbours(z)
     dzdx = ((n["c"] + 2 * n["f"] + n["i"]) - (n["a"] + 2 * n["d"] + n["g"])) / (8 * res)
     dzdy = ((n["a"] + 2 * n["b"] + n["c"]) - (n["g"] + 2 * n["h"] + n["i"])) / (8 * res)
@@ -833,24 +982,37 @@ def gradient_horn(z, res):
 
 
 def slope_deg(z, res):
+    """Slope in degrees: angle of the steepest gradient (0 = flat, 90 = vertical)."""
     gx, gy = gradient_horn(z, res)
     return np.degrees(np.arctan(np.hypot(gx, gy)))
 
 
 def box_sum(a, size):
-    """Sum over a size x size window (zero outside the array)."""
+    """Sum over a size x size window (zero outside the array).
+
+    uniform_filter computes the window *mean* very fast; multiplying by the window area turns it
+    into a sum. Used for counting: box_sum(mask, 9) = number of True cells in each 9x9 window.
+    """
     from scipy.ndimage import uniform_filter
     return uniform_filter(a.astype("float64"), size=size, mode="constant", cval=0.0) * (size * size)
 
 
 def vrm(z, res, size):
-    """Vector ruggedness measure (Sappington et al. 2007), 0 = flat, 1 = maximally rugged."""
+    """Vector ruggedness measure (Sappington et al. 2007), 0 = flat, 1 = maximally rugged.
+
+    Idea: give every cell an arrow of length 1 pointing straight out of the seabed surface (the
+    surface normal). Add up the arrows of all cells in a ``size`` x ``size`` window. On a smooth surface,
+    flat or evenly sloping, all arrows point the same way and the sum has length = number of cells.
+    On rugged seabed they point in different directions and partly cancel out.
+    VRM = 1 - |sum| / number of cells. Unlike slope, a steep but smooth slope has VRM ~ 0.
+    """
     gx, gy = gradient_horn(z, res)
+    # unit surface normal = (-dz/dx, -dz/dy, 1) / its length
     norm = np.sqrt(gx ** 2 + gy ** 2 + 1)
     valid = np.isfinite(z)
     comps = [np.where(valid, c / norm, 0.0) for c in (-gx, -gy, np.ones_like(gx))]
-    sums = [box_sum(c, size) for c in comps]
-    cnt = box_sum(valid, size)
+    sums = [box_sum(c, size) for c in comps]          # summed x, y, z components per window
+    cnt = box_sum(valid, size)                        # number of sea cells per window
     with np.errstate(invalid="ignore", divide="ignore"):
         r = np.sqrt(sums[0] ** 2 + sums[1] ** 2 + sums[2] ** 2) / cnt
     out = 1 - r
@@ -859,6 +1021,10 @@ def vrm(z, res, size):
 
 
 def annulus(r_in, r_out):
+    """Ring-shaped kernel (radii in cells): 1 for cells with r_in <= distance <= r_out, else 0.
+
+    For example annulus(1, 5) is an 11x11 array; the centre cell is always excluded.
+    """
     r = int(math.ceil(r_out))
     yy, xx = np.mgrid[-r:r + 1, -r:r + 1]
     d = np.hypot(yy, xx)
@@ -869,23 +1035,36 @@ def annulus(r_in, r_out):
 
 
 def bpi(z, res, r_in_m, r_out_m):
-    """Bathymetric position index: elevation minus mean elevation in an annulus (m)."""
+    """Bathymetric position index: elevation minus mean elevation in an annulus (m).
+
+    Positive BPI = the cell is higher than its surroundings (crest, bank, ridge); negative = lower
+    (trough, channel, depression); ~0 = flat or a constant slope. The annulus radii set the scale:
+    a fine BPI (e.g. 200-1000 m) finds small mounds, a broad BPI (e.g. 1-5 km) finds banks and basins.
+    """
     from scipy.signal import fftconvolve
-    r_in, r_out = r_in_m / res, max(r_out_m / res, 1.0)
+    r_in, r_out = r_in_m / res, max(r_out_m / res, 1.0)   # metres -> cells
     k = annulus(r_in, r_out)
     valid = np.isfinite(z)
     zf = np.where(valid, z, 0.0)
+    # NaN-aware mean over the ring: (sum of elevations of sea cells in the ring) / (number of sea cells
+    # in the ring). Both sums are convolutions with the ring kernel; FFT convolution is fast even for
+    # large rings (a 25-cell radius is a 51x51 kernel).
     s = fftconvolve(zf, k, mode="same")
     c = fftconvolve(valid.astype("float64"), k, mode="same")
     with np.errstate(invalid="ignore", divide="ignore"):
         m = s / c
-    m[c < 0.5] = np.nan
+    m[c < 0.5] = np.nan                                     # no sea cell in the ring (FFT round-off < 0.5)
     out = z - m
     out[~valid] = np.nan
     return out
 
 
 def standardise(a, mask):
+    """z-score: (a - mean) / SD, with mean and SD taken over the ``mask`` cells (the AOI's sea cells).
+
+    BPI in metres depends on the area (a 10 m mound matters on a flat shelf, not in a canyon). In SD
+    units the landform thresholds mean the same everywhere: '1 SD above the surroundings'.
+    """
     v = a[mask & np.isfinite(a)]
     if v.size < 2 or np.std(v) == 0:
         return np.zeros_like(a)
@@ -893,7 +1072,21 @@ def standardise(a, mask):
 
 
 def landform_classes(bpi_f_z, bpi_b_z, slope, t, slope_t):
-    """Simplified benthic terrain classification (after Lundblad et al. 2006 / Weiss 2001)."""
+    """Simplified benthic terrain classification (after Lundblad et al. 2006 / Weiss 2001).
+
+    Inputs: standardised fine and broad BPI (SD units), slope (deg), BPI threshold ``t`` and slope
+    threshold ``slope_t``. Rules in order of priority (highest first):
+
+    1. broad BPI <= -t  -> 1 Broad depression   (e.g. a basin or trough)
+    2. broad BPI >= +t  -> 2 Broad crest / high (e.g. a bank or ridge)
+    3. fine BPI  <= -t  -> 4 Local depression   (small hollow or channel)
+    4. fine BPI  >= +t  -> 5 Local crest        (small mound or reef top)
+    5. slope >= slope_t -> 3 Slope
+    6. otherwise        -> 6 Flat
+
+    The code applies the rules from lowest to highest priority, so each later assignment
+    overwrites the earlier ones.
+    """
     out = np.full(slope.shape, 6, dtype="uint16")  # Flat
     out[slope >= slope_t] = 3
     out[bpi_f_z >= t] = 5
@@ -904,6 +1097,11 @@ def landform_classes(bpi_f_z, bpi_b_z, slope, t, slope_t):
 
 
 def depth_zones(depth, breaks):
+    """Classify depth (m, positive down) into bands: breaks [30, 80] -> 1 '0-30 m', 2 '30-80 m', 3 '>80 m'.
+
+    np.digitize returns the index of the band each depth falls into; a depth equal to a break
+    goes into the deeper band.
+    """
     edges = [0.0] + list(breaks)
     codes = np.digitize(depth, breaks, right=False).astype("uint16") + 1
     labels = {}
@@ -915,18 +1113,35 @@ def depth_zones(depth, breaks):
 
 # --------------------------------------------------------------------------
 # k-means (numpy, deterministic)
+#
+# k-means groups cells with similar conditions: every cell is a point whose coordinates are its
+# (standardised) depth, slope, ruggedness, BPI and environmental values, and the algorithm finds
+# k cluster centres so that each cell is close to its centre. Implemented here in plain numpy (instead
+# of scikit-learn) to keep the Docker image small; a fixed seed makes runs reproducible.
 # --------------------------------------------------------------------------
 def _sqdist(X, C):
+    """Squared Euclidean distance between every row of X (points) and every row of C (centres).
+
+    Uses |x - c|^2 = |x|^2 - 2 x.c + |c|^2, which numpy evaluates as one matrix product.
+    Result shape: (number of points, number of centres).
+    """
     return (X ** 2).sum(1)[:, None] - 2 * X @ C.T + (C ** 2).sum(1)[None, :]
 
 
 def kmeans(X, k, seed=42, iters=100, fit_max=200_000):
+    """Cluster the rows of X into k groups. Returns (label per row 0..k-1, centres array k x features).
+
+    For speed the centres are fitted on at most ``fit_max`` randomly sampled rows; then every row
+    is assigned to its nearest centre (in chunks of 100,000 to limit memory).
+    """
     rng = np.random.default_rng(seed)
     n = X.shape[0]
     if n < k:
         raise InputError(f"k-means: only {n} valid cells for {k} clusters")
     fit = X[rng.choice(n, fit_max, replace=False)] if n > fit_max else X
-    # k-means++ initialisation
+    # k-means++ initialisation: the first centre is a random point; each next centre is drawn with
+    # probability proportional to the squared distance to the nearest existing centre, so the
+    # starting centres are spread out (gives better and more stable clusters than random starts)
     C = [fit[rng.integers(len(fit))]]
     d2 = _sqdist(fit, np.array(C))[:, 0]
     for _ in range(1, k):
@@ -935,6 +1150,8 @@ def kmeans(X, k, seed=42, iters=100, fit_max=200_000):
         C.append(fit[rng.choice(len(fit), p=p)])
         d2 = np.minimum(d2, _sqdist(fit, np.array(C[-1:]))[:, 0])
     C = np.array(C)
+    # Lloyd iterations: assign every point to its nearest centre, move each centre to the mean of
+    # its points; stop when the centres no longer move (or after `iters` rounds)
     for _ in range(iters):
         lab = np.argmin(_sqdist(fit, C), axis=1)
         newC = np.array([fit[lab == j].mean(0) if np.any(lab == j) else C[j] for j in range(k)])
@@ -947,8 +1164,18 @@ def kmeans(X, k, seed=42, iters=100, fit_max=200_000):
 
 # --------------------------------------------------------------------------
 # Diversity
+#
+# Habitat diversity uses the same indices as species diversity, with "habitat class" in place of
+# "species" and "number of cells" in place of "number of individuals". With p_i = share of class i:
+#   richness S        = number of classes present
+#   Shannon H'        = -sum(p_i * ln p_i)   (0 = one class; higher = more classes and more even)
+#   Gini-Simpson D    = 1 - sum(p_i^2)       (probability that two random cells differ in class)
+#   inverse Simpson   = 1 / sum(p_i^2)
+#   Pielou evenness J = H' / ln S            (1 = all classes equally common)
+#   effective number  = exp(H')              (number of equally common classes giving the same H')
 # --------------------------------------------------------------------------
 def diversity_from_counts(counts):
+    """Diversity indices from a list of class counts (e.g. [120, 30, 50] cells). Zero counts are ignored."""
     counts = np.asarray([c for c in counts if c > 0], dtype="float64")
     n = counts.sum()
     s = int(len(counts))
@@ -963,14 +1190,22 @@ def diversity_from_counts(counts):
 
 
 def window_diversity(classes, valid, size, min_valid):
-    """Moving-window richness, Shannon, Gini-Simpson and Pielou evenness rasters."""
-    n = box_sum(valid, size)
+    """Moving-window richness, Shannon, Gini-Simpson and Pielou evenness rasters.
+
+    For every cell, the indices are computed from the classes in the ``size`` x ``size`` window
+    centred on it. Instead of looping over cells, it loops over *classes*: for each class one box
+    filter counts how many cells of that class lie in every window, and the Shannon/Simpson sums
+    are built up class by class. Cells whose window has fewer than ``min_valid`` (fraction) classified
+    cells, and cells that are not classified themselves, get NaN.
+    """
+    n = box_sum(valid, size)                  # classified cells per window
     codes = np.unique(classes[valid])
-    H = np.zeros(classes.shape)
-    sp = np.zeros(classes.shape)
-    S = np.zeros(classes.shape)
+    H = np.zeros(classes.shape)               # Shannon, summed over classes
+    sp = np.zeros(classes.shape)              # sum of p^2 (Simpson)
+    S = np.zeros(classes.shape)               # richness
     with np.errstate(invalid="ignore", divide="ignore"):
         for c in codes:
+            # np.rint: box_sum works in floating point, so round the counts back to integers
             cnt = np.rint(box_sum(valid & (classes == c), size))
             p = np.where(n > 0, cnt / n, 0)
             H -= np.where(p > 0, p * np.log(p), 0)
@@ -989,6 +1224,7 @@ def window_diversity(classes, valid, size, min_valid):
 # Output helpers
 # --------------------------------------------------------------------------
 def write_geotiff(path, arr, transform, crs, desc=None, nodata=NODATA_F, dtype="float32"):
+    """Write one band as a plain compressed GeoTIFF (used for the raw inputs in sources/); NaN -> nodata."""
     import rasterio
     a = np.where(np.isfinite(arr), arr, nodata).astype(dtype)
     with rasterio.open(path, "w", driver="GTiff", width=a.shape[1], height=a.shape[0], count=1, dtype=dtype,
@@ -999,7 +1235,14 @@ def write_geotiff(path, arr, transform, crs, desc=None, nodata=NODATA_F, dtype="
 
 
 def write_cog(path, bands: dict, transform, crs, nodata, dtype, resampling="nearest"):
-    """Write a (multi-band) COG; bands = {description: array}."""
+    """Write a (multi-band) COG; bands = {description: array}.
+
+    A Cloud-Optimised GeoTIFF is a normal GeoTIFF with internal tiles and overviews, so web maps and
+    GIS can read parts of it quickly. GDAL's COG driver can only *copy* an existing file, so the
+    bands are written to a temporary tiled GTiff first and then copied as COG. Each band gets its
+    dict key as band description (visible in QGIS). ``resampling`` is used for the overviews:
+    'nearest' for class codes, 'average' for continuous values.
+    """
     import rasterio
     from rasterio.shutil import copy as rio_copy
     arrs = list(bands.values())
@@ -1020,6 +1263,7 @@ def write_cog(path, bands: dict, transform, crs, nodata, dtype, resampling="near
 
 
 def stats(a, mask):
+    """Summary statistics of ``a`` over the ``mask`` cells (NaN ignored), as written to summary.json."""
     v = a[mask & np.isfinite(a)]
     if v.size == 0:
         return {"n": 0, "mean": None, "sd": None, "min": None, "p10": None, "median": None, "p90": None,
@@ -1030,6 +1274,8 @@ def stats(a, mask):
 
 
 def quicklook_png(path, inner_t, depth, schemes, primary, win, title):
+    """Quick-look figure with up to 4 panels: bathymetry, landform classes, primary classes and
+    moving-window Shannon. Class legends show the 12 largest classes; grey = no data / land."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -1078,6 +1324,7 @@ def quicklook_png(path, inner_t, depth, schemes, primary, win, title):
 
 
 def _r(x, nd=6):
+    """Round for JSON output (keeps None as None)."""
     return None if x is None else round(float(x), nd)
 
 
@@ -1085,6 +1332,11 @@ def _r(x, nd=6):
 # Main workflow
 # --------------------------------------------------------------------------
 def run(args) -> dict:
+    """Run the whole analysis for parsed ``args`` and write all outputs. Returns the summary dict.
+
+    The steps are marked with ``# ---- <step> ----`` comments below. Arrays up to the "outputs"
+    step cover the *padded* grid; ``grid.inner(...)`` crops them to the AOI extent.
+    """
     t0 = time.time()
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -1095,6 +1347,9 @@ def run(args) -> dict:
     warnings: list = []
     sources: dict = {}
 
+    # ---- AOI and grid -----------------------------------------------------
+    # Padding = the farthest any calculation looks from a cell: the outer BPI radius plus one
+    # moving window. With it, AOI cells at the edge see real seabed instead of the array edge.
     aoi = resolve_aoi(args.aoi)
     pad_m = max(args.bpi_broad_m[1], args.bpi_fine_m[1]) + args.window * args.resolution
     grid = make_grid(aoi, args.crs, args.resolution, pad_m, args.max_cells)
@@ -1105,16 +1360,22 @@ def run(args) -> dict:
     elev_src, tr_src, crs_src = fetch_bathymetry(args, grid, sources, src_dir)
     if np.isnan(elev_src).all():
         raise NotFoundError("bathymetry has no valid values in the AOI")
+    # Choose the resampling: if the grid cells are much larger than the source cells, average all
+    # source cells inside each grid cell; otherwise interpolate bilinearly.
     lat_c = (aoi.bounds[1] + aoi.bounds[3]) / 2
     sres = src_res_m(tr_src, crs_src, lat_c)
     method = "average" if args.resolution >= 1.5 * sres else "bilinear"
     LOG.info("bathymetry source %dx%d (~%.0f m cells) -> resampling '%s'", elev_src.shape[1], elev_src.shape[0],
              sres, method)
     elev = warp_to_grid(elev_src, tr_src, crs_src, grid, method)
+    # sea = has data and is below sea level (deeper than --min-depth). EMODnet also has land
+    # elevations (> 0), so land is removed here. From now on land is NaN in `elev`.
     sea = np.isfinite(elev) & (elev < -args.min_depth)
     elev = np.where(sea, elev, np.nan)
 
-    # AOI mask on the padded grid
+    # AOI mask on the padded grid: True for cells whose centre lies inside the AOI. A bbox is drawn
+    # as a polygon with extra vertices (segmentize), because its straight lon/lat edges become
+    # curves in the projected grid.
     from rasterio.features import geometry_mask
     if aoi.kind == "polygon":
         from pyproj import Transformer
@@ -1128,10 +1389,12 @@ def run(args) -> dict:
         g = stransform(Transformer.from_crs("EPSG:4326", grid.crs, always_xy=True).transform,
                        box(*aoi.bounds).segmentize(0.01))
         in_aoi = ~geometry_mask([g], out_shape=grid.shape, transform=grid.transform, all_touched=False)
-    core = np.zeros(grid.shape, bool)
+    core = np.zeros(grid.shape, bool)            # the grid without its padding ring
     p = grid.pad
     core[p:grid.height - p, p:grid.width - p] = True
     in_aoi &= core
+    # `valid` (sea AND inside the AOI) is the set of cells all statistics and classes refer to.
+    # Terrain is still computed on all sea cells of the padded grid, so edge cells get full neighbourhoods.
     valid = sea & in_aoi
     if valid.sum() == 0:
         raise NotFoundError("no sea cells in the AOI (all land or outside the bathymetry coverage)")
@@ -1143,17 +1406,20 @@ def run(args) -> dict:
     rug = vrm(elev, grid.res, args.vrm_window)
     bpi_f = bpi(elev, grid.res, *args.bpi_fine_m)
     bpi_b = bpi(elev, grid.res, *args.bpi_broad_m)
-    bpi_fz = standardise(bpi_f, valid)
+    bpi_fz = standardise(bpi_f, valid)           # z-scores relative to this AOI (used by landforms, k-means)
     bpi_bz = standardise(bpi_b, valid)
     for name, a in (("slope", slope), ("vrm", rug), ("bpi_fine", bpi_f), ("bpi_broad", bpi_b)):
         a[~sea] = np.nan
 
     # ---- habitats / environment ------------------------------------------
+    # EUSeaMap is only downloaded if a scheme needs it (it is the slowest download)
     need_eusm = any(s in args.scheme_list for s in ("substrate", "biozone", "eunis", "combined"))
     feats = fetch_habitats(args, grid, sources, src_dir, warnings) if need_eusm else None
     env = fetch_env(args, grid, sources, src_dir, warnings)
 
     # ---- class schemes ----------------------------------------------------
+    # schemes[name] = {"array": uint16 class raster (0 outside `valid`), "labels": {code: label} of the
+    # classes that actually occur, "note": how the scheme was made}
     schemes: dict = {}
 
     def add(name, arr, labels, note):
@@ -1167,6 +1433,8 @@ def run(args) -> dict:
         add("landform", lf, LANDFORMS, "benthic terrain landform from standardised fine/broad BPI and slope")
     if "depth_zone" in args.scheme_list or "combined" in args.scheme_list:
         add("depth_zone", dz, dz_labels, f"depth bands with breaks {args.depth_break_list} m")
+    # EUSeaMap schemes: rasterise one polygon attribute per scheme. substrate and biozone are also
+    # needed (as parts) when only 'combined' was requested.
     eusm = {}
     if feats:
         for s, attr in EUSM_SCHEMES.items():
@@ -1190,6 +1458,9 @@ def run(args) -> dict:
                 warnings.append(f"scheme '{s}' needs EUSeaMap habitats (--habitats) and was skipped")
                 LOG.warning(warnings[-1])
 
+    # Combined scheme = every combination of zone x substrate x landform that occurs in the AOI,
+    # e.g. "Deep circalittoral | Sand | Flat". The zone is the EUSeaMap biozone if available, else the
+    # depth zone; substrate is left out if EUSeaMap is not available.
     if "combined" in args.scheme_list:
         parts = []
         zone = eusm.get("biozone") or (schemes["depth_zone"]["array"], dz_labels)
@@ -1197,9 +1468,11 @@ def run(args) -> dict:
         if "substrate" in eusm:
             parts.append(("substrate", eusm["substrate"]))
         parts.append(("landform", (lf, LANDFORMS)))
-        ok = valid.copy()
+        ok = valid.copy()                        # only cells classified in every part
         for _, (a, _l) in parts:
             ok &= a > 0
+        # Pack the part codes into one integer per cell ("base 1000": zone*10^6 + substrate*10^3 +
+        # landform; each part has fewer than 1000 classes), then number the distinct keys 1, 2, 3, ...
         keys = np.zeros(grid.shape, dtype="int64")
         for _, (a, labs) in parts:
             keys = keys * 1000 + a.astype("int64")
@@ -1217,8 +1490,10 @@ def run(args) -> dict:
             labels[c] = " | ".join(reversed(vals))
         add("combined", comb, labels, " x ".join(n for n, _ in parts))
 
+    # k-means scheme: unsupervised classes from terrain + environment (see the k-means section above)
     kmeans_info = None
     if "kmeans" in args.scheme_list:
+        # feature name -> raster; "env" in --kmeans-features expands to all environmental layers
         avail = {"depth": depth, "slope": slope, "vrm": rug, "bpi_fine": bpi_fz, "bpi_broad": bpi_bz, **env}
         names = []
         for f in parse_list(args.kmeans_features):
@@ -1229,21 +1504,25 @@ def run(args) -> dict:
             else:
                 warnings.append(f"k-means feature '{f}' not available; ignored")
                 LOG.warning(warnings[-1])
-        names = list(dict.fromkeys(names))
+        names = list(dict.fromkeys(names))       # drop duplicates, keep order
         if not names:
             raise InputError("no usable k-means features")
+        # one row per valid cell, one column per feature; rows with any NaN are left out
         X = np.column_stack([avail[n][valid] for n in names])
         okrow = np.isfinite(X).all(1)
+        # z-score every feature so that metres of depth and degrees of slope weigh equally
         mu, sd = X[okrow].mean(0), X[okrow].std(0)
         sd[sd == 0] = 1
         Xs = (X[okrow] - mu) / sd
         lab, C = kmeans(Xs, args.n_clusters, args.seed)
-        # order clusters by mean depth (or first feature) so codes are stable
+        # k-means numbers its clusters arbitrarily; renumber them by mean depth (or the first feature),
+        # so K1 is always the shallowest and the codes are comparable between runs
         order_f = names.index("depth") if "depth" in names else 0
         centres = C * sd + mu
         order = np.argsort(centres[:, order_f])
         rank = np.empty_like(order)
         rank[order] = np.arange(len(order))
+        # write the labels back into a raster: idx = flat positions of the cells that were clustered
         km = np.zeros(grid.shape, "uint16")
         idx = np.flatnonzero(valid)[okrow]
         km.flat[idx] = rank[lab] + 1
@@ -1262,6 +1541,9 @@ def run(args) -> dict:
         raise NotFoundError(f"primary scheme '{args.primary_scheme}' could not be computed (missing input data)")
 
     # ---- diversity --------------------------------------------------------
+    # Whole-AOI diversity per scheme: count the cells of each class, turn the counts into indices,
+    # and keep a class table (also written to classes.csv). On an equal-area grid every cell has the
+    # same area, so cell counts are proportional to areas.
     cell_km2 = grid.res ** 2 / 1e6
     vin = grid.inner(valid)
     diversity, class_rows = {}, []
@@ -1284,6 +1566,7 @@ def run(args) -> dict:
         diversity[name] = d
         LOG.info("%-10s richness %3d  Shannon %s  Simpson %s", name, d["richness"], d["shannon"], d["simpson"])
 
+    # Moving-window diversity for the primary scheme, computed on the padded grid and then cropped
     prim = schemes[args.primary_scheme]
     win = window_diversity(prim["array"], prim["array"] > 0, args.window, args.window_min_valid)
     win = {k: grid.inner(v) for k, v in win.items()}
@@ -1296,8 +1579,10 @@ def run(args) -> dict:
     }
 
     # ---- outputs ----------------------------------------------------------
+    # All rasters are cropped to the AOI extent (grid.inner) and use the matching transform `it`.
+    # Cells outside `valid` (land, outside the AOI) are written as nodata.
     it = grid.inner_transform()
-    outputs = {}
+    outputs = {}                                 # output kind -> file name, recorded in summary.json
     terr = {"depth_m": depth, "slope_deg": slope, "vrm": rug, "bpi_fine_m": bpi_f, "bpi_broad_m": bpi_b,
             "bpi_fine_z": bpi_fz, "bpi_broad_z": bpi_bz}
     terr_in = {k: np.where(vin, grid.inner(v), np.nan) for k, v in terr.items()}
@@ -1320,7 +1605,8 @@ def run(args) -> dict:
         w.writerows(class_rows)
     outputs["classes"] = "classes.csv"
 
-    ib = (it.c, it.f + vin.shape[0] * it.e, it.c + vin.shape[1] * it.a, it.f)
+    # summary.json: everything needed to interpret and reproduce the run (see README "Outputs")
+    ib = (it.c, it.f + vin.shape[0] * it.e, it.c + vin.shape[1] * it.a, it.f)   # (minx, miny, maxx, maxy)
     result = {
         "tool": {"name": "habitat_diversity_analysis", "version": __version__,
                  "run_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")},
@@ -1386,6 +1672,10 @@ def run(args) -> dict:
 
 
 def main(argv=None) -> int:
+    """Entry point: parse options, run, and translate exceptions into exit codes (see EXIT_*).
+
+    Logs go to stderr, so stdout stays free; every failure ends with one clear ERROR line.
+    """
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", stream=sys.stderr)
     try:
         args = parse_args(argv)

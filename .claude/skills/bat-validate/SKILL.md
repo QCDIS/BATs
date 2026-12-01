@@ -1,6 +1,6 @@
 ---
 name: bat-validate
-description: Build and validate a BAT in Docker and update its VALIDATION.md from the real results. Use when the user asks to validate, re-run validation, test, or check a BAT (BAT-SDM_MPAEU, BAT-eDNA_PEMA, BAT-eu_protected_marine_lists) after a change.
+description: Build and validate a BAT in Docker and update its VALIDATION.md from the real results. Use when the user asks to validate, re-run validation, test, or check a BAT (BAT-SDM_MPAEU, BAT-eDNA_PEMA, BAT-marine_habitat_diversity, BAT-eu_protected_marine_lists) after a change.
 ---
 
 # Validate a BAT
@@ -14,7 +14,8 @@ Each BAT has a `VALIDATION.md` that records what was actually run. Never edit nu
 | `src/BAT-SDM_MPAEU` | `bash run_validation.sh validation_runs_<UTC>` | Docker, internet (S3 `obis-maps`) | minutes |
 | `src/BAT-SDM_MPAEU` (all scenarios) | `bash run_all_scenarios.sh [OUT] [TAXONID] [MODEL]` | same | longer |
 | `src/BAT-eDNA_PEMA` | `bash run_validation.sh [--skip-build] [--no-markers] [--no-dada2] --out validation_runs_<UTC>` | Docker, internet first time (~1.3 GB DBs into `data/dbs/`), `../BIO-PEMA` | long (DADA2 build adds 5.3 GB image) |
-| `src/BAT-eu_protected_marine_lists` | `python validate_lists.py` (rewrites `VALIDATION.md`) | pandas; AWS CLI for the S3 spot check | short |
+| `src/BAT-marine_habitat_diversity` | `bash run_validation.sh validation_runs_<UTC>` | Docker, internet (EMODnet WCS/WFS, Bio-ORACLE ERDDAP) | minutes; EUSeaMap WFS can be slow |
+| `src/BAT-eu_protected_marine_lists` | `python -m pytest -q tests` then `python validate_lists.py` (rewrites `VALIDATION.md`; `--no-s3` skips the S3 spot check) | pandas, pytest; AWS CLI for the S3 spot check | short |
 
 Use a new timestamped folder (`validation_runs_$(date -u +%Y%m%dT%H%M%SZ)`) unless the user wants `validation_runs/` replaced — the scripts **wipe** the target folder first. Output folders are git-ignored.
 
@@ -35,7 +36,9 @@ docker run --rm --name bmd-bat-sdm-mpaeu --entrypoint python -w /app -e MPA_RUN_
 
 - `OUT/commands_and_results.txt`: build exit, pytest counts, per-run exit codes, error-case messages, validator summary.
 - SDM: expect build 0, pytest 31 passed online / 29 passed + 2 skipped offline, real runs 0, error cases 3/3/2/2/2, validator "ALL CHECKS PASSED" (191 PASS at last record). Differences from these are findings to report.
+- Habitat diversity: expect build 0, pytest 33 passed online / 31 passed + 2 skipped offline, 4 real runs 0, error cases 2/2/2/2/2/3/3, "offline == online" True for every section, validator 304 PASS "ALL CHECKS PASSED", 0 leftover containers. If the EUSeaMap WFS timed out, the runs still exit 0 but `summary.json` has `warnings` and fewer schemes. Treat that as a service problem and rerun, not as a pass.
 - eDNA: `OUT/validation_report.md` — "ALL CHECKS PASSED" and the `| PASS |` count.
+- Protected lists: 12 unit tests pass; `VALIDATION.md` checks section all PASS.
 
 ## Updating VALIDATION.md
 

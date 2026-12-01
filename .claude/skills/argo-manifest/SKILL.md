@@ -10,16 +10,21 @@ Templates: `src/Example-BMD-bat-workflow-manifests-main/` (one folder per workfl
 ## workflow.yaml
 
 - `kind: Workflow`, `generateName: bmd-<bat>-`, `podGC: OnWorkflowSuccess`, `artifactGC.forceFinalizerRemoval: true`, `entrypoint: main-workflow`.
-- Expose the BAT's parameters as `spec.arguments.parameters` with `description` and a working default (for SDM: taxonid 151324, scenario, decade, aoi, model, mask, threshold).
-- Pass parameters to the container as **env vars** (`MPA_TAXONID: "{{inputs.parameters.taxonid}}"`) — the BATs are designed for env-only runs — or as args.
+- Expose the BAT's parameters as `spec.arguments.parameters`, each with a `description` and a working default. Use the defaults from the validation runs:
+  - SDM: taxonid `151324`, scenario, decade, aoi `-4,51,9,61`, model, mask, threshold.
+  - Habitat diversity: aoi `-5.25,48.30,-4.95,48.50`, resolution `200`, primary_scheme `combined`, window `9`.
+  - eDNA: a config file supplied as an input artifact.
+- Pass parameters to the container as **env vars** (`MPA_*`, `MHD_*`, e.g. `MPA_TAXONID: "{{inputs.parameters.taxonid}}"`), or as args. The BATs are designed for env-only runs. Each BAT's parameter table in its README gives the env var names.
+- Polygon AOIs (habitat diversity takes GeoJSON only) come in as an input artifact mounted at a path that `MHD_AOI` points to.
+- Online BATs need egress to their data services: S3 `obis-maps` for SDM; EMODnet and Bio-ORACLE for habitat diversity; WoRMS/GBIF/OBIS/ChecklistBank for the lists build.
 - Image: the registry tag of `bmd-bat-<name>:<version>` (ask the user for the registry; don't invent one).
-- Output: the BAT's output dir (`/output` for SDM) as an artifact with `archive: none: {}`.
+- Output: the BAT's output dir (`/output` for SDM and habitat diversity) as an artifact with `archive: none: {}`.
 - The exit handler currently lives in the argo-connector (see the example README); don't add one unless asked.
 - For batches, use `withItems`/`withParam` fan-out over taxonids.
 
 ## ro-crate-metadata.json
 
-Copy the structure of `sdm-terrestrial/ro-crate-metadata.json`: workflow name, description, version, license, creator, the input parameters (`FormalParameter`), the data sources (e.g. MPA Europe dataset doi:10.5281/zenodo.23018410, licence CC BY-NC 4.0) and output files.
+Copy the structure of `sdm-terrestrial/ro-crate-metadata.json`: workflow name, description, version, license, creator, the input parameters (`FormalParameter`), the data sources and output files. Example data sources: the MPA Europe dataset (doi:10.5281/zenodo.23018410, CC BY-NC 4.0) for SDM; EMODnet Bathymetry DTM, EUSeaMap 2025 and Bio-ORACLE v3 (all CC-BY 4.0, citations in the README) for habitat diversity.
 
 ## Check
 

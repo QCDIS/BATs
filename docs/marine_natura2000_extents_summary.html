@@ -22,9 +22,9 @@ h2{font-size:23px;margin:8px 0 12px}h3{font-size:17px;margin:0 0 6px}.lead{font-
 .mapwrap{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:16px 0 24px}
 .maphead{padding:16px 18px 10px}.maphead p{margin:3px 0;color:var(--muted);font-size:13px}
 .layer-statuses{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.layer-status{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:20px;background:#f7fafc;padding:3px 9px;font-size:12px;color:var(--muted)}.layer-status::before{content:"";width:7px;height:7px;border-radius:50%;background:#8a9aa7}.layer-status.loading::before{background:#d18b22;animation:pulse 1s ease-in-out infinite}.layer-status.ready::before{background:#138477}.layer-status.error::before{background:#b54a4a}.layer-status.hidden::before{background:#8a9aa7}@keyframes pulse{50%{opacity:.35}}
-#map{height:540px;width:100%;background:#e8eff3}
-.legend{display:flex;flex-wrap:wrap;gap:14px;padding:12px 18px;border-top:1px solid var(--line);font-size:13px;color:#435969}
-.key{display:inline-flex;align-items:center;gap:7px}.swatch{width:17px;height:12px;border:2px solid;border-radius:3px}
+#map{position:relative;height:540px;width:100%;background:#e8eff3}
+.legend{display:flex;flex-wrap:wrap;gap:10px 14px;padding:12px 18px;border-top:1px solid var(--line);font-size:13px;color:#435969;align-items:center}
+.key{display:inline-flex;align-items:center;gap:7px}.swatch{width:17px;height:12px;border:2px solid;border-radius:3px}.legend .layer-status{padding:2px 8px;border:1px solid var(--line);border-radius:20px;background:#f7fafc;font-size:11px}.legend .overall-status{margin-left:auto}.legend .zoom-level{margin-left:auto;font:600 12px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);padding:3px 8px;border-left:1px solid var(--line)}
 table{width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden;margin:12px 0 22px}
 th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#edf3f6;font-size:13px}td{font-size:14px}
 code,.coords{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#edf3f6;padding:3px 6px;border-radius:5px}
@@ -32,7 +32,7 @@ code,.coords{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;backgrou
 .info{border-left:4px solid var(--teal);background:#eef8f6;padding:13px 16px;border-radius:0 9px 9px 0;margin:16px 0}
 .small{font-size:13px;color:var(--muted)}footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
 .marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:#c46a2733}.marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background:#c46a27;color:white;font-weight:750}
-.marker-cluster span{font-weight:750}
+.habitat-cluster{background:#4c78a833}.habitat-cluster div{background:#4c78a8;color:white}
 @media(max-width:760px){.grid{grid-template-columns:1fr}#map{height:430px}header{padding-top:30px;padding-bottom:30px}main{padding-left:14px;padding-right:14px}table{display:block;overflow-x:auto;white-space:normal}}
 </style>
 </head>
@@ -40,7 +40,7 @@ code,.coords{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;backgrou
 <header>
   <div class="eyebrow" style="color:#bfe4ef">BMD · Marine biodiversity · GIS / SDM</div>
   <h1>Marine study areas &amp; geographical extents</h1>
-  <p>A concise reference to the places and bounding boxes discussed in this conversation, with an interactive map of Europe-wide Natura 2000 site points and site polygons.</p>
+  <p>A concise reference to the places and bounding boxes discussed in this conversation, with an interactive map of Europe-wide Natura 2000 sites and site–habitat associations.</p>
 </header>
 <main>
 <section>
@@ -60,27 +60,21 @@ code,.coords{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;backgrou
 <section>
   <div class="eyebrow">02 · Coordinate extents</div>
   <h2>Natura 2000 site points and polygons</h2>
-  <p class="lead">The map keeps Extent A and B as separate overlays and shows Europe-wide Natura 2000 site points and site polygons as independent data layers.</p>
+  <p class="lead">The map keeps Extent A and B separate and shows site points plus site–habitat associations. Habitat entries use their parent site's geometry; the source does not contain separate habitat-boundary polygons.</p>
   <div class="grid" aria-label="Natura 2000 dataset summary">
-    <article class="card"><span class="tag">2009 Europe-wide dataset</span><h3>24,589</h3><p><b>Natura 2000 sites</b><br><span class="small">Distinct <code>SITECODE</code> values</span><br><a href="https://services6.arcgis.com/IrCHt1arNMmYtNtb/arcgis/rest/services/European_protected_sites_2009/FeatureServer/0/query?where=SITECODE%20IS%20NOT%20NULL&amp;outFields=SITECODE%2CsiteName%2CcountryCode&amp;returnGeometry=false&amp;returnDistinctValues=true&amp;f=html" target="_blank" rel="noopener">Site records reference ↗</a></p></article>
+    <article class="card"><span class="tag">2009 Europe-wide dataset</span><h3>24,589</h3><p><b>Natura 2000 sites</b><br><span class="small">Distinct <code>N2KSiteCode</code> values</span><br><a href="https://services6.arcgis.com/IrCHt1arNMmYtNtb/arcgis/rest/services/European_protected_sites_2009/FeatureServer/0/query?where=SITECODE%20IS%20NOT%20NULL&amp;outFields=SITECODE%2CsiteName%2CcountryCode&amp;returnGeometry=false&amp;returnDistinctValues=true&amp;f=html" target="_blank" rel="noopener">Site records reference ↗</a></p></article>
     <article class="card"><span class="tag">2009 Europe-wide dataset</span><h3>638</h3><p><b>Species codes</b><br><span class="small">Distinct non-null <code>speciesCode</code> values</span><br><a href="https://services6.arcgis.com/IrCHt1arNMmYtNtb/arcgis/rest/services/European_protected_sites_2009/FeatureServer/0/query?where=speciesCode%20IS%20NOT%20NULL&amp;outFields=speciesCode%2CspeciesName%2CSITECODE&amp;returnGeometry=false&amp;returnDistinctValues=true&amp;f=html" target="_blank" rel="noopener">Species records reference ↗</a></p></article>
-    <article class="card"><span class="tag">2009 Europe-wide dataset</span><h3>211</h3><p><b>Habitat codes</b><br><span class="small">Distinct non-null <code>habitatCode</code> values</span><br><a href="https://services6.arcgis.com/IrCHt1arNMmYtNtb/arcgis/rest/services/European_protected_sites_2009/FeatureServer/0/query?where=habitatCode%20IS%20NOT%20NULL&amp;outFields=habitatCode%2CdescriptionEn%2CSITECODE&amp;returnGeometry=false&amp;returnDistinctValues=true&amp;f=html" target="_blank" rel="noopener">Habitat records reference ↗</a></p></article>
+    <article class="card"><span class="tag">2009 Europe-wide dataset</span><h3>211</h3><p><b>Habitat codes</b><br><span class="small">Distinct non-null <code>N2KHabitatCode</code> values</span><br><a href="https://services6.arcgis.com/IrCHt1arNMmYtNtb/arcgis/rest/services/European_protected_sites_2009/FeatureServer/0/query?where=habitatCode%20IS%20NOT%20NULL&amp;outFields=habitatCode%2CdescriptionEn%2CSITECODE&amp;returnGeometry=false&amp;returnDistinctValues=true&amp;f=html" target="_blank" rel="noopener">Habitat records reference ↗</a></p></article>
   </div>
   <div class="mapwrap">
-    <div class="maphead"><h3>Study extents and Natura 2000 layers</h3><p>Toggle Extent A, Extent B, site points, and site polygons independently. The Natura layer is a historical 2009 Europe-wide copy.</p>
-      <div class="layer-statuses" aria-label="Map layer loading status" aria-live="polite">
-        <span id="basemap-status" class="layer-status loading">Basemap: loading</span>
-        <span id="points-status" class="layer-status loading">Site points: loading</span>
-        <span id="polygons-status" class="layer-status hidden">Site polygons: waiting for zoom 8</span>
-        <span id="overall-status" class="layer-status loading">Map: loading layers</span>
-      </div>
-    </div>
-    <div id="map" role="application" aria-label="Interactive map showing Extent A, Extent B, Natura 2000 site points and site polygons"></div>
-    <div class="legend">
-      <span class="key"><span class="swatch" style="border-color:#176b9b;background:#176b9b22"></span>Extent A · original broad extent</span>
-      <span class="key"><span class="swatch" style="border-color:#138477;background:#13847722"></span>Extent B · approximate Natura 2000 extent</span>
-      <span class="key"><span class="swatch" style="border-color:#c46a27;background:#c46a27;border-radius:50%;width:12px;height:12px"></span>Natura 2000 site points</span>
-      <span class="key"><span class="swatch" style="border-color:#4c78a8;background:#4c78a822"></span>Natura 2000 site polygons: different colors per site</span>
+    <div class="maphead"><h3>Study extents and Natura 2000 layers</h3><p>Toggle Extent A, Extent B, site points, and site polygons independently. The Natura layer is a historical 2009 Europe-wide copy.</p></div>
+    <div id="map" role="application" aria-label="Interactive map showing Extent A, Extent B, Natura 2000 sites and site–habitat associations"></div>
+    <div class="legend" aria-label="Map layer legend and loading status" aria-live="polite">
+      <span class="key"><span class="swatch" style="border-color:#176b9b;background:#176b9b22"></span>Extent A</span>
+      <span class="key"><span class="swatch" style="border-color:#138477;background:#13847722"></span>Extent B</span>
+      <span class="key"><span class="swatch" style="border-color:#c46a27;background:#c46a27;border-radius:50%;width:12px;height:12px"></span>N2K Sites <span id="points-status" class="layer-status loading">Loading…</span></span>
+      <span class="key"><span class="swatch" style="border-color:#4c78a8;background:#4c78a822"></span>N2K Habitats <span id="polygons-status" class="layer-status hidden">Loading…</span></span>
+      <span id="habitat-zoom-status" class="zoom-level" aria-label="N2K Habitats zoom level">z0</span>
     </div>
   </div>
   <div class="grid">
@@ -156,39 +150,25 @@ const osm = L.tileLayer('https://tile.openstreetmap.de/{z}/{x}/{y}.png',{
   attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · Tiles: OSM Germany / OSM France'
 }).addTo(map);
 const statusElements={
-  basemap:document.getElementById('basemap-status'),
   points:document.getElementById('points-status'),
-  polygons:document.getElementById('polygons-status'),
-  overall:document.getElementById('overall-status')
+  polygons:document.getElementById('polygons-status')
 };
+const habitatZoomStatus=document.getElementById('habitat-zoom-status');
 function setLayerStatus(key,state,message) {
   const element=statusElements[key];
   element.className=`layer-status ${state}`;
   element.textContent=message;
 }
-function updateOverallStatus() {
-  const failed=[statusElements.basemap,statusElements.points,statusElements.polygons].some(element=>element.classList.contains('error'));
-  const loading=[statusElements.basemap,statusElements.points,statusElements.polygons].some(element=>element.classList.contains('loading'));
-  setLayerStatus('overall',failed?'error':loading?'loading':'ready',failed?'Map: one or more layers failed':loading?'Map: loading layers':'Map: visible layers ready');
-}
 let failedBasemapTiles=0;
-osm.on('loading',()=>{setLayerStatus('basemap','loading','Basemap: loading');failedBasemapTiles=0;updateOverallStatus();});
+osm.on('loading',()=>{failedBasemapTiles=0;});
 osm.on('tileerror',event=>{
   const failedUrl=event.tile&&event.tile.src;
   if(failedUrl && event.tile.dataset.fallbackTried!=='true') {
     event.tile.dataset.fallbackTried='true';
     event.tile.src=failedUrl.replace('tile.openstreetmap.de','a.tile.openstreetmap.fr/osmfr');
-    return;
   }
-  failedBasemapTiles++;
-  updateOverallStatus();
-});
-osm.on('load',()=>{
-  setLayerStatus('basemap',failedBasemapTiles?'error':'ready',failedBasemapTiles?`Basemap: ${failedBasemapTiles} tile(s) failed`:'Basemap: ready');
-  updateOverallStatus();
 });
 const siteQueryUrl = 'https://services6.arcgis.com/IrCHt1arNMmYtNtb/arcgis/rest/services/European_protected_sites_2009/FeatureServer/0/query';
-const siteStatus = document.getElementById('site-status');
 const detailZoom=8;
 let activeSiteRequest;
 function escapeHtml(value) {
@@ -205,21 +185,37 @@ function makePointFeature(properties) {
   if(!Number.isFinite(longitude)||!Number.isFinite(latitude)) return null;
   return {type:'Feature',properties,geometry:{type:'Point',coordinates:[longitude,latitude]}};
 }
+function normalizeN2KFeature(feature) {
+  const properties={...feature.properties,N2KSiteCode:feature.properties.SITECODE};
+  if(feature.properties.habitatCode!=null) properties.N2KHabitatCode=feature.properties.habitatCode;
+  return {...feature,properties};
+}
 const pointSource=L.geoJSON(null,{
   pointToLayer:(feature,latlng)=>L.circleMarker(latlng,{radius:4,color:'#fff',weight:1,fillColor:'#c46a27',fillOpacity:.95}),
   onEachFeature:(feature,layer)=>{
     const p=feature.properties||{};
-    layer.bindPopup(`<b>${escapeHtml(p.siteName||p.SITECODE||'Natura 2000 site')}</b><br>${escapeHtml(p.SITECODE||'')} · ${escapeHtml(p.countryCode||'')}`);
+    layer.bindPopup(`<b>${escapeHtml(p.siteName||p.N2KSiteCode||'Natura 2000 site')}</b><br>${escapeHtml(p.N2KSiteCode||'')} · ${escapeHtml(p.countryCode||'')}`);
   }
 });
 const sitePoints=L.markerClusterGroup({disableClusteringAtZoom:detailZoom,chunkedLoading:true,chunkInterval:100,maxClusterRadius:45,showCoverageOnHover:false,spiderfyOnMaxZoom:true}).addTo(map);
 const sitePolygons=L.geoJSON(null,{
-  style:feature=>({color:habitatColor(feature.properties.SITECODE),weight:1,fillColor:habitatColor(feature.properties.SITECODE),fillOpacity:.36}),
+  style:feature=>({color:habitatColor(feature.properties.N2KSiteCode),weight:1,fillColor:habitatColor(feature.properties.N2KSiteCode),fillOpacity:.36}),
   onEachFeature:(feature,layer)=>{
     const p=feature.properties||{};
-    layer.bindPopup(`<b>${escapeHtml(p.siteName||'Natura 2000 site')}</b><br>${escapeHtml(p.SITECODE||'')} · ${escapeHtml(p.countryCode||'')}<br>${escapeHtml(p.siteType||'')}`);
+    layer.bindPopup(`<b>${escapeHtml(p.siteName||'Natura 2000 site')}</b><br>${escapeHtml(p.N2KSiteCode||'')} · ${escapeHtml(p.countryCode||'')}<br><b>Habitat:</b> ${escapeHtml(p.N2KHabitatCode||'Unknown')}`);
   }
 });
+const polygonPointSource=L.geoJSON(null,{
+  pointToLayer:(feature,latlng)=>L.circleMarker(latlng,{radius:4,color:'#4c78a8',weight:1.5,fillColor:'#4c78a8',fillOpacity:.95}),
+  onEachFeature:(feature,layer)=>{
+    const p=feature.properties||{};
+    layer.bindPopup(`<b>${escapeHtml(p.siteName||'Natura 2000 habitat')}</b><br>${escapeHtml(p.N2KSiteCode||'')} · ${escapeHtml(p.countryCode||'')}<br><b>Habitat:</b> ${escapeHtml(p.N2KHabitatCode||'Unknown')}<br>Zoom to ${detailZoom}+ for site geometry`);
+  }
+});
+const habitatClusters=L.markerClusterGroup({disableClusteringAtZoom:detailZoom,chunkedLoading:true,chunkInterval:100,maxClusterRadius:45,showCoverageOnHover:false,spiderfyOnMaxZoom:true,iconCreateFunction:function(cluster){
+  return L.divIcon({html:`<div><span>${cluster.getChildCount()}</span></div>`,className:'marker-cluster habitat-cluster',iconSize:L.point(40,40)});
+}});
+const habitatLayer=L.featureGroup([habitatClusters]).addTo(map);
 function createExtentLayer(name,color,bounds,corners,dashArray) {
   const extentLayer=L.featureGroup();
   L.rectangle(bounds,{color,weight:2.5,fillColor:color,fillOpacity:.09,dashArray}).addTo(extentLayer).bindPopup(`<b>${name}</b><br>${bounds[0][1]}° to ${bounds[1][1]}° longitude<br>${bounds[0][0]}° to ${bounds[1][0]}° latitude`);
@@ -228,9 +224,9 @@ function createExtentLayer(name,color,bounds,corners,dashArray) {
 }
 const extentA=createExtentLayer('Extent A · original broad extent','#176b9b',[[20,-41],[89,47]],[['SW',20,-41],['SE',20,47],['NE',89,47],['NW',89,-41]],null).addTo(map);
 const extentB=createExtentLayer('Extent B · approximate Natura 2000 extent (verify)','#138477',[[25.6,-37],[84.9,38.8]],[['SW',25.6,-37],['SE',25.6,38.8],['NE',84.9,38.8],['NW',84.9,-37]],'7 5').addTo(map);
-L.control.layers({'OpenStreetMap':osm},{'Natura 2000 site points · 2009 Europe-wide':sitePoints,'Natura 2000 site polygons · 2009 Europe-wide':sitePolygons,'Extent A · original broad extent':extentA,'Extent B · approximate Natura 2000 extent':extentB}).addTo(map);
+L.control.layers({'OpenStreetMap':osm},{'Natura 2000 site points · 2009 Europe-wide':sitePoints,'N2K Habitats · 2009 Europe-wide':habitatLayer,'Extent A · original broad extent':extentA,'Extent B · approximate Natura 2000 extent':extentB}).addTo(map);
 let siteRequestVersion=0;
-async function queryFeatures(params,controller) {
+async function queryFeatures(params,controller,keyFunction) {
   const features=[];
   let resultOffset=0;
   while(true) {
@@ -239,11 +235,11 @@ async function queryFeatures(params,controller) {
     const data=await response.json();
     if(data.error) throw new Error(data.error.message||'Natura query failed');
     const batch=data.features||[];
-    features.push(...batch);
-    if(batch.length<1000||resultOffset>=30000) break;
+    features.push(...batch.map(normalizeN2KFeature));
+    if(batch.length<1000||resultOffset>=50000) break;
     resultOffset+=batch.length;
   }
-  return [...new Map(features.map(feature=>[feature.properties.SITECODE||feature.properties.siteCode_1,feature])).values()];
+  return [...new Map(features.map(feature=>[keyFunction(feature),feature])).values()];
 }
 async function updateSitePoints() {
   if(activeSiteRequest) activeSiteRequest.abort();
@@ -252,34 +248,45 @@ async function updateSitePoints() {
   const requestTimeout=setTimeout(()=>activeSiteRequest.abort(),60000);
   const bounds=map.getBounds();
   const detailed=map.getZoom()>=detailZoom;
-  setLayerStatus('points','loading','Site points: loading');
-  setLayerStatus('polygons',detailed?'loading':'hidden',detailed?'Site polygons: loading':`Site polygons: waiting for zoom ${detailZoom}`);
-  updateOverallStatus();
+  const currentZoom=map.getZoom();
+  habitatZoomStatus.textContent=`z${currentZoom}`;
+  setLayerStatus('points','loading','Loading…');
+  setLayerStatus('polygons','loading','Loading...');
   const common={where:'1=1',geometry:[bounds.getWest(),bounds.getSouth(),bounds.getEast(),bounds.getNorth()].join(','),geometryType:'esriGeometryEnvelope',inSR:'4326',spatialRel:'esriSpatialRelIntersects',outFields:'SITECODE,siteName,countryCode,siteType,longitude,latitude',resultRecordCount:'1000',f:'geojson'};
   try {
-    const pointRows=await queryFeatures({...common,returnGeometry:'false'},activeSiteRequest);
+    const pointRows=await queryFeatures({...common,returnGeometry:'false'},activeSiteRequest,feature=>feature.properties.N2KSiteCode);
     if(requestVersion!==siteRequestVersion) return;
     const points=pointRows.map(feature=>makePointFeature(feature.properties)).filter(Boolean);
     pointSource.clearLayers();
     pointSource.addData({type:'FeatureCollection',features:points});
     sitePoints.clearLayers();
     sitePoints.addLayers(pointSource.getLayers());
-    setLayerStatus('points','ready',`Site points: ${points.length.toLocaleString()} ready`);
-    updateOverallStatus();
+    setLayerStatus('points','ready',`${points.length.toLocaleString()} ready`);
     sitePolygons.clearLayers();
+    habitatClusters.clearLayers();
+    polygonPointSource.clearLayers();
+    const habitatRows=await queryFeatures({...common,where:'habitatCode IS NOT NULL',outFields:'SITECODE,siteName,countryCode,siteType,longitude,latitude,habitatCode,descriptionEn',returnGeometry:'false'},activeSiteRequest,feature=>`${feature.properties.N2KSiteCode}|${feature.properties.N2KHabitatCode}`);
+    if(requestVersion!==siteRequestVersion) return;
+    const habitatPoints=habitatRows.map(feature=>makePointFeature(feature.properties)).filter(Boolean);
+    polygonPointSource.addData({type:'FeatureCollection',features:habitatPoints});
+    habitatClusters.addLayers(polygonPointSource.getLayers());
+    if(!habitatLayer.hasLayer(habitatClusters)) habitatLayer.addLayer(habitatClusters);
     if(detailed) {
-      const polygonRows=await queryFeatures({...common,returnGeometry:'true',outSR:'4326',geometryPrecision:'2',maxAllowableOffset:'0.01'},activeSiteRequest);
+      const habitatPolygons=await queryFeatures({...common,where:'habitatCode IS NOT NULL',outFields:'SITECODE,siteName,countryCode,siteType,habitatCode,descriptionEn',returnGeometry:'true',outSR:'4326',geometryPrecision:'2',maxAllowableOffset:'0.01'},activeSiteRequest,feature=>`${feature.properties.N2KSiteCode}|${feature.properties.N2KHabitatCode}`);
       if(requestVersion!==siteRequestVersion) return;
-      sitePolygons.addData({type:'FeatureCollection',features:polygonRows});
-      if(!map.hasLayer(sitePolygons)) sitePolygons.addTo(map);
-      setLayerStatus('polygons','ready',`Site polygons: ${polygonRows.length.toLocaleString()} ready`);
-    } else if(map.hasLayer(sitePolygons)) map.removeLayer(sitePolygons);
-    updateOverallStatus();
+      sitePolygons.addData({type:'FeatureCollection',features:habitatPolygons});
+      habitatClusters.clearLayers();
+      if(habitatLayer.hasLayer(habitatClusters)) habitatLayer.removeLayer(habitatClusters);
+      if(!habitatLayer.hasLayer(sitePolygons)) habitatLayer.addLayer(sitePolygons);
+      setLayerStatus('polygons','ready',`${habitatPolygons.length.toLocaleString()} ready`);
+    } else {
+      if(habitatLayer.hasLayer(sitePolygons)) habitatLayer.removeLayer(sitePolygons);
+      setLayerStatus('polygons','ready',`${habitatPoints.length.toLocaleString()} ready`);
+    }
   } catch(error) {
     if(requestVersion===siteRequestVersion) {
-      setLayerStatus('points','error','Site points: failed');
-      if(detailed) setLayerStatus('polygons','error','Site polygons: failed');
-      updateOverallStatus();
+      setLayerStatus('points','error','Failed');
+      if(detailed) setLayerStatus('polygons','error','Failed');
     }
   } finally {
     clearTimeout(requestTimeout);

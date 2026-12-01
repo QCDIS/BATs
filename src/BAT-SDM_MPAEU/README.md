@@ -192,12 +192,33 @@ docker run --rm --name bmd-bat-sdm-mpaeu --entrypoint python -w /app -e MPA_RUN_
 `run_validation.sh [OUT_DIR]` (Git Bash; default `OUT_DIR` = `validation_runs`, which is wiped first) runs the complete validation recorded in [VALIDATION.md](VALIDATION.md).
 It covers the build, both pytest modes, the real runs, the error cases and the independent output checks (`tests/validate_outputs.py`).
 
+## Species with published models
+
+`data/mpaeu_sdm_species.csv` lists every taxon that has outputs under `s3://obis-maps/sdm/species/`. It has 12,039 rows (built 2026-12-01), the same AphiaIDs as `species-details.csv`. Columns:
+
+- `taxonid`: the WoRMS AphiaID, i.e. `--taxonid`.
+- `scientificName`, `authority`, `status`, `valid_AphiaID`, `valid_name`, `rank`, `kingdom` … `genus`: from the project's source list `sdm/source/model=mpaeu/data/all_splist_*.csv`. The name is the one published with the model in its STAC item. 428 taxa are not `accepted` in WoRMS, so check `valid_AphiaID` before joining with other sources.
+- `group`, `methods`, `has_ensemble`, `n_scenarios`, `scenarios`, `fit_n_points`, `hab_depth`: from the taxon's STAC item (`sdm/stac/species-catalog/species-mpaeu/species-mpaeu-collection/taxonid={ID}/taxonid={ID}.json`). `methods` uses the `--model` names (`rf` = `rf_classification_ds`). `scenarios` is `all` when all 11 scenario layers exist; at the time of the build every taxon had all 11.
+- `in_bat_species_csv`: the AphiaID is in `species-details.csv`, so the tool accepts it.
+- `eu_protected`: the id matches `aphiaid` or `mpaeu_taxonid` in `../BAT-eu_protected_marine_lists/eu_protected_marine_species.csv`. 333 taxa match.
+
+**Not every taxon has an ensemble.** Only 9,392 of the 12,039 taxa have one, so the default `--model ensemble` fails for the other 2,647. Pick a model from `methods`. For 1,284 rare taxa the only model is `esm` (ensemble of small models), which this tool does not read.
+
+To refresh the list (standard library only, takes about 7 minutes; the STAC items are cached, so a re-run only fetches new taxa; `--refresh` ignores the cache):
+
+```powershell
+python build_species_list.py
+```
+
+Ids missing from the source list are resolved as AphiaIDs through the WoRMS REST API (`AphiaRecordsByAphiaIDs`). `name_source` records where each name came from (`splist`, `worms` or `stac`).
+
 ## Files
 
 | Path | Purpose |
 |---|---|
 | `mpa_sdm_analysis.py` | The tool (argparse CLI + `MPA_*` environment variables) |
 | `data/species-details.csv` | Species list copied from `BIO-MPA-mpaeu_maps-main` (AphiaID, taxonomy, `possibleLicense`) |
+| `data/mpaeu_sdm_species.csv`, `build_species_list.py` | Every taxon that has outputs in the bucket, with its name and taxonomy, the methods and scenarios it has, and whether it is EU-protected. See "Species with published models" |
 | `Dockerfile`, `requirements.txt` | `python:3.12-slim-bookworm`, pinned rasterio/numpy/pandas/pyarrow/matplotlib/geopandas; non-root user; `ENTRYPOINT` = the script |
 | `tests/` | `test_unit.py` (offline), `test_integration_s3.py` (`MPA_RUN_INTEGRATION=1`), `validate_outputs.py` (independent checker) |
 | `run_validation.sh`, `VALIDATION.md`, `validation_runs/` | Validation script, its record, and its outputs |

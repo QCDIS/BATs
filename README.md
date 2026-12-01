@@ -27,6 +27,7 @@ BATs/
 │   ├── BAT-SDM_MPAEU/                        # BAT: marine SDM / habitat suitability (Python + Docker)
 │   ├── BAT-eu_protected_marine_lists/        # BAT input: EU-protected marine species and habitat lists (CSV)
 │   ├── BAT-marine_habitat_diversity/         # BAT: marine habitat / seafloor diversity (Python + Docker)
+│   ├── BAT-Policy/                           # plan: BAT outputs for policy makers (indicators, briefs, roadmap)
 │   ├── BIO-PEMA/                             # upstream: PEMA Nextflow pipeline (reference for BAT-eDNA_PEMA)
 │   ├── BIO-MPA-mpaeu_sdm-main/               # upstream: MPA Europe SDM modelling code (R)
 │   ├── BIO-MPA-mpaeu_msdm-main/              # upstream: obissdm R package (OBIS/GBIF data functions)
@@ -71,7 +72,7 @@ summary and main communities. Rebuild it with `/graphify` in Claude Code.
 - [MPA Europe SDM scan report](./docs/BIO-MPA_mpaeu_scan_report.html): review of the MPA Europe SDM code.
 - [Freshwater SDM scan report](./docs/BMD-freshwater_sdm_IAS_scan_report.html): review of the freshwater SDM example.
 - [Marine SDM for NaaVRE plan](./docs/PLAN-Marine%20SDM%20for%20BMD%20in%20the%20NaaVRE-20261125.html): plan for running the marine SDM BAT in the NaaVRE.
-- [BAT outputs for policy makers](./docs/policy_makers_plan.md): plan for turning BAT outputs into indicators, maps and reporting templates for marine policy (MSFD, Habitats/Birds Directives, MPAs, MSP).
+- [BAT outputs for policy makers](./src/BAT-Policy/policy_makers_plan.md): plan for turning BAT outputs into indicators, maps and reporting templates for marine policy (MSFD, Habitats/Birds Directives, MPAs, MSP).
 - [GBIF vs. OBIS](./docs/GBIF-OBIS_WoRMS.md): how the two handle taxonomic names and identifiers (WoRMS).
 - The MPA Europe data paper (PDF) the SDM BAT is based on.
 

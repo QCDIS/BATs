@@ -1,6 +1,6 @@
 # BAT outputs for policy makers: plan
 
-**Status:** draft plan, 2026-12-01. Follows up the WP5 monthly meeting note in [BMD-Slack.md](../BMD-Slack.md)
+**Status:** draft plan, 2026-12-01. Follows up the WP5 monthly meeting note in [BMD-Slack.md](../../BMD-Slack.md)
 ("BATs output for policy (stakeholder), may come from WP1"). Nothing in this plan has been built yet. The policy
 questions and instrument mapping should be checked with WP1 and with real users before Phase 2.
 
@@ -224,7 +224,7 @@ A three-level confidence label per number (high / medium / low), derived from th
 | Channel | What | Status |
 |---|---|---|
 | **BMD Argo workflows** | One `workflow.yaml` + RO-Crate per BAT (the `argo-manifest` skill and `src/Example-BMD-bat-workflow-manifests-main/` give the pattern), plus a **DAG workflow** for the chained products of section 4 (lists → fan-out SDM batch → habitat diversity → aggregator). All BATs already take environment variables, which is how Argo calls them. | Not written yet for any marine BAT |
-| **NaaVRE** | The same chain as NaaVRE cells, following [the NaaVRE SDM plan](PLAN-Marine%20SDM%20for%20BMD%20in%20the%20NaaVRE-20261125.html); good for analysts who adapt the AOI or species set. | Plan only |
+| **NaaVRE** | The same chain as NaaVRE cells, following [the NaaVRE SDM plan](../../docs/PLAN-Marine%20SDM%20for%20BMD%20in%20the%20NaaVRE-20261125.html); good for analysts who adapt the AOI or species set. | Plan only |
 | **Dashboard** | A read-only web page per AOI: indicator tiles, the maps, the species table with filters per instrument, download buttons for the brief and GIS layers. Fed by precomputed runs for standard AOIs (all Natura 2000 marine sites, MSFD sub-regions), on-demand runs for custom polygons. | Not started |
 | **Precomputed products** | Batch runs for the 333 protected taxa × 11 scenario layers × standard AOIs, stored as Parquet + COGs with RO-Crate provenance. Each SDM run takes 5–12 s, so one AOI is ~1 hour single-threaded and parallelises well. | Not started |
 | **Data portals** | Hand-over of indicator layers to EMODnet/EEA formats where WP1 sees demand. | To discuss with WP1 |
@@ -233,7 +233,7 @@ A three-level confidence label per number (high / medium / low), derived from th
 
 **Data and science**
 
-1. No temporal-trend BAT yet (BAT 2 in [BMD-Slack.md](../BMD-Slack.md)): "status and trends" questions in MSFD and
+1. No temporal-trend BAT yet (BAT 2 in [BMD-Slack.md](../../BMD-Slack.md)): "status and trends" questions in MSFD and
    Art. 17 need observed change, not only modelled change.
 2. 73 protected taxa have no SDM, 2,647 MPA Europe taxa have no ensemble, and 1,284 rare taxa have only an ESM model
    that the SDM BAT cannot read. Rare and threatened species are over-represented among these.

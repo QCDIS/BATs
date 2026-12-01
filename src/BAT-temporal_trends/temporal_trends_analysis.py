@@ -87,20 +87,94 @@ import pandas as pd
 __version__ = "1.0.0"
 LOG = logging.getLogger("temporal_trends")
 
-# --------------------------------------------------------------------------
-# Constants (APIs checked on 2026-12-01, see README.md)
-# --------------------------------------------------------------------------
-OBIS_API = "https://api.obis.org/v3"
+# ==========================================================================
+# SETTINGS - every fixed value the script uses, in one place
+# ==========================================================================
+# Part A holds the DEFAULTS of the user parameters. Each one can be changed
+# per run with its CLI flag or TT_* environment variable (see PARAMS below),
+# so editing them here only changes what happens when nothing is given.
+# Part B holds technical settings (API limits, page sizes, plot layout) that
+# are not exposed as parameters; change them here if you really need to.
+
+# ---- A1. Data source and area -------------------------------------------
+DEFAULT_SOURCE = "obis"             # where the data comes from: obis | gbif | csv
+DEFAULT_AOI = "europe"              # area of interest (see resolve_aoi for the accepted forms)
+EUROPE_BBOX = (-41.0, 20.0, 47.0, 89.0)     # minx, miny, maxx, maxy; same extent as BAT-SDM_MPAEU
+GLOBAL_BBOX = (-180.0, -90.0, 180.0, 90.0)  # the whole world, used for --aoi global
+OBIS_API = "https://api.obis.org/v3"        # APIs checked on 2026-12-01, see README.md
 GBIF_API = "https://api.gbif.org/v1"
-GBIF_OFFSET_LIMIT = 100_000            # GBIF search API: offset + limit <= 100,000
-EUROPE_BBOX = (-41.0, 20.0, 47.0, 89.0)  # same European extent as BAT-SDM_MPAEU
+
+# ---- A2. Study period and time bins ---------------------------------------
+DEFAULT_START_YEAR = 1990           # first year analysed (inclusive)
+DEFAULT_END_YEAR = 2019             # last year analysed (inclusive)
+DEFAULT_BIN_YEARS = 5               # width of one time bin, e.g. 1990-1994
+YEAR_MIN, YEAR_MAX = 1600, 2100     # plausible range for start/end year (input check)
+
+# ---- A3. Taxonomic groups ------------------------------------------------
 RANKS = ["kingdom", "phylum", "class", "order", "family", "genus"]  # ranks usable as --group-rank
-ALL = "ALL"  # name of the pseudo-group that pools all taxonomic groups (the whole community)
-PROTECTED_CSV_DEFAULT = str(Path(__file__).resolve().parent / "data" / "eu_protected_marine_species.csv")
-USER_AGENT = f"bmd-bat-temporal-trends/{__version__} (+https://github.com/)"
+DEFAULT_GROUP_RANK = "class"        # species are grouped by this rank (e.g. class Teleostei)
+ALL = "ALL"                         # pseudo-group that pools all groups (the whole community)
+UNASSIGNED_GROUP = "unassigned"     # group of records that lack a value at the grouping rank
+
+# ---- A4. Diversity and effort standardisation ---------------------------
+DEFAULT_WEIGHT = "records"          # Shannon/Simpson/Bray-Curtis weights: records | abundance
+DEFAULT_EFFORT = "rarefy"           # richness standardisation: rarefy | none
+DEFAULT_RAREFY_N = 0                # records to rarefy to; 0 = smallest sufficient bin of the group
+
+# ---- A5. Data sufficiency and statistics ---------------------------------
+DEFAULT_MIN_RECORDS_BIN = 50        # a group's bin needs this many records to be "sufficient"
+DEFAULT_MIN_BINS_SPECIES = 3        # a species must occur in this many bins to get a winner/loser test
+DEFAULT_MIN_BINS_TREND = 4          # a trend test needs this many sufficient bins
+MIN_BINS_SPECIES_FLOOR = 2          # lowest value allowed for --min-bins-species
+MIN_BINS_TREND_FLOOR = 3            # lowest value allowed for --min-bins-trend
+DEFAULT_ALPHA = 0.05                # significance level of the Mann-Kendall tests
+YEARS_PER_DECADE = 10               # converts per-year slopes into per-decade change
 # per-bin metrics that get a trend test (columns of bin_metrics.csv)
 METRICS = ["n_records", "n_species", "richness_rarefied", "chao1", "shannon", "simpson",
            "pielou", "abundance_total", "share_records"]
+# how a species' reporting-rate trend translates into its status
+SPECIES_STATUS = {"increasing": "winner", "decreasing": "loser", "no trend": "stable"}
+
+# ---- A6. Cleaning and protected species ---------------------------------
+DEFAULT_DEDUPE = True               # drop duplicate records (same species, date, place, dataset)
+DEFAULT_PROTECTED_ONLY = False      # keep only EU-protected species
+PROTECTED_CSV_DEFAULT = str(Path(__file__).resolve().parent / "data" / "eu_protected_marine_species.csv")
+
+# ---- A7. Download limits -------------------------------------------------
+DEFAULT_OBIS_MODE = "auto"          # obis: records | checklist | auto (records if small enough)
+DEFAULT_MAX_RECORDS = 100_000       # largest query downloaded record by record
+
+# ---- A8. Outputs ---------------------------------------------------------
+DEFAULT_OUTPUT_DIR = "./output"
+DEFAULT_WRITE_RECORDS = True        # write the filtered records to records.csv
+DEFAULT_PNG = True                  # write the quick-look PNGs
+DEFAULT_LOG_LEVEL = "INFO"
+SUMMARY_TOP_SPECIES = 10            # winners / losers listed in summary.json
+CSV_FLOAT_FORMAT = "%.10g"          # CSV outputs keep 10 significant digits
+JSON_DECIMALS = 6                   # summary.json floats are rounded to 6 decimals
+
+# ---- B1. HTTP and API paging (technical) --------------------------------
+USER_AGENT = f"bmd-bat-temporal-trends/{__version__} (+https://github.com/)"
+HTTP_RETRIES = 4                    # attempts per request (back-off 1, 2, 4, 8 s)
+HTTP_TIMEOUT_S = 120                # socket timeout per request
+HTTP_DEADLINE_FACTOR = 3            # hard total limit per attempt = factor x timeout
+HTTP_CHUNK_BYTES = 1 << 16          # read responses in 64 KiB chunks
+OBIS_PAGE_SIZE = 5000               # records / checklist taxa per OBIS request
+GBIF_PAGE_SIZE = 300                # records per GBIF search request (API maximum)
+GBIF_OFFSET_LIMIT = 100_000         # GBIF search API: offset + limit <= 100,000
+AOI_WKT_MAX_LEN = 4000              # longer AOI polygons are simplified before being sent to the APIs
+AOI_SIMPLIFY_START_TOL = 0.005      # first simplification tolerance (degrees), doubled until short enough
+AOI_SIMPLIFY_MAX_TOL = 1.0          # beyond this the polygon's bounding box is sent instead
+
+# ---- B2. Record handling (technical) ------------------------------------
+EVENT_PARENT_LEVELS = 3             # child events inherit date/position from up to 3 parent levels
+EVENT_COORD_DECIMALS = 4            # coordinates rounded this far when building a missing eventID
+TREND_SIG_DIGITS = 9                # values rounded to 9 significant digits before trend tests
+
+# ---- B3. Plots (technical) -----------------------------------------------
+PLOT_TOP_GROUPS = 6                 # timeseries.png shows the largest groups plus ALL
+PLOT_TOP_SPECIES = 12               # species_trends.png shows up to this many winners and losers
+PLOT_DPI = 110
 
 # process exit codes (same convention as the other BATs; Argo/NaaVRE read them)
 EXIT_OK, EXIT_ERROR, EXIT_INPUT, EXIT_NOTFOUND = 0, 1, 2, 3
@@ -133,56 +207,56 @@ def str2bool(v) -> bool:
 # environment variable and a key in summary.json -> "parameters".
 # Columns: (dest, flag, env, type, default, help, choices)
 PARAMS = [
-    ("source", "--source", "TT_SOURCE", str, "obis", "Data source", ["obis", "gbif", "csv"]),
+    ("source", "--source", "TT_SOURCE", str, DEFAULT_SOURCE, "Data source", ["obis", "gbif", "csv"]),
     ("input", "--input", "TT_INPUT", str, "",
      "source=csv: Darwin Core occurrence CSV/TSV or DwC-A zip (occurrence or event core)", None),
     ("event_file", "--event-file", "TT_EVENT_FILE", str, "",
      "source=csv: optional DwC event table joined on eventID (date/coordinates)", None),
-    ("aoi", "--aoi", "TT_AOI", str, "europe",
+    ("aoi", "--aoi", "TT_AOI", str, DEFAULT_AOI,
      "Area of interest: 'europe', 'global', bbox 'minx,miny,maxx,maxy' (EPSG:4326), WKT polygon "
      "or path to a GeoJSON file", None),
     ("taxon", "--taxon", "TT_TAXON", str, "",
      "Comma-separated taxa: WoRMS AphiaIDs (obis/csv), GBIF taxon keys (gbif) or scientific names; "
      "'' = all taxa", None),
-    ("start_year", "--start-year", "TT_START_YEAR", int, 1990, "First year (inclusive)", None),
-    ("end_year", "--end-year", "TT_END_YEAR", int, 2019, "Last year (inclusive)", None),
-    ("bin_years", "--bin-years", "TT_BIN_YEARS", int, 5, "Width of the time bins in years", None),
-    ("group_rank", "--group-rank", "TT_GROUP_RANK", str, "class",
+    ("start_year", "--start-year", "TT_START_YEAR", int, DEFAULT_START_YEAR, "First year (inclusive)", None),
+    ("end_year", "--end-year", "TT_END_YEAR", int, DEFAULT_END_YEAR, "Last year (inclusive)", None),
+    ("bin_years", "--bin-years", "TT_BIN_YEARS", int, DEFAULT_BIN_YEARS, "Width of the time bins in years", None),
+    ("group_rank", "--group-rank", "TT_GROUP_RANK", str, DEFAULT_GROUP_RANK,
      "Taxonomic rank defining the groups ('none' = one group)", ["none"] + RANKS),
     ("groups", "--groups", "TT_GROUPS", str, "", "Comma-separated group names to keep ('' = all)", None),
-    ("weight", "--weight", "TT_WEIGHT", str, "records",
+    ("weight", "--weight", "TT_WEIGHT", str, DEFAULT_WEIGHT,
      "Weights for Shannon/Simpson/Bray-Curtis: record counts or summed individualCount/organismQuantity",
      ["records", "abundance"]),
-    ("effort", "--effort", "TT_EFFORT", str, "rarefy",
+    ("effort", "--effort", "TT_EFFORT", str, DEFAULT_EFFORT,
      "Effort standardisation of richness: Hurlbert rarefaction to a common number of records, or none",
      ["rarefy", "none"]),
-    ("rarefy_n", "--rarefy-n", "TT_RAREFY_N", int, 0,
+    ("rarefy_n", "--rarefy-n", "TT_RAREFY_N", int, DEFAULT_RAREFY_N,
      "Records to rarefy to (0 = smallest record count among the group's sufficient bins)", None),
-    ("min_records_bin", "--min-records-bin", "TT_MIN_RECORDS_BIN", int, 50,
+    ("min_records_bin", "--min-records-bin", "TT_MIN_RECORDS_BIN", int, DEFAULT_MIN_RECORDS_BIN,
      "Bins of a group with fewer species-level records are flagged and left out of tests", None),
-    ("min_bins_species", "--min-bins-species", "TT_MIN_BINS_SPECIES", int, 3,
+    ("min_bins_species", "--min-bins-species", "TT_MIN_BINS_SPECIES", int, DEFAULT_MIN_BINS_SPECIES,
      "Minimum bins a species must occur in to get a winner/loser test", None),
-    ("min_bins_trend", "--min-bins-trend", "TT_MIN_BINS_TREND", int, 4,
+    ("min_bins_trend", "--min-bins-trend", "TT_MIN_BINS_TREND", int, DEFAULT_MIN_BINS_TREND,
      "Minimum sufficient bins for a trend test", None),
-    ("alpha", "--alpha", "TT_ALPHA", float, 0.05, "Significance level of the trend tests", None),
-    ("dedupe", "--dedupe", "TT_DEDUPE", str2bool, True,
+    ("alpha", "--alpha", "TT_ALPHA", float, DEFAULT_ALPHA, "Significance level of the trend tests", None),
+    ("dedupe", "--dedupe", "TT_DEDUPE", str2bool, DEFAULT_DEDUPE,
      "Drop duplicate records (same species, date, coordinates, dataset)", None),
-    ("protected_only", "--protected-only", "TT_PROTECTED_ONLY", str2bool, False,
+    ("protected_only", "--protected-only", "TT_PROTECTED_ONLY", str2bool, DEFAULT_PROTECTED_ONLY,
      "Keep only EU-protected marine species", None),
     ("protected_csv", "--protected-csv", "TT_PROTECTED_CSV", str, PROTECTED_CSV_DEFAULT,
      "EU protected marine species list ('none' = no protection flags)", None),
-    ("obis_mode", "--obis-mode", "TT_OBIS_MODE", str, "auto",
+    ("obis_mode", "--obis-mode", "TT_OBIS_MODE", str, DEFAULT_OBIS_MODE,
      "OBIS access: 'records' (download records), 'checklist' (per-bin species counts, any area "
      "size) or 'auto' (records if the query has <= max-records)", ["auto", "records", "checklist"]),
-    ("max_records", "--max-records", "TT_MAX_RECORDS", int, 100_000,
+    ("max_records", "--max-records", "TT_MAX_RECORDS", int, DEFAULT_MAX_RECORDS,
      "Maximum records to download (obis records mode, gbif); larger queries fail with exit 2", None),
     ("obis_url", "--obis-url", "TT_OBIS_URL", str, OBIS_API, "OBIS API base URL", None),
     ("gbif_url", "--gbif-url", "TT_GBIF_URL", str, GBIF_API, "GBIF API base URL", None),
-    ("write_records", "--write-records", "TT_WRITE_RECORDS", str2bool, True,
+    ("write_records", "--write-records", "TT_WRITE_RECORDS", str2bool, DEFAULT_WRITE_RECORDS,
      "Write the filtered records to records.csv (records modes only)", None),
-    ("png", "--png", "TT_PNG", str2bool, True, "Write quick-look PNGs", None),
-    ("output_dir", "--output-dir", "TT_OUTPUT_DIR", str, "./output", "Output directory", None),
-    ("log_level", "--log-level", "TT_LOG_LEVEL", str, "INFO", "Logging level",
+    ("png", "--png", "TT_PNG", str2bool, DEFAULT_PNG, "Write quick-look PNGs", None),
+    ("output_dir", "--output-dir", "TT_OUTPUT_DIR", str, DEFAULT_OUTPUT_DIR, "Output directory", None),
+    ("log_level", "--log-level", "TT_LOG_LEVEL", str, DEFAULT_LOG_LEVEL, "Logging level",
      ["DEBUG", "INFO", "WARNING", "ERROR"]),
 ]
 
@@ -233,8 +307,8 @@ def parse_args(argv=None, env=None) -> argparse.Namespace:
         raise InputError("source=csv needs --input (or TT_INPUT)")
     if args.start_year > args.end_year:
         raise InputError(f"start-year {args.start_year} is after end-year {args.end_year}")
-    if not 1600 <= args.start_year <= 2100 or not 1600 <= args.end_year <= 2100:
-        raise InputError("years must be within 1600-2100")
+    if not YEAR_MIN <= args.start_year <= YEAR_MAX or not YEAR_MIN <= args.end_year <= YEAR_MAX:
+        raise InputError(f"years must be within {YEAR_MIN}-{YEAR_MAX}")
     if args.bin_years < 1:
         raise InputError(f"bin-years must be >= 1, got {args.bin_years}")
     # a trend needs at least two time bins
@@ -246,8 +320,9 @@ def parse_args(argv=None, env=None) -> argparse.Namespace:
     for name in ("rarefy_n", "min_records_bin", "max_records"):
         if getattr(args, name) < 0:
             raise InputError(f"{name} must be >= 0")
-    if args.min_bins_species < 2 or args.min_bins_trend < 3:
-        raise InputError("min-bins-species must be >= 2 and min-bins-trend >= 3")
+    if args.min_bins_species < MIN_BINS_SPECIES_FLOOR or args.min_bins_trend < MIN_BINS_TREND_FLOOR:
+        raise InputError(f"min-bins-species must be >= {MIN_BINS_SPECIES_FLOOR} "
+                         f"and min-bins-trend >= {MIN_BINS_TREND_FLOOR}")
     args.aoi_obj = resolve_aoi(args.aoi)
     args.taxa = [t.strip() for t in args.taxon.split(",") if t.strip()]
     args.group_list = [g.strip() for g in args.groups.split(",") if g.strip()]
@@ -273,7 +348,7 @@ class AOI:
     def __init__(self, kind, bounds, geom=None, label=""):
         self.kind, self.bounds, self.geom, self.label = kind, tuple(bounds), geom, label
 
-    def wkt(self, max_len=4000) -> str:
+    def wkt(self, max_len=AOI_WKT_MAX_LEN) -> str:
         """WKT sent to the OBIS/GBIF APIs. Long polygons are simplified (and buffered
         outward so no record is lost) to keep the URL short; records are then
         filtered exactly against the original polygon in filter_records()."""
@@ -282,8 +357,8 @@ class AOI:
             return f"POLYGON(({x0} {y0},{x1} {y0},{x1} {y1},{x0} {y1},{x0} {y0}))"
         g = self.geom
         tol = 0.0
-        while len(g.wkt) > max_len and tol < 1:
-            tol = tol * 2 or 0.005
+        while len(g.wkt) > max_len and tol < AOI_SIMPLIFY_MAX_TOL:
+            tol = tol * 2 or AOI_SIMPLIFY_START_TOL
             g = self.geom.simplify(tol).buffer(tol)  # buffered so no record is lost; filtered exactly later
         if len(g.wkt) > max_len:
             g = self.geom.envelope
@@ -325,7 +400,7 @@ def resolve_aoi(text: str) -> AOI:
     if s.lower() in ("europe", "default", ""):
         return AOI("bbox", EUROPE_BBOX, label="europe")
     if s.lower() == "global":
-        return AOI("bbox", (-180.0, -90.0, 180.0, 90.0), label="global")
+        return AOI("bbox", GLOBAL_BBOX, label="global")
     if s.upper().startswith(("POLYGON", "MULTIPOLYGON")):
         return _aoi_from_geom(_load_wkt(s), "wkt")
     if os.path.exists(s):
@@ -399,7 +474,7 @@ def assign_bin(years, start, width) -> np.ndarray:
 # --------------------------------------------------------------------------
 # HTTP
 # --------------------------------------------------------------------------
-def http_json(url, params=None, retries=4, timeout=120):
+def http_json(url, params=None, retries=HTTP_RETRIES, timeout=HTTP_TIMEOUT_S):
     """GET a JSON API with retries (exponential back-off: 1, 2, 4, 8 s).
 
     400 -> InputError (the API rejected the query), 404 -> NotFoundError; other
@@ -413,13 +488,14 @@ def http_json(url, params=None, retries=4, timeout=120):
     for attempt in range(retries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
-            deadline = time.monotonic() + 3 * timeout  # total limit: a server trickling bytes never hits `timeout`
+            # total limit: a server trickling bytes never hits `timeout`
+            deadline = time.monotonic() + HTTP_DEADLINE_FACTOR * timeout
             buf = bytearray()
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                while chunk := r.read(1 << 16):
+                while chunk := r.read(HTTP_CHUNK_BYTES):
                     buf += chunk
                     if time.monotonic() > deadline:
-                        raise TimeoutError(f"response not complete after {3 * timeout} s")
+                        raise TimeoutError(f"response not complete after {HTTP_DEADLINE_FACTOR * timeout} s")
             return json.loads(buf.decode("utf-8"))
         except urllib.error.HTTPError as exc:
             if exc.code in (400, 404):
@@ -544,7 +620,8 @@ def normalise_records(df: pd.DataFrame, source: str) -> tuple[pd.DataFrame, dict
     out["dataset"] = ds.astype(str) if ds is not None else "input"
     eid = _col(df, "eventID")
     derived = (out["dataset"].astype(str) + "|" + out["event_date"].astype(str) + "|"
-               + out["lat"].round(4).astype(str) + "|" + out["lon"].round(4).astype(str))
+               + out["lat"].round(EVENT_COORD_DECIMALS).astype(str) + "|"
+               + out["lon"].round(EVENT_COORD_DECIMALS).astype(str))
     if eid is not None:
         e = eid.astype(str)
         out["event_id"] = (out["dataset"].astype(str) + "|" + e).where(eid.notna() & (e.str.strip() != ""), derived)
@@ -638,8 +715,8 @@ def join_events(occ: pd.DataFrame, ev: pd.DataFrame) -> pd.DataFrame:
     fields = [c for c in ("eventDate", "year", "decimalLatitude", "decimalLongitude", "datasetID", "datasetName")
               if c in ev.columns]
     ev = ev.drop_duplicates("eventID").set_index("eventID")
-    if "parentEventID" in ev.columns:  # inherit missing fields from parents (up to 3 levels)
-        for _ in range(3):
+    if "parentEventID" in ev.columns:  # inherit missing fields from parents (up to EVENT_PARENT_LEVELS)
+        for _ in range(EVENT_PARENT_LEVELS):
             par = ev["parentEventID"]
             for f in fields:
                 miss = ev[f].isna() & par.notna()
@@ -772,7 +849,7 @@ def check_taxa_obis(args):
 
 
 def fetch_obis_records(args, queries) -> pd.DataFrame:
-    """Download all matching OBIS records, 5,000 per page.
+    """Download all matching OBIS records, OBIS_PAGE_SIZE (5,000) per page.
 
     Paging uses OBIS's `after` cursor (the id of the last record received),
     which stays fast at any depth, unlike offset paging."""
@@ -780,7 +857,7 @@ def fetch_obis_records(args, queries) -> pd.DataFrame:
     for label, q in queries:
         after, got = None, 0
         while True:
-            params = {**q, **obis_dates(args.start_year, args.end_year), "size": 5000,
+            params = {**q, **obis_dates(args.start_year, args.end_year), "size": OBIS_PAGE_SIZE,
                       "fields": ",".join(OBIS_FIELDS)}
             if after:
                 params["after"] = after
@@ -792,7 +869,7 @@ def fetch_obis_records(args, queries) -> pd.DataFrame:
             got += len(res)
             after = res[-1]["id"]
             LOG.info("OBIS %s: %d / %s records", label, got, r.get("total"))
-            if len(res) < 5000:
+            if len(res) < OBIS_PAGE_SIZE:
                 break
     if not frames:
         return pd.DataFrame(columns=OBIS_FIELDS)
@@ -817,7 +894,7 @@ def fetch_obis_checklist(args, queries, bins) -> tuple[pd.DataFrame, pd.DataFram
             total += obis_total(args.obis_url, q, b.bin_start, b.bin_end)
             skip = 0
             while True:
-                r = http_json(f"{args.obis_url}/checklist", {**dq, "size": 5000, "skip": skip})
+                r = http_json(f"{args.obis_url}/checklist", {**dq, "size": OBIS_PAGE_SIZE, "skip": skip})
                 res = r.get("results", [])
                 for t in res:
                     if str(t.get("taxonRank", "")).lower() != "species" or not t.get("records"):
@@ -878,7 +955,7 @@ def fetch_gbif_records(args) -> pd.DataFrame:
         qy = {**q, "year": str(year)}
         offset, n_year = 0, None
         while n_year is None or offset < n_year:
-            r = http_json(f"{args.gbif_url}/occurrence/search", {**qy, "limit": 300, "offset": offset})
+            r = http_json(f"{args.gbif_url}/occurrence/search", {**qy, "limit": GBIF_PAGE_SIZE, "offset": offset})
             n_year = int(r.get("count", 0)) if n_year is None else n_year
             res = r.get("results", [])
             if not res:
@@ -1055,7 +1132,7 @@ def trend_test(x, y, alpha, min_n) -> dict:
     x, y = x[ok], y[ok]
     # round away floating-point noise (e.g. rarefied richness 4.9999999999 vs 5.0) so that it does not
     # create Mann-Kendall signs or ties that are not in the data
-    y = np.array([float(f"{v:.9g}") for v in y])
+    y = np.array([float(f"{v:.{TREND_SIG_DIGITS}g}") for v in y])
     out = {"n_bins": int(len(y)), "first_value": float(y[0]) if len(y) else float("nan"),
            "last_value": float(y[-1]) if len(y) else float("nan")}
     if len(y) < min_n:
@@ -1072,7 +1149,7 @@ def trend_test(x, y, alpha, min_n) -> dict:
         lr = linregress(x, y)
         ols_b, ols_p = float(lr.slope), float(lr.pvalue)
     fitted_first = a + b * x[0]
-    pct = 100 * b * 10 / abs(fitted_first) if fitted_first not in (0,) and np.isfinite(fitted_first) else np.nan
+    pct = 100 * b * YEARS_PER_DECADE / abs(fitted_first) if fitted_first not in (0,) and np.isfinite(fitted_first) else np.nan
     trend = "no trend"
     if mk["mk_p"] < alpha:
         trend = "increasing" if mk["mk_s"] > 0 else "decreasing"
@@ -1116,7 +1193,7 @@ def aggregate_records(rec, args, bins) -> tuple[pd.DataFrame, pd.DataFrame]:
     share of records that carry an abundance (also for the ALL group)."""
     rec = rec.copy()
     rec["bin"] = bins["bin"].values[assign_bin(rec["year"], args.start_year, args.bin_years)]
-    rec["group"] = rec[args.group_rank].fillna("unassigned") if args.group_rank != "none" else ALL
+    rec["group"] = rec[args.group_rank].fillna(UNASSIGNED_GROUP) if args.group_rank != "none" else ALL
     counts = rec.groupby(["group", "bin", "species"], as_index=False).agg(
         n_records=("species", "size"), abundance=("abundance", lambda s: s.sum(min_count=1)),
         aphiaid=("aphiaid", "first"), gbif_key=("gbif_key", "first"))
@@ -1136,7 +1213,7 @@ def checklist_to_counts(cl, args) -> tuple[pd.DataFrame, pd.DataFrame]:
     """OBIS checklist rows -> the same (counts, effort) shape as aggregate_records;
     effort is empty because the checklist has no event or dataset information."""
     cl = cl.copy()
-    cl["group"] = cl[args.group_rank].fillna("unassigned") if args.group_rank != "none" else ALL
+    cl["group"] = cl[args.group_rank].fillna(UNASSIGNED_GROUP) if args.group_rank != "none" else ALL
     counts = cl[["group", "bin", "species", "n_records", "aphiaid"]].copy()
     counts["abundance"] = np.nan
     counts["gbif_key"] = np.nan
@@ -1263,14 +1340,14 @@ def analyse(counts, effort, bins, args, prot) -> dict:
             pres = int((mat.loc[sp] > 0).sum())
             t = trend_test(mids, rr.to_numpy(), args.alpha, args.min_bins_trend) if pres >= args.min_bins_species \
                 else trend_test(mids, rr.to_numpy(), args.alpha, 10 ** 9)
-            status = {"increasing": "winner", "decreasing": "loser", "no trend": "stable"}.get(t["trend"], "insufficient data")
+            status = SPECIES_STATUS.get(t["trend"], "insufficient data")
             sp_rows.append(dict(group=g, species=sp, aphiaid=info.at[sp, "aphiaid"], gbif_key=info.at[sp, "gbif_key"],
                                 protection=info.at[sp, "protection"], n_records=int(mat.loc[sp].sum()),
                                 n_bins_present=pres, first_bin_present=next(b for b in sb if mat.at[sp, b] > 0),
                                 last_bin_present=[b for b in sb if mat.at[sp, b] > 0][-1],
                                 rate_first_bin=float(rr.iloc[0]), rate_last_bin=float(rr.iloc[-1]),
                                 mean_rate=float(rr.mean()), mk_tau=t["mk_tau"], mk_p=t["mk_p"],
-                                sen_slope_per_decade=t["sen_slope_per_year"] * 10 if np.isfinite(t["sen_slope_per_year"]) else np.nan,
+                                sen_slope_per_decade=t["sen_slope_per_year"] * YEARS_PER_DECADE if np.isfinite(t["sen_slope_per_year"]) else np.nan,
                                 status=status))
             for b in sb:
                 rate_rows.append(dict(group=g, species=sp, bin=b, n_records=int(mat.at[sp, b]),
@@ -1326,12 +1403,12 @@ def _style(ax):
 
 def plot_timeseries(res, path, title):
     """timeseries.png: records, observed species, rarefied richness and Shannon per
-    bin for the 6 largest groups plus ALL (dashed). Insufficient bins are left out."""
+    bin for the PLOT_TOP_GROUPS largest groups plus ALL (dashed). Insufficient bins are left out."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     bm = res["bin_metrics"]
-    top = (bm[bm["group"] != ALL].groupby("group")["n_records"].sum().sort_values(ascending=False).index[:6].tolist())
+    top = (bm[bm["group"] != ALL].groupby("group")["n_records"].sum().sort_values(ascending=False).index[:PLOT_TOP_GROUPS].tolist())
     shown = top + [ALL] if ALL not in top else top
     metrics = [("n_records", "Species-level records"), ("n_species", "Observed species"),
                ("richness_rarefied", "Rarefied richness"), ("shannon", "Shannon H'")]
@@ -1350,11 +1427,11 @@ def plot_timeseries(res, path, title):
     h, l = axes.flat[0].get_legend_handles_labels()
     fig.legend(h, l, loc="outside lower center", ncol=min(len(l), 7), frameon=False, fontsize=8)
     fig.suptitle(title, color=INK, fontsize=11)
-    fig.savefig(path, dpi=110)
+    fig.savefig(path, dpi=PLOT_DPI)
     plt.close(fig)
 
 
-def plot_species(res, path, title, n=12):
+def plot_species(res, path, title, n=PLOT_TOP_SPECIES):
     """species_trends.png: Sen slope of the reporting rate of the strongest
     significant winners (blue) and losers (orange) in the ALL group."""
     import matplotlib
@@ -1384,7 +1461,7 @@ def plot_species(res, path, title, n=12):
             lab.set_fontstyle("italic")
         ax.set_xlabel("Sen's slope of reporting rate (percentage points per decade)", color=MUTED, fontsize=9)
     ax.set_title(title, color=INK, fontsize=10, loc="left")
-    fig.savefig(path, dpi=110)
+    fig.savefig(path, dpi=PLOT_DPI)
     plt.close(fig)
 
 
@@ -1414,7 +1491,7 @@ def _clean(o):
     if isinstance(o, (np.integer,)):
         return int(o)
     if isinstance(o, (np.floating, float)):
-        return None if not np.isfinite(o) else round(float(o), 6)
+        return None if not np.isfinite(o) else round(float(o), JSON_DECIMALS)
     if isinstance(o, np.bool_):
         return bool(o)
     return o
@@ -1491,7 +1568,7 @@ def run(args) -> dict:
     files = {}
 
     def save(df, name):
-        df.to_csv(out_dir / name, index=False, float_format="%.10g")
+        df.to_csv(out_dir / name, index=False, float_format=CSV_FLOAT_FORMAT)
         files[name.split(".")[0]] = name
 
     if rec is not None and args.write_records:
@@ -1555,8 +1632,8 @@ def run(args) -> dict:
             {"group": r.group, "metric": r.metric, "trend": r.trend, "mk_p": r.mk_p,
              "sen_slope_per_year": r.sen_slope_per_year} for r in sig.itertuples()],
         "species_status_all": st_all["status"].value_counts().to_dict(),
-        "winners": st_all[st_all["status"] == "winner"].nlargest(10, "sen_slope_per_decade")["species"].tolist(),
-        "losers": st_all[st_all["status"] == "loser"].nsmallest(10, "sen_slope_per_decade")["species"].tolist(),
+        "winners": st_all[st_all["status"] == "winner"].nlargest(SUMMARY_TOP_SPECIES, "sen_slope_per_decade")["species"].tolist(),
+        "losers": st_all[st_all["status"] == "loser"].nsmallest(SUMMARY_TOP_SPECIES, "sen_slope_per_decade")["species"].tolist(),
         "gained_lost_all": chg_all["change"].value_counts().to_dict() if len(chg_all) else {},
         "turnover_all": fl.drop(columns=["group"]).iloc[0].to_dict() if len(fl) else None,
         "outputs": files,

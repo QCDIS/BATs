@@ -19,6 +19,10 @@ BAT-eDNA_PEMA, BAT-SDM_MPAEU, BAT-marine_habitat_diversity and BAT-temporal_tren
 every test configuration in Docker. BAT-Policy has a `Dockerfile` and a `run_pilot.sh` that runs the other BATs
 for 4 Natura 2000 pilot sites and aggregates the results. All six folders have a `VALIDATION.md` with the results.
 
+Every BAT folder also has a `REPORT.md` (plan, design decisions and implementation notes) next to its `README.md`.
+Tunable values (thresholds, defaults, file names, map styling) are named constants in a settings block near the
+top of each script, so they can be changed in one place.
+
 Planned marine BATs (see [BMD-Slack.md](./BMD-Slack.md)): a fifth marine BAT is still open.
 
 ## Repository layout
@@ -71,7 +75,7 @@ Project skills in [.claude/skills/](./.claude/skills/) load automatically when C
 ## Knowledge graph
 
 [graphify-out/](./graphify-out/) holds a graphify knowledge graph of the
-repository (built 2026-11-30): open `graph.html` in a browser to explore it, or read `GRAPH_REPORT.md` for the
+repository (last rebuilt 2026-12-01): open `graph.html` in a browser to explore it, or read `GRAPH_REPORT.md` for the
 summary and main communities. Rebuild it with `/graphify` in Claude Code.
 
 ## Docs

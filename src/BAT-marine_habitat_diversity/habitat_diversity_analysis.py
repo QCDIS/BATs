@@ -82,19 +82,40 @@ import numpy as np
 __version__ = "1.0.0"
 LOG = logging.getLogger("habitat_diversity")
 
-# --------------------------------------------------------------------------
-# Constants (endpoints verified 2026-12-01, see README.md "Data sources")
-# --------------------------------------------------------------------------
-WCS_URL = "https://ows.emodnet-bathymetry.eu/wcs"
-BATHY_COVERAGE = "emodnet__mean"
-WFS_URL = "https://ows.emodnet-seabedhabitats.eu/geoserver/emodnet_view/wfs"
-EUSM_LAYER = "emodnet_view:eusm2025_eunis2019_200"
-EUSM_LAYER_TEMPLATE = "emodnet_view:eusm2025_eunis2019_{}"   # full | 200 | 400 | 800 (generalisation level)
-MISSING_LABELS = {"", "na", "n/a", "none", "null", "no data", "unknown", "seabed"}   # EUSeaMap placeholders
-EMODNET_RES_DEG = 1 / 960       # EMODnet DTM cell size (1/16 arc-minute)
-WCS_TILE_DEG = 2.0               # max tile edge for WCS requests (server fails above ~3x3 deg)
-WFS_PAGE = 1000                  # server-side maximum features per WFS response
-ERDDAP_URL = "https://erddap.bio-oracle.org/erddap/griddap"
+# ==========================================================================
+# CONFIGURATION
+#
+# Every fixed value the script uses is defined here, grouped by topic, so it can be read (and, if
+# needed, changed) in one place. Values marked "CLI default" are only defaults: they can be
+# overridden per run with the command-line flag or MHD_* environment variable listed in PARAMS
+# below and in README.md. The other values are internal settings without a flag.
+# Service details were verified on 2026-12-01 (see README.md "Data sources").
+# ==========================================================================
+
+# ---- 1. Data sources: endpoints, layers, protocol versions ----------------
+# EMODnet Bathymetry (digital terrain model, served as a WCS raster service)
+WCS_URL = "https://ows.emodnet-bathymetry.eu/wcs"               # CLI default (--wcs-url)
+BATHY_COVERAGE = "emodnet__mean"                                # CLI default (--bathy-coverage); latest DTM
+WCS_VERSION = "2.0.1"                                           # WCS protocol version
+EMODNET_RES_DEG = 1 / 960       # EMODnet DTM cell size in degrees (1/16 arc-minute, ~116 m N-S)
+# EMODnet Seabed Habitats, EUSeaMap 2025 (habitat polygons, served as a WFS vector service)
+WFS_URL = "https://ows.emodnet-seabedhabitats.eu/geoserver/emodnet_view/wfs"   # CLI default (--wfs-url)
+WFS_VERSION = "2.0.0"                                           # WFS protocol version
+EUSM_LAYER = "emodnet_view:eusm2025_eunis2019_200"              # layer used for fine grids (< 400 m)
+EUSM_LAYER_TEMPLATE = "emodnet_view:eusm2025_eunis2019_{}"      # {} = full | 200 | 400 | 800 (generalisation)
+DEFAULT_EUSM_LAYER = "auto"     # CLI default (--eusm-layer): pick the layer from the grid resolution, see below
+# --eusm-layer auto: (resolution below X metres -> layer level); coarser grids use EUSM_LEVEL_COARSEST
+EUSM_LEVEL_BY_RES = [(400.0, "200"), (800.0, "400")]
+EUSM_LEVEL_COARSEST = "800"
+# EUSeaMap labels that mean "no information" (lower case); treated as unclassified, not as a habitat
+MISSING_LABELS = {"", "na", "n/a", "none", "null", "no data", "unknown", "seabed"}
+# Bio-ORACLE v3 (seafloor environmental layers, served by an ERDDAP griddap server)
+ERDDAP_URL = "https://erddap.bio-oracle.org/erddap/griddap"     # CLI default (--erddap-url)
+ERDDAP_TIME = "(last)"          # time step requested: the last one = the 2010-2019 decade of the baseline
+BIOORACLE_RES_DEG = 0.05        # Bio-ORACLE cell size in degrees (fallback when it cannot be read from the data)
+BIOORACLE_MAX_LON = 179.975     # outermost Bio-ORACLE cell centres; requests are clamped to these
+BIOORACLE_MAX_LAT = 89.975
+DATA_LICENCE = "CC-BY 4.0"      # licence of all three default data sources (written to summary.json)
 # Bio-ORACLE v3 short name -> (dataset id, variable); "depthmax" = values at the seafloor
 BIOORACLE = {
     "thetao": ("thetao_baseline_2000_2019_depthmax", "thetao_mean"),   # temperature, degC
@@ -108,15 +129,132 @@ BIOORACLE = {
     "chl": ("chl_baseline_2000_2018_depthmax", "chl_mean"),
     "phyc": ("phyc_baseline_2000_2020_depthmax", "phyc_mean"),
 }
+
+# ---- 2. Service limits, HTTP retries and download margins -------------------
+DEFAULT_TIMEOUT_S = 180          # CLI default (--timeout): max total seconds for one HTTP attempt
+HTTP_RETRIES = 3                 # attempts after timeouts / connection errors (per request)
+HTTP_5XX_MIN_ATTEMPTS = 7        # attempts after HTTP 5xx answers (EMODnet 502 bursts last up to ~30 s)
+HTTP_BACKOFF_BASE_S = 2          # wait before retry n = HTTP_BACKOFF_BASE_S ** n seconds (2, 4, 8, ...)
+HTTP_CHUNK_BYTES = 1 << 16       # download read size (64 KiB); the total-time limit is checked per chunk
+HTTP_ERROR_SNIPPET = 500         # characters of an HTTP error body quoted in the error message
+RESPONSE_SNIPPET = 300           # characters of an unexpected response quoted in the error message
+USER_AGENT = f"bmd-bat-habitat-diversity/{__version__}"   # identifies the tool to the data servers
+WCS_TILE_DEG = 2.0               # max tile edge (deg) of one WCS request (server fails above ~3 x 3 deg)
+WCS_TILE_OVERLAP_DEG = 0.02      # overlap (deg) between neighbouring WCS tiles
+WCS_FETCH_MARGIN_DEG = 0.01      # extra margin (deg) around the bathymetry request
+WCS_SOURCE_OVERSAMPLE = 3        # coarse grids: ask the WCS for cells ~1/3 of the grid cell, then average
+WCS_FULL_RES_MIN_SCALE = 0.95    # scale factors at or above this use the full-resolution data
+WCS_ENVELOPE_TIMEOUT_S = 60      # max seconds for the DescribeCoverage request (coverage envelope)
+WCS_ENVELOPE_RETRIES = 2         # attempts for the DescribeCoverage request
+TILE_RETRY_PAUSE_S = 60          # pause (s) before the second pass over WCS tiles that failed
+WFS_PAGE = 1000                  # server-side maximum features per WFS response (page size for paging)
+WFS_RETRIES = 2                  # attempts per WFS request after timeouts (each can take DEFAULT_TIMEOUT_S)
+WFS_FETCH_MARGIN_DEG = 0.005     # extra margin (deg) around the habitat request
+ERDDAP_FETCH_MARGIN_DEG = 0.1    # extra margin (deg) around the Bio-ORACLE request (~2 cells)
+
+# ---- 3. Analysis defaults (all can be changed per run, see PARAMS) ----------
+DEFAULT_CRS = "EPSG:3035"        # CLI default (--crs): ETRS89-LAEA Europe, equal-area, metres
+DEFAULT_RESOLUTION_M = 200.0     # CLI default (--resolution): grid cell size in metres
+DEFAULT_BATHYMETRY = "emodnet"   # CLI default (--bathymetry): EMODnet WCS, or a GeoTIFF path
+DEFAULT_HABITATS = "emodnet"     # CLI default (--habitats): EUSeaMap WFS, a GeoJSON path or 'none'
+DEFAULT_HABITATS_REQUIRED = False   # CLI default (--habitats-required): fail if the WFS is unavailable
+DEFAULT_ENV_SOURCE = "biooracle"    # CLI default (--env-source): Bio-ORACLE, a folder of GeoTIFFs or 'none'
+DEFAULT_ENV_VARS = "thetao,so,sws"  # CLI default (--env-vars): temperature, salinity, current speed
+DEFAULT_PRIMARY_SCHEME = "combined"  # CLI default (--primary-scheme): scheme for the moving-window rasters
+DEFAULT_WINDOW_CELLS = 9         # CLI default (--window): moving-window size in cells (odd; 9 x 200 m = 1.8 km)
+DEFAULT_WINDOW_MIN_VALID = 0.5   # CLI default (--window-min-valid): min fraction of classified cells per window
+DEFAULT_DEPTH_BREAKS_M = "30,80,200,1000"   # CLI default (--depth-breaks): depth-zone boundaries in metres
+DEFAULT_BPI_FINE_M = "200,1000"  # CLI default (--bpi-fine): fine BPI ring, inner,outer radius in metres
+DEFAULT_BPI_BROAD_M = "1000,5000"   # CLI default (--bpi-broad): broad BPI ring, inner,outer radius in metres
+DEFAULT_BPI_THRESHOLD_SD = 1.0   # CLI default (--bpi-threshold): BPI (in SD units) for crests / depressions
+DEFAULT_SLOPE_THRESHOLD_DEG = 2.0   # CLI default (--slope-threshold): slope (deg) above which a cell is 'Slope'
+DEFAULT_VRM_WINDOW_CELLS = 3     # CLI default (--vrm-window): ruggedness (VRM) window in cells (odd)
+DEFAULT_N_CLUSTERS = 6           # CLI default (--n-clusters): number of k-means classes
+DEFAULT_KMEANS_FEATURES = "depth,slope,vrm,bpi_broad,env"   # CLI default (--kmeans-features)
+DEFAULT_SEED = 42                # CLI default (--seed): random seed, makes k-means reproducible
+DEFAULT_MIN_DEPTH_M = 0.0        # CLI default (--min-depth): shallower cells count as land
+DEFAULT_MAX_CELLS = 4_000_000    # CLI default (--max-cells): refuse larger grids (padding included)
+DEFAULT_SAVE_SOURCES = False     # CLI default (--save-sources): keep the raw downloads in OUTPUT_DIR/sources
+DEFAULT_PNG = True               # CLI default (--png): write the quick-look PNG
+DEFAULT_OUTPUT_DIR = "./output"  # CLI default (--output-dir); the Docker image sets MHD_OUTPUT_DIR=/output
+DEFAULT_LOG_LEVEL = "INFO"       # CLI default (--log-level)
+LOG_LEVELS = ["DEBUG", "INFO", "WARNING", "ERROR"]   # allowed --log-level values
+MIN_WINDOW_CELLS = 3             # smallest allowed --window / --vrm-window (must also be odd)
+MIN_CLUSTERS = 2                 # smallest allowed --n-clusters
+MIN_GRID_CELLS = 3               # the AOI must be at least this many cells wide and high
+
+# ---- 4. Class schemes and algorithm settings --------------------------------
 # The habitat class schemes the tool can build (see README "Class schemes").
 ALL_SCHEMES = ["landform", "depth_zone", "substrate", "biozone", "eunis", "combined", "kmeans"]
+DEFAULT_SCHEMES = ",".join(ALL_SCHEMES)   # CLI default (--schemes): all of them
 # Scheme name -> attribute (column) of the EUSeaMap polygons that holds its label.
 EUSM_SCHEMES = {"substrate": "substrate", "biozone": "biozone", "eunis": "eunis2019d"}
 # Landform class codes; how a cell gets each code is explained in landform_classes().
-LANDFORMS = {1: "Broad depression", 2: "Broad crest / high", 3: "Slope",
-             4: "Local depression", 5: "Local crest", 6: "Flat"}
-NODATA_CLASS = 0          # class rasters: uint16, 0 = no data / outside AOI
-NODATA_F = -9999.0        # float rasters
+LF_BROAD_DEPRESSION, LF_BROAD_CREST, LF_SLOPE, LF_LOCAL_DEPRESSION, LF_LOCAL_CREST, LF_FLAT = 1, 2, 3, 4, 5, 6
+LANDFORMS = {LF_BROAD_DEPRESSION: "Broad depression", LF_BROAD_CREST: "Broad crest / high", LF_SLOPE: "Slope",
+             LF_LOCAL_DEPRESSION: "Local depression", LF_LOCAL_CREST: "Local crest", LF_FLAT: "Flat"}
+# Bathymetry resampling: average the source cells when the grid cell is at least this many times larger
+# than a source cell, otherwise interpolate bilinearly.
+AVERAGE_RESAMPLING_FACTOR = 1.5
+AOI_SEGMENT_DEG = 0.01           # vertex spacing (deg) when a bbox AOI is drawn as a polygon on the grid
+BPI_MIN_RING_CELLS = 0.5         # BPI is NaN where the ring holds fewer sea cells than this (i.e. none;
+                                 # the 0.5 absorbs FFT round-off)
+COMBINED_KEY_BASE = 1000         # combined classes: codes of the parts packed as base-1000 digits
+                                 # (each part must have fewer classes than this)
+KMEANS_MAX_ITER = 100            # max k-means (Lloyd) iterations
+KMEANS_TOL = 1e-8                # k-means stops when no centre moves more than this (standardised units)
+KMEANS_FIT_MAX = 200_000         # k-means centres are fitted on at most this many randomly sampled cells
+KMEANS_CHUNK = 100_000           # cells assigned to their nearest centre per chunk (limits memory use)
+KMEANS_LABEL_FEATURES = 4        # number of centre values shown in a k-means class label
+# Diversity: Shannon entropy uses the natural logarithm (values in nats), as is usual in ecology.
+# Evenness (H'/ln S) does not depend on the base; the effective number of classes is base ** H'.
+SHANNON_LOG_BASE = math.e
+WINDOW_COUNT_TOL = 1e-9          # tolerance when comparing a window's cell count with the minimum
+
+# ---- 5. Geography -------------------------------------------------------------
+WGS84 = "EPSG:4326"              # lon/lat CRS of the AOI, GeoJSON files and the web services
+M_PER_DEG_LAT = 111_320          # metres per degree of latitude (and of longitude at the equator)
+LON_MARGIN_MAX_LAT = 80.0        # latitude cap (deg) when converting a padding distance to degrees of
+                                 # longitude (avoids huge margins near the poles)
+TRANSFORM_DENSIFY_PTS = 21       # points per edge when projecting a box (edges become curves)
+MAX_LON, MAX_LAT = 180.0, 90.0   # valid coordinate range
+
+# ---- 6. Outputs -----------------------------------------------------------------
+NODATA_CLASS = 0                 # class rasters: uint16, 0 = no data / land / outside AOI
+NODATA_F = -9999.0               # float rasters
+CLASS_DTYPE = "uint16"           # data type of class rasters
+FLOAT_DTYPE = "float32"          # data type of continuous rasters
+TERRAIN_COG = "terrain_cog.tif"            # depth, slope, VRM, BPI bands
+ENVIRONMENT_COG = "environment_cog.tif"    # one band per environmental variable
+CLASS_COG = "class_{}_cog.tif"             # {} = scheme name
+DIVERSITY_COG = "diversity_{}_cog.tif"     # {} = primary scheme; moving-window diversity bands
+CLASSES_CSV = "classes.csv"
+SUMMARY_JSON = "summary.json"
+SUMMARY_CSV = "summary.csv"
+QUICKLOOK_PNG = "quicklook.png"
+SOURCES_DIR = "sources"                    # --save-sources: raw inputs go here
+BATHY_SOURCE_FILE = "bathymetry.tif"       # raw (or mosaicked) bathymetry in SOURCES_DIR
+HABITATS_SOURCE_FILE = "habitats.geojson"  # raw EUSeaMap polygons in SOURCES_DIR
+COG_BLOCK = 256                  # internal tile size (pixels) of the output GeoTIFFs
+COG_COMPRESS = "DEFLATE"         # lossless compression of the output GeoTIFFs
+STATS_PERCENTILES = [10, 50, 90]   # percentiles in the summary statistics (reported as p10, median, p90)
+JSON_DECIMALS = 6                # decimals of most numbers in summary.json
+AREA_DECIMALS = 3                # decimals of areas (km2) in summary.json / classes.csv
+FRACTION_DECIMALS = 4            # decimals of fractions in summary.json
+# Quick-look figure
+QL_DPI = 110                     # resolution of quicklook.png
+QL_PANEL_SIZE_IN = (5.2, 5.4)    # width, height of one panel in inches
+QL_NODATA_COLOUR = "#d9d9d9"     # background (land / no data) colour
+QL_DEPTH_CMAP = "viridis_r"      # colour map of the bathymetry panel
+QL_DIVERSITY_CMAP = "magma"      # colour map of the moving-window Shannon panel
+QL_CLASS_CMAP = "tab20"          # colour map of the class panels (repeats after QL_CLASS_COLOURS classes)
+QL_CLASS_COLOURS = 20
+QL_LEGEND_MAX_CLASSES = 12       # largest classes listed in a class-panel legend
+QL_LEGEND_LABEL_CHARS = 38       # legend labels are cut to this length
+QL_LEGEND_FONTSIZE = 6
+QL_TITLE_FONTSIZE = 11
+
+# ---- 7. Exit codes ------------------------------------------------------------
 # Process exit codes. Workflow engines (Argo, NaaVRE) look at these to decide whether a step failed.
 EXIT_OK, EXIT_ERROR, EXIT_INPUT, EXIT_NOTFOUND = 0, 1, 2, 3
 
@@ -166,56 +304,55 @@ def pos_int(v) -> int:
 PARAMS = [
     ("aoi", "--aoi", "MHD_AOI", str, None,
      "Area of interest (required): bbox 'minx,miny,maxx,maxy' in EPSG:4326 degrees or path to a GeoJSON polygon", None),
-    ("crs", "--crs", "MHD_CRS", str, "EPSG:3035",
+    ("crs", "--crs", "MHD_CRS", str, DEFAULT_CRS,
      "Analysis grid CRS (projected, metres; equal-area recommended)", None),
-    ("resolution", "--resolution", "MHD_RESOLUTION", pos_float, 200.0, "Grid cell size in metres", None),
-    ("bathymetry", "--bathymetry", "MHD_BATHYMETRY", str, "emodnet",
+    ("resolution", "--resolution", "MHD_RESOLUTION", pos_float, DEFAULT_RESOLUTION_M, "Grid cell size in metres", None),
+    ("bathymetry", "--bathymetry", "MHD_BATHYMETRY", str, DEFAULT_BATHYMETRY,
      "'emodnet' (EMODnet Bathymetry WCS) or path to a GeoTIFF of elevation (m, negative below sea level)", None),
-    ("habitats", "--habitats", "MHD_HABITATS", str, "emodnet",
+    ("habitats", "--habitats", "MHD_HABITATS", str, DEFAULT_HABITATS,
      "'emodnet' (EUSeaMap WFS), path to a GeoJSON with EUSeaMap attributes, or 'none'", None),
-    ("habitats_required", "--habitats-required", "MHD_HABITATS_REQUIRED", str2bool, False,
+    ("habitats_required", "--habitats-required", "MHD_HABITATS_REQUIRED", str2bool, DEFAULT_HABITATS_REQUIRED,
      "Fail (instead of warn and skip EUSeaMap schemes) when the EUSeaMap WFS times out", None),
-    ("env_source", "--env-source", "MHD_ENV_SOURCE", str, "biooracle",
+    ("env_source", "--env-source", "MHD_ENV_SOURCE", str, DEFAULT_ENV_SOURCE,
      "'biooracle' (Bio-ORACLE v3 ERDDAP, seafloor), a folder with <var>.tif files, or 'none'", None),
-    ("env_vars", "--env-vars", "MHD_ENV_VARS", str, "thetao,so,sws",
+    ("env_vars", "--env-vars", "MHD_ENV_VARS", str, DEFAULT_ENV_VARS,
      f"Comma list of environmental variables ({', '.join(BIOORACLE)})", None),
-    ("schemes", "--schemes", "MHD_SCHEMES", str, ",".join(ALL_SCHEMES),
+    ("schemes", "--schemes", "MHD_SCHEMES", str, DEFAULT_SCHEMES,
      "Comma list of habitat class schemes to compute", None),
-    ("primary_scheme", "--primary-scheme", "MHD_PRIMARY_SCHEME", str, "combined",
+    ("primary_scheme", "--primary-scheme", "MHD_PRIMARY_SCHEME", str, DEFAULT_PRIMARY_SCHEME,
      "Scheme used for the moving-window diversity rasters", ALL_SCHEMES),
-    ("window", "--window", "MHD_WINDOW", pos_int, 9, "Moving-window size in cells (odd)", None),
-    ("window_min_valid", "--window-min-valid", "MHD_WINDOW_MIN_VALID", float, 0.5,
+    ("window", "--window", "MHD_WINDOW", pos_int, DEFAULT_WINDOW_CELLS, "Moving-window size in cells (odd)", None),
+    ("window_min_valid", "--window-min-valid", "MHD_WINDOW_MIN_VALID", float, DEFAULT_WINDOW_MIN_VALID,
      "Minimum fraction of valid sea cells in a window", None),
-    ("depth_breaks", "--depth-breaks", "MHD_DEPTH_BREAKS", str, "30,80,200,1000",
+    ("depth_breaks", "--depth-breaks", "MHD_DEPTH_BREAKS", str, DEFAULT_DEPTH_BREAKS_M,
      "Depth-zone breaks in metres (increasing)", None),
-    ("bpi_fine", "--bpi-fine", "MHD_BPI_FINE", str, "200,1000", "Fine BPI annulus 'inner,outer' radius in metres", None),
-    ("bpi_broad", "--bpi-broad", "MHD_BPI_BROAD", str, "1000,5000",
+    ("bpi_fine", "--bpi-fine", "MHD_BPI_FINE", str, DEFAULT_BPI_FINE_M, "Fine BPI annulus 'inner,outer' radius in metres", None),
+    ("bpi_broad", "--bpi-broad", "MHD_BPI_BROAD", str, DEFAULT_BPI_BROAD_M,
      "Broad BPI annulus 'inner,outer' radius in metres", None),
-    ("bpi_threshold", "--bpi-threshold", "MHD_BPI_THRESHOLD", pos_float, 1.0,
+    ("bpi_threshold", "--bpi-threshold", "MHD_BPI_THRESHOLD", pos_float, DEFAULT_BPI_THRESHOLD_SD,
      "Standardised BPI threshold (SD units) for crests / depressions", None),
-    ("slope_threshold", "--slope-threshold", "MHD_SLOPE_THRESHOLD", pos_float, 2.0,
+    ("slope_threshold", "--slope-threshold", "MHD_SLOPE_THRESHOLD", pos_float, DEFAULT_SLOPE_THRESHOLD_DEG,
      "Slope (degrees) above which a broad-neutral cell is 'Slope'", None),
-    ("vrm_window", "--vrm-window", "MHD_VRM_WINDOW", pos_int, 3, "VRM window size in cells (odd)", None),
-    ("n_clusters", "--n-clusters", "MHD_N_CLUSTERS", pos_int, 6, "Number of k-means classes", None),
-    ("kmeans_features", "--kmeans-features", "MHD_KMEANS_FEATURES", str, "depth,slope,vrm,bpi_broad,env",
+    ("vrm_window", "--vrm-window", "MHD_VRM_WINDOW", pos_int, DEFAULT_VRM_WINDOW_CELLS, "VRM window size in cells (odd)", None),
+    ("n_clusters", "--n-clusters", "MHD_N_CLUSTERS", pos_int, DEFAULT_N_CLUSTERS, "Number of k-means classes", None),
+    ("kmeans_features", "--kmeans-features", "MHD_KMEANS_FEATURES", str, DEFAULT_KMEANS_FEATURES,
      "Features for k-means: depth, slope, vrm, bpi_fine, bpi_broad, env (= all env vars) or env var names", None),
-    ("seed", "--seed", "MHD_SEED", int, 42, "Random seed for k-means", None),
-    ("min_depth", "--min-depth", "MHD_MIN_DEPTH", float, 0.0,
+    ("seed", "--seed", "MHD_SEED", int, DEFAULT_SEED, "Random seed for k-means", None),
+    ("min_depth", "--min-depth", "MHD_MIN_DEPTH", float, DEFAULT_MIN_DEPTH_M,
      "Cells shallower than this depth (m) are treated as land", None),
-    ("max_cells", "--max-cells", "MHD_MAX_CELLS", pos_int, 4_000_000, "Refuse grids larger than this", None),
-    ("save_sources", "--save-sources", "MHD_SAVE_SOURCES", str2bool, False,
+    ("max_cells", "--max-cells", "MHD_MAX_CELLS", pos_int, DEFAULT_MAX_CELLS, "Refuse grids larger than this", None),
+    ("save_sources", "--save-sources", "MHD_SAVE_SOURCES", str2bool, DEFAULT_SAVE_SOURCES,
      "Save the downloaded raw inputs in OUTPUT_DIR/sources (reusable as local inputs)", None),
-    ("png", "--png", "MHD_PNG", str2bool, True, "Write quick-look PNG", None),
-    ("output_dir", "--output-dir", "MHD_OUTPUT_DIR", str, "./output", "Output directory", None),
+    ("png", "--png", "MHD_PNG", str2bool, DEFAULT_PNG, "Write quick-look PNG", None),
+    ("output_dir", "--output-dir", "MHD_OUTPUT_DIR", str, DEFAULT_OUTPUT_DIR, "Output directory", None),
     ("wcs_url", "--wcs-url", "MHD_WCS_URL", str, WCS_URL, "EMODnet Bathymetry WCS endpoint", None),
     ("bathy_coverage", "--bathy-coverage", "MHD_BATHY_COVERAGE", str, BATHY_COVERAGE, "WCS coverage id", None),
     ("wfs_url", "--wfs-url", "MHD_WFS_URL", str, WFS_URL, "EMODnet Seabed Habitats WFS endpoint", None),
-    ("eusm_layer", "--eusm-layer", "MHD_EUSM_LAYER", str, "auto",
+    ("eusm_layer", "--eusm-layer", "MHD_EUSM_LAYER", str, DEFAULT_EUSM_LAYER,
      "EUSeaMap WFS layer (type name), or 'auto' = _200 below 400 m, _400 below 800 m, else _800", None),
     ("erddap_url", "--erddap-url", "MHD_ERDDAP_URL", str, ERDDAP_URL, "Bio-ORACLE ERDDAP griddap base URL", None),
-    ("timeout", "--timeout", "MHD_TIMEOUT", pos_int, 180, "HTTP timeout in seconds", None),
-    ("log_level", "--log-level", "MHD_LOG_LEVEL", str, "INFO", "Logging level",
-     ["DEBUG", "INFO", "WARNING", "ERROR"]),
+    ("timeout", "--timeout", "MHD_TIMEOUT", pos_int, DEFAULT_TIMEOUT_S, "HTTP timeout in seconds", None),
+    ("log_level", "--log-level", "MHD_LOG_LEVEL", str, DEFAULT_LOG_LEVEL, "Logging level", LOG_LEVELS),
 ]
 
 

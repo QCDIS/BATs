@@ -387,6 +387,41 @@ docker run --rm --name bmd-bat-edna-pema --network none -v ${PWD}:/app -w /app -
 makes the synthetic survey (`tests/make_biodiversity_data.py` -> `data/biodiversity_synthetic/`), analyses it and
 five real PEMA validation runs, checks five error cases and runs the independent checker
 `tests/validate_biodiversity.py` -> `biodiversity_runs/biodiversity_report.md` (results: `VALIDATION.md`).
+Plan, implementation and the steps carried out: `REPORT.md`.
+
+### References
+
+Methods implemented in `edna_biodiversity.py`:
+
+| Used for | Reference |
+|---|---|
+| Shannon index (natural log) | Shannon, C.E. (1948). A mathematical theory of communication. *Bell System Technical Journal* 27: 379–423, 623–656. |
+| Simpson index (reported as 1 − D and 1/D) | Simpson, E.H. (1949). Measurement of diversity. *Nature* 163: 688. |
+| Pielou evenness (H / ln S) | Pielou, E.C. (1966). The measurement of diversity in different types of biological collections. *Journal of Theoretical Biology* 13: 131–144. |
+| Chao1 richness estimator | Chao, A. (1984). Nonparametric estimation of the number of classes in a population. *Scandinavian Journal of Statistics* 11: 265–270. |
+| Bias-corrected Chao1, S + F1(F1 − 1) / (2(F2 + 1)) | Chao, A. (2005). Species estimation and applications. In: *Encyclopedia of Statistical Sciences*, 2nd ed., vol. 12, pp. 7907–7916. Wiley. |
+| Good's coverage, 1 − F1/N | Good, I.J. (1953). The population frequencies of species and the estimation of population parameters. *Biometrika* 40: 237–264. |
+| Rarefaction curves (expected richness in a subsample) | Hurlbert, S.H. (1971). The nonconcept of species diversity: a critique and alternative parameters. *Ecology* 52: 577–586. |
+| Bray-Curtis dissimilarity | Bray, J.R. & Curtis, J.T. (1957). An ordination of the upland forest communities of southern Wisconsin. *Ecological Monographs* 27: 325–349. |
+| Jaccard dissimilarity | Jaccard, P. (1912). The distribution of the flora in the alpine zone. *New Phytologist* 11: 37–50. |
+| PCoA (classical scaling of a distance matrix) | Gower, J.C. (1966). Some distance properties of latent root and vector methods used in multivariate analysis. *Biometrika* 53: 325–338. |
+| All of the above, negative eigenvalues in PCoA | Legendre, P. & Legendre, L. (2012). *Numerical Ecology*, 3rd English ed. Elsevier, Amsterdam. |
+| Caveat on rarefying (why it is optional here) | McMurdie, P.J. & Holmes, S. (2014). Waste not, want not: why rarefying microbiome data is inadmissible. *PLoS Computational Biology* 10: e1003531. |
+
+Inputs, standards and data used:
+
+| Used for | Reference |
+|---|---|
+| ASV/OTU tables (input) | Zafeiropoulos, H. et al. (2020). PEMA: a flexible Pipeline for Environmental DNA Metabarcoding Analysis of the 16S/18S ribosomal RNA, ITS, and COI marker genes. *GigaScience* 9(3): giaa022. |
+| RDP ranks and bootstrap confidence | Wang, Q., Garrity, G.M., Tiedje, J.M. & Cole, J.R. (2007). Naïve Bayesian classifier for rapid assignment of rRNA sequences into the new bacterial taxonomy. *Applied and Environmental Microbiology* 73: 5261–5267. |
+| crest4 lineages and best-hit identity | Lanzén, A. et al. (2012). CREST – Classification Resources for Environmental Sequence Tags. *PLoS ONE* 7: e49334. |
+| Occurrence file format | Wieczorek, J. et al. (2012). Darwin Core: an evolving community-developed biodiversity data standard. *PLoS ONE* 7: e29715. Term list: <https://dwc.tdwg.org/terms/> |
+| DNA-derived data extension, `organismQuantity` as reads | Andersson, A.F. et al. (2020). *Publishing DNA-derived data through biodiversity data platforms*. GBIF Secretariat, Copenhagen. <https://doi.org/10.35035/doc-vf1a-nr22> |
+| eDNA records in OBIS | OBIS manual, "DNA derived data": <https://manual.obis.org/dna_data.html> |
+| `scientificNameID` (WoRMS LSIDs) | WoRMS Editorial Board. *World Register of Marine Species*. <https://www.marinespecies.org>, doi:10.14284/170 (AphiaIDs taken offline from the two lists below). |
+| Protection status | `../BAT-eu_protected_marine_lists` (`eu_protected_marine_species.csv`; sources listed in its `README.md`). |
+| MPA Europe SDM availability (`mpaeu_taxonid`) | `../BAT-SDM_MPAEU` (`data/species-details.csv`; data source and licence in its `README.md`). |
+| Numerical and plotting libraries | Harris, C.R. et al. (2020). Array programming with NumPy. *Nature* 585: 357–362. Hunter, J.D. (2007). Matplotlib: a 2D graphics environment. *Computing in Science & Engineering* 9: 90–95. |
 
 ## Validation
 

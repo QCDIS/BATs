@@ -442,14 +442,14 @@ def parse_args(argv=None, env=None) -> argparse.Namespace:
     for name, v in (("bpi-fine", args.bpi_fine_m), ("bpi-broad", args.bpi_broad_m)):
         if len(v) != 2 or not 0 <= v[0] < v[1]:
             raise InputError(f"--{name} must be 'inner,outer' with 0 <= inner < outer, got {v}")
-    if args.window % 2 == 0 or args.window < 3:
-        raise InputError(f"--window must be an odd number >= 3, got {args.window}")
-    if args.vrm_window % 2 == 0 or args.vrm_window < 3:
-        raise InputError(f"--vrm-window must be an odd number >= 3, got {args.vrm_window}")
+    if args.window % 2 == 0 or args.window < MIN_WINDOW_CELLS:
+        raise InputError(f"--window must be an odd number >= {MIN_WINDOW_CELLS}, got {args.window}")
+    if args.vrm_window % 2 == 0 or args.vrm_window < MIN_WINDOW_CELLS:
+        raise InputError(f"--vrm-window must be an odd number >= {MIN_WINDOW_CELLS}, got {args.vrm_window}")
     if not 0 < args.window_min_valid <= 1:
         raise InputError(f"--window-min-valid must be in (0, 1], got {args.window_min_valid}")
-    if args.n_clusters < 2:
-        raise InputError("--n-clusters must be >= 2")
+    if args.n_clusters < MIN_CLUSTERS:
+        raise InputError(f"--n-clusters must be >= {MIN_CLUSTERS}")
     return args
 
 
@@ -464,8 +464,9 @@ def parse_bbox(text: str):
         raise InputError(f"bbox values must be numbers, got {text!r}") from None
     if not (minx < maxx and miny < maxy):
         raise InputError(f"bbox must satisfy minx<maxx and miny<maxy, got {text!r}")
-    if not (-180 <= minx <= 180 and -180 <= maxx <= 180 and -90 <= miny <= 90 and -90 <= maxy <= 90):
-        raise InputError(f"bbox must be in EPSG:4326 degrees, got {text!r}")
+    if not (-MAX_LON <= minx <= MAX_LON and -MAX_LON <= maxx <= MAX_LON and -MAX_LAT <= miny <= MAX_LAT
+            and -MAX_LAT <= maxy <= MAX_LAT):
+        raise InputError(f"bbox must be in {WGS84} degrees, got {text!r}")
     return (minx, miny, maxx, maxy)
 
 
@@ -504,8 +505,9 @@ def resolve_aoi(text: str) -> AOI:
         raise InputError(f"AOI file has no Polygon/MultiPolygon geometry: {s}")
     g = unary_union(geoms)
     b = g.bounds
-    if not (-180 <= b[0] <= 180 and -90 <= b[1] <= 90 and -180 <= b[2] <= 180 and -90 <= b[3] <= 90):
-        raise InputError("AOI GeoJSON must be in EPSG:4326 (lon/lat degrees)")
+    if not (-MAX_LON <= b[0] <= MAX_LON and -MAX_LAT <= b[1] <= MAX_LAT and -MAX_LON <= b[2] <= MAX_LON
+            and -MAX_LAT <= b[3] <= MAX_LAT):
+        raise InputError(f"AOI GeoJSON must be in {WGS84} (lon/lat degrees)")
     return AOI("polygon", tuple(b), path.name, g)
 
 
@@ -548,7 +550,7 @@ class Grid:
         from rasterio.warp import transform_bounds
         t = self.transform
         b = (t.c, t.f + self.height * t.e, t.c + self.width * t.a, t.f)
-        w = transform_bounds(self.crs, "EPSG:4326", *b, densify_pts=21)
+        w = transform_bounds(self.crs, WGS84, *b, densify_pts=TRANSFORM_DENSIFY_PTS)
         # For large AOIs the lon/lat bounds of the projected rectangle are far wider than the AOI (EPSG:3035
         # around -41..47 E, 20..89 N spans -92..108 E), so data requests are limited to the AOI plus the
         # padding distance: nothing outside it can influence a cell in the AOI.
@@ -556,8 +558,8 @@ class Grid:
         if f:
             w = (max(w[0], f[0]), max(w[1], f[1]), min(w[2], f[2]), min(w[3], f[3]))
         # clamp: the WFS rejects latitudes beyond 90 (HTTP 400), e.g. the MPA Europe extent padded to 90.005
-        return (max(-180.0, w[0] - margin_deg), max(-90.0, w[1] - margin_deg),
-                min(180.0, w[2] + margin_deg), min(90.0, w[3] + margin_deg))
+        return (max(-MAX_LON, w[0] - margin_deg), max(-MAX_LAT, w[1] - margin_deg),
+                min(MAX_LON, w[2] + margin_deg), min(MAX_LAT, w[3] + margin_deg))
 
 
 def make_grid(aoi: AOI, crs_text: str, res: float, pad_m: float, max_cells: int) -> Grid:
@@ -577,7 +579,7 @@ def make_grid(aoi: AOI, crs_text: str, res: float, pad_m: float, max_cells: int)
         raise InputError(f"bad --crs {crs_text!r}: {exc}") from None
     if not crs.is_projected:
         raise InputError(f"--crs must be a projected CRS in metres, got {crs_text!r}")
-    minx, miny, maxx, maxy = transform_bounds("EPSG:4326", crs, *aoi.bounds, densify_pts=21)
+    minx, miny, maxx, maxy = transform_bounds(WGS84, crs, *aoi.bounds, densify_pts=TRANSFORM_DENSIFY_PTS)
     if not all(map(math.isfinite, (minx, miny, maxx, maxy))):
         raise InputError(f"AOI cannot be projected to {crs_text}")
     minx, miny = math.floor(minx / res) * res, math.floor(miny / res) * res
@@ -588,23 +590,24 @@ def make_grid(aoi: AOI, crs_text: str, res: float, pad_m: float, max_cells: int)
     if w * h > max_cells:
         raise InputError(f"grid would have {w}x{h}={w * h:,} cells (> --max-cells {max_cells:,}); "
                          "use a smaller AOI or a coarser --resolution")
-    if w - 2 * pad < 3 or h - 2 * pad < 3:
-        raise InputError(f"AOI is smaller than 3x3 cells at {res:g} m resolution")
+    if w - 2 * pad < MIN_GRID_CELLS or h - 2 * pad < MIN_GRID_CELLS:
+        raise InputError(f"AOI is smaller than {MIN_GRID_CELLS}x{MIN_GRID_CELLS} cells at {res:g} m resolution")
     tr = from_origin(minx - pad * res, maxy + pad * res, res, res)
     # AOI bounds widened by the padding distance (+1 cell) in degrees; longitude margin taken at the
     # highest |latitude| of the AOI (capped at 80 deg) so it is never too small.
     a = aoi.bounds
     pd = pad * res + res
-    lat_m = pd / 111_320
-    lon_m = pd / (111_320 * math.cos(math.radians(min(80.0, max(abs(a[1]), abs(a[3]))))))
-    fetch = (max(-180.0, a[0] - lon_m), max(-90.0, a[1] - lat_m), min(180.0, a[2] + lon_m), min(90.0, a[3] + lat_m))
+    lat_m = pd / M_PER_DEG_LAT
+    lon_m = pd / (M_PER_DEG_LAT * math.cos(math.radians(min(LON_MARGIN_MAX_LAT, max(abs(a[1]), abs(a[3]))))))
+    fetch = (max(-MAX_LON, a[0] - lon_m), max(-MAX_LAT, a[1] - lat_m),
+             min(MAX_LON, a[2] + lon_m), min(MAX_LAT, a[3] + lat_m))
     return Grid(crs, tr, w, h, pad, res, {"fetch": fetch})
 
 
 # --------------------------------------------------------------------------
 # HTTP helpers
 # --------------------------------------------------------------------------
-def http_get(url: str, timeout: int, retries: int = 3) -> bytes:
+def http_get(url: str, timeout: int, retries: int = HTTP_RETRIES) -> bytes:
     """GET with retries. ``timeout`` is a hard limit on the *total* time of one attempt
     (a slowly trickling server would otherwise never hit the per-socket timeout).
 
@@ -616,29 +619,29 @@ def http_get(url: str, timeout: int, retries: int = 3) -> bytes:
     while True:
         attempt += 1
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": f"bmd-bat-habitat-diversity/{__version__}"})
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
             deadline = time.monotonic() + timeout
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 chunks = []
                 while True:
                     if time.monotonic() > deadline:
                         raise TimeoutError(f"no complete response within {timeout} s")
-                    b = r.read(1 << 16)
+                    b = r.read(HTTP_CHUNK_BYTES)
                     if not b:
                         return b"".join(chunks)
                     chunks.append(b)
         except urllib.error.HTTPError as e:
-            body = e.read()[:500].decode("utf-8", "replace")
+            body = e.read()[:HTTP_ERROR_SNIPPET].decode("utf-8", "replace")
             if e.code in (400, 404):
                 raise NotFoundError(f"HTTP {e.code} for {url}: {body}") from None
             last = e
         except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
             last = e
-        limit = max(retries, 7) if isinstance(last, urllib.error.HTTPError) else retries
+        limit = max(retries, HTTP_5XX_MIN_ATTEMPTS) if isinstance(last, urllib.error.HTTPError) else retries
         LOG.warning("request failed (attempt %d/%d): %s", attempt, limit, last)
         if attempt >= limit:
             raise RuntimeError(f"request failed after {attempt} attempts: {url}: {last}")
-        time.sleep(2 ** attempt)
+        time.sleep(HTTP_BACKOFF_BASE_S ** attempt)
 
 
 # --------------------------------------------------------------------------
@@ -670,7 +673,10 @@ def eusm_layer_for(layer: str, res_m: float) -> str:
     """Pick the EUSeaMap generalisation level that matches the grid resolution."""
     if layer.lower() != "auto":
         return layer
-    return EUSM_LAYER_TEMPLATE.format("200" if res_m < 400 else "400" if res_m < 800 else "800")
+    for max_res, level in EUSM_LEVEL_BY_RES:
+        if res_m < max_res:
+            return EUSM_LAYER_TEMPLATE.format(level)
+    return EUSM_LAYER_TEMPLATE.format(EUSM_LEVEL_COARSEST)
 
 
 def wcs_scale_factor(target_res_m: float) -> float:
@@ -678,8 +684,8 @@ def wcs_scale_factor(target_res_m: float) -> float:
     # EMODNET_RES_DEG * 111,320 m/deg = native cell size in metres (~116 m N-S). Example: 1 km target ->
     # 3 * 116 / 1000 = 0.35, i.e. the server returns ~330 m cells; three of them are averaged per target cell.
     # Fine grids (< ~370 m) get the full-resolution data (factor 1).
-    s = 3 * EMODNET_RES_DEG * 111_320 / target_res_m
-    return 1.0 if s >= 0.95 else round(s, 4)
+    s = WCS_SOURCE_OVERSAMPLE * EMODNET_RES_DEG * M_PER_DEG_LAT / target_res_m
+    return 1.0 if s >= WCS_FULL_RES_MIN_SCALE else round(s, 4)
 
 
 def wcs_envelope(args):
@@ -689,10 +695,11 @@ def wcs_envelope(args):
     """
     import gzip
     import re
-    q = [("service", "WCS"), ("version", "2.0.1"), ("request", "DescribeCoverage"),
+    q = [("service", "WCS"), ("version", WCS_VERSION), ("request", "DescribeCoverage"),
          ("coverageId", args.bathy_coverage)]
     try:
-        data = http_get(args.wcs_url + "?" + urllib.parse.urlencode(q), min(args.timeout, 60), retries=2)
+        data = http_get(args.wcs_url + "?" + urllib.parse.urlencode(q), min(args.timeout, WCS_ENVELOPE_TIMEOUT_S),
+                        retries=WCS_ENVELOPE_RETRIES)
         if data[:2] == b"\x1f\x8b":
             data = gzip.decompress(data)
         text = data.decode("utf-8", "replace")
@@ -717,7 +724,7 @@ def fetch_bathymetry(args, grid: Grid, sources: dict, src_dir):
     --save-sources, writes the raw (or mosaicked) data to ``src_dir/bathymetry.tif``.
     """
     if args.bathymetry.lower() == "emodnet":
-        minx, miny, maxx, maxy = grid.bounds_wgs84(margin_deg=0.01)
+        minx, miny, maxx, maxy = grid.bounds_wgs84(margin_deg=WCS_FETCH_MARGIN_DEG)
         # Large request: first shrink it to the area the DTM actually covers, so no tiles are
         # requested over e.g. Central Asia (the server answers those with HTTP 404).
         if (maxx - minx) > WCS_TILE_DEG or (maxy - miny) > WCS_TILE_DEG:
@@ -733,7 +740,7 @@ def fetch_bathymetry(args, grid: Grid, sources: dict, src_dir):
         # SCALEFACTOR), so large AOIs are fetched in tiles of <= WCS_TILE_DEG and mosaicked.
         nx = max(1, math.ceil((maxx - minx) / WCS_TILE_DEG))
         ny = max(1, math.ceil((maxy - miny) / WCS_TILE_DEG))
-        ov = 0.02 if nx * ny > 1 else 0.0        # small overlap between tiles
+        ov = WCS_TILE_OVERLAP_DEG if nx * ny > 1 else 0.0        # small overlap between tiles
         dx, dy = (maxx - minx) / nx, (maxy - miny) / ny
         # Build the list of tile URLs: an nx x ny grid of equal tiles covering the request box.
         # Note the WCS 2.0 subset syntax: Lat(min,max) and Long(min,max) in degrees.
@@ -742,7 +749,7 @@ def fetch_bathymetry(args, grid: Grid, sources: dict, src_dir):
             for i in range(nx):
                 x0, x1 = minx + i * dx - ov, minx + (i + 1) * dx + ov
                 y0, y1 = miny + j * dy - ov, miny + (j + 1) * dy + ov
-                q = [("service", "WCS"), ("version", "2.0.1"), ("request", "GetCoverage"),
+                q = [("service", "WCS"), ("version", WCS_VERSION), ("request", "GetCoverage"),
                      ("coverageId", args.bathy_coverage), ("subset", f"Lat({y0:.6f},{y1:.6f})"),
                      ("subset", f"Long({x0:.6f},{x1:.6f})"), ("format", "image/tiff")]
                 if scale < 1:
@@ -755,8 +762,8 @@ def fetch_bathymetry(args, grid: Grid, sources: dict, src_dir):
             if pass_no == 2:
                 if not deferred:
                     break
-                LOG.warning("retrying %d failed tile(s) after a 60 s pause", len(deferred))
-                time.sleep(60)
+                LOG.warning("retrying %d failed tile(s) after a %d s pause", len(deferred), TILE_RETRY_PAUSE_S)
+                time.sleep(TILE_RETRY_PAUSE_S)
                 batch, deferred = deferred, []
             for k, url in enumerate(batch, start=1):
                 LOG.info("fetching EMODnet bathymetry tile %d/%d (pass %d): %s", k, len(batch), pass_no, url)
@@ -776,7 +783,8 @@ def fetch_bathymetry(args, grid: Grid, sources: dict, src_dir):
                 # A GeoTIFF starts with "II*\0" (little-endian) or "MM\0*" (big-endian); anything else is
                 # an error page or an XML exception report.
                 if not data.startswith((b"II*\x00", b"MM\x00*")):
-                    raise NotFoundError(f"WCS did not return a GeoTIFF (outside EMODnet coverage?): {data[:300]!r}")
+                    raise NotFoundError(f"WCS did not return a GeoTIFF (outside EMODnet coverage?): "
+                                        f"{data[:RESPONSE_SNIPPET]!r}")
                 urls.append(url)
                 tiles.append(data)
         if not tiles:
@@ -785,12 +793,12 @@ def fetch_bathymetry(args, grid: Grid, sources: dict, src_dir):
             LOG.info("skipped %d tile(s) outside the coverage", skipped)
         sources["bathymetry"] = {"source": "EMODnet Bathymetry DTM", "coverage": args.bathy_coverage, "url": urls[0],
                                  "tiles": len(urls), "tiles_skipped_outside_coverage": skipped,
-                                 "scale_factor": scale, "licence": "CC-BY 4.0"}
+                                 "scale_factor": scale, "licence": DATA_LICENCE}
         if len(urls) > 1:
             sources["bathymetry"]["urls"] = urls
         if len(tiles) == 1:
             if src_dir:
-                (src_dir / "bathymetry.tif").write_bytes(tiles[0])
+                (src_dir / BATHY_SOURCE_FILE).write_bytes(tiles[0])
             return read_raster(tiles[0])
         # Several tiles: open each downloaded GeoTIFF from memory and merge them into one array.
         # Where tiles overlap, rasterio.merge keeps the value of the first tile.
@@ -800,7 +808,7 @@ def fetch_bathymetry(args, grid: Grid, sources: dict, src_dir):
         mfs = [MemoryFile(t) for t in tiles]
         dss = [mf.open() for mf in mfs]
         try:
-            mosaic, tr = merge(dss, nodata=np.nan, dtype="float32")
+            mosaic, tr = merge(dss, nodata=np.nan, dtype=FLOAT_DTYPE)
             crs = dss[0].crs
         finally:
             for d in dss:
@@ -810,7 +818,7 @@ def fetch_bathymetry(args, grid: Grid, sources: dict, src_dir):
         a = mosaic[0].astype("float64")
         LOG.info("bathymetry mosaic of %d tiles: %dx%d cells", len(tiles), a.shape[1], a.shape[0])
         if src_dir:
-            write_geotiff(src_dir / "bathymetry.tif", a, tr, crs, desc="elevation_m")
+            write_geotiff(src_dir / BATHY_SOURCE_FILE, a, tr, crs, desc="elevation_m")
         return a, tr, crs
     p = Path(args.bathymetry)
     if not p.exists():
@@ -837,7 +845,7 @@ def warp_to_grid(arr, src_transform, src_crs, grid: Grid, method="bilinear"):
 def src_res_m(transform, crs, lat):
     """Approximate source cell size in metres."""
     if crs.is_geographic:
-        return abs(transform.a) * 111_320 * math.cos(math.radians(lat))
+        return abs(transform.a) * M_PER_DEG_LAT * math.cos(math.radians(lat))
     return abs(transform.a)
 
 
@@ -853,11 +861,11 @@ def fetch_habitats(args, grid: Grid, sources: dict, src_dir, warnings: list):
     if h.lower() == "none":
         return None
     if h.lower() == "emodnet":
-        minx, miny, maxx, maxy = grid.bounds_wgs84(margin_deg=0.005)
+        minx, miny, maxx, maxy = grid.bounds_wgs84(margin_deg=WFS_FETCH_MARGIN_DEG)
         layer = eusm_layer_for(args.eusm_layer, args.resolution)
-        base = [("service", "WFS"), ("version", "2.0.0"), ("request", "GetFeature"),
-                ("typeNames", layer), ("outputFormat", "application/json"), ("srsName", "EPSG:4326"),
-                ("bbox", f"{minx:.6f},{miny:.6f},{maxx:.6f},{maxy:.6f},EPSG:4326")]
+        base = [("service", "WFS"), ("version", WFS_VERSION), ("request", "GetFeature"),
+                ("typeNames", layer), ("outputFormat", "application/json"), ("srsName", WGS84),
+                ("bbox", f"{minx:.6f},{miny:.6f},{maxx:.6f},{maxy:.6f},{WGS84}")]
         url = args.wfs_url + "?" + urllib.parse.urlencode(base)
         # The server returns at most 1000 features per request (verified 2026-12-01). The first request has no
         # paging parameters (paging was much slower under load); only if numberMatched exceeds what came back
@@ -871,11 +879,11 @@ def fetch_habitats(args, grid: Grid, sources: dict, src_dir, warnings: list):
                 q = base + [("count", str(WFS_PAGE)), ("startIndex", str(start))] if paged else base
                 u = args.wfs_url + "?" + urllib.parse.urlencode(q)
                 LOG.info("fetching EUSeaMap features (request %d, startIndex %d): %s", pages + 1, start, u)
-                data = http_get(u, args.timeout, retries=2)
+                data = http_get(u, args.timeout, retries=WFS_RETRIES)
                 try:
                     gj = json.loads(data)
                 except ValueError:
-                    raise NotFoundError(f"WFS did not return GeoJSON: {data[:300]!r}") from None
+                    raise NotFoundError(f"WFS did not return GeoJSON: {data[:RESPONSE_SNIPPET]!r}") from None
                 got = gj.get("features", [])
                 pages += 1
                 if not paged:
@@ -905,10 +913,10 @@ def fetch_habitats(args, grid: Grid, sources: dict, src_dir, warnings: list):
         LOG.info("EUSeaMap (%s): %d features in %d page(s)", layer, len(feats), pages)
         fc = {"type": "FeatureCollection", "features": feats}
         if src_dir:
-            (src_dir / "habitats.geojson").write_text(json.dumps(fc), encoding="utf-8")
+            (src_dir / HABITATS_SOURCE_FILE).write_text(json.dumps(fc), encoding="utf-8")
         sources["habitats"] = {"source": "EMODnet Seabed Habitats EUSeaMap 2025", "layer": layer,
                                "url": url, "features": len(feats), "number_matched": matched, "pages": pages,
-                               "licence": "CC-BY 4.0"}
+                               "licence": DATA_LICENCE}
     else:
         p = Path(h)
         if not p.exists():
@@ -928,7 +936,7 @@ def fetch_habitats(args, grid: Grid, sources: dict, src_dir, warnings: list):
     from pyproj import Transformer
     from shapely.geometry import shape
     from shapely.ops import transform as stransform
-    tf = Transformer.from_crs("EPSG:4326", grid.crs, always_xy=True).transform
+    tf = Transformer.from_crs(WGS84, grid.crs, always_xy=True).transform
     out = []
     for f in feats:
         if not f.get("geometry"):
@@ -977,8 +985,8 @@ def rasterize_attr(feats, attr, grid: Grid):
         s = norm(p)
         shapes.append((g, lut[canon[s.lower()]] if s else 0))
     if not labels:
-        return np.zeros(grid.shape, "uint16"), {}
-    arr = rasterize(shapes, out_shape=grid.shape, transform=grid.transform, fill=0, dtype="uint16")
+        return np.zeros(grid.shape, CLASS_DTYPE), {}
+    arr = rasterize(shapes, out_shape=grid.shape, transform=grid.transform, fill=NODATA_CLASS, dtype=CLASS_DTYPE)
     return arr, {v: k for k, v in lut.items()}
 
 
@@ -1010,16 +1018,16 @@ def fetch_env(args, grid: Grid, sources: dict, src_dir, warnings: list):
     if src.lower() == "none" or not args.env_list:
         return out
     if src.lower() == "biooracle":
-        minx, miny, maxx, maxy = grid.bounds_wgs84(margin_deg=0.1)
+        minx, miny, maxx, maxy = grid.bounds_wgs84(margin_deg=ERDDAP_FETCH_MARGIN_DEG)
         sources["environment"] = {}
         # stay inside the dataset's coordinate range (0.05 deg cell centres -89.975..89.975, -179.975..179.975)
-        minx, maxx = max(minx, -179.975), min(maxx, 179.975)
-        miny, maxy = max(miny, -89.975), min(maxy, 89.975)
+        minx, maxx = max(minx, -BIOORACLE_MAX_LON), min(maxx, BIOORACLE_MAX_LON)
+        miny, maxy = max(miny, -BIOORACLE_MAX_LAT), min(maxy, BIOORACLE_MAX_LAT)
         for v in args.env_list:
             ds, var = BIOORACLE[v]
             # ERDDAP griddap query: variable[time][latitude][longitude], each as (start):stride:(stop).
             # "(last)" = the latest time step = the 2010-2019 decade of the baseline.
-            sel = (f"{var}[(last)][({miny:.4f}):1:({maxy:.4f})][({minx:.4f}):1:({maxx:.4f})]")
+            sel = (f"{var}[{ERDDAP_TIME}][({miny:.4f}):1:({maxy:.4f})][({minx:.4f}):1:({maxx:.4f})]")
             url = f"{args.erddap_url}/{ds}.csv?{urllib.parse.quote(sel, safe='():,')}"
             LOG.info("fetching Bio-ORACLE %s: %s", v, url)
             text = http_get(url, args.timeout).decode("utf-8")
@@ -1032,8 +1040,8 @@ def fetch_env(args, grid: Grid, sources: dict, src_dir, warnings: list):
             # Rebuild the 2-D array from the point list: the unique latitudes/longitudes are the row/column
             # centres. Latitudes are flipped so that row 0 is the northernmost row (raster convention).
             ulat, ulon = np.unique(lat), np.unique(lon)
-            dy = float(np.median(np.diff(ulat))) if len(ulat) > 1 else 0.05
-            dx = float(np.median(np.diff(ulon))) if len(ulon) > 1 else 0.05
+            dy = float(np.median(np.diff(ulat))) if len(ulat) > 1 else BIOORACLE_RES_DEG
+            dx = float(np.median(np.diff(ulon))) if len(ulon) > 1 else BIOORACLE_RES_DEG
             a = np.full((len(ulat), len(ulon)), np.nan)
             a[len(ulat) - 1 - np.searchsorted(ulat, lat), np.searchsorted(ulon, lon)] = val
             # transform origin = top-left corner = half a cell west/north of the first cell centre
@@ -1043,10 +1051,10 @@ def fetch_env(args, grid: Grid, sources: dict, src_dir, warnings: list):
                 LOG.warning(warnings[-1])
                 continue
             if src_dir:
-                write_geotiff(src_dir / f"{v}.tif", a, tr, "EPSG:4326", desc=v)
+                write_geotiff(src_dir / f"{v}.tif", a, tr, WGS84, desc=v)
             sources["environment"][v] = {"source": "Bio-ORACLE v3", "dataset": ds, "variable": var,
-                                         "url": url, "licence": "CC-BY 4.0"}
-            out[v] = warp_to_grid(fill_nearest(a), tr, _crs("EPSG:4326"), grid, "bilinear")
+                                         "url": url, "licence": DATA_LICENCE}
+            out[v] = warp_to_grid(fill_nearest(a), tr, _crs(WGS84), grid, "bilinear")
         return out
     d = Path(src)
     if not d.is_dir():
@@ -1190,7 +1198,7 @@ def bpi(z, res, r_in_m, r_out_m):
     c = fftconvolve(valid.astype("float64"), k, mode="same")
     with np.errstate(invalid="ignore", divide="ignore"):
         m = s / c
-    m[c < 0.5] = np.nan                                     # no sea cell in the ring (FFT round-off < 0.5)
+    m[c < BPI_MIN_RING_CELLS] = np.nan                                     # no sea cell in the ring (FFT round-off < 0.5)
     out = z - m
     out[~valid] = np.nan
     return out
@@ -1224,12 +1232,12 @@ def landform_classes(bpi_f_z, bpi_b_z, slope, t, slope_t):
     The code applies the rules from lowest to highest priority, so each later assignment
     overwrites the earlier ones.
     """
-    out = np.full(slope.shape, 6, dtype="uint16")  # Flat
-    out[slope >= slope_t] = 3
-    out[bpi_f_z >= t] = 5
-    out[bpi_f_z <= -t] = 4
-    out[bpi_b_z >= t] = 2
-    out[bpi_b_z <= -t] = 1
+    out = np.full(slope.shape, LF_FLAT, dtype=CLASS_DTYPE)
+    out[slope >= slope_t] = LF_SLOPE
+    out[bpi_f_z >= t] = LF_LOCAL_CREST
+    out[bpi_f_z <= -t] = LF_LOCAL_DEPRESSION
+    out[bpi_b_z >= t] = LF_BROAD_CREST
+    out[bpi_b_z <= -t] = LF_BROAD_DEPRESSION
     return out
 
 
@@ -1240,7 +1248,7 @@ def depth_zones(depth, breaks):
     goes into the deeper band.
     """
     edges = [0.0] + list(breaks)
-    codes = np.digitize(depth, breaks, right=False).astype("uint16") + 1
+    codes = np.digitize(depth, breaks, right=False).astype(CLASS_DTYPE) + 1
     labels = {}
     for i in range(len(edges)):
         lo = edges[i]
@@ -1265,7 +1273,7 @@ def _sqdist(X, C):
     return (X ** 2).sum(1)[:, None] - 2 * X @ C.T + (C ** 2).sum(1)[None, :]
 
 
-def kmeans(X, k, seed=42, iters=100, fit_max=200_000):
+def kmeans(X, k, seed=DEFAULT_SEED, iters=KMEANS_MAX_ITER, fit_max=KMEANS_FIT_MAX):
     """Cluster the rows of X into k groups. Returns (label per row 0..k-1, centres array k x features).
 
     For speed the centres are fitted on at most ``fit_max`` randomly sampled rows; then every row
@@ -1292,10 +1300,11 @@ def kmeans(X, k, seed=42, iters=100, fit_max=200_000):
     for _ in range(iters):
         lab = np.argmin(_sqdist(fit, C), axis=1)
         newC = np.array([fit[lab == j].mean(0) if np.any(lab == j) else C[j] for j in range(k)])
-        if np.allclose(newC, C, atol=1e-8):
+        if np.allclose(newC, C, atol=KMEANS_TOL):
             break
         C = newC
-    lab = np.concatenate([np.argmin(_sqdist(X[i:i + 100_000], C), axis=1) for i in range(0, n, 100_000)])
+    lab = np.concatenate([np.argmin(_sqdist(X[i:i + KMEANS_CHUNK], C), axis=1)
+                          for i in range(0, n, KMEANS_CHUNK)])
     return lab, C
 
 
@@ -1311,6 +1320,17 @@ def kmeans(X, k, seed=42, iters=100, fit_max=200_000):
 #   Pielou evenness J = H' / ln S            (1 = all classes equally common)
 #   effective number  = exp(H')              (number of equally common classes giving the same H')
 # --------------------------------------------------------------------------
+def _log(x):
+    """Logarithm in SHANNON_LOG_BASE (natural log by default), for numpy arrays and plain numbers."""
+    ln = np.log(x) if isinstance(x, np.ndarray) else math.log(x)
+    return ln if SHANNON_LOG_BASE == math.e else ln / math.log(SHANNON_LOG_BASE)
+
+
+def _effective_number(h):
+    """Effective number of classes for Shannon entropy ``h``: SHANNON_LOG_BASE ** h (exp(h) for base e)."""
+    return math.exp(h) if SHANNON_LOG_BASE == math.e else SHANNON_LOG_BASE ** h
+
+
 def diversity_from_counts(counts):
     """Diversity indices from a list of class counts (e.g. [120, 30, 50] cells). Zero counts are ignored."""
     counts = np.asarray([c for c in counts if c > 0], dtype="float64")
@@ -1320,10 +1340,10 @@ def diversity_from_counts(counts):
         return {"richness": 0, "shannon": None, "simpson": None, "inverse_simpson": None,
                 "evenness": None, "effective_number": None}
     p = counts / n
-    H = float(-(p * np.log(p)).sum())
+    H = float(-(p * _log(p)).sum())
     sp = float((p ** 2).sum())
     return {"richness": s, "shannon": H, "simpson": 1 - sp, "inverse_simpson": 1 / sp,
-            "evenness": H / math.log(s) if s > 1 else None, "effective_number": math.exp(H)}
+            "evenness": H / _log(s) if s > 1 else None, "effective_number": _effective_number(H)}
 
 
 def window_diversity(classes, valid, size, min_valid):
@@ -1345,11 +1365,11 @@ def window_diversity(classes, valid, size, min_valid):
             # np.rint: box_sum works in floating point, so round the counts back to integers
             cnt = np.rint(box_sum(valid & (classes == c), size))
             p = np.where(n > 0, cnt / n, 0)
-            H -= np.where(p > 0, p * np.log(p), 0)
+            H -= np.where(p > 0, p * _log(p), 0)
             sp += p ** 2
             S += cnt > 0
-        E = np.where(S > 1, H / np.log(np.maximum(S, 2)), np.nan)
-    ok = valid & (n >= min_valid * size * size - 1e-9)
+        E = np.where(S > 1, H / _log(np.maximum(S, 2)), np.nan)
+    ok = valid & (n >= min_valid * size * size - WINDOW_COUNT_TOL)
     # clip tiny negative rounding residues (-1e-16) so they do not show as -0.0
     res = {"richness": S, "shannon": np.maximum(H, 0.0), "simpson": np.clip(1 - sp, 0.0, 1.0), "evenness": E}
     for k in res:
@@ -1360,7 +1380,7 @@ def window_diversity(classes, valid, size, min_valid):
 # --------------------------------------------------------------------------
 # Output helpers
 # --------------------------------------------------------------------------
-def write_geotiff(path, arr, transform, crs, desc=None, nodata=NODATA_F, dtype="float32"):
+def write_geotiff(path, arr, transform, crs, desc=None, nodata=NODATA_F, dtype=FLOAT_DTYPE):
     """Write one band as a plain compressed GeoTIFF (used for the raw inputs in sources/); NaN -> nodata."""
     import rasterio
     a = np.where(np.isfinite(arr), arr, nodata).astype(dtype)
@@ -1385,8 +1405,8 @@ def write_cog(path, bands: dict, transform, crs, nodata, dtype, resampling="near
     arrs = list(bands.values())
     h, w = arrs[0].shape
     prof = {"driver": "GTiff", "dtype": dtype, "count": len(arrs), "nodata": nodata, "width": w, "height": h,
-            "crs": crs, "transform": transform, "tiled": True, "blockxsize": 256, "blockysize": 256,
-            "compress": "deflate"}
+            "crs": crs, "transform": transform, "tiled": True, "blockxsize": COG_BLOCK, "blockysize": COG_BLOCK,
+            "compress": COG_COMPRESS.lower()}
     with tempfile.TemporaryDirectory() as td:
         tmp = os.path.join(td, "tmp.tif")
         with rasterio.open(tmp, "w", **prof) as dst:
@@ -1395,7 +1415,7 @@ def write_cog(path, bands: dict, transform, crs, nodata, dtype, resampling="near
                     a = np.where(np.isfinite(a), a, nodata)
                 dst.write(a.astype(dtype), i)
                 dst.set_band_description(i, d)
-        rio_copy(tmp, str(path), driver="COG", compress="DEFLATE", overview_resampling=resampling)
+        rio_copy(tmp, str(path), driver="COG", compress=COG_COMPRESS, overview_resampling=resampling)
     LOG.info("wrote %s", path)
 
 
@@ -1405,7 +1425,7 @@ def stats(a, mask):
     if v.size == 0:
         return {"n": 0, "mean": None, "sd": None, "min": None, "p10": None, "median": None, "p90": None,
                 "max": None}
-    q = np.percentile(v, [10, 50, 90])
+    q = np.percentile(v, STATS_PERCENTILES)
     return {"n": int(v.size), "mean": float(v.mean()), "sd": float(v.std()), "min": float(v.min()),
             "p10": float(q[0]), "median": float(q[1]), "p90": float(q[2]), "max": float(v.max())}
 
@@ -1427,40 +1447,43 @@ def quicklook_png(path, inner_t, depth, schemes, primary, win, title):
     if primary in schemes and primary != "landform":
         panels.append((primary, schemes[primary]))
     panels.append(("window_shannon", None))
-    fig, axes = plt.subplots(1, len(panels), figsize=(5.2 * len(panels), 5.4), squeeze=False)
-    cmap20 = plt.get_cmap("tab20")
+    fig, axes = plt.subplots(1, len(panels), figsize=(QL_PANEL_SIZE_IN[0] * len(panels), QL_PANEL_SIZE_IN[1]),
+                             squeeze=False)
+    cmap20 = plt.get_cmap(QL_CLASS_CMAP)
     for ax, (name, sch) in zip(axes[0], panels):
-        ax.set_facecolor("#d9d9d9")
+        ax.set_facecolor(QL_NODATA_COLOUR)
         if name == "depth":
-            im = ax.imshow(depth, extent=ext, cmap="viridis_r", interpolation="nearest")
+            im = ax.imshow(depth, extent=ext, cmap=QL_DEPTH_CMAP, interpolation="nearest")
             fig.colorbar(im, ax=ax, shrink=0.7, label="depth (m)")
             ax.set_title("Bathymetry")
         elif name == "window_shannon":
-            im = ax.imshow(win["shannon"], extent=ext, cmap="magma", interpolation="nearest")
+            im = ax.imshow(win["shannon"], extent=ext, cmap=QL_DIVERSITY_CMAP, interpolation="nearest")
             fig.colorbar(im, ax=ax, shrink=0.7, label="Shannon H'")
             ax.set_title(f"Moving-window Shannon ({primary})")
         else:
             arr, labels = sch["array"], sch["labels"]
             codes = sorted(labels)
             ncol = max(codes) if codes else 1
-            cols = [cmap20(i % 20) for i in range(ncol)]
+            cols = [cmap20(i % QL_CLASS_COLOURS) for i in range(ncol)]
             cm = ListedColormap(cols)
             norm = BoundaryNorm(np.arange(ncol + 1) + 0.5, ncol)
             ax.imshow(np.ma.masked_equal(arr, 0), extent=ext, cmap=cm, norm=norm, interpolation="nearest")
             counts = {c: int((arr == c).sum()) for c in codes}
-            top = sorted(codes, key=lambda c: -counts[c])[:12]
-            ax.legend(handles=[Patch(color=cols[c - 1], label=str(labels[c])[:38]) for c in top],
-                      loc="upper center", bbox_to_anchor=(0.5, -0.06), fontsize=6, ncol=2, frameon=False)
+            top = sorted(codes, key=lambda c: -counts[c])[:QL_LEGEND_MAX_CLASSES]
+            ax.legend(handles=[Patch(color=cols[c - 1], label=str(labels[c])[:QL_LEGEND_LABEL_CHARS])
+                               for c in top],
+                      loc="upper center", bbox_to_anchor=(0.5, -0.06), fontsize=QL_LEGEND_FONTSIZE, ncol=2,
+                      frameon=False)
             ax.set_title(f"{name} classes ({len(codes)})")
         ax.set_xticks([]); ax.set_yticks([])
-    fig.suptitle(title, fontsize=11)
+    fig.suptitle(title, fontsize=QL_TITLE_FONTSIZE)
     fig.tight_layout()
-    fig.savefig(path, dpi=110)
+    fig.savefig(path, dpi=QL_DPI)
     plt.close(fig)
     LOG.info("wrote %s", path)
 
 
-def _r(x, nd=6):
+def _r(x, nd=JSON_DECIMALS):
     """Round for JSON output (keeps None as None)."""
     return None if x is None else round(float(x), nd)
 

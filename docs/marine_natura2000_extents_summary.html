@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marine and Natura 2000 study extents — conversation summary</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+ integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root{--ink:#172b3a;--muted:#607384;--line:#dce5eb;--paper:#f5f8fa;--blue:#176b9b;--teal:#138477;--orange:#c46a27}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#123b56,#176b82);color:white;padding:42px max(22px,calc((100% - 1120px)/2))}
+header h1{font-size:clamp(26px,4vw,40px);line-height:1.15;margin:0 0 12px}header p{max-width:780px;margin:0;color:#e3f0f5}
+main{max-width:1120px;margin:28px auto;padding:0 20px 48px}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:750;color:var(--blue)}
+h2{font-size:23px;margin:8px 0 12px}h3{font-size:17px;margin:0 0 6px}.lead{font-size:16px;color:#405768;max-width:900px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 26px}
+.card{background:white;border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:0 2px 8px #18394a0a}
+.card p{margin:5px 0;color:#506575}.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:3px 8px;background:#e8f2f7;color:#235a77;margin-bottom:8px}
+.mapwrap{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:16px 0 24px}
+.maphead{padding:16px 18px 10px}.maphead p{margin:3px 0;color:var(--muted);font-size:13px}
+#map{height:540px;width:100%;background:#e8eff3}
+.legend{display:flex;flex-wrap:wrap;gap:14px;padding:12px 18px;border-top:1px solid var(--line);font-size:13px;color:#435969}
+.key{display:inline-flex;align-items:center;gap:7px}.swatch{width:17px;height:12px;border:2px solid;border-radius:3px}
+table{width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden;margin:12px 0 22px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#edf3f6;font-size:13px}td{font-size:14px}
+code,.coords{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#edf3f6;padding:3px 6px;border-radius:5px}
+.note{border-left:4px solid var(--orange);background:#fff8f1;padding:13px 16px;border-radius:0 9px 9px 0;margin:16px 0;color:#5d4939}
+.info{border-left:4px solid var(--teal);background:#eef8f6;padding:13px 16px;border-radius:0 9px 9px 0;margin:16px 0}
+.small{font-size:13px;color:var(--muted)}footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}#map{height:430px}header{padding-top:30px;padding-bottom:30px}main{padding-left:14px;padding-right:14px}table{display:block;overflow-x:auto;white-space:normal}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow" style="color:#bfe4ef">BMD · Marine biodiversity · GIS / SDM</div>
+  <h1>Marine study areas &amp; geographical extents</h1>
+  <p>A concise reference to the places and bounding boxes discussed in this conversation, with an interactive map showing the two coordinate extents and their corner points.</p>
+</header>
+<main>
+<section>
+  <div class="eyebrow">01 · Place names</div>
+  <h2>What the named areas refer to</h2>
+  <p class="lead">The list mixes specific marine locations, a broad sea, a continental-scale modelling domain and one likely technical dataset label. They should not be treated as equivalent spatial units.</p>
+  <div class="grid">
+    <article class="card"><span class="tag">Local marine area</span><h3>Iroise Sea</h3><p>Off western Brittany, France, in the Atlantic. Includes coastal and offshore habitats; associated with the Iroise Marine Natural Park.</p></article>
+    <article class="card"><span class="tag">Offshore feature / protected area</span><h3>Dogger Bank</h3><p>A shallow sandbank in the central North Sea, between the UK and continental northwestern Europe. Important for benthic habitats, fish and seabirds.</p></article>
+    <article class="card"><span class="tag">Regional sea</span><h3>North Sea</h3><p>A large marine region between Great Britain and mainland northwestern Europe. It is not a single protected site.</p></article>
+    <article class="card"><span class="tag">Broad modelling domain</span><h3>Europe extent</h3><p>A project- or dataset-defined spatial domain. Its exact boundary must be taken from the relevant configuration or study specification.</p></article>
+    <article class="card"><span class="tag">Technical label — verify</span><h3>Offline Iroise</h3><p>Probably an offline/local copy or execution variant of the Iroise study area, rather than a separate geographical region. Confirm against the software or dataset that uses this label.</p></article>
+    <article class="card"><span class="tag">Local marine area</span><h3>Cap de Creus</h3><p>On the northeastern Catalan coast of Spain, in the Mediterranean. Known for rocky seabeds, reefs and seagrass habitats; associated with Cap de Creus Natural Park.</p></article>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">02 · Coordinate extents</div>
+  <h2>Interactive map and bounding-box corners</h2>
+  <p class="lead">The map overlays the two rectangular extents discussed. Select a corner marker to see its coordinate. These are bounding boxes, not the outlines of protected sites or habitat polygons.</p>
+  <div class="mapwrap">
+    <div class="maphead"><h3>Study extent comparison</h3><p>WGS84 coordinates (EPSG:4326); longitude is shown first in the extent strings.</p></div>
+    <div id="map" role="application" aria-label="Interactive map showing two bounding boxes and their corner points"></div>
+    <div class="legend">
+      <span class="key"><span class="swatch" style="border-color:#176b9b;background:#176b9b22"></span>Original broad extent: −41° to 47°E, 20°N to 89°N</span>
+      <span class="key"><span class="swatch" style="border-color:#138477;background:#13847722"></span>Approximate Natura 2000 extent discussed: −37° to 38.8°E, 25.6°N to 84.9°N</span>
+    </div>
+  </div>
+  <div class="grid">
+    <article class="card">
+      <span class="tag">Extent A · originally supplied</span>
+      <h3><code>-41:47,20:89</code></h3>
+      <p><b>Longitude:</b> 41°W to 47°E<br><b>Latitude:</b> 20°N to 89°N</p>
+      <p class="small">Interpretation assumes the format is longitude-min:longitude-max, latitude-min:latitude-max.</p>
+    </article>
+    <article class="card">
+      <span class="tag">Extent B · previous approximate answer</span>
+      <h3><code>-37:38.8,25.6:84.9</code></h3>
+      <p><b>Longitude:</b> 37°W to 38.8°E<br><b>Latitude:</b> 25.6°N to 84.9°N</p>
+      <p class="small">This was presented earlier as an approximate full Natura 2000 map-service extent; it has not been verified against the current source polygons in this document.</p>
+    </article>
+    <article class="card">
+      <span class="tag">Coordinate convention</span>
+      <h3>Corner order</h3>
+      <p>SW = minimum longitude, minimum latitude<br>SE = maximum longitude, minimum latitude<br>NE = maximum longitude, maximum latitude<br>NW = minimum longitude, maximum latitude</p>
+    </article>
+  </div>
+  <h3>Corner coordinates</h3>
+  <table>
+    <thead><tr><th>Extent</th><th>Corner</th><th>Longitude</th><th>Latitude</th></tr></thead>
+    <tbody>
+      <tr><td>Original broad extent</td><td>SW</td><td>−41°</td><td>20°N</td></tr>
+      <tr><td>Original broad extent</td><td>SE</td><td>47°E</td><td>20°N</td></tr>
+      <tr><td>Original broad extent</td><td>NE</td><td>47°E</td><td>89°N</td></tr>
+      <tr><td>Original broad extent</td><td>NW</td><td>−41°</td><td>89°N</td></tr>
+      <tr><td>Approx. Natura 2000 extent</td><td>SW</td><td>−37°</td><td>25.6°N</td></tr>
+      <tr><td>Approx. Natura 2000 extent</td><td>SE</td><td>38.8°E</td><td>25.6°N</td></tr>
+      <tr><td>Approx. Natura 2000 extent</td><td>NE</td><td>38.8°E</td><td>84.9°N</td></tr>
+      <tr><td>Approx. Natura 2000 extent</td><td>NW</td><td>−37°</td><td>84.9°N</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <div class="eyebrow">03 · Interpretation for BMD / marine BATs</div>
+  <h2>How to use these areas in spatial modelling</h2>
+  <ol>
+    <li><b>Keep the study-area hierarchy explicit.</b> Iroise and Cap de Creus are local case-study areas; Dogger Bank is a specific offshore feature/site; the North Sea is a regional sea; Europe or NWE are broader domains.</li>
+    <li><b>Do not equate an extent with a site boundary.</b> A bounding rectangle is useful for data requests, clipping and initial processing, but includes land and sea outside the actual protected-area polygons.</li>
+    <li><b>For Natura 2000 analysis, use the site geometries.</b> Download the official Natura 2000 polygons, distinguish marine from terrestrial sites, and derive the union/bounding box from the exact dataset version and selected geography.</li>
+    <li><b>Record the CRS and axis order.</b> Store the CRS (for example EPSG:4326), coordinate order, dataset version/date and whether the extent is geographic or projected.</li>
+  </ol>
+  <div class="note"><b>Important qualification — Natura 2000 bounding box.</b> The values −37° to 38.8° longitude and 25.6° to 84.9° latitude were carried over from the previous chat answer as an approximation. They are not certified extrema recalculated from every Natura 2000 polygon. Do not use them as an authoritative processing boundary without checking the source dataset.</div>
+  <div class="info"><b>NWE means North-West Europe.</b> In the Interreg North-West Europe programme context, the programme area is a defined transnational cooperation area, not a synonym for the North Sea and not automatically the same as a marine modelling extent. Always use the project's own boundary layer.</div>
+</section>
+<footer>
+  <p><b>Map data:</b> © OpenStreetMap contributors. The map uses Leaflet and OpenStreetMap tiles and therefore requires an internet connection to display its basemap. If the map does not appear when opened locally, check the internet connection.</p>
+  <p><b>Scope:</b> This page summarizes the discussion and preserves its assumptions and caveats. Place descriptions are orientation-level summaries; verify site designations, boundaries and dataset versions against authoritative sources before scientific analysis.</p>
+</footer>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+ integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+const map = L.map('map', {scrollWheelZoom:true}).setView([55,0],3);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+  maxZoom:18, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+}).addTo(map);
+const extents = [
+ {name:'Original broad extent', color:'#176b9b', bounds:[[20,-41],[89,47]],
+  corners:[['SW',20,-41],['SE',20,47],['NE',89,47],['NW',89,-41]]},
+ {name:'Approximate Natura 2000 extent (verify)', color:'#138477', bounds:[[25.6,-37],[84.9,38.8]],
+  corners:[['SW',25.6,-37],['SE',25.6,38.8],['NE',84.9,38.8],['NW',84.9,-37]]}
+];
+extents.forEach((e,idx)=>{
+  L.rectangle(e.bounds,{color:e.color,weight:2.5,fillColor:e.color,fillOpacity:.09,dashArray:idx===0?null:'7 5'})
+   .addTo(map).bindPopup(`<b>${e.name}</b><br>${e.bounds[0][1]}° to ${e.bounds[1][1]}° longitude<br>${e.bounds[0][0]}° to ${e.bounds[1][0]}° latitude`);
+  e.corners.forEach(([label,lat,lon])=>{
+    L.circleMarker([lat,lon],{radius:6,color:'#fff',weight:1.5,fillColor:e.color,fillOpacity:1})
+      .addTo(map).bindPopup(`<b>${e.name}</b><br>${label} corner<br>Longitude: ${lon}°<br>Latitude: ${lat}°`);
+  });
+});
+const allBounds=L.latLngBounds([[20,-41],[89,47]]);
+map.fitBounds(allBounds,{padding:[18,18]});
+</script>
+</body>
+</html>

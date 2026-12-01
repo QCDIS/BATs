@@ -21,6 +21,7 @@ h2{font-size:23px;margin:8px 0 12px}h3{font-size:17px;margin:0 0 6px}.lead{font-
 .card p{margin:5px 0;color:#506575}.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:3px 8px;background:#e8f2f7;color:#235a77;margin-bottom:8px}
 .mapwrap{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:16px 0 24px}
 .maphead{padding:16px 18px 10px}.maphead p{margin:3px 0;color:var(--muted);font-size:13px}
+.layer-statuses{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.layer-status{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:20px;background:#f7fafc;padding:3px 9px;font-size:12px;color:var(--muted)}.layer-status::before{content:"";width:7px;height:7px;border-radius:50%;background:#8a9aa7}.layer-status.loading::before{background:#d18b22;animation:pulse 1s ease-in-out infinite}.layer-status.ready::before{background:#138477}.layer-status.error::before{background:#b54a4a}.layer-status.hidden::before{background:#8a9aa7}@keyframes pulse{50%{opacity:.35}}
 #map{height:540px;width:100%;background:#e8eff3}
 .legend{display:flex;flex-wrap:wrap;gap:14px;padding:12px 18px;border-top:1px solid var(--line);font-size:13px;color:#435969}
 .key{display:inline-flex;align-items:center;gap:7px}.swatch{width:17px;height:12px;border:2px solid;border-radius:3px}
@@ -66,7 +67,14 @@ code,.coords{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;backgrou
     <article class="card"><span class="tag">2009 Europe-wide dataset</span><h3>211</h3><p><b>Habitat codes</b><br><span class="small">Distinct non-null <code>habitatCode</code> values</span><br><a href="https://services6.arcgis.com/IrCHt1arNMmYtNtb/arcgis/rest/services/European_protected_sites_2009/FeatureServer/0/query?where=habitatCode%20IS%20NOT%20NULL&amp;outFields=habitatCode%2CdescriptionEn%2CSITECODE&amp;returnGeometry=false&amp;returnDistinctValues=true&amp;f=html" target="_blank" rel="noopener">Habitat records reference ↗</a></p></article>
   </div>
   <div class="mapwrap">
-    <div class="maphead"><h3>Study extents and Natura 2000 layers</h3><p>Toggle Extent A, Extent B, site points, and site polygons independently. The Natura layer is a historical 2009 Europe-wide copy. <span id="site-status" class="small" aria-live="polite">Loading site points...</span></p></div>
+    <div class="maphead"><h3>Study extents and Natura 2000 layers</h3><p>Toggle Extent A, Extent B, site points, and site polygons independently. The Natura layer is a historical 2009 Europe-wide copy.</p>
+      <div class="layer-statuses" aria-label="Map layer loading status" aria-live="polite">
+        <span id="basemap-status" class="layer-status loading">Basemap: loading</span>
+        <span id="points-status" class="layer-status loading">Site points: loading</span>
+        <span id="polygons-status" class="layer-status hidden">Site polygons: waiting for zoom 8</span>
+        <span id="overall-status" class="layer-status loading">Map: loading layers</span>
+      </div>
+    </div>
     <div id="map" role="application" aria-label="Interactive map showing Extent A, Extent B, Natura 2000 site points and site polygons"></div>
     <div class="legend">
       <span class="key"><span class="swatch" style="border-color:#176b9b;background:#176b9b22"></span>Extent A · original broad extent</span>
@@ -131,7 +139,8 @@ code,.coords{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;backgrou
  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
-const map = L.map('map', {scrollWheelZoom:true}).setView([55.25,0.9],4);
+const extentBBounds=[[25.6,-37],[84.9,38.8]];
+const map = L.map('map', {scrollWheelZoom:true}).fitBounds(extentBBounds,{padding:[18,18]});
 const initialView=new URLSearchParams(location.search);
 const initialLatitude=Number(initialView.get('lat'));
 const initialLongitude=Number(initialView.get('lon'));
@@ -146,11 +155,37 @@ const osm = L.tileLayer('https://tile.openstreetmap.de/{z}/{x}/{y}.png',{
   referrerPolicy:'no-referrer',
   attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · Tiles: OSM Germany / OSM France'
 }).addTo(map);
+const statusElements={
+  basemap:document.getElementById('basemap-status'),
+  points:document.getElementById('points-status'),
+  polygons:document.getElementById('polygons-status'),
+  overall:document.getElementById('overall-status')
+};
+function setLayerStatus(key,state,message) {
+  const element=statusElements[key];
+  element.className=`layer-status ${state}`;
+  element.textContent=message;
+}
+function updateOverallStatus() {
+  const failed=[statusElements.basemap,statusElements.points,statusElements.polygons].some(element=>element.classList.contains('error'));
+  const loading=[statusElements.basemap,statusElements.points,statusElements.polygons].some(element=>element.classList.contains('loading'));
+  setLayerStatus('overall',failed?'error':loading?'loading':'ready',failed?'Map: one or more layers failed':loading?'Map: loading layers':'Map: visible layers ready');
+}
+let failedBasemapTiles=0;
+osm.on('loading',()=>{setLayerStatus('basemap','loading','Basemap: loading');failedBasemapTiles=0;updateOverallStatus();});
 osm.on('tileerror',event=>{
   const failedUrl=event.tile&&event.tile.src;
-  if(!failedUrl || event.tile.dataset.fallbackTried==='true') return;
-  event.tile.dataset.fallbackTried='true';
-  event.tile.src=failedUrl.replace('tile.openstreetmap.de','a.tile.openstreetmap.fr/osmfr');
+  if(failedUrl && event.tile.dataset.fallbackTried!=='true') {
+    event.tile.dataset.fallbackTried='true';
+    event.tile.src=failedUrl.replace('tile.openstreetmap.de','a.tile.openstreetmap.fr/osmfr');
+    return;
+  }
+  failedBasemapTiles++;
+  updateOverallStatus();
+});
+osm.on('load',()=>{
+  setLayerStatus('basemap',failedBasemapTiles?'error':'ready',failedBasemapTiles?`Basemap: ${failedBasemapTiles} tile(s) failed`:'Basemap: ready');
+  updateOverallStatus();
 });
 const siteQueryUrl = 'https://services6.arcgis.com/IrCHt1arNMmYtNtb/arcgis/rest/services/European_protected_sites_2009/FeatureServer/0/query';
 const siteStatus = document.getElementById('site-status');
@@ -217,6 +252,9 @@ async function updateSitePoints() {
   const requestTimeout=setTimeout(()=>activeSiteRequest.abort(),60000);
   const bounds=map.getBounds();
   const detailed=map.getZoom()>=detailZoom;
+  setLayerStatus('points','loading','Site points: loading');
+  setLayerStatus('polygons',detailed?'loading':'hidden',detailed?'Site polygons: loading':`Site polygons: waiting for zoom ${detailZoom}`);
+  updateOverallStatus();
   const common={where:'1=1',geometry:[bounds.getWest(),bounds.getSouth(),bounds.getEast(),bounds.getNorth()].join(','),geometryType:'esriGeometryEnvelope',inSR:'4326',spatialRel:'esriSpatialRelIntersects',outFields:'SITECODE,siteName,countryCode,siteType,longitude,latitude',resultRecordCount:'1000',f:'geojson'};
   try {
     const pointRows=await queryFeatures({...common,returnGeometry:'false'},activeSiteRequest);
@@ -226,16 +264,23 @@ async function updateSitePoints() {
     pointSource.addData({type:'FeatureCollection',features:points});
     sitePoints.clearLayers();
     sitePoints.addLayers(pointSource.getLayers());
+    setLayerStatus('points','ready',`Site points: ${points.length.toLocaleString()} ready`);
+    updateOverallStatus();
     sitePolygons.clearLayers();
     if(detailed) {
       const polygonRows=await queryFeatures({...common,returnGeometry:'true',outSR:'4326',geometryPrecision:'2',maxAllowableOffset:'0.01'},activeSiteRequest);
       if(requestVersion!==siteRequestVersion) return;
       sitePolygons.addData({type:'FeatureCollection',features:polygonRows});
       if(!map.hasLayer(sitePolygons)) sitePolygons.addTo(map);
+      setLayerStatus('polygons','ready',`Site polygons: ${polygonRows.length.toLocaleString()} ready`);
     } else if(map.hasLayer(sitePolygons)) map.removeLayer(sitePolygons);
-    siteStatus.textContent=detailed?`${points.length.toLocaleString()} individual sites in view (2009 all-Europe dataset)`:`${points.length.toLocaleString()} all-Europe site markers clustered (2009 dataset); zoom to ${detailZoom}+ for polygons`;
+    updateOverallStatus();
   } catch(error) {
-    if(requestVersion===siteRequestVersion) siteStatus.textContent='Natura 2000 all-Europe data unavailable; check the map data connection.';
+    if(requestVersion===siteRequestVersion) {
+      setLayerStatus('points','error','Site points: failed');
+      if(detailed) setLayerStatus('polygons','error','Site polygons: failed');
+      updateOverallStatus();
+    }
   } finally {
     clearTimeout(requestTimeout);
   }

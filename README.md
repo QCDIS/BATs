@@ -16,7 +16,8 @@ engine (Argo in BMD, or NaaVRE).
 | [BAT-Policy](./src/BAT-Policy/README.md) | BAT outputs for policy makers: `policy_aggregator.py` joins the outputs of the other BATs for an area (a Natura 2000 site) on WoRMS AphiaID and EUNIS codes and writes indicators, a one-page area brief, Habitats Directive Art. 17 and MSFD support tables, GeoTIFF layers (protected-species richness, climate refugia) and a dashboard. `fetch_aois.py` builds the AOI library, `run_sdm_batch.py` runs the SDM BAT over the protected list, `argo/` chains everything as a BMD Argo workflow. Plan: [PLAN-BATs_for_policy.md](./src/BAT-Policy/PLAN-BATs_for_policy.md). | All BATs above, EEA Natura 2000 |
 
 BAT-eDNA_PEMA, BAT-SDM_MPAEU, BAT-marine_habitat_diversity and BAT-temporal_trends each contain a `Dockerfile` and a `run_validation.sh` that builds the image and runs
-every test configuration in Docker. All five folders have a `VALIDATION.md` with the results.
+every test configuration in Docker. BAT-Policy has a `Dockerfile` and a `run_pilot.sh` that runs the other BATs
+for 4 Natura 2000 pilot sites and aggregates the results. All six folders have a `VALIDATION.md` with the results.
 
 Planned marine BATs (see [BMD-Slack.md](./BMD-Slack.md)): a fifth marine BAT is still open.
 
@@ -75,7 +76,7 @@ summary and main communities. Rebuild it with `/graphify` in Claude Code.
 - [MPA Europe SDM scan report](./docs/BIO-MPA_mpaeu_scan_report.html): review of the MPA Europe SDM code.
 - [Freshwater SDM scan report](./docs/BMD-freshwater_sdm_IAS_scan_report.html): review of the freshwater SDM example.
 - [Marine SDM for NaaVRE plan](./docs/PLAN-Marine%20SDM%20for%20BMD%20in%20the%20NaaVRE-20261125.html): plan for running the marine SDM BAT in the NaaVRE.
-- [Marine study areas and Natura 2000 extents](./docs/marine_natura2000_extents_summary.html): map of the study extents used by the BATs, with Natura 2000 site points and habitat polygons.
+- [Marine study areas and Natura 2000 extents](./docs/marine_natura2000_extents_summary.html): interactive map of the study extents used by the BATs, with Natura 2000 site points and habitat polygons, and a loading status for each layer.
 - [BAT outputs for policy makers](./src/BAT-Policy/PLAN-BATs_for_policy.md): plan for turning BAT outputs into indicators, maps and reporting templates for marine policy (MSFD, Habitats/Birds Directives, MPAs, MSP); implemented in [src/BAT-Policy](./src/BAT-Policy/README.md).
 - [GBIF vs. OBIS](./docs/GBIF-OBIS_WoRMS.md): how the two handle taxonomic names and identifiers (WoRMS).
 - The MPA Europe data paper (PDF) the SDM BAT is based on.

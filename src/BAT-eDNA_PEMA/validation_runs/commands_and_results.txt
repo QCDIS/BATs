@@ -1,0 +1,44 @@
+### 2026-11-30 10:54 UTC  container name: bmd-bat-edna-pema
+### docker build
+build bmd-bat-edna-pema:1.0.0 exit=0
+build bmd-bat-edna-pema:1.0.0-dada2 exit=0
+bmd-bat-edna-pema:1.0.0-dada2 5.28GB
+bmd-bat-edna-pema:1.0.0 3.22GB
+pema_edna 1.0.0 (PEMA 3.0.0)
+### test datasets (data/, kept between runs; deterministic)
+/data/16S_real: exists, kept (--force to rebuild)
+/data/COI_mock: exists, kept (--force to rebuild)
+/data/markers/16S: exists, kept (--force to rebuild)
+/data/markers/18S: exists, kept (--force to rebuild)
+/data/markers/ITS: exists, kept (--force to rebuild)
+/data/markers/12S: exists, kept (--force to rebuild)
+/data/markers/COI: exists, kept (--force to rebuild)
+### pipeline runs (tests/configs/<run>.yaml -> validation_runs/<run>/)
+16S_swarm_rdp exit=0  (196 s)  args: --config /tests/configs/16S_swarm_rdp.yaml
+COI_mock_swarm_crest exit=0  (9 s)  args: --config /tests/configs/COI_mock_swarm_crest.yaml
+COI_mock_vsearch_rdp exit=0  (8 s)  args: --config /tests/configs/COI_mock_vsearch_rdp.yaml
+16S_vsearch_crest exit=0  (111 s)  args: --config /tests/configs/16S_vsearch_crest.yaml
+markers_12S_swarm_crest exit=0  (17 s)  args: --config /tests/configs/markers_12S_swarm_crest.yaml
+markers_12S_swarm_rdp exit=0  (22 s)  args: --config /tests/configs/markers_12S_swarm_rdp.yaml
+markers_16S_swarm_crest exit=0  (35 s)  args: --config /tests/configs/markers_16S_swarm_crest.yaml
+markers_16S_vsearch_rdp exit=0  (10 s)  args: --config /tests/configs/markers_16S_vsearch_rdp.yaml
+markers_18S_swarm_crest exit=0  (38 s)  args: --config /tests/configs/markers_18S_swarm_crest.yaml
+markers_COI_swarm_crest exit=0  (38 s)  args: --config /tests/configs/markers_COI_swarm_crest.yaml
+markers_ITS_swarm_crest exit=0  (10 s)  args: --config /tests/configs/markers_ITS_swarm_crest.yaml
+markers_ITS_vsearch_rdp exit=0  (17 s)  args: --config /tests/configs/markers_ITS_vsearch_rdp.yaml
+16S_dada2_rdp exit=0  (323 s)  args: --config /tests/configs/16S_dada2_rdp.yaml
+### error handling (expected: exit 1 with an ERROR line, or 2 for a bad option)
+err_no_reads_dir exit=1  (1 s)  args: --raw-reads /data/missing --marker-gene 16S --classifier rdp --rdp-database 16srrna --outdir /runs/err_no_reads_dir
+err_bad_marker exit=2  (2 s)  args: --raw-reads /data/16S_real --marker-gene 28S
+err_its_no_primers exit=1  (2 s)  args: --raw-reads /data/markers/ITS --marker-gene ITS --outdir /runs/err_its_no_primers
+err_custom_crest_no_mount exit=1  (2 s)  args: --raw-reads /data/16S_real --marker-gene 16S --crest-database my_db --outdir /runs/err_custom_crest_no_mount
+err_dada2_without_r exit=1  (3 s)  args: --raw-reads /data/16S_real --marker-gene 16S --clustering-algo dada2 --classifier rdp --rdp-database 16srrna --outdir /runs/err_dada2_without_r
+  err_no_reads_dir: ERROR raw_reads: '/data/missing' is not a directory.
+  err_bad_marker: pema_edna.py: error: argument --marker-gene: invalid choice: '28S' (choose from 16S, 18S, 12S, COI, ITS)
+  err_its_no_primers: ERROR Primer removal is on (marker_gene ITS or cutadapt.enabled): please set cutadapt.forward_primer.
+  err_custom_crest_no_mount: ERROR Since you are using a custom CREST database, set crest.mount_crest_dbs: the folder that contains one sub-folder per database (<db>/<db>.fasta, .map, .names, .tre).
+  err_dada2_without_r: ERROR clustering_algo dada2 needs R and DADA2: use the image built with --build-arg WITH_DADA2=true (bmd-bat-edna-pema:1.0.0-dada2).
+### independent validation (tests/validate_outputs.py -> validation_runs/validation_report.md)
+validate exit=0
+**ALL CHECKS PASSED**
+checks passed: 182

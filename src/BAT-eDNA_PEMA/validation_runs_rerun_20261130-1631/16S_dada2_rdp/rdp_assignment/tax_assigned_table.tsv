@@ -1,0 +1,603 @@
+ASV	S1	S2	Taxonomy
+ASV_1	327	322	Bacteria; Actinobacteria; Actinobacteria
+ASV_2	181	164	Bacteria; Acidobacteria; Acidobacteria Gp23; Gp23
+ASV_3	0	299	Bacteria
+ASV_4	254	0	Bacteria; Chloroflexi
+ASV_5	0	240	Bacteria; Proteobacteria; Deltaproteobacteria; Desulfobacterales; Desulfobulbaceae; Desulfopila
+ASV_6	209	0	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales
+ASV_7	0	181	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family II; GpIIa
+ASV_8	95	85	Bacteria; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae
+ASV_9	177	0	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family II; GpIIa
+ASV_10	175	0	Bacteria
+ASV_11	0	174	Bacteria; Acidobacteria; Acidobacteria Gp23; Gp23
+ASV_12	0	173	Bacteria; Acidobacteria; Acidobacteria Gp16; Gp16
+ASV_13	168	0	Bacteria; Actinobacteria
+ASV_14	166	0	Bacteria; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae
+ASV_15	162	0	Bacteria
+ASV_16	0	162	Archaea; Crenarchaeota; Thermoprotei
+ASV_17	0	161	Bacteria; Planctomycetes; Planctomycetacia; Pirellulales; Pirellulaceae
+ASV_18	62	98	Bacteria; Proteobacteria; Deltaproteobacteria; Syntrophobacterales; Syntrophobacteraceae
+ASV_19	0	158	Bacteria; Planctomycetes; Planctomycetacia; Pirellulales
+ASV_20	156	0	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_21	156	0	Bacteria; Acidobacteria; Acidobacteria Gp23; Gp23
+ASV_22	150	0	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales
+ASV_23	150	0	Bacteria; Bacteroidetes
+ASV_24	0	150	Archaea
+ASV_25	0	148	Bacteria
+ASV_26	0	146	Bacteria; Chloroflexi; Anaerolineae; Anaerolineales; Anaerolineaceae
+ASV_27	145	0	Bacteria; Acidobacteria; Acidobacteria Gp16; Gp16
+ASV_28	0	145	Bacteria; Chloroflexi; Caldilineae; Caldilineales; Caldilineaceae; Litorilinea
+ASV_29	0	143	Bacteria
+ASV_30	140	0	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales; Chromatiaceae
+ASV_31	140	0	Bacteria; Chloroflexi; Dehalococcoidia; Dehalococcoidales; Dehalococcoidaceae; Dehalogenimonas
+ASV_32	78	58	Bacteria; Planctomycetes; Phycisphaerae; Phycisphaerales; Phycisphaeraceae
+ASV_33	135	0	Bacteria; Chloroflexi; Anaerolineae; Anaerolineales; Anaerolineaceae; Pelolinea
+ASV_34	134	0	Bacteria; Planctomycetes; Planctomycetacia; Pirellulales; Pirellulaceae
+ASV_35	133	0	Bacteria; Proteobacteria; Deltaproteobacteria; Desulfobacterales; Desulfobulbaceae; Desulfopila
+ASV_36	82	51	Bacteria; Bacteroidetes; Saprospiria; Saprospirales; Lewinellaceae
+ASV_37	129	0	Bacteria; Actinobacteria; Acidimicrobiia; Acidimicrobiales; Ilumatobacteraceae; Ilumatobacter
+ASV_38	0	128	Bacteria; Latescibacteria; Latescibacteria genera incertae sedis
+ASV_39	127	0	Bacteria; Proteobacteria; Deltaproteobacteria; Desulfobacterales; Desulfobulbaceae; Desulfopila
+ASV_40	77	50	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_41	126	0	Bacteria; Chloroflexi; Caldilineae; Caldilineales; Caldilineaceae; Litorilinea
+ASV_42	0	126	Bacteria
+ASV_43	0	125	Bacteria; Proteobacteria; Alphaproteobacteria
+ASV_44	0	125	Bacteria; Chloroflexi
+ASV_45	94	30	Bacteria; Cyanobacteria/Chloroplast; Chloroplast; Chloroplast; Bacillariophyta
+ASV_46	0	124	Bacteria; Actinobacteria; Acidimicrobiia; Acidimicrobiales; Ilumatobacteraceae; Ilumatobacter
+ASV_47	123	0	Bacteria; Chloroflexi; Anaerolineae; Anaerolineales; Anaerolineaceae
+ASV_48	0	120	Archaea; Euryarchaeota
+ASV_49	119	0	Bacteria
+ASV_50	33	85	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Actibacter
+ASV_51	0	118	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales; Chromatiaceae
+ASV_52	116	0	Bacteria; Bacteroidetes
+ASV_53	0	113	Bacteria; Planctomycetes; Planctomycetacia; Planctomycetales; Planctomycetaceae
+ASV_54	110	0	Bacteria; Proteobacteria; Deltaproteobacteria; Desulfuromonadales; Desulfuromonadaceae
+ASV_55	0	110	Bacteria; Verrucomicrobia; Verrucomicrobiae; Verrucomicrobiales; Verrucomicrobiaceae; Haloferula
+ASV_56	103	0	Archaea; Euryarchaeota
+ASV_57	0	103	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_58	0	102	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae
+ASV_59	0	101	Bacteria; Firmicutes; Clostridia; Clostridiales; Ruminococcaceae
+ASV_60	0	101	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_61	98	0	Bacteria
+ASV_62	98	0	Bacteria; Planctomycetes; Phycisphaerae; Phycisphaerales; Phycisphaeraceae; Algisphaera
+ASV_63	96	0	Bacteria; Acidobacteria; Blastocatellia; Blastocatellales; Blastocatellaceae
+ASV_64	0	96	Bacteria; Acidobacteria; Blastocatellia; Blastocatellales
+ASV_65	95	0	Bacteria; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae
+ASV_66	94	0	Bacteria; Verrucomicrobia; Verrucomicrobiae; Verrucomicrobiales; Verrucomicrobiaceae; Luteolibacter
+ASV_67	0	94	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family II; GpIIa
+ASV_68	93	0	Bacteria
+ASV_69	91	0	Archaea; Euryarchaeota
+ASV_70	0	91	Bacteria
+ASV_71	0	91	Bacteria; Bacteroidetes
+ASV_72	0	91	Bacteria; Proteobacteria; Deltaproteobacteria; Desulfuromonadales; Desulfuromonadaceae
+ASV_73	0	91	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales
+ASV_74	90	0	Bacteria
+ASV_75	89	0	Bacteria; Bacteroidetes; Cytophagia; Cytophagales; Fulvivirgaceae; Fulvivirga
+ASV_76	0	89	Bacteria; Acidobacteria; Acidobacteria Gp10; Gp10
+ASV_77	88	0	Bacteria; Bacteroidetes
+ASV_78	87	0	Bacteria; Bacteroidetes; Cytophagia; Cytophagales
+ASV_79	0	87	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family II; GpIIa
+ASV_80	85	0	Bacteria; Acidobacteria; Acidobacteria Gp10; Gp10
+ASV_81	0	85	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_82	0	85	Bacteria
+ASV_83	84	0	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales; Chromatiaceae; Thiohalocapsa
+ASV_84	83	0	Bacteria; Ignavibacteriae; Ignavibacteria; Ignavibacteriales; Ignavibacteriaceae
+ASV_85	83	0	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_86	0	83	Bacteria; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae
+ASV_87	0	83	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales
+ASV_88	0	83	Bacteria; Ignavibacteriae; Ignavibacteria; Ignavibacteriales; Ignavibacteriaceae
+ASV_89	0	83	Bacteria; Proteobacteria; Deltaproteobacteria; Desulfuromonadales; Desulfuromonadaceae
+ASV_90	82	0	Bacteria; Proteobacteria; Deltaproteobacteria; Desulfuromonadales; Desulfuromonadaceae
+ASV_91	0	81	Bacteria
+ASV_92	80	0	Bacteria; Proteobacteria; Alphaproteobacteria; Rhizobiales; Hyphomicrobiaceae
+ASV_93	79	0	Bacteria; Bacteroidetes
+ASV_94	0	79	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales; Chromatiaceae; Thiohalocapsa
+ASV_95	0	79	Bacteria; Bacteroidetes
+ASV_96	0	79	Bacteria; Bacteroidetes
+ASV_97	0	79	Bacteria; Bacteroidetes
+ASV_98	78	0	Bacteria; Proteobacteria; Deltaproteobacteria; Desulfuromonadales; Desulfuromonadaceae
+ASV_99	78	0	Bacteria; Planctomycetes; Planctomycetacia; Planctomycetales; Planctomycetaceae
+ASV_100	77	0	Bacteria; Bacteroidetes
+ASV_101	77	0	Bacteria; Deferribacteres; Deferribacteres; Deferribacterales; Calditrichaceae; Caldithrix
+ASV_102	77	0	Bacteria; Latescibacteria; Latescibacteria genera incertae sedis
+ASV_103	0	77	Bacteria; Bacteroidetes; Cytophagia; Cytophagales
+ASV_104	76	0	Bacteria
+ASV_105	76	0	Bacteria
+ASV_106	76	0	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales; Woeseiaceae; Woeseia
+ASV_107	41	35	Bacteria
+ASV_108	75	0	Archaea
+ASV_109	75	0	Bacteria; Proteobacteria; Alphaproteobacteria
+ASV_110	33	42	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_111	0	75	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Seonamhaeicola
+ASV_112	74	0	Bacteria; Planctomycetes; Planctomycetacia; Pirellulales
+ASV_113	74	0	Bacteria; Bacteroidetes
+ASV_114	74	0	Bacteria; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae
+ASV_115	74	0	Bacteria; Bacteroidetes
+ASV_116	0	74	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Marinilabiliaceae; Saccharicrinis
+ASV_117	0	74	Bacteria; Deferribacteres; Deferribacteres; Deferribacterales; Calditrichaceae; Caldithrix
+ASV_118	0	74	Bacteria
+ASV_119	73	0	Bacteria; Bacteroidetes
+ASV_120	72	0	Bacteria
+ASV_121	72	0	Archaea; Euryarchaeota
+ASV_122	0	72	Bacteria; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae
+ASV_123	0	72	Bacteria; Deferribacteres; Deferribacteres; Deferribacterales; Calditrichaceae; Calorithrix
+ASV_124	71	0	Bacteria; Chloroflexi; Caldilineae; Caldilineales; Caldilineaceae; Litorilinea
+ASV_125	71	0	Bacteria; Bacteroidetes
+ASV_126	0	71	Bacteria; Proteobacteria; Alphaproteobacteria; Rhizobiales; Hyphomicrobiaceae
+ASV_127	0	71	Bacteria
+ASV_128	0	71	Bacteria; Proteobacteria; Deltaproteobacteria; Desulfobacterales; Desulfobulbaceae; Desulfobulbus
+ASV_129	0	71	Archaea; Euryarchaeota
+ASV_130	70	0	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Seonamhaeicola
+ASV_131	70	0	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_132	0	70	Archaea; Euryarchaeota; Methanomicrobia; Methanosarcinales; Methanosarcinaceae; Methanococcoides
+ASV_133	0	70	Bacteria; Actinobacteria; Thermoleophilia; Solirubrobacterales
+ASV_134	69	0	Bacteria; Ignavibacteriae; Ignavibacteria; Ignavibacteriales; Ignavibacteriaceae
+ASV_135	69	0	Bacteria; Proteobacteria; Alphaproteobacteria; Rhizobiales; Hyphomicrobiaceae; Methyloceanibacter
+ASV_136	69	0	Bacteria; Bacteroidetes
+ASV_137	69	0	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_138	68	0	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Marinilabiliaceae; Saccharicrinis
+ASV_139	68	0	Bacteria; Bacteroidetes
+ASV_140	68	0	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Prolixibacteraceae
+ASV_141	33	35	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales
+ASV_142	0	68	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Prolixibacteraceae
+ASV_143	0	68	Bacteria; Proteobacteria; Deltaproteobacteria; Desulfuromonadales; Desulfuromonadaceae
+ASV_144	0	68	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Lutimonas
+ASV_145	67	0	Bacteria
+ASV_146	0	67	Bacteria; Acidobacteria; Acidobacteria Gp22; Gp22
+ASV_147	66	0	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_148	66	0	Bacteria
+ASV_149	66	0	Bacteria; Fusobacteria; Fusobacteriia; Fusobacteriales; Fusobacteriaceae; Propionigenium
+ASV_150	0	66	Bacteria
+ASV_151	33	32	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family II; GpIIa
+ASV_152	0	65	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales
+ASV_153	64	0	Bacteria; Chloroflexi; Anaerolineae; Anaerolineales; Anaerolineaceae
+ASV_154	64	0	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_155	64	0	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_156	64	0	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae
+ASV_157	64	0	Archaea; Euryarchaeota
+ASV_158	64	0	Bacteria; Bacteroidetes; Saprospiria; Saprospirales
+ASV_159	0	64	Bacteria; Proteobacteria; Deltaproteobacteria
+ASV_160	63	0	Bacteria; Bacteroidetes
+ASV_161	63	0	Bacteria; Bacteroidetes
+ASV_162	63	0	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Marinilabiliaceae; Carboxylicivirga
+ASV_163	63	0	Bacteria; Chloroflexi; Anaerolineae; Anaerolineales; Anaerolineaceae
+ASV_164	63	0	Bacteria; Latescibacteria; Latescibacteria genera incertae sedis
+ASV_165	0	63	Bacteria
+ASV_166	0	63	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Marinilabiliaceae; Carboxylicivirga
+ASV_167	0	63	Archaea
+ASV_168	0	63	Bacteria; Proteobacteria; Alphaproteobacteria; Rhizobiales; Hyphomicrobiaceae; Filomicrobium
+ASV_169	62	0	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Hyunsoonleella
+ASV_170	22	40	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_171	0	62	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Hyunsoonleella
+ASV_172	0	62	Bacteria; Chloroflexi; Anaerolineae; Anaerolineales; Anaerolineaceae
+ASV_173	0	62	Bacteria; Bacteroidetes; Cytophagia; Cytophagales
+ASV_174	0	62	Bacteria; Acidobacteria; Acidobacteria Gp17; Gp17
+ASV_175	0	62	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_176	0	62	Bacteria; Chloroflexi; Anaerolineae; Anaerolineales; Anaerolineaceae
+ASV_177	0	62	Archaea; Woesearchaeota
+ASV_178	0	61	Bacteria
+ASV_179	0	60	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae
+ASV_180	59	0	Archaea; Euryarchaeota; Methanomicrobia; Methanosarcinales; Methanosarcinaceae; Methanococcoides
+ASV_181	59	0	Bacteria; Aminicenantes
+ASV_182	59	0	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_183	59	0	Bacteria; Planctomycetes; Planctomycetacia; Planctomycetales; Planctomycetaceae; Gimesia
+ASV_184	0	59	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales; Woeseiaceae; Woeseia
+ASV_185	0	59	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae; Parahaliea
+ASV_186	58	0	Bacteria; Actinobacteria; Acidimicrobiia; Acidimicrobiales; Ilumatobacteraceae; Ilumatobacter
+ASV_187	58	0	Bacteria; Acidobacteria; Acidobacteria Gp23; Gp23
+ASV_188	58	0	Bacteria; Deferribacteres; Deferribacteres; Deferribacterales; Calditrichaceae; Caldithrix
+ASV_189	26	32	Bacteria
+ASV_190	0	58	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_191	0	58	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_192	0	58	Bacteria; Fusobacteria; Fusobacteriia; Fusobacteriales; Fusobacteriaceae; Propionigenium
+ASV_193	0	58	Archaea; Euryarchaeota
+ASV_194	0	58	Bacteria; Bacteroidetes
+ASV_195	57	0	Bacteria; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae
+ASV_196	57	0	Archaea
+ASV_197	57	0	Archaea; Woesearchaeota
+ASV_198	0	57	Bacteria; Deinococcus-Thermus; Deinococci; Trueperales; Trueperaceae; Truepera
+ASV_199	0	57	Archaea; Crenarchaeota; Thermoprotei
+ASV_200	0	57	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_201	0	57	Archaea; Pacearchaeota; Pacearchaeota Incertae Sedis AR13
+ASV_202	56	0	Bacteria; Bacteroidetes; Cytophagia; Cytophagales
+ASV_203	56	0	Bacteria; Bacteroidetes; Cytophagia; Cytophagales
+ASV_204	0	56	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria
+ASV_205	0	56	Bacteria
+ASV_206	0	56	Bacteria; Proteobacteria; Alphaproteobacteria; Rhizobiales; Hyphomicrobiaceae; Filomicrobium
+ASV_207	0	56	Bacteria; Bacteroidetes
+ASV_208	55	0	Bacteria; Bacteroidetes
+ASV_209	55	0	Bacteria; Proteobacteria; Alphaproteobacteria; Rhizobiales; Hyphomicrobiaceae; Filomicrobium
+ASV_210	54	0	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_211	54	0	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria
+ASV_212	54	0	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae
+ASV_213	54	0	Bacteria; Proteobacteria; Deltaproteobacteria
+ASV_214	27	27	Bacteria; Bacteroidetes
+ASV_215	0	54	Bacteria; Bacteroidetes; Cytophagia; Cytophagales
+ASV_216	0	54	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_217	0	54	Bacteria
+ASV_218	0	54	Bacteria; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae
+ASV_219	0	54	Bacteria; Bacteroidetes; Cytophagia; Cytophagales
+ASV_220	53	0	Bacteria; Bacteroidetes; Cytophagia; Cytophagales
+ASV_221	53	0	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales; Woeseiaceae; Woeseia
+ASV_222	53	0	Bacteria; Planctomycetes; Phycisphaerae; Sedimentisphaerales; Anaerohalosphaeraceae; Anaerohalosphaera
+ASV_223	20	33	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_224	0	53	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Prolixibacteraceae
+ASV_225	52	0	Archaea; Euryarchaeota
+ASV_226	22	30	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_227	0	52	Bacteria
+ASV_228	0	52	Bacteria; Candidatus Saccharibacteria; Saccharibacteria genera incertae sedis
+ASV_229	0	52	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Prolixibacteraceae; Maribellus
+ASV_230	25	26	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales
+ASV_231	0	51	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales
+ASV_232	0	51	Bacteria; Ignavibacteriae; Ignavibacteria; Ignavibacteriales; Ignavibacteriaceae
+ASV_233	0	51	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_234	50	0	Bacteria
+ASV_235	50	0	Bacteria; Kiritimatiellaeota; Kiritimatiellae; Kiritimatiellales; Kiritimatiellaceae; Kiritimatiella
+ASV_236	0	50	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales
+ASV_237	0	50	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_238	0	50	Bacteria; Cloacimonetes; Candidatus Cloacamonas
+ASV_239	49	0	Bacteria; Proteobacteria
+ASV_240	49	0	Bacteria; Cloacimonetes; Candidatus Cloacamonas
+ASV_241	49	0	Bacteria
+ASV_242	49	0	Bacteria; Proteobacteria; Alphaproteobacteria; Rhizobiales; Parvibaculaceae; Anderseniella
+ASV_243	25	24	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales
+ASV_244	24	25	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales
+ASV_245	0	49	Bacteria
+ASV_246	48	0	Bacteria; Bacteroidetes; Saprospiria; Saprospirales
+ASV_247	48	0	Bacteria
+ASV_248	48	0	Bacteria
+ASV_249	48	0	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Prolixibacteraceae; Maribellus
+ASV_250	33	15	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Actibacter
+ASV_251	25	23	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales
+ASV_252	0	48	Bacteria; Verrucomicrobia; Verrucomicrobiae; Verrucomicrobiales; Verrucomicrobiaceae; Luteolibacter
+ASV_253	0	48	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Prolixibacteraceae
+ASV_254	0	48	Bacteria; Bacteroidetes; Saprospiria; Saprospirales
+ASV_255	0	48	Bacteria
+ASV_256	47	0	Bacteria; Proteobacteria; Alphaproteobacteria; Rhizobiales; Hyphomicrobiaceae; Methyloceanibacter
+ASV_257	47	0	Bacteria; Proteobacteria; Deltaproteobacteria; Syntrophobacterales; Syntrophobacteraceae
+ASV_258	47	0	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_259	0	47	Bacteria; Proteobacteria; Alphaproteobacteria; Rhizobiales; Hyphomicrobiaceae; Filomicrobium
+ASV_260	0	47	Bacteria; Bacteroidetes
+ASV_261	0	47	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Marinilabiliaceae; Saccharicrinis
+ASV_262	0	47	Archaea; Pacearchaeota; Pacearchaeota Incertae Sedis AR13
+ASV_263	46	0	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae
+ASV_264	19	27	Bacteria; Bacteroidetes
+ASV_265	0	46	Bacteria; Chloroflexi; Anaerolineae; Anaerolineales; Anaerolineaceae
+ASV_266	45	0	Archaea
+ASV_267	45	0	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_268	45	0	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Marinilabiliaceae
+ASV_269	45	0	Bacteria; Candidatus Saccharibacteria; Saccharibacteria genera incertae sedis
+ASV_270	45	0	Bacteria; Proteobacteria; Gammaproteobacteria; Oceanospirillales; Oceanospirillales incertae sedis; Pseudohongiella
+ASV_271	45	0	Bacteria
+ASV_272	45	0	Bacteria; Planctomycetes
+ASV_273	20	25	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales
+ASV_274	0	45	Bacteria
+ASV_275	0	45	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_276	44	0	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Marinilabiliaceae
+ASV_277	44	0	Bacteria; Proteobacteria; Deltaproteobacteria; Syntrophobacterales; Syntrophobacteraceae
+ASV_278	44	0	Bacteria; Verrucomicrobia; Verrucomicrobiae; Verrucomicrobiales
+ASV_279	24	20	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales
+ASV_280	0	44	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae; Parahaliea
+ASV_281	0	44	Bacteria; Rhodothermaeota; Rhodothermia; Rhodothermales; Salisaetaceae; Roseithermus
+ASV_282	0	44	Bacteria; Ignavibacteriae; Ignavibacteria; Ignavibacteriales; Ignavibacteriaceae; Ignavibacterium
+ASV_283	0	44	Bacteria; Bacteroidetes; Cytophagia; Cytophagales; Fulvivirgaceae; Fulvivirga
+ASV_284	43	0	Bacteria; Parcubacteria; Parcubacteria genera incertae sedis
+ASV_285	43	0	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_286	19	24	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales
+ASV_287	15	28	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_288	0	43	Archaea; Euryarchaeota; Thermoplasmata; Methanomassiliicoccales; Methanomassiliicoccaceae; Methanomassiliicoccus
+ASV_289	0	43	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales
+ASV_290	0	43	Bacteria; Acidobacteria; Acidobacteria Gp23; Gp23
+ASV_291	0	43	Bacteria; Bacteroidetes
+ASV_292	0	43	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_293	0	43	Bacteria; Bacteroidetes; Saprospiria; Saprospirales; Lewinellaceae
+ASV_294	0	43	Archaea; Woesearchaeota
+ASV_295	42	0	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_296	42	0	Bacteria; Chloroflexi; Anaerolineae; Anaerolineales; Anaerolineaceae
+ASV_297	42	0	Bacteria; Bacteroidetes; Saprospiria; Saprospirales
+ASV_298	42	0	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae; Parahaliea
+ASV_299	41	0	Bacteria; Planctomycetes; Planctomycetacia; Pirellulales
+ASV_300	41	0	Bacteria
+ASV_301	41	0	Bacteria
+ASV_302	41	0	Bacteria; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae
+ASV_303	0	41	Bacteria; Bacteroidetes
+ASV_304	0	41	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_305	0	41	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae; Halioglobus
+ASV_306	0	41	Archaea; Euryarchaeota; Thermoplasmata
+ASV_307	0	41	Bacteria; Proteobacteria; Betaproteobacteria
+ASV_308	40	0	Bacteria; Bacteroidetes; Saprospiria; Saprospirales
+ASV_309	40	0	Archaea
+ASV_310	40	0	Bacteria; Acidobacteria; Acidobacteria Gp18; Gp18
+ASV_311	0	40	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae
+ASV_312	0	40	Bacteria; Planctomycetes; Planctomycetacia; Pirellulales
+ASV_313	0	40	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Marinilabiliaceae
+ASV_314	0	40	Archaea; Euryarchaeota
+ASV_315	0	40	Archaea
+ASV_316	0	40	Bacteria
+ASV_317	39	0	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_318	39	0	Bacteria; Proteobacteria; Alphaproteobacteria; Rhizobiales; Hyphomicrobiaceae; Filomicrobium
+ASV_319	39	0	Archaea; Euryarchaeota
+ASV_320	39	0	Bacteria
+ASV_321	24	15	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family II; GpIIa
+ASV_322	12	27	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Actibacter
+ASV_323	0	39	Bacteria; Bacteroidetes
+ASV_324	0	39	Bacteria
+ASV_325	0	39	Bacteria; Bacteroidetes; Cytophagia; Cytophagales
+ASV_326	38	0	Bacteria
+ASV_327	38	0	Bacteria
+ASV_328	38	0	Bacteria; Planctomycetes
+ASV_329	38	0	Archaea; Pacearchaeota; Pacearchaeota Incertae Sedis AR13
+ASV_330	38	0	Archaea; Euryarchaeota; Thermoplasmata; Methanomassiliicoccales; Methanomassiliicoccaceae; Methanomassiliicoccus
+ASV_331	25	13	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Eudoraea
+ASV_332	0	38	Bacteria; Bacteroidetes
+ASV_333	0	38	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_334	0	38	Bacteria; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae
+ASV_335	0	38	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae
+ASV_336	37	0	Bacteria; Proteobacteria; Alphaproteobacteria; Rhizobiales; Hyphomicrobiaceae; Filomicrobium
+ASV_337	37	0	Bacteria; Chloroflexi; Anaerolineae; Anaerolineales; Anaerolineaceae
+ASV_338	37	0	Archaea
+ASV_339	22	15	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Eudoraea
+ASV_340	20	17	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_341	0	37	Bacteria
+ASV_342	0	37	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Marinilabiliaceae
+ASV_343	0	37	Bacteria; Bacteroidetes
+ASV_344	0	37	Bacteria; Planctomycetes; Phycisphaerae
+ASV_345	0	37	Bacteria; Bacteroidetes
+ASV_346	36	0	Archaea; Euryarchaeota
+ASV_347	20	16	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Zeaxanthinibacter
+ASV_348	17	19	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales
+ASV_349	0	36	Bacteria; Bacteroidetes; Saprospiria; Saprospirales
+ASV_350	35	0	Bacteria; Bacteroidetes
+ASV_351	35	0	Bacteria
+ASV_352	35	0	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae
+ASV_353	35	0	Bacteria
+ASV_354	22	13	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family II; GpIIa
+ASV_355	20	15	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_356	0	35	Bacteria; Proteobacteria; Deltaproteobacteria; Desulfobacterales; Desulfobulbaceae; Desulfopila
+ASV_357	0	35	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family VIII; Foliisarcina
+ASV_358	0	35	Archaea
+ASV_359	0	35	Bacteria; Bacteroidetes; Cytophagia; Cytophagales
+ASV_360	0	35	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Prolixibacteraceae; Maribellus
+ASV_361	0	35	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_362	0	35	Bacteria
+ASV_363	0	35	Bacteria; Firmicutes; Clostridia; Clostridiales; Gottschalkiaceae; Andreesenia
+ASV_364	0	35	Bacteria
+ASV_365	0	35	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_366	0	35	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae
+ASV_367	34	0	Bacteria
+ASV_368	34	0	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae
+ASV_369	34	0	Bacteria
+ASV_370	34	0	Bacteria; Proteobacteria; Alphaproteobacteria; Rhodospirillales
+ASV_371	34	0	Bacteria
+ASV_372	34	0	Archaea; Woesearchaeota
+ASV_373	34	0	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales
+ASV_374	34	0	Archaea; Woesearchaeota
+ASV_375	18	16	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+ASV_376	16	18	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+ASV_377	16	18	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+ASV_378	0	34	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae
+ASV_379	0	34	Bacteria; Bacteroidetes
+ASV_380	0	34	Bacteria; Planctomycetes
+ASV_381	33	0	Bacteria; Deferribacteres; Deferribacteres; Deferribacterales; Calditrichaceae; Calorithrix
+ASV_382	33	0	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_383	14	19	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+ASV_384	13	20	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+ASV_385	0	33	Bacteria; Bacteroidetes
+ASV_386	0	33	Archaea; Woesearchaeota
+ASV_387	32	0	Bacteria; Acidobacteria; Acidobacteria Gp22; Gp22
+ASV_388	32	0	Bacteria; Deferribacteres; Deferribacteres; Deferribacterales; Calditrichaceae; Caldithrix
+ASV_389	19	13	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+ASV_390	0	32	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_391	0	32	Bacteria; Parcubacteria; Parcubacteria genera incertae sedis
+ASV_392	0	32	Bacteria; Acidobacteria; Acidobacteria Gp21; Gp21
+ASV_393	31	0	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_394	31	0	Bacteria; Actinobacteria; Acidimicrobiia; Acidimicrobiales; Iamiaceae
+ASV_395	31	0	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family VIII; Foliisarcina
+ASV_396	31	0	Bacteria; Fibrobacteres; Chitinispirillia; Chitinispirillales; Chitinispirillaceae; Chitinispirillum
+ASV_397	31	0	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae
+ASV_398	31	0	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Marinilabiliaceae
+ASV_399	15	16	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+ASV_400	0	31	Bacteria; Actinobacteria
+ASV_401	0	31	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_402	0	31	Bacteria; Bacteroidetes; Saprospiria; Saprospirales
+ASV_403	0	31	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_404	0	31	Bacteria; Proteobacteria; Gammaproteobacteria; Nevskiales; Steroidobacteraceae
+ASV_405	0	31	Archaea; Euryarchaeota
+ASV_406	0	31	Bacteria; Chloroflexi; Dehalococcoidia; Dehalococcoidales; Dehalococcoidaceae; Dehalogenimonas
+ASV_407	0	31	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_408	30	0	Bacteria; Rhodothermaeota; Rhodothermia; Rhodothermales; Salisaetaceae; Roseithermus
+ASV_409	30	0	Bacteria
+ASV_410	30	0	Bacteria; Firmicutes; Clostridia; Clostridiales; Ruminococcaceae
+ASV_411	30	0	Bacteria; Proteobacteria; Gammaproteobacteria; Nevskiales; Steroidobacteraceae
+ASV_412	16	14	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+ASV_413	13	17	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+ASV_414	12	18	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+ASV_415	0	30	Bacteria; Proteobacteria; Alphaproteobacteria; Rhodospirillales
+ASV_416	0	30	Bacteria
+ASV_417	0	30	Archaea; Euryarchaeota; Thermoplasmata; Methanomassiliicoccales; Methanomassiliicoccaceae; Methanomassiliicoccus
+ASV_418	0	30	Bacteria; Bacteroidetes
+ASV_419	0	30	Bacteria
+ASV_420	29	0	Archaea; Pacearchaeota; Pacearchaeota Incertae Sedis AR13
+ASV_421	29	0	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_422	29	0	Bacteria; Proteobacteria; Alphaproteobacteria; Rhodospirillales; Geminicoccaceae
+ASV_423	29	0	Bacteria; Bacteroidetes
+ASV_424	29	0	Bacteria
+ASV_425	17	12	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_426	0	29	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae
+ASV_427	0	29	Archaea; Euryarchaeota
+ASV_428	0	29	Bacteria; Bacteroidetes
+ASV_429	28	0	Bacteria; Planctomycetes; Planctomycetacia; Pirellulales; Pirellulaceae
+ASV_430	28	0	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae
+ASV_431	28	0	Archaea; Pacearchaeota; Pacearchaeota Incertae Sedis AR13
+ASV_432	28	0	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae
+ASV_433	28	0	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae
+ASV_434	28	0	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae; Parahaliea
+ASV_435	13	15	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+ASV_436	0	28	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae
+ASV_437	0	28	Bacteria; Firmicutes; Clostridia; Clostridiales; Ruminococcaceae
+ASV_438	27	0	Bacteria; Bacteroidetes; Cytophagia; Cytophagales
+ASV_439	27	0	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales
+ASV_440	27	0	Archaea
+ASV_441	27	0	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_442	27	0	Bacteria; Candidatus Saccharibacteria; Saccharibacteria genera incertae sedis
+ASV_443	14	13	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+ASV_444	0	27	Bacteria; Bacteroidetes
+ASV_445	0	27	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_446	26	0	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_447	26	0	Archaea; Pacearchaeota; Pacearchaeota Incertae Sedis AR13
+ASV_448	19	7	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae
+ASV_449	14	12	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_450	10	16	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae
+ASV_451	0	26	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae
+ASV_452	0	26	Bacteria
+ASV_453	0	26	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae
+ASV_454	0	26	Bacteria; Actinobacteria; Acidimicrobiia; Acidimicrobiales; Iamiaceae
+ASV_455	0	26	Archaea; Pacearchaeota; Pacearchaeota Incertae Sedis AR13
+ASV_456	25	0	Bacteria; Verrucomicrobia; Opitutae; Opitutales; Opitutaceae
+ASV_457	25	0	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae; Parahaliea
+ASV_458	25	0	Bacteria; Proteobacteria; Gammaproteobacteria; Oceanospirillales; Oceanospirillales incertae sedis; Pseudohongiella
+ASV_459	0	25	Bacteria
+ASV_460	0	25	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_461	24	0	Bacteria
+ASV_462	24	0	Bacteria; Planctomycetes; Planctomycetacia
+ASV_463	24	0	Bacteria; Bacteroidetes; Saprospiria; Saprospirales; Lewinellaceae; Portibacter
+ASV_464	11	13	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_465	11	13	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Actibacter
+ASV_466	0	24	Bacteria; Bacteroidetes; Saprospiria; Saprospirales
+ASV_467	0	24	Bacteria; Bacteroidetes
+ASV_468	0	24	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae
+ASV_469	23	0	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_470	23	0	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Eudoraea
+ASV_471	13	10	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+ASV_472	13	10	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+ASV_473	12	11	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+ASV_474	12	11	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_475	9	14	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_476	0	23	Archaea
+ASV_477	0	23	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales
+ASV_478	0	23	Bacteria; Bacteroidetes
+ASV_479	0	23	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family II; GpIIa
+ASV_480	0	23	Bacteria
+ASV_481	0	23	Bacteria
+ASV_482	0	23	Bacteria
+ASV_483	0	23	Bacteria; Bacteroidetes
+ASV_484	22	0	Bacteria; Firmicutes; Clostridia; Clostridiales; Gottschalkiaceae; Andreesenia
+ASV_485	22	0	Bacteria; Proteobacteria; Deltaproteobacteria; Desulfobacterales; Desulfobulbaceae; Desulfopila
+ASV_486	22	0	Archaea; Pacearchaeota; Pacearchaeota Incertae Sedis AR13
+ASV_487	22	0	Bacteria; Fibrobacteres; Chitinispirillia; Chitinispirillales; Chitinispirillaceae; Chitinispirillum
+ASV_488	22	0	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_489	22	0	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales
+ASV_490	22	0	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Actibacter
+ASV_491	12	10	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_492	0	22	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales
+ASV_493	0	22	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae
+ASV_494	0	22	Bacteria
+ASV_495	0	22	Bacteria
+ASV_496	21	0	Bacteria
+ASV_497	21	0	Bacteria; Bacteroidetes
+ASV_498	9	12	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae
+ASV_499	0	21	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae
+ASV_500	0	21	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Eudoraea
+ASV_501	0	21	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales
+ASV_502	0	21	Bacteria; Parcubacteria; Parcubacteria genera incertae sedis
+ASV_503	0	21	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_504	20	0	Archaea; Euryarchaeota; Thermoplasmata
+ASV_505	20	0	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_506	12	8	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+ASV_507	10	10	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_508	9	11	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+ASV_509	0	20	Bacteria; Bacteroidetes
+ASV_510	0	20	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae
+ASV_511	19	0	Bacteria
+ASV_512	19	0	Bacteria
+ASV_513	19	0	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Prolixibacteraceae
+ASV_514	12	7	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+ASV_515	10	9	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae
+ASV_516	10	9	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+ASV_517	9	10	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+ASV_518	8	11	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_519	0	19	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family II; GpIIa
+ASV_520	0	19	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Eudoraea
+ASV_521	0	19	Bacteria; Proteobacteria
+ASV_522	18	0	Archaea; Woesearchaeota
+ASV_523	18	0	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Eudoraea
+ASV_524	18	0	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_525	18	0	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_526	18	0	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales
+ASV_527	14	4	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae
+ASV_528	0	18	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Marinilabiliaceae
+ASV_529	0	18	Bacteria
+ASV_530	0	18	Archaea
+ASV_531	0	18	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family II; GpIIa
+ASV_532	0	18	Bacteria
+ASV_533	0	18	Bacteria
+ASV_534	17	0	Archaea
+ASV_535	17	0	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Eudoraea
+ASV_536	10	7	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+ASV_537	0	17	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales; Nannocystineae; Nannocystaceae
+ASV_538	0	17	Bacteria
+ASV_539	0	17	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Actibacter
+ASV_540	0	17	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales
+ASV_541	0	17	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales
+ASV_542	0	17	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family II; GpIIa
+ASV_543	0	17	Bacteria; Kiritimatiellaeota; Kiritimatiellae; Kiritimatiellales; Kiritimatiellaceae; Kiritimatiella
+ASV_544	16	0	Bacteria
+ASV_545	16	0	Bacteria
+ASV_546	0	16	Bacteria; Bacteroidetes
+ASV_547	0	16	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family II; GpIIa
+ASV_548	0	16	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales
+ASV_549	0	16	Bacteria; Bacteroidetes; Cytophagia; Cytophagales; Fulvivirgaceae; Fulvivirga
+ASV_550	15	0	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_551	15	0	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Zeaxanthinibacter
+ASV_552	15	0	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales
+ASV_553	15	0	Archaea
+ASV_554	15	0	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae
+ASV_555	15	0	Archaea; Pacearchaeota; Pacearchaeota Incertae Sedis AR13
+ASV_556	15	0	Bacteria; Bacteroidetes
+ASV_557	15	0	Bacteria
+ASV_558	15	0	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_559	15	0	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_560	14	0	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_561	14	0	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Zeaxanthinibacter
+ASV_562	14	0	Archaea; Woesearchaeota
+ASV_563	0	14	Bacteria; Proteobacteria
+ASV_564	0	14	Archaea
+ASV_565	13	0	Bacteria
+ASV_566	13	0	Bacteria; Bacteroidetes
+ASV_567	13	0	Unassigned
+ASV_568	13	0	Bacteria; Candidatus Saccharibacteria; Saccharibacteria genera incertae sedis
+ASV_569	0	13	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Eudoraea
+ASV_570	12	0	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_571	12	0	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae
+ASV_572	12	0	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales
+ASV_573	12	0	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales
+ASV_574	12	0	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_575	12	0	Bacteria; Bacteroidetes
+ASV_576	12	0	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Zeaxanthinibacter
+ASV_577	12	0	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Zeaxanthinibacter
+ASV_578	12	0	Bacteria
+ASV_579	0	12	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_580	0	12	Bacteria
+ASV_581	0	12	Bacteria; Bacteroidetes
+ASV_582	0	12	Bacteria
+ASV_583	0	12	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_584	11	0	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_585	11	0	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_586	11	0	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_587	11	0	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales
+ASV_588	11	0	Bacteria; Chloroflexi; Anaerolineae
+ASV_589	0	11	Archaea; Woesearchaeota
+ASV_590	0	11	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_591	0	11	Archaea
+ASV_592	0	11	Bacteria; Bacteroidetes; Saprospiria; Saprospirales
+ASV_593	10	0	Bacteria; Parcubacteria; Parcubacteria genera incertae sedis
+ASV_594	10	0	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_595	10	0	Archaea
+ASV_596	10	0	Bacteria
+ASV_597	10	0	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales
+ASV_598	10	0	Bacteria
+ASV_599	10	0	Bacteria; Bacteroidetes
+ASV_600	10	0	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_601	0	10	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae
+ASV_602	0	10	Bacteria; Proteobacteria; Gammaproteobacteria

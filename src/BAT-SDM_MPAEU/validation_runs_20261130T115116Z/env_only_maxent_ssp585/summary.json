@@ -1,0 +1,111 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-11-30T11:52:22+00:00"
+  },
+  "parameters": {
+    "taxonid": 151324,
+    "model": "maxent",
+    "method_token": "maxent",
+    "scenario": "ssp585",
+    "decade": "dec100",
+    "aoi": "-4,51,9,61",
+    "aoi_kind": "bbox",
+    "aoi_bounds": [
+      -4.0,
+      51.0,
+      9.0,
+      61.0
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Sebastes norvegicus",
+    "family": "Sebastidae",
+    "class": "Teleostei",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=151324/model=mpaeu/predictions/taxonid=151324_model=mpaeu_method=maxent_scen=ssp585_dec100_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=151324/model=mpaeu/predictions/taxonid=151324_model=mpaeu_method=maxent_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=151324/model=mpaeu/predictions/taxonid=151324_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=151324/model=mpaeu/metrics/taxonid=151324_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 260,
+    "height": 200,
+    "bounds": [
+      -4.000000135652527,
+      50.99999913509503,
+      9.000000305218165,
+      60.999998965505824
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.38",
+    "value": 38.0
+  },
+  "statistics": {
+    "n_cells": 33698,
+    "valid_area_km2": 573884.5198077691,
+    "mean": 38.90610718737017,
+    "median": 35.0,
+    "sd": 16.020260003559923,
+    "min": 6.0,
+    "max": 80.0,
+    "area_weighted_mean": 38.03058741721473,
+    "suitable_cells": 15285,
+    "suitable_area_km2": 246563.10907613407,
+    "suitable_fraction": 0.4296388917385748
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "quicklook": "quicklook.png",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 33698,
+    "valid_area_km2": 573884.5198077691,
+    "mean": 47.180693216214614,
+    "median": 44.0,
+    "sd": 16.551900829323397,
+    "min": 17.0,
+    "max": 93.0,
+    "area_weighted_mean": 46.5810591141898,
+    "suitable_cells": 22580,
+    "suitable_area_km2": 377702.26234523155,
+    "suitable_fraction": 0.6581502886186028
+  },
+  "change": {
+    "common_valid_cells": 33698,
+    "common_valid_area_km2": 573884.5198077691,
+    "current_suitable_area_km2": 377702.26234523155,
+    "future_suitable_area_km2": 246563.10907613407,
+    "gain_area_km2": 36079.92177342763,
+    "loss_area_km2": 167219.0750425251,
+    "stable_area_km2": 210483.18730270647,
+    "gain_cells": 2142,
+    "loss_cells": 9437,
+    "stable_cells": 13143,
+    "net_change_km2": -131139.15326909747,
+    "pct_change": -34.72024563867511,
+    "mean_suitability_change": -8.274586028844446
+  },
+  "runtime_s": 6.09
+}

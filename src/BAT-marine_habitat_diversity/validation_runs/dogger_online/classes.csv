@@ -1,0 +1,40 @@
+scheme,code,label,n_cells,area_km2,proportion
+landform,1,Broad depression,7463,298.52,0.13031
+landform,2,Broad crest / high,6720,268.8,0.117337
+landform,4,Local depression,2057,82.28,0.035917
+landform,5,Local crest,1986,79.44,0.034677
+landform,6,Flat,39045,1561.8,0.681759
+depth_zone,1,0-30 m,55404,2216.16,0.967401
+depth_zone,2,30-80 m,1867,74.68,0.032599
+substrate,1,Coarse substrate,99,3.96,0.001732
+substrate,2,Sand,57049,2281.96,0.998268
+biozone,1,Deep circalittoral,425,17.0,0.007437
+biozone,2,Infralittoral,21973,878.92,0.384493
+biozone,3,Shallow circalittoral,34750,1390.0,0.60807
+eunis,1,MB32: Atlantic infralittoral coarse sediment,99,3.96,0.001732
+eunis,2,MB52: Atlantic infralittoral sand,21874,874.96,0.382761
+eunis,4,MC52: Atlantic circalittoral sand,34750,1390.0,0.60807
+eunis,6,MD52: Atlantic offshore circalittoral sand,425,17.0,0.007437
+combined,1,Deep circalittoral | Sand | Broad depression,397,15.88,0.006947
+combined,2,Deep circalittoral | Sand | Local depression,4,0.16,7e-05
+combined,3,Deep circalittoral | Sand | Flat,24,0.96,0.00042
+combined,4,Infralittoral | Coarse substrate | Broad crest / high,81,3.24,0.001417
+combined,5,Infralittoral | Coarse substrate | Local depression,2,0.08,3.5e-05
+combined,6,Infralittoral | Coarse substrate | Local crest,2,0.08,3.5e-05
+combined,7,Infralittoral | Coarse substrate | Flat,14,0.56,0.000245
+combined,8,Infralittoral | Sand | Broad depression,929,37.16,0.016256
+combined,9,Infralittoral | Sand | Broad crest / high,5267,210.68,0.092164
+combined,10,Infralittoral | Sand | Local depression,1089,43.56,0.019056
+combined,11,Infralittoral | Sand | Local crest,823,32.92,0.014401
+combined,12,Infralittoral | Sand | Flat,13766,550.64,0.240883
+combined,13,Shallow circalittoral | Sand | Broad depression,6125,245.0,0.107178
+combined,14,Shallow circalittoral | Sand | Broad crest / high,1355,54.2,0.02371
+combined,15,Shallow circalittoral | Sand | Local depression,958,38.32,0.016763
+combined,16,Shallow circalittoral | Sand | Local crest,1150,46.0,0.020123
+combined,17,Shallow circalittoral | Sand | Flat,25162,1006.48,0.440295
+kmeans,1,"K1: depth=18.5, slope=0.319, vrm=4.91e-06, bpi_broad=0.91",6282,251.28,0.109689
+kmeans,2,"K2: depth=19.9, slope=0.464, vrm=2.54e-05, bpi_broad=-0.133",1049,41.96,0.018316
+kmeans,3,"K3: depth=21.7, slope=0.0786, vrm=1.02e-06, bpi_broad=0.0491",15845,633.8,0.276667
+kmeans,4,"K4: depth=24.1, slope=0.0936, vrm=5.81e-07, bpi_broad=0.242",15093,603.72,0.263537
+kmeans,5,"K5: depth=26, slope=0.0412, vrm=1.28e-07, bpi_broad=-0.0284",9255,370.2,0.1616
+kmeans,6,"K6: depth=27.9, slope=0.151, vrm=1.48e-06, bpi_broad=-0.992",9747,389.88,0.170191

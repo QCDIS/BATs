@@ -1,0 +1,12 @@
+222826eb19dc9ce007e63952a0254c5252b7f63f		Root	rootrank	1.0	Bacteria	domain	1.0	Proteobacteria	phylum	1.0	Alphaproteobacteria	class	1.0	Sphingomonadales	order	1.0	Erythrobacteraceae	family	0.91	Novosphingobium	genus	0.91
+542f7c556fa532e8e93a46bbcb57788c0986d58b		Root	rootrank	1.0	Bacteria	domain	1.0	Proteobacteria	phylum	1.0	Gammaproteobacteria	class	1.0	Aeromonadales	order	0.98	Aeromonadaceae	family	0.98	Aeromonas	genus	0.84
+4248b1bfa1501aa3fa74c26cdd1c09ba63047fca		Root	rootrank	1.0	Bacteria	domain	1.0	Actinobacteria	phylum	1.0	Actinobacteria	class	1.0	Mycobacteriales	order	1.0	Gordoniaceae	family	1.0	Williamsia	genus	0.94
+d78d5fa079beb5e2ab470983a57106225906b065		Root	rootrank	1.0	Bacteria	domain	1.0	Bacteroidetes	phylum	1.0	Flavobacteriia	class	1.0	Flavobacteriales	order	1.0	Flavobacteriaceae	family	1.0	Bizionia	genus	1.0
+981ff24ae8ba43354a5b59c02da758b722363a70		Root	rootrank	1.0	Bacteria	domain	1.0	Bacteroidetes	phylum	1.0	Flavobacteriia	class	1.0	Flavobacteriales	order	1.0	Weeksellaceae	family	0.99	Chryseobacterium	genus	0.99
+c24528333b9a32a4ab72919a44bea6f04e921930		Root	rootrank	1.0	Bacteria	domain	1.0	Actinobacteria	phylum	1.0	Actinobacteria	class	1.0	Micrococcales	order	1.0	Micrococcaceae	family	1.0	Glutamicibacter	genus	0.99
+8fe7795a5261050d7968d3ace2f71cd012e7db6d		Root	rootrank	1.0	Bacteria	domain	1.0	Proteobacteria	phylum	1.0	Gammaproteobacteria	class	1.0	Alteromonadales	order	0.99	Alteromonadaceae	family	0.99	Glaciecola	genus	0.92
+7b97acaba316809260a9edea3406fb88a73240af		Root	rootrank	1.0	Bacteria	domain	1.0	Firmicutes	phylum	1.0	Bacilli	class	1.0	Bacillales	order	1.0	Bacillaceae 2	family	1.0	Gracilibacillus	genus	0.78
+685b51c0ea4f3894ff9ccb52bf87580de2d1f304		Root	rootrank	1.0	Bacteria	domain	1.0	Actinobacteria	phylum	1.0	Actinobacteria	class	0.99	Streptomycetales	order	0.94	Streptomycetaceae	family	0.94	Streptomyces	genus	0.82
+f3c49ae6193479587437145c33be4f0d7fd2996c		Root	rootrank	1.0	Bacteria	domain	1.0	Proteobacteria	phylum	1.0	Alphaproteobacteria	class	1.0	Rhodobacterales	order	1.0	Rhodobacteraceae	family	1.0	Ruegeria	genus	0.9
+5afd8ef4f9c00934b48da3faebf0ba5c21f8a4e8		Root	rootrank	1.0	Bacteria	domain	1.0	Actinobacteria	phylum	1.0	Actinobacteria	class	1.0	Glycomycetales	order	1.0	Glycomycetaceae	family	1.0	Salilacibacter	genus	0.97
+cba1b03ccd0d1dea9c6d633f79ac0daaa78b22ed		Root	rootrank	1.0	Bacteria	domain	1.0	Actinobacteria	phylum	1.0	Actinobacteria	class	1.0	Streptosporangiales	order	1.0	Streptosporangiaceae	family	1.0	Thermostaphylospora	genus	1.0

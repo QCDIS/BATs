@@ -1,0 +1,37 @@
+{
+  "pema_edna_version": "1.0.0",
+  "pema_pipeline_version": "3.0.0",
+  "finished": "2026-11-30T11:00:17",
+  "runtime_seconds": 14.0,
+  "marker_gene": "12S",
+  "clustering_algo": "swarm",
+  "classifier": "crest",
+  "samples": {
+    "A": {
+      "merged_or_filtered_reads": 9960,
+      "unique_amplicons": 2871,
+      "reads_in_clusters": 9940
+    },
+    "B": {
+      "merged_or_filtered_reads": 9860,
+      "unique_amplicons": 3061,
+      "reads_in_clusters": 9812
+    }
+  },
+  "unique_amplicons": 5459,
+  "clusters": 12,
+  "reads_in_clusters": 19752,
+  "clusters_with_taxonomy": 12,
+  "reads_with_taxonomy": 19752,
+  "tax_assigned_table": "crest_assignment/tax_assigned_table.tsv",
+  "checks": {
+    "clusters_not_empty": true,
+    "representatives_match_clusters": true,
+    "taxonomy_rows_match_clusters": true,
+    "taxonomy_counts_match_clusters": true,
+    "cluster_total_matches_clustering_output": true,
+    "amplicon_table_matches_merged_reads": true,
+    "cluster_counts_not_above_merged_reads": true
+  },
+  "all_checks_passed": true
+}

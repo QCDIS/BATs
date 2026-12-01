@@ -1,0 +1,149 @@
+{
+  "tag": "Cutadapt report",
+  "schema_version": [0, 3],
+  "cutadapt_version": "5.2",
+  "python_version": "3.12.16",
+  "command_line_arguments": [
+    "-g",
+    "GGTCAACAAATCATAAAGATATTGG",
+    "-a",
+    "TGATTTTTTGGTCACCCTGAAGTTTA",
+    "-G",
+    "TAAACTTCAGGGTGACCAAAAAATCA",
+    "-A",
+    "CCAATATCTTTATGATTTGTTGACC",
+    "-n",
+    "2",
+    "--cores",
+    "4",
+    "--discard-untrimmed",
+    "--overlap",
+    "10",
+    "--json",
+    "/runs/COI_mock_swarm_crest/cutadapt/B.cutadapt.json",
+    "-o",
+    "/runs/COI_mock_swarm_crest/work_67kw8z2u/B_1.trimmed.fastq.gz",
+    "-p",
+    "/runs/COI_mock_swarm_crest/work_67kw8z2u/B_2.trimmed.fastq.gz",
+    "/data/COI_mock/B_R1.fastq.gz",
+    "/data/COI_mock/B_R2.fastq.gz"
+  ],
+  "cores": 4,
+  "input": {
+    "path1": "/data/COI_mock/B_R1.fastq.gz",
+    "path2": "/data/COI_mock/B_R2.fastq.gz",
+    "paired": true
+  },
+  "read_counts": {
+    "input": 9860,
+    "filtered": {
+      "too_short": null,
+      "too_long": null,
+      "too_many_n": null,
+      "too_many_expected_errors": null,
+      "casava_filtered": null,
+      "discard_trimmed": null,
+      "discard_untrimmed": 3
+    },
+    "output": 9857,
+    "reverse_complemented": null,
+    "read1_with_adapter": 9859,
+    "read2_with_adapter": 9858
+  },
+  "basepair_counts": {
+    "input": 4930000,
+    "input_read1": 2465000,
+    "input_read2": 2465000,
+    "quality_trimmed": null,
+    "quality_trimmed_read1": null,
+    "quality_trimmed_read2": null,
+    "poly_a_trimmed": null,
+    "poly_a_trimmed_read1": null,
+    "poly_a_trimmed_read2": null,
+    "output": 4425793,
+    "output_read1": 2217825,
+    "output_read2": 2207968
+  },
+  "adapters_read1": [
+    {
+      "name": "1",
+      "total_matches": 9859,
+      "on_reverse_complement": null,
+      "linked": false,
+      "five_prime_end": {
+        "type": "regular_five_prime",
+        "sequence": "GGTCAACAAATCATAAAGATATTGG",
+        "error_rate": 0.1,
+        "indels": true,
+        "error_lengths": [9, 19, 25],
+        "matches": 9859,
+        "adjacent_bases": null,
+        "dominant_adjacent_base": null,
+        "trimmed_lengths": [
+          {"len": 25, "expect": 0.0, "counts": [9137, 699, 23]}
+        ]
+      },
+      "three_prime_end": null
+    },
+    {
+      "name": "2",
+      "total_matches": 0,
+      "on_reverse_complement": null,
+      "linked": false,
+      "five_prime_end": null,
+      "three_prime_end": {
+        "type": "regular_three_prime",
+        "sequence": "TGATTTTTTGGTCACCCTGAAGTTTA",
+        "error_rate": 0.1,
+        "indels": true,
+        "error_lengths": [9, 19, 26],
+        "matches": 0,
+        "adjacent_bases": null,
+        "dominant_adjacent_base": null,
+        "trimmed_lengths": []
+      }
+    }
+  ],
+  "adapters_read2": [
+    {
+      "name": "3",
+      "total_matches": 9858,
+      "on_reverse_complement": null,
+      "linked": false,
+      "five_prime_end": {
+        "type": "regular_five_prime",
+        "sequence": "TAAACTTCAGGGTGACCAAAAAATCA",
+        "error_rate": 0.1,
+        "indels": true,
+        "error_lengths": [9, 19, 26],
+        "matches": 9858,
+        "adjacent_bases": null,
+        "dominant_adjacent_base": null,
+        "trimmed_lengths": [
+          {"len": 26, "expect": 0.0, "counts": [9117, 721, 20]}
+        ]
+      },
+      "three_prime_end": null
+    },
+    {
+      "name": "4",
+      "total_matches": 0,
+      "on_reverse_complement": null,
+      "linked": false,
+      "five_prime_end": null,
+      "three_prime_end": {
+        "type": "regular_three_prime",
+        "sequence": "CCAATATCTTTATGATTTGTTGACC",
+        "error_rate": 0.1,
+        "indels": true,
+        "error_lengths": [9, 19, 25],
+        "matches": 0,
+        "adjacent_bases": null,
+        "dominant_adjacent_base": null,
+        "trimmed_lengths": []
+      }
+    }
+  ],
+  "poly_a_trimmed_read1": null,
+  "poly_a_trimmed_read2": null
+}

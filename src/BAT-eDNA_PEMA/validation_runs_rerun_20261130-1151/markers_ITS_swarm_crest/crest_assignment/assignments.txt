@@ -1,0 +1,12 @@
+3a73058dce54d3911cda08f9bc3be45028863ac7	meta; Fungi; Basidiomycota; Agaricomycetes; Russulales; Hericiaceae; Pseudowrightoporia; Pseudowrightoporia_hamata; SH0002007.10FU
+a7012fc23139aa0de8ec434fea2aae44ae244efe	meta; Fungi; Ascomycota; Dothideomycetes; Pleosporales; Coniothyriaceae; Neoconiothyrium; Neoconiothyrium_viticola; SH0154561.10FU
+67f32f99bacbd1c1e45ce6a5aba4bcfc290e9d17	meta; Fungi; Ascomycota; Lecanoromycetes; Baeomycetales; Hymeneliaceae; Tremolecia; Tremolecia_atrata; SH0076635.10FU
+fcbdc3455ec3c1f5a5c95daff4e42c6234112f5e	meta; Fungi; Basidiomycota; Agaricomycetes; Russulales; Russulaceae; Russula
+f5fcca77bcb968e1148a150b0dce3e39f453b5e6	meta; Fungi; Ascomycota; Dothideomycetes; Pleosporales; Amniculicolaceae; Amniculicola; Amniculicola_parva; SH0156982.10FU
+80b0487facc56ea0bf650d5ae1bc31daab91323c	meta; Fungi; Ascomycota; Sordariomycetes; Hypocreales; Bionectriaceae; Waltergamsia; Waltergamsia_parva; SH0068738.10FU
+a1fd71a9b1a594fb1af494d64ee920bc1dddf144	meta; Fungi; Basidiomycota; Agaricomycetes; Agaricales; Pluteaceae; Pluteus; Pluteus_paradoxus; SH0114878.10FU
+6235231dce71bc154d0823880b77b3db9cabfeab	meta; Fungi; Basidiomycota; Agaricomycetes; Russulales; Russulaceae; Lactarius; Lactarius_hygrophoroides; SH0085483.10FU
+b4232cef570730331d7daab71023ee6a57194aee	meta; Fungi; Basidiomycota; Agaricomycetes; Agaricales; Typhulaceae; Typhula; Typhula_spathulata; SH0154111.10FU
+388f6c41efeca1206ba5be86eed9930ad3429933	meta; Fungi; Ascomycota; Sordariomycetes; Diaporthales; Gnomoniaceae; Gnomonia; Gnomonia_fimbriata; SH0085113.10FU
+18423b19ef118b4f7b0e5808b897e29eb24f1131	meta; Fungi; Ascomycota; Sordariomycetes; Hypocreales; Hypocreaceae; Hypomyces; Hypomyces_laeticolor; SH0117205.10FU
+ab2030e06a5943a0e1534c00033abf5f37807891	meta; Fungi; Ascomycota; Orbiliomycetes; Orbiliales; Orbiliaceae; Orbilia; Orbilia_alpigena; SH0076907.10FU

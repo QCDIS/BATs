@@ -1,0 +1,12 @@
+863c325e5bb02a235a4744aded1d55e48bdfb6c8	root; Eukaryota; Annelida; Polychaeta; Orbiniidae; Orbiniidae; Naineris; Naineris_laevigata
+d081d792cb34097914eb80bd48109b33002de147	root; Eukaryota; Arthropoda; Malacostraca; Amphipoda; Corophiidae; Monocorophium; Monocorophium_insidiosum
+f81f5c255bd045afb2de0f269e0e9809e3055279	root; Eukaryota; Echinodermata; Holothuroidea; Dendrochirotida; Cucumariidae; Leptopentacta; Leptopentacta_elongata
+bb9644b8aeb38888ba9f34ef703294bb7430e03f	root; Eukaryota; Annelida; Polychaeta; Phyllodocida; Nereididae; Hediste; Hediste_diversicolor
+277b450401f5eaf48b17198eb3e9b818f54ddc01	root; Eukaryota; Mollusca; Bivalvia; Veneroida; Cardiidae; Cerastoderma; Cerastoderma_glaucum
+45c383dc44468fecb1e24e6a29eac50a0ca4a6a7	root; Eukaryota; Mollusca; Bivalvia; Myoida; Corbulidae; Corbula; Corbula_gibba
+4318df65d337b225386ef97818d04b934f4234d2	root; Eukaryota; Annelida; Polychaeta; Sabellida; Oweniidae; Galathowenia; Galathowenia_oculata
+d1052edf0c540a0b3e9a50a86f622f2deb6b52a8	root; Eukaryota; Annelida; Polychaeta; Sabellida; Oweniidae; Owenia; Owenia_fusiformis
+f2d83ab0a146171c22fa501884aa6ffadb2144d3	root; Eukaryota; Arthropoda; Malacostraca; Tanaidacea; Tanaididae; Tanais; Tanais_dulongii
+902d7a4665571b29481250edd78332528de08c96	root; Eukaryota; Echinodermata; Ophiuroidea; Ophiurida; Ophiuridae; Ophiura; Ophiura_albida
+d7b7d3857cb349d71acf9dec9f0fd1939628138d	root; Eukaryota; Arthropoda; Malacostraca; Amphipoda; Caprellidae; Phtisica; Phtisica_marina
+77f25ab015cf81d65cf353063d3b10cedcec52de	root; Eukaryota; Annelida; Polychaeta; Capitellida; Capitellidae; Heteromastus; Heteromastus_filiformis

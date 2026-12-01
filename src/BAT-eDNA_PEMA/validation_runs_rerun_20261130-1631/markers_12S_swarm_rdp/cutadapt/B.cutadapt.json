@@ -1,0 +1,175 @@
+{
+  "tag": "Cutadapt report",
+  "schema_version": [0, 3],
+  "cutadapt_version": "5.2",
+  "python_version": "3.12.16",
+  "command_line_arguments": [
+    "-g",
+    "GTCGGTAAAACTCGTGCCAGC",
+    "-a",
+    "CAAACTGGGATTAGATACCCCACTATG",
+    "-G",
+    "CATAGTGGGGTATCTAATCCCAGTTTG",
+    "-A",
+    "GCTGGCACGAGTTTTACCGAC",
+    "-n",
+    "2",
+    "--cores",
+    "4",
+    "--discard-untrimmed",
+    "--overlap",
+    "10",
+    "--json",
+    "/runs/markers_12S_swarm_rdp/cutadapt/B.cutadapt.json",
+    "-o",
+    "/runs/markers_12S_swarm_rdp/work_g15hs14b/B_1.trimmed.fastq.gz",
+    "-p",
+    "/runs/markers_12S_swarm_rdp/work_g15hs14b/B_2.trimmed.fastq.gz",
+    "/data/markers/12S/B_R1.fastq.gz",
+    "/data/markers/12S/B_R2.fastq.gz"
+  ],
+  "cores": 4,
+  "input": {
+    "path1": "/data/markers/12S/B_R1.fastq.gz",
+    "path2": "/data/markers/12S/B_R2.fastq.gz",
+    "paired": true
+  },
+  "read_counts": {
+    "input": 9860,
+    "filtered": {
+      "too_short": null,
+      "too_long": null,
+      "too_many_n": null,
+      "too_many_expected_errors": null,
+      "casava_filtered": null,
+      "discard_trimmed": null,
+      "discard_untrimmed": 0
+    },
+    "output": 9860,
+    "reverse_complemented": null,
+    "read1_with_adapter": 9860,
+    "read2_with_adapter": 9860
+  },
+  "basepair_counts": {
+    "input": 4930000,
+    "input_read1": 2465000,
+    "input_read2": 2465000,
+    "quality_trimmed": null,
+    "quality_trimmed_read1": null,
+    "quality_trimmed_read2": null,
+    "poly_a_trimmed": null,
+    "poly_a_trimmed_read1": null,
+    "poly_a_trimmed_read2": null,
+    "output": 3382294,
+    "output_read1": 1691080,
+    "output_read2": 1691214
+  },
+  "adapters_read1": [
+    {
+      "name": "1",
+      "total_matches": 9860,
+      "on_reverse_complement": null,
+      "linked": false,
+      "five_prime_end": {
+        "type": "regular_five_prime",
+        "sequence": "GTCGGTAAAACTCGTGCCAGC",
+        "error_rate": 0.1,
+        "indels": true,
+        "error_lengths": [9, 19, 21],
+        "matches": 9860,
+        "adjacent_bases": null,
+        "dominant_adjacent_base": null,
+        "trimmed_lengths": [
+          {"len": 21, "expect": 0.0, "counts": [9255, 581, 24]}
+        ]
+      },
+      "three_prime_end": null
+    },
+    {
+      "name": "2",
+      "total_matches": 9860,
+      "on_reverse_complement": null,
+      "linked": false,
+      "five_prime_end": null,
+      "three_prime_end": {
+        "type": "regular_three_prime",
+        "sequence": "CAAACTGGGATTAGATACCCCACTATG",
+        "error_rate": 0.1,
+        "indels": true,
+        "error_lengths": [9, 19, 27],
+        "matches": 9860,
+        "adjacent_bases": {
+          "A": 9821,
+          "C": 17,
+          "G": 13,
+          "T": 9,
+          "": 0
+        },
+        "dominant_adjacent_base": "A",
+        "trimmed_lengths": [
+          {"len": 54, "expect": 0.0, "counts": [1857, 141, 2]},
+          {"len": 55, "expect": 0.0, "counts": [1647, 144, 9]},
+          {"len": 56, "expect": 0.0, "counts": [280, 20]},
+          {"len": 59, "expect": 0.0, "counts": [3796, 292, 12]},
+          {"len": 60, "expect": 0.0, "counts": [89, 10, 1]},
+          {"len": 61, "expect": 0.0, "counts": [1439, 112, 9]}
+        ]
+      }
+    }
+  ],
+  "adapters_read2": [
+    {
+      "name": "3",
+      "total_matches": 9857,
+      "on_reverse_complement": null,
+      "linked": false,
+      "five_prime_end": {
+        "type": "regular_five_prime",
+        "sequence": "CATAGTGGGGTATCTAATCCCAGTTTG",
+        "error_rate": 0.1,
+        "indels": true,
+        "error_lengths": [9, 19, 27],
+        "matches": 9857,
+        "adjacent_bases": null,
+        "dominant_adjacent_base": null,
+        "trimmed_lengths": [
+          {"len": 27, "expect": 0.0, "counts": [9105, 730, 22]}
+        ]
+      },
+      "three_prime_end": null
+    },
+    {
+      "name": "4",
+      "total_matches": 9859,
+      "on_reverse_complement": null,
+      "linked": false,
+      "five_prime_end": null,
+      "three_prime_end": {
+        "type": "regular_three_prime",
+        "sequence": "GCTGGCACGAGTTTTACCGAC",
+        "error_rate": 0.1,
+        "indels": true,
+        "error_lengths": [9, 19, 21],
+        "matches": 9859,
+        "adjacent_bases": {
+          "A": 8,
+          "C": 9,
+          "G": 8334,
+          "T": 1508,
+          "": 0
+        },
+        "dominant_adjacent_base": "G",
+        "trimmed_lengths": [
+          {"len": 48, "expect": 0.0, "counts": [1882, 117, 1]},
+          {"len": 49, "expect": 0.0, "counts": [1698, 98, 4]},
+          {"len": 50, "expect": 0.0, "counts": [272, 26, 2]},
+          {"len": 53, "expect": 0.0, "counts": [3866, 230, 3]},
+          {"len": 54, "expect": 0.0, "counts": [96, 4]},
+          {"len": 55, "expect": 0.0, "counts": [1469, 87, 4]}
+        ]
+      }
+    }
+  ],
+  "poly_a_trimmed_read1": null,
+  "poly_a_trimmed_read2": null
+}

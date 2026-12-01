@@ -1,0 +1,252 @@
+OTU	S1	S2	Taxonomy
+OTU_1	367	343	root; Main genome; Bacteria; Bacteria (superkingdom); Spirochaetes superphylum; Spirochaetota; Spirochaetia; Spirochaetales; Spirochaetaceae; Spirochaeta
+OTU_2	308	301	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Flavobacteriales; Flavobacteriaceae
+OTU_3	286	307	root; Chloroplast; Eukaryota (Chloroplast)
+OTU_4	140	134	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+OTU_5	89	96	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Myxococcota; Polyangia; Polyangiales; Sandaracinaceae
+OTU_6	82	82	root; Main genome
+OTU_7	61	64	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Gammaproteobacteria; Thiotrichales; Thiotrichaceae
+OTU_8	64	52	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Gemmatimonadota; Gemmatimonadetes; Gemmatimonadales
+OTU_9	29	38	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Flavobacteriales; Flavobacteriaceae
+OTU_10	36	29	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Gammaproteobacteria; B2M28
+OTU_11	25	29	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Bacteroidetes VC2.1 Bac22
+OTU_12	26	28	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+OTU_13	22	28	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Chloroflexi; Dehalococcoidia
+OTU_14	20	26	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Cytophagales; Cyclobacteriaceae
+OTU_15	24	15	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Alphaproteobacteria; Rhizobiales; Hyphomicrobiaceae; Filomicrobium
+OTU_16	24	15	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Gammaproteobacteria; B2M28
+OTU_17	16	23	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Myxococcota; Polyangia; Polyangiales; Sandaracinaceae
+OTU_18	16	22	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Flavobacteriales; Flavobacteriaceae
+OTU_19	15	22	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Gammaproteobacteria; Thiotrichales; Thiotrichaceae
+OTU_20	19	15	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Gammaproteobacteria
+OTU_21	15	19	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Gammaproteobacteria; Pseudomonadales; Halieaceae
+OTU_22	16	17	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Gammaproteobacteria
+OTU_23	10	19	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Desulfobacterota; Syntrophobacteria; Syntrophobacterales
+OTU_24	13	15	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Bacteroidales; Bacteroidetes BD2-2
+OTU_25	15	12	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Bacteroidales; Bacteroidetes BD2-2
+OTU_26	15	11	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Bacteroidetes VC2.1 Bac22
+OTU_27	16	8	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Chloroflexi; Dehalococcoidia; Dehalococcoidales
+OTU_28	10	12	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Gammaproteobacteria
+OTU_29	18	4	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Sphingobacteriales; Lentimicrobiaceae
+OTU_30	8	13	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Chloroflexi; Anaerolineae; SBR1031
+OTU_31	12	7	root; Main genome; Archaea; Archaea (superkingdom); Euryarchaea sensu lato superphylum; Thermoplasmatota; Thermoplasmata; Marine Group III
+OTU_32	10	8	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Desulfobacterota; Desulfuromonadia; Desulfuromonadales; Sva1033
+OTU_33	15	3	root; Main genome; Bacteria; Bacteria (superkingdom); Acidobacteria superphylum; Acidobacteriota; Thermoanaerobaculia; Thermoanaerobaculales; Thermoanaerobaculaceae; Subgroup 23
+OTU_34	8	9	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Chloroflexi; Dehalococcoidia
+OTU_35	10	7	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Bacteroidetes VC2.1 Bac22
+OTU_36	9	7	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Gammaproteobacteria
+OTU_37	6	9	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Gammaproteobacteria
+OTU_38	11	4	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Gammaproteobacteria
+OTU_39	6	9	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Chitinophagales
+OTU_40	5	9	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Actinobacteriota; Actinobacteria; Propionibacteriales; Propionibacteriaceae
+OTU_41	7	7	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Sphingobacteriales; Lentimicrobiaceae
+OTU_42	3	11	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Bacteroidales; Prolixibacteraceae
+OTU_43	9	5	root; Main genome; Archaea; Archaea (superkingdom); DPANN; Nanoarchaeota; Nanoarchaeia
+OTU_44	8	6	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Ignavibacteria; Ignavibacteriales
+OTU_45	7	5	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Sphingobacteriales; Lentimicrobiaceae
+OTU_46	3	9	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria
+OTU_47	6	4	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae
+OTU_48	2	8	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Bacteroidales
+OTU_49	7	3	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Chloroflexi; Anaerolineae; Anaerolineales; Anaerolineaceae
+OTU_50	4	5	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Bacteroidales
+OTU_51	4	5	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Flavobacteriales; Flavobacteriaceae
+OTU_52	4	5	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Chloroflexi; Anaerolineae; Anaerolineales
+OTU_53	4	5	root; Main genome; Bacteria; Bacteria (superkingdom); Nitrospirae superphylum; Nitrospirota; Thermodesulfovibrionia
+OTU_54	4	4	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria
+OTU_55	4	4	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Flavobacteriales; Flavobacteriaceae
+OTU_56	4	4	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Sphingobacteriales
+OTU_57	4	4	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Bacteroidales; Bacteroidetes BD2-2
+OTU_58	4	4	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria
+OTU_59	3	5	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Chloroflexi; Dehalococcoidia; FS117-23B-02
+OTU_60	4	4	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Chloroflexi; Anaerolineae; SBR1031
+OTU_61	3	5	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Gammaproteobacteria; Pseudomonadales; Halieaceae; Halioglobus
+OTU_62	4	3	root; Main genome; Archaea; Archaea (superkingdom); DPANN
+OTU_63	3	4	root; Main genome; Bacteria; Bacteria (superkingdom); Dependentiae superphylum; Dependentiae; Babeliae; Babeliales
+OTU_64	3	4	root; Main genome; Bacteria; Bacteria (superkingdom); PVC group (Planctobacteria); Planctomycetota; vadinHA49
+OTU_65	2	5	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Chloroflexi; Anaerolineae; Anaerolineales; Anaerolineaceae; Pelolinea
+OTU_66	6	1	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Gammaproteobacteria; Pseudomonadales; Halieaceae
+OTU_67	5	1	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Bacteroidetes VC2.1 Bac22
+OTU_68	4	2	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Chitinophagales
+OTU_69	1	5	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Cytophagales; Cyclobacteriaceae
+OTU_70	3	3	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia
+OTU_71	2	4	root; Main genome; Archaea; Archaea (superkingdom); TACK; Bathyarchaeota
+OTU_72	1	5	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Parcubacteria; GWA2-38-13b
+OTU_73	3	3	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Firmicutes; Clostridia; Oscillospirales; Hungateiclostridiaceae
+OTU_74	3	3	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; WWE3
+OTU_75	2	4	root; Main genome; Archaea; Archaea (superkingdom); DPANN; Nanoarchaeota
+OTU_76	1	5	root; Main genome; Bacteria; Bacteria (superkingdom); Acidobacteria superphylum; Acidobacteriota; Thermoanaerobaculia; Thermoanaerobaculales; Thermoanaerobaculaceae; Subgroup 23
+OTU_77	4	2	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Alphaproteobacteria; Rhizobiales
+OTU_78	2	4	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Bacteroidales; Bacteroidetes BD2-2
+OTU_79	2	4	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Gammaproteobacteria; Ectothiorhodospirales; Ectothiorhodospiraceae; Thiogranum
+OTU_80	3	3	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Gemmatimonadota; PAUC43f marine benthic group
+OTU_81	2	4	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Zixibacteria
+OTU_82	2	4	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Gammaproteobacteria
+OTU_83	0	6	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Flavobacteriales; Flavobacteriaceae; Aquibacter
+OTU_84	5	1	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Flavobacteriales; Flavobacteriaceae
+OTU_85	3	3	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Cytophagales; Cyclobacteriaceae
+OTU_86	2	3	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae
+OTU_87	4	1	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Myxococcota; Polyangia; Polyangiales; Sandaracinaceae
+OTU_88	3	1	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Gammaproteobacteria
+OTU_89	3	1	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Flavobacteriales; Flavobacteriaceae; Aquibacter
+OTU_90	1	3	root; Main genome; Bacteria; Bacteria (superkingdom); PVC group (Planctobacteria); Planctomycetota; Planctomycetes; Pirellulales; Pirellulaceae
+OTU_91	3	1	root; Chloroplast; Eukaryota (Chloroplast)
+OTU_92	1	3	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Chloroflexi; Anaerolineae; SBR1031
+OTU_93	2	2	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Firmicutes; Clostridia; Oscillospirales
+OTU_94	3	1	root; Main genome; Bacteria; Bacteria (superkingdom); PVC group (Planctobacteria); Planctomycetota; Planctomycetes; Planctomycetales; Gimesiaceae
+OTU_95	2	2	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae
+OTU_96	3	1	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Bacteroidales; Bacteroidetes BD2-2
+OTU_97	1	3	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Chloroflexi; Anaerolineae; Caldilineales; Caldilineaceae
+OTU_98	2	2	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; WWE3
+OTU_99	0	4	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Chitinophagales
+OTU_100	4	0	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Parcubacteria; Candidatus Moranbacteria
+OTU_101	2	2	root; Main genome; Bacteria; Bacteria (superkingdom); PVC group (Planctobacteria); Planctomycetota; Phycisphaerae; Phycisphaerales
+OTU_102	1	3	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Gammaproteobacteria; Steroidobacterales; Steroidobacteraceae
+OTU_103	3	1	root; Main genome; Bacteria; Bacteria (superkingdom); PVC group (Planctobacteria); Planctomycetota; Planctomycetes; Pirellulales; Pirellulaceae
+OTU_104	1	3	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Chloroflexi; Anaerolineae; Ardenticatenales
+OTU_105	2	2	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Sphingobacteriales; Lentimicrobiaceae
+OTU_106	1	3	root; Main genome; Bacteria; Bacteria (superkingdom); Acidobacteria superphylum; Acidobacteriota; Thermoanaerobaculia; Thermoanaerobaculales; Thermoanaerobaculaceae; Subgroup 10
+OTU_107	2	2	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Zixibacteria
+OTU_108	4	0	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Flavobacteriales; Flavobacteriaceae
+OTU_109	3	1	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria
+OTU_110	2	2	root; Main genome; Bacteria; Bacteria (superkingdom); Acidobacteria superphylum; Acidobacteriota; Thermoanaerobaculia
+OTU_111	2	2	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Actinobacteriota; Acidimicrobiia; Microtrichales; Ilumatobacteraceae
+OTU_112	3	1	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Calditrichota; Calditrichia
+OTU_113	0	4	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Desulfobacterota; Desulfobulbia; Desulfobulbales; Desulfocapsaceae
+OTU_114	2	2	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Gammaproteobacteria; Milano-WF1B-44
+OTU_115	1	3	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Chloroflexi; Anaerolineae; Anaerolineales
+OTU_116	2	2	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Bacteroidales; Bacteroidetes BD2-2
+OTU_117	2	2	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Gracilibacteria phylum incertae sedis; Gracilibacteria
+OTU_118	3	1	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Chloroflexi; Anaerolineae; Anaerolineales
+OTU_119	4	0	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Chloroflexi
+OTU_120	2	2	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Bacteroidales; Bacteroidetes BD2-2
+OTU_121	2	2	root; Main genome; Archaea; Archaea (superkingdom); TACK; Bathyarchaeota
+OTU_122	1	3	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Parcubacteria; Candidatus Yanofskybacteria
+OTU_123	2	1	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Chloroflexi; KD4-96
+OTU_124	2	1	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Desulfobacterota; Desulfobulbia; Desulfobulbales; Desulfobulbaceae
+OTU_125	3	0	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Actinobacteriota; Acidimicrobiia; Microtrichales; Ilumatobacteraceae
+OTU_126	2	1	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Saccharimonadia; Saccharimonadales class incertae sedis; Saccharimonadales
+OTU_127	3	0	root; Main genome; Bacteria; Bacteria (superkingdom); Acidobacteria superphylum; Acidobacteriota; Blastocatellia (Acidobacteria group 4); Blastocatellales; Blastocatellaceae; Blastocatella
+OTU_128	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Chloroflexi; Anaerolineae
+OTU_129	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); PVC group (Planctobacteria); Planctomycetota; Phycisphaerae; CCM11a
+OTU_130	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); PVC group (Planctobacteria); Planctomycetota; Planctomycetes; Pirellulales; Pirellulaceae; Blastopirellula
+OTU_131	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Gammaproteobacteria; B2M28
+OTU_132	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Bacteroidales
+OTU_133	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Saccharimonadia; Saccharimonadales class incertae sedis; Saccharimonadales
+OTU_134	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae
+OTU_135	0	2	root; Main genome; Archaea; Archaea (superkingdom); Euryarchaea sensu lato superphylum; Thermoplasmatota; Thermoplasmata; Marine Benthic Group D and DHVEG-1
+OTU_136	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Bacteroidales
+OTU_137	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria
+OTU_138	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Desulfobacterota; Desulfobacteria; Desulfobacterales; Desulfosarcinaceae; Sva0081 sediment group
+OTU_139	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Gammaproteobacteria
+OTU_140	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Bacteroidales
+OTU_141	0	2	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Chitinophagales
+OTU_142	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Fibrobacterota; Fibrobacteria; Fibrobacterales; TG3
+OTU_143	1	1	root; Main genome; Archaea; Archaea (superkingdom); DPANN; Aenigmarchaeota
+OTU_144	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Chitinophagales
+OTU_145	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Cyanobacteria; Cyanobacteriia; Cyanobacteriales; Geitlerinemaceae; Geitlerinema PCC-7105
+OTU_146	0	2	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae
+OTU_147	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Myxococcota; Polyangia; VHS-B4-70
+OTU_148	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Sphingobacteriales; Lentimicrobiaceae
+OTU_149	0	2	root; Main genome; Archaea; Archaea (superkingdom); TACK; Bathyarchaeota
+OTU_150	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); PVC group (Planctobacteria); Verrucomicrobiota; Kiritimatiellae; Kiritimatiellales; Kiritimatiellaceae; R76-B128
+OTU_151	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Bacteroidales; SB-5
+OTU_152	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Candidatus Falkowbacteria
+OTU_153	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); Acidobacteria superphylum; Acidobacteriota; Acidobacteria group 21
+OTU_154	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae
+OTU_155	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria
+OTU_156	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Actinobacteriota; Acidimicrobiia; Microtrichales
+OTU_157	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Firmicutes; Clostridia; Lachnospirales; Lachnospiraceae
+OTU_158	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); PVC group (Planctobacteria); Planctomycetota; Phycisphaerae; MSBL9572-13
+OTU_159	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Alphaproteobacteria; Rhizobiales; Hyphomicrobiaceae
+OTU_160	1	1	root; Main genome
+OTU_161	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Flavobacteriales; Flavobacteriaceae
+OTU_162	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); PVC group (Planctobacteria); Planctomycetota; Planctomycetes; Pirellulales; Pirellulaceae
+OTU_163	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae
+OTU_164	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Saccharimonadia; Saccharimonadales class incertae sedis
+OTU_165	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Cytophagales; Cyclobacteriaceae
+OTU_166	0	2	root; Main genome; Archaea; Archaea (superkingdom); DPANN; Iainarchaeota; Iainarchaeia
+OTU_167	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae; Roseovarius
+OTU_168	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); PVC group (Planctobacteria); Planctomycetota; Planctomycetes; Pirellulales
+OTU_169	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); PVC group (Planctobacteria); Planctomycetota; Planctomycetes; Pirellulales; Pirellulaceae
+OTU_170	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Chloroflexi; Dehalococcoidia
+OTU_171	0	2	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae
+OTU_172	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Myxococcota; Polyangia; UASB-TL25
+OTU_173	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Flavobacteriales; Flavobacteriaceae; Ulvibacter
+OTU_174	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Bacteroidales; Marinilabiliaceae
+OTU_175	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Chloroflexi; KD4-96
+OTU_176	2	0	root; Main genome; Archaea; Archaea (superkingdom); DPANN; Nanoarchaeota; Nanoarchaeia; Woesearchaeales
+OTU_177	0	2	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Sphingobacteriales; Lentimicrobiaceae
+OTU_178	0	2	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Actinobacteriota; Acidimicrobiia; Microtrichales; Microtrichaceae
+OTU_179	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Zixibacteria
+OTU_180	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Desulfobacterota; Desulfobulbia; Desulfobulbales; Desulfocapsaceae
+OTU_181	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Chloroflexi; Anaerolineae; Anaerolineales; Anaerolineaceae
+OTU_182	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Flavobacteriales; Cryomorphaceae; Owenweeksia
+OTU_183	0	2	root; Main genome; Bacteria; Bacteria (superkingdom); PVC group (Planctobacteria); Planctomycetota; Planctomycetes; Pirellulales; Pirellulaceae
+OTU_184	0	2	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Desulfobacterota; Desulfobacteria; Desulfatiglandales; Desulfatiglandaceae; Desulfatiglans
+OTU_185	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Sphingobacteriales; Lentimicrobiaceae
+OTU_186	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Chloroflexi; Anaerolineae; Caldilineales; Caldilineaceae
+OTU_187	0	2	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Bacteroidales
+OTU_188	0	2	root; Main genome; Archaea; Archaea (superkingdom); DPANN; Nanoarchaeota; Nanoarchaeia
+OTU_189	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Chloroflexi; Anaerolineae; SBR1031
+OTU_190	2	0	root; Main genome; Archaea; Archaea (superkingdom); DPANN; Nanoarchaeota; Nanoarchaeia; Woesearchaeales
+OTU_191	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Bacteroidetes VC2.1 Bac22
+OTU_192	0	2	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Flavobacteriales; Crocinitomicaceae
+OTU_193	1	1	root; Main genome; Archaea; Archaea (superkingdom); TACK; Bathyarchaeota
+OTU_194	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Alphaproteobacteria; Sphingomonadales; Sphingomonadaceae; Parasphingopyxis
+OTU_195	1	1	root; Main genome; Archaea; Archaea (superkingdom); TACK; Bathyarchaeota
+OTU_196	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Sva0485
+OTU_197	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Gemmatimonadota; BD2-11 terrestrial group
+OTU_198	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Cytophagales; Cyclobacteriaceae
+OTU_199	0	2	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Firmicutes; Clostridia; Peptostreptococcales-Tissierellales; Gottschalkia family incertae sedis; Gottschalkia
+OTU_200	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Desulfobacterota; Desulfobacteria; Desulfobacterales; Desulfosarcinaceae; Desulfatirhabdium
+OTU_201	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Myxococcota; Polyangia
+OTU_202	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Cyanobacteria; Cyanobacteriia; Cyanobacteriales; Xenococcaceae
+OTU_203	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Chloroflexi; Anaerolineae; SBR1031
+OTU_204	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); PVC group (Planctobacteria); Planctomycetota; Planctomycetes; Pirellulales; Pirellulaceae
+OTU_205	0	2	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Actinobacteriota; Acidimicrobiia; Microtrichales; Microtrichaceae
+OTU_206	1	1	root; Main genome; Archaea; Archaea (superkingdom); Euryarchaea sensu lato superphylum; Thermoplasmatota; Thermoplasmata; Marine Benthic Group D and DHVEG-1
+OTU_207	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Gammaproteobacteria; Chromatiales; Chromatiaceae
+OTU_208	2	0	root; Main genome; Archaea; Archaea (superkingdom); Euryarchaea sensu lato superphylum; Thermoplasmatota; Thermoplasmata
+OTU_209	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Chloroflexi
+OTU_210	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Chloroflexi; Anaerolineae; Anaerolineales
+OTU_211	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Desulfobacterota; Desulfobulbia; Desulfobulbales; Desulfocapsaceae
+OTU_212	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Flavobacteriales; Flavobacteriaceae
+OTU_213	0	2	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Chloroflexi; Anaerolineae; Caldilineales; Caldilineaceae
+OTU_214	0	2	root; Main genome; Archaea; Archaea (superkingdom); DPANN; Nanoarchaeota; Nanoarchaeia
+OTU_215	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Chloroflexi; Anaerolineae; Caldilineales; Caldilineaceae
+OTU_216	0	2	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Parcubacteria; Candidatus Moranbacteria
+OTU_217	0	2	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Bacteroidales
+OTU_218	2	0	root; Main genome; Archaea; Archaea (superkingdom); DPANN; Nanoarchaeota; Nanoarchaeia
+OTU_219	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Gammaproteobacteria
+OTU_220	0	2	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Actinobacteriota; Coriobacteriia; OPB41
+OTU_221	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Bacteroidales; Marinilabiliaceae
+OTU_222	0	2	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Bacteroidales; Prolixibacteraceae
+OTU_223	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Cyanobacteria; Cyanobacteriia; Synechococcales; Cyanobiaceae
+OTU_224	0	2	root; Main genome; Bacteria; Bacteria (superkingdom); PVC group (Planctobacteria); Planctomycetota; Planctomycetes; Pirellulales; Pirellulaceae
+OTU_225	0	2	root; Main genome; Bacteria; Bacteria (superkingdom); PVC group (Planctobacteria); Planctomycetota; Phycisphaerae; Phycisphaerales
+OTU_226	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); PVC group (Planctobacteria); Planctomycetota; OM190
+OTU_227	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Sphingobacteriales; NS11-12 marine group
+OTU_228	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Zixibacteria
+OTU_229	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Gammaproteobacteria
+OTU_230	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Ignavibacteria
+OTU_231	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Chitinophagales
+OTU_232	0	2	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Bacteroidales; Prolixibacteraceae
+OTU_233	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Cloacimonadota; Cloacimonadia
+OTU_234	0	2	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia
+OTU_235	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); PVC group (Planctobacteria); Planctomycetota; Planctomycetes; Pirellulales; Pirellulaceae; Blastopirellula
+OTU_236	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Candidatus Falkowbacteria
+OTU_237	0	2	root; Main genome; Archaea; Archaea (superkingdom); DPANN; Nanoarchaeota; Nanoarchaeia; Woesearchaeales
+OTU_238	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Alphaproteobacteria
+OTU_239	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); Nitrospirae superphylum; Nitrospirota; Thermodesulfovibrionia
+OTU_240	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); PVC group (Planctobacteria); Planctomycetota; Planctomycetes; Pirellulales; Pirellulaceae
+OTU_241	0	2	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Bacteroidales; Marinilabiliaceae
+OTU_242	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Bacteroidales; SB-5
+OTU_243	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); PVC group (Planctobacteria); Planctomycetota; Planctomycetes; Planctomycetales; Gimesiaceae
+OTU_244	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Chloroflexi; Dehalococcoidia
+OTU_245	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Chitinophagales
+OTU_246	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Chitinophagales; Saprospiraceae
+OTU_247	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); PVC group (Planctobacteria); Planctomycetota; OM190
+OTU_248	1	1	root; Main genome; Bacteria; Bacteria (superkingdom); PVC group (Planctobacteria); Planctomycetota; Phycisphaerae; Pla1 lineage
+OTU_249	2	0	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Desulfobacterota; Desulfobulbia; Desulfobulbales; Desulfocapsaceae
+OTU_250	1	1	root; Main genome; Archaea; Archaea (superkingdom); Euryarchaea sensu lato superphylum; Thermoplasmatota; Thermoplasmata; Marine Benthic Group D and DHVEG-1
+OTU_251	2	0	root; Main genome; Archaea; Archaea (superkingdom); TACK; Bathyarchaeota

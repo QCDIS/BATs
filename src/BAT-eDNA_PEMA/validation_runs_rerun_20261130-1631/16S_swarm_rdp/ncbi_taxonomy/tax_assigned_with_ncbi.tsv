@@ -1,0 +1,270 @@
+ASV	S1	S2	Taxonomy	last_taxon	ncbi_taxonomy	ncbi_taxonomy_ids	ncbi_taxid
+ASV_1	342	354	Bacteria; Cyanobacteria/Chloroplast; Chloroplast; Chloroplast; Bacillariophyta	Bacillariophyta	Eukaryota;Bacillariophyta	2759;2836	2836
+ASV_2	265	240	Bacteria	Bacteria	Bacteria	2	2
+ASV_3	71	79	Bacteria	Bacteria	Bacteria	2	2
+ASV_4	28	39	Bacteria	Bacteria	Bacteria	2	2
+ASV_5	35	24	Bacteria	Bacteria	Bacteria	2	2
+ASV_6	7	8	Bacteria; Cyanobacteria/Chloroplast; Chloroplast; Chloroplast; Bacillariophyta	Bacillariophyta	Eukaryota;Bacillariophyta	2759;2836	2836
+ASV_7	7	7	Bacteria; Cyanobacteria/Chloroplast; Chloroplast; Chloroplast; Bacillariophyta	Bacillariophyta	Eukaryota;Bacillariophyta	2759;2836	2836
+ASV_8	94	87	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family II; GpIIa	GpIIa			
+ASV_9	218	208	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Actibacter	Actibacter	Bacteria;Pseudomonadati;Bacteroidota;Flavobacteriia;Flavobacteriales;Flavobacteriaceae;Actibacter	2;3379134;976;117743;200644;49546;449462	449462
+ASV_10	117	113	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea	Robiginitalea	Bacteria;Pseudomonadati;Bacteroidota;Flavobacteriia;Flavobacteriales;Flavobacteriaceae;Robiginitalea	2;3379134;976;117743;200644;49546;252306	252306
+ASV_11	18	17	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family II; GpIIa	GpIIa			
+ASV_12	23	30	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea	Robiginitalea	Bacteria;Pseudomonadati;Bacteroidota;Flavobacteriia;Flavobacteriales;Flavobacteriaceae;Robiginitalea	2;3379134;976;117743;200644;49546;252306	252306
+ASV_13	83	79	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales	Myxococcales	Bacteria;Pseudomonadati;Myxococcota;Myxococcia;Myxococcales	2;3379134;2818505;32015;29	29
+ASV_14	32	44	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales	Myxococcales	Bacteria;Pseudomonadati;Myxococcota;Myxococcia;Myxococcales	2;3379134;2818505;32015;29	29
+ASV_15	92	102	Bacteria; Proteobacteria; Gammaproteobacteria	Gammaproteobacteria	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria	2;3379134;1224;1236	1236
+ASV_16	30	38	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Actibacter	Actibacter	Bacteria;Pseudomonadati;Bacteroidota;Flavobacteriia;Flavobacteriales;Flavobacteriaceae;Actibacter	2;3379134;976;117743;200644;49546;449462	449462
+ASV_17	6	8	Bacteria; Cyanobacteria/Chloroplast; Chloroplast; Chloroplast; Bacillariophyta	Bacillariophyta	Eukaryota;Bacillariophyta	2759;2836	2836
+ASV_18	41	38	Bacteria; Bacteroidetes; Cytophagia; Cytophagales	Cytophagales	Bacteria;Pseudomonadati;Bacteroidota;Cytophagia;Cytophagales	2;3379134;976;768503;768507	768507
+ASV_19	8	5	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales	Myxococcales	Bacteria;Pseudomonadati;Myxococcota;Myxococcia;Myxococcales	2;3379134;2818505;32015;29	29
+ASV_20	10	21	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales	Myxococcales	Bacteria;Pseudomonadati;Myxococcota;Myxococcia;Myxococcales	2;3379134;2818505;32015;29	29
+ASV_21	20	24	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea	Robiginitalea	Bacteria;Pseudomonadati;Bacteroidota;Flavobacteriia;Flavobacteriales;Flavobacteriaceae;Robiginitalea	2;3379134;976;117743;200644;49546;252306	252306
+ASV_22	62	66	Bacteria	Bacteria	Bacteria	2	2
+ASV_23	15	8	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Actibacter	Actibacter	Bacteria;Pseudomonadati;Bacteroidota;Flavobacteriia;Flavobacteriales;Flavobacteriaceae;Actibacter	2;3379134;976;117743;200644;49546;449462	449462
+ASV_24	40	29	Bacteria; Bacteroidetes	Bacteroidetes	Bacteria;Pseudomonadati;Bacteroidota	2;3379134;976	976
+ASV_25	16	18	Bacteria; Proteobacteria; Gammaproteobacteria	Gammaproteobacteria	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria	2;3379134;1224;1236	1236
+ASV_26	160	184	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Actibacter	Actibacter	Bacteria;Pseudomonadati;Bacteroidota;Flavobacteriia;Flavobacteriales;Flavobacteriaceae;Actibacter	2;3379134;976;117743;200644;49546;449462	449462
+ASV_27	2	10	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Actibacter	Actibacter	Bacteria;Pseudomonadati;Bacteroidota;Flavobacteriia;Flavobacteriales;Flavobacteriaceae;Actibacter	2;3379134;976;117743;200644;49546;449462	449462
+ASV_28	62	76	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea	Robiginitalea	Bacteria;Pseudomonadati;Bacteroidota;Flavobacteriia;Flavobacteriales;Flavobacteriaceae;Robiginitalea	2;3379134;976;117743;200644;49546;252306	252306
+ASV_29	7	3	Bacteria	Bacteria	Bacteria	2	2
+ASV_30	13	6	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family II; GpIIa	GpIIa			
+ASV_31	43	47	Bacteria	Bacteria	Bacteria	2	2
+ASV_32	6	5	Bacteria; Proteobacteria; Gammaproteobacteria	Gammaproteobacteria	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria	2;3379134;1224;1236	1236
+ASV_33	15	18	Bacteria; Proteobacteria; Gammaproteobacteria	Gammaproteobacteria	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria	2;3379134;1224;1236	1236
+ASV_34	14	17	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Actibacter	Actibacter	Bacteria;Pseudomonadati;Bacteroidota;Flavobacteriia;Flavobacteriales;Flavobacteriaceae;Actibacter	2;3379134;976;117743;200644;49546;449462	449462
+ASV_35	25	29	Bacteria; Proteobacteria; Alphaproteobacteria; Rhizobiales; Hyphomicrobiaceae; Filomicrobium	Filomicrobium	Bacteria;Pseudomonadati;Pseudomonadota;Alphaproteobacteria;Hyphomicrobiales;Hyphomicrobiaceae;Filomicrobium	2;3379134;1224;28211;356;45401;119044	119044
+ASV_36	18	14	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea	Robiginitalea	Bacteria;Pseudomonadati;Bacteroidota;Flavobacteriia;Flavobacteriales;Flavobacteriaceae;Robiginitalea	2;3379134;976;117743;200644;49546;252306	252306
+ASV_37	8	7	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea	Robiginitalea	Bacteria;Pseudomonadati;Bacteroidota;Flavobacteriia;Flavobacteriales;Flavobacteriaceae;Robiginitalea	2;3379134;976;117743;200644;49546;252306	252306
+ASV_38	9	1	Bacteria	Bacteria	Bacteria	2	2
+ASV_39	29	22	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales	Chromatiales	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Chromatiales	2;3379134;1224;1236;135613	135613
+ASV_40	26	26	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales	Myxococcales	Bacteria;Pseudomonadati;Myxococcota;Myxococcia;Myxococcales	2;3379134;2818505;32015;29	29
+ASV_41	44	57	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae	Halieaceae	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Cellvibrionales;Halieaceae	2;3379134;1224;1236;1706369;1706372	1706372
+ASV_42	71	63	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales	Chromatiales	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Chromatiales	2;3379134;1224;1236;135613	135613
+ASV_43	7	7	Bacteria; Proteobacteria; Alphaproteobacteria; Rhizobiales; Hyphomicrobiaceae; Filomicrobium	Filomicrobium	Bacteria;Pseudomonadati;Pseudomonadota;Alphaproteobacteria;Hyphomicrobiales;Hyphomicrobiaceae;Filomicrobium	2;3379134;1224;28211;356;45401;119044	119044
+ASV_44	9	13	Bacteria; Bacteroidetes	Bacteroidetes	Bacteria;Pseudomonadati;Bacteroidota	2;3379134;976	976
+ASV_45	18	24	Bacteria; Actinobacteria; Actinobacteria	Actinobacteria	Bacteria;Bacillati;Actinomycetota;Actinomycetes	2;1783272;201174;1760	1760
+ASV_46	34	27	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea	Robiginitalea	Bacteria;Pseudomonadati;Bacteroidota;Flavobacteriia;Flavobacteriales;Flavobacteriaceae;Robiginitalea	2;3379134;976;117743;200644;49546;252306	252306
+ASV_47	2	8	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Actibacter	Actibacter	Bacteria;Pseudomonadati;Bacteroidota;Flavobacteriia;Flavobacteriales;Flavobacteriaceae;Actibacter	2;3379134;976;117743;200644;49546;449462	449462
+ASV_48	17	16	Bacteria	Bacteria	Bacteria	2	2
+ASV_49	29	23	Bacteria; Bacteroidetes	Bacteroidetes	Bacteria;Pseudomonadati;Bacteroidota	2;3379134;976	976
+ASV_50	43	42	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Actibacter	Actibacter	Bacteria;Pseudomonadati;Bacteroidota;Flavobacteriia;Flavobacteriales;Flavobacteriaceae;Actibacter	2;3379134;976;117743;200644;49546;449462	449462
+ASV_51	63	72	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Zeaxanthinibacter	Zeaxanthinibacter	Bacteria;Pseudomonadati;Bacteroidota;Flavobacteriia;Flavobacteriales;Flavobacteriaceae;Zeaxanthinibacter	2;3379134;976;117743;200644;49546;561554	561554
+ASV_52	10	8	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales	Chromatiales	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Chromatiales	2;3379134;1224;1236;135613	135613
+ASV_53	24	40	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Prolixibacteraceae	Prolixibacteraceae	Bacteria;Pseudomonadati;Bacteroidota;Bacteroidia;Marinilabiliales;Prolixibacteraceae	2;3379134;976;200643;1970189;1471398	1471398
+ASV_54	2	8	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Zeaxanthinibacter	Zeaxanthinibacter	Bacteria;Pseudomonadati;Bacteroidota;Flavobacteriia;Flavobacteriales;Flavobacteriaceae;Zeaxanthinibacter	2;3379134;976;117743;200644;49546;561554	561554
+ASV_55	40	60	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Eudoraea	Eudoraea	Bacteria;Pseudomonadati;Bacteroidota;Flavobacteriia;Flavobacteriales;Flavobacteriaceae;Eudoraea	2;3379134;976;117743;200644;49546;446680	446680
+ASV_56	35	20	Bacteria	Bacteria	Bacteria	2	2
+ASV_57	25	36	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales	Chromatiales	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Chromatiales	2;3379134;1224;1236;135613	135613
+ASV_58	3	7	Bacteria	Bacteria	Bacteria	2	2
+ASV_59	14	22	Bacteria; Proteobacteria; Gammaproteobacteria	Gammaproteobacteria	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria	2;3379134;1224;1236	1236
+ASV_60	10	5	Archaea	Archaea	Archaea	2157	2157
+ASV_61	18	21	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales	Chromatiales	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Chromatiales	2;3379134;1224;1236;135613	135613
+ASV_62	10	9	Bacteria; Bacteroidetes; Cytophagia; Cytophagales	Cytophagales	Bacteria;Pseudomonadati;Bacteroidota;Cytophagia;Cytophagales	2;3379134;976;768503;768507	768507
+ASV_63	16	25	Bacteria	Bacteria	Bacteria	2	2
+ASV_64	24	27	Bacteria; Proteobacteria; Deltaproteobacteria; Syntrophobacterales; Syntrophobacteraceae	Syntrophobacteraceae	Bacteria;Pseudomonadati;Thermodesulfobacteriota;Syntrophobacteria;Syntrophobacterales;Syntrophobacteraceae	2;3379134;200940;3024408;213462;213465	213465
+ASV_65	6	5	Bacteria	Bacteria	Bacteria	2	2
+ASV_66	7	4	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales	Chromatiales	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Chromatiales	2;3379134;1224;1236;135613	135613
+ASV_67	23	26	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales	Chromatiales	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Chromatiales	2;3379134;1224;1236;135613	135613
+ASV_68	6	4	Bacteria; Bacteroidetes	Bacteroidetes	Bacteria;Pseudomonadati;Bacteroidota	2;3379134;976	976
+ASV_69	8	7	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales	Myxococcales	Bacteria;Pseudomonadati;Myxococcota;Myxococcia;Myxococcales	2;3379134;2818505;32015;29	29
+ASV_70	11	12	Bacteria; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae	Rhodobacteraceae	Bacteria;Pseudomonadati;Pseudomonadota;Alphaproteobacteria;Rhodobacterales;Paracoccaceae	2;3379134;1224;28211;204455;31989	31989
+ASV_71	13	14	Bacteria; Bacteroidetes	Bacteroidetes	Bacteria;Pseudomonadati;Bacteroidota	2;3379134;976	976
+ASV_72	16	10	Bacteria; Bacteroidetes	Bacteroidetes	Bacteria;Pseudomonadati;Bacteroidota	2;3379134;976	976
+ASV_73	6	5	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales	Chromatiales	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Chromatiales	2;3379134;1224;1236;135613	135613
+ASV_74	23	24	Bacteria; Proteobacteria; Deltaproteobacteria; Desulfuromonadales; Desulfuromonadaceae	Desulfuromonadaceae	Bacteria;Pseudomonadati;Thermodesulfobacteriota;Desulfuromonadia;Desulfuromonadales;Desulfuromonadaceae	2;3379134;200940;3031651;69541;213421	213421
+ASV_75	4	6	Bacteria	Bacteria	Bacteria	2	2
+ASV_76	15	14	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales	Myxococcales	Bacteria;Pseudomonadati;Myxococcota;Myxococcia;Myxococcales	2;3379134;2818505;32015;29	29
+ASV_77	7	10	Bacteria	Bacteria	Bacteria	2	2
+ASV_78	13	18	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales	Chromatiales	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Chromatiales	2;3379134;1224;1236;135613	135613
+ASV_79	11	18	Bacteria; Proteobacteria; Gammaproteobacteria	Gammaproteobacteria	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria	2;3379134;1224;1236	1236
+ASV_80	29	20	Bacteria; Bacteroidetes	Bacteroidetes	Bacteria;Pseudomonadati;Bacteroidota	2;3379134;976	976
+ASV_81	4	10	Bacteria; Proteobacteria; Deltaproteobacteria; Syntrophobacterales; Syntrophobacteraceae	Syntrophobacteraceae	Bacteria;Pseudomonadati;Thermodesulfobacteriota;Syntrophobacteria;Syntrophobacterales;Syntrophobacteraceae	2;3379134;200940;3024408;213462;213465	213465
+ASV_82	15	11	Bacteria; Acidobacteria; Acidobacteria Gp16; Gp16	Gp16			
+ASV_83	8	15	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Marinilabiliaceae; Carboxylicivirga	Carboxylicivirga	Bacteria;Pseudomonadati;Bacteroidota;Bacteroidia;Marinilabiliales;Marinilabiliaceae;Carboxylicivirga	2;3379134;976;200643;1970189;558415;1628153	1628153
+ASV_84	17	16	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae; Parahaliea	Parahaliea	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Cellvibrionales;Halieaceae;Parahaliea	2;3379134;1224;1236;1706369;1706372;1857932	1857932
+ASV_85	15	20	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Hyunsoonleella	Hyunsoonleella	Bacteria;Pseudomonadati;Bacteroidota;Flavobacteriia;Flavobacteriales;Flavobacteriaceae;Hyunsoonleella	2;3379134;976;117743;200644;49546;1080193	1080193
+ASV_86	5	5	Bacteria; Actinobacteria; Acidimicrobiia; Acidimicrobiales; Ilumatobacteraceae; Ilumatobacter	Ilumatobacter	Bacteria;Bacillati;Actinomycetota;Acidimicrobiia;Acidimicrobiales;Ilumatobacteraceae;Ilumatobacter	2;1783272;201174;84992;84993;2448023;682522	682522
+ASV_87	27	20	Archaea; Euryarchaeota	Euryarchaeota	Archaea;Methanobacteriati;Methanobacteriota	2157;3366610;28890	28890
+ASV_88	7	3	Bacteria	Bacteria	Bacteria	2	2
+ASV_89	9	22	Bacteria	Bacteria	Bacteria	2	2
+ASV_90	21	20	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales	Bacteroidales	Bacteria;Pseudomonadati;Bacteroidota;Bacteroidia;Bacteroidales	2;3379134;976;200643;171549	171549
+ASV_91	10	6	Bacteria; Candidatus Saccharibacteria; Saccharibacteria genera incertae sedis	Saccharibacteria genera incertae sedis			
+ASV_92	16	14	Bacteria	Bacteria	Bacteria	2	2
+ASV_93	6	4	Bacteria; Acidobacteria; Blastocatellia; Blastocatellales; Blastocatellaceae	Blastocatellaceae	Bacteria;Pseudomonadati;Acidobacteriota;Blastocatellia;Blastocatellales;Blastocatellaceae	2;3379134;57723;1562566;1748771;1748772	1748772
+ASV_94	21	26	Bacteria; Bacteroidetes; Saprospiria; Saprospirales	Saprospirales	Bacteria;Pseudomonadati;Bacteroidota;Saprospiria;Saprospirales	2;3379134;976;1937959;1936988	1936988
+ASV_95	17	18	Bacteria; Bacteroidetes	Bacteroidetes	Bacteria;Pseudomonadati;Bacteroidota	2;3379134;976	976
+ASV_96	7	9	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae	Halieaceae	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Cellvibrionales;Halieaceae	2;3379134;1224;1236;1706369;1706372	1706372
+ASV_97	9	10	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales	Chromatiales	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Chromatiales	2;3379134;1224;1236;135613	135613
+ASV_98	5	5	Bacteria; Bacteroidetes; Cytophagia; Cytophagales	Cytophagales	Bacteria;Pseudomonadati;Bacteroidota;Cytophagia;Cytophagales	2;3379134;976;768503;768507	768507
+ASV_99	26	19	Archaea; Pacearchaeota; Pacearchaeota Incertae Sedis AR13	Pacearchaeota Incertae Sedis AR13			
+ASV_100	13	11	Bacteria	Bacteria	Bacteria	2	2
+ASV_101	18	19	Bacteria; Bacteroidetes	Bacteroidetes	Bacteria;Pseudomonadati;Bacteroidota	2;3379134;976	976
+ASV_102	9	9	Bacteria; Candidatus Saccharibacteria; Saccharibacteria genera incertae sedis	Saccharibacteria genera incertae sedis			
+ASV_103	6	6	Bacteria; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae	Rhodobacteraceae	Bacteria;Pseudomonadati;Pseudomonadota;Alphaproteobacteria;Rhodobacterales;Paracoccaceae	2;3379134;1224;28211;204455;31989	31989
+ASV_104	15	17	Bacteria	Bacteria	Bacteria	2	2
+ASV_105	7	3	Bacteria; Bacteroidetes	Bacteroidetes	Bacteria;Pseudomonadati;Bacteroidota	2;3379134;976	976
+ASV_106	1	11	Bacteria; Bacteroidetes	Bacteroidetes	Bacteria;Pseudomonadati;Bacteroidota	2;3379134;976	976
+ASV_107	23	22	Bacteria; Proteobacteria; Alphaproteobacteria	Alphaproteobacteria	Bacteria;Pseudomonadati;Pseudomonadota;Alphaproteobacteria	2;3379134;1224;28211	28211
+ASV_108	19	9	Bacteria; Bacteroidetes	Bacteroidetes	Bacteria;Pseudomonadati;Bacteroidota	2;3379134;976	976
+ASV_109	13	11	Bacteria; Chloroflexi; Anaerolineae; Anaerolineales; Anaerolineaceae; Pelolinea	Pelolinea	Bacteria;Bacillati;Chloroflexota;Anaerolineae;Anaerolineales;Anaerolineaceae;Pelolinea	2;1783272;200795;292625;292629;292628;1649478	1649478
+ASV_110	9	9	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family II; GpIIa	GpIIa			
+ASV_111	9	9	Bacteria	Bacteria	Bacteria	2	2
+ASV_112	7	8	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Marinilabiliaceae; Carboxylicivirga	Carboxylicivirga	Bacteria;Pseudomonadati;Bacteroidota;Bacteroidia;Marinilabiliales;Marinilabiliaceae;Carboxylicivirga	2;3379134;976;200643;1970189;558415;1628153	1628153
+ASV_113	10	7	Bacteria; Bacteroidetes	Bacteroidetes	Bacteria;Pseudomonadati;Bacteroidota	2;3379134;976	976
+ASV_114	27	25	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Seonamhaeicola	Seonamhaeicola	Bacteria;Pseudomonadati;Bacteroidota;Flavobacteriia;Flavobacteriales;Flavobacteriaceae;Seonamhaeicola	2;3379134;976;117743;200644;49546;1649495	1649495
+ASV_115	4	7	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales	Myxococcales	Bacteria;Pseudomonadati;Myxococcota;Myxococcia;Myxococcales	2;3379134;2818505;32015;29	29
+ASV_116	6	11	Bacteria; Planctomycetes; Planctomycetacia; Pirellulales	Pirellulales	Bacteria;Pseudomonadati;Planctomycetota;Planctomycetia;Pirellulales	2;3379134;203682;203683;2691354	2691354
+ASV_117	4	13	Bacteria; Firmicutes; Clostridia; Clostridiales; Ruminococcaceae	Ruminococcaceae	Bacteria;Bacillati;Bacillota;Clostridia;Eubacteriales;Oscillospiraceae	2;1783272;1239;186801;186802;216572	216572
+ASV_118	14	11	Bacteria	Bacteria	Bacteria	2	2
+ASV_119	3	7	Bacteria; Cyanobacteria/Chloroplast; Chloroplast; Chloroplast; Bacillariophyta	Bacillariophyta	Eukaryota;Bacillariophyta	2759;2836	2836
+ASV_120	10	11	Bacteria; Bacteroidetes	Bacteroidetes	Bacteria;Pseudomonadati;Bacteroidota	2;3379134;976	976
+ASV_121	7	12	Bacteria	Bacteria	Bacteria	2	2
+ASV_122	12	10	Bacteria; Bacteroidetes	Bacteroidetes	Bacteria;Pseudomonadati;Bacteroidota	2;3379134;976	976
+ASV_123	23	17	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales; Woeseiaceae; Woeseia	Woeseia	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Woeseiales;Woeseiaceae;Woeseia	2;3379134;1224;1236;3104269;1738654;1738655	1738655
+ASV_124	14	10	Bacteria; Planctomycetes; Planctomycetacia; Planctomycetales; Planctomycetaceae	Planctomycetaceae	Bacteria;Pseudomonadati;Planctomycetota;Planctomycetia;Planctomycetales;Planctomycetaceae	2;3379134;203682;203683;112;126	126
+ASV_125	14	16	Bacteria; Bacteroidetes	Bacteroidetes	Bacteria;Pseudomonadati;Bacteroidota	2;3379134;976	976
+ASV_126	11	15	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales	Bacteroidales	Bacteria;Pseudomonadati;Bacteroidota;Bacteroidia;Bacteroidales	2;3379134;976;200643;171549	171549
+ASV_127	9	5	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria	Cyanobacteria	Bacteria;Bacillati;Cyanobacteriota	2;1783272;1117	1117
+ASV_128	10	7	Bacteria; Bacteroidetes	Bacteroidetes	Bacteria;Pseudomonadati;Bacteroidota	2;3379134;976	976
+ASV_129	12	19	Bacteria; Proteobacteria; Gammaproteobacteria	Gammaproteobacteria	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria	2;3379134;1224;1236	1236
+ASV_130	10	9	Bacteria; Cyanobacteria/Chloroplast; Chloroplast; Chloroplast; Bacillariophyta	Bacillariophyta	Eukaryota;Bacillariophyta	2759;2836	2836
+ASV_131	10	9	Archaea	Archaea	Archaea	2157	2157
+ASV_132	12	11	Bacteria; Parcubacteria; Parcubacteria genera incertae sedis	Parcubacteria genera incertae sedis			
+ASV_133	7	3	Bacteria	Bacteria	Bacteria	2	2
+ASV_134	7	14	Bacteria	Bacteria	Bacteria	2	2
+ASV_135	9	6	Bacteria; Acidobacteria; Acidobacteria Gp23; Gp23	Gp23			
+ASV_136	8	7	Archaea	Archaea	Archaea	2157	2157
+ASV_137	9	7	Bacteria; Acidobacteria; Acidobacteria Gp23; Gp23	Gp23			
+ASV_138	17	13	Bacteria; Bacteroidetes	Bacteroidetes	Bacteria;Pseudomonadati;Bacteroidota	2;3379134;976	976
+ASV_139	6	9	Bacteria; Bacteroidetes	Bacteroidetes	Bacteria;Pseudomonadati;Bacteroidota	2;3379134;976	976
+ASV_140	7	10	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea	Robiginitalea	Bacteria;Pseudomonadati;Bacteroidota;Flavobacteriia;Flavobacteriales;Flavobacteriaceae;Robiginitalea	2;3379134;976;117743;200644;49546;252306	252306
+ASV_141	9	4	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales	Chromatiales	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Chromatiales	2;3379134;1224;1236;135613	135613
+ASV_142	38	39	Bacteria	Bacteria	Bacteria	2	2
+ASV_143	4	7	Archaea	Archaea	Archaea	2157	2157
+ASV_144	6	5	Bacteria; Acidobacteria; Acidobacteria Gp21; Gp21	Gp21			
+ASV_145	9	8	Bacteria; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae	Rhodobacteraceae	Bacteria;Pseudomonadati;Pseudomonadota;Alphaproteobacteria;Rhodobacterales;Paracoccaceae	2;3379134;1224;28211;204455;31989	31989
+ASV_146	6	5	Bacteria; Firmicutes; Clostridia; Clostridiales; Ruminococcaceae	Ruminococcaceae	Bacteria;Bacillati;Bacillota;Clostridia;Eubacteriales;Oscillospiraceae	2;1783272;1239;186801;186802;216572	216572
+ASV_147	3	8	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales	Chromatiales	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Chromatiales	2;3379134;1224;1236;135613	135613
+ASV_148	6	7	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family II; GpIIa	GpIIa			
+ASV_149	9	8	Bacteria; Bacteroidetes	Bacteroidetes	Bacteria;Pseudomonadati;Bacteroidota	2;3379134;976	976
+ASV_150	8	7	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales	Chromatiales	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Chromatiales	2;3379134;1224;1236;135613	135613
+ASV_151	13	12	Bacteria; Proteobacteria; Alphaproteobacteria; Rhizobiales; Hyphomicrobiaceae	Hyphomicrobiaceae	Bacteria;Pseudomonadati;Pseudomonadota;Alphaproteobacteria;Hyphomicrobiales;Hyphomicrobiaceae	2;3379134;1224;28211;356;45401	45401
+ASV_152	7	11	Bacteria; Bacteroidetes; Saprospiria; Saprospirales; Lewinellaceae	Lewinellaceae	Bacteria;Pseudomonadati;Bacteroidota;Saprospiria;Saprospirales;Lewinellaceae	2;3379134;976;1937959;1936988;1937960	1937960
+ASV_153	13	11	Bacteria; Ignavibacteriae; Ignavibacteria; Ignavibacteriales; Ignavibacteriaceae	Ignavibacteriaceae	Bacteria;Pseudomonadati;Ignavibacteriota;Ignavibacteria;Ignavibacteriales;Ignavibacteriaceae	2;3379134;1134404;795747;795748;795749	795749
+ASV_154	4	12	Bacteria; Bacteroidetes	Bacteroidetes	Bacteria;Pseudomonadati;Bacteroidota	2;3379134;976	976
+ASV_155	8	3	Bacteria	Bacteria	Bacteria	2	2
+ASV_156	11	13	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales; Woeseiaceae; Woeseia	Woeseia	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Woeseiales;Woeseiaceae;Woeseia	2;3379134;1224;1236;3104269;1738654;1738655	1738655
+ASV_157	15	17	Bacteria; Bacteroidetes	Bacteroidetes	Bacteria;Pseudomonadati;Bacteroidota	2;3379134;976	976
+ASV_158	4	9	Bacteria; Parcubacteria; Parcubacteria genera incertae sedis	Parcubacteria genera incertae sedis			
+ASV_159	9	9	Bacteria; Acidobacteria; Acidobacteria Gp23; Gp23	Gp23			
+ASV_160	9	5	Bacteria; Chloroflexi; Anaerolineae; Anaerolineales; Anaerolineaceae	Anaerolineaceae	Bacteria;Bacillati;Chloroflexota;Anaerolineae;Anaerolineales;Anaerolineaceae	2;1783272;200795;292625;292629;292628	292628
+ASV_161	6	6	Bacteria; Planctomycetes; Planctomycetacia; Pirellulales	Pirellulales	Bacteria;Pseudomonadati;Planctomycetota;Planctomycetia;Pirellulales	2;3379134;203682;203683;2691354	2691354
+ASV_162	7	5	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae	Flavobacteriaceae	Bacteria;Pseudomonadati;Bacteroidota;Flavobacteriia;Flavobacteriales;Flavobacteriaceae	2;3379134;976;117743;200644;49546	49546
+ASV_163	7	9	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Marinilabiliaceae; Saccharicrinis	Saccharicrinis	Bacteria;Pseudomonadati;Bacteroidota;Bacteroidia;Marinilabiliales;Marinilabiliaceae;Saccharicrinis	2;3379134;976;200643;1970189;558415;1618113	1618113
+ASV_164	5	5	Bacteria; Bacteroidetes	Bacteroidetes	Bacteria;Pseudomonadati;Bacteroidota	2;3379134;976	976
+ASV_165	12	9	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae	Flavobacteriaceae	Bacteria;Pseudomonadati;Bacteroidota;Flavobacteriia;Flavobacteriales;Flavobacteriaceae	2;3379134;976;117743;200644;49546	49546
+ASV_166	15	20	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae	Halieaceae	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Cellvibrionales;Halieaceae	2;3379134;1224;1236;1706369;1706372	1706372
+ASV_167	6	5	Bacteria	Bacteria	Bacteria	2	2
+ASV_168	7	3	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales	Flavobacteriales	Bacteria;Pseudomonadati;Bacteroidota;Flavobacteriia;Flavobacteriales	2;3379134;976;117743;200644	200644
+ASV_169	6	7	Bacteria; Planctomycetes; Planctomycetacia; Pirellulales	Pirellulales	Bacteria;Pseudomonadati;Planctomycetota;Planctomycetia;Pirellulales	2;3379134;203682;203683;2691354	2691354
+ASV_170	17	24	Bacteria; Bacteroidetes; Cytophagia; Cytophagales; Fulvivirgaceae; Fulvivirga	Fulvivirga	Bacteria;Pseudomonadati;Bacteroidota;Cytophagia;Cytophagales;Fulvivirgaceae;Fulvivirga	2;3379134;976;768503;768507;2762286;396811	396811
+ASV_171	14	4	Bacteria; Proteobacteria; Alphaproteobacteria; Rhizobiales; Hyphomicrobiaceae; Methyloceanibacter	Methyloceanibacter	Bacteria;Pseudomonadati;Pseudomonadota;Alphaproteobacteria;Hyphomicrobiales;Hyphomicrobiaceae;Methyloceanibacter	2;3379134;1224;28211;356;45401;1484898	1484898
+ASV_172	6	7	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Marinilabiliaceae	Marinilabiliaceae	Bacteria;Pseudomonadati;Bacteroidota;Bacteroidia;Marinilabiliales;Marinilabiliaceae	2;3379134;976;200643;1970189;558415	558415
+ASV_173	4	6	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family II; GpIIa	GpIIa			
+ASV_174	5	8	Bacteria; Bacteroidetes	Bacteroidetes	Bacteria;Pseudomonadati;Bacteroidota	2;3379134;976	976
+ASV_175	4	6	Bacteria	Bacteria	Bacteria	2	2
+ASV_176	9	7	Bacteria; Proteobacteria; Gammaproteobacteria	Gammaproteobacteria	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria	2;3379134;1224;1236	1236
+ASV_177	11	11	Bacteria	Bacteria	Bacteria	2	2
+ASV_178	10	6	Bacteria; Bacteroidetes; Cytophagia; Cytophagales	Cytophagales	Bacteria;Pseudomonadati;Bacteroidota;Cytophagia;Cytophagales	2;3379134;976;768503;768507	768507
+ASV_179	4	6	Bacteria; Acidobacteria; Acidobacteria Gp10; Gp10	Gp10			
+ASV_180	15	16	Bacteria; Proteobacteria; Gammaproteobacteria	Gammaproteobacteria	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria	2;3379134;1224;1236	1236
+ASV_181	5	5	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales	Chromatiales	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Chromatiales	2;3379134;1224;1236;135613	135613
+ASV_182	7	6	Bacteria	Bacteria	Bacteria	2	2
+ASV_183	20	13	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Marinilabiliaceae	Marinilabiliaceae	Bacteria;Pseudomonadati;Bacteroidota;Bacteroidia;Marinilabiliales;Marinilabiliaceae	2;3379134;976;200643;1970189;558415	558415
+ASV_184	6	4	Bacteria; Planctomycetes; Phycisphaerae	Phycisphaerae	Bacteria;Pseudomonadati;Planctomycetota;Phycisphaerae	2;3379134;203682;666505	666505
+ASV_185	4	6	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales; Chromatiaceae; Thiohalocapsa	Thiohalocapsa	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Chromatiales;Chromatiaceae;Thiohalocapsa	2;3379134;1224;1236;135613;1046;85079	85079
+ASV_186	6	5	Bacteria; Chloroflexi; Caldilineae; Caldilineales; Caldilineaceae; Litorilinea	Litorilinea	Bacteria;Bacillati;Chloroflexota;Caldilineae;Caldilineales;Caldilineaceae;Litorilinea	2;1783272;200795;475962;475963;475964;1215913	1215913
+ASV_187	12	15	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae	Flavobacteriaceae	Bacteria;Pseudomonadati;Bacteroidota;Flavobacteriia;Flavobacteriales;Flavobacteriaceae	2;3379134;976;117743;200644;49546	49546
+ASV_188	6	8	Bacteria; Cyanobacteria/Chloroplast; Chloroplast; Chloroplast; Bacillariophyta	Bacillariophyta	Eukaryota;Bacillariophyta	2759;2836	2836
+ASV_189	17	10	Bacteria; Chloroflexi; Anaerolineae; Anaerolineales; Anaerolineaceae; Thermomarinilinea	Thermomarinilinea	Bacteria;Bacillati;Chloroflexota;Anaerolineae;Anaerolineales;Anaerolineaceae;Thermomarinilinea	2;1783272;200795;292625;292629;292628;1649507	1649507
+ASV_190	9	13	Bacteria; Acidobacteria; Acidobacteria Gp23; Gp23	Gp23			
+ASV_191	9	11	Bacteria; Chloroflexi; Anaerolineae; Anaerolineales; Anaerolineaceae	Anaerolineaceae	Bacteria;Bacillati;Chloroflexota;Anaerolineae;Anaerolineales;Anaerolineaceae	2;1783272;200795;292625;292629;292628	292628
+ASV_192	9	6	Bacteria	Bacteria	Bacteria	2	2
+ASV_193	5	5	Archaea; Euryarchaeota	Euryarchaeota	Archaea;Methanobacteriati;Methanobacteriota	2157;3366610;28890	28890
+ASV_194	5	5	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Prolixibacteraceae; Maribellus	Maribellus	Bacteria;Pseudomonadati;Bacteroidota;Bacteroidia;Marinilabiliales;Prolixibacteraceae;Maribellus	2;3379134;976;200643;1970189;1471398;2678352	2678352
+ASV_195	5	5	Bacteria; Planctomycetes; Planctomycetacia; Pirellulales	Pirellulales	Bacteria;Pseudomonadati;Planctomycetota;Planctomycetia;Pirellulales	2;3379134;203682;203683;2691354	2691354
+ASV_196	3	8	Bacteria; Planctomycetes; Phycisphaerae; Phycisphaerales; Phycisphaeraceae	Phycisphaeraceae	Bacteria;Pseudomonadati;Planctomycetota;Phycisphaerae;Phycisphaerales;Phycisphaeraceae	2;3379134;203682;666505;666506;666507	666507
+ASV_197	5	8	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales	Bacteroidales	Bacteria;Pseudomonadati;Bacteroidota;Bacteroidia;Bacteroidales	2;3379134;976;200643;171549	171549
+ASV_198	3	10	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales	Chromatiales	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Chromatiales	2;3379134;1224;1236;135613	135613
+ASV_199	27	22	Bacteria	Bacteria	Bacteria	2	2
+ASV_200	4	6	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Prolixibacteraceae; Maribellus	Maribellus	Bacteria;Pseudomonadati;Bacteroidota;Bacteroidia;Marinilabiliales;Prolixibacteraceae;Maribellus	2;3379134;976;200643;1970189;1471398;2678352	2678352
+ASV_201	6	4	Bacteria	Bacteria	Bacteria	2	2
+ASV_202	11	6	Bacteria	Bacteria	Bacteria	2	2
+ASV_203	10	2	Bacteria; Actinobacteria; Acidimicrobiia; Acidimicrobiales; Ilumatobacteraceae; Ilumatobacter	Ilumatobacter	Bacteria;Bacillati;Actinomycetota;Acidimicrobiia;Acidimicrobiales;Ilumatobacteraceae;Ilumatobacter	2;1783272;201174;84992;84993;2448023;682522	682522
+ASV_204	8	2	Bacteria	Bacteria	Bacteria	2	2
+ASV_205	7	7	Bacteria	Bacteria	Bacteria	2	2
+ASV_206	4	6	Bacteria; Chloroflexi; Anaerolineae; Anaerolineales; Anaerolineaceae	Anaerolineaceae	Bacteria;Bacillati;Chloroflexota;Anaerolineae;Anaerolineales;Anaerolineaceae	2;1783272;200795;292625;292629;292628	292628
+ASV_207	5	7	Bacteria; Bacteroidetes; Saprospiria; Saprospirales	Saprospirales	Bacteria;Pseudomonadati;Bacteroidota;Saprospiria;Saprospirales	2;3379134;976;1937959;1936988	1936988
+ASV_208	26	20	Bacteria; Proteobacteria; Deltaproteobacteria; Desulfobacterales; Desulfobulbaceae; Desulfopila	Desulfopila	Bacteria;Pseudomonadati;Thermodesulfobacteriota;Desulfobulbia;Desulfobulbales;Desulfocapsaceae;Desulfopila	2;3379134;200940;3031451;3024411;2886822;429014	429014
+ASV_209	8	4	Archaea; Euryarchaeota	Euryarchaeota	Archaea;Methanobacteriati;Methanobacteriota	2157;3366610;28890	28890
+ASV_210	7	9	Bacteria; Proteobacteria; Gammaproteobacteria	Gammaproteobacteria	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria	2;3379134;1224;1236	1236
+ASV_211	7	3	Bacteria; Bacteroidetes; Saprospiria; Saprospirales; Lewinellaceae; Portibacter	Portibacter	Bacteria;Pseudomonadati;Bacteroidota;Saprospiria;Saprospirales;Haliscomenobacteraceae;Portibacter	2;3379134;976;1937959;1936988;1937961;1227556	1227556
+ASV_212	7	5	Archaea; Euryarchaeota	Euryarchaeota	Archaea;Methanobacteriati;Methanobacteriota	2157;3366610;28890	28890
+ASV_213	7	3	Bacteria; Bacteroidetes	Bacteroidetes	Bacteria;Pseudomonadati;Bacteroidota	2;3379134;976	976
+ASV_214	5	9	Bacteria; Bacteroidetes	Bacteroidetes	Bacteria;Pseudomonadati;Bacteroidota	2;3379134;976	976
+ASV_215	16	14	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family II; GpIIa	GpIIa			
+ASV_216	5	8	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Prolixibacteraceae; Maribellus	Maribellus	Bacteria;Pseudomonadati;Bacteroidota;Bacteroidia;Marinilabiliales;Prolixibacteraceae;Maribellus	2;3379134;976;200643;1970189;1471398;2678352	2678352
+ASV_217	13	14	Bacteria; Bacteroidetes; Cytophagia; Cytophagales	Cytophagales	Bacteria;Pseudomonadati;Bacteroidota;Cytophagia;Cytophagales	2;3379134;976;768503;768507	768507
+ASV_218	2	10	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales	Chromatiales	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Chromatiales	2;3379134;1224;1236;135613	135613
+ASV_219	9	10	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Marinilabiliaceae; Saccharicrinis	Saccharicrinis	Bacteria;Pseudomonadati;Bacteroidota;Bacteroidia;Marinilabiliales;Marinilabiliaceae;Saccharicrinis	2;3379134;976;200643;1970189;558415;1618113	1618113
+ASV_220	5	9	Bacteria	Bacteria	Bacteria	2	2
+ASV_221	4	7	Bacteria	Bacteria	Bacteria	2	2
+ASV_222	5	13	Bacteria; Proteobacteria; Gammaproteobacteria; Nevskiales; Steroidobacteraceae	Steroidobacteraceae	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Steroidobacterales;Steroidobacteraceae	2;3379134;1224;1236;3060226;2689614	2689614
+ASV_223	3	7	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Prolixibacteraceae; Maribellus	Maribellus	Bacteria;Pseudomonadati;Bacteroidota;Bacteroidia;Marinilabiliales;Prolixibacteraceae;Maribellus	2;3379134;976;200643;1970189;1471398;2678352	2678352
+ASV_224	6	7	Bacteria; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae	Rhodobacteraceae	Bacteria;Pseudomonadati;Pseudomonadota;Alphaproteobacteria;Rhodobacterales;Paracoccaceae	2;3379134;1224;28211;204455;31989	31989
+ASV_225	6	5	Bacteria	Bacteria	Bacteria	2	2
+ASV_226	5	7	Bacteria; Cyanobacteria/Chloroplast; Chloroplast; Chloroplast; Bacillariophyta	Bacillariophyta	Eukaryota;Bacillariophyta	2759;2836	2836
+ASV_227	6	10	Bacteria; Actinobacteria; Thermoleophilia; Solirubrobacterales	Solirubrobacterales	Bacteria;Bacillati;Actinomycetota;Thermoleophilia;Solirubrobacterales	2;1783272;201174;1497346;588673	588673
+ASV_228	9	9	Bacteria	Bacteria	Bacteria	2	2
+ASV_229	6	8	Bacteria	Bacteria	Bacteria	2	2
+ASV_230	4	8	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales	Chromatiales	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Chromatiales	2;3379134;1224;1236;135613	135613
+ASV_231	5	7	Bacteria; Planctomycetes; Planctomycetacia; Pirellulales; Pirellulaceae; Rhodopirellula	Rhodopirellula	Bacteria;Pseudomonadati;Planctomycetota;Planctomycetia;Pirellulales;Pirellulaceae;Rhodopirellula	2;3379134;203682;203683;2691354;2691357;265488	265488
+ASV_232	4	8	Bacteria; Bacteroidetes	Bacteroidetes	Bacteria;Pseudomonadati;Bacteroidota	2;3379134;976	976
+ASV_233	6	5	Bacteria	Bacteria	Bacteria	2	2
+ASV_234	4	6	Bacteria; Cyanobacteria/Chloroplast; Chloroplast; Chloroplast; Bacillariophyta	Bacillariophyta	Eukaryota;Bacillariophyta	2759;2836	2836
+ASV_235	3	7	Bacteria; Bacteroidetes	Bacteroidetes	Bacteria;Pseudomonadati;Bacteroidota	2;3379134;976	976
+ASV_236	7	3	Bacteria	Bacteria	Bacteria	2	2
+ASV_237	3	7	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales	Bacteroidales	Bacteria;Pseudomonadati;Bacteroidota;Bacteroidia;Bacteroidales	2;3379134;976;200643;171549	171549
+ASV_238	9	3	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Marinilabiliaceae	Marinilabiliaceae	Bacteria;Pseudomonadati;Bacteroidota;Bacteroidia;Marinilabiliales;Marinilabiliaceae	2;3379134;976;200643;1970189;558415	558415
+ASV_239	8	9	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales	Chromatiales	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Chromatiales	2;3379134;1224;1236;135613	135613
+ASV_240	11	8	Bacteria; Proteobacteria; Gammaproteobacteria	Gammaproteobacteria	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria	2;3379134;1224;1236	1236
+ASV_241	10	11	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Prolixibacteraceae	Prolixibacteraceae	Bacteria;Pseudomonadati;Bacteroidota;Bacteroidia;Marinilabiliales;Prolixibacteraceae	2;3379134;976;200643;1970189;1471398	1471398
+ASV_242	7	7	Bacteria; Proteobacteria; Gammaproteobacteria	Gammaproteobacteria	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria	2;3379134;1224;1236	1236
+ASV_243	10	11	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales	Bacteroidales	Bacteria;Pseudomonadati;Bacteroidota;Bacteroidia;Bacteroidales	2;3379134;976;200643;171549	171549
+ASV_244	4	8	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Prolixibacteraceae; Maribellus	Maribellus	Bacteria;Pseudomonadati;Bacteroidota;Bacteroidia;Marinilabiliales;Prolixibacteraceae;Maribellus	2;3379134;976;200643;1970189;1471398;2678352	2678352
+ASV_245	20	17	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Lutimonas	Lutimonas	Bacteria;Pseudomonadati;Bacteroidota;Flavobacteriia;Flavobacteriales;Flavobacteriaceae;Lutimonas	2;3379134;976;117743;200644;49546;449810	449810
+ASV_246	2	9	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales	Chromatiales	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Chromatiales	2;3379134;1224;1236;135613	135613
+ASV_247	12	6	Bacteria; Bacteroidetes	Bacteroidetes	Bacteria;Pseudomonadati;Bacteroidota	2;3379134;976	976
+ASV_248	6	9	Bacteria; Acidobacteria; Blastocatellia; Blastocatellales; Blastocatellaceae	Blastocatellaceae	Bacteria;Pseudomonadati;Acidobacteriota;Blastocatellia;Blastocatellales;Blastocatellaceae	2;3379134;57723;1562566;1748771;1748772	1748772
+ASV_249	9	11	Bacteria; Planctomycetes; Planctomycetacia; Pirellulales; Pirellulaceae	Pirellulaceae	Bacteria;Pseudomonadati;Planctomycetota;Planctomycetia;Pirellulales;Pirellulaceae	2;3379134;203682;203683;2691354;2691357	2691357
+ASV_250	11	10	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales; Chromatiaceae	Chromatiaceae	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Chromatiales;Chromatiaceae	2;3379134;1224;1236;135613;1046	1046
+ASV_251	10	7	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales	Chromatiales	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Chromatiales	2;3379134;1224;1236;135613	135613
+ASV_252	6	4	Bacteria	Bacteria	Bacteria	2	2
+ASV_253	5	7	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family VIII	Family VIII			
+ASV_254	10	5	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales	Bacteroidales	Bacteria;Pseudomonadati;Bacteroidota;Bacteroidia;Bacteroidales	2;3379134;976;200643;171549	171549
+ASV_255	4	7	Bacteria; Cyanobacteria/Chloroplast; Chloroplast; Chloroplast; Bacillariophyta	Bacillariophyta	Eukaryota;Bacillariophyta	2759;2836	2836
+ASV_256	4	6	Bacteria	Bacteria	Bacteria	2	2
+ASV_257	6	6	Bacteria; Bacteroidetes; Saprospiria; Saprospirales	Saprospirales	Bacteria;Pseudomonadati;Bacteroidota;Saprospiria;Saprospirales	2;3379134;976;1937959;1936988	1936988
+ASV_258	6	5	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Prolixibacteraceae	Prolixibacteraceae	Bacteria;Pseudomonadati;Bacteroidota;Bacteroidia;Marinilabiliales;Prolixibacteraceae	2;3379134;976;200643;1970189;1471398	1471398
+ASV_259	4	6	Bacteria; Chloroflexi; Anaerolineae; Anaerolineales; Anaerolineaceae	Anaerolineaceae	Bacteria;Bacillati;Chloroflexota;Anaerolineae;Anaerolineales;Anaerolineaceae	2;1783272;200795;292625;292629;292628	292628
+ASV_260	6	8	Archaea; Pacearchaeota; Pacearchaeota Incertae Sedis AR13	Pacearchaeota Incertae Sedis AR13			
+ASV_261	8	4	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales	Chromatiales	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Chromatiales	2;3379134;1224;1236;135613	135613
+ASV_262	7	5	Archaea; Euryarchaeota	Euryarchaeota	Archaea;Methanobacteriati;Methanobacteriota	2157;3366610;28890	28890
+ASV_263	4	11	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales; Chromatiaceae; Thiohalocapsa	Thiohalocapsa	Bacteria;Pseudomonadati;Pseudomonadota;Gammaproteobacteria;Chromatiales;Chromatiaceae;Thiohalocapsa	2;3379134;1224;1236;135613;1046;85079	85079
+ASV_264	6	8	Bacteria	Bacteria	Bacteria	2	2
+ASV_265	6	4	Bacteria; Ignavibacteriae; Ignavibacteria; Ignavibacteriales; Ignavibacteriaceae	Ignavibacteriaceae	Bacteria;Pseudomonadati;Ignavibacteriota;Ignavibacteria;Ignavibacteriales;Ignavibacteriaceae	2;3379134;1134404;795747;795748;795749	795749
+ASV_266	7	4	Archaea; Euryarchaeota	Euryarchaeota	Archaea;Methanobacteriati;Methanobacteriota	2157;3366610;28890	28890
+ASV_267	3	7	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales	Bacteroidales	Bacteria;Pseudomonadati;Bacteroidota;Bacteroidia;Bacteroidales	2;3379134;976;200643;171549	171549
+ASV_268	5	6	Bacteria; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae	Rhodobacteraceae	Bacteria;Pseudomonadati;Pseudomonadota;Alphaproteobacteria;Rhodobacterales;Paracoccaceae	2;3379134;1224;28211;204455;31989	31989
+ASV_269	3	11	Bacteria; Cloacimonetes; Candidatus Cloacamonas	Candidatus Cloacamonas	Bacteria;Pseudomonadati;Candidatus Cloacimonadota;Cloacimonadia (SeqCode);Cloacimonadales (SeqCode);Cloacimonadaceae (SeqCode);Cloacimonas (SeqCode)	2;3379134;456828;3039863;3039864;3039865;456826	456826

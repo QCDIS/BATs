@@ -43,8 +43,8 @@ _freeze/
 archive/*.zip
 
 # ---------- Run outputs of any tool in src/ (validation_runs, validation_runs_<date>, scenario_runs_<date>, ...) ----------
-src/*/validation_runs*/
-src/*/scenario_runs*/
+# src/*/validation_runs*/
+# src/*/scenario_runs*/
 
 # ---------- BAT-eDNA_PEMA: downloaded / generated data ----------
 # Reference databases (~8 GB; files up to 3 GB) are downloaded by run_validation.sh

@@ -1,0 +1,107 @@
+{
+  "raw_reads": "/data/markers/12S",
+  "marker_gene": "12S",
+  "threads": 4,
+  "outdir": "/runs/markers_12S_swarm_rdp",
+  "clustering_algo": "swarm",
+  "classifier": "rdp",
+  "min_oligotons": 10,
+  "keep_work": false,
+  "cutadapt": {
+    "enabled": true,
+    "forward_primer": "GTCGGTAAAACTCGTGCCAGC",
+    "reverse_primer": "CATAGTGGGGTATCTAATCCCAGTTTG",
+    "discard-untrimmed": true,
+    "overlap": 10
+  },
+  "fastp": {
+    "detect_adapter_for_pe": null,
+    "adapter_sequence": null,
+    "adapter_sequence_r2": null,
+    "correction": true,
+    "overlap_len_require": null,
+    "overlap_diff_limit": null,
+    "overrepresentation_analysis": null,
+    "overrepresentation_sampling": null,
+    "overlap_diff_percent_limit": null,
+    "low_complexity_filter": null,
+    "complexity_threshold": null,
+    "disable_length_filtering": null,
+    "length_limit": null,
+    "length_required": 50,
+    "n_base_limit": 0,
+    "cut_front": null,
+    "cut_front_mean_quality": null,
+    "cut_front_window_size": null,
+    "cut_tail": null,
+    "cut_tail_window_size": null,
+    "cut_tail_mean_quality": null,
+    "cut_right": null,
+    "cut_right_window_size": null,
+    "cut_right_mean_quality": null,
+    "trim_poly_g": null,
+    "poly_g_min_len": null,
+    "disable_trim_poly_g": null
+  },
+  "swarm": {
+    "differences": 1,
+    "fastidious": true,
+    "boundary": 2,
+    "ceiling": null,
+    "bloom-bits": 16,
+    "match-reward": null,
+    "mismatch-penalty": null,
+    "gap-opening-penalty": null,
+    "gap-extension-penalty": null
+  },
+  "vsearch": {
+    "threshold": 0.97,
+    "min_oligotons": null
+  },
+  "dada2": {
+    "trunc_len_forward": null,
+    "trunc_len_reverse": null,
+    "pool": false,
+    "min_overlap": 12,
+    "max_mismatch": 0,
+    "chimera_method": "consensus",
+    "nbases": 100000000.0
+  },
+  "crest": {
+    "database": "silvamod138pr2",
+    "mount_crest_dbs": null,
+    "download_url": "https://zenodo.org/records/23298141/files",
+    "search_algo": "blast",
+    "min_score": null,
+    "min_smlrty": true,
+    "score_drop": 2.0,
+    "threads": null,
+    "train": {
+      "taxonomy": null,
+      "sequences": null
+    }
+  },
+  "rdp": {
+    "database": "12S_v200",
+    "databases_dir": "/data/dbs/rdp",
+    "download_url": "https://zenodo.org/records/23298141/files",
+    "confidence": 0.8,
+    "memory": "4 GB",
+    "train": {
+      "taxonomy": null,
+      "sequences": null,
+      "rename_duplicates": false,
+      "memory": "16 GB"
+    },
+    "builtin_gene": null,
+    "needs_training": false,
+    "needs_download": false,
+    "database_path": "/data/dbs/rdp/12S_v200"
+  },
+  "ncbi_taxonomy": {
+    "get_ncbi_taxonomy": false,
+    "ncbi_api_key": null,
+    "max_parallel": 2,
+    "sleep": 0.4
+  }
+}

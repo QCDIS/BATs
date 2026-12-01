@@ -1,0 +1,12 @@
+808a0f9075213658c10c2eb0b8c227905cc99617	root; Cellular organisms; Eukaryota; Amorphea; Metazoa; Arthropoda; Arachnida; Ixodida; Ixodidae; Ixodes; Ixodes anatis
+d412c666aee5859d1007431c186392322d21cb04	root; Cellular organisms; Eukaryota; Amorphea; Metazoa; Arthropoda; Insecta; Ephemeroptera; Heptageniidae; Parafronurus; Parafronurus youi
+13afd4aa892e35396fd632b1818a877d76a20a07	root; Cellular organisms; Eukaryota; Amorphea; Metazoa; Arthropoda; Insecta; Hemiptera; Scutelleridae; Odontotarsus; Odontotarsus purpureolineatus
+b49b320bc5b997108f622a2293fc614b7da3c492	root; Cellular organisms; Eukaryota; Amorphea; Metazoa; Arthropoda; Insecta; Blattodea; Termitidae; Tumulitermes; Tumulitermes recalvus
+1b712cbc23ff6e0b47d4f2d9d497b7c57be72a19	root; Cellular organisms; Eukaryota; Amorphea; Metazoa; Chordata; Chondrichthyes; Myliobatiformes; Dasyatidae; Bathytoshia; Bathytoshia brevicaudata
+5aadd1df9e353ac1084bb60978d0c459536cb7c9	root; Cellular organisms; Eukaryota; Amorphea; Metazoa; Arthropoda; Collembola; Entomobryomorpha; Entomobryidae; Entomobrya; Entomobrya unifasciata
+23b865dbc7fb1d24a9d60a136485ba9dde3493f5	root; Cellular organisms; Eukaryota; Amorphea; Metazoa; Arthropoda; Insecta; Hemiptera; Scutelleridae; Eucorysses; Eucorysses grandis
+ebe8ebf5ce6e22e4e0ee07d4d6074b483d971118	root; Cellular organisms; Eukaryota; Amorphea; Metazoa; Arthropoda; Insecta; Diptera; Sarcophagidae; Spirobolomyia
+5a51100cac41c67908412ef3394e8612ec692819	root; Cellular organisms; Eukaryota; Amorphea; Metazoa; Arthropoda; Insecta; Lepidoptera; Bombycidae; Ocinara; Ocinara albicollis
+25cf68049f467992ffdd29e9ff8f56a3e35fec3d	root; Cellular organisms; Eukaryota; Amorphea; Metazoa; Arthropoda; Insecta; Lepidoptera; Geometridae
+074fe86c91f4d5e1d7d5d1c4df9c881f473bfa51	root; Cellular organisms; Eukaryota; Amorphea; Metazoa; Arthropoda; Insecta; Diptera; Syrphidae; Scaeva
+319bf88d80bc2b042d383641f0bb8a291cbf19d1	root; Cellular organisms; Eukaryota; Amorphea; Metazoa; Arthropoda; Arachnida; Opiliones; Cosmetidae; Paecilaemana; Paecilaemana quadripunctata

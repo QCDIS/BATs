@@ -1,0 +1,50 @@
+### all-scenario run: taxon 151324, model ensemble, image bmd-bat-sdm-mpaeu:1.0.0, started 2026-11-30T11:53:24Z
+northsea_current exit=0 (7s)
+northsea_ssp126_dec50 exit=0 (8s)
+northsea_ssp126_dec100 exit=0 (8s)
+northsea_ssp245_dec50 exit=0 (7s)
+northsea_ssp245_dec100 exit=0 (7s)
+northsea_ssp370_dec50 exit=0 (8s)
+northsea_ssp370_dec100 exit=0 (8s)
+northsea_ssp460_dec50 exit=0 (9s)
+northsea_ssp460_dec100 exit=0 (7s)
+northsea_ssp585_dec50 exit=0 (8s)
+northsea_ssp585_dec100 exit=0 (7s)
+europe_current exit=0 (8s)
+europe_ssp126_dec50 exit=0 (9s)
+europe_ssp126_dec100 exit=0 (11s)
+europe_ssp245_dec50 exit=0 (10s)
+europe_ssp245_dec100 exit=0 (9s)
+europe_ssp370_dec50 exit=0 (10s)
+europe_ssp370_dec100 exit=0 (9s)
+europe_ssp460_dec50 exit=0 (8s)
+europe_ssp460_dec100 exit=0 (9s)
+europe_ssp585_dec50 exit=0 (10s)
+europe_ssp585_dec100 exit=0 (11s)
+### independent validation
+validate exit=0 (789 PASS, 0 FAIL)
+### combine summaries -> all_scenarios_summary.csv
+                   run  mean    sd  suitable_area_km2   gain_km2   loss_km2  stable_km2  pct_change
+      northsea_current 56.09 18.19          147756.44        NaN        NaN         NaN         NaN
+ northsea_ssp126_dec50 59.16 14.38          137170.70   41569.51   52155.25    95601.19       -7.16
+northsea_ssp126_dec100 58.63 13.39          118368.89   40320.97   69708.52    78047.92      -19.89
+ northsea_ssp245_dec50 56.36 14.22          112061.07   35290.92   70986.29    76770.15      -24.16
+northsea_ssp245_dec100 54.04 11.98           56455.62   11449.59  102750.40    45006.04      -61.79
+ northsea_ssp370_dec50 57.65 13.91          116821.33   39262.52   70197.63    77558.81      -20.94
+northsea_ssp370_dec100 46.28 11.73           19631.22    5182.72  133307.93    14448.51      -86.71
+ northsea_ssp460_dec50 50.34 13.88           61750.52    9711.69   95717.61    52038.83      -58.21
+northsea_ssp460_dec100 41.77 10.62            1401.17     548.06  146903.32      853.12      -99.05
+ northsea_ssp585_dec50 52.89 13.89           79639.72   18506.06   86622.78    61133.66      -46.10
+northsea_ssp585_dec100 39.05 11.48            1790.05      91.78  146058.17     1698.27      -98.79
+        europe_current 36.41 28.80         1961243.43        NaN        NaN         NaN         NaN
+   europe_ssp126_dec50 43.61 28.41         2067474.63 1071262.26  965031.06   996212.37        5.42
+  europe_ssp126_dec100 45.34 28.23         2142764.84 1190699.43 1009178.01   952065.42        9.26
+   europe_ssp245_dec50 43.09 28.05         1776817.32  966445.60 1150871.71   810371.72       -9.40
+  europe_ssp245_dec100 46.85 27.18         1846517.55 1155057.47 1269783.35   691460.08       -5.85
+   europe_ssp370_dec50 42.41 27.20         1510031.01  725056.92 1176269.34   784974.09      -23.01
+  europe_ssp370_dec100 47.28 25.06         1402950.77  916294.90 1474587.56   486655.87      -28.47
+   europe_ssp460_dec50 43.36 28.26         1659845.10  830867.14 1132265.47   828977.96      -15.37
+  europe_ssp460_dec100 47.70 25.74         1678448.11 1202401.03 1485196.35   476047.08      -14.42
+   europe_ssp585_dec50 42.75 27.63         1587396.60  864980.90 1238827.73   722415.70      -19.06
+  europe_ssp585_dec100 46.63 25.53         1322529.90  964767.17 1603480.70   357762.73      -32.57
+### run failures: 0; leftover containers: 0; finished 2026-11-30T11:56:57Z

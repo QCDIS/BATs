@@ -1,0 +1,226 @@
+### docker build
+build exit=0
+bmd-bat-sdm-mpaeu:1.0.0 1.01GB
+### pytest (network, MPA_RUN_INTEGRATION=1)
+
+tests/test_integration_s3.py::test_s3_current_and_future PASSED          [  3%]
+tests/test_integration_s3.py::test_s3_unknown_taxon PASSED               [  6%]
+tests/test_unit.py::test_defaults_and_required PASSED                    [  9%]
+tests/test_unit.py::test_env_vars_and_cli_precedence PASSED              [ 12%]
+tests/test_unit.py::test_bad_env_values[env0] PASSED                     [ 16%]
+tests/test_unit.py::test_bad_env_values[env1] PASSED                     [ 19%]
+tests/test_unit.py::test_bad_env_values[env2] PASSED                     [ 22%]
+tests/test_unit.py::test_bad_env_values[env3] PASSED                     [ 25%]
+tests/test_unit.py::test_bad_env_values[env4] PASSED                     [ 29%]
+tests/test_unit.py::test_bad_env_values[env5] PASSED                     [ 32%]
+tests/test_unit.py::test_bad_env_values[env6] PASSED                     [ 35%]
+tests/test_unit.py::test_bad_cli_choice_exits PASSED                     [ 38%]
+tests/test_unit.py::test_parse_bbox[-5,50,10,62-True] PASSED             [ 41%]
+tests/test_unit.py::test_parse_bbox[10,50,5,62-False] PASSED             [ 45%]
+tests/test_unit.py::test_parse_bbox[1,2,3-False] PASSED                  [ 48%]
+tests/test_unit.py::test_parse_bbox[a,b,c,d-False] PASSED                [ 51%]
+tests/test_unit.py::test_parse_bbox[-200,0,0,10-False] PASSED            [ 54%]
+tests/test_unit.py::test_resolve_aoi_keywords_and_files PASSED           [ 58%]
+tests/test_unit.py::test_parse_threshold PASSED                          [ 61%]
+tests/test_unit.py::test_build_urls_current_and_future PASSED            [ 64%]
+tests/test_unit.py::test_build_urls_rejects_bad PASSED                   [ 67%]
+tests/test_unit.py::test_gdal_path PASSED                                [ 70%]
+tests/test_unit.py::test_cell_area_matches_wgs84 PASSED                  [ 74%]
+tests/test_unit.py::test_suitability_stats_synthetic PASSED              [ 77%]
+tests/test_unit.py::test_change_stats_identities PASSED                  [ 80%]
+tests/test_unit.py::test_read_window_and_detect_scale PASSED             [ 83%]
+tests/test_unit.py::test_end_to_end_current PASSED                       [ 87%]
+tests/test_unit.py::test_end_to_end_future_change PASSED                 [ 90%]
+tests/test_unit.py::test_polygon_aoi PASSED                              [ 93%]
+tests/test_unit.py::test_unknown_taxon_and_missing_model PASSED          [ 96%]
+tests/test_unit.py::test_negative_bbox_on_cli PASSED                     [100%]
+
+============================= 31 passed in 13.14s ==============================
+### pytest offline (--network none)
+29 passed, 2 skipped in 2.60s
+### real runs (taxon 151324 Sebastes norvegicus, ensemble, mask fit_region_max_depth, p10)
+cur_northsea exit=0  args: --taxonid 151324 --scenario current --aoi -4,51,9,61
+cur_full exit=0  args: --taxonid 151324 --scenario current
+ssp245_northsea exit=0  args: --taxonid 151324 --scenario ssp245 --decade dec50 --aoi -4,51,9,61
+ssp245_full exit=0  args: --taxonid 151324 --scenario ssp245 --decade dec50
+### env-only run (Argo style)
+env_only_maxent_ssp585 exit=0
+### error handling
+bad_taxon exit=3  args: --taxonid 999999999
+bad_taxon_nocsv exit=3  args: --taxonid 999999999 --species-csv none
+bad_bbox exit=2  args: --taxonid 151324 --aoi 10,50,5,60
+bad_model_env exit=2
+no_args exit=2
+  bad_taxon: ERROR not found: AphiaID 999999999 is not in the MPA Europe species list (species-details.csv); no published model exists for it
+  bad_taxon_nocsv: ERROR not found: no published model for AphiaID 999999999: https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=999999999/model=mpaeu/taxonid=999999999_model=mpaeu_what=log.json not found
+  bad_bbox: ERROR invalid input: bbox must satisfy minx<maxx and miny<maxy, got '10,50,5,60'
+  bad_model_env: ERROR invalid input: model='glm' not in ['ensemble', 'maxent', 'rf', 'xgboost'] (check MPA_MODEL)
+  no_args: ERROR invalid input: taxonid is required (--taxonid or MPA_TAXONID)
+### independent validation (tests/validate_outputs.py)
+== /runs/cur_northsea
+  PASS exists: suitability_cog.tif
+  PASS exists: binary_cog.tif
+  PASS exists: summary.json
+  PASS exists: summary.csv
+  PASS exists: quicklook.png
+  PASS suitability_cog.tif: CRS EPSG:4326
+  PASS suitability_cog.tif: bounds (-4.0, 51.0, 9.0, 61.0) inside AOI (-4.0, 51.0, 9.0, 61.0)
+  PASS suitability_cog.tif: tiled COG with overviews []
+  PASS suitability_cog.tif: values in [0,100] (min 24, max 90, n 33698)
+  PASS binary_cog.tif: CRS EPSG:4326
+  PASS binary_cog.tif: bounds (-4.0, 51.0, 9.0, 61.0) inside AOI (-4.0, 51.0, 9.0, 61.0)
+  PASS binary_cog.tif: tiled COG with overviews []
+  PASS binary_cog.tif: values in [0,1] (min 0, max 1, n 33698)
+  PASS stat mean = 56.08570241557362 not NaN
+  PASS stat median = 57.0 not NaN
+  PASS stat sd = 18.19055114207345 not NaN
+  PASS stat suitable_area_km2 = 147756.44004562154 not NaN
+  PASS stat valid_area_km2 = 573884.5198077691 not NaN
+  PASS mean on 0-100 scale
+  PASS independent n_cells 33698 == 33698
+  PASS independent mean 56.0857 == 56.0857
+  PASS independent median 57.0 == 57.0
+  PASS independent suitable area (pyproj Geod polygons) 147756.429 km2 vs tool (closed-form ellipsoid) 147756.440 km2, rel diff 7.68e-08 < 1e-6
+  PASS suitability_cog.tif pixel-identical to masked source window
+== /runs/cur_full
+  PASS exists: suitability_cog.tif
+  PASS exists: binary_cog.tif
+  PASS exists: summary.json
+  PASS exists: summary.csv
+  PASS exists: quicklook.png
+  PASS suitability_cog.tif: CRS EPSG:4326
+  PASS suitability_cog.tif: bounds (-41.0, 20.0, 47.0, 89.0) inside AOI (-41.0, 20.0, 47.0, 89.0)
+  PASS suitability_cog.tif: tiled COG with overviews [2, 4]
+  PASS suitability_cog.tif: values in [0,100] (min 0, max 96, n 828206)
+  PASS binary_cog.tif: CRS EPSG:4326
+  PASS binary_cog.tif: bounds (-41.0, 20.0, 47.0, 89.0) inside AOI (-41.0, 20.0, 47.0, 89.0)
+  PASS binary_cog.tif: tiled COG with overviews [2, 4]
+  PASS binary_cog.tif: values in [0,1] (min 0, max 1, n 828206)
+  PASS stat mean = 36.40626365904135 not NaN
+  PASS stat median = 35.0 not NaN
+  PASS stat sd = 28.79752520546345 not NaN
+  PASS stat suitable_area_km2 = 1961243.4290513536 not NaN
+  PASS stat valid_area_km2 = 10192059.490640257 not NaN
+  PASS mean on 0-100 scale
+  PASS independent n_cells 828206 == 828206
+  PASS independent mean 36.4063 == 36.4063
+  PASS independent median 35.0 == 35.0
+  PASS independent suitable area (pyproj Geod polygons) 1961243.258 km2 vs tool (closed-form ellipsoid) 1961243.429 km2, rel diff 8.74e-08 < 1e-6
+  PASS suitability_cog.tif pixel-identical to masked source window
+== /runs/ssp245_northsea
+  PASS exists: suitability_cog.tif
+  PASS exists: binary_cog.tif
+  PASS exists: summary.json
+  PASS exists: summary.csv
+  PASS exists: quicklook.png
+  PASS exists: change_cog.tif
+  PASS suitability_cog.tif: CRS EPSG:4326
+  PASS suitability_cog.tif: bounds (-4.0, 51.0, 9.0, 61.0) inside AOI (-4.0, 51.0, 9.0, 61.0)
+  PASS suitability_cog.tif: tiled COG with overviews []
+  PASS suitability_cog.tif: values in [0,100] (min 27, max 91, n 33698)
+  PASS binary_cog.tif: CRS EPSG:4326
+  PASS binary_cog.tif: bounds (-4.0, 51.0, 9.0, 61.0) inside AOI (-4.0, 51.0, 9.0, 61.0)
+  PASS binary_cog.tif: tiled COG with overviews []
+  PASS binary_cog.tif: values in [0,1] (min 0, max 1, n 33698)
+  PASS change_cog.tif: CRS EPSG:4326
+  PASS change_cog.tif: bounds (-4.0, 51.0, 9.0, 61.0) inside AOI (-4.0, 51.0, 9.0, 61.0)
+  PASS change_cog.tif: tiled COG with overviews []
+  PASS change_cog.tif: values in [0,3] (min 0, max 3, n 33698)
+  PASS stat mean = 56.363641759154845 not NaN
+  PASS stat median = 54.0 not NaN
+  PASS stat sd = 14.219527597579459 not NaN
+  PASS stat suitable_area_km2 = 112061.06945911085 not NaN
+  PASS stat valid_area_km2 = 573884.5198077691 not NaN
+  PASS mean on 0-100 scale
+  PASS change gain_area_km2 = 35290.91653193247 not NaN
+  PASS change loss_area_km2 = 70986.28711844317 not NaN
+  PASS change stable_area_km2 = 76770.15292717837 not NaN
+  PASS change pct_change = -24.158250276935018 not NaN
+  PASS gain+stable (112061.069) == future area (112061.069)
+  PASS loss+stable (147756.440) == current area (147756.440)
+  PASS future area on common cells (112061.1) == scenario suitable area (112061.1)
+  PASS current area on common cells == current-layer suitable area
+  PASS independent n_cells 33698 == 33698
+  PASS independent mean 56.3636 == 56.3636
+  PASS independent median 54.0 == 54.0
+  PASS independent suitable area (pyproj Geod polygons) 112061.061 km2 vs tool (closed-form ellipsoid) 112061.069 km2, rel diff 7.63e-08 < 1e-6
+  PASS suitability_cog.tif pixel-identical to masked source window
+== /runs/ssp245_full
+  PASS exists: suitability_cog.tif
+  PASS exists: binary_cog.tif
+  PASS exists: summary.json
+  PASS exists: summary.csv
+  PASS exists: quicklook.png
+  PASS exists: change_cog.tif
+  PASS suitability_cog.tif: CRS EPSG:4326
+  PASS suitability_cog.tif: bounds (-41.0, 20.0, 47.0, 89.0) inside AOI (-41.0, 20.0, 47.0, 89.0)
+  PASS suitability_cog.tif: tiled COG with overviews [2, 4]
+  PASS suitability_cog.tif: values in [0,100] (min 0, max 97, n 828206)
+  PASS binary_cog.tif: CRS EPSG:4326
+  PASS binary_cog.tif: bounds (-41.0, 20.0, 47.0, 89.0) inside AOI (-41.0, 20.0, 47.0, 89.0)
+  PASS binary_cog.tif: tiled COG with overviews [2, 4]
+  PASS binary_cog.tif: values in [0,1] (min 0, max 1, n 828206)
+  PASS change_cog.tif: CRS EPSG:4326
+  PASS change_cog.tif: bounds (-41.0, 20.0, 47.0, 89.0) inside AOI (-41.0, 20.0, 47.0, 89.0)
+  PASS change_cog.tif: tiled COG with overviews [2, 4]
+  PASS change_cog.tif: values in [0,3] (min 0, max 3, n 828206)
+  PASS stat mean = 43.09320386473897 not NaN
+  PASS stat median = 51.0 not NaN
+  PASS stat sd = 28.04834566776206 not NaN
+  PASS stat suitable_area_km2 = 1776817.3201340653 not NaN
+  PASS stat valid_area_km2 = 10192059.490640257 not NaN
+  PASS mean on 0-100 scale
+  PASS change gain_area_km2 = 966445.5990548166 not NaN
+  PASS change loss_area_km2 = 1150871.7079721047 not NaN
+  PASS change stable_area_km2 = 810371.7210792487 not NaN
+  PASS change pct_change = -9.403529729427545 not NaN
+  PASS gain+stable (1776817.320) == future area (1776817.320)
+  PASS loss+stable (1961243.429) == current area (1961243.429)
+  PASS future area on common cells (1776817.3) == scenario suitable area (1776817.3)
+  PASS current area on common cells == current-layer suitable area
+  PASS independent n_cells 828206 == 828206
+  PASS independent mean 43.0932 == 43.0932
+  PASS independent median 51.0 == 51.0
+  PASS independent suitable area (pyproj Geod polygons) 1776817.152 km2 vs tool (closed-form ellipsoid) 1776817.320 km2, rel diff 9.47e-08 < 1e-6
+  PASS suitability_cog.tif pixel-identical to masked source window
+== /runs/env_only_maxent_ssp585
+  PASS exists: suitability_cog.tif
+  PASS exists: binary_cog.tif
+  PASS exists: summary.json
+  PASS exists: summary.csv
+  PASS exists: quicklook.png
+  PASS exists: change_cog.tif
+  PASS suitability_cog.tif: CRS EPSG:4326
+  PASS suitability_cog.tif: bounds (-4.0, 51.0, 9.0, 61.0) inside AOI (-4.0, 51.0, 9.0, 61.0)
+  PASS suitability_cog.tif: tiled COG with overviews []
+  PASS suitability_cog.tif: values in [0,100] (min 6, max 80, n 33698)
+  PASS binary_cog.tif: CRS EPSG:4326
+  PASS binary_cog.tif: bounds (-4.0, 51.0, 9.0, 61.0) inside AOI (-4.0, 51.0, 9.0, 61.0)
+  PASS binary_cog.tif: tiled COG with overviews []
+  PASS binary_cog.tif: values in [0,1] (min 0, max 1, n 33698)
+  PASS change_cog.tif: CRS EPSG:4326
+  PASS change_cog.tif: bounds (-4.0, 51.0, 9.0, 61.0) inside AOI (-4.0, 51.0, 9.0, 61.0)
+  PASS change_cog.tif: tiled COG with overviews []
+  PASS change_cog.tif: values in [0,3] (min 0, max 3, n 33698)
+  PASS stat mean = 38.90610718737017 not NaN
+  PASS stat median = 35.0 not NaN
+  PASS stat sd = 16.020260003559923 not NaN
+  PASS stat suitable_area_km2 = 246563.10907613407 not NaN
+  PASS stat valid_area_km2 = 573884.5198077691 not NaN
+  PASS mean on 0-100 scale
+  PASS change gain_area_km2 = 36079.92177342763 not NaN
+  PASS change loss_area_km2 = 167219.0750425251 not NaN
+  PASS change stable_area_km2 = 210483.18730270647 not NaN
+  PASS change pct_change = -34.72024563867511 not NaN
+  PASS gain+stable (246563.109) == future area (246563.109)
+  PASS loss+stable (377702.262) == current area (377702.262)
+  PASS future area on common cells (246563.1) == scenario suitable area (246563.1)
+  PASS current area on common cells == current-layer suitable area
+  PASS independent n_cells 33698 == 33698
+  PASS independent mean 38.9061 == 38.9061
+  PASS independent median 35.0 == 35.0
+  PASS independent suitable area (pyproj Geod polygons) 246563.091 km2 vs tool (closed-form ellipsoid) 246563.109 km2, rel diff 7.53e-08 < 1e-6
+  PASS suitability_cog.tif pixel-identical to masked source window
+
+ALL CHECKS PASSED
+validate exit=0

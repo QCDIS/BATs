@@ -1,0 +1,173 @@
+{
+  "tag": "Cutadapt report",
+  "schema_version": [0, 3],
+  "cutadapt_version": "5.2",
+  "python_version": "3.12.16",
+  "command_line_arguments": [
+    "-g",
+    "CTTGGTCATTTAGAGGAAGTAA",
+    "-a",
+    "GCATCGATGAAGAACGCAGC",
+    "-G",
+    "GCTGCGTTCTTCATCGATGC",
+    "-A",
+    "TTACTTCCTCTAAATGACCAAG",
+    "-n",
+    "2",
+    "--cores",
+    "4",
+    "--discard-untrimmed",
+    "--overlap",
+    "10",
+    "--json",
+    "/runs/markers_ITS_swarm_crest/cutadapt/A.cutadapt.json",
+    "-o",
+    "/runs/markers_ITS_swarm_crest/work_2usnkjg4/A_1.trimmed.fastq.gz",
+    "-p",
+    "/runs/markers_ITS_swarm_crest/work_2usnkjg4/A_2.trimmed.fastq.gz",
+    "/data/markers/ITS/A_R1.fastq.gz",
+    "/data/markers/ITS/A_R2.fastq.gz"
+  ],
+  "cores": 4,
+  "input": {
+    "path1": "/data/markers/ITS/A_R1.fastq.gz",
+    "path2": "/data/markers/ITS/A_R2.fastq.gz",
+    "paired": true
+  },
+  "read_counts": {
+    "input": 9960,
+    "filtered": {
+      "too_short": null,
+      "too_long": null,
+      "too_many_n": null,
+      "too_many_expected_errors": null,
+      "casava_filtered": null,
+      "discard_trimmed": null,
+      "discard_untrimmed": 0
+    },
+    "output": 9960,
+    "reverse_complemented": null,
+    "read1_with_adapter": 9960,
+    "read2_with_adapter": 9960
+  },
+  "basepair_counts": {
+    "input": 4980000,
+    "input_read1": 2490000,
+    "input_read2": 2490000,
+    "quality_trimmed": null,
+    "quality_trimmed_read1": null,
+    "quality_trimmed_read2": null,
+    "poly_a_trimmed": null,
+    "poly_a_trimmed_read1": null,
+    "poly_a_trimmed_read2": null,
+    "output": 4229546,
+    "output_read1": 2110051,
+    "output_read2": 2119495
+  },
+  "adapters_read1": [
+    {
+      "name": "1",
+      "total_matches": 9960,
+      "on_reverse_complement": null,
+      "linked": false,
+      "five_prime_end": {
+        "type": "regular_five_prime",
+        "sequence": "CTTGGTCATTTAGAGGAAGTAA",
+        "error_rate": 0.1,
+        "indels": true,
+        "error_lengths": [9, 19, 22],
+        "matches": 9960,
+        "adjacent_bases": null,
+        "dominant_adjacent_base": null,
+        "trimmed_lengths": [
+          {"len": 22, "expect": 0.0, "counts": [9275, 669, 16]}
+        ]
+      },
+      "three_prime_end": null
+    },
+    {
+      "name": "2",
+      "total_matches": 5257,
+      "on_reverse_complement": null,
+      "linked": false,
+      "five_prime_end": null,
+      "three_prime_end": {
+        "type": "regular_three_prime",
+        "sequence": "GCATCGATGAAGAACGCAGC",
+        "error_rate": 0.1,
+        "indels": true,
+        "error_lengths": [9, 19, 20],
+        "matches": 5257,
+        "adjacent_bases": {
+          "A": 9,
+          "C": 3052,
+          "G": 2192,
+          "T": 4,
+          "": 0
+        },
+        "dominant_adjacent_base": null,
+        "trimmed_lengths": [
+          {"len": 17, "expect": 0.0, "counts": [2864, 133]},
+          {"len": 18, "expect": 0.0, "counts": [54, 6]},
+          {"len": 31, "expect": 0.0, "counts": [377, 22, 1]},
+          {"len": 43, "expect": 0.0, "counts": [757, 43]},
+          {"len": 62, "expect": 0.0, "counts": [945, 52, 3]}
+        ]
+      }
+    }
+  ],
+  "adapters_read2": [
+    {
+      "name": "3",
+      "total_matches": 9960,
+      "on_reverse_complement": null,
+      "linked": false,
+      "five_prime_end": {
+        "type": "regular_five_prime",
+        "sequence": "GCTGCGTTCTTCATCGATGC",
+        "error_rate": 0.1,
+        "indels": true,
+        "error_lengths": [9, 19, 20],
+        "matches": 9960,
+        "adjacent_bases": null,
+        "dominant_adjacent_base": null,
+        "trimmed_lengths": [
+          {"len": 20, "expect": 0.0, "counts": [9353, 586, 21]}
+        ]
+      },
+      "three_prime_end": null
+    },
+    {
+      "name": "4",
+      "total_matches": 5255,
+      "on_reverse_complement": null,
+      "linked": false,
+      "five_prime_end": null,
+      "three_prime_end": {
+        "type": "regular_three_prime",
+        "sequence": "TTACTTCCTCTAAATGACCAAG",
+        "error_rate": 0.1,
+        "indels": true,
+        "error_lengths": [9, 19, 22],
+        "matches": 5255,
+        "adjacent_bases": {
+          "A": 4,
+          "C": 6,
+          "G": 1795,
+          "T": 3450,
+          "": 0
+        },
+        "dominant_adjacent_base": null,
+        "trimmed_lengths": [
+          {"len": 19, "expect": 0.0, "counts": [2832, 163]},
+          {"len": 20, "expect": 0.0, "counts": [56, 4]},
+          {"len": 33, "expect": 0.0, "counts": [377, 23]},
+          {"len": 45, "expect": 0.0, "counts": [734, 65, 1]},
+          {"len": 64, "expect": 0.0, "counts": [927, 71, 2]}
+        ]
+      }
+    }
+  ],
+  "poly_a_trimmed_read1": null,
+  "poly_a_trimmed_read2": null
+}

@@ -1,0 +1,80 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:39:01+00:00"
+  },
+  "parameters": {
+    "taxonid": 137089,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "current",
+    "decade": null,
+    "aoi": "-4.0000,51.0000,9.0000,61.0000",
+    "aoi_kind": "bbox",
+    "aoi_bounds": [
+      -4.0,
+      51.0,
+      9.0,
+      61.0
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Balaenoptera edeni",
+    "family": "Balaenopteridae",
+    "class": "Mammalia",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137089/model=mpaeu/predictions/taxonid=137089_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137089/model=mpaeu/predictions/taxonid=137089_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137089/model=mpaeu/metrics/taxonid=137089_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 260,
+    "height": 200,
+    "bounds": [
+      -4.000000135652527,
+      50.99999913509503,
+      9.000000305218165,
+      60.999998965505824
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.52",
+    "value": 52.0
+  },
+  "statistics": {
+    "n_cells": 33698,
+    "valid_area_km2": 573884.5198077691,
+    "mean": 31.821206006291174,
+    "median": 32.0,
+    "sd": 26.73665143705747,
+    "min": 0.0,
+    "max": 96.0,
+    "area_weighted_mean": 33.19586869137875,
+    "suitable_cells": 9047,
+    "suitable_area_km2": 165061.23511963396,
+    "suitable_fraction": 0.28762099241659905
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "runtime_s": 3.93
+}

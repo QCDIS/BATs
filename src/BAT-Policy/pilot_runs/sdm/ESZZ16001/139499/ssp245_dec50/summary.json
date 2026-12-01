@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:31:06+00:00"
+  },
+  "parameters": {
+    "taxonid": 139499,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp245",
+    "decade": "dec50",
+    "aoi": "ESZZ16001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.17460529,
+      42.23399954,
+      3.5998257,
+      42.62154092
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Luria lurida",
+    "family": "Cypraeidae",
+    "class": "Gastropoda",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=139499/model=mpaeu/predictions/taxonid=139499_model=mpaeu_method=ensemble_scen=ssp245_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=139499/model=mpaeu/predictions/taxonid=139499_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=139499/model=mpaeu/predictions/taxonid=139499_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=139499/model=mpaeu/metrics/taxonid=139499_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 9,
+    "height": 9,
+    "bounds": [
+      3.1500001068263543,
+      42.199999284333536,
+      3.600000122087263,
+      42.64999927670202
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.59",
+    "value": 59.0
+  },
+  "statistics": {
+    "n_cells": 9,
+    "valid_area_km2": 205.93937225514946,
+    "mean": 63.55555555555556,
+    "median": 68.0,
+    "sd": 7.350149070462768,
+    "min": 50.0,
+    "max": 71.0,
+    "area_weighted_mean": 63.55940664879279,
+    "suitable_cells": 7,
+    "suitable_area_km2": 160.2129338381378,
+    "suitable_fraction": 0.7779616499929954
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 9,
+    "valid_area_km2": 205.93937225514946,
+    "mean": 62.55555555555556,
+    "median": 62.0,
+    "sd": 9.26296222251837,
+    "min": 44.0,
+    "max": 78.0,
+    "area_weighted_mean": 62.55862280895715,
+    "suitable_cells": 6,
+    "suitable_area_km2": 137.34073874705268,
+    "suitable_fraction": 0.6668988899164643
+  },
+  "change": {
+    "common_valid_cells": 9,
+    "common_valid_area_km2": 205.93937225514946,
+    "current_suitable_area_km2": 137.34073874705268,
+    "future_suitable_area_km2": 160.2129338381378,
+    "gain_area_km2": 22.87219509108513,
+    "loss_area_km2": 0.0,
+    "stable_area_km2": 137.34073874705268,
+    "gain_cells": 1,
+    "loss_cells": 0,
+    "stable_cells": 6,
+    "net_change_km2": 22.872195091085104,
+    "pct_change": 16.653612977289985,
+    "mean_suitability_change": 1.0
+  },
+  "runtime_s": 4.95
+}

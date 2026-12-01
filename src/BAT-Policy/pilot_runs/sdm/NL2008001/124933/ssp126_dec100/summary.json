@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:33:21+00:00"
+  },
+  "parameters": {
+    "taxonid": 124933,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp126",
+    "decade": "dec100",
+    "aoi": "NL2008001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      2.76328554,
+      54.37888559,
+      4.26007141,
+      55.64509033
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Ophiura robusta",
+    "family": "Ophiuridae",
+    "class": "Ophiuroidea",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=124933/model=mpaeu/predictions/taxonid=124933_model=mpaeu_method=ensemble_scen=ssp126_dec100_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=124933/model=mpaeu/predictions/taxonid=124933_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=124933/model=mpaeu/predictions/taxonid=124933_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=124933/model=mpaeu/metrics/taxonid=124933_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 31,
+    "height": 26,
+    "bounds": [
+      2.7500000932611215,
+      54.34999907828264,
+      4.300000145826473,
+      55.64999905623605
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.52",
+    "value": 52.0
+  },
+  "statistics": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 61.76752767527675,
+    "median": 62.0,
+    "sd": 17.02855797995063,
+    "min": 23.0,
+    "max": 83.0,
+    "area_weighted_mean": 61.7664289069479,
+    "suitable_cells": 184,
+    "suitable_area_km2": 3265.000708543069,
+    "suitable_fraction": 0.6789241101014112
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 52.867158671586715,
+    "median": 50.0,
+    "sd": 22.42290751052918,
+    "min": 14.0,
+    "max": 83.0,
+    "area_weighted_mean": 52.86830911714189,
+    "suitable_cells": 129,
+    "suitable_area_km2": 2290.3571400333194,
+    "suitable_fraction": 0.476256767431272
+  },
+  "change": {
+    "common_valid_cells": 271,
+    "common_valid_area_km2": 4809.08051424978,
+    "current_suitable_area_km2": 2290.3571400333194,
+    "future_suitable_area_km2": 3265.000708543069,
+    "gain_area_km2": 992.508655849687,
+    "loss_area_km2": 17.865087339936718,
+    "stable_area_km2": 2272.492052693383,
+    "gain_cells": 56,
+    "loss_cells": 1,
+    "stable_cells": 128,
+    "net_change_km2": 974.6435685097495,
+    "pct_change": 42.55421791972454,
+    "mean_suitability_change": 8.900369003690038
+  },
+  "runtime_s": 5.26
+}

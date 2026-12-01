@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:29:30+00:00"
+  },
+  "parameters": {
+    "taxonid": 140082,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp245",
+    "decade": "dec100",
+    "aoi": "NL2008001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      2.76328554,
+      54.37888559,
+      4.26007141,
+      55.64509033
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Hanleya hanleyi",
+    "family": "Hanleyidae",
+    "class": "Polyplacophora",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140082/model=mpaeu/predictions/taxonid=140082_model=mpaeu_method=ensemble_scen=ssp245_dec100_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140082/model=mpaeu/predictions/taxonid=140082_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140082/model=mpaeu/predictions/taxonid=140082_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140082/model=mpaeu/metrics/taxonid=140082_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 31,
+    "height": 26,
+    "bounds": [
+      2.7500000932611215,
+      54.34999907828264,
+      4.300000145826473,
+      55.64999905623605
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.75",
+    "value": 75.0
+  },
+  "statistics": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 50.321033210332104,
+    "median": 48.0,
+    "sd": 9.288939204904002,
+    "min": 40.0,
+    "max": 81.0,
+    "area_weighted_mean": 50.27560728675623,
+    "suitable_cells": 12,
+    "suitable_area_km2": 210.76292119765736,
+    "suitable_fraction": 0.043826032975149
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 77.23616236162361,
+    "median": 77.0,
+    "sd": 3.807588853068003,
+    "min": 69.0,
+    "max": 87.0,
+    "area_weighted_mean": 77.22238653566102,
+    "suitable_cells": 243,
+    "suitable_area_km2": 4311.1241475436245,
+    "suitable_fraction": 0.896454974036999
+  },
+  "change": {
+    "common_valid_cells": 271,
+    "common_valid_area_km2": 4809.08051424978,
+    "current_suitable_area_km2": 4311.1241475436245,
+    "future_suitable_area_km2": 210.76292119765736,
+    "gain_area_km2": 0.0,
+    "loss_area_km2": 4100.361226345966,
+    "stable_area_km2": 210.76292119765736,
+    "gain_cells": 0,
+    "loss_cells": 231,
+    "stable_cells": 12,
+    "net_change_km2": -4100.361226345967,
+    "pct_change": -95.11118413702503,
+    "mean_suitability_change": -26.91512915129151
+  },
+  "runtime_s": 5.07
+}

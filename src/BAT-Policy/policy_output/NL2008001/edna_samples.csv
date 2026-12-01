@@ -1,0 +1,7 @@
+sample,latitude,longitude,date,site,reads,inside_area
+S01,54.751,2.203,2025-06-03,Dogger Bank,3728,False
+S02,54.683,2.417,2025-06-03,Dogger Bank,4007,False
+S03,52.302,3.014,2025-06-10,Southern Bight,3507,False
+S04,52.149,3.22,2025-06-10,Southern Bight,3263,False
+S05,53.45,5.601,2025-06-17,Wadden Sea,3431,False
+S06,53.395,5.801,2025-06-17,Wadden Sea,3774,False

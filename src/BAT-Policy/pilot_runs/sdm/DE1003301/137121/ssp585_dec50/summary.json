@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:42:18+00:00"
+  },
+  "parameters": {
+    "taxonid": 137121,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp585",
+    "decade": "dec50",
+    "aoi": "DE1003301.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.63758952,
+      55.3650814,
+      4.69985639,
+      55.81011807
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Mesoplodon bidens",
+    "family": "Ziphiidae",
+    "class": "Mammalia",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137121/model=mpaeu/predictions/taxonid=137121_model=mpaeu_method=ensemble_scen=ssp585_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137121/model=mpaeu/predictions/taxonid=137121_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137121/model=mpaeu/predictions/taxonid=137121_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137121/model=mpaeu/metrics/taxonid=137121_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 22,
+    "height": 10,
+    "bounds": [
+      3.600000122087266,
+      55.34999906132373,
+      4.70000015939171,
+      55.84999905284427
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.76",
+    "value": 76.0
+  },
+  "statistics": {
+    "n_cells": 96,
+    "valid_area_km2": 1684.8155878544053,
+    "mean": 77.11458333333333,
+    "median": 77.0,
+    "sd": 3.5993917069030177,
+    "min": 70.0,
+    "max": 85.0,
+    "area_weighted_mean": 77.11941093371104,
+    "suitable_cells": 62,
+    "suitable_area_km2": 1088.7926806708122,
+    "suitable_fraction": 0.6462384895532561
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 96,
+    "valid_area_km2": 1684.8155878544053,
+    "mean": 69.8125,
+    "median": 68.0,
+    "sd": 4.034519023378127,
+    "min": 66.0,
+    "max": 76.0,
+    "area_weighted_mean": 69.81902712999187,
+    "suitable_cells": 21,
+    "suitable_area_km2": 369.4108417533393,
+    "suitable_fraction": 0.21925891736541925
+  },
+  "change": {
+    "common_valid_cells": 96,
+    "common_valid_area_km2": 1684.8155878544053,
+    "current_suitable_area_km2": 369.4108417533393,
+    "future_suitable_area_km2": 1088.7926806708122,
+    "gain_area_km2": 807.1627730225181,
+    "loss_area_km2": 87.78093410504525,
+    "stable_area_km2": 281.6299076482942,
+    "gain_cells": 46,
+    "loss_cells": 5,
+    "stable_cells": 16,
+    "net_change_km2": 719.3818389174728,
+    "pct_change": 194.7376085398744,
+    "mean_suitability_change": 7.302083333333329
+  },
+  "runtime_s": 5.74
+}

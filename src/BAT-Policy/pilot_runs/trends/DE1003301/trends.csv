@@ -1,0 +1,27 @@
+group,metric,n_bins,first_value,last_value,mk_s,mk_var,mk_z,mk_p,mk_tau,sen_slope_per_year,sen_intercept,ols_slope_per_year,ols_p,pct_change_per_decade,trend
+Aves,n_records,3,95,161,,,,,,,,,,,insufficient data
+Aves,n_species,3,5,4,,,,,,,,,,,insufficient data
+Aves,richness_rarefied,3,5,3.66692547,,,,,,,,,,,insufficient data
+Aves,chao1,3,5,4,,,,,,,,,,,insufficient data
+Aves,shannon,3,1.10606551,0.806137868,,,,,,,,,,,insufficient data
+Aves,simpson,3,0.611412742,0.520967555,,,,,,,,,,,insufficient data
+Aves,pielou,3,0.687237143,0.581505552,,,,,,,,,,,insufficient data
+Aves,abundance_total,3,186,408,,,,,,,,,,,insufficient data
+Aves,share_records,3,0.72519084,0.696969697,,,,,,,,,,,insufficient data
+Mammalia,n_records,1,50,50,,,,,,,,,,,insufficient data
+Mammalia,n_species,1,3,3,,,,,,,,,,,insufficient data
+Mammalia,richness_rarefied,1,3,3,,,,,,,,,,,insufficient data
+Mammalia,chao1,1,3,3,,,,,,,,,,,insufficient data
+Mammalia,shannon,1,0.375123216,0.375123216,,,,,,,,,,,insufficient data
+Mammalia,simpson,1,0.1832,0.1832,,,,,,,,,,,insufficient data
+Mammalia,pielou,1,0.341451866,0.341451866,,,,,,,,,,,insufficient data
+Mammalia,abundance_total,1,72,72,,,,,,,,,,,insufficient data
+Mammalia,share_records,1,0.216450216,0.216450216,,,,,,,,,,,insufficient data
+ALL,n_records,6,131,231,9,28.33333333,1.502938299,0.1328549557,0.6,4.4,-8704.8,5.005714286,0.1344796811,73.33333333,no trend
+ALL,n_species,6,12,11,2,27.33333333,0.1912730139,0.8483117025,0.1333333333,0.15,-288.05,0.1257142857,0.4742068064,13.95348837,no trend
+ALL,richness_rarefied,6,9.79300923,7.03682463,1,28.33333333,0,1,0.06666666667,0.0222994,-34.35192948,-0.009951914286,0.9445564575,2.214774263,no trend
+ALL,chao1,6,12.3333333,12,3,28.33333333,0.3757345747,0.7071142313,0.2,0.2,-386.9833334,0.2276190486,0.4616066193,17.5182482,no trend
+ALL,shannon,6,1.82966338,1.52149852,1,28.33333333,0,1,0.06666666667,0.002642682,-3.414408964,-0.006675060743,0.6656660927,1.428620715,no trend
+ALL,simpson,6,0.777343978,0.725623583,-3,28.33333333,-0.3757345747,0.7071142313,-0.2,-0.0020688158,4.94360238,-0.002371387789,0.4420366887,-2.515212413,no trend
+ALL,pielou,6,0.736310712,0.634514168,-9,28.33333333,-1.502938299,0.1328549557,-0.6,-0.0088724142,18.58401593,-0.006476196543,0.219937046,-9.74811845,no trend
+ALL,abundance_total,6,1036,664,-3,28.33333333,-0.3757345747,0.7071142313,-0.2,-25.5,53941.4,-100.944,0.5990299926,-8.107077001,no trend

@@ -1,0 +1,22 @@
+group,species,aphiaid,gbif_key,protection,n_records,n_bins_present,first_bin_present,last_bin_present,rate_first_bin,rate_last_bin,mean_rate,mk_tau,mk_p,sen_slope_per_decade,status
+ALL,Balaenoptera physalus,137091,,HD IV; Barcelona II,4,1,2015-2019,2015-2019,0.05194805195,0.05194805195,0.05194805195,,,,insufficient data
+ALL,Calonectris diomedea,137194,,BD I; Barcelona II,8,1,2015-2019,2015-2019,0.1038961039,0.1038961039,0.1038961039,,,,insufficient data
+ALL,Caretta caretta,137205,,HD II;IV; OSPAR; Barcelona II,16,1,2015-2019,2015-2019,0.2077922078,0.2077922078,0.2077922078,,,,insufficient data
+ALL,Charonia lampas,141101,,Barcelona II,1,1,2015-2019,2015-2019,0.01298701299,0.01298701299,0.01298701299,,,,insufficient data
+ALL,Cladocora caespitosa,135146,,Barcelona II,1,1,2015-2019,2015-2019,0.01298701299,0.01298701299,0.01298701299,,,,insufficient data
+ALL,Corallium rubrum,125416,,HD V; Barcelona III,2,1,2015-2019,2015-2019,0.02597402597,0.02597402597,0.02597402597,,,,insufficient data
+ALL,Epinephelus marginatus,127036,,Barcelona III,7,1,2015-2019,2015-2019,0.09090909091,0.09090909091,0.09090909091,,,,insufficient data
+ALL,Globicephala melas,137097,,HD IV; Barcelona II,2,1,2015-2019,2015-2019,0.02597402597,0.02597402597,0.02597402597,,,,insufficient data
+ALL,Grampus griseus,137098,,HD IV; Barcelona II,2,1,2015-2019,2015-2019,0.02597402597,0.02597402597,0.02597402597,,,,insufficient data
+ALL,Hippocampus guttulatus,154776,,OSPAR; Barcelona II,3,1,2015-2019,2015-2019,0.03896103896,0.03896103896,0.03896103896,,,,insufficient data
+ALL,Hydrobates pelagicus,137189,,BD I; Barcelona II,3,1,2015-2019,2015-2019,0.03896103896,0.03896103896,0.03896103896,,,,insufficient data
+ALL,Ichthyaetus melanocephalus,1584284,,BD I; Barcelona II; HELCOM EN,1,1,2015-2019,2015-2019,0.01298701299,0.01298701299,0.01298701299,,,,insufficient data
+ALL,Palinurus elephas,107703,,Barcelona III,7,1,2015-2019,2015-2019,0.09090909091,0.09090909091,0.09090909091,,,,insufficient data
+ALL,Pinna nobilis,140780,,HD IV; Barcelona II,3,1,2015-2019,2015-2019,0.03896103896,0.03896103896,0.03896103896,,,,insufficient data
+ALL,Puffinus mauretanicus,445503,,BD I; OSPAR; Barcelona II,5,1,2015-2019,2015-2019,0.06493506494,0.06493506494,0.06493506494,,,,insufficient data
+ALL,Puffinus yelkouan,137204,,BD I; Barcelona II,3,1,2015-2019,2015-2019,0.03896103896,0.03896103896,0.03896103896,,,,insufficient data
+ALL,Rissa tridactyla,137156,,OSPAR; HELCOM EN,1,1,2015-2019,2015-2019,0.01298701299,0.01298701299,0.01298701299,,,,insufficient data
+ALL,Sciaena umbra,127010,,Barcelona III,2,1,2015-2019,2015-2019,0.02597402597,0.02597402597,0.02597402597,,,,insufficient data
+ALL,Stenella coeruleoalba,137107,,HD IV; Barcelona II,1,1,2015-2019,2015-2019,0.01298701299,0.01298701299,0.01298701299,,,,insufficient data
+ALL,Sterna hirundo,137162,,BD I,1,1,2015-2019,2015-2019,0.01298701299,0.01298701299,0.01298701299,,,,insufficient data
+ALL,Tursiops truncatus,137111,,HD II;IV; Barcelona II,4,1,2015-2019,2015-2019,0.05194805195,0.05194805195,0.05194805195,,,,insufficient data

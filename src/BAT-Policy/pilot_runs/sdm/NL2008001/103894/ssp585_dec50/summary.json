@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:34:45+00:00"
+  },
+  "parameters": {
+    "taxonid": 103894,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp585",
+    "decade": "dec50",
+    "aoi": "NL2008001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      2.76328554,
+      54.37888559,
+      4.26007141,
+      55.64509033
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Pelonaia corrugata",
+    "family": "Styelidae",
+    "class": "Ascidiacea",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=103894/model=mpaeu/predictions/taxonid=103894_model=mpaeu_method=ensemble_scen=ssp585_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=103894/model=mpaeu/predictions/taxonid=103894_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=103894/model=mpaeu/predictions/taxonid=103894_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=103894/model=mpaeu/metrics/taxonid=103894_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 31,
+    "height": 26,
+    "bounds": [
+      2.7500000932611215,
+      54.34999907828264,
+      4.300000145826473,
+      55.64999905623605
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.64",
+    "value": 64.0
+  },
+  "statistics": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 74.58671586715867,
+    "median": 72.0,
+    "sd": 7.5700205406385255,
+    "min": 55.0,
+    "max": 85.0,
+    "area_weighted_mean": 74.58290527993013,
+    "suitable_cells": 265,
+    "suitable_area_km2": 4702.24193687266,
+    "suitable_fraction": 0.9777839907107924
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 84.74169741697418,
+    "median": 85.0,
+    "sd": 2.743606334108739,
+    "min": 68.0,
+    "max": 88.0,
+    "area_weighted_mean": 84.73753638691947,
+    "suitable_cells": 271,
+    "suitable_area_km2": 4809.08051424978,
+    "suitable_fraction": 1.0
+  },
+  "change": {
+    "common_valid_cells": 271,
+    "common_valid_area_km2": 4809.08051424978,
+    "current_suitable_area_km2": 4809.08051424978,
+    "future_suitable_area_km2": 4702.24193687266,
+    "gain_area_km2": 0.0,
+    "loss_area_km2": 106.83857737712033,
+    "stable_area_km2": 4702.24193687266,
+    "gain_cells": 0,
+    "loss_cells": 6,
+    "stable_cells": 265,
+    "net_change_km2": -106.8385773771206,
+    "pct_change": -2.2216009289207648,
+    "mean_suitability_change": -10.154981549815503
+  },
+  "runtime_s": 5.58
+}

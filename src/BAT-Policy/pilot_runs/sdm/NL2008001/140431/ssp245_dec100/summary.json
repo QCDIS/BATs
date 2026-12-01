@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:32:11+00:00"
+  },
+  "parameters": {
+    "taxonid": 140431,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp245",
+    "decade": "dec100",
+    "aoi": "NL2008001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      2.76328554,
+      54.37888559,
+      4.26007141,
+      55.64509033
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Mya truncata",
+    "family": "Myidae",
+    "class": "Bivalvia",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140431/model=mpaeu/predictions/taxonid=140431_model=mpaeu_method=ensemble_scen=ssp245_dec100_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140431/model=mpaeu/predictions/taxonid=140431_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140431/model=mpaeu/predictions/taxonid=140431_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140431/model=mpaeu/metrics/taxonid=140431_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 31,
+    "height": 26,
+    "bounds": [
+      2.7500000932611215,
+      54.34999907828264,
+      4.300000145826473,
+      55.64999905623605
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.59",
+    "value": 59.0
+  },
+  "statistics": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 91.98523985239852,
+    "median": 92.0,
+    "sd": 1.462875093867144,
+    "min": 86.0,
+    "max": 94.0,
+    "area_weighted_mean": 91.98401256655369,
+    "suitable_cells": 271,
+    "suitable_area_km2": 4809.08051424978,
+    "suitable_fraction": 1.0
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 91.76383763837639,
+    "median": 92.0,
+    "sd": 1.121552707403322,
+    "min": 87.0,
+    "max": 94.0,
+    "area_weighted_mean": 91.7633986464195,
+    "suitable_cells": 271,
+    "suitable_area_km2": 4809.08051424978,
+    "suitable_fraction": 1.0
+  },
+  "change": {
+    "common_valid_cells": 271,
+    "common_valid_area_km2": 4809.08051424978,
+    "current_suitable_area_km2": 4809.08051424978,
+    "future_suitable_area_km2": 4809.08051424978,
+    "gain_area_km2": 0.0,
+    "loss_area_km2": 0.0,
+    "stable_area_km2": 4809.08051424978,
+    "gain_cells": 0,
+    "loss_cells": 0,
+    "stable_cells": 271,
+    "net_change_km2": 0.0,
+    "pct_change": 0.0,
+    "mean_suitability_change": 0.22140221402213456
+  },
+  "runtime_s": 6.0
+}

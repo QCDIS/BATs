@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:20:22+00:00"
+  },
+  "parameters": {
+    "taxonid": 127187,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp245",
+    "decade": "dec50",
+    "aoi": "NL2008001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      2.76328554,
+      54.37888559,
+      4.26007141,
+      55.64509033
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Salmo trutta",
+    "family": "Salmonidae",
+    "class": "Teleostei",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=127187/model=mpaeu/predictions/taxonid=127187_model=mpaeu_method=ensemble_scen=ssp245_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=127187/model=mpaeu/predictions/taxonid=127187_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=127187/model=mpaeu/predictions/taxonid=127187_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=127187/model=mpaeu/metrics/taxonid=127187_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 31,
+    "height": 26,
+    "bounds": [
+      2.7500000932611215,
+      54.34999907828264,
+      4.300000145826473,
+      55.64999905623605
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.53",
+    "value": 53.0
+  },
+  "statistics": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 49.11808118081181,
+    "median": 50.0,
+    "sd": 3.909597143398278,
+    "min": 35.0,
+    "max": 55.0,
+    "area_weighted_mean": 49.11124048693912,
+    "suitable_cells": 32,
+    "suitable_area_km2": 568.6890817368801,
+    "suitable_fraction": 0.11825318375348431
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 50.84870848708487,
+    "median": 51.0,
+    "sd": 2.5490009966792644,
+    "min": 42.0,
+    "max": 57.0,
+    "area_weighted_mean": 50.84800521981459,
+    "suitable_cells": 53,
+    "suitable_area_km2": 941.7624318625714,
+    "suitable_fraction": 0.19583004049777006
+  },
+  "change": {
+    "common_valid_cells": 271,
+    "common_valid_area_km2": 4809.08051424978,
+    "current_suitable_area_km2": 941.7624318625714,
+    "future_suitable_area_km2": 568.6890817368801,
+    "gain_area_km2": 17.6226186817478,
+    "loss_area_km2": 390.6959688074391,
+    "stable_area_km2": 551.0664630551322,
+    "gain_cells": 1,
+    "loss_cells": 22,
+    "stable_cells": 31,
+    "net_change_km2": -373.07335012569126,
+    "pct_change": -39.614380177370755,
+    "mean_suitability_change": -1.730627306273064
+  },
+  "runtime_s": 5.93
+}

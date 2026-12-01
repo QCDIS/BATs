@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:30:38+00:00"
+  },
+  "parameters": {
+    "taxonid": 125373,
+    "model": "rf",
+    "method_token": "rf_classification_ds",
+    "scenario": "ssp245",
+    "decade": "dec50",
+    "aoi": "ESZZ16001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.17460529,
+      42.23399954,
+      3.5998257,
+      42.62154092
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Isidella elongata",
+    "family": "Keratoisididae",
+    "class": "Octocorallia",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=125373/model=mpaeu/predictions/taxonid=125373_model=mpaeu_method=rf_classification_ds_scen=ssp245_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=125373/model=mpaeu/predictions/taxonid=125373_model=mpaeu_method=rf_classification_ds_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=125373/model=mpaeu/predictions/taxonid=125373_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=125373/model=mpaeu/metrics/taxonid=125373_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 9,
+    "height": 9,
+    "bounds": [
+      3.1500001068263543,
+      42.199999284333536,
+      3.600000122087263,
+      42.64999927670202
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.75",
+    "value": 75.0
+  },
+  "statistics": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 53.325,
+    "median": 53.5,
+    "sd": 14.717994938170076,
+    "min": 27.0,
+    "max": 76.0,
+    "area_weighted_mean": 53.32286399122404,
+    "suitable_cells": 3,
+    "suitable_area_km2": 68.52679088075502,
+    "suitable_fraction": 0.07493427832395201
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 70.3,
+    "median": 64.5,
+    "sd": 19.546355158954828,
+    "min": 41.0,
+    "max": 97.0,
+    "area_weighted_mean": 70.30396130495039,
+    "suitable_cells": 18,
+    "suitable_area_km2": 411.6274199092012,
+    "suitable_fraction": 0.450115980229111
+  },
+  "change": {
+    "common_valid_cells": 40,
+    "common_valid_area_km2": 914.4919042858266,
+    "current_suitable_area_km2": 411.6274199092012,
+    "future_suitable_area_km2": 68.52679088075502,
+    "gain_area_km2": 0.0,
+    "loss_area_km2": 343.1006290284462,
+    "stable_area_km2": 68.52679088075502,
+    "gain_cells": 0,
+    "loss_cells": 15,
+    "stable_cells": 3,
+    "net_change_km2": -343.1006290284462,
+    "pct_change": -83.3522288442614,
+    "mean_suitability_change": -16.974999999999994
+  },
+  "runtime_s": 4.72
+}

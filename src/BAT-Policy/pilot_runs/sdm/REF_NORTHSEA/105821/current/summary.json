@@ -1,0 +1,80 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:17:08+00:00"
+  },
+  "parameters": {
+    "taxonid": 105821,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "current",
+    "decade": null,
+    "aoi": "-4.0000,51.0000,9.0000,61.0000",
+    "aoi_kind": "bbox",
+    "aoi_bounds": [
+      -4.0,
+      51.0,
+      9.0,
+      61.0
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Mustelus asterias",
+    "family": "Triakidae",
+    "class": "Elasmobranchii",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105821/model=mpaeu/predictions/taxonid=105821_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105821/model=mpaeu/predictions/taxonid=105821_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105821/model=mpaeu/metrics/taxonid=105821_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 260,
+    "height": 200,
+    "bounds": [
+      -4.000000135652527,
+      50.99999913509503,
+      9.000000305218165,
+      60.999998965505824
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.605",
+    "value": 60.0
+  },
+  "statistics": {
+    "n_cells": 33292,
+    "valid_area_km2": 567466.4872013128,
+    "mean": 62.54003964916497,
+    "median": 70.0,
+    "sd": 19.534220618587465,
+    "min": 1.0,
+    "max": 92.0,
+    "area_weighted_mean": 63.031611737273906,
+    "suitable_cells": 23111,
+    "suitable_area_km2": 398975.2180871767,
+    "suitable_fraction": 0.7030815512205523
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "runtime_s": 4.6
+}

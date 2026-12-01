@@ -1,0 +1,1528 @@
+#!/usr/bin/env python3
+"""BAT-Policy: turn the outputs of the marine BATs into indicators, maps and reporting tables for policy makers.
+
+This is the "policy aggregator" of PLAN-BATs_for_policy.md (Phase 1, step 3). It does not change or re-run any BAT:
+it reads what the BATs already wrote and joins it on WoRMS AphiaID (species) and EUNIS codes (habitats).
+
+Inputs (all optional except the AOI library and the protected lists):
+
+* ``aoi/aois.csv`` + GeoJSON files (from ``fetch_aois.py``): the areas to report on, each with a reference region.
+* BAT-eu_protected_marine_lists: ``eu_protected_marine_species.csv``, ``eu_protected_marine_habitats.csv``.
+* BAT-SDM_MPAEU: ``mpaeu_sdm_species.csv`` (fit points, models) and batch runs laid out as
+  ``<sdm_runs>/<aoi_id>/<taxonid>/<scenario>[_<decade>]/summary.json`` (+ ``binary_cog.tif``, ``change_cog.tif``),
+  as written by ``run_sdm_batch.py``.
+* BAT-marine_habitat_diversity: ``<habitat_runs>/<aoi_id>/summary.json`` (+ ``class_eunis_cog.tif``).
+* BAT-eDNA_PEMA ``edna_biodiversity.py`` output folders (``--edna``), each tagged with an AOI.
+* BAT-temporal_trends output folders (``--trends``), each tagged with an AOI.
+
+Outputs in ``--output-dir`` (one folder per AOI plus network-level files): see README.md.
+
+Every parameter is a CLI flag or a ``POL_*`` environment variable (CLI > env > default), so the tool runs as an
+Argo/NaaVRE step. Exit codes: 0 ok, 1 other error, 2 invalid input, 3 required input not found.
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import csv
+import html
+import io
+import json
+import logging
+import math
+import os
+import sys
+from datetime import datetime, timezone
+
+import numpy as np
+
+VERSION = "1.0.0"
+LOG = logging.getLogger("policy_aggregator")
+
+SSPS = ["ssp126", "ssp245", "ssp370", "ssp460", "ssp585"]
+SSP_LABEL = {"ssp126": "SSP1-2.6", "ssp245": "SSP2-4.5", "ssp370": "SSP3-7.0", "ssp460": "SSP4-6.0",
+             "ssp585": "SSP5-8.5"}
+DECADES = {"dec50": "2030-2050", "dec100": "2080-2100"}
+# Column of eu_protected_marine_species.csv for each instrument, and how to read it.
+INSTRUMENTS = [
+    ("HD", "hd_annex", "text", "Habitats Directive Annex II/IV/V"),
+    ("BD", "bd_annex_i", "bool", "Birds Directive Annex I"),
+    ("OSPAR", "ospar", "bool", "OSPAR List"),
+    ("Barcelona", "barcelona_annex", "text", "Barcelona SPA/BD Protocol Annex II/III"),
+    ("HELCOM", "helcom_category", "text", "HELCOM Red List CR/EN/VU"),
+    ("EU2019/1241", "other_lists", "text", "Reg. (EU) 2019/1241 Annex I"),
+]
+LOSS_THRESHOLDS = (30.0, 50.0)
+
+# MSFD broad habitat types (Commission Decision (EU) 2017/848, Annex, Table 2) from the EUNIS 2019 zone letter and
+# substrate digit (M<zone><substrate>...). Rock (1) and biogenic (2) are one BHT; deep zones only split rock/sediment.
+EUNIS_ZONE = {"A": "Littoral", "B": "Infralittoral", "C": "Circalittoral", "D": "Offshore circalittoral",
+              "E": "Upper bathyal", "F": "Lower bathyal", "G": "Abyssal"}
+EUNIS_SUBSTRATE = {"1": "rock and biogenic reef", "2": "rock and biogenic reef", "3": "coarse sediment",
+                   "4": "mixed sediment", "5": "sand", "6": "mud"}
+
+CAVEATS = {
+    "sdm": "Suitable habitat is where the environment fits the species according to a model (MPA Europe). It does "
+           "not show where the species lives today or how many there are.",
+    "scenario": "Future values are for five climate scenarios (SSP1-2.6 to SSP5-8.5). They are not predictions. Use "
+                "the range across scenarios; the scenarios do not always rank from mild to severe for a species.",
+    "eusm": "Habitat maps come from a European broad-scale model (EMODnet EUSeaMap 2025, 1:200k). Local survey maps "
+            "take precedence.",
+    "heterogeneity": "Habitat diversity describes the variety of seafloor types, not the number of species. Compare "
+                     "areas only when they were computed with the same settings.",
+    "edna": "eDNA shows that DNA of a taxon was in a water sample. It does not give abundance, and not finding a "
+            "taxon does not prove it is absent.",
+    "trends": "Trends come from opportunistic occurrence records (OBIS/GBIF). Changes in sampling effort can look "
+              "like changes in biodiversity.",
+    "legal": "Protected status is taken from the official lists as transcribed in BAT-eu_protected_marine_lists. "
+             "Populations and subspecies are credited to the species: read the list notes before any legal use.",
+    "role": "All numbers are supporting information for assessments and plans. They are not an official assessment.",
+}
+LICENCE_LINES = [
+    "Species distribution models: MPA Europe (OBIS, IOC-UNESCO), Principe et al. 2025, "
+    "doi:10.5281/zenodo.23018410, CC BY-NC 4.0 (some species CC BY 4.0).",
+    "Bathymetry and seabed habitats: EMODnet Bathymetry DTM and EMODnet Seabed Habitats EUSeaMap 2025, CC BY 4.0.",
+    "Seafloor environment: Bio-ORACLE v3, Assis et al. 2024, CC BY 4.0.",
+    "Natura 2000 boundaries: EEA Natura 2000 data via EMODnet Human Activities.",
+    "Protected lists: Habitats and Birds Directives (EUR-Lex), OSPAR, Barcelona Convention, HELCOM; taxonomy WoRMS.",
+]
+
+
+class InputError(Exception):
+    """Invalid parameter or input content (exit 2)."""
+
+
+class NotFound(Exception):
+    """Required input missing (exit 3)."""
+
+
+# --------------------------------------------------------------------------------------------- small helpers
+def env(name: str, default):
+    return os.environ.get(name, default)
+
+
+def truthy(v) -> bool:
+    return str(v).strip().lower() in {"1", "true", "yes", "on"}
+
+
+def fnum(v):
+    """float or None for '', None, NaN."""
+    if v is None or v == "":
+        return None
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return None if math.isnan(f) else f
+
+
+def read_csv(path: str) -> list[dict]:
+    if not os.path.exists(path):
+        raise NotFound(f"file not found: {path}")
+    with open(path, newline="", encoding="utf-8-sig") as fh:
+        return list(csv.DictReader(fh))
+
+
+def write_csv(path: str, rows: list[dict], fields: list[str] | None = None) -> None:
+    fields = fields or (list(rows[0].keys()) if rows else [])
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
+        w.writeheader()
+        for r in rows:
+            w.writerow({k: fmt(r.get(k)) for k in fields})
+
+
+def fmt(v):
+    if isinstance(v, float):
+        if math.isnan(v):
+            return ""
+        return f"{v:.4g}" if abs(v) < 1e-3 and v != 0 else round(v, 3)
+    if isinstance(v, (list, tuple)):
+        return ";".join(str(x) for x in v)
+    return "" if v is None else v
+
+
+def load_json(path: str):
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def jsonable(o):
+    if isinstance(o, dict):
+        return {k: jsonable(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [jsonable(v) for v in o]
+    if isinstance(o, (np.integer,)):
+        return int(o)
+    if isinstance(o, (np.floating, float)):
+        f = float(o)
+        return None if math.isnan(f) or math.isinf(f) else round(f, 6)
+    return o
+
+
+def instruments_of(row: dict) -> list[str]:
+    out = []
+    for key, col, kind, _ in INSTRUMENTS:
+        v = row.get(col, "")
+        if (kind == "bool" and truthy(v)) or (kind == "text" and str(v).strip()):
+            out.append(f"{key} {v}".strip() if kind == "text" and key in ("HD", "Barcelona", "HELCOM") else key)
+    return out
+
+
+# --------------------------------------------------------------------------------------------- confidence labels
+def sdm_confidence(model: str, fit_points, signs: list[int], cur_area: float) -> tuple[str, str]:
+    """High / medium / low label for a species' SDM result in one AOI (plan section 6.5).
+
+    high:   ensemble model, >= 100 fitting records, and all SSPs agree on the sign of change in both periods;
+    low:    < 30 fitting records, or the species has no suitable habitat in the AOI today (change is undefined);
+    medium: everything else (single algorithm, 30-99 records, or SSPs disagree on the sign).
+    """
+    fp = fnum(fit_points)
+    reasons = []
+    if fp is not None and fp < 30:
+        return "low", f"only {int(fp)} fitting records"
+    if not cur_area:
+        return "low", "no suitable habitat in the area today"
+    agree = len({s for s in signs if s != 0}) <= 1
+    if model != "ensemble":
+        reasons.append(f"single algorithm ({model})")
+    if fp is None or fp < 100:
+        reasons.append("fewer than 100 fitting records" if fp is not None else "fitting records unknown")
+    if not agree:
+        reasons.append("scenarios disagree on the direction of change")
+    if not reasons:
+        return "high", "ensemble, >= 100 records, scenarios agree"
+    return "medium", "; ".join(reasons)
+
+
+def edna_confidence(rank: str, n_classifiers_agree: int | None = None) -> str:
+    r = (rank or "").lower()
+    if r == "species" and (n_classifiers_agree is None or n_classifiers_agree >= 2):
+        return "high" if n_classifiers_agree else "medium"
+    if r in ("species", "genus"):
+        return "medium"
+    return "low"
+
+
+# --------------------------------------------------------------------------------------------- EUNIS / MSFD
+def eunis_code(label: str) -> str:
+    """'MB32: Atlantic infralittoral coarse sediment' -> 'MB32'."""
+    return (label or "").split(":", 1)[0].strip()
+
+
+def msfd_bht(code: str) -> str:
+    """EUNIS 2019 marine code -> MSFD broad habitat type name (empty when it cannot be derived)."""
+    if len(code) < 3 or code[0] != "M" or code[1] not in EUNIS_ZONE or not code[2].isdigit():
+        return ""
+    zone, sub = EUNIS_ZONE[code[1]], code[2]
+    if code[1] in "EFG":
+        return f"{zone} {'rock and biogenic reef' if sub in '12' else 'sediment'}"
+    if sub not in EUNIS_SUBSTRATE:
+        return ""
+    return f"{zone} {EUNIS_SUBSTRATE[sub]}"
+
+
+# HD Annex I types defined by coastal landform (estuary, mudflat, lagoon, inlet/bay) or by caves: the EUNIS
+# crosswalk lists the seabed types they can contain, but a EUNIS class alone cannot show that the type is present.
+HD_NOT_INFERABLE = {"1130": "estuary (coastal landform)", "1140": "intertidal flats (coastal landform)",
+                    "1150": "coastal lagoon (coastal landform)", "1160": "inlet or bay (coastal landform)",
+                    "8330": "sea caves (not resolved by broad-scale maps)"}
+
+
+def habitat_match(code: str, h: dict) -> str:
+    """How a protected habitat type relates to a EUNIS class present in the area.
+
+    'candidate'          the class is a seabed type of the listed habitat (HD 1110/1120/1170/1180; a Barcelona
+                         reference-list entry at EUNIS level 3, e.g. MB2.5 <-> MB25): the habitat type may be present
+                         and should be confirmed on site;
+    'possible sub-type'  a Barcelona entry below level 3 (MB2.54...): only its parent class is mapped;
+    'not inferable'      HD types defined by coastal landform or caves (HD_NOT_INFERABLE);
+    ''                   no relation.
+    The list gives top-level EUNIS codes (descendants implied), so a class matches when its code starts with a
+    listed code (MD451 matches a listed MD45)."""
+    codes = [x.strip() for x in (h.get("eunis_codes") or "").split(";") if x.strip()]
+    if not any(code.startswith(c) for c in codes):
+        return ""
+    if h.get("framework") == "HD Annex I" and h.get("code_original") in HD_NOT_INFERABLE:
+        return "not inferable"
+    if h.get("framework") == "Barcelona":
+        own = (h.get("code_original") or "").replace(".", "")
+        return "candidate" if own in codes else "possible sub-type"
+    return "candidate"
+
+
+def protected_habitats_for(code: str, habitats: list[dict], kinds=("candidate",)) -> list[dict]:
+    """Protected habitat types related to this EUNIS class with one of the given match kinds."""
+    return [h for h in habitats if habitat_match(code, h) in kinds]
+
+
+# --------------------------------------------------------------------------------------------- raster helpers
+def _rio():
+    import rasterio  # noqa: WPS433 (lazy: tests of the pure functions need no GDAL)
+    return rasterio
+
+
+def read_band(path: str):
+    rio = _rio()
+    with rio.open(path) as ds:
+        return ds.read(1), ds.profile.copy(), ds.transform, ds.crs, ds.bounds
+
+
+def write_cog(path: str, arr: np.ndarray, profile: dict, nodata, dtype: str) -> None:
+    rio = _rio()
+    p = dict(profile)
+    p.update(driver="GTiff", dtype=dtype, count=1, nodata=nodata, compress="deflate", tiled=True,
+             blockxsize=256, blockysize=256)
+    for k in ("photometric",):
+        p.pop(k, None)
+    if arr.shape[0] < 256 or arr.shape[1] < 256:
+        p.update(tiled=False)
+        p.pop("blockxsize", None)
+        p.pop("blockysize", None)
+    with rio.open(path, "w", **p) as ds:
+        ds.write(arr.astype(dtype), 1)
+
+
+def aoi_rings(geojson_path: str) -> list[np.ndarray]:
+    """Exterior rings (lon, lat) of a GeoJSON Polygon/MultiPolygon/FeatureCollection, for map outlines."""
+    try:
+        g = load_json(geojson_path)
+    except (OSError, ValueError):
+        return []
+    geoms = []
+    if g.get("type") == "FeatureCollection":
+        geoms = [f.get("geometry") or {} for f in g.get("features", [])]
+    elif g.get("type") == "Feature":
+        geoms = [g.get("geometry") or {}]
+    else:
+        geoms = [g]
+    rings = []
+    for gm in geoms:
+        if gm.get("type") == "Polygon":
+            rings.append(np.asarray(gm["coordinates"][0], float))
+        elif gm.get("type") == "MultiPolygon":
+            rings += [np.asarray(p[0], float) for p in gm["coordinates"]]
+    return rings
+
+
+# --------------------------------------------------------------------------------------------- loading
+class Context:
+    """Everything the aggregator reads, loaded once."""
+
+    def __init__(self, a):
+        self.a = a
+        self.aois = {r["aoi_id"]: r for r in read_csv(os.path.join(a.aoi_dir, "aois.csv"))}
+        self.species = read_csv(a.species_csv)
+        self.habitats = read_csv(a.habitats_csv)
+        self.sdm_species = {}
+        if a.sdm_species_csv and os.path.exists(a.sdm_species_csv):
+            self.sdm_species = {r["taxonid"]: r for r in read_csv(a.sdm_species_csv)}
+        # protected rows keyed by the taxonid used on S3 (mpaeu_taxonid) and by AphiaID
+        self.by_tid = {}
+        self.by_aphia = {}
+        for r in self.species:
+            self.by_aphia[r["aphiaid"]] = r
+            self.by_tid[(r.get("mpaeu_taxonid") or r["aphiaid"]).strip()] = r
+        self.by_name = {r["scientific_name"].strip().lower(): r for r in self.species}
+        for r in self.species:  # names as listed and GBIF/OBIS names also identify a protected taxon
+            for n in (r.get("name_as_listed") or "").split("|"):
+                n = " ".join(n.strip().split()[:2]).lower()
+                if n and n not in self.by_name:
+                    self.by_name[n] = r
+            for col in ("obis_scientific_name",):
+                n = (r.get(col) or "").strip().lower()
+                if n and n not in self.by_name:
+                    self.by_name[n] = r
+
+    def aoi_file(self, aid: str) -> str:
+        return os.path.join(self.a.aoi_dir, self.aois[aid].get("file") or f"{aid}.geojson")
+
+
+def load_sdm_runs(root: str, aid: str) -> dict:
+    """{taxonid: {tag: summary_json_dict (+ '_dir')}} for one AOI."""
+    out = {}
+    base = os.path.join(root, aid)
+    if not os.path.isdir(base):
+        return out
+    for tid in sorted(os.listdir(base)):
+        tdir = os.path.join(base, tid)
+        if not os.path.isdir(tdir):
+            continue
+        for tag in os.listdir(tdir):
+            p = os.path.join(tdir, tag, "summary.json")
+            if os.path.exists(p):
+                try:
+                    d = load_json(p)
+                except ValueError:
+                    LOG.warning("unreadable %s", p)
+                    continue
+                d["_dir"] = os.path.dirname(p)
+                out.setdefault(tid, {})[tag] = d
+    return out
+
+
+# --------------------------------------------------------------------------------------------- species (SDM)
+def species_table(ctx: Context, aid: str, runs: dict, ref_runs: dict) -> list[dict]:
+    rows = []
+    for tid, tags in sorted(runs.items(), key=lambda kv: kv[0]):
+        cur = tags.get("current")
+        if not cur:
+            continue
+        prot = ctx.by_tid.get(tid, {})
+        meta = ctx.sdm_species.get(tid, {})
+        st = cur.get("statistics", {})
+        # n_cells = 0: the species' published mask (modelled range) excludes the whole area -> no value, not 0 km2
+        in_extent = (st.get("n_cells") or 0) > 0
+        area = (fnum(st.get("suitable_area_km2")) or 0.0) if in_extent else 0.0
+        ref = (ref_runs.get(tid) or {}).get("current")
+        ref_area = fnum((ref or {}).get("statistics", {}).get("suitable_area_km2")) if ref else None
+        row = {
+            "aphiaid": prot.get("aphiaid", tid), "mpaeu_taxonid": tid,
+            "scientific_name": prot.get("scientific_name") or cur.get("species", {}).get("scientific_name", ""),
+            "common_name_en": prot.get("common_name_en", ""), "group": prot.get("group", ""),
+            "instruments": instruments_of(prot),
+            "hd_annex": prot.get("hd_annex", ""), "bd_annex_i": prot.get("bd_annex_i", ""),
+            "ospar": prot.get("ospar", ""), "barcelona_annex": prot.get("barcelona_annex", ""),
+            "helcom_category": prot.get("helcom_category", ""),
+            "model": cur.get("parameters", {}).get("model", ""),
+            "threshold": cur.get("threshold", {}).get("value"),
+            "fit_n_points": meta.get("fit_n_points", ""),
+            "licence": cur.get("species", {}).get("licence", prot.get("mpaeu_license", "")),
+            "valid_area_km2": fnum(st.get("valid_area_km2")),
+            "mean_suitability": fnum(st.get("mean")),
+            "in_model_extent": in_extent,
+            "suitable_area_km2": area if in_extent else None,
+            "suitable_fraction": fnum(st.get("suitable_fraction")),
+            "present_now": area > 0,
+            "ref_suitable_area_km2": ref_area,
+            "share_of_region_pct": (100.0 * area / ref_area) if ref_area else None,
+        }
+        signs = []
+        for dec in DECADES:
+            vals = []
+            for ssp in SSPS:
+                d = tags.get(f"{ssp}_{dec}")
+                if not d:
+                    continue
+                ch = d.get("change") or {}
+                pct = fnum(ch.get("pct_change"))
+                row[f"pct_change_{ssp}_{dec}"] = pct
+                row[f"future_area_km2_{ssp}_{dec}"] = fnum(ch.get("future_suitable_area_km2"))
+                row[f"stable_area_km2_{ssp}_{dec}"] = fnum(ch.get("stable_area_km2"))
+                if pct is not None:
+                    vals.append(pct)
+                    signs.append(int(np.sign(round(pct, 1))))
+            if vals:
+                row[f"pct_change_min_{dec}"] = min(vals)
+                row[f"pct_change_max_{dec}"] = max(vals)
+                row[f"n_scenarios_{dec}"] = len(vals)
+        conf, why = sdm_confidence(row["model"], row["fit_n_points"], signs, area)
+        row["confidence"], row["confidence_reason"] = conf, why
+        row["future_prospects"] = future_prospects(row)
+        rows.append(row)
+    return rows
+
+
+def future_prospects(row: dict) -> str:
+    """Plain-language reading of the projected change (supporting the Art. 17 'future prospects' parameter)."""
+    if not row.get("present_now"):
+        gain = [row.get(f"future_area_km2_{s}_dec50") or 0 for s in SSPS]
+        return "not suitable now; suitable under some scenarios by 2050" if any(g > 0 for g in gain) \
+            else "not suitable now"
+    lo, hi = row.get("pct_change_min_dec50"), row.get("pct_change_max_dec50")
+    lo2, hi2 = row.get("pct_change_min_dec100"), row.get("pct_change_max_dec100")
+    if lo is None and lo2 is None:
+        return "current only (no scenario runs)"
+    worst = min(x for x in (lo, lo2) if x is not None)
+    best = max(x for x in (hi, hi2) if x is not None)
+    if worst <= -50:
+        return "poor: loses more than half of suitable habitat under at least one scenario"
+    if worst <= -30:
+        return "inadequate: loses 30-50 % of suitable habitat under at least one scenario"
+    if worst < -5 and best > 5:
+        return "uncertain: scenarios disagree (loss and gain)"
+    if best >= -5 and worst >= -5:
+        return "good: stable or increasing under all scenarios"
+    return "slight decline (< 30 %) under some scenarios"
+
+
+# --------------------------------------------------------------------------------------------- SDM rasters
+def stack_sdm_rasters(runs: dict, outdir: str, scen_tags: list[str]) -> dict:
+    """Protected-species richness (sum of binary maps) now and per scenario, and refugia (count of species whose
+    habitat stays suitable) per scenario. Returns {name: (array, profile, transform, crs)} and writes COGs."""
+    out = {}
+    tags = ["current"] + scen_tags
+    for tag in tags:
+        acc = None
+        prof = None
+        n = 0
+        for tid, t in runs.items():
+            d = t.get(tag)
+            if not d:
+                continue
+            p = os.path.join(d["_dir"], "binary_cog.tif")
+            if not os.path.exists(p):
+                continue
+            arr, profile, tr, crs, _ = read_band(p)
+            if acc is None:
+                acc = np.zeros(arr.shape, np.int32)
+                valid = np.zeros(arr.shape, bool)
+                prof, trans, crs0 = profile, tr, crs
+            if arr.shape != acc.shape:
+                LOG.warning("grid mismatch for %s %s; skipped", tid, tag)
+                continue
+            acc += (arr == 1)
+            valid |= arr != 255
+            n += 1
+        if acc is None:
+            continue
+        acc = np.where(valid, acc, -1)
+        name = "richness_" + tag
+        write_cog(os.path.join(outdir, f"{name}_cog.tif"), acc, prof, -1, "int16")
+        out[name] = (acc, prof, trans, crs0, n)
+        if tag != "current":
+            ref = None
+            for tid, t in runs.items():
+                d = t.get(tag)
+                if not d:
+                    continue
+                p = os.path.join(d["_dir"], "change_cog.tif")
+                if not os.path.exists(p):
+                    continue
+                arr, _, _, _, _ = read_band(p)
+                if ref is None:
+                    ref = np.zeros(arr.shape, np.int32)
+                if arr.shape == ref.shape:
+                    ref += (arr == 2)
+            if ref is not None:
+                ref = np.where(valid, ref, -1)
+                write_cog(os.path.join(outdir, f"refugia_{tag}_cog.tif"), ref, prof, -1, "int16")
+                out["refugia_" + tag] = (ref, prof, trans, crs0, n)
+    return out
+
+
+# --------------------------------------------------------------------------------------------- habitats
+def habitat_tables(ctx: Context, hsum: dict) -> tuple[list[dict], list[dict], list[dict]]:
+    """EUNIS class table with protected habitat types, MSFD broad habitat types, and protected-type areas."""
+    eun = (hsum.get("diversity") or {}).get("eunis") or {}
+    classes = []
+    prot_area = {}
+    bht_area = {}
+    for c in eun.get("classes", []):
+        code = eunis_code(c["label"])
+        rel = [(h, habitat_match(code, h)) for h in ctx.habitats]
+        rel = [(h, m) for h, m in rel if m]
+        hs = [h for h, m in rel if m == "candidate"]
+        bht = msfd_bht(code)
+        classes.append({
+            "eunis_code": code, "label": c["label"], "area_km2": c["area_km2"], "proportion": c["proportion"],
+            "msfd_broad_habitat_type": bht,
+            "protected_habitat_ids": [h["habitat_id"] for h in hs],
+            "protected_frameworks": sorted({h["framework"] for h in hs}),
+            "hd_annex_i": [h["code_original"] for h in hs if h["framework"] == "HD Annex I"],
+            "possible_subtypes": sum(1 for _, m in rel if m == "possible sub-type"),
+            "not_inferable_hd": [h["code_original"] for h, m in rel if m == "not inferable"],
+        })
+        for h, m in rel:
+            e = prot_area.setdefault(h["habitat_id"], {"habitat_id": h["habitat_id"], "name": h["name"],
+                                                       "framework": h["framework"], "code_original": h["code_original"],
+                                                       "priority": h.get("priority", ""), "match": m,
+                                                       "area_km2": 0.0, "eunis_classes": []})
+            e["area_km2"] += c["area_km2"]
+            e["eunis_classes"].append(code)
+        if bht:
+            bht_area[bht] = bht_area.get(bht, 0.0) + c["area_km2"]
+    sea = (hsum.get("area") or {}).get("sea_area_km2") or 0
+    prot = sorted(prot_area.values(), key=lambda r: (-r["area_km2"], r["habitat_id"]))
+    for r in prot:
+        r["pct_of_aoi"] = 100.0 * r["area_km2"] / sea if sea else None
+    bht = [{"msfd_broad_habitat_type": k, "area_km2": v, "pct_of_aoi": 100.0 * v / sea if sea else None}
+           for k, v in sorted(bht_area.items(), key=lambda kv: -kv[1])]
+    return classes, prot, bht
+
+
+def heterogeneity(hsum: dict) -> dict:
+    dv = hsum.get("diversity") or {}
+    out = {}
+    for scheme in ("combined", "eunis", "substrate", "landform", "biozone", "depth_zone", "kmeans"):
+        s = dv.get(scheme)
+        if s:
+            out[scheme] = {k: s.get(k) for k in ("richness", "shannon", "simpson", "effective_number", "evenness",
+                                                 "classified_fraction")}
+    return out
+
+
+def habitat_params_key(hsum: dict) -> tuple:
+    p = hsum.get("parameters") or {}
+    return (p.get("crs"), p.get("resolution_m"), p.get("window"), tuple(p.get("bpi_fine_m") or []),
+            tuple(p.get("bpi_broad_m") or []), tuple(p.get("depth_breaks_m") or []))
+
+
+# --------------------------------------------------------------------------------------------- eDNA (use case C)
+def read_table(path: str) -> list[dict]:
+    """CSV or TSV (by extension) as a list of dicts."""
+    if not os.path.exists(path):
+        raise NotFound(f"file not found: {path}")
+    with open(path, newline="", encoding="utf-8-sig") as fh:
+        return list(csv.DictReader(fh, delimiter="\t" if path.endswith((".tsv", ".txt")) else ","))
+
+
+def point_in_rings(x: float, y: float, rings: list) -> bool:
+    """Even-odd ray casting over the exterior rings (holes ignored: fine for site membership of sample points)."""
+    for r in rings:
+        inside = False
+        xs, ys = r[:, 0], r[:, 1]
+        j = len(r) - 1
+        for i in range(len(r)):
+            if (ys[i] > y) != (ys[j] > y):
+                xc = (xs[j] - xs[i]) * (y - ys[i]) / (ys[j] - ys[i]) + xs[i]
+                if x < xc:
+                    inside = not inside
+            j = i
+        if inside:
+            return True
+    return False
+
+
+def sdm_value_at(sdm_root: str, aoi_ids: list, tid: str, lon: float, lat: float):
+    """Binary SDM value (1 suitable / 0 not) at a point, from the current run of the first AOI whose grid covers it.
+    None when no run covers the point or the cell is outside the published mask."""
+    for aid in aoi_ids:
+        if not aid:
+            continue
+        p = os.path.join(sdm_root, aid, tid, "current", "binary_cog.tif")
+        if not os.path.exists(p):
+            continue
+        with _rio().open(p) as ds:
+            b = ds.bounds
+            if not (b.left <= lon <= b.right and b.bottom <= lat <= b.top):
+                continue
+            r, c = ds.index(lon, lat)
+            r, c = min(max(r, 0), ds.height - 1), min(max(c, 0), ds.width - 1)
+            v = int(ds.read(1, window=((r, r + 1), (c, c + 1)))[0, 0])
+            return None if v == 255 else v
+    return None
+
+
+def load_edna(ctx: Context, specs: list, sdm_root: str) -> dict:
+    """{aoi_id: {'detections': [...], 'samples': [...], 'folders': [...]}} from edna_biodiversity.py outputs."""
+    out = {}
+    for aid, folder in specs:
+        e = edna_detections(ctx, folder, aid, sdm_root)
+        cur = out.setdefault(aid, {"detections": [], "samples": [], "folders": []})
+        cur["detections"] += e["detections"]
+        cur["samples"] += e["samples"]
+        cur["folders"].append(folder)
+    return out
+
+
+def edna_detections(ctx: Context, folder: str, aid: str, sdm_root: str) -> dict:
+    """Protected taxa detected in one edna_biodiversity.py result folder, checked against the area and the SDMs.
+
+    Reads detection/protected_species_detected.tsv (the eDNA BAT already matched detections to the EU protected
+    list), detection/species_detections.tsv (best-hit identity) and occurrence/sdm_presence_points.csv (one row per
+    detection x sample, with coordinates). For each protected taxon: how many of its samples lie inside the area
+    polygon, and how many sample points fall in modelled suitable habitat (SDM current binary map of the area,
+    else of its reference region)."""
+    det_p = os.path.join(folder, "detection", "protected_species_detected.tsv")
+    if not os.path.exists(det_p):
+        raise NotFound(f"no detection/protected_species_detected.tsv in eDNA folder {folder} "
+                       f"(run edna_biodiversity.py with --protected-list)")
+    prot_rows = read_table(det_p)
+    sp_p = os.path.join(folder, "detection", "species_detections.tsv")
+    quality = {}
+    if os.path.exists(sp_p):
+        for r in read_table(sp_p):
+            quality[str(r.get("aphia_id") or "").split(".")[0]] = r
+    pts_p = os.path.join(folder, "occurrence", "sdm_presence_points.csv")
+    points = read_table(pts_p) if os.path.exists(pts_p) else []
+    summ_p = os.path.join(folder, "summary.json")
+    summ = load_json(summ_p) if os.path.exists(summ_p) else {}
+    rings = aoi_rings(ctx.aoi_file(aid))
+    ref = ctx.aois[aid].get("reference_aoi") or ""
+    samples = []
+    for sid, s in (summ.get("samples") or {}).items():
+        md = s.get("metadata") or {}
+
+        def first(*keys):
+            # edna_biodiversity.py stores normalised metadata as _lat/_lon/_date/_site; accept raw names too
+            return next((md[k] for k in keys if md.get(k) not in (None, "")), None)
+        lat = fnum(first("_lat", "latitude", "decimalLatitude"))
+        lon = fnum(first("_lon", "longitude", "decimalLongitude"))
+        samples.append({"sample": sid, "latitude": lat, "longitude": lon,
+                        "date": first("_date", "date", "eventDate") or "", "site": first("_site", "site") or "",
+                        "reads": s.get("reads"),
+                        "inside_area": lat is not None and lon is not None and point_in_rings(lon, lat, rings)})
+    inside_samples = {s["sample"] for s in samples if s["inside_area"]}
+    out = []
+    for r in prot_rows:
+        aph = str(r.get("aphia_id") or "").split(".")[0]
+        prot = ctx.by_aphia.get(aph) or ctx.by_name.get((r.get("listed_scientific_name") or "").strip().lower())
+        if prot is None:
+            LOG.warning("eDNA protected detection %s is not in the protected list used here; skipped",
+                        r.get("detected_name"))
+            continue
+        tid = (prot.get("mpaeu_taxonid") or prot["aphiaid"]).strip()
+        smp = [x for x in (r.get("samples_detected") or "").split(",") if x]
+        checked = suitable = 0
+        for p in points:
+            if str(p.get("aphia_id") or "").split(".")[0] != aph:
+                continue
+            lon, lat = fnum(p.get("decimalLongitude")), fnum(p.get("decimalLatitude"))
+            if lon is None or lat is None:
+                continue
+            v = sdm_value_at(sdm_root, [aid, ref], tid, lon, lat)
+            if v is None:
+                continue
+            checked += 1
+            suitable += v
+        q = quality.get(aph, {})
+        ident = fnum(q.get("mean_best_hit_identity"))
+        if ident is not None:
+            conf = "high" if ident >= 99 else "medium" if ident >= 97 else "low"
+        else:
+            conf = edna_confidence(q.get("taxonRank", "species"))
+        if checked == 0:
+            model = "no SDM covers the samples"
+        elif suitable == checked:
+            model = f"yes ({suitable}/{checked} sample points)"
+        elif suitable == 0:
+            model = f"NO - review (0/{checked} sample points)"
+        else:
+            model = f"partly ({suitable}/{checked} sample points)"
+        out.append({"aphiaid": prot["aphiaid"], "scientific_name": prot["scientific_name"],
+                    "group": prot.get("group", ""), "instruments": instruments_of(prot),
+                    "detected_as": r.get("detected_name", ""), "rank": q.get("taxonRank", "species"),
+                    "samples": len(smp), "samples_inside_area": len([x for x in smp if x in inside_samples]),
+                    "reads": int(fnum(r.get("total_reads")) or 0), "mean_identity_pct": ident,
+                    "confidence": conf, "modelled_suitable_at_samples": model, "source": folder})
+        for s in samples:
+            if s["sample"] in smp:
+                s["protected_taxa"] = s.get("protected_taxa", 0) + 1
+    return {"detections": sorted(out, key=lambda e: e["scientific_name"]), "samples": samples}
+
+
+# --------------------------------------------------------------------------------------------- temporal trends
+def load_trends(ctx: Context, specs: list) -> dict:
+    """{aoi_id: {'summary': summary.json, 'protected': [species_trends rows of protected taxa], 'trends': [...]}}."""
+    out = {}
+    for aid, folder in specs:
+        sp = os.path.join(folder, "summary.json")
+        if not os.path.exists(sp):
+            raise NotFound(f"no summary.json in trends folder {folder}")
+        summ = load_json(sp)
+        prot = []
+        st = os.path.join(folder, "species_trends.csv")
+        if os.path.exists(st):
+            for r in read_csv(st):
+                aph = str(r.get("aphiaid") or "").split(".")[0]
+                p = ctx.by_aphia.get(aph) if aph else None
+                if p is None:
+                    p = ctx.by_name.get(" ".join((r.get("species") or "").split()[:2]).lower())
+                if p is None and not (r.get("protection") or "").strip():
+                    continue
+                prot.append({"group": r.get("group"),
+                             "scientific_name": p["scientific_name"] if p else r.get("species"),
+                             "aphiaid": p["aphiaid"] if p else aph,
+                             "instruments": instruments_of(p) if p else r.get("protection"),
+                             "n_records": r.get("n_records"), "n_bins_present": r.get("n_bins_present"),
+                             "rate_first_bin": fnum(r.get("rate_first_bin")),
+                             "rate_last_bin": fnum(r.get("rate_last_bin")),
+                             "sen_slope_per_decade": fnum(r.get("sen_slope_per_decade")), "mk_p": fnum(r.get("mk_p")),
+                             "status": r.get("status")})
+        tp = os.path.join(folder, "trends.csv")
+        out[aid] = {"summary": summ, "protected": prot, "trends": read_csv(tp) if os.path.exists(tp) else [],
+                    "folder": folder}
+    return out
+
+
+def trend_headline(summ: dict) -> list:
+    """(metric, plain text) pairs from summary.json 'trends_all_groups', species status counts and totals."""
+    out = []
+    for metric in ("n_species", "richness_rarefied", "shannon", "n_records"):
+        d = (summ.get("trends_all_groups") or {}).get(metric)
+        if not d:
+            continue
+        txt = str(d.get("trend", ""))
+        if d.get("sen_slope_per_year") is not None and d.get("trend") != "insufficient data":
+            txt += f", Sen slope {d['sen_slope_per_year']:+.3g} per year"
+        if d.get("mk_p") is not None:
+            txt += f", Mann-Kendall p = {d['mk_p']:.2g}"
+        if d.get("n_bins") is not None:
+            txt += f", {d['n_bins']} time bins"
+        out.append((metric, txt))
+    ss = summ.get("species_status_all") or {}
+    if ss:
+        out.append(("protected species status", ", ".join(f"{k}: {v}" for k, v in ss.items())))
+    tot = summ.get("totals") or {}
+    if tot:
+        out.append(("records used", f"{tot.get('records', '–')} records of {tot.get('species', '–')} species"))
+    return out
+
+
+# --------------------------------------------------------------------------------------------- maps
+def _plt():
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    return plt
+
+
+def map_png(arr, transform, title, rings, cmap="viridis", vmin=None, vmax=None, label="", categorical=None,
+            path=None, crs_is_geographic=True, extra_rings_proj=None):
+    plt = _plt()
+    from matplotlib.colors import ListedColormap
+    h, w = arr.shape
+    x0, y0 = transform.c, transform.f
+    x1, y1 = x0 + transform.a * w, y0 + transform.e * h
+    fig, ax = plt.subplots(figsize=(5.2, 4.4), dpi=110)
+    data = np.ma.masked_less(arr.astype(float), 0) if categorical is None else np.ma.masked_equal(arr, 0)
+    if categorical is not None:
+        cm = ListedColormap([c for _, c in categorical])
+        im = ax.imshow(data, extent=(x0, x1, y1, y0), cmap=cm, vmin=0.5, vmax=len(categorical) + 0.5,
+                       interpolation="nearest")
+        from matplotlib.patches import Patch
+        ax.legend(handles=[Patch(color=c, label=l) for l, c in categorical], loc="lower left", fontsize=6,
+                  framealpha=0.85)
+    else:
+        im = ax.imshow(data, extent=(x0, x1, y1, y0), cmap=cmap, vmin=vmin, vmax=vmax, interpolation="nearest")
+        cb = fig.colorbar(im, ax=ax, shrink=0.8)
+        cb.set_label(label, fontsize=8)
+    outline = rings if crs_is_geographic else (extra_rings_proj or [])
+    for r in outline:
+        ax.plot(r[:, 0], r[:, 1], color="#d62728", lw=1.1)
+    # show the whole area outline, also where the grid stops short of it (SDM cells keep only centres inside)
+    xs = [x0, x1] + [float(v) for r in outline for v in r[:, 0]]
+    ys = [y0, y1] + [float(v) for r in outline for v in r[:, 1]]
+    px, py = 0.03 * (max(xs) - min(xs)), 0.03 * (max(ys) - min(ys))
+    ax.set_xlim(min(xs) - px, max(xs) + px)
+    ax.set_ylim(min(ys) - py, max(ys) + py)
+    ax.set_title(title, fontsize=9)
+    ax.tick_params(labelsize=7)
+    if crs_is_geographic:
+        ax.set_xlabel("longitude", fontsize=7)
+        ax.set_ylabel("latitude", fontsize=7)
+        ax.set_aspect(1 / max(math.cos(math.radians((y0 + y1) / 2)), 0.2))
+    else:
+        ax.ticklabel_format(style="plain", useOffset=False)
+        ax.set_xticks(ax.get_xticks()[1:-1:2])
+        ax.set_xlabel("ETRS89-LAEA x (m)", fontsize=7)
+        ax.set_ylabel("ETRS89-LAEA y (m)", fontsize=7)
+        ax.set_aspect("equal")
+    fig.text(0.01, 0.005, "Red line: area boundary. Modelled data, see caveats.", fontsize=6, color="#555")
+    fig.tight_layout()
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png")
+    if path:
+        with open(path, "wb") as fh:
+            fh.write(buf.getvalue())
+    plt.close(fig)
+    return buf.getvalue()
+
+
+def project_rings(rings, crs):
+    try:
+        from rasterio.warp import transform as rtransform
+    except ImportError:
+        return []
+    out = []
+    for r in rings:
+        xs, ys = rtransform("EPSG:4326", crs, list(r[:, 0]), list(r[:, 1]))
+        out.append(np.column_stack([xs, ys]))
+    return out
+
+
+def habitat_map(ctx, hdir, classes, rings, path):
+    """EUNIS class map with protected habitat types highlighted (and the rest grey)."""
+    p = os.path.join(hdir, "class_eunis_cog.tif")
+    if not os.path.exists(p):
+        return None
+    arr, prof, tr, crs, _ = read_band(p)
+    eun = classes
+    # class code in the raster = row order + 1 in summary.json 'classes' (codes are stored there)
+    out = np.zeros(arr.shape, np.uint8)
+    lut = {}
+    for c in eun:
+        lut[c["code"]] = 2 if c["protected_habitat_ids"] else 1
+    for code, v in lut.items():
+        out[arr == code] = v
+    return map_png(out, tr, "EUNIS habitats: protected types highlighted", rings,
+                   categorical=[("other habitat", "#c7c7c7"), ("listed protected habitat type", "#2b8cbe")],
+                   path=path, crs_is_geographic=False, extra_rings_proj=project_rings(rings, crs))
+
+
+def png_tag(png: bytes | None, alt: str) -> str:
+    if not png:
+        return ""
+    return f'<img alt="{html.escape(alt)}" src="data:image/png;base64,{base64.b64encode(png).decode()}">'
+
+
+# --------------------------------------------------------------------------------------------- per-AOI report
+def report_aoi(ctx: Context, aid: str, edna: dict, trends: dict, key_scen: list[str]) -> dict:
+    a = ctx.a
+    meta = ctx.aois[aid]
+    outdir = os.path.join(a.output_dir, aid)
+    os.makedirs(outdir, exist_ok=True)
+    rings = aoi_rings(ctx.aoi_file(aid))
+    ref_id = meta.get("reference_aoi") or ""
+    ctx_id = meta.get("context_aoi") or ""
+    ind = {"aoi_id": aid, "name": meta.get("name", ""), "kind": meta.get("kind", ""), "role": meta.get("role", ""),
+           "reference_aoi": ref_id, "context_aoi": ctx_id,
+           "area_ha_official": fnum(meta.get("area_ha_official"))}
+    warnings = []
+    pngs = {}
+
+    # ---- species / SDM
+    runs = load_sdm_runs(a.sdm_runs, aid) if a.sdm_runs else {}
+    ref_runs = load_sdm_runs(a.sdm_runs, ref_id) if a.sdm_runs and ref_id else {}
+    sp = species_table(ctx, aid, runs, ref_runs)
+    if sp:
+        fields = (["aphiaid", "mpaeu_taxonid", "scientific_name", "common_name_en", "group", "instruments",
+                   "hd_annex", "bd_annex_i", "ospar", "barcelona_annex", "helcom_category", "model", "fit_n_points",
+                   "threshold", "licence", "in_model_extent", "valid_area_km2", "mean_suitability",
+                   "suitable_area_km2",
+                   "suitable_fraction", "present_now", "ref_suitable_area_km2", "share_of_region_pct"]
+                  + [f"pct_change_{s}_{d}" for d in DECADES for s in SSPS]
+                  + [f"pct_change_{m}_{d}" for d in DECADES for m in ("min", "max")]
+                  + ["future_prospects", "confidence", "confidence_reason"])
+        write_csv(os.path.join(outdir, "species_indicators.csv"), sp, fields)
+        present = [r for r in sp if r["present_now"]]
+        ind["sdm_taxa_assessed"] = len(sp)
+        ind["sdm_taxa_outside_model_extent"] = sum(1 for r in sp if not r["in_model_extent"])
+        ind["protected_taxa_with_suitable_habitat_now"] = len(present)
+        for key, col, kind, _ in INSTRUMENTS:
+            ind[f"present_now_{key}"] = sum(
+                1 for r in present if any(i.split()[0] == key for i in r["instruments"]))
+        for dec in DECADES:
+            n_runs = sum(1 for r in present if r.get(f"pct_change_min_{dec}") is not None)
+            if not n_runs:
+                continue
+            for thr in LOSS_THRESHOLDS:
+                ind[f"taxa_losing_gt{int(thr)}pct_{dec}_any_ssp"] = sum(
+                    1 for r in present if (r.get(f"pct_change_min_{dec}") or 0) <= -thr)
+                ind[f"taxa_losing_gt{int(thr)}pct_{dec}_all_ssp"] = sum(
+                    1 for r in present if r.get(f"pct_change_max_{dec}") is not None
+                    and r[f"pct_change_max_{dec}"] <= -thr)
+            for ssp in SSPS:
+                vals = [r[f"pct_change_{ssp}_{dec}"] for r in present if r.get(f"pct_change_{ssp}_{dec}") is not None]
+                if vals:
+                    ind[f"median_pct_change_{ssp}_{dec}"] = float(np.median(vals))
+        shares = [r["share_of_region_pct"] for r in present if r["share_of_region_pct"] is not None]
+        if shares:
+            ind["median_share_of_region_pct"] = float(np.median(shares))
+        ind["confidence_counts"] = {c: sum(1 for r in present if r["confidence"] == c)
+                                    for c in ("high", "medium", "low")}
+        # rasters
+        tags_avail = sorted({t for v in runs.values() for t in v if t != "current"})
+        scen = [t for t in key_scen if t in tags_avail] or tags_avail[:2]
+        stacks = stack_sdm_rasters(runs, outdir, tags_avail)
+        if "richness_current" in stacks:
+            arr, prof, tr, crs, n = stacks["richness_current"]
+            vmax = max(int(arr.max()), 1)
+            pngs["richness_current"] = map_png(arr, tr, f"Protected taxa with suitable habitat now (of {n})", rings,
+                                               cmap="viridis", vmin=0, vmax=vmax, label="number of taxa",
+                                               path=os.path.join(outdir, "map_richness_current.png"))
+            for t in scen:
+                if f"richness_{t}" in stacks:
+                    fut = stacks[f"richness_{t}"][0]
+                    diff = np.where((arr >= 0) & (fut >= 0), fut - arr, np.nan)
+                    lim = max(1.0, float(np.nanmax(np.abs(diff))) if np.isfinite(diff).any() else 1.0)
+                    ssp, dec = t.split("_")
+                    pngs[f"richness_change_{t}"] = _diff_png(
+                        diff, tr, f"Change in protected taxa, {SSP_LABEL[ssp]} {DECADES[dec]}", rings, lim,
+                        os.path.join(outdir, f"map_richness_change_{t}.png"))
+                    valid = (arr >= 0) & (fut >= 0)
+                    cell_km2 = _cell_area_km2(tr, arr.shape)
+                    ind[f"area_km2_richness_declines_{t}"] = float(cell_km2[valid & (fut < arr)].sum())
+                    ind[f"area_km2_richness_increases_{t}"] = float(cell_km2[valid & (fut > arr)].sum())
+                if f"refugia_{t}" in stacks:
+                    rf = stacks[f"refugia_{t}"][0]
+                    pngs[f"refugia_{t}"] = map_png(rf, tr, f"Climate refugia: taxa whose habitat stays suitable, "
+                                                           f"{SSP_LABEL[t.split('_')[0]]} {DECADES[t.split('_')[1]]}",
+                                                   rings, cmap="YlGn", vmin=0, vmax=max(int(rf.max()), 1),
+                                                   label="number of taxa",
+                                                   path=os.path.join(outdir, f"map_refugia_{t}.png"))
+    else:
+        warnings.append("no SDM runs for this area")
+
+    # Art. 17 support table (HD species) and the BD / convention equivalent
+    art17 = []
+    for r in sp:
+        if not r["present_now"] and not r.get("ref_suitable_area_km2"):
+            continue
+        art17.append({
+            "instrument": "; ".join(r["instruments"]), "scientific_name": r["scientific_name"],
+            "aphiaid": r["aphiaid"], "group": r["group"],
+            "habitat_for_species_km2_in_area": r["suitable_area_km2"],
+            "share_of_regional_habitat_pct": r["share_of_region_pct"],
+            "projected_change_2050_pct_range": _range(r, "dec50"),
+            "projected_change_2100_pct_range": _range(r, "dec100"),
+            "future_prospects_indicator": r["future_prospects"],
+            "confidence": r["confidence"],
+            "status_of_information": "modelled supporting information (MPA Europe SDM); not an assessment",
+        })
+    write_csv(os.path.join(outdir, "art17_support.csv"), art17,
+              ["instrument", "scientific_name", "aphiaid", "group", "habitat_for_species_km2_in_area",
+               "share_of_regional_habitat_pct", "projected_change_2050_pct_range", "projected_change_2100_pct_range",
+               "future_prospects_indicator", "confidence", "status_of_information"])
+
+    # ---- habitats
+    hdir = os.path.join(a.habitat_runs, aid) if a.habitat_runs else ""
+    hsum = load_json(os.path.join(hdir, "summary.json")) if hdir and os.path.exists(
+        os.path.join(hdir, "summary.json")) else None
+    classes, prot_hab, bht = [], [], []
+    if hsum:
+        classes, prot_hab, bht = habitat_tables(ctx, hsum)
+        eun_raw = ((hsum.get("diversity") or {}).get("eunis") or {}).get("classes", [])
+        for c, raw in zip(classes, eun_raw):
+            c["code"] = raw["code"]
+        write_csv(os.path.join(outdir, "habitat_types.csv"), classes,
+                  ["eunis_code", "label", "area_km2", "proportion", "msfd_broad_habitat_type",
+                   "protected_habitat_ids", "protected_frameworks", "hd_annex_i", "possible_subtypes",
+                   "not_inferable_hd"])
+        write_csv(os.path.join(outdir, "protected_habitat_types.csv"), prot_hab,
+                  ["habitat_id", "framework", "code_original", "name", "priority", "match", "area_km2", "pct_of_aoi",
+                   "eunis_classes"])
+        write_csv(os.path.join(outdir, "msfd_broad_habitat_types.csv"), bht,
+                  ["msfd_broad_habitat_type", "area_km2", "pct_of_aoi"])
+        het = heterogeneity(hsum)
+        cand = [h for h in prot_hab if h["match"] == "candidate"]
+        ind["sea_area_km2"] = (hsum.get("area") or {}).get("sea_area_km2")
+        ind["heterogeneity"] = het
+        ind["eunis_classes"] = len(classes)
+        ind["protected_habitat_types_present"] = len(cand)
+        ind["protected_habitat_types_by_framework"] = {
+            fw: sum(1 for h in cand if h["framework"] == fw) for fw in sorted({h["framework"] for h in cand})}
+        ind["hd_annex_i_types_present"] = sorted({h["code_original"] for h in cand if h["framework"] == "HD Annex I"})
+        ind["barcelona_possible_subtypes"] = sum(1 for h in prot_hab if h["match"] == "possible sub-type")
+        ind["hd_annex_i_not_inferable_from_eunis"] = sorted({h["code_original"] for h in prot_hab
+                                                             if h["match"] == "not inferable"})
+        prot_hab = cand
+        ind["habitat_warnings"] = hsum.get("warnings", [])
+        csum_path = os.path.join(a.habitat_runs, ctx_id, "summary.json") if ctx_id else ""
+        if csum_path and os.path.exists(csum_path):
+            csum = load_json(csum_path)
+            if habitat_params_key(csum) != habitat_params_key(hsum):
+                warnings.append("context habitat run used different parameters: heterogeneity ratio not computed")
+            else:
+                ch = heterogeneity(csum)
+                ind["context_heterogeneity"] = ch
+                ratios = {}
+                for scheme in ("combined", "eunis"):
+                    if scheme in het and scheme in ch and ch[scheme]["effective_number"]:
+                        ratios[scheme] = het[scheme]["effective_number"] / ch[scheme]["effective_number"]
+                ind["heterogeneity_ratio_to_context"] = ratios
+                # representativity: share of the context's EUNIS classes that occur in the site
+                ctx_codes = {eunis_code(c["label"]) for c in (csum["diversity"].get("eunis") or {}).get("classes", [])}
+                site_codes = {c["eunis_code"] for c in classes}
+                if ctx_codes:
+                    ind["eunis_representativity_pct"] = 100.0 * len(site_codes & ctx_codes) / len(ctx_codes)
+                    ind["eunis_classes_in_context_not_in_site"] = sorted(ctx_codes - site_codes)
+        hdiv = os.path.join(hdir, f"diversity_{(hsum.get('parameters') or {}).get('primary_scheme', 'combined')}_cog.tif")
+        pngs["habitats"] = habitat_map(ctx, hdir, classes, rings, os.path.join(outdir, "map_protected_habitats.png"))
+        if os.path.exists(hdiv):
+            rio = _rio()
+            with rio.open(hdiv) as ds:
+                sh = ds.read(2)
+                trh, crs = ds.transform, ds.crs
+                nd = ds.nodata
+            sh = np.where(sh == nd, -1, sh) if nd is not None else sh
+            pngs["heterogeneity"] = map_png(sh, trh, "Habitat heterogeneity hotspots (moving-window Shannon)", rings,
+                                            cmap="magma", vmin=0, label="Shannon H'",
+                                            path=os.path.join(outdir, "map_heterogeneity.png"),
+                                            crs_is_geographic=False, extra_rings_proj=project_rings(rings, crs))
+    else:
+        warnings.append("no habitat diversity run for this area")
+
+    # MSFD support table (D1/D6 broad habitat types + heterogeneity)
+    msfd = [{"msfd_criterion": "D6C5/D1C6 context: broad habitat type extent", "item": b["msfd_broad_habitat_type"],
+             "value": b["area_km2"], "unit": "km2", "share_pct": b["pct_of_aoi"],
+             "source": "EUSeaMap 2025 via BAT-marine_habitat_diversity (modelled)"} for b in bht]
+    if hsum:
+        for scheme, v in ind.get("heterogeneity", {}).items():
+            msfd.append({"msfd_criterion": "habitat heterogeneity (supporting)", "item": f"{scheme} classes",
+                         "value": v["effective_number"], "unit": "effective number of classes (exp H')",
+                         "share_pct": None, "source": "BAT-marine_habitat_diversity"})
+    write_csv(os.path.join(outdir, "msfd_support.csv"), msfd,
+              ["msfd_criterion", "item", "value", "unit", "share_pct", "source"])
+
+    # ---- eDNA
+    ed = edna.get(aid) or {}
+    det = ed.get("detections", [])
+    if ed:
+        write_csv(os.path.join(outdir, "edna_protected_detections.csv"), det,
+                  ["aphiaid", "scientific_name", "group", "instruments", "detected_as", "rank", "samples",
+                   "samples_inside_area", "reads", "mean_identity_pct", "confidence", "modelled_suitable_at_samples",
+                   "source"])
+        write_csv(os.path.join(outdir, "edna_samples.csv"), ed["samples"],
+                  ["sample", "latitude", "longitude", "date", "site", "reads", "inside_area"])
+        ind["edna_samples"] = len(ed["samples"])
+        ind["edna_samples_inside_area"] = sum(1 for s in ed["samples"] if s["inside_area"])
+        ind["edna_protected_taxa_detected"] = len(det)
+        ind["edna_protected_taxa_detected_inside_area"] = sum(1 for d in det if d["samples_inside_area"])
+        ind["edna_detections_outside_modelled_habitat"] = sum(
+            1 for d in det if d["modelled_suitable_at_samples"].startswith(("NO", "partly")))
+        if ed["samples"]:
+            pngs["edna"] = edna_map(ed, det, rings, os.path.join(outdir, "map_edna_samples.png"))
+
+    # ---- temporal trends
+    tr = trends.get(aid)
+    if tr:
+        ind["trends_headline"] = trend_headline(tr["summary"])
+        ind["trends_protected_taxa"] = len(tr["protected"])
+        if tr["protected"]:
+            write_csv(os.path.join(outdir, "trends_protected_taxa.csv"), tr["protected"])
+
+    # ---- assessability gaps
+    gaps = assessability_gaps(ctx, runs)
+    write_csv(os.path.join(outdir, "assessability_gaps.csv"), gaps,
+              ["aphiaid", "scientific_name", "group", "instruments", "reason"])
+    ind["protected_taxa_not_assessable_by_sdm"] = len(gaps)
+    ind["warnings"] = warnings
+
+    with open(os.path.join(outdir, "indicators.json"), "w", encoding="utf-8") as fh:
+        json.dump(jsonable(ind), fh, indent=2, ensure_ascii=False)
+    flat = flatten(ind)
+    write_csv(os.path.join(outdir, "indicators.csv"), [{"indicator": k, "value": v} for k, v in flat.items()],
+              ["indicator", "value"])
+    brief(ctx, aid, ind, sp, prot_hab, bht, det, tr, pngs, scen, outdir)
+    return ind
+
+
+def _diff_png(diff, tr, title, rings, lim, path):
+    plt = _plt()
+    h, w = diff.shape
+    x0, y0 = tr.c, tr.f
+    x1, y1 = x0 + tr.a * w, y0 + tr.e * h
+    fig, ax = plt.subplots(figsize=(5.2, 4.4), dpi=110)
+    im = ax.imshow(np.ma.masked_invalid(diff), extent=(x0, x1, y1, y0), cmap="RdBu", vmin=-lim, vmax=lim,
+                   interpolation="nearest")
+    cb = fig.colorbar(im, ax=ax, shrink=0.8)
+    cb.set_label("taxa gained (+) / lost (-)", fontsize=8)
+    for r in rings:
+        ax.plot(r[:, 0], r[:, 1], color="#222", lw=1.1)
+    xs = [x0, x1] + [float(v) for r in rings for v in r[:, 0]]
+    ys = [y0, y1] + [float(v) for r in rings for v in r[:, 1]]
+    ax.set_xlim(min(xs) - 0.02, max(xs) + 0.02)
+    ax.set_ylim(min(ys) - 0.02, max(ys) + 0.02)
+    ax.set_title(title, fontsize=9)
+    ax.tick_params(labelsize=7)
+    ax.set_aspect(1 / max(math.cos(math.radians((y0 + y1) / 2)), 0.2))
+    fig.text(0.01, 0.005, "Black line: area boundary. Modelled data, see caveats.", fontsize=6, color="#555")
+    fig.tight_layout()
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png")
+    with open(path, "wb") as fh:
+        fh.write(buf.getvalue())
+    plt.close(fig)
+    return buf.getvalue()
+
+
+def edna_map(ed, det, rings, path):
+    """eDNA sample points (coloured by number of protected taxa detected) with the area outline."""
+    plt = _plt()
+    pts = [s for s in ed["samples"] if s["latitude"] is not None and s["longitude"] is not None]
+    fig, ax = plt.subplots(figsize=(5.2, 4.4), dpi=110)
+    for r in rings:
+        ax.plot(r[:, 0], r[:, 1], color="#d62728", lw=1.1, label="area boundary")
+    xs = [s["longitude"] for s in pts]
+    ys = [s["latitude"] for s in pts]
+    cs = [s.get("protected_taxa", 0) for s in pts]
+    sc = ax.scatter(xs, ys, c=cs, cmap="viridis", s=60, edgecolor="k", zorder=3, vmin=0)
+    for s in pts:
+        ax.annotate(s["sample"], (s["longitude"], s["latitude"]), fontsize=6, xytext=(3, 3),
+                    textcoords="offset points")
+    cb = fig.colorbar(sc, ax=ax, shrink=0.8)
+    cb.set_label("protected taxa detected", fontsize=8)
+    allx = xs + [float(v) for r in rings for v in r[:, 0]]
+    ally = ys + [float(v) for r in rings for v in r[:, 1]]
+    if allx:
+        pad = 0.3
+        ax.set_xlim(min(allx) - pad, max(allx) + pad)
+        ax.set_ylim(min(ally) - pad, max(ally) + pad)
+        ax.set_aspect(1 / max(math.cos(math.radians(sum(ally) / len(ally))), 0.2))
+    ax.set_title("eDNA samples and protected detections", fontsize=9)
+    ax.tick_params(labelsize=7)
+    fig.tight_layout()
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png")
+    with open(path, "wb") as fh:
+        fh.write(buf.getvalue())
+    plt.close(fig)
+    return buf.getvalue()
+
+
+def _cell_area_km2(tr, shape):
+    """Area of each cell of a regular EPSG:4326 grid on the WGS84 ellipsoid (zone formula), km2."""
+    a, f = 6378137.0, 1 / 298.257223563
+    e = math.sqrt(f * (2 - f))
+    h, w = shape
+    lat_edges = np.radians(tr.f + tr.e * np.arange(h + 1))
+
+    def q(phi):
+        s = np.sin(phi)
+        return (1 - e * e) * (s / (1 - e * e * s * s) - np.log((1 - e * s) / (1 + e * s)) / (2 * e))
+
+    zone = np.abs(q(lat_edges[:-1]) - q(lat_edges[1:])) * a * a / 2 * math.radians(abs(tr.a))
+    return np.repeat((zone / 1e6)[:, None], w, axis=1)
+
+
+def _range(r, dec):
+    lo, hi = r.get(f"pct_change_min_{dec}"), r.get(f"pct_change_max_{dec}")
+    if lo is None:
+        return ""
+    return f"{lo:+.0f} to {hi:+.0f}"
+
+
+def assessability_gaps(ctx: Context, runs: dict) -> list[dict]:
+    out = []
+    for r in ctx.species:
+        tid = (r.get("mpaeu_taxonid") or r["aphiaid"]).strip()
+        reason = ""
+        if not truthy(r.get("has_mpaeu_sdm")):
+            reason = "no MPA Europe SDM"
+        else:
+            meta = ctx.sdm_species.get(tid)
+            if meta is not None and not any(m in (meta.get("methods") or "")
+                                            for m in ("ensemble", "maxent", "rf", "xgboost")):
+                reason = "only an ESM model (not readable by BAT-SDM_MPAEU)"
+            elif runs and tid not in runs:
+                reason = "SDM exists but no run for this area (batch incomplete or failed)"
+        if reason:
+            out.append({"aphiaid": r["aphiaid"], "scientific_name": r["scientific_name"], "group": r.get("group"),
+                        "instruments": instruments_of(r), "reason": reason})
+    return out
+
+
+def flatten(d, prefix=""):
+    out = {}
+    for k, v in d.items():
+        key = f"{prefix}{k}"
+        if isinstance(v, dict):
+            out.update(flatten(v, key + "."))
+        elif isinstance(v, list):
+            out[key] = "; ".join(" ".join(map(str, x)) if isinstance(x, (list, tuple)) else str(x) for x in v)
+        else:
+            out[key] = v
+    return out
+
+
+# --------------------------------------------------------------------------------------------- HTML brief
+CSS = """
+:root{--bg:#f6f8f8;--fg:#13222a;--muted:#5b6d74;--line:#d6e0e2;--card:#fff;--acc:#0f6f78;--warn:#9a5b00;
+--warnbg:#fbf0dc;--hi:#2f7a3b;--lo:#a3302a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0d1619;--fg:#dce8ea;--muted:#93a8ae;
+--line:#26393f;--card:#132126;--acc:#5cc3cc;--warn:#e8b260;--warnbg:#33270f;--hi:#86d093;--lo:#ec8a83}}
+:root[data-theme="dark"]{--bg:#0d1619;--fg:#dce8ea;--muted:#93a8ae;--line:#26393f;--card:#132126;--acc:#5cc3cc;
+--warn:#e8b260;--warnbg:#33270f;--hi:#86d093;--lo:#ec8a83}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,"Segoe UI",sans-serif;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 16px 48px;display:grid;gap:22px}
+h1{font-size:1.6rem;margin:0}h2{font-size:1.15rem;margin:0 0 8px}p{margin:0;max-width:78ch}
+.muted{color:var(--muted)}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+.tile b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums}.tile span{color:var(--muted);font-size:.82rem}
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px}
+.maps img{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:6px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.84rem}th,td{padding:5px 8px;border-bottom:1px solid var(--line);
+text-align:left;vertical-align:top}th{background:var(--bg);font-weight:600}td.n{text-align:right;
+font-variant-numeric:tabular-nums;white-space:nowrap}.caveat{background:var(--warnbg);border-left:3px solid var(--warn);
+padding:10px 14px;border-radius:0 6px 6px 0}.caveat ul{margin:6px 0 0;padding-left:18px}
+.c-high{color:var(--hi);font-weight:600}.c-low{color:var(--lo);font-weight:600}a{color:var(--acc)}
+footer{font-size:.78rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+"""
+
+
+def _n(v, nd=0):
+    if v is None or v == "":
+        return "–"
+    if isinstance(v, (int, np.integer)):
+        return f"{v:,}"
+    if isinstance(v, float):
+        return f"{v:,.{nd}f}"
+    return html.escape(str(v))
+
+
+def _table(rows, cols, num=()):
+    h = "".join(f"<th>{html.escape(c[1])}</th>" for c in cols)
+    body = []
+    for r in rows:
+        tds = []
+        for k, _ in cols:
+            v = r.get(k)
+            if isinstance(v, (list, tuple)):
+                v = "; ".join(map(str, v))
+            cls = ' class="n"' if k in num else ""
+            if k == "confidence":
+                cls = f' class="c-{v}"'
+            tds.append(f"<td{cls}>{_n(v, 1) if isinstance(v, float) else html.escape(str(v if v is not None else ''))}</td>")
+        body.append("<tr>" + "".join(tds) + "</tr>")
+    return f'<div class="tbl"><table><thead><tr>{h}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
+
+
+def brief(ctx, aid, ind, sp, prot_hab, bht, det, tr, pngs, scen, outdir):
+    meta = ctx.aois[aid]
+    present = [r for r in sp if r["present_now"]]
+    at_risk = sorted([r for r in present if r.get("pct_change_min_dec50") is not None],
+                     key=lambda r: min(x for x in (r.get("pct_change_min_dec50"), r.get("pct_change_min_dec100"))
+                                       if x is not None))[:10]
+    tiles = [
+        (ind.get("protected_taxa_with_suitable_habitat_now"),
+         f"protected taxa with suitable habitat now (of {ind.get('sdm_taxa_assessed', 0) - ind.get('sdm_taxa_outside_model_extent', 0)}"
+         f" whose modelled range reaches the area; {ind.get('sdm_taxa_assessed', 0)} modelled in total)"),
+    ]
+    k50 = "taxa_losing_gt50pct_dec50_any_ssp"
+    if k50 in ind:
+        tiles.append((ind[k50], "lose > 50 % of suitable habitat by 2050 under at least one scenario"))
+    k100 = "taxa_losing_gt50pct_dec100_any_ssp"
+    if k100 in ind:
+        tiles.append((ind[k100], "lose > 50 % by 2100 under at least one scenario"))
+    if "protected_habitat_types_present" in ind:
+        tiles.append((ind["protected_habitat_types_present"], "listed habitat types: candidates from EUNIS classes"))
+    het = (ind.get("heterogeneity") or {}).get("combined")
+    if het:
+        tiles.append((round(het["effective_number"], 1), "effective number of habitat classes (combined)"))
+    ratio = (ind.get("heterogeneity_ratio_to_context") or {}).get("combined")
+    if ratio:
+        tiles.append((f"{ratio:.2f}×", "heterogeneity relative to the surrounding context box"))
+    if det:
+        tiles.append((len(det), "protected taxa detected by eDNA"))
+    tiles.append((ind.get("protected_taxa_not_assessable_by_sdm"), "listed taxa that cannot be assessed with SDMs"))
+    tiles_html = "".join(f'<div class="tile"><b>{_n(v)}</b><span>{html.escape(t)}</span></div>' for v, t in tiles)
+
+    maps_html = "".join(png_tag(pngs.get(k), k) for k in
+                        ["richness_current"] + [f"richness_change_{t}" for t in scen] + [f"refugia_{t}" for t in scen]
+                        + ["habitats", "heterogeneity", "edna"])
+    risk_cols = [("scientific_name", "Taxon"), ("instruments", "Listed under"), ("suitable_area_km2", "Suitable now, km²"),
+                 ("share_of_region_pct", "% of regional habitat"), ("pct_change_min_dec50", "2050 worst %"),
+                 ("pct_change_max_dec50", "2050 best %"), ("pct_change_min_dec100", "2100 worst %"),
+                 ("future_prospects", "Future prospects"), ("confidence", "Confidence")]
+    hab_cols = [("habitat_id", "Id"), ("framework", "Framework"), ("name", "Habitat type"), ("area_km2", "km²"),
+                ("pct_of_aoi", "% of area")]
+    bht_cols = [("msfd_broad_habitat_type", "MSFD broad habitat type"), ("area_km2", "km²"), ("pct_of_aoi", "% of area")]
+    sections = []
+    if at_risk:
+        sections.append(f"<section><h2>Protected taxa most exposed to climate change</h2>"
+                        f"<p class='muted'>Ten taxa with the largest projected loss of suitable habitat in the area "
+                        f"(worst scenario). Full table: species_indicators.csv; reporting format: art17_support.csv."
+                        f"</p>{_table(at_risk, risk_cols, num={'suitable_area_km2', 'share_of_region_pct', 'pct_change_min_dec50', 'pct_change_max_dec50', 'pct_change_min_dec100'})}</section>")
+    if prot_hab:
+        ni = ind.get("hd_annex_i_not_inferable_from_eunis") or []
+        sub = ind.get("barcelona_possible_subtypes") or 0
+        extra = (f" Not inferable from EUNIS (defined by coastal landform or caves; check national maps): Annex I "
+                 f"{', '.join(ni)}." if ni else "") + \
+                (f" {sub} Barcelona reference-list sub-types fall under the mapped classes but cannot be resolved at "
+                 f"this scale (protected_habitat_types.csv, match = possible sub-type)." if sub else "")
+        sections.append(f"<section><h2>Listed habitat types: candidates</h2><p class='muted'>EUSeaMap EUNIS classes "
+                        f"matched to the EUNIS codes of the protected lists. A candidate means the seabed type of the "
+                        f"listed habitat is mapped here, not that the listed habitat is confirmed.{html.escape(extra)}"
+                        f"</p>{_table(prot_hab[:25], hab_cols, num={'area_km2', 'pct_of_aoi'})}</section>")
+    if bht:
+        sections.append(f"<section><h2>MSFD broad habitat types</h2>{_table(bht, bht_cols, num={'area_km2', 'pct_of_aoi'})}"
+                        f"</section>")
+    if det:
+        sections.append("<section><h2>eDNA: protected taxa detected</h2>" + _table(
+            det, [("scientific_name", "Taxon"), ("instruments", "Listed under"), ("samples", "Samples"),
+                  ("samples_inside_area", "Samples inside area"), ("reads", "Reads"),
+                  ("mean_identity_pct", "Identity %"), ("confidence", "Confidence"),
+                  ("modelled_suitable_at_samples", "In modelled suitable habitat?")],
+            num={"samples", "samples_inside_area", "reads", "mean_identity_pct"})
+            + f"<p class='muted'>{ind.get('edna_samples_inside_area', 0)} of {ind.get('edna_samples', 0)} samples lie "
+              f"inside the area. A 'NO' or 'partly' means the taxon was detected where the model says the habitat is "
+              f"not suitable: review the identification, the model, or a possible range shift.</p></section>")
+    if tr:
+        rows = [{"metric": m, "value": v} for m, v in ind.get("trends_headline", [])]
+        sections.append("<section><h2>Observed trends (occurrence records)</h2>"
+                        + (_table(rows, [("metric", "Metric"), ("value", "Trend")]) if rows else
+                           "<p class='muted'>See the temporal-trends outputs.</p>")
+                        + _table([r for r in tr["protected"] if r.get("status") in ("winner", "loser")][:15],
+                                 [("scientific_name", "Taxon"), ("instruments", "Listed under"),
+                                  ("status", "Status"), ("sen_slope_per_decade", "Reporting-rate slope per decade"),
+                                  ("mk_p", "p"), ("n_records", "Records")],
+                                 num={"sen_slope_per_decade", "mk_p", "n_records"})
+                        + f"<p class='muted'>{ind.get('trends_protected_taxa', 0)} protected taxa have records in the "
+                          f"area; winners and losers are those with a significant trend in reporting rate (Mann-Kendall,"
+                          f" Sen's slope). All rows: trends_protected_taxa.csv.</p></section>")
+    cav_keys = ["role", "sdm", "scenario", "eusm", "heterogeneity", "legal"] + (["edna"] if det else []) + \
+               (["trends"] if tr else [])
+    caveats = "".join(f"<li>{html.escape(CAVEATS[k])}</li>" for k in cav_keys)
+    conf = ind.get("confidence_counts") or {}
+    page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Area brief {html.escape(aid)}</title>
+<style>{CSS}</style></head><body><div class="wrap">
+<header><p class="muted">BMD marine BATs · area brief · generated {datetime.now(timezone.utc):%Y-%m-%d}</p>
+<h1>{html.escape(meta.get('name', aid))}</h1>
+<p class="muted">{html.escape(aid)} · {html.escape(meta.get('kind', ''))}{' · ' + _n(fnum(meta.get('area_ha_official')) / 100, 0) + ' km² (official)' if fnum(meta.get('area_ha_official')) else ''}
+· reference region {html.escape(meta.get('reference_aoi') or '–')} · {html.escape(meta.get('note', ''))}</p></header>
+<div class="caveat"><b>Read this first.</b><ul>{caveats}</ul></div>
+<section><h2>Key numbers</h2><div class="tiles">{tiles_html}</div>
+<p class="muted">Confidence of the species results present today: high {conf.get('high', 0)}, medium
+{conf.get('medium', 0)}, low {conf.get('low', 0)} (rules in README.md).</p></section>
+<section><h2>Maps</h2><div class="maps">{maps_html}</div></section>
+{''.join(sections)}
+<footer><p>Data files in this folder: indicators.csv/json, species_indicators.csv, art17_support.csv,
+msfd_support.csv, habitat_types.csv, protected_habitat_types.csv, msfd_broad_habitat_types.csv,
+assessability_gaps.csv and GeoTIFF layers (richness_*, refugia_*) for GIS.</p>
+<p>{'<br>'.join(html.escape(x) for x in LICENCE_LINES)}</p>
+<p>Generated by BAT-Policy policy_aggregator.py {VERSION}. Supporting information only.</p></footer>
+</div></body></html>"""
+    with open(os.path.join(outdir, "brief.html"), "w", encoding="utf-8") as fh:
+        fh.write(page)
+
+
+# --------------------------------------------------------------------------------------------- network level
+def network_outputs(ctx: Context, inds: dict) -> list[dict]:
+    """Use case B: compare candidate/existing sites; complementarity in protected taxa and habitat types."""
+    rows = []
+    sets = {}
+    for aid, ind in inds.items():
+        p = os.path.join(ctx.a.output_dir, aid, "species_indicators.csv")
+        taxa = {r["aphiaid"] for r in read_csv(p) if r["present_now"] in ("True", "true", "1")} if os.path.exists(p) else set()
+        hp = os.path.join(ctx.a.output_dir, aid, "protected_habitat_types.csv")
+        habs = {r["habitat_id"] for r in read_csv(hp) if r.get("match") == "candidate"} if os.path.exists(hp) else set()
+        sets[aid] = (taxa, habs)
+    for aid, ind in inds.items():
+        taxa, habs = sets[aid]
+        others_t = set().union(*[v[0] for k, v in sets.items() if k != aid]) if len(sets) > 1 else set()
+        others_h = set().union(*[v[1] for k, v in sets.items() if k != aid]) if len(sets) > 1 else set()
+        het = (ind.get("heterogeneity") or {}).get("combined") or {}
+        rows.append({
+            "aoi_id": aid, "name": ind.get("name"), "role": ind.get("role"),
+            "sea_area_km2": ind.get("sea_area_km2"),
+            "protected_taxa_suitable_now": len(taxa),
+            "taxa_unique_to_this_area": len(taxa - others_t),
+            "taxa_losing_gt50pct_2050_any_ssp": ind.get("taxa_losing_gt50pct_dec50_any_ssp"),
+            "median_pct_change_ssp245_2050": ind.get("median_pct_change_ssp245_dec50"),
+            "median_pct_change_ssp585_2050": ind.get("median_pct_change_ssp585_dec50"),
+            "protected_habitat_types": len(habs), "habitat_types_unique_to_this_area": len(habs - others_h),
+            "heterogeneity_effective_number_combined": het.get("effective_number"),
+            "heterogeneity_shannon_combined": het.get("shannon"),
+        })
+    return rows
+
+
+def dashboard(ctx: Context, inds: dict, net: list[dict]) -> None:
+    cols = [("aoi_id", "Area"), ("name", "Name"), ("role", "Role"), ("sea_area_km2", "Sea km²"),
+            ("protected_taxa_suitable_now", "Protected taxa now"), ("taxa_unique_to_this_area", "Unique taxa"),
+            ("taxa_losing_gt50pct_2050_any_ssp", ">50 % loss by 2050"),
+            ("median_pct_change_ssp245_2050", "Median % change SSP2-4.5 2050"),
+            ("protected_habitat_types", "Listed habitat types"),
+            ("heterogeneity_effective_number_combined", "Heterogeneity (eff. no.)")]
+    rows = []
+    for r in net:
+        r = dict(r)
+        r["aoi_id"] = r["aoi_id"]
+        rows.append(r)
+    links = "".join(f'<li><a href="{html.escape(a)}/brief.html">{html.escape(i.get("name") or a)}</a> '
+                    f'<span class="muted">({html.escape(a)}, {html.escape(i.get("role") or "")})</span></li>'
+                    for a, i in inds.items())
+    page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>BAT policy dashboard</title>
+<style>{CSS}</style></head><body><div class="wrap">
+<header><p class="muted">BMD marine BATs · generated {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC</p>
+<h1>Protected features and climate exposure by area</h1>
+<p class="muted">Precomputed from the BAT outputs. Each area has a one-page brief with maps, tables and caveats.</p></header>
+<div class="caveat"><b>Supporting information only.</b><ul><li>{html.escape(CAVEATS['sdm'])}</li>
+<li>{html.escape(CAVEATS['scenario'])}</li><li>{html.escape(CAVEATS['heterogeneity'])}</li></ul></div>
+<section><h2>Area briefs</h2><ul>{links}</ul></section>
+<section><h2>Comparison (use case B)</h2>{_table(rows, cols, num={c[0] for c in cols[3:]})}
+<p class="muted">Unique = present in this area and in none of the other areas listed. network_comparison.csv has the
+same table.</p></section>
+<footer><p>{'<br>'.join(html.escape(x) for x in LICENCE_LINES)}</p></footer></div></body></html>"""
+    with open(os.path.join(ctx.a.output_dir, "index.html"), "w", encoding="utf-8") as fh:
+        fh.write(page)
+
+
+# --------------------------------------------------------------------------------------------- CLI
+def parse_specs(spec: str, name: str) -> list[tuple[str, str]]:
+    out = []
+    for item in [s.strip() for s in (spec or "").split(",") if s.strip()]:
+        if "=" not in item:
+            raise InputError(f"{name} item '{item}' must be AOI_ID=FOLDER")
+        aid, folder = item.split("=", 1)
+        out.append((aid.strip(), folder.strip()))
+    return out
+
+
+def build_parser():
+    here = os.path.dirname(os.path.abspath(__file__))
+    # the lists next to this BAT in the repository, else the copies bundled in data/
+    lists = os.path.join(here, "..", "BAT-eu_protected_marine_lists")
+    if not os.path.isdir(lists):
+        lists = os.path.join(here, "data")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--aoi-dir", default=env("POL_AOI_DIR", os.path.join(here, "aoi")))
+    ap.add_argument("--aois", default=env("POL_AOIS", ""),
+                    help="comma list of aoi_id to report on; default: every pilot/compare area in aois.csv")
+    ap.add_argument("--species-csv", default=env("POL_SPECIES_CSV", os.path.join(lists, "eu_protected_marine_species.csv")))
+    ap.add_argument("--habitats-csv", default=env("POL_HABITATS_CSV",
+                                                  os.path.join(lists, "eu_protected_marine_habitats.csv")))
+    sdm_list = os.path.join(here, "..", "BAT-SDM_MPAEU", "data", "mpaeu_sdm_species.csv")
+    if not os.path.exists(sdm_list):
+        sdm_list = os.path.join(here, "data", "mpaeu_sdm_species.csv")
+    ap.add_argument("--sdm-species-csv", default=env("POL_SDM_SPECIES_CSV", sdm_list))
+    ap.add_argument("--sdm-runs", default=env("POL_SDM_RUNS", os.path.join(here, "pilot_runs", "sdm")))
+    ap.add_argument("--habitat-runs", default=env("POL_HABITAT_RUNS", os.path.join(here, "pilot_runs", "habitat")))
+    ap.add_argument("--edna", default=env("POL_EDNA", ""), help="AOI_ID=FOLDER,... edna_biodiversity.py outputs")
+    ap.add_argument("--trends", default=env("POL_TRENDS", ""), help="AOI_ID=FOLDER,... temporal_trends outputs")
+    ap.add_argument("--key-scenarios", default=env("POL_KEY_SCENARIOS", "ssp245_dec50,ssp585_dec100"),
+                    help="scenarios shown as maps in the brief")
+    ap.add_argument("--output-dir", default=env("POL_OUTPUT_DIR", os.path.join(here, "output")))
+    ap.add_argument("--log-level", default=env("POL_LOG_LEVEL", "INFO"))
+    return ap
+
+
+def main(argv=None) -> int:
+    a = build_parser().parse_args(argv)
+    logging.basicConfig(level=getattr(logging, str(a.log_level).upper(), logging.INFO),
+                        format="%(asctime)s %(levelname)s %(message)s", stream=sys.stderr)
+    t0 = datetime.now(timezone.utc)
+    try:
+        key_scen = [s.strip() for s in a.key_scenarios.split(",") if s.strip()]
+        for s in key_scen:
+            ssp, _, dec = s.partition("_")
+            if ssp not in SSPS or dec not in DECADES:
+                raise InputError(f"bad scenario '{s}' in --key-scenarios (e.g. ssp245_dec50)")
+        ctx = Context(a)
+        aois = [x.strip() for x in a.aois.split(",") if x.strip()] or \
+            [k for k, v in ctx.aois.items() if v.get("role") in ("pilot", "compare")]
+        bad = [x for x in aois if x not in ctx.aois]
+        if bad:
+            raise InputError(f"unknown AOI(s) {bad}; known: {sorted(ctx.aois)}")
+        edna_specs = parse_specs(a.edna, "--edna")
+        trend_specs = parse_specs(a.trends, "--trends")
+        for aid, folder in edna_specs + trend_specs:
+            if aid not in ctx.aois:
+                raise InputError(f"unknown AOI '{aid}' in --edna/--trends")
+            if not os.path.isdir(folder):
+                raise NotFound(f"folder not found: {folder}")
+        os.makedirs(a.output_dir, exist_ok=True)
+        edna = load_edna(ctx, edna_specs, a.sdm_runs)
+        trends = load_trends(ctx, trend_specs)
+        inds = {}
+        for aid in aois:
+            LOG.info("reporting %s", aid)
+            inds[aid] = report_aoi(ctx, aid, edna, trends, key_scen)
+        net = network_outputs(ctx, inds)
+        write_csv(os.path.join(a.output_dir, "network_comparison.csv"), net)
+        dashboard(ctx, inds, net)
+        manifest = {"tool": {"name": "policy_aggregator", "version": VERSION, "run_utc": t0.isoformat(timespec="seconds")},
+                    "parameters": {k: v for k, v in vars(a).items()}, "aois": aois,
+                    "runtime_s": round((datetime.now(timezone.utc) - t0).total_seconds(), 2)}
+        with open(os.path.join(a.output_dir, "run_manifest.json"), "w", encoding="utf-8") as fh:
+            json.dump(manifest, fh, indent=2)
+        LOG.info("done: %d areas in %.1f s -> %s", len(aois), manifest["runtime_s"], a.output_dir)
+        return 0
+    except InputError as e:
+        LOG.error("invalid input: %s", e)
+        return 2
+    except NotFound as e:
+        LOG.error("not found: %s", e)
+        return 3
+    except Exception as e:  # noqa: BLE001
+        LOG.exception("error: %s", e)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

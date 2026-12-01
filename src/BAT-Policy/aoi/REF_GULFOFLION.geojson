@@ -1,0 +1,1 @@
+{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"aoi_id": "REF_GULFOFLION", "name": "Gulf of Lion and Catalan Sea (approximate rectangle)", "source": "defined in fetch_aois.py", "retrieved": "2026-12-01"}, "geometry": {"type": "Polygon", "coordinates": [[[0.0, 40.0], [6.5, 40.0], [6.5, 43.7], [0.0, 43.7], [0.0, 40.0]]]}}]}

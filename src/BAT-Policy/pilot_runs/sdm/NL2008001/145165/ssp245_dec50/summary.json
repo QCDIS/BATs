@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T13:47:25+00:00"
+  },
+  "parameters": {
+    "taxonid": 145165,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp245",
+    "decade": "dec50",
+    "aoi": "NL2008001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      2.76328554,
+      54.37888559,
+      4.26007141,
+      55.64509033
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Lithothamnion corallioides",
+    "family": "Hapalidiaceae",
+    "class": "Florideophyceae",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=145165/model=mpaeu/predictions/taxonid=145165_model=mpaeu_method=ensemble_scen=ssp245_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=145165/model=mpaeu/predictions/taxonid=145165_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=145165/model=mpaeu/predictions/taxonid=145165_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=145165/model=mpaeu/metrics/taxonid=145165_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 31,
+    "height": 26,
+    "bounds": [
+      2.7500000932611215,
+      54.34999907828264,
+      4.300000145826473,
+      55.64999905623605
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.68",
+    "value": 68.0
+  },
+  "statistics": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 71.69003690036901,
+    "median": 73.0,
+    "sd": 3.458751720964234,
+    "min": 65.0,
+    "max": 77.0,
+    "area_weighted_mean": 71.67080568002618,
+    "suitable_cells": 230,
+    "suitable_area_km2": 4073.191159655029,
+    "suitable_fraction": 0.8469791985361362
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 79.0479704797048,
+    "median": 81.0,
+    "sd": 6.626118615793689,
+    "min": 67.0,
+    "max": 89.0,
+    "area_weighted_mean": 79.0096208739034,
+    "suitable_cells": 242,
+    "suitable_area_km2": 4289.4801979655385,
+    "suitable_fraction": 0.8919543320714605
+  },
+  "change": {
+    "common_valid_cells": 271,
+    "common_valid_area_km2": 4809.08051424978,
+    "current_suitable_area_km2": 4289.4801979655385,
+    "future_suitable_area_km2": 4073.191159655029,
+    "gain_area_km2": 89.0836327231213,
+    "loss_area_km2": 305.3726710336314,
+    "stable_area_km2": 3984.1075269319076,
+    "gain_cells": 5,
+    "loss_cells": 17,
+    "stable_cells": 225,
+    "net_change_km2": -216.28903831050957,
+    "pct_change": -5.042313481551762,
+    "mean_suitability_change": -7.357933579335793
+  },
+  "runtime_s": 6.99
+}

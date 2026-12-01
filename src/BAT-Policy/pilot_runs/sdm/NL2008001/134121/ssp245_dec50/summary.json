@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:26:50+00:00"
+  },
+  "parameters": {
+    "taxonid": 134121,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp245",
+    "decade": "dec50",
+    "aoi": "NL2008001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      2.76328554,
+      54.37888559,
+      4.26007141,
+      55.64509033
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Cliona celata",
+    "family": "Clionaidae",
+    "class": "Demospongiae",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=134121/model=mpaeu/predictions/taxonid=134121_model=mpaeu_method=ensemble_scen=ssp245_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=134121/model=mpaeu/predictions/taxonid=134121_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=134121/model=mpaeu/predictions/taxonid=134121_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=134121/model=mpaeu/metrics/taxonid=134121_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 31,
+    "height": 26,
+    "bounds": [
+      2.7500000932611215,
+      54.34999907828264,
+      4.300000145826473,
+      55.64999905623605
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.69",
+    "value": 69.0
+  },
+  "statistics": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 65.39114391143912,
+    "median": 66.0,
+    "sd": 4.674867539764613,
+    "min": 56.0,
+    "max": 78.0,
+    "area_weighted_mean": 65.37999524000297,
+    "suitable_cells": 42,
+    "suitable_area_km2": 742.7516880093157,
+    "suitable_fraction": 0.15444775478565376
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 61.025830258302584,
+    "median": 61.0,
+    "sd": 6.6245710543283165,
+    "min": 47.0,
+    "max": 77.0,
+    "area_weighted_mean": 61.01379732302428,
+    "suitable_cells": 37,
+    "suitable_area_km2": 656.5171327678034,
+    "suitable_fraction": 0.13651614499330555
+  },
+  "change": {
+    "common_valid_cells": 271,
+    "common_valid_area_km2": 4809.08051424978,
+    "current_suitable_area_km2": 656.5171327678034,
+    "future_suitable_area_km2": 742.7516880093157,
+    "gain_area_km2": 618.0699527480125,
+    "loss_area_km2": 531.8353975065003,
+    "stable_area_km2": 124.68173526130316,
+    "gain_cells": 35,
+    "loss_cells": 30,
+    "stable_cells": 7,
+    "net_change_km2": 86.23455524151223,
+    "pct_change": 13.135156866045051,
+    "mean_suitability_change": 4.365313653136532
+  },
+  "runtime_s": 5.16
+}

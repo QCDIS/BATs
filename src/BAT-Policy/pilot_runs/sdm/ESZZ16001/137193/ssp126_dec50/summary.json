@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T13:51:16+00:00"
+  },
+  "parameters": {
+    "taxonid": 137193,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp126",
+    "decade": "dec50",
+    "aoi": "ESZZ16001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.17460529,
+      42.23399954,
+      3.5998257,
+      42.62154092
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Bulweria bulwerii",
+    "family": "Procellariidae",
+    "class": "Aves",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137193/model=mpaeu/predictions/taxonid=137193_model=mpaeu_method=ensemble_scen=ssp126_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137193/model=mpaeu/predictions/taxonid=137193_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137193/model=mpaeu/predictions/taxonid=137193_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137193/model=mpaeu/metrics/taxonid=137193_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 9,
+    "height": 9,
+    "bounds": [
+      3.1500001068263543,
+      42.199999284333536,
+      3.600000122087263,
+      42.64999927670202
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.5",
+    "value": 50.0
+  },
+  "statistics": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 59.525,
+    "median": 67.5,
+    "sd": 13.628990241393527,
+    "min": 37.0,
+    "max": 79.0,
+    "area_weighted_mean": 59.538738085018494,
+    "suitable_cells": 25,
+    "suitable_area_km2": 572.0018839559363,
+    "suitable_fraction": 0.6254860007783685
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 76.7,
+    "median": 79.0,
+    "sd": 10.419213022104884,
+    "min": 62.0,
+    "max": 94.0,
+    "area_weighted_mean": 76.70615695697587,
+    "suitable_cells": 40,
+    "suitable_area_km2": 914.4919042858266,
+    "suitable_fraction": 1.0
+  },
+  "change": {
+    "common_valid_cells": 40,
+    "common_valid_area_km2": 914.4919042858266,
+    "current_suitable_area_km2": 914.4919042858266,
+    "future_suitable_area_km2": 572.0018839559363,
+    "gain_area_km2": 0.0,
+    "loss_area_km2": 342.4900203298902,
+    "stable_area_km2": 572.0018839559363,
+    "gain_cells": 0,
+    "loss_cells": 15,
+    "stable_cells": 25,
+    "net_change_km2": -342.4900203298904,
+    "pct_change": -37.451399922163155,
+    "mean_suitability_change": -17.175000000000004
+  },
+  "runtime_s": 7.39
+}

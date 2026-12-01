@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:30:17+00:00"
+  },
+  "parameters": {
+    "taxonid": 107253,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp585",
+    "decade": "dec100",
+    "aoi": "NL2008001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      2.76328554,
+      54.37888559,
+      4.26007141,
+      55.64509033
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Homarus gammarus",
+    "family": "Nephropidae",
+    "class": "Malacostraca",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=107253/model=mpaeu/predictions/taxonid=107253_model=mpaeu_method=ensemble_scen=ssp585_dec100_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=107253/model=mpaeu/predictions/taxonid=107253_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=107253/model=mpaeu/predictions/taxonid=107253_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=107253/model=mpaeu/metrics/taxonid=107253_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 31,
+    "height": 26,
+    "bounds": [
+      2.7500000932611215,
+      54.34999907828264,
+      4.300000145826473,
+      55.64999905623605
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.68",
+    "value": 68.0
+  },
+  "statistics": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 67.34317343173431,
+    "median": 69.0,
+    "sd": 3.418575732674667,
+    "min": 60.0,
+    "max": 78.0,
+    "area_weighted_mean": 67.34410558342122,
+    "suitable_cells": 206,
+    "suitable_area_km2": 3655.7561950659438,
+    "suitable_fraction": 0.7601777895449198
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 82.45018450184502,
+    "median": 84.0,
+    "sd": 3.595342154206115,
+    "min": 65.0,
+    "max": 88.0,
+    "area_weighted_mean": 82.45023685751362,
+    "suitable_cells": 268,
+    "suitable_area_km2": 4755.793226994467,
+    "suitable_fraction": 0.9889194437278773
+  },
+  "change": {
+    "common_valid_cells": 271,
+    "common_valid_area_km2": 4809.08051424978,
+    "current_suitable_area_km2": 4755.793226994467,
+    "future_suitable_area_km2": 3655.7561950659438,
+    "gain_area_km2": 53.287287255313714,
+    "loss_area_km2": 1153.3243191838355,
+    "stable_area_km2": 3602.4689078106303,
+    "gain_cells": 3,
+    "loss_cells": 65,
+    "stable_cells": 203,
+    "net_change_km2": -1100.037031928523,
+    "pct_change": -23.130463824301227,
+    "mean_suitability_change": -15.107011070110701
+  },
+  "runtime_s": 5.28
+}

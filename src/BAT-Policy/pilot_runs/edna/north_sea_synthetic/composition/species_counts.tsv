@@ -1,0 +1,15 @@
+taxon	lineage	n_asvs	total_reads	S01	S02	S03	S04	S05	S06
+Clupea harengus	Eukaryota; Metazoa; Chordata; Actinopteri; Clupeiformes; Clupeidae; Clupea	1	5340	910	1100	1300	1250	400	380
+Pleuronectes platessa	Eukaryota; Metazoa; Chordata; Actinopteri; Pleuronectiformes; Pleuronectidae; Pleuronectes	1	3060	300	280	520	610	700	650
+Mytilus edulis	Eukaryota; Metazoa; Mollusca; Bivalvia; Mytilida; Mytilidae; Mytilus	1	2370	0	0	150	220	900	1100
+Solea solea	Eukaryota; Metazoa; Chordata; Actinopteri; Pleuronectiformes; Soleidae; Solea	1	2070	0	0	350	400	600	720
+Gadus morhua	Eukaryota; Metazoa; Chordata; Actinopteri; Gadiformes; Gadidae; Gadus	2	1820	900	700	120	100	0	0
+Ammodytes tobianus	Eukaryota; Metazoa; Chordata; Actinopteri; Perciformes; Ammodytidae; Ammodytes	1	1700	700	820	90	60	30	0
+Merlangius merlangus	Eukaryota; Metazoa; Chordata; Actinopteri; Gadiformes; Gadidae; Merlangius	1	1560	260	300	410	380	120	90
+Scomber scombrus	Eukaryota; Metazoa; Chordata; Actinopteri; Scombriformes; Scombridae; Scomber	1	1250	450	500	300	0	0	0
+Alosa fallax	Eukaryota; Metazoa; Chordata; Actinopteri; Clupeiformes; Alosidae; Alosa	1	495	0	0	0	25	210	260
+Raja clavata	Eukaryota; Metazoa; Chordata; Chondrichthyes; Rajiformes; Rajidae; Raja	1	98	3	40	55	0	0	0
+Lophius piscatorius	Eukaryota; Metazoa; Chordata; Actinopteri; Lophiiformes; Lophiidae; Lophius	1	75	40	35	0	0	0	0
+Anguilla anguilla	Eukaryota; Metazoa; Chordata; Actinopteri; Anguilliformes; Anguillidae; Anguilla	1	46	0	0	0	0	1	45
+Phocoena phocoena	Eukaryota; Metazoa; Chordata; Mammalia; Artiodactyla; Phocoenidae; Phocoena	1	42	0	12	0	30	0	0
+Unassigned		3	1784	165	220	212	188	470	529

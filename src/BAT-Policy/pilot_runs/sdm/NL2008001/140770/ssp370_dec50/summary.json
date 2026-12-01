@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:35:04+00:00"
+  },
+  "parameters": {
+    "taxonid": 140770,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp370",
+    "decade": "dec50",
+    "aoi": "NL2008001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      2.76328554,
+      54.37888559,
+      4.26007141,
+      55.64509033
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Pholas dactylus",
+    "family": "Pholadidae",
+    "class": "Bivalvia",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140770/model=mpaeu/predictions/taxonid=140770_model=mpaeu_method=ensemble_scen=ssp370_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140770/model=mpaeu/predictions/taxonid=140770_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140770/model=mpaeu/predictions/taxonid=140770_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140770/model=mpaeu/metrics/taxonid=140770_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 31,
+    "height": 26,
+    "bounds": [
+      2.7500000932611215,
+      54.34999907828264,
+      4.300000145826473,
+      55.64999905623605
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.59",
+    "value": 59.0
+  },
+  "statistics": {
+    "n_cells": 0,
+    "valid_area_km2": 0.0,
+    "mean": null,
+    "median": null,
+    "sd": null,
+    "min": null,
+    "max": null,
+    "area_weighted_mean": null,
+    "suitable_cells": null,
+    "suitable_area_km2": null,
+    "suitable_fraction": null
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 0,
+    "valid_area_km2": 0.0,
+    "mean": null,
+    "median": null,
+    "sd": null,
+    "min": null,
+    "max": null,
+    "area_weighted_mean": null,
+    "suitable_cells": null,
+    "suitable_area_km2": null,
+    "suitable_fraction": null
+  },
+  "change": {
+    "common_valid_cells": 0,
+    "common_valid_area_km2": 0.0,
+    "current_suitable_area_km2": 0.0,
+    "future_suitable_area_km2": 0.0,
+    "gain_area_km2": 0.0,
+    "loss_area_km2": 0.0,
+    "stable_area_km2": 0.0,
+    "gain_cells": 0,
+    "loss_cells": 0,
+    "stable_cells": 0,
+    "net_change_km2": 0.0,
+    "pct_change": null,
+    "mean_suitability_change": null
+  },
+  "runtime_s": 5.31
+}

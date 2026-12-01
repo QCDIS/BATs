@@ -1,0 +1,5 @@
+habitat_id,framework,code_original,name,priority,match,area_km2,pct_of_aoi,eunis_classes
+HD1160,HD Annex I,1160,Large shallow inlets and bays,False,not inferable,2575.36,54.338,MB32;MB52;MB62;MC32;MC52;MC62
+HD1110,HD Annex I,1110,Sandbanks which are slightly covered by sea water all the time,False,candidate,2561.72,54.05,MB32;MB52;MB62;MC32;MC52
+HD1130,HD Annex I,1130,Estuaries,False,not inferable,200.76,4.236,MB32;MB52;MB62
+HD1150,HD Annex I,1150,Coastal lagoons,True,not inferable,164.24,3.465,MB52

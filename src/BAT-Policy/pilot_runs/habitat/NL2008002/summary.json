@@ -1,0 +1,781 @@
+{
+  "tool": {
+    "name": "habitat_diversity_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T13:59:25+00:00"
+  },
+  "parameters": {
+    "aoi": "NL2008002.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds_wgs84": [
+      2.78348385,
+      53.84812278,
+      3.31776409,
+      54.29246987
+    ],
+    "crs": "EPSG:3035",
+    "resolution_m": 200.0,
+    "bathymetry": "emodnet",
+    "habitats": "emodnet",
+    "habitats_required": false,
+    "env_source": "biooracle",
+    "env_vars": [
+      "thetao",
+      "so",
+      "sws"
+    ],
+    "schemes": [
+      "landform",
+      "depth_zone",
+      "substrate",
+      "biozone",
+      "eunis",
+      "combined",
+      "kmeans"
+    ],
+    "primary_scheme": "combined",
+    "window": 9,
+    "window_min_valid": 0.5,
+    "depth_breaks_m": [
+      30.0,
+      80.0,
+      200.0,
+      1000.0
+    ],
+    "bpi_fine_m": [
+      200.0,
+      1000.0
+    ],
+    "bpi_broad_m": [
+      1000.0,
+      5000.0
+    ],
+    "bpi_threshold": 1.0,
+    "slope_threshold_deg": 2.0,
+    "vrm_window": 3,
+    "n_clusters": 6,
+    "kmeans_features": "depth,slope,vrm,bpi_broad,env",
+    "seed": 42,
+    "min_depth_m": 0.0
+  },
+  "sources": {
+    "bathymetry": {
+      "source": "EMODnet Bathymetry DTM",
+      "coverage": "emodnet__mean",
+      "url": "https://ows.emodnet-bathymetry.eu/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageId=emodnet__mean&subset=Lat%2853.775241%2C54.365352%29&subset=Long%282.665745%2C3.435503%29&format=image%2Ftiff",
+      "tiles": 1,
+      "tiles_skipped_outside_coverage": 0,
+      "scale_factor": 1.0,
+      "licence": "CC-BY 4.0"
+    },
+    "habitats": {
+      "source": "EMODnet Seabed Habitats EUSeaMap 2025",
+      "layer": "emodnet_view:eusm2025_eunis2019_200",
+      "url": "https://ows.emodnet-seabedhabitats.eu/geoserver/emodnet_view/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet_view%3Aeusm2025_eunis2019_200&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=2.670745%2C53.780241%2C3.430503%2C54.360352%2CEPSG%3A4326",
+      "features": 266,
+      "number_matched": 266,
+      "pages": 1,
+      "licence": "CC-BY 4.0"
+    },
+    "environment": {
+      "thetao": {
+        "source": "Bio-ORACLE v3",
+        "dataset": "thetao_baseline_2000_2019_depthmax",
+        "variable": "thetao_mean",
+        "url": "https://erddap.bio-oracle.org/erddap/griddap/thetao_baseline_2000_2019_depthmax.csv?thetao_mean%5B(last)%5D%5B(53.6852):1:(54.4554)%5D%5B(2.5757):1:(3.5255)%5D",
+        "licence": "CC-BY 4.0"
+      },
+      "so": {
+        "source": "Bio-ORACLE v3",
+        "dataset": "so_baseline_2000_2019_depthmax",
+        "variable": "so_mean",
+        "url": "https://erddap.bio-oracle.org/erddap/griddap/so_baseline_2000_2019_depthmax.csv?so_mean%5B(last)%5D%5B(53.6852):1:(54.4554)%5D%5B(2.5757):1:(3.5255)%5D",
+        "licence": "CC-BY 4.0"
+      },
+      "sws": {
+        "source": "Bio-ORACLE v3",
+        "dataset": "sws_baseline_2000_2019_depthmax",
+        "variable": "sws_mean",
+        "url": "https://erddap.bio-oracle.org/erddap/griddap/sws_baseline_2000_2019_depthmax.csv?sws_mean%5B(last)%5D%5B(53.6852):1:(54.4554)%5D%5B(2.5757):1:(3.5255)%5D",
+        "licence": "CC-BY 4.0"
+      }
+    }
+  },
+  "grid": {
+    "crs": "EPSG:3035",
+    "resolution_m": 200.0,
+    "width": 199,
+    "height": 264,
+    "bounds": [
+      3846800.0,
+      3435800.0,
+      3886600.0,
+      3488600.0
+    ],
+    "cell_area_km2": 0.04,
+    "bathymetry_resampling": "average",
+    "bathymetry_source_res_m": 68.0
+  },
+  "area": {
+    "aoi_cells": 38487,
+    "sea_cells": 38487,
+    "sea_area_km2": 1539.48,
+    "land_or_nodata_fraction": 0.0
+  },
+  "terrain": {
+    "depth_m": {
+      "n": 38487,
+      "mean": 43.092801,
+      "sd": 7.370249,
+      "min": 28.350516,
+      "p10": 35.521499,
+      "median": 41.595147,
+      "p90": 54.314477,
+      "max": 70.905661
+    },
+    "slope_deg": {
+      "n": 38487,
+      "mean": 0.157653,
+      "sd": 0.263993,
+      "min": 0.000206,
+      "p10": 0.032283,
+      "median": 0.090267,
+      "p90": 0.294106,
+      "max": 3.514221
+    },
+    "vrm": {
+      "n": 38487,
+      "mean": 4e-06,
+      "sd": 1.6e-05,
+      "min": 0.0,
+      "p10": 0.0,
+      "median": 0.0,
+      "p90": 4e-06,
+      "max": 0.000311
+    },
+    "bpi_fine_m": {
+      "n": 38487,
+      "mean": -0.006824,
+      "sd": 1.192153,
+      "min": -11.353816,
+      "p10": -0.71452,
+      "median": -0.011463,
+      "p90": 0.824903,
+      "max": 9.861124
+    },
+    "bpi_broad_m": {
+      "n": 38487,
+      "mean": -0.109777,
+      "sd": 3.762742,
+      "min": -18.309441,
+      "p10": -4.243741,
+      "median": -0.004747,
+      "p90": 4.145147,
+      "max": 10.907097
+    }
+  },
+  "environment": {
+    "thetao": {
+      "n": 38487,
+      "mean": 9.344527,
+      "sd": 0.20926,
+      "min": 8.93244,
+      "p10": 9.08604,
+      "median": 9.315278,
+      "p90": 9.637834,
+      "max": 9.863647
+    },
+    "so": {
+      "n": 38487,
+      "mean": 34.655771,
+      "sd": 0.018768,
+      "min": 34.609935,
+      "p10": 34.632959,
+      "median": 34.651801,
+      "p90": 34.682659,
+      "max": 34.700444
+    },
+    "sws": {
+      "n": 38487,
+      "mean": 0.011572,
+      "sd": 0.004979,
+      "min": 0.00292,
+      "p10": 0.006696,
+      "median": 0.01014,
+      "p90": 0.019537,
+      "max": 0.030452
+    }
+  },
+  "diversity": {
+    "landform": {
+      "richness": 6,
+      "shannon": 0.887948,
+      "simpson": 0.436875,
+      "inverse_simpson": 1.775806,
+      "evenness": 0.495573,
+      "effective_number": 2.430139,
+      "classified_cells": 38487,
+      "classified_area_km2": 1539.48,
+      "classified_fraction": 1.0,
+      "note": "benthic terrain landform from standardised fine/broad BPI and slope",
+      "classes": [
+        {
+          "code": 1,
+          "label": "Broad depression",
+          "n_cells": 4136,
+          "area_km2": 165.44,
+          "proportion": 0.107465
+        },
+        {
+          "code": 2,
+          "label": "Broad crest / high",
+          "n_cells": 4466,
+          "area_km2": 178.64,
+          "proportion": 0.116039
+        },
+        {
+          "code": 3,
+          "label": "Slope",
+          "n_cells": 47,
+          "area_km2": 1.88,
+          "proportion": 0.001221
+        },
+        {
+          "code": 4,
+          "label": "Local depression",
+          "n_cells": 650,
+          "area_km2": 26.0,
+          "proportion": 0.016889
+        },
+        {
+          "code": 5,
+          "label": "Local crest",
+          "n_cells": 980,
+          "area_km2": 39.2,
+          "proportion": 0.025463
+        },
+        {
+          "code": 6,
+          "label": "Flat",
+          "n_cells": 28208,
+          "area_km2": 1128.32,
+          "proportion": 0.732923
+        }
+      ]
+    },
+    "depth_zone": {
+      "richness": 2,
+      "shannon": 0.011802,
+      "simpson": 0.003165,
+      "inverse_simpson": 1.003175,
+      "evenness": 0.017027,
+      "effective_number": 1.011872,
+      "classified_cells": 38487,
+      "classified_area_km2": 1539.48,
+      "classified_fraction": 1.0,
+      "note": "depth bands with breaks [30.0, 80.0, 200.0, 1000.0] m",
+      "classes": [
+        {
+          "code": 1,
+          "label": "0-30 m",
+          "n_cells": 61,
+          "area_km2": 2.44,
+          "proportion": 0.001585
+        },
+        {
+          "code": 2,
+          "label": "30-80 m",
+          "n_cells": 38426,
+          "area_km2": 1537.04,
+          "proportion": 0.998415
+        }
+      ]
+    },
+    "substrate": {
+      "richness": 4,
+      "shannon": 1.013911,
+      "simpson": 0.5832,
+      "inverse_simpson": 2.399233,
+      "evenness": 0.731382,
+      "effective_number": 2.75636,
+      "classified_cells": 38397,
+      "classified_area_km2": 1535.88,
+      "classified_fraction": 0.9977,
+      "note": "EUSeaMap attribute 'substrate'",
+      "classes": [
+        {
+          "code": 1,
+          "label": "Coarse substrate",
+          "n_cells": 12346,
+          "area_km2": 493.84,
+          "proportion": 0.321536
+        },
+        {
+          "code": 2,
+          "label": "Muddy sand",
+          "n_cells": 735,
+          "area_km2": 29.4,
+          "proportion": 0.019142
+        },
+        {
+          "code": 3,
+          "label": "Sand",
+          "n_cells": 21057,
+          "area_km2": 842.28,
+          "proportion": 0.548402
+        },
+        {
+          "code": 4,
+          "label": "Sandy mud",
+          "n_cells": 4259,
+          "area_km2": 170.36,
+          "proportion": 0.11092
+        }
+      ]
+    },
+    "biozone": {
+      "richness": 2,
+      "shannon": 0.002194,
+      "simpson": 0.000469,
+      "inverse_simpson": 1.000469,
+      "evenness": 0.003165,
+      "effective_number": 1.002196,
+      "classified_cells": 38397,
+      "classified_area_km2": 1535.88,
+      "classified_fraction": 0.9977,
+      "note": "EUSeaMap attribute 'biozone'",
+      "classes": [
+        {
+          "code": 1,
+          "label": "Deep circalittoral",
+          "n_cells": 38388,
+          "area_km2": 1535.52,
+          "proportion": 0.999766
+        },
+        {
+          "code": 2,
+          "label": "Shallow circalittoral",
+          "n_cells": 9,
+          "area_km2": 0.36,
+          "proportion": 0.000234
+        }
+      ]
+    },
+    "eunis": {
+      "richness": 4,
+      "shannon": 0.961626,
+      "simpson": 0.579211,
+      "inverse_simpson": 2.376486,
+      "evenness": 0.693667,
+      "effective_number": 2.615947,
+      "classified_cells": 38397,
+      "classified_area_km2": 1535.88,
+      "classified_fraction": 0.9977,
+      "note": "EUSeaMap attribute 'eunis2019d'",
+      "classes": [
+        {
+          "code": 1,
+          "label": "MC52: Atlantic circalittoral sand",
+          "n_cells": 9,
+          "area_km2": 0.36,
+          "proportion": 0.000234
+        },
+        {
+          "code": 2,
+          "label": "MD32: Atlantic offshore circalittoral coarse sediment",
+          "n_cells": 12346,
+          "area_km2": 493.84,
+          "proportion": 0.321536
+        },
+        {
+          "code": 3,
+          "label": "MD52: Atlantic offshore circalittoral sand",
+          "n_cells": 21048,
+          "area_km2": 841.92,
+          "proportion": 0.548168
+        },
+        {
+          "code": 4,
+          "label": "MD62: Atlantic offshore circalittoral mud",
+          "n_cells": 4994,
+          "area_km2": 199.76,
+          "proportion": 0.130062
+        }
+      ]
+    },
+    "combined": {
+      "richness": 23,
+      "shannon": 1.698871,
+      "simpson": 0.722409,
+      "inverse_simpson": 3.602419,
+      "evenness": 0.541819,
+      "effective_number": 5.467771,
+      "classified_cells": 38397,
+      "classified_area_km2": 1535.88,
+      "classified_fraction": 0.9977,
+      "note": "biozone x substrate x landform",
+      "classes": [
+        {
+          "code": 1,
+          "label": "Deep circalittoral | Coarse substrate | Broad depression",
+          "n_cells": 49,
+          "area_km2": 1.96,
+          "proportion": 0.001276
+        },
+        {
+          "code": 2,
+          "label": "Deep circalittoral | Coarse substrate | Broad crest / high",
+          "n_cells": 1048,
+          "area_km2": 41.92,
+          "proportion": 0.027294
+        },
+        {
+          "code": 3,
+          "label": "Deep circalittoral | Coarse substrate | Local depression",
+          "n_cells": 120,
+          "area_km2": 4.8,
+          "proportion": 0.003125
+        },
+        {
+          "code": 4,
+          "label": "Deep circalittoral | Coarse substrate | Local crest",
+          "n_cells": 207,
+          "area_km2": 8.28,
+          "proportion": 0.005391
+        },
+        {
+          "code": 5,
+          "label": "Deep circalittoral | Coarse substrate | Flat",
+          "n_cells": 10922,
+          "area_km2": 436.88,
+          "proportion": 0.284449
+        },
+        {
+          "code": 6,
+          "label": "Deep circalittoral | Muddy sand | Broad depression",
+          "n_cells": 453,
+          "area_km2": 18.12,
+          "proportion": 0.011798
+        },
+        {
+          "code": 7,
+          "label": "Deep circalittoral | Muddy sand | Broad crest / high",
+          "n_cells": 10,
+          "area_km2": 0.4,
+          "proportion": 0.00026
+        },
+        {
+          "code": 8,
+          "label": "Deep circalittoral | Muddy sand | Local depression",
+          "n_cells": 2,
+          "area_km2": 0.08,
+          "proportion": 5.2e-05
+        },
+        {
+          "code": 9,
+          "label": "Deep circalittoral | Muddy sand | Local crest",
+          "n_cells": 75,
+          "area_km2": 3.0,
+          "proportion": 0.001953
+        },
+        {
+          "code": 10,
+          "label": "Deep circalittoral | Muddy sand | Flat",
+          "n_cells": 195,
+          "area_km2": 7.8,
+          "proportion": 0.005079
+        },
+        {
+          "code": 11,
+          "label": "Deep circalittoral | Sand | Broad depression",
+          "n_cells": 577,
+          "area_km2": 23.08,
+          "proportion": 0.015027
+        },
+        {
+          "code": 12,
+          "label": "Deep circalittoral | Sand | Broad crest / high",
+          "n_cells": 2957,
+          "area_km2": 118.28,
+          "proportion": 0.077011
+        },
+        {
+          "code": 13,
+          "label": "Deep circalittoral | Sand | Slope",
+          "n_cells": 10,
+          "area_km2": 0.4,
+          "proportion": 0.00026
+        },
+        {
+          "code": 14,
+          "label": "Deep circalittoral | Sand | Local depression",
+          "n_cells": 500,
+          "area_km2": 20.0,
+          "proportion": 0.013022
+        },
+        {
+          "code": 15,
+          "label": "Deep circalittoral | Sand | Local crest",
+          "n_cells": 603,
+          "area_km2": 24.12,
+          "proportion": 0.015704
+        },
+        {
+          "code": 16,
+          "label": "Deep circalittoral | Sand | Flat",
+          "n_cells": 16401,
+          "area_km2": 656.04,
+          "proportion": 0.427143
+        },
+        {
+          "code": 17,
+          "label": "Deep circalittoral | Sandy mud | Broad depression",
+          "n_cells": 3048,
+          "area_km2": 121.92,
+          "proportion": 0.079381
+        },
+        {
+          "code": 18,
+          "label": "Deep circalittoral | Sandy mud | Broad crest / high",
+          "n_cells": 423,
+          "area_km2": 16.92,
+          "proportion": 0.011016
+        },
+        {
+          "code": 19,
+          "label": "Deep circalittoral | Sandy mud | Slope",
+          "n_cells": 36,
+          "area_km2": 1.44,
+          "proportion": 0.000938
+        },
+        {
+          "code": 20,
+          "label": "Deep circalittoral | Sandy mud | Local depression",
+          "n_cells": 25,
+          "area_km2": 1.0,
+          "proportion": 0.000651
+        },
+        {
+          "code": 21,
+          "label": "Deep circalittoral | Sandy mud | Local crest",
+          "n_cells": 94,
+          "area_km2": 3.76,
+          "proportion": 0.002448
+        },
+        {
+          "code": 22,
+          "label": "Deep circalittoral | Sandy mud | Flat",
+          "n_cells": 633,
+          "area_km2": 25.32,
+          "proportion": 0.016486
+        },
+        {
+          "code": 23,
+          "label": "Shallow circalittoral | Sand | Broad crest / high",
+          "n_cells": 9,
+          "area_km2": 0.36,
+          "proportion": 0.000234
+        }
+      ]
+    },
+    "kmeans": {
+      "richness": 6,
+      "shannon": 1.598012,
+      "simpson": 0.777029,
+      "inverse_simpson": 4.484882,
+      "evenness": 0.891867,
+      "effective_number": 4.943195,
+      "classified_cells": 38487,
+      "classified_area_km2": 1539.48,
+      "classified_fraction": 1.0,
+      "note": "k-means (k=6, seed 42) on standardised ['depth', 'slope', 'vrm', 'bpi_broad', 'thetao', 'so', 'sws']",
+      "classes": [
+        {
+          "code": 1,
+          "label": "K1: depth=37.5, slope=0.0966, vrm=4.94e-07, bpi_broad=0.185",
+          "n_cells": 8783,
+          "area_km2": 351.32,
+          "proportion": 0.228207
+        },
+        {
+          "code": 2,
+          "label": "K2: depth=39.6, slope=0.16, vrm=3.49e-06, bpi_broad=1.48",
+          "n_cells": 4619,
+          "area_km2": 184.76,
+          "proportion": 0.120015
+        },
+        {
+          "code": 3,
+          "label": "K3: depth=40, slope=0.0831, vrm=5.4e-07, bpi_broad=0.0602",
+          "n_cells": 8712,
+          "area_km2": 348.48,
+          "proportion": 0.226362
+        },
+        {
+          "code": 4,
+          "label": "K4: depth=45.3, slope=0.164, vrm=1.79e-06, bpi_broad=-0.0904",
+          "n_cells": 11943,
+          "area_km2": 477.72,
+          "proportion": 0.310313
+        },
+        {
+          "code": 5,
+          "label": "K5: depth=52, slope=1.5, vrm=8.94e-05, bpi_broad=-0.602",
+          "n_cells": 901,
+          "area_km2": 36.04,
+          "proportion": 0.023411
+        },
+        {
+          "code": 6,
+          "label": "K6: depth=59.5, slope=0.125, vrm=3.75e-06, bpi_broad=-2.09",
+          "n_cells": 3529,
+          "area_km2": 141.16,
+          "proportion": 0.091693
+        }
+      ]
+    }
+  },
+  "window_diversity": {
+    "scheme": "combined",
+    "window_cells": 9,
+    "window_m": 1800.0,
+    "min_valid_fraction": 0.5,
+    "richness": {
+      "n": 38361,
+      "mean": 2.472589,
+      "sd": 1.648416,
+      "min": 1.0,
+      "p10": 1.0,
+      "median": 2.0,
+      "p90": 5.0,
+      "max": 13.0
+    },
+    "shannon": {
+      "n": 38361,
+      "mean": 0.431363,
+      "sd": 0.444414,
+      "min": 0.0,
+      "p10": 0.0,
+      "median": 0.322362,
+      "p90": 1.074141,
+      "max": 2.231207
+    },
+    "simpson": {
+      "n": 38361,
+      "mean": 0.242204,
+      "sd": 0.243886,
+      "min": 0.0,
+      "p10": 0.0,
+      "median": 0.160951,
+      "p90": 0.598689,
+      "max": 0.877915
+    },
+    "evenness": {
+      "n": 25919,
+      "mean": 0.579226,
+      "sd": 0.268169,
+      "min": 0.09597,
+      "p10": 0.167027,
+      "median": 0.619694,
+      "p90": 0.929624,
+      "max": 1.0
+    }
+  },
+  "kmeans": {
+    "features": [
+      "depth",
+      "slope",
+      "vrm",
+      "bpi_broad",
+      "thetao",
+      "so",
+      "sws"
+    ],
+    "k": 6,
+    "seed": 42,
+    "centres": [
+      {
+        "code": 1,
+        "depth": 37.48294,
+        "slope": 0.09657,
+        "vrm": 0.0,
+        "bpi_broad": 0.18521,
+        "thetao": 9.60655,
+        "so": 34.63573,
+        "sws": 0.00979
+      },
+      {
+        "code": 2,
+        "depth": 39.59939,
+        "slope": 0.15952,
+        "vrm": 0.0,
+        "bpi_broad": 1.48062,
+        "thetao": 9.20601,
+        "so": 34.65305,
+        "sws": 0.01002
+      },
+      {
+        "code": 3,
+        "depth": 39.98776,
+        "slope": 0.0831,
+        "vrm": 0.0,
+        "bpi_broad": 0.06017,
+        "thetao": 9.46432,
+        "so": 34.65254,
+        "sws": 0.01929
+      },
+      {
+        "code": 4,
+        "depth": 45.32499,
+        "slope": 0.16423,
+        "vrm": 0.0,
+        "bpi_broad": -0.09037,
+        "thetao": 9.22885,
+        "so": 34.67632,
+        "sws": 0.00864
+      },
+      {
+        "code": 5,
+        "depth": 52.00319,
+        "slope": 1.50385,
+        "vrm": 9e-05,
+        "bpi_broad": -0.60151,
+        "thetao": 9.06622,
+        "so": 34.64669,
+        "sws": 0.00972
+      },
+      {
+        "code": 6,
+        "depth": 59.46325,
+        "slope": 0.12532,
+        "vrm": 0.0,
+        "bpi_broad": -2.088,
+        "thetao": 9.04052,
+        "so": 34.64996,
+        "sws": 0.0094
+      }
+    ]
+  },
+  "warnings": [
+    "substrate: 90 valid sea cells without an EUSeaMap value (no polygon or placeholder such as 'Na'/'Seabed') (0.2% of AOI); left unclassified",
+    "biozone: 90 valid sea cells without an EUSeaMap value (no polygon or placeholder such as 'Na'/'Seabed') (0.2% of AOI); left unclassified",
+    "eunis: 90 valid sea cells without an EUSeaMap value (no polygon or placeholder such as 'Na'/'Seabed') (0.2% of AOI); left unclassified"
+  ],
+  "outputs": {
+    "terrain": "terrain_cog.tif",
+    "environment": "environment_cog.tif",
+    "class_landform": "class_landform_cog.tif",
+    "class_depth_zone": "class_depth_zone_cog.tif",
+    "class_substrate": "class_substrate_cog.tif",
+    "class_biozone": "class_biozone_cog.tif",
+    "class_eunis": "class_eunis_cog.tif",
+    "class_combined": "class_combined_cog.tif",
+    "class_kmeans": "class_kmeans_cog.tif",
+    "window_diversity": "diversity_combined_cog.tif",
+    "classes": "classes.csv",
+    "quicklook": "quicklook.png",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "runtime_s": 90.59
+}

@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T13:51:05+00:00"
+  },
+  "parameters": {
+    "taxonid": 416687,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp245",
+    "decade": "dec100",
+    "aoi": "ESZZ16001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.17460529,
+      42.23399954,
+      3.5998257,
+      42.62154092
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Branta ruficollis",
+    "family": "Anatidae",
+    "class": "Aves",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=416687/model=mpaeu/predictions/taxonid=416687_model=mpaeu_method=ensemble_scen=ssp245_dec100_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=416687/model=mpaeu/predictions/taxonid=416687_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=416687/model=mpaeu/predictions/taxonid=416687_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=416687/model=mpaeu/metrics/taxonid=416687_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 9,
+    "height": 9,
+    "bounds": [
+      3.1500001068263543,
+      42.199999284333536,
+      3.600000122087263,
+      42.64999927670202
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.72",
+    "value": 72.0
+  },
+  "statistics": {
+    "n_cells": 9,
+    "valid_area_km2": 205.93937225514946,
+    "mean": 0.0,
+    "median": 0.0,
+    "sd": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "area_weighted_mean": 0.0,
+    "suitable_cells": 0,
+    "suitable_area_km2": 0.0,
+    "suitable_fraction": 0.0
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 9,
+    "valid_area_km2": 205.93937225514946,
+    "mean": 6.555555555555555,
+    "median": 3.0,
+    "sd": 7.484964352488573,
+    "min": 2.0,
+    "max": 26.0,
+    "area_weighted_mean": 6.552090406351044,
+    "suitable_cells": 0,
+    "suitable_area_km2": 0.0,
+    "suitable_fraction": 0.0
+  },
+  "change": {
+    "common_valid_cells": 9,
+    "common_valid_area_km2": 205.93937225514946,
+    "current_suitable_area_km2": 0.0,
+    "future_suitable_area_km2": 0.0,
+    "gain_area_km2": 0.0,
+    "loss_area_km2": 0.0,
+    "stable_area_km2": 0.0,
+    "gain_cells": 0,
+    "loss_cells": 0,
+    "stable_cells": 0,
+    "net_change_km2": 0.0,
+    "pct_change": null,
+    "mean_suitability_change": -6.555555555555555
+  },
+  "runtime_s": 7.45
+}

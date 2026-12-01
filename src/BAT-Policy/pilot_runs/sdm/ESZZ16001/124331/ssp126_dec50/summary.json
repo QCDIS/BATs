@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:25:57+00:00"
+  },
+  "parameters": {
+    "taxonid": 124331,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp126",
+    "decade": "dec50",
+    "aoi": "ESZZ16001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.17460529,
+      42.23399954,
+      3.5998257,
+      42.62154092
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Centrostephanus longispinus",
+    "family": "Diadematidae",
+    "class": "Echinoidea",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=124331/model=mpaeu/predictions/taxonid=124331_model=mpaeu_method=ensemble_scen=ssp126_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=124331/model=mpaeu/predictions/taxonid=124331_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=124331/model=mpaeu/predictions/taxonid=124331_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=124331/model=mpaeu/metrics/taxonid=124331_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 9,
+    "height": 9,
+    "bounds": [
+      3.1500001068263543,
+      42.199999284333536,
+      3.600000122087263,
+      42.64999927670202
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.64",
+    "value": 64.0
+  },
+  "statistics": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 73.675,
+    "median": 74.0,
+    "sd": 11.51387749630853,
+    "min": 40.0,
+    "max": 89.0,
+    "area_weighted_mean": 73.67829131905403,
+    "suitable_cells": 33,
+    "suitable_area_km2": 754.4763508364521,
+    "suitable_fraction": 0.8250224494066584
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 72.725,
+    "median": 72.5,
+    "sd": 13.175711555737701,
+    "min": 38.0,
+    "max": 95.0,
+    "area_weighted_mean": 72.72958839025745,
+    "suitable_cells": 32,
+    "suitable_area_km2": 731.640077059038,
+    "suitable_fraction": 0.8000509065527629
+  },
+  "change": {
+    "common_valid_cells": 40,
+    "common_valid_area_km2": 914.4919042858266,
+    "current_suitable_area_km2": 731.640077059038,
+    "future_suitable_area_km2": 754.4763508364521,
+    "gain_area_km2": 22.836273777414235,
+    "loss_area_km2": 0.0,
+    "stable_area_km2": 731.640077059038,
+    "gain_cells": 1,
+    "loss_cells": 0,
+    "stable_cells": 32,
+    "net_change_km2": 22.83627377741402,
+    "pct_change": 3.1212442420060733,
+    "mean_suitability_change": 0.9500000000000028
+  },
+  "runtime_s": 5.1
+}

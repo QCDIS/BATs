@@ -1,0 +1,9 @@
+group,metric,n_bins,first_value,last_value,mk_s,mk_var,mk_z,mk_p,mk_tau,sen_slope_per_year,sen_intercept,ols_slope_per_year,ols_p,pct_change_per_decade,trend
+ALL,n_records,1,77,77,,,,,,,,,,,insufficient data
+ALL,n_species,1,21,21,,,,,,,,,,,insufficient data
+ALL,richness_rarefied,1,21,21,,,,,,,,,,,insufficient data
+ALL,chao1,1,24,24,,,,,,,,,,,insufficient data
+ALL,shannon,1,2.70606824,2.70606824,,,,,,,,,,,insufficient data
+ALL,simpson,1,0.910102884,0.910102884,,,,,,,,,,,insufficient data
+ALL,pielou,1,0.88883176,0.88883176,,,,,,,,,,,insufficient data
+ALL,abundance_total,1,3,3,,,,,,,,,,,insufficient data

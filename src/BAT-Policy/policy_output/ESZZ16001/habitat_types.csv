@@ -1,0 +1,15 @@
+eunis_code,label,area_km2,proportion,msfd_broad_habitat_type,protected_habitat_ids,protected_frameworks,hd_annex_i,possible_subtypes,not_inferable_hd
+MB55,MB55: Mediterranean infralittoral sand,0.04,4.3e-05,Infralittoral sand,HD1110;BARC_MB5.5,Barcelona;HD Annex I,1110,9,1130;1150;1160
+MC35,MC35: Mediterranean circalittoral coarse sediment,0.56,0.000602,Circalittoral coarse sediment,HD1110;BARC_MC3.5,Barcelona;HD Annex I,1110,14,1160
+MC451,MC451: Biocenosis of Mediterranean muddy detritic bottoms,1.8,0.002,Circalittoral mixed sediment,BARC_MC4.5,Barcelona,,3,
+MC651,MC651: Biocenosis of Mediterranean circalittoral coastal terrigenous muds,8.44,0.009,Circalittoral mud,BARC_MC6.5,Barcelona,,3,1130;1160
+MD25,MD25: Mediterranean offshore circalittoral biogenic habitats,0.04,4.3e-05,Offshore circalittoral rock and biogenic reef,HD1170;BARC_MD2.5,Barcelona;HD Annex I,1170,3,
+MD451,MD451: Biocenosis of Mediterranean open-sea detritic bottoms on shelf-edge,372.64,0.4,Offshore circalittoral mixed sediment,BARC_MD4.5,Barcelona,,1,
+MD651,MD651: Biocenosis of Mediterranean offshore circalittoral coastal terrigenous muds,76.0,0.082,Offshore circalittoral mud,BARC_MD6.5,Barcelona,,3,
+ME15,ME15: Mediterranean upper bathyal rock,0.36,0.000387,Upper bathyal rock and biogenic reef,HD1170;BARC_ME1.5,Barcelona;HD Annex I,1170,9,8330
+ME25,ME25: Mediterranean upper bathyal biogenic habitat,4.28,0.005,Upper bathyal rock and biogenic reef,HD1170,HD Annex I,1170,7,
+ME45,ME45: Mediterranean upper bathyal mixed sediment,2.44,0.003,Upper bathyal sediment,BARC_ME4.5,Barcelona,,2,
+ME55,ME55: Mediterranean upper bathyal sand,18.0,0.019,Upper bathyal sediment,BARC_ME5.5,Barcelona,,6,
+ME65,ME65: Mediterranean upper bathyal mud,211.36,0.227,Upper bathyal sediment,BARC_ME6.5,Barcelona,,8,
+MF55,MF55: Mediterranean lower bathyal sand,8.76,0.009,Lower bathyal sediment,,,,0,
+MF65,MF65: Mediterranean lower bathyal mud,225.96,0.243,Lower bathyal sediment,BARC_MF6.5,Barcelona,,3,

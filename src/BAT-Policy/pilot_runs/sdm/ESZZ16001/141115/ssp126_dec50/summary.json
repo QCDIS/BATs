@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:36:05+00:00"
+  },
+  "parameters": {
+    "taxonid": 141115,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp126",
+    "decade": "dec50",
+    "aoi": "ESZZ16001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.17460529,
+      42.23399954,
+      3.5998257,
+      42.62154092
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Ranella olearium",
+    "family": "Ranellidae",
+    "class": "Gastropoda",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=141115/model=mpaeu/predictions/taxonid=141115_model=mpaeu_method=ensemble_scen=ssp126_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=141115/model=mpaeu/predictions/taxonid=141115_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=141115/model=mpaeu/predictions/taxonid=141115_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=141115/model=mpaeu/metrics/taxonid=141115_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 9,
+    "height": 9,
+    "bounds": [
+      3.1500001068263543,
+      42.199999284333536,
+      3.600000122087263,
+      42.64999927670202
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.73",
+    "value": 73.0
+  },
+  "statistics": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 85.55,
+    "median": 86.0,
+    "sd": 6.472827820975929,
+    "min": 68.0,
+    "max": 94.0,
+    "area_weighted_mean": 85.55499291612801,
+    "suitable_cells": 38,
+    "suitable_area_km2": 868.8913415265279,
+    "suitable_fraction": 0.9501356299103483
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 89.325,
+    "median": 88.5,
+    "sd": 6.17408900162607,
+    "min": 73.0,
+    "max": 97.0,
+    "area_weighted_mean": 89.3274397968354,
+    "suitable_cells": 40,
+    "suitable_area_km2": 914.4919042858266,
+    "suitable_fraction": 1.0
+  },
+  "change": {
+    "common_valid_cells": 40,
+    "common_valid_area_km2": 914.4919042858266,
+    "current_suitable_area_km2": 914.4919042858266,
+    "future_suitable_area_km2": 868.8913415265279,
+    "gain_area_km2": 0.0,
+    "loss_area_km2": 45.60056275929845,
+    "stable_area_km2": 868.8913415265279,
+    "gain_cells": 0,
+    "loss_cells": 2,
+    "stable_cells": 38,
+    "net_change_km2": -45.60056275929878,
+    "pct_change": -4.986437008965168,
+    "mean_suitability_change": -3.7750000000000057
+  },
+  "runtime_s": 5.15
+}

@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:04:01+00:00"
+  },
+  "parameters": {
+    "taxonid": 137074,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp460",
+    "decade": "dec50",
+    "aoi": "NL2008001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      2.76328554,
+      54.37888559,
+      4.26007141,
+      55.64509033
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Somateria mollissima",
+    "family": "Anatidae",
+    "class": "Aves",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137074/model=mpaeu/predictions/taxonid=137074_model=mpaeu_method=ensemble_scen=ssp460_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137074/model=mpaeu/predictions/taxonid=137074_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137074/model=mpaeu/predictions/taxonid=137074_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137074/model=mpaeu/metrics/taxonid=137074_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 31,
+    "height": 26,
+    "bounds": [
+      2.7500000932611215,
+      54.34999907828264,
+      4.300000145826473,
+      55.64999905623605
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.65",
+    "value": 65.0
+  },
+  "statistics": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 34.95571955719557,
+    "median": 37.0,
+    "sd": 11.549263747829288,
+    "min": 17.0,
+    "max": 63.0,
+    "area_weighted_mean": 34.92388758605316,
+    "suitable_cells": 0,
+    "suitable_area_km2": 0.0,
+    "suitable_fraction": 0.0
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 42.72693726937269,
+    "median": 45.0,
+    "sd": 11.488770926837605,
+    "min": 17.0,
+    "max": 76.0,
+    "area_weighted_mean": 42.70965585183214,
+    "suitable_cells": 2,
+    "suitable_area_km2": 35.597110930672855,
+    "suitable_fraction": 0.007402061750722431
+  },
+  "change": {
+    "common_valid_cells": 271,
+    "common_valid_area_km2": 4809.08051424978,
+    "current_suitable_area_km2": 35.597110930672855,
+    "future_suitable_area_km2": 0.0,
+    "gain_area_km2": 0.0,
+    "loss_area_km2": 35.597110930672855,
+    "stable_area_km2": 0.0,
+    "gain_cells": 0,
+    "loss_cells": 2,
+    "stable_cells": 0,
+    "net_change_km2": -35.597110930672855,
+    "pct_change": -100.0,
+    "mean_suitability_change": -7.771217712177119
+  },
+  "runtime_s": 7.77
+}

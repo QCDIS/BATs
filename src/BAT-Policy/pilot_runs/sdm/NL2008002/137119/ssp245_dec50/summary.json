@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:44:12+00:00"
+  },
+  "parameters": {
+    "taxonid": 137119,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp245",
+    "decade": "dec50",
+    "aoi": "NL2008002.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      2.78348385,
+      53.84812278,
+      3.31776409,
+      54.29246987
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Physeter macrocephalus",
+    "family": "Physeteridae",
+    "class": "Mammalia",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137119/model=mpaeu/predictions/taxonid=137119_model=mpaeu_method=ensemble_scen=ssp245_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137119/model=mpaeu/predictions/taxonid=137119_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137119/model=mpaeu/predictions/taxonid=137119_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137119/model=mpaeu/metrics/taxonid=137119_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 12,
+    "height": 10,
+    "bounds": [
+      2.7500000932611215,
+      53.799999087610054,
+      3.3500001136089996,
+      54.29999907913059
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.59",
+    "value": 59.0
+  },
+  "statistics": {
+    "n_cells": 83,
+    "valid_area_km2": 1511.446057701163,
+    "mean": 71.71084337349397,
+    "median": 75.0,
+    "sd": 10.261085830517706,
+    "min": 22.0,
+    "max": 83.0,
+    "area_weighted_mean": 71.71503335102489,
+    "suitable_cells": 78,
+    "suitable_area_km2": 1420.4161077074082,
+    "suitable_fraction": 0.9397729415946163
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 83,
+    "valid_area_km2": 1511.446057701163,
+    "mean": 48.096385542168676,
+    "median": 49.0,
+    "sd": 14.511826882436791,
+    "min": 13.0,
+    "max": 73.0,
+    "area_weighted_mean": 48.078146402896984,
+    "suitable_cells": 22,
+    "suitable_area_km2": 399.9394130064155,
+    "suitable_fraction": 0.26460713630409294
+  },
+  "change": {
+    "common_valid_cells": 83,
+    "common_valid_area_km2": 1511.446057701163,
+    "current_suitable_area_km2": 399.9394130064155,
+    "future_suitable_area_km2": 1420.4161077074082,
+    "gain_area_km2": 1020.4766947009932,
+    "loss_area_km2": 0.0,
+    "stable_area_km2": 399.9394130064155,
+    "gain_cells": 56,
+    "loss_cells": 0,
+    "stable_cells": 22,
+    "net_change_km2": 1020.4766947009927,
+    "pct_change": 255.15782178852749,
+    "mean_suitability_change": 23.614457831325296
+  },
+  "runtime_s": 5.41
+}

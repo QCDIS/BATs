@@ -1,0 +1,3 @@
+habitat_id,framework,code_original,name,priority,match,area_km2,pct_of_aoi,eunis_classes
+HD1110,HD Annex I,1110,Sandbanks which are slightly covered by sea water all the time,False,candidate,0.36,0.023,MC52
+HD1160,HD Annex I,1160,Large shallow inlets and bays,False,not inferable,0.36,0.023,MC52

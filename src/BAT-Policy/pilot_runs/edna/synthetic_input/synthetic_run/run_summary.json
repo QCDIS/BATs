@@ -1,0 +1,10 @@
+{
+  "pema_edna_version": "synthetic",
+  "marker_gene": "12S",
+  "clustering_algo": "swarm",
+  "classifier": "crest",
+  "clusters": 17,
+  "reads_in_clusters": 21710,
+  "tax_assigned_table": "crest_assignment/tax_assigned_table.tsv",
+  "all_checks_passed": true
+}

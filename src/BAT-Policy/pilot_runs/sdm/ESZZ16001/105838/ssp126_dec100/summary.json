@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:09:17+00:00"
+  },
+  "parameters": {
+    "taxonid": 105838,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp126",
+    "decade": "dec100",
+    "aoi": "ESZZ16001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.17460529,
+      42.23399954,
+      3.5998257,
+      42.62154092
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Carcharodon carcharias",
+    "family": "Lamnidae",
+    "class": "Elasmobranchii",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105838/model=mpaeu/predictions/taxonid=105838_model=mpaeu_method=ensemble_scen=ssp126_dec100_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105838/model=mpaeu/predictions/taxonid=105838_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105838/model=mpaeu/predictions/taxonid=105838_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105838/model=mpaeu/metrics/taxonid=105838_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 9,
+    "height": 9,
+    "bounds": [
+      3.1500001068263543,
+      42.199999284333536,
+      3.600000122087263,
+      42.64999927670202
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.51",
+    "value": 51.0
+  },
+  "statistics": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 58.725,
+    "median": 58.0,
+    "sd": 11.543369308828337,
+    "min": 31.0,
+    "max": 80.0,
+    "area_weighted_mean": 58.71677026804083,
+    "suitable_cells": 33,
+    "suitable_area_km2": 754.2610720820139,
+    "suitable_fraction": 0.8247870413582883
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 51.875,
+    "median": 52.0,
+    "sd": 9.98044963916957,
+    "min": 29.0,
+    "max": 77.0,
+    "area_weighted_mean": 51.87315742731846,
+    "suitable_cells": 25,
+    "suitable_area_km2": 571.4271787876977,
+    "suitable_fraction": 0.6248575587270555
+  },
+  "change": {
+    "common_valid_cells": 40,
+    "common_valid_area_km2": 914.4919042858266,
+    "current_suitable_area_km2": 571.4271787876977,
+    "future_suitable_area_km2": 754.2610720820139,
+    "gain_area_km2": 205.7419385162349,
+    "loss_area_km2": 22.90804522191859,
+    "stable_area_km2": 548.5191335657792,
+    "gain_cells": 9,
+    "loss_cells": 1,
+    "stable_cells": 24,
+    "net_change_km2": 182.83389329431623,
+    "pct_change": 31.996009304668462,
+    "mean_suitability_change": 6.850000000000001
+  },
+  "runtime_s": 5.28
+}

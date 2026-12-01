@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:07:36+00:00"
+  },
+  "parameters": {
+    "taxonid": 126415,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp126",
+    "decade": "dec50",
+    "aoi": "NL2008001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      2.76328554,
+      54.37888559,
+      4.26007141,
+      55.64509033
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Alosa fallax",
+    "family": "Alosidae",
+    "class": "Teleostei",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=126415/model=mpaeu/predictions/taxonid=126415_model=mpaeu_method=ensemble_scen=ssp126_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=126415/model=mpaeu/predictions/taxonid=126415_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=126415/model=mpaeu/predictions/taxonid=126415_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=126415/model=mpaeu/metrics/taxonid=126415_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 31,
+    "height": 26,
+    "bounds": [
+      2.7500000932611215,
+      54.34999907828264,
+      4.300000145826473,
+      55.64999905623605
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.64",
+    "value": 64.0
+  },
+  "statistics": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 69.09594095940959,
+    "median": 69.0,
+    "sd": 1.8639179612461236,
+    "min": 63.0,
+    "max": 73.0,
+    "area_weighted_mean": 69.09243957106291,
+    "suitable_cells": 270,
+    "suitable_area_km2": 4791.325428015849,
+    "suitable_fraction": 0.9963080081147901
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 59.5239852398524,
+    "median": 59.0,
+    "sd": 3.6536359567667915,
+    "min": 51.0,
+    "max": 71.0,
+    "area_weighted_mean": 59.52695304131478,
+    "suitable_cells": 29,
+    "suitable_area_km2": 513.392444940693,
+    "suitable_fraction": 0.10675480342228844
+  },
+  "change": {
+    "common_valid_cells": 271,
+    "common_valid_area_km2": 4809.08051424978,
+    "current_suitable_area_km2": 513.392444940693,
+    "future_suitable_area_km2": 4791.325428015849,
+    "gain_area_km2": 4277.932983075154,
+    "loss_area_km2": 0.0,
+    "stable_area_km2": 513.392444940693,
+    "gain_cells": 241,
+    "loss_cells": 0,
+    "stable_cells": 29,
+    "net_change_km2": 4277.932983075156,
+    "pct_change": 833.2676152975608,
+    "mean_suitability_change": 9.571955719557188
+  },
+  "runtime_s": 6.87
+}

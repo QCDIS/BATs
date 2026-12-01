@@ -1,0 +1,28 @@
+{
+  "tool": {
+    "name": "policy_aggregator",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T15:05:45+00:00"
+  },
+  "parameters": {
+    "aoi_dir": "/policy/aoi",
+    "aois": "",
+    "species_csv": "/src/BAT-eu_protected_marine_lists/eu_protected_marine_species.csv",
+    "habitats_csv": "/src/BAT-eu_protected_marine_lists/eu_protected_marine_habitats.csv",
+    "sdm_species_csv": "/src/BAT-SDM_MPAEU/data/mpaeu_sdm_species.csv",
+    "sdm_runs": "/policy/pilot_runs/sdm",
+    "habitat_runs": "/policy/pilot_runs/habitat",
+    "edna": "NL2008001=/policy/pilot_runs/edna/north_sea_synthetic",
+    "trends": "NL2008001=/policy/pilot_runs/trends/NL2008001,ESZZ16001=/policy/pilot_runs/trends/ESZZ16001,DE1003301=/policy/pilot_runs/trends/DE1003301,NL2008002=/policy/pilot_runs/trends/NL2008002",
+    "key_scenarios": "ssp245_dec50,ssp585_dec100",
+    "output_dir": "/output",
+    "log_level": "INFO"
+  },
+  "aois": [
+    "NL2008001",
+    "ESZZ16001",
+    "DE1003301",
+    "NL2008002"
+  ],
+  "runtime_s": 195.68
+}

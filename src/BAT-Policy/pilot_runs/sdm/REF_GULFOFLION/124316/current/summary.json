@@ -1,0 +1,80 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:34:21+00:00"
+  },
+  "parameters": {
+    "taxonid": 124316,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "current",
+    "decade": null,
+    "aoi": "0.0000,40.0000,6.5000,43.7000",
+    "aoi_kind": "bbox",
+    "aoi_bounds": [
+      0.0,
+      40.0,
+      6.5,
+      43.7
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Paracentrotus lividus",
+    "family": "Parechinidae",
+    "class": "Echinoidea",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=124316/model=mpaeu/predictions/taxonid=124316_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=124316/model=mpaeu/predictions/taxonid=124316_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=124316/model=mpaeu/metrics/taxonid=124316_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 130,
+    "height": 74,
+    "bounds": [
+      0.0,
+      39.99999932164316,
+      6.500000220435346,
+      43.699999258895154
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.69",
+    "value": 69.0
+  },
+  "statistics": {
+    "n_cells": 1828,
+    "valid_area_km2": 42148.52807911961,
+    "mean": 57.10722100656455,
+    "median": 55.0,
+    "sd": 21.90806562757118,
+    "min": 8.0,
+    "max": 99.0,
+    "area_weighted_mean": 57.01071811720351,
+    "suitable_cells": 552,
+    "suitable_area_km2": 12633.455681323023,
+    "suitable_fraction": 0.2997365805422192
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "runtime_s": 4.23
+}

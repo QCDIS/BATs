@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:15:11+00:00"
+  },
+  "parameters": {
+    "taxonid": 105841,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp126",
+    "decade": "dec100",
+    "aoi": "NL2008001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      2.76328554,
+      54.37888559,
+      4.26007141,
+      55.64509033
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Lamna nasus",
+    "family": "Lamnidae",
+    "class": "Elasmobranchii",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105841/model=mpaeu/predictions/taxonid=105841_model=mpaeu_method=ensemble_scen=ssp126_dec100_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105841/model=mpaeu/predictions/taxonid=105841_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105841/model=mpaeu/predictions/taxonid=105841_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105841/model=mpaeu/metrics/taxonid=105841_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 31,
+    "height": 26,
+    "bounds": [
+      2.7500000932611215,
+      54.34999907828264,
+      4.300000145826473,
+      55.64999905623605
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.74",
+    "value": 74.0
+  },
+  "statistics": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 91.23616236162361,
+    "median": 91.0,
+    "sd": 1.074504277457,
+    "min": 89.0,
+    "max": 94.0,
+    "area_weighted_mean": 91.23100403115176,
+    "suitable_cells": 271,
+    "suitable_area_km2": 4809.08051424978,
+    "suitable_fraction": 1.0
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 84.26937269372694,
+    "median": 85.0,
+    "sd": 2.0104301767994164,
+    "min": 80.0,
+    "max": 90.0,
+    "area_weighted_mean": 84.26235203052215,
+    "suitable_cells": 271,
+    "suitable_area_km2": 4809.08051424978,
+    "suitable_fraction": 1.0
+  },
+  "change": {
+    "common_valid_cells": 271,
+    "common_valid_area_km2": 4809.08051424978,
+    "current_suitable_area_km2": 4809.08051424978,
+    "future_suitable_area_km2": 4809.08051424978,
+    "gain_area_km2": 0.0,
+    "loss_area_km2": 0.0,
+    "stable_area_km2": 4809.08051424978,
+    "gain_cells": 0,
+    "loss_cells": 0,
+    "stable_cells": 271,
+    "net_change_km2": 0.0,
+    "pct_change": 0.0,
+    "mean_suitability_change": 6.966789667896677
+  },
+  "runtime_s": 6.6
+}

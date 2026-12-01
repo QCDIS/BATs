@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:11:04+00:00"
+  },
+  "parameters": {
+    "taxonid": 127196,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp585",
+    "decade": "dec50",
+    "aoi": "ESZZ16001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.17460529,
+      42.23399954,
+      3.5998257,
+      42.62154092
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Cottus gobio",
+    "family": "Cottidae",
+    "class": "Teleostei",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=127196/model=mpaeu/predictions/taxonid=127196_model=mpaeu_method=ensemble_scen=ssp585_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=127196/model=mpaeu/predictions/taxonid=127196_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=127196/model=mpaeu/predictions/taxonid=127196_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=127196/model=mpaeu/metrics/taxonid=127196_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 9,
+    "height": 9,
+    "bounds": [
+      3.1500001068263543,
+      42.199999284333536,
+      3.600000122087263,
+      42.64999927670202
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.685",
+    "value": 68.0
+  },
+  "statistics": {
+    "n_cells": 8,
+    "valid_area_km2": 182.887606273528,
+    "mean": 10.5,
+    "median": 11.0,
+    "sd": 3.7416573867739413,
+    "min": 4.0,
+    "max": 18.0,
+    "area_weighted_mean": 10.502506559967706,
+    "suitable_cells": 0,
+    "suitable_area_km2": 0.0,
+    "suitable_fraction": 0.0
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 8,
+    "valid_area_km2": 182.887606273528,
+    "mean": 5.125,
+    "median": 6.0,
+    "sd": 2.6190408549696205,
+    "min": 1.0,
+    "max": 9.0,
+    "area_weighted_mean": 5.125649356028586,
+    "suitable_cells": 0,
+    "suitable_area_km2": 0.0,
+    "suitable_fraction": 0.0
+  },
+  "change": {
+    "common_valid_cells": 8,
+    "common_valid_area_km2": 182.887606273528,
+    "current_suitable_area_km2": 0.0,
+    "future_suitable_area_km2": 0.0,
+    "gain_area_km2": 0.0,
+    "loss_area_km2": 0.0,
+    "stable_area_km2": 0.0,
+    "gain_cells": 0,
+    "loss_cells": 0,
+    "stable_cells": 0,
+    "net_change_km2": 0.0,
+    "pct_change": null,
+    "mean_suitability_change": 5.375
+  },
+  "runtime_s": 5.27
+}

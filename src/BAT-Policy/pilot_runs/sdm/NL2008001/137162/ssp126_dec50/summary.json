@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:04:25+00:00"
+  },
+  "parameters": {
+    "taxonid": 137162,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp126",
+    "decade": "dec50",
+    "aoi": "NL2008001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      2.76328554,
+      54.37888559,
+      4.26007141,
+      55.64509033
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Sterna hirundo",
+    "family": "Laridae",
+    "class": "Aves",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137162/model=mpaeu/predictions/taxonid=137162_model=mpaeu_method=ensemble_scen=ssp126_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137162/model=mpaeu/predictions/taxonid=137162_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137162/model=mpaeu/predictions/taxonid=137162_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137162/model=mpaeu/metrics/taxonid=137162_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 31,
+    "height": 26,
+    "bounds": [
+      2.7500000932611215,
+      54.34999907828264,
+      4.300000145826473,
+      55.64999905623605
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.8",
+    "value": 80.0
+  },
+  "statistics": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 77.43542435424354,
+    "median": 75.0,
+    "sd": 8.642685606211773,
+    "min": 60.0,
+    "max": 93.0,
+    "area_weighted_mean": 77.48706433052139,
+    "suitable_cells": 85,
+    "suitable_area_km2": 1519.4232571117163,
+    "suitable_fraction": 0.31594880822009846
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 80.33210332103322,
+    "median": 78.0,
+    "sd": 7.836924311291482,
+    "min": 66.0,
+    "max": 95.0,
+    "area_weighted_mean": 80.37879498672042,
+    "suitable_cells": 121,
+    "suitable_area_km2": 2160.19074599179,
+    "suitable_fraction": 0.44918997292537144
+  },
+  "change": {
+    "common_valid_cells": 271,
+    "common_valid_area_km2": 4809.08051424978,
+    "current_suitable_area_km2": 2160.19074599179,
+    "future_suitable_area_km2": 1519.4232571117163,
+    "gain_area_km2": 0.0,
+    "loss_area_km2": 640.7674888800746,
+    "stable_area_km2": 1519.4232571117163,
+    "gain_cells": 0,
+    "loss_cells": 36,
+    "stable_cells": 85,
+    "net_change_km2": -640.7674888800739,
+    "pct_change": -29.662542072685515,
+    "mean_suitability_change": -2.896678966789679
+  },
+  "runtime_s": 7.78
+}

@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:14:28+00:00"
+  },
+  "parameters": {
+    "taxonid": 154776,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp245",
+    "decade": "dec50",
+    "aoi": "ESZZ16001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.17460529,
+      42.23399954,
+      3.5998257,
+      42.62154092
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Hippocampus guttulatus",
+    "family": "Syngnathidae",
+    "class": "Teleostei",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=154776/model=mpaeu/predictions/taxonid=154776_model=mpaeu_method=ensemble_scen=ssp245_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=154776/model=mpaeu/predictions/taxonid=154776_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=154776/model=mpaeu/predictions/taxonid=154776_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=154776/model=mpaeu/metrics/taxonid=154776_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 9,
+    "height": 9,
+    "bounds": [
+      3.1500001068263543,
+      42.199999284333536,
+      3.600000122087263,
+      42.64999927670202
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.72",
+    "value": 72.0
+  },
+  "statistics": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 69.825,
+    "median": 73.0,
+    "sd": 9.18391937029066,
+    "min": 42.0,
+    "max": 82.0,
+    "area_weighted_mean": 69.81885485722584,
+    "suitable_cells": 24,
+    "suitable_area_km2": 548.4113874327647,
+    "suitable_fraction": 0.5996897127930806
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 66.675,
+    "median": 66.0,
+    "sd": 7.305434620883279,
+    "min": 39.0,
+    "max": 80.0,
+    "area_weighted_mean": 66.67660602959208,
+    "suitable_cells": 8,
+    "suitable_area_km2": 182.9774539544014,
+    "suitable_fraction": 0.20008646670010471
+  },
+  "change": {
+    "common_valid_cells": 40,
+    "common_valid_area_km2": 914.4919042858266,
+    "current_suitable_area_km2": 182.9774539544014,
+    "future_suitable_area_km2": 548.4113874327647,
+    "gain_area_km2": 434.1043028518898,
+    "loss_area_km2": 68.67036937352634,
+    "stable_area_km2": 114.30708458087507,
+    "gain_cells": 19,
+    "loss_cells": 3,
+    "stable_cells": 5,
+    "net_change_km2": 365.4339334783633,
+    "pct_change": 199.71527944061933,
+    "mean_suitability_change": 3.1500000000000057
+  },
+  "runtime_s": 5.94
+}

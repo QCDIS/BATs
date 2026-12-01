@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:05:51+00:00"
+  },
+  "parameters": {
+    "taxonid": 137166,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp585",
+    "decade": "dec50",
+    "aoi": "NL2008002.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      2.78348385,
+      53.84812278,
+      3.31776409,
+      54.29246987
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Sterna sandvicensis",
+    "family": "Laridae",
+    "class": "Aves",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137166/model=mpaeu/predictions/taxonid=137166_model=mpaeu_method=ensemble_scen=ssp585_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137166/model=mpaeu/predictions/taxonid=137166_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137166/model=mpaeu/predictions/taxonid=137166_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137166/model=mpaeu/metrics/taxonid=137166_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 12,
+    "height": 10,
+    "bounds": [
+      2.7500000932611215,
+      53.799999087610054,
+      3.3500001136089996,
+      54.29999907913059
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.8",
+    "value": 80.0
+  },
+  "statistics": {
+    "n_cells": 83,
+    "valid_area_km2": 1511.446057701163,
+    "mean": 90.46987951807229,
+    "median": 93.0,
+    "sd": 4.757587090662991,
+    "min": 81.0,
+    "max": 95.0,
+    "area_weighted_mean": 90.4714637832482,
+    "suitable_cells": 83,
+    "suitable_area_km2": 1511.446057701163,
+    "suitable_fraction": 1.0
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 83,
+    "valid_area_km2": 1511.446057701163,
+    "mean": 90.0,
+    "median": 93.0,
+    "sd": 5.722498401206175,
+    "min": 67.0,
+    "max": 96.0,
+    "area_weighted_mean": 90.00322548889403,
+    "suitable_cells": 81,
+    "suitable_area_km2": 1475.0169037269854,
+    "suitable_fraction": 0.9758978140248123
+  },
+  "change": {
+    "common_valid_cells": 83,
+    "common_valid_area_km2": 1511.446057701163,
+    "current_suitable_area_km2": 1475.0169037269854,
+    "future_suitable_area_km2": 1511.446057701163,
+    "gain_area_km2": 36.42915397417787,
+    "loss_area_km2": 0.0,
+    "stable_area_km2": 1475.0169037269854,
+    "gain_cells": 2,
+    "loss_cells": 0,
+    "stable_cells": 81,
+    "net_change_km2": 36.42915397417755,
+    "pct_change": 2.469744847135685,
+    "mean_suitability_change": 0.46987951807228967
+  },
+  "runtime_s": 10.9
+}

@@ -1,0 +1,36 @@
+group,scientific_name,aphiaid,instruments,n_records,n_bins_present,rate_first_bin,rate_last_bin,sen_slope_per_decade,mk_p,status
+Aves,Larus argentatus,137138,HELCOM VU,3,1,0.032,0.0,,,insufficient data
+Aves,Larus canus,137141,HELCOM VU,5,1,0.0,0.0,,,insufficient data
+Aves,Larus fuscus,137142,OSPAR;HELCOM EN,27,3,0.074,0.012,,,insufficient data
+Aves,Larus marinus,137146,HELCOM VU,13,3,0.021,0.012,,,insufficient data
+Aves,Rissa tridactyla,137156,OSPAR;HELCOM EN,145,3,0.442,0.447,,,insufficient data
+Aves,Sterna paradisaea,137165,BD,3,1,0.0,0.0,,,insufficient data
+Aves,Thalasseus sandvicensis,413044,BD;Barcelona II,3,1,0.0,0.0,,,insufficient data
+Aves,Uria aalge,137133,BD;OSPAR,199,3,0.432,0.528,,,insufficient data
+Mammalia,Balaenoptera acutorostrata,137087,HD IV;Barcelona II,4,1,0.08,0.08,,,insufficient data
+Mammalia,Lagenorhynchus albirostris,137101,HD IV,1,1,0.02,0.02,,,insufficient data
+Mammalia,Phocoena phocoena,137117,HD II;IV;OSPAR;Barcelona II;HELCOM CR,45,1,0.9,0.9,,,insufficient data
+ALL,Amblyraja radiata,105865,HELCOM VU,14,5,0.053,0.004,-0.019,0.26,stable
+ALL,Arctica islandica,138802,OSPAR,14,3,0.0,0.0,0.0,0.84,stable
+ALL,Balaenoptera acutorostrata,137087,HD IV;Barcelona II,15,5,0.008,0.017,-0.004,1.0,stable
+ALL,Corystes cassivelaunus,107277,HELCOM VU,56,5,0.0,0.052,-0.032,0.707,stable
+ALL,Cyclopterus lumpus,127214,HELCOM VU,4,4,0.008,0.004,0.0,1.0,stable
+ALL,Gadus morhua,126436,OSPAR;HELCOM EN,32,4,0.069,0.0,-0.041,0.181,stable
+ALL,Lagenorhynchus albirostris,137101,HD IV,3,2,0.0,0.004,,,insufficient data
+ALL,Larus argentatus,137138,HELCOM VU,3,1,0.023,0.0,,,insufficient data
+ALL,Larus canus,137141,HELCOM VU,6,2,0.0,0.0,,,insufficient data
+ALL,Larus fuscus,137142,OSPAR;HELCOM EN,43,6,0.053,0.009,0.008,1.0,stable
+ALL,Larus marinus,137146,HELCOM VU,15,5,0.015,0.009,0.0001174,1.0,stable
+ALL,Merlangius merlangus,126438,HELCOM VU,71,6,0.099,0.026,-0.04,0.452,stable
+ALL,Modiolus modiolus,140467,HELCOM VU,2,2,0.0,0.0,,,insufficient data
+ALL,Molva molva,126461,HELCOM EN,1,1,0.0,0.0,,,insufficient data
+ALL,Mya truncata,140431,HELCOM VU,1,1,0.0,0.0,,,insufficient data
+ALL,Myoxocephalus scorpius,127203,HELCOM VU,1,1,0.0,0.0,,,insufficient data
+ALL,Phocoena phocoena,137117,HD II;IV;OSPAR;Barcelona II;HELCOM CR,57,4,0.015,0.195,0.036,0.181,stable
+ALL,Pluvialis apricaria,159135,BD,1,1,0.0,0.0,,,insufficient data
+ALL,Rissa tridactyla,137156,OSPAR;HELCOM EN,177,6,0.321,0.312,-0.06,0.707,stable
+ALL,Squalus acanthias,105923,OSPAR;Barcelona III;HELCOM CR,3,1,0.023,0.0,,,insufficient data
+ALL,Sterna paradisaea,137165,BD,4,2,0.0,0.0,,,insufficient data
+ALL,Thalasseus sandvicensis,413044,BD;Barcelona II,3,1,0.0,0.0,,,insufficient data
+ALL,Upogebia stellata,107742,HELCOM EN,1,1,0.0,0.0,,,insufficient data
+ALL,Uria aalge,137133,BD;OSPAR,217,5,0.313,0.368,0.053,0.452,stable

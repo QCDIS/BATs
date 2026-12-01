@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:41:15+00:00"
+  },
+  "parameters": {
+    "taxonid": 137113,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp370",
+    "decade": "dec100",
+    "aoi": "NL2008001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      2.76328554,
+      54.37888559,
+      4.26007141,
+      55.64509033
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Kogia breviceps",
+    "family": "Kogiidae",
+    "class": "Mammalia",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137113/model=mpaeu/predictions/taxonid=137113_model=mpaeu_method=ensemble_scen=ssp370_dec100_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137113/model=mpaeu/predictions/taxonid=137113_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137113/model=mpaeu/predictions/taxonid=137113_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137113/model=mpaeu/metrics/taxonid=137113_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 31,
+    "height": 26,
+    "bounds": [
+      2.7500000932611215,
+      54.34999907828264,
+      4.300000145826473,
+      55.64999905623605
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.73",
+    "value": 73.0
+  },
+  "statistics": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 85.81180811808117,
+    "median": 87.0,
+    "sd": 5.406502240118506,
+    "min": 53.0,
+    "max": 96.0,
+    "area_weighted_mean": 85.8068594335167,
+    "suitable_cells": 265,
+    "suitable_area_km2": 4702.46189678197,
+    "suitable_fraction": 0.977829729165089
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 70.05535055350553,
+    "median": 72.0,
+    "sd": 8.54857398213496,
+    "min": 43.0,
+    "max": 87.0,
+    "area_weighted_mean": 70.045885987095,
+    "suitable_cells": 123,
+    "suitable_area_km2": 2180.5074700137457,
+    "suitable_fraction": 0.4534146316645535
+  },
+  "change": {
+    "common_valid_cells": 271,
+    "common_valid_area_km2": 4809.08051424978,
+    "current_suitable_area_km2": 2180.5074700137457,
+    "future_suitable_area_km2": 4702.46189678197,
+    "gain_area_km2": 2521.954426768224,
+    "loss_area_km2": 0.0,
+    "stable_area_km2": 2180.5074700137457,
+    "gain_cells": 142,
+    "loss_cells": 0,
+    "stable_cells": 123,
+    "net_change_km2": 2521.954426768224,
+    "pct_change": 115.65905925340975,
+    "mean_suitability_change": 15.75645756457564
+  },
+  "runtime_s": 5.37
+}

@@ -1,0 +1,80 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:42:47+00:00"
+  },
+  "parameters": {
+    "taxonid": 137124,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "current",
+    "decade": null,
+    "aoi": "-4.0000,51.0000,9.0000,61.0000",
+    "aoi_kind": "bbox",
+    "aoi_bounds": [
+      -4.0,
+      51.0,
+      9.0,
+      61.0
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Mesoplodon grayi",
+    "family": "Ziphiidae",
+    "class": "Mammalia",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137124/model=mpaeu/predictions/taxonid=137124_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137124/model=mpaeu/predictions/taxonid=137124_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137124/model=mpaeu/metrics/taxonid=137124_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 260,
+    "height": 200,
+    "bounds": [
+      -4.000000135652527,
+      50.99999913509503,
+      9.000000305218165,
+      60.999998965505824
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.8",
+    "value": 80.0
+  },
+  "statistics": {
+    "n_cells": 0,
+    "valid_area_km2": 0.0,
+    "mean": null,
+    "median": null,
+    "sd": null,
+    "min": null,
+    "max": null,
+    "area_weighted_mean": null,
+    "suitable_cells": null,
+    "suitable_area_km2": null,
+    "suitable_fraction": null
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "runtime_s": 4.3
+}

@@ -1,0 +1,80 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:00:45+00:00"
+  },
+  "parameters": {
+    "taxonid": 137175,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "current",
+    "decade": null,
+    "aoi": "0.0000,40.0000,6.5000,43.7000",
+    "aoi_kind": "bbox",
+    "aoi_bounds": [
+      0.0,
+      40.0,
+      6.5,
+      43.7
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Pelecanus crispus",
+    "family": "Pelecanidae",
+    "class": "Aves",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137175/model=mpaeu/predictions/taxonid=137175_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137175/model=mpaeu/predictions/taxonid=137175_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137175/model=mpaeu/metrics/taxonid=137175_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 130,
+    "height": 74,
+    "bounds": [
+      0.0,
+      39.99999932164316,
+      6.500000220435346,
+      43.699999258895154
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.75",
+    "value": 75.0
+  },
+  "statistics": {
+    "n_cells": 1323,
+    "valid_area_km2": 30452.45834145187,
+    "mean": 36.99848828420257,
+    "median": 28.0,
+    "sd": 30.576397719285996,
+    "min": 1.0,
+    "max": 95.0,
+    "area_weighted_mean": 36.93426703194869,
+    "suitable_cells": 278,
+    "suitable_area_km2": 6374.444210188594,
+    "suitable_fraction": 0.20932445383273718
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "runtime_s": 7.1
+}

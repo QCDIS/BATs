@@ -1,0 +1,7 @@
+aphiaid,scientific_name,group,instruments,detected_as,rank,samples,samples_inside_area,reads,mean_identity_pct,confidence,modelled_suitable_at_samples,source
+126415,Alosa fallax,fish,HD II;V;Barcelona III,Alosa fallax,species,3,0,495,100.0,high,yes (3/3 sample points),/policy/pilot_runs/edna/north_sea_synthetic
+126281,Anguilla anguilla,fish,OSPAR;Barcelona III;HELCOM CR,Anguilla anguilla,species,1,0,46,100.0,high,yes (1/1 sample points),/policy/pilot_runs/edna/north_sea_synthetic
+126436,Gadus morhua,fish,OSPAR;HELCOM EN,Gadus morhua,species,4,0,1820,99.71,high,yes (4/4 sample points),/policy/pilot_runs/edna/north_sea_synthetic
+126438,Merlangius merlangus,fish,HELCOM VU,Merlangius merlangus,species,6,0,1560,100.0,high,yes (6/6 sample points),/policy/pilot_runs/edna/north_sea_synthetic
+137117,Phocoena phocoena,mammal,HD II;IV;OSPAR;Barcelona II;HELCOM CR,Phocoena phocoena,species,2,0,42,100.0,high,yes (2/2 sample points),/policy/pilot_runs/edna/north_sea_synthetic
+105883,Raja clavata,fish,OSPAR;HELCOM VU,Raja clavata,species,3,0,98,99.41,high,partly (2/3 sample points),/policy/pilot_runs/edna/north_sea_synthetic

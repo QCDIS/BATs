@@ -1,0 +1,231 @@
+{
+  "aoi_id": "ESZZ16001",
+  "name": "Sistema de canones submarinos occidentales del Golfo de Leon (ES)",
+  "kind": "natura2000",
+  "role": "pilot",
+  "reference_aoi": "REF_GULFOFLION",
+  "context_aoi": "CTX_ESZZ16001",
+  "area_ha_official": 93766.08,
+  "sdm_taxa_assessed": 322,
+  "sdm_taxa_outside_model_extent": 76,
+  "protected_taxa_with_suitable_habitat_now": 161,
+  "present_now_HD": 29,
+  "present_now_BD": 43,
+  "present_now_OSPAR": 17,
+  "present_now_Barcelona": 103,
+  "present_now_HELCOM": 25,
+  "present_now_EU2019/1241": 12,
+  "taxa_losing_gt30pct_dec50_any_ssp": 82,
+  "taxa_losing_gt30pct_dec50_all_ssp": 48,
+  "taxa_losing_gt50pct_dec50_any_ssp": 65,
+  "taxa_losing_gt50pct_dec50_all_ssp": 45,
+  "median_pct_change_ssp126_dec50": -3.568225,
+  "median_pct_change_ssp245_dec50": -5.399442,
+  "median_pct_change_ssp370_dec50": -2.499119,
+  "median_pct_change_ssp460_dec50": -22.482225,
+  "median_pct_change_ssp585_dec50": -12.501478,
+  "taxa_losing_gt30pct_dec100_any_ssp": 116,
+  "taxa_losing_gt30pct_dec100_all_ssp": 52,
+  "taxa_losing_gt50pct_dec100_any_ssp": 105,
+  "taxa_losing_gt50pct_dec100_all_ssp": 44,
+  "median_pct_change_ssp126_dec100": -15.765974,
+  "median_pct_change_ssp245_dec100": -37.49142,
+  "median_pct_change_ssp370_dec100": -60.021922,
+  "median_pct_change_ssp460_dec100": -75.014688,
+  "median_pct_change_ssp585_dec100": -84.98959,
+  "median_share_of_region_pct": 1.930548,
+  "confidence_counts": {
+    "high": 114,
+    "medium": 45,
+    "low": 2
+  },
+  "area_km2_richness_declines_ssp245_dec50": 914.491904,
+  "area_km2_richness_increases_ssp245_dec50": 0.0,
+  "area_km2_richness_declines_ssp585_dec100": 914.491904,
+  "area_km2_richness_increases_ssp585_dec100": 0.0,
+  "sea_area_km2": 938.52,
+  "heterogeneity": {
+    "combined": {
+      "richness": 68,
+      "shannon": 2.976748,
+      "simpson": 0.906446,
+      "effective_number": 19.62389,
+      "evenness": 0.705473,
+      "classified_fraction": 0.9916
+    },
+    "eunis": {
+      "richness": 14,
+      "shannon": 1.475047,
+      "simpson": 0.721915,
+      "effective_number": 4.37124,
+      "evenness": 0.558929,
+      "classified_fraction": 0.9916
+    },
+    "substrate": {
+      "richness": 7,
+      "shannon": 1.197117,
+      "simpson": 0.676616,
+      "effective_number": 3.310559,
+      "evenness": 0.615196,
+      "classified_fraction": 0.9916
+    },
+    "landform": {
+      "richness": 6,
+      "shannon": 1.52003,
+      "simpson": 0.730422,
+      "effective_number": 4.57236,
+      "evenness": 0.848345,
+      "classified_fraction": 1.0
+    },
+    "biozone": {
+      "richness": 5,
+      "shannon": 1.099408,
+      "simpson": 0.639298,
+      "effective_number": 3.002389,
+      "evenness": 0.683101,
+      "classified_fraction": 0.9916
+    },
+    "depth_zone": {
+      "richness": 5,
+      "shannon": 0.836909,
+      "simpson": 0.531919,
+      "effective_number": 2.309219,
+      "evenness": 0.520001,
+      "classified_fraction": 1.0
+    },
+    "kmeans": {
+      "richness": 6,
+      "shannon": 1.67371,
+      "simpson": 0.798241,
+      "effective_number": 5.331915,
+      "evenness": 0.934116,
+      "classified_fraction": 1.0
+    }
+  },
+  "eunis_classes": 14,
+  "protected_habitat_types_present": 14,
+  "protected_habitat_types_by_framework": {
+    "Barcelona": 12,
+    "HD Annex I": 2
+  },
+  "hd_annex_i_types_present": [
+    "1110",
+    "1170"
+  ],
+  "barcelona_possible_subtypes": 71,
+  "hd_annex_i_not_inferable_from_eunis": [
+    "1130",
+    "1150",
+    "1160",
+    "8330"
+  ],
+  "habitat_warnings": [
+    "substrate: 196 valid sea cells without an EUSeaMap value (no polygon or placeholder such as 'Na'/'Seabed') (0.8% of AOI); left unclassified",
+    "biozone: 196 valid sea cells without an EUSeaMap value (no polygon or placeholder such as 'Na'/'Seabed') (0.8% of AOI); left unclassified",
+    "eunis: 196 valid sea cells without an EUSeaMap value (no polygon or placeholder such as 'Na'/'Seabed') (0.8% of AOI); left unclassified"
+  ],
+  "context_heterogeneity": {
+    "combined": {
+      "richness": 123,
+      "shannon": 3.116998,
+      "simpson": 0.922111,
+      "effective_number": 22.578495,
+      "evenness": 0.64773,
+      "classified_fraction": 0.9917
+    },
+    "eunis": {
+      "richness": 24,
+      "shannon": 1.783095,
+      "simpson": 0.763613,
+      "effective_number": 5.948238,
+      "evenness": 0.561065,
+      "classified_fraction": 0.9917
+    },
+    "substrate": {
+      "richness": 10,
+      "shannon": 1.229657,
+      "simpson": 0.651986,
+      "effective_number": 3.420056,
+      "evenness": 0.534033,
+      "classified_fraction": 0.9917
+    },
+    "landform": {
+      "richness": 6,
+      "shannon": 1.283456,
+      "simpson": 0.613423,
+      "effective_number": 3.609091,
+      "evenness": 0.71631,
+      "classified_fraction": 1.0
+    },
+    "biozone": {
+      "richness": 6,
+      "shannon": 1.295223,
+      "simpson": 0.68962,
+      "effective_number": 3.65181,
+      "evenness": 0.722878,
+      "classified_fraction": 0.9932
+    },
+    "depth_zone": {
+      "richness": 5,
+      "shannon": 1.418215,
+      "simpson": 0.733566,
+      "effective_number": 4.129741,
+      "evenness": 0.881186,
+      "classified_fraction": 1.0
+    },
+    "kmeans": {
+      "richness": 6,
+      "shannon": 1.623232,
+      "simpson": 0.78853,
+      "effective_number": 5.06945,
+      "evenness": 0.905943,
+      "classified_fraction": 1.0
+    }
+  },
+  "heterogeneity_ratio_to_context": {
+    "combined": 0.869141,
+    "eunis": 0.73488
+  },
+  "eunis_representativity_pct": 58.333333,
+  "eunis_classes_in_context_not_in_site": [
+    "MB15",
+    "MB252",
+    "MB35",
+    "MB65",
+    "MC151",
+    "MC251",
+    "MC45",
+    "MD151",
+    "ME35",
+    "MG65"
+  ],
+  "trends_headline": [
+    [
+      "n_species",
+      "insufficient data, 1 time bins"
+    ],
+    [
+      "richness_rarefied",
+      "insufficient data, 1 time bins"
+    ],
+    [
+      "shannon",
+      "insufficient data, 1 time bins"
+    ],
+    [
+      "n_records",
+      "insufficient data, 1 time bins"
+    ],
+    [
+      "protected species status",
+      "insufficient data: 21"
+    ],
+    [
+      "records used",
+      "177 records of 28 species"
+    ]
+  ],
+  "trends_protected_taxa": 21,
+  "protected_taxa_not_assessable_by_sdm": 84,
+  "warnings": []
+}

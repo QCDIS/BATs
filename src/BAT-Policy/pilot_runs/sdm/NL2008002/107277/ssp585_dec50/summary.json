@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:27:16+00:00"
+  },
+  "parameters": {
+    "taxonid": 107277,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp585",
+    "decade": "dec50",
+    "aoi": "NL2008002.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      2.78348385,
+      53.84812278,
+      3.31776409,
+      54.29246987
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Corystes cassivelaunus",
+    "family": "Corystidae",
+    "class": "Malacostraca",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=107277/model=mpaeu/predictions/taxonid=107277_model=mpaeu_method=ensemble_scen=ssp585_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=107277/model=mpaeu/predictions/taxonid=107277_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=107277/model=mpaeu/predictions/taxonid=107277_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=107277/model=mpaeu/metrics/taxonid=107277_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 12,
+    "height": 10,
+    "bounds": [
+      2.7500000932611215,
+      53.799999087610054,
+      3.3500001136089996,
+      54.29999907913059
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.68",
+    "value": 68.0
+  },
+  "statistics": {
+    "n_cells": 83,
+    "valid_area_km2": 1511.446057701163,
+    "mean": 67.39759036144578,
+    "median": 70.0,
+    "sd": 7.930328787356156,
+    "min": 47.0,
+    "max": 81.0,
+    "area_weighted_mean": 67.39717985363495,
+    "suitable_cells": 48,
+    "suitable_area_km2": 874.2169805628821,
+    "suitable_fraction": 0.5783977377879593
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 83,
+    "valid_area_km2": 1511.446057701163,
+    "mean": 81.32530120481928,
+    "median": 83.0,
+    "sd": 4.145278730393066,
+    "min": 61.0,
+    "max": 86.0,
+    "area_weighted_mean": 81.32689007295136,
+    "suitable_cells": 82,
+    "suitable_area_km2": 1493.209636927586,
+    "suitable_fraction": 0.9879344547688895
+  },
+  "change": {
+    "common_valid_cells": 83,
+    "common_valid_area_km2": 1511.446057701163,
+    "current_suitable_area_km2": 1493.209636927586,
+    "future_suitable_area_km2": 874.2169805628821,
+    "gain_area_km2": 0.0,
+    "loss_area_km2": 618.9926563647041,
+    "stable_area_km2": 874.2169805628821,
+    "gain_cells": 0,
+    "loss_cells": 34,
+    "stable_cells": 48,
+    "net_change_km2": -618.9926563647039,
+    "pct_change": -41.4538348170815,
+    "mean_suitability_change": -13.927710843373504
+  },
+  "runtime_s": 5.5
+}

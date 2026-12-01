@@ -1,0 +1,50 @@
+group,scientific_name,aphiaid,instruments,n_records,n_bins_present,rate_first_bin,rate_last_bin,sen_slope_per_decade,mk_p,status
+Aves,Larus argentatus,137138,HELCOM VU,24,2,0.125,0.003,,,insufficient data
+Aves,Larus canus,137141,HELCOM VU,10,3,0.011,0.006,,,insufficient data
+Aves,Larus fuscus,137142,OSPAR;HELCOM EN,77,2,0.0,0.155,,,insufficient data
+Aves,Larus marinus,137146,HELCOM VU,36,3,0.147,0.006,,,insufficient data
+Aves,Oceanodroma leucorhoa,137192,BD,1,1,0.0,0.0,,,insufficient data
+Aves,Rissa tridactyla,137156,OSPAR;HELCOM EN,213,3,0.239,0.252,,,insufficient data
+Aves,Sterna paradisaea,137165,BD,7,2,0.0,0.009,,,insufficient data
+Aves,Uria aalge,137133,BD;OSPAR,602,3,0.478,0.568,,,insufficient data
+Malacostraca,Atelecyclus rotundatus,107273,HELCOM VU,8,1,0.157,0.157,,,insufficient data
+Malacostraca,Corystes cassivelaunus,107277,HELCOM VU,18,1,0.353,0.353,,,insufficient data
+Malacostraca,Homarus gammarus,107253,Barcelona III;EU2019/1241,4,1,0.078,0.078,,,insufficient data
+Malacostraca,Pinnotheres pisum,107473,HELCOM VU,2,1,0.039,0.039,,,insufficient data
+Malacostraca,Upogebia stellata,107742,HELCOM EN,19,1,0.373,0.373,,,insufficient data
+Mammalia,Balaenoptera acutorostrata,137087,HD IV;Barcelona II,12,1,0.214,0.214,,,insufficient data
+Mammalia,Phocoena phocoena,137117,HD II;IV;OSPAR;Barcelona II;HELCOM CR,44,1,0.786,0.786,,,insufficient data
+ALL,Amblyraja radiata,105865,HELCOM VU,3,2,0.005,0.0,,,insufficient data
+ALL,Amphipholis squamata,125064,HELCOM VU,21,1,0.0,0.043,,,insufficient data
+ALL,Arctica islandica,138802,OSPAR,45,5,0.005,0.045,0.007,1.0,stable
+ALL,Atelecyclus rotundatus,107273,HELCOM VU,8,1,0.0,0.016,,,insufficient data
+ALL,Balaenoptera acutorostrata,137087,HD IV;Barcelona II,12,1,0.0,0.0,,,insufficient data
+ALL,Corystes cassivelaunus,107277,HELCOM VU,24,3,0.0,0.037,0.016,0.043,winner
+ALL,Cyclopterus lumpus,127214,HELCOM VU,1,1,0.0,0.0,,,insufficient data
+ALL,Enchelyopus cimbrius,126450,HELCOM VU,14,4,0.009,0.002,-0.0007667,1.0,stable
+ALL,Gadus morhua,126436,OSPAR;HELCOM EN,39,5,0.041,0.004,-0.016,0.462,stable
+ALL,Glyptocephalus cynoglossus,127136,HELCOM EN,2,2,0.005,0.0,,,insufficient data
+ALL,Halichoerus grypus,137080,HD II;V,9,2,0.014,0.0,,,insufficient data
+ALL,Homarus gammarus,107253,Barcelona III;EU2019/1241,4,1,0.0,0.008,,,insufficient data
+ALL,Lagenorhynchus albirostris,137101,HD IV,1,1,0.005,0.0,,,insufficient data
+ALL,Larus argentatus,137138,HELCOM VU,25,3,0.105,0.002,-0.009,1.0,stable
+ALL,Larus canus,137141,HELCOM VU,11,4,0.009,0.004,0.0009468,0.806,stable
+ALL,Larus fuscus,137142,OSPAR;HELCOM EN,81,4,0.0,0.105,0.029,0.462,stable
+ALL,Larus marinus,137146,HELCOM VU,37,4,0.123,0.004,-0.018,0.086,stable
+ALL,Liparis liparis,127219,HELCOM EN,1,1,0.0,0.0,,,insufficient data
+ALL,Merlangius merlangus,126438,HELCOM VU,65,5,0.05,0.039,0.003,1.0,stable
+ALL,Molva molva,126461,HELCOM EN,11,4,0.023,0.0,-0.01,0.221,stable
+ALL,Mya truncata,140431,HELCOM VU,1,1,0.0,0.0,,,insufficient data
+ALL,Myoxocephalus scorpius,127203,HELCOM VU,14,3,0.0,0.012,0.006,0.13,stable
+ALL,Nucula nucleus,140590,HELCOM VU,17,1,0.0,0.035,,,insufficient data
+ALL,Oceanodroma leucorhoa,137192,BD,1,1,0.0,0.0,,,insufficient data
+ALL,Ostrea edulis,140658,OSPAR,1,1,0.0,0.0,,,insufficient data
+ALL,Phocoena phocoena,137117,HD II;IV;OSPAR;Barcelona II;HELCOM CR,60,3,0.009,0.029,0.004,1.0,stable
+ALL,Pinnotheres pisum,107473,HELCOM VU,2,1,0.0,0.004,,,insufficient data
+ALL,Raja clavata,105883,OSPAR;HELCOM VU,3,2,0.0,0.002,,,insufficient data
+ALL,Raja montagui,105887,OSPAR,14,3,0.0,0.01,0.005,0.13,stable
+ALL,Rissa tridactyla,137156,OSPAR;HELCOM EN,244,5,0.2,0.17,-0.022,0.462,stable
+ALL,Sterna hirundo,137162,BD,1,1,0.0,0.0,,,insufficient data
+ALL,Sterna paradisaea,137165,BD,7,2,0.0,0.006,,,insufficient data
+ALL,Upogebia stellata,107742,HELCOM EN,21,2,0.0,0.039,,,insufficient data
+ALL,Uria aalge,137133,BD;OSPAR,631,5,0.4,0.383,0.021,1.0,stable

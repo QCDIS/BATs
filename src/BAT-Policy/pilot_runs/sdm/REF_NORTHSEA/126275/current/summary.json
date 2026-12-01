@@ -1,0 +1,80 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:22:42+00:00"
+  },
+  "parameters": {
+    "taxonid": 126275,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "current",
+    "decade": null,
+    "aoi": "-4.0000,51.0000,9.0000,61.0000",
+    "aoi_kind": "bbox",
+    "aoi_bounds": [
+      -4.0,
+      51.0,
+      9.0,
+      61.0
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Acipenser gueldenstaedtii",
+    "family": "Acipenseridae",
+    "class": "Chondrostei",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=126275/model=mpaeu/predictions/taxonid=126275_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=126275/model=mpaeu/predictions/taxonid=126275_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=126275/model=mpaeu/metrics/taxonid=126275_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 260,
+    "height": 200,
+    "bounds": [
+      -4.000000135652527,
+      50.99999913509503,
+      9.000000305218165,
+      60.999998965505824
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.6",
+    "value": 60.0
+  },
+  "statistics": {
+    "n_cells": 22922,
+    "valid_area_km2": 401906.19044676307,
+    "mean": 6.2968327371084545,
+    "median": 1.0,
+    "sd": 14.844160879251072,
+    "min": 0.0,
+    "max": 90.0,
+    "area_weighted_mean": 6.52170067304406,
+    "suitable_cells": 658,
+    "suitable_area_km2": 12030.475853003452,
+    "suitable_fraction": 0.029933542052761743
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "runtime_s": 4.17
+}

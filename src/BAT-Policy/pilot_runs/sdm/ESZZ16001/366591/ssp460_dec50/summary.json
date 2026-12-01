@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T13:51:58+00:00"
+  },
+  "parameters": {
+    "taxonid": 366591,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp460",
+    "decade": "dec50",
+    "aoi": "ESZZ16001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.17460529,
+      42.23399954,
+      3.5998257,
+      42.62154092
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Calidris temminckii",
+    "family": "Scolopacidae",
+    "class": "Aves",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=366591/model=mpaeu/predictions/taxonid=366591_model=mpaeu_method=ensemble_scen=ssp460_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=366591/model=mpaeu/predictions/taxonid=366591_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=366591/model=mpaeu/predictions/taxonid=366591_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=366591/model=mpaeu/metrics/taxonid=366591_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 9,
+    "height": 9,
+    "bounds": [
+      3.1500001068263543,
+      42.199999284333536,
+      3.600000122087263,
+      42.64999927670202
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.46",
+    "value": 46.0
+  },
+  "statistics": {
+    "n_cells": 9,
+    "valid_area_km2": 205.93937225514946,
+    "mean": 39.22222222222222,
+    "median": 39.0,
+    "sd": 10.260796782769063,
+    "min": 20.0,
+    "max": 53.0,
+    "area_weighted_mean": 39.22534865482774,
+    "suitable_cells": 4,
+    "suitable_area_km2": 91.54256446461147,
+    "suitable_fraction": 0.44451220503476346
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 9,
+    "valid_area_km2": 205.93937225514946,
+    "mean": 40.888888888888886,
+    "median": 40.0,
+    "sd": 8.359219055024013,
+    "min": 29.0,
+    "max": 54.0,
+    "area_weighted_mean": 40.89067943277152,
+    "suitable_cells": 4,
+    "suitable_area_km2": 91.54256446461147,
+    "suitable_fraction": 0.44451220503476346
+  },
+  "change": {
+    "common_valid_cells": 9,
+    "common_valid_area_km2": 205.93937225514946,
+    "current_suitable_area_km2": 91.54256446461147,
+    "future_suitable_area_km2": 91.54256446461147,
+    "gain_area_km2": 0.0,
+    "loss_area_km2": 0.0,
+    "stable_area_km2": 91.54256446461147,
+    "gain_cells": 0,
+    "loss_cells": 0,
+    "stable_cells": 4,
+    "net_change_km2": 0.0,
+    "pct_change": 0.0,
+    "mean_suitability_change": -1.6666666666666643
+  },
+  "runtime_s": 5.61
+}

@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:46:48+00:00"
+  },
+  "parameters": {
+    "taxonid": 137206,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp585",
+    "decade": "dec50",
+    "aoi": "DE1003301.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.63758952,
+      55.3650814,
+      4.69985639,
+      55.81011807
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Chelonia mydas",
+    "family": "Cheloniidae",
+    "class": "NA",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137206/model=mpaeu/predictions/taxonid=137206_model=mpaeu_method=ensemble_scen=ssp585_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137206/model=mpaeu/predictions/taxonid=137206_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137206/model=mpaeu/predictions/taxonid=137206_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137206/model=mpaeu/metrics/taxonid=137206_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 22,
+    "height": 10,
+    "bounds": [
+      3.600000122087266,
+      55.34999906132373,
+      4.70000015939171,
+      55.84999905284427
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.53",
+    "value": 53.0
+  },
+  "statistics": {
+    "n_cells": 96,
+    "valid_area_km2": 1684.8155878544053,
+    "mean": 41.520833333333336,
+    "median": 43.0,
+    "sd": 9.3217701809021,
+    "min": 20.0,
+    "max": 58.0,
+    "area_weighted_mean": 41.53420204879126,
+    "suitable_cells": 9,
+    "suitable_area_km2": 158.3377065147262,
+    "suitable_fraction": 0.09397925070029034
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 96,
+    "valid_area_km2": 1684.8155878544053,
+    "mean": 42.145833333333336,
+    "median": 38.0,
+    "sd": 11.053825852265913,
+    "min": 16.0,
+    "max": 61.0,
+    "area_weighted_mean": 42.148863107516206,
+    "suitable_cells": 26,
+    "suitable_area_km2": 456.19458399474576,
+    "suitable_fraction": 0.27076825931774806
+  },
+  "change": {
+    "common_valid_cells": 96,
+    "common_valid_area_km2": 1684.8155878544053,
+    "current_suitable_area_km2": 456.19458399474576,
+    "future_suitable_area_km2": 158.3377065147262,
+    "gain_area_km2": 158.3377065147262,
+    "loss_area_km2": 456.19458399474576,
+    "stable_area_km2": 0.0,
+    "gain_cells": 9,
+    "loss_cells": 26,
+    "stable_cells": 0,
+    "net_change_km2": -297.85687748001953,
+    "pct_change": -65.29162947788308,
+    "mean_suitability_change": -0.625
+  },
+  "runtime_s": 5.2
+}

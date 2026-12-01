@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:16:57+00:00"
+  },
+  "parameters": {
+    "taxonid": 126461,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp245",
+    "decade": "dec50",
+    "aoi": "NL2008002.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      2.78348385,
+      53.84812278,
+      3.31776409,
+      54.29246987
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Molva molva",
+    "family": "Lotidae",
+    "class": "Teleostei",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=126461/model=mpaeu/predictions/taxonid=126461_model=mpaeu_method=ensemble_scen=ssp245_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=126461/model=mpaeu/predictions/taxonid=126461_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=126461/model=mpaeu/predictions/taxonid=126461_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=126461/model=mpaeu/metrics/taxonid=126461_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 12,
+    "height": 10,
+    "bounds": [
+      2.7500000932611215,
+      53.799999087610054,
+      3.3500001136089996,
+      54.29999907913059
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.84",
+    "value": 84.0
+  },
+  "statistics": {
+    "n_cells": 83,
+    "valid_area_km2": 1511.446057701163,
+    "mean": 77.59036144578313,
+    "median": 79.0,
+    "sd": 6.794817558440365,
+    "min": 64.0,
+    "max": 89.0,
+    "area_weighted_mean": 77.59271220512588,
+    "suitable_cells": 21,
+    "suitable_area_km2": 382.24703085880117,
+    "suitable_fraction": 0.25290153685020067
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 83,
+    "valid_area_km2": 1511.446057701163,
+    "mean": 91.6987951807229,
+    "median": 93.0,
+    "sd": 3.8581315777591203,
+    "min": 78.0,
+    "max": 96.0,
+    "area_weighted_mean": 91.70010238091373,
+    "suitable_cells": 78,
+    "suitable_area_km2": 1420.546634751318,
+    "suitable_fraction": 0.9398593006434521
+  },
+  "change": {
+    "common_valid_cells": 83,
+    "common_valid_area_km2": 1511.446057701163,
+    "current_suitable_area_km2": 1420.546634751318,
+    "future_suitable_area_km2": 382.24703085880117,
+    "gain_area_km2": 0.0,
+    "loss_area_km2": 1038.299603892517,
+    "stable_area_km2": 382.24703085880117,
+    "gain_cells": 0,
+    "loss_cells": 57,
+    "stable_cells": 21,
+    "net_change_km2": -1038.2996038925166,
+    "pct_change": -73.0915535253992,
+    "mean_suitability_change": -14.108433734939766
+  },
+  "runtime_s": 6.6
+}

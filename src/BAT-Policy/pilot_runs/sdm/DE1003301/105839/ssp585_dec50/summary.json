@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:15:07+00:00"
+  },
+  "parameters": {
+    "taxonid": 105839,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp585",
+    "decade": "dec50",
+    "aoi": "DE1003301.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.63758952,
+      55.3650814,
+      4.69985639,
+      55.81011807
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Isurus oxyrinchus",
+    "family": "Lamnidae",
+    "class": "Elasmobranchii",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105839/model=mpaeu/predictions/taxonid=105839_model=mpaeu_method=ensemble_scen=ssp585_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105839/model=mpaeu/predictions/taxonid=105839_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105839/model=mpaeu/predictions/taxonid=105839_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105839/model=mpaeu/metrics/taxonid=105839_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 22,
+    "height": 10,
+    "bounds": [
+      3.600000122087266,
+      55.34999906132373,
+      4.70000015939171,
+      55.84999905284427
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.57",
+    "value": 57.0
+  },
+  "statistics": {
+    "n_cells": 96,
+    "valid_area_km2": 1684.8155878544053,
+    "mean": 68.22916666666667,
+    "median": 67.0,
+    "sd": 4.157020083211317,
+    "min": 61.0,
+    "max": 79.0,
+    "area_weighted_mean": 68.23301768481436,
+    "suitable_cells": 96,
+    "suitable_area_km2": 1684.8155878544053,
+    "suitable_fraction": 1.0
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 96,
+    "valid_area_km2": 1684.8155878544053,
+    "mean": 60.864583333333336,
+    "median": 60.0,
+    "sd": 4.92785406234014,
+    "min": 53.0,
+    "max": 71.0,
+    "area_weighted_mean": 60.86617638696397,
+    "suitable_cells": 73,
+    "suitable_area_km2": 1281.001320379214,
+    "suitable_fraction": 0.7603213844967778
+  },
+  "change": {
+    "common_valid_cells": 96,
+    "common_valid_area_km2": 1684.8155878544053,
+    "current_suitable_area_km2": 1281.001320379214,
+    "future_suitable_area_km2": 1684.8155878544053,
+    "gain_area_km2": 403.81426747519123,
+    "loss_area_km2": 0.0,
+    "stable_area_km2": 1281.001320379214,
+    "gain_cells": 23,
+    "loss_cells": 0,
+    "stable_cells": 73,
+    "net_change_km2": 403.8142674751914,
+    "pct_change": 31.52332952753324,
+    "mean_suitability_change": 7.364583333333336
+  },
+  "runtime_s": 6.47
+}

@@ -1,0 +1,233 @@
+# BMD Argo workflow: BAT outputs for policy makers (PLAN-BATs_for_policy.md, use cases A, B and D).
+#
+#   fetch-aoi (bmd-bat-policy)          Natura 2000 site polygon + reference region + context box
+#     -> sdm-batch (bmd-bat-sdm-mpaeu)    protected taxa x scenarios on the site, current on the reference region
+#     -> habitat-site / habitat-context (bmd-bat-marine-habitat-diversity), same parameters
+#     -> trends (bmd-bat-temporal-trends) OBIS records of protected taxa in the site
+#   -> aggregate (bmd-bat-policy)       indicators, area brief, Art. 17 / MSFD tables, GIS layers, dashboard
+#
+# Images: the local tags of this repository. Replace them with the BMD registry tags before submitting.
+# Egress needed: EMODnet Human Activities WFS (site polygon), s3://obis-maps (SDMs), EMODnet Bathymetry and Seabed
+# Habitats, Bio-ORACLE ERDDAP (habitat diversity), api.obis.org (trends).
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  generateName: bmd-bat-policy-
+spec:
+  arguments:
+    parameters:
+      - name: sitecode
+        description: Natura 2000 site code of the area to report on (EEA dataset via EMODnet Human Activities)
+        value: "NL2008001"
+      - name: reference_bbox
+        description: Reference region as minx,miny,maxx,maxy (EPSG:4326), e.g. the MSFD sub-region envelope
+        value: "-4,51,9,61"
+      - name: context_pad
+        description: Context box for the habitat-heterogeneity comparison = site envelope + this many degrees
+        value: "0.5"
+      - name: instruments
+        description: Protected lists to include (hd, bd, ospar, barcelona, helcom, eu1241; empty = all)
+        value: ""
+      - name: scenario_set
+        description: SDM scenarios on the site (current | compare = current + SSP2-4.5/SSP5-8.5 2050 | full = 11 layers)
+        value: "full"
+      - name: taxa_limit
+        description: Run only the first N selected taxa (0 = all); useful for a quick test
+        value: "0"
+      - name: sdm_workers
+        description: Parallel SDM runs inside the batch step
+        value: "16"
+      - name: habitat_resolution
+        description: Habitat diversity grid cell size in m (site and context use the same value)
+        value: "200"
+      - name: trends_start_year
+        description: First year of the temporal-trend analysis
+        value: "1990"
+      - name: trends_end_year
+        description: Last year of the temporal-trend analysis
+        value: "2019"
+      - name: key_scenarios
+        description: Scenarios mapped in the brief
+        value: "ssp245_dec50,ssp585_dec100"
+
+  artifactGC:
+    forceFinalizerRemoval: true
+  podGC:
+    strategy: OnWorkflowSuccess
+
+  entrypoint: main-workflow
+
+  templates:
+    - name: main-workflow
+      steps:
+        - - name: fetch-aoi
+            template: fetch-aoi
+        - - name: sdm-batch
+            template: sdm-batch
+            arguments:
+              artifacts:
+                - name: aoi
+                  from: "{{steps.fetch-aoi.outputs.artifacts.aoi}}"
+                - name: lists
+                  from: "{{steps.fetch-aoi.outputs.artifacts.lists}}"
+                - name: batch-script
+                  from: "{{steps.fetch-aoi.outputs.artifacts.batch-script}}"
+          - name: habitat-site
+            template: habitat
+            arguments:
+              parameters:
+                - name: aoi_id
+                  value: "{{workflow.parameters.sitecode}}"
+              artifacts:
+                - name: aoi
+                  from: "{{steps.fetch-aoi.outputs.artifacts.aoi}}"
+          - name: habitat-context
+            template: habitat
+            arguments:
+              parameters:
+                - name: aoi_id
+                  value: "CTX_{{workflow.parameters.sitecode}}"
+              artifacts:
+                - name: aoi
+                  from: "{{steps.fetch-aoi.outputs.artifacts.aoi}}"
+          - name: trends
+            template: trends
+            arguments:
+              artifacts:
+                - name: aoi
+                  from: "{{steps.fetch-aoi.outputs.artifacts.aoi}}"
+        - - name: aggregate
+            template: aggregate
+            arguments:
+              artifacts:
+                - name: aoi
+                  from: "{{steps.fetch-aoi.outputs.artifacts.aoi}}"
+                - name: sdm-runs
+                  from: "{{steps.sdm-batch.outputs.artifacts.sdm-runs}}"
+                - name: habitat-site
+                  from: "{{steps.habitat-site.outputs.artifacts.habitat}}"
+                - name: habitat-context
+                  from: "{{steps.habitat-context.outputs.artifacts.habitat}}"
+                - name: trends
+                  from: "{{steps.trends.outputs.artifacts.trends}}"
+
+    # 1. AOI library for one site (+ the bundled protected lists and the batch script, handed to the SDM step)
+    - name: fetch-aoi
+      container:
+        image: "bmd-bat-policy:1.0.0"
+        command: ["python", "/app/fetch_aois.py"]
+        env:
+          - {name: POL_SITE, value: "{{workflow.parameters.sitecode}}"}
+          - {name: POL_REFERENCE_BBOX, value: "{{workflow.parameters.reference_bbox}}"}
+          - {name: POL_CONTEXT_PAD, value: "{{workflow.parameters.context_pad}}"}
+          - {name: POL_AOI_DIR, value: "/work/aoi"}
+      outputs:
+        artifacts:
+          - name: aoi
+            path: /work/aoi
+            archive:
+              none: {}
+          - name: lists
+            path: /app/data
+            archive:
+              none: {}
+          - name: batch-script
+            path: /app/run_sdm_batch.py
+            archive:
+              none: {}
+
+    # 2a. SDM batch over the protected taxa (runs inside the SDM image, which has mpa_sdm_analysis.py)
+    - name: sdm-batch
+      inputs:
+        artifacts:
+          - {name: aoi, path: /policy/aoi}
+          - {name: lists, path: /lists}
+          - {name: batch-script, path: /policy/run_sdm_batch.py}
+      container:
+        image: "bmd-bat-sdm-mpaeu:1.0.0"
+        command: ["python", "/policy/run_sdm_batch.py"]
+        env:
+          - name: POL_PLAN
+            value: "{{workflow.parameters.sitecode}}:{{workflow.parameters.scenario_set}},REF_{{workflow.parameters.sitecode}}:current"
+          - {name: POL_AOI_DIR, value: "/policy/aoi"}
+          - {name: POL_SPECIES_CSV, value: "/lists/eu_protected_marine_species.csv"}
+          - {name: POL_SDM_SPECIES_CSV, value: "/app/data/mpaeu_sdm_species.csv"}
+          - {name: POL_INSTRUMENTS, value: "{{workflow.parameters.instruments}}"}
+          - {name: POL_LIMIT, value: "{{workflow.parameters.taxa_limit}}"}
+          - {name: POL_WORKERS, value: "{{workflow.parameters.sdm_workers}}"}
+          - {name: POL_OUTPUT_DIR, value: "/output/sdm"}
+      outputs:
+        artifacts:
+          - name: sdm-runs
+            path: /output/sdm
+            archive:
+              none: {}
+
+    # 2b. Habitat diversity, once on the site and once on the context box (identical parameters)
+    - name: habitat
+      inputs:
+        parameters:
+          - name: aoi_id
+        artifacts:
+          - {name: aoi, path: /aoi}
+      container:
+        image: "bmd-bat-marine-habitat-diversity:1.0.0"
+        env:
+          - {name: MHD_AOI, value: "/aoi/{{inputs.parameters.aoi_id}}.geojson"}
+          - {name: MHD_RESOLUTION, value: "{{workflow.parameters.habitat_resolution}}"}
+          - {name: MHD_OUTPUT_DIR, value: "/output"}
+      outputs:
+        artifacts:
+          - name: habitat
+            path: /output
+            archive:
+              none: {}
+
+    # 2c. Observed trends of the protected taxa in the site (OBIS)
+    - name: trends
+      inputs:
+        artifacts:
+          - {name: aoi, path: /aoi}
+      container:
+        image: "bmd-bat-temporal-trends:1.0.0"
+        env:
+          - {name: TT_SOURCE, value: "obis"}
+          - {name: TT_AOI, value: "/aoi/{{workflow.parameters.sitecode}}.geojson"}
+          - {name: TT_PROTECTED_ONLY, value: "true"}
+          - {name: TT_START_YEAR, value: "{{workflow.parameters.trends_start_year}}"}
+          - {name: TT_END_YEAR, value: "{{workflow.parameters.trends_end_year}}"}
+          - {name: TT_OUTPUT_DIR, value: "/output"}
+      outputs:
+        artifacts:
+          - name: trends
+            path: /output
+            archive:
+              none: {}
+
+    # 3. Policy aggregator: indicators, brief, reporting tables, GIS layers, dashboard
+    - name: aggregate
+      inputs:
+        artifacts:
+          - {name: aoi, path: /work/aoi}
+          - {name: sdm-runs, path: /work/sdm}
+          - name: habitat-site
+            path: "/work/habitat/{{workflow.parameters.sitecode}}"
+          - name: habitat-context
+            path: "/work/habitat/CTX_{{workflow.parameters.sitecode}}"
+          - {name: trends, path: /work/trends}
+      container:
+        image: "bmd-bat-policy:1.0.0"
+        env:
+          - {name: POL_AOI_DIR, value: "/work/aoi"}
+          - {name: POL_AOIS, value: "{{workflow.parameters.sitecode}}"}
+          - {name: POL_SDM_RUNS, value: "/work/sdm"}
+          - {name: POL_HABITAT_RUNS, value: "/work/habitat"}
+          - {name: POL_TRENDS, value: "{{workflow.parameters.sitecode}}=/work/trends"}
+          - {name: POL_KEY_SCENARIOS, value: "{{workflow.parameters.key_scenarios}}"}
+          - {name: POL_OUTPUT_DIR, value: "/output"}
+      outputs:
+        artifacts:
+          - name: policy-report
+            path: /output
+            archive:
+              none: {}

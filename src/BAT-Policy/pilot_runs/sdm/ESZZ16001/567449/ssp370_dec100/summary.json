@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T13:56:56+00:00"
+  },
+  "parameters": {
+    "taxonid": 567449,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp370",
+    "decade": "dec100",
+    "aoi": "ESZZ16001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.17460529,
+      42.23399954,
+      3.5998257,
+      42.62154092
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Hydrocoloeus minutus",
+    "family": "Laridae",
+    "class": "Aves",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=567449/model=mpaeu/predictions/taxonid=567449_model=mpaeu_method=ensemble_scen=ssp370_dec100_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=567449/model=mpaeu/predictions/taxonid=567449_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=567449/model=mpaeu/predictions/taxonid=567449_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=567449/model=mpaeu/metrics/taxonid=567449_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 9,
+    "height": 9,
+    "bounds": [
+      3.1500001068263543,
+      42.199999284333536,
+      3.600000122087263,
+      42.64999927670202
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.53",
+    "value": 53.0
+  },
+  "statistics": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 39.075,
+    "median": 37.0,
+    "sd": 12.131338549393467,
+    "min": 21.0,
+    "max": 62.0,
+    "area_weighted_mean": 39.07960638830483,
+    "suitable_cells": 7,
+    "suitable_area_km2": 160.17704810354172,
+    "suitable_fraction": 0.1751541455455881
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 64.525,
+    "median": 64.0,
+    "sd": 8.837385077046262,
+    "min": 48.0,
+    "max": 83.0,
+    "area_weighted_mean": 64.52663967139495,
+    "suitable_cells": 36,
+    "suitable_area_km2": 823.003159512928,
+    "suitable_fraction": 0.8999567471902916
+  },
+  "change": {
+    "common_valid_cells": 40,
+    "common_valid_area_km2": 914.4919042858266,
+    "current_suitable_area_km2": 823.003159512928,
+    "future_suitable_area_km2": 160.17704810354172,
+    "gain_area_km2": 0.0,
+    "loss_area_km2": 662.8261114093865,
+    "stable_area_km2": 160.17704810354172,
+    "gain_cells": 0,
+    "loss_cells": 29,
+    "stable_cells": 7,
+    "net_change_km2": -662.8261114093864,
+    "pct_change": -80.53749293036275,
+    "mean_suitability_change": -25.450000000000003
+  },
+  "runtime_s": 6.05
+}

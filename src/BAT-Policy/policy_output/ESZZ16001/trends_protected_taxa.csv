@@ -1,0 +1,22 @@
+group,scientific_name,aphiaid,instruments,n_records,n_bins_present,rate_first_bin,rate_last_bin,sen_slope_per_decade,mk_p,status
+ALL,Balaenoptera physalus,137091,HD IV;Barcelona II,4,1,0.052,0.052,,,insufficient data
+ALL,Calonectris diomedea,137194,BD;Barcelona II,8,1,0.104,0.104,,,insufficient data
+ALL,Caretta caretta,137205,HD II;IV;OSPAR;Barcelona II,16,1,0.208,0.208,,,insufficient data
+ALL,Charonia lampas,141101,Barcelona II,1,1,0.013,0.013,,,insufficient data
+ALL,Cladocora caespitosa,135146,Barcelona II,1,1,0.013,0.013,,,insufficient data
+ALL,Corallium rubrum,125416,HD V;Barcelona III,2,1,0.026,0.026,,,insufficient data
+ALL,Epinephelus marginatus,127036,Barcelona III,7,1,0.091,0.091,,,insufficient data
+ALL,Globicephala melas,137097,HD IV;Barcelona II,2,1,0.026,0.026,,,insufficient data
+ALL,Grampus griseus,137098,HD IV;Barcelona II,2,1,0.026,0.026,,,insufficient data
+ALL,Hippocampus guttulatus,154776,OSPAR;Barcelona II,3,1,0.039,0.039,,,insufficient data
+ALL,Hydrobates pelagicus,137189,BD;Barcelona II,3,1,0.039,0.039,,,insufficient data
+ALL,Ichthyaetus melanocephalus,1584284,BD;Barcelona II;HELCOM EN,1,1,0.013,0.013,,,insufficient data
+ALL,Palinurus elephas,107703,Barcelona III;EU2019/1241,7,1,0.091,0.091,,,insufficient data
+ALL,Pinna nobilis,140780,HD IV;Barcelona II;EU2019/1241,3,1,0.039,0.039,,,insufficient data
+ALL,Puffinus mauretanicus,445503,BD;OSPAR;Barcelona II,5,1,0.065,0.065,,,insufficient data
+ALL,Puffinus yelkouan,137204,BD;Barcelona II,3,1,0.039,0.039,,,insufficient data
+ALL,Rissa tridactyla,137156,OSPAR;HELCOM EN,1,1,0.013,0.013,,,insufficient data
+ALL,Sciaena umbra,127010,Barcelona III,2,1,0.026,0.026,,,insufficient data
+ALL,Stenella coeruleoalba,137107,HD IV;Barcelona II,1,1,0.013,0.013,,,insufficient data
+ALL,Sterna hirundo,137162,BD,1,1,0.013,0.013,,,insufficient data
+ALL,Tursiops truncatus,137111,HD II;IV;Barcelona II,4,1,0.052,0.052,,,insufficient data

@@ -1,0 +1,5 @@
+eunis_code,label,area_km2,proportion,msfd_broad_habitat_type,protected_habitat_ids,protected_frameworks,hd_annex_i,possible_subtypes,not_inferable_hd
+MC52,MC52: Atlantic circalittoral sand,0.36,0.000234,Circalittoral sand,HD1110,HD Annex I,1110,0,1160
+MD32,MD32: Atlantic offshore circalittoral coarse sediment,493.84,0.322,Offshore circalittoral coarse sediment,,,,0,
+MD52,MD52: Atlantic offshore circalittoral sand,841.92,0.548,Offshore circalittoral sand,,,,0,
+MD62,MD62: Atlantic offshore circalittoral mud,199.76,0.13,Offshore circalittoral mud,,,,0,

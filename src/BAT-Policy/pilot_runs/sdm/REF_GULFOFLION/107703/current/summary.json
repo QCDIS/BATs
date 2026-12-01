@@ -1,0 +1,80 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:33:48+00:00"
+  },
+  "parameters": {
+    "taxonid": 107703,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "current",
+    "decade": null,
+    "aoi": "0.0000,40.0000,6.5000,43.7000",
+    "aoi_kind": "bbox",
+    "aoi_bounds": [
+      0.0,
+      40.0,
+      6.5,
+      43.7
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Palinurus elephas",
+    "family": "Palinuridae",
+    "class": "Malacostraca",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=107703/model=mpaeu/predictions/taxonid=107703_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=107703/model=mpaeu/predictions/taxonid=107703_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=107703/model=mpaeu/metrics/taxonid=107703_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 130,
+    "height": 74,
+    "bounds": [
+      0.0,
+      39.99999932164316,
+      6.500000220435346,
+      43.699999258895154
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.33",
+    "value": 33.0
+  },
+  "statistics": {
+    "n_cells": 2728,
+    "valid_area_km2": 63152.43145849618,
+    "mean": 49.08907624633431,
+    "median": 53.0,
+    "sd": 35.65748881003243,
+    "min": 3.0,
+    "max": 98.0,
+    "area_weighted_mean": 48.81385828309471,
+    "suitable_cells": 1559,
+    "suitable_area_km2": 35904.79148943661,
+    "suitable_fraction": 0.5685417118584463
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "runtime_s": 4.12
+}

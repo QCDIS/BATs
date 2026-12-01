@@ -1,0 +1,80 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:46:39+00:00"
+  },
+  "parameters": {
+    "taxonid": 137205,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "current",
+    "decade": null,
+    "aoi": "-4.0000,51.0000,9.0000,61.0000",
+    "aoi_kind": "bbox",
+    "aoi_bounds": [
+      -4.0,
+      51.0,
+      9.0,
+      61.0
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Caretta caretta",
+    "family": "Cheloniidae",
+    "class": "NA",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137205/model=mpaeu/predictions/taxonid=137205_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137205/model=mpaeu/predictions/taxonid=137205_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137205/model=mpaeu/metrics/taxonid=137205_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 260,
+    "height": 200,
+    "bounds": [
+      -4.000000135652527,
+      50.99999913509503,
+      9.000000305218165,
+      60.999998965505824
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.53",
+    "value": 53.0
+  },
+  "statistics": {
+    "n_cells": 33698,
+    "valid_area_km2": 573884.5198077691,
+    "mean": 59.72526559439729,
+    "median": 61.0,
+    "sd": 10.13112222957112,
+    "min": 0.0,
+    "max": 84.0,
+    "area_weighted_mean": 60.00896502825431,
+    "suitable_cells": 25955,
+    "suitable_area_km2": 445877.6849064925,
+    "suitable_fraction": 0.7769467018483887
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "runtime_s": 3.92
+}

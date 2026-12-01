@@ -1,0 +1,16 @@
+{
+  "marker_gene": "12S",
+  "clustering_algo": "swarm",
+  "classifier": "crest",
+  "min_oligotons": 1,
+  "outdir": "/runs/synthetic_input/synthetic_run",
+  "crest": {
+    "database": "mitofish",
+    "search_algo": "blast"
+  },
+  "cutadapt": {
+    "enabled": true,
+    "forward_primer": "GTCGGTAAAACTCGTGCCAGC",
+    "reverse_primer": "CATAGTGGGGTATCTAATCCCAGTTTG"
+  }
+}

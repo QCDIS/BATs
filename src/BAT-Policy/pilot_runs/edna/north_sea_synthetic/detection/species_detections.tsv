@@ -1,0 +1,14 @@
+scientificName	taxonRank	domain	kingdom	phylum	class	order	family	genus	n_asvs	total_reads	n_samples_detected	samples_detected	max_relative_abundance_percent	mean_confidence	mean_best_hit_identity	ncbi_taxid	aphia_id	accepted_name	protected	protection_lists	mpaeu_taxonid	has_mpaeu_sdm
+Clupea harengus	species	Eukaryota	Metazoa	Chordata	Actinopteri	Clupeiformes	Clupeidae	Clupea	1	5340	6	S01,S02,S03,S04,S05,S06	38.3083		100		126417	Clupea harengus	false		126417	true
+Pleuronectes platessa	species	Eukaryota	Metazoa	Chordata	Actinopteri	Pleuronectiformes	Pleuronectidae	Pleuronectes	1	3060	6	S01,S02,S03,S04,S05,S06	20.4022		99.41		127143	Pleuronectes platessa	false		127143	true
+Mytilus edulis	species	Eukaryota	Metazoa	Mollusca	Bivalvia	Mytilida	Mytilidae	Mytilus	1	2370	4	S03,S04,S05,S06	29.1468		98.82		140480	Mytilus edulis	false		140480	true
+Solea solea	species	Eukaryota	Metazoa	Chordata	Actinopteri	Pleuronectiformes	Soleidae	Solea	1	2070	4	S03,S04,S05,S06	19.0779		99.41		127160	Solea solea	false		127160	true
+Gadus morhua	species	Eukaryota	Metazoa	Chordata	Actinopteri	Gadiformes	Gadidae	Gadus	2	1820	4	S01,S02,S03,S04	24.1416		99.71		126436	Gadus morhua	true	OSPAR; HELCOM EN	126436	true
+Ammodytes tobianus	species	Eukaryota	Metazoa	Chordata	Actinopteri	Perciformes	Ammodytidae	Ammodytes	1	1700	5	S01,S02,S03,S04,S05	20.4642		100		126752	Ammodytes tobianus	false		126752	true
+Merlangius merlangus	species	Eukaryota	Metazoa	Chordata	Actinopteri	Gadiformes	Gadidae	Merlangius	1	1560	6	S01,S02,S03,S04,S05,S06	11.6909		100		126438	Merlangius merlangus	true	HELCOM VU	126438	true
+Scomber scombrus	species	Eukaryota	Metazoa	Chordata	Actinopteri	Scombriformes	Scombridae	Scomber	1	1250	3	S01,S02,S03	12.4782		100		127023	Scomber scombrus	false		127023	true
+Alosa fallax	species	Eukaryota	Metazoa	Chordata	Actinopteri	Clupeiformes	Alosidae	Alosa	1	495	3	S04,S05,S06	6.8892		100		126415	Alosa fallax	true	HD Annex II;V; Barcelona Annex III	126415	true
+Raja clavata	species	Eukaryota	Metazoa	Chordata	Chondrichthyes	Rajiformes	Rajidae	Raja	1	98	3	S01,S02,S03	1.5683		99.41		105883	Raja clavata	true	OSPAR; HELCOM VU	105883	true
+Lophius piscatorius	species	Eukaryota	Metazoa	Chordata	Actinopteri	Lophiiformes	Lophiidae	Lophius	1	75	2	S01,S02	1.073		88.24		126555	Lophius piscatorius	false		126555	true
+Anguilla anguilla	species	Eukaryota	Metazoa	Chordata	Actinopteri	Anguilliformes	Anguillidae	Anguilla	1	46	1	S06	1.1924		100		126281	Anguilla anguilla	true	OSPAR; Barcelona Annex III; HELCOM CR	126281	true
+Phocoena phocoena	species	Eukaryota	Metazoa	Chordata	Mammalia	Artiodactyla	Phocoenidae	Phocoena	1	42	2	S02,S04	0.9194		100		137117	Phocoena phocoena	true	HD Annex II;IV; OSPAR; Barcelona Annex II; HELCOM CR	137117	true

@@ -1,0 +1,22 @@
+group,species,bin,n_records,abundance,reporting_rate
+ALL,Balaenoptera physalus,2015-2019,4,,0.05194805195
+ALL,Calonectris diomedea,2015-2019,8,,0.1038961039
+ALL,Caretta caretta,2015-2019,16,,0.2077922078
+ALL,Charonia lampas,2015-2019,1,,0.01298701299
+ALL,Cladocora caespitosa,2015-2019,1,,0.01298701299
+ALL,Corallium rubrum,2015-2019,2,,0.02597402597
+ALL,Epinephelus marginatus,2015-2019,7,,0.09090909091
+ALL,Globicephala melas,2015-2019,2,,0.02597402597
+ALL,Grampus griseus,2015-2019,2,,0.02597402597
+ALL,Hippocampus guttulatus,2015-2019,3,,0.03896103896
+ALL,Hydrobates pelagicus,2015-2019,3,,0.03896103896
+ALL,Ichthyaetus melanocephalus,2015-2019,1,,0.01298701299
+ALL,Palinurus elephas,2015-2019,7,,0.09090909091
+ALL,Pinna nobilis,2015-2019,3,,0.03896103896
+ALL,Puffinus mauretanicus,2015-2019,5,,0.06493506494
+ALL,Puffinus yelkouan,2015-2019,3,,0.03896103896
+ALL,Rissa tridactyla,2015-2019,1,,0.01298701299
+ALL,Sciaena umbra,2015-2019,2,,0.02597402597
+ALL,Stenella coeruleoalba,2015-2019,1,,0.01298701299
+ALL,Sterna hirundo,2015-2019,1,,0.01298701299
+ALL,Tursiops truncatus,2015-2019,4,,0.05194805195

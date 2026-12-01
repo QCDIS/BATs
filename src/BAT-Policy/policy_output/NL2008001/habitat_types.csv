@@ -1,0 +1,10 @@
+eunis_code,label,area_km2,proportion,msfd_broad_habitat_type,protected_habitat_ids,protected_frameworks,hd_annex_i,possible_subtypes,not_inferable_hd
+MB32,MB32: Atlantic infralittoral coarse sediment,33.8,0.007,Infralittoral coarse sediment,HD1110,HD Annex I,1110,0,1130;1160
+MB52,MB52: Atlantic infralittoral sand,164.24,0.035,Infralittoral sand,HD1110,HD Annex I,1110,0,1130;1150;1160
+MB62,MB62: Atlantic infralittoral mud,2.72,0.000575,Infralittoral mud,HD1110,HD Annex I,1110,0,1130;1160
+MC32,MC32: Atlantic circalittoral coarse sediment,735.8,0.155,Circalittoral coarse sediment,HD1110,HD Annex I,1110,0,1160
+MC52,MC52: Atlantic circalittoral sand,1625.16,0.343,Circalittoral sand,HD1110,HD Annex I,1110,0,1160
+MC62,MC62: Atlantic circalittoral mud,13.64,0.003,Circalittoral mud,,,,0,1160
+MD32,MD32: Atlantic offshore circalittoral coarse sediment,98.84,0.021,Offshore circalittoral coarse sediment,,,,0,
+MD52,MD52: Atlantic offshore circalittoral sand,1983.92,0.419,Offshore circalittoral sand,,,,0,
+MD62,MD62: Atlantic offshore circalittoral mud,74.6,0.016,Offshore circalittoral mud,,,,0,

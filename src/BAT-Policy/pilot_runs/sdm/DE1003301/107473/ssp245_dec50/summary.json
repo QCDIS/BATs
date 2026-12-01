@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:35:50+00:00"
+  },
+  "parameters": {
+    "taxonid": 107473,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp245",
+    "decade": "dec50",
+    "aoi": "DE1003301.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.63758952,
+      55.3650814,
+      4.69985639,
+      55.81011807
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Pinnotheres pisum",
+    "family": "Pinnotheridae",
+    "class": "Malacostraca",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=107473/model=mpaeu/predictions/taxonid=107473_model=mpaeu_method=ensemble_scen=ssp245_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=107473/model=mpaeu/predictions/taxonid=107473_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=107473/model=mpaeu/predictions/taxonid=107473_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=107473/model=mpaeu/metrics/taxonid=107473_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 22,
+    "height": 10,
+    "bounds": [
+      3.600000122087266,
+      55.34999906132373,
+      4.70000015939171,
+      55.84999905284427
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.74",
+    "value": 74.0
+  },
+  "statistics": {
+    "n_cells": 96,
+    "valid_area_km2": 1684.8155878544053,
+    "mean": 74.72916666666667,
+    "median": 75.0,
+    "sd": 9.941997584601507,
+    "min": 46.0,
+    "max": 86.0,
+    "area_weighted_mean": 74.72889438675124,
+    "suitable_cells": 48,
+    "suitable_area_km2": 842.3184113603592,
+    "suitable_fraction": 0.4999469481600907
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 96,
+    "valid_area_km2": 1684.8155878544053,
+    "mean": 82.78125,
+    "median": 86.0,
+    "sd": 7.991145001656521,
+    "min": 42.0,
+    "max": 93.0,
+    "area_weighted_mean": 82.79472650838149,
+    "suitable_cells": 84,
+    "suitable_area_km2": 1474.8510910151756,
+    "suitable_fraction": 0.8753783509881831
+  },
+  "change": {
+    "common_valid_cells": 96,
+    "common_valid_area_km2": 1684.8155878544053,
+    "current_suitable_area_km2": 1474.8510910151756,
+    "future_suitable_area_km2": 842.3184113603592,
+    "gain_area_km2": 122.44967629781326,
+    "loss_area_km2": 754.9823559526296,
+    "stable_area_km2": 719.868735062546,
+    "gain_cells": 7,
+    "loss_cells": 43,
+    "stable_cells": 41,
+    "net_change_km2": -632.5326796548164,
+    "pct_change": -42.88790126055566,
+    "mean_suitability_change": -8.052083333333329
+  },
+  "runtime_s": 5.08
+}

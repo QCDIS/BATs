@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:43:18+00:00"
+  },
+  "parameters": {
+    "taxonid": 137102,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp126",
+    "decade": "dec100",
+    "aoi": "NL2008001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      2.76328554,
+      54.37888559,
+      4.26007141,
+      55.64509033
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Orcinus orca",
+    "family": "Delphinidae",
+    "class": "Mammalia",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137102/model=mpaeu/predictions/taxonid=137102_model=mpaeu_method=ensemble_scen=ssp126_dec100_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137102/model=mpaeu/predictions/taxonid=137102_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137102/model=mpaeu/predictions/taxonid=137102_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137102/model=mpaeu/metrics/taxonid=137102_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 31,
+    "height": 26,
+    "bounds": [
+      2.7500000932611215,
+      54.34999907828264,
+      4.300000145826473,
+      55.64999905623605
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.665",
+    "value": 66.0
+  },
+  "statistics": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 71.30258302583026,
+    "median": 75.0,
+    "sd": 14.448175383963317,
+    "min": 29.0,
+    "max": 92.0,
+    "area_weighted_mean": 71.3148888083129,
+    "suitable_cells": 219,
+    "suitable_area_km2": 3887.126430748196,
+    "suitable_fraction": 0.808288906627838
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 63.79335793357934,
+    "median": 65.0,
+    "sd": 15.67337602530339,
+    "min": 22.0,
+    "max": 92.0,
+    "area_weighted_mean": 63.796639672908064,
+    "suitable_cells": 135,
+    "suitable_area_km2": 2396.296267144927,
+    "suitable_fraction": 0.4982857450700741
+  },
+  "change": {
+    "common_valid_cells": 271,
+    "common_valid_area_km2": 4809.08051424978,
+    "current_suitable_area_km2": 2396.296267144927,
+    "future_suitable_area_km2": 3887.126430748196,
+    "gain_area_km2": 1490.830163603269,
+    "loss_area_km2": 0.0,
+    "stable_area_km2": 2396.296267144927,
+    "gain_cells": 84,
+    "loss_cells": 0,
+    "stable_cells": 135,
+    "net_change_km2": 1490.8301636032693,
+    "pct_change": 62.21393339561985,
+    "mean_suitability_change": 7.509225092250922
+  },
+  "runtime_s": 5.99
+}

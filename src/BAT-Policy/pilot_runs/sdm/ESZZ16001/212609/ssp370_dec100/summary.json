@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T13:56:21+00:00"
+  },
+  "parameters": {
+    "taxonid": 212609,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp370",
+    "decade": "dec100",
+    "aoi": "ESZZ16001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.17460529,
+      42.23399954,
+      3.5998257,
+      42.62154092
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Himantopus himantopus",
+    "family": "Recurvirostridae",
+    "class": "Aves",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=212609/model=mpaeu/predictions/taxonid=212609_model=mpaeu_method=ensemble_scen=ssp370_dec100_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=212609/model=mpaeu/predictions/taxonid=212609_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=212609/model=mpaeu/predictions/taxonid=212609_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=212609/model=mpaeu/metrics/taxonid=212609_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 9,
+    "height": 9,
+    "bounds": [
+      3.1500001068263543,
+      42.199999284333536,
+      3.600000122087263,
+      42.64999927670202
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.58",
+    "value": 58.0
+  },
+  "statistics": {
+    "n_cells": 9,
+    "valid_area_km2": 205.93937225514946,
+    "mean": 56.111111111111114,
+    "median": 55.0,
+    "sd": 7.415366094872704,
+    "min": 47.0,
+    "max": 68.0,
+    "area_weighted_mean": 56.10888558062247,
+    "suitable_cells": 4,
+    "suitable_area_km2": 91.50667873001538,
+    "suitable_fraction": 0.44433795115507485
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 9,
+    "valid_area_km2": 205.93937225514946,
+    "mean": 59.55555555555556,
+    "median": 58.0,
+    "sd": 9.799218915710817,
+    "min": 47.0,
+    "max": 79.0,
+    "area_weighted_mean": 59.55609798598765,
+    "suitable_cells": 5,
+    "suitable_area_km2": 114.45060968653007,
+    "suitable_fraction": 0.5557490461063026
+  },
+  "change": {
+    "common_valid_cells": 9,
+    "common_valid_area_km2": 205.93937225514946,
+    "current_suitable_area_km2": 114.45060968653007,
+    "future_suitable_area_km2": 91.50667873001538,
+    "gain_area_km2": 22.854243325926543,
+    "loss_area_km2": 45.79817428244121,
+    "stable_area_km2": 68.65243540408885,
+    "gain_cells": 1,
+    "loss_cells": 2,
+    "stable_cells": 3,
+    "net_change_km2": -22.94393095651469,
+    "pct_change": -20.04701505684946,
+    "mean_suitability_change": -3.444444444444443
+  },
+  "runtime_s": 6.41
+}

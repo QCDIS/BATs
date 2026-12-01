@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:12:56+00:00"
+  },
+  "parameters": {
+    "taxonid": 126436,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp370",
+    "decade": "dec50",
+    "aoi": "NL2008001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      2.76328554,
+      54.37888559,
+      4.26007141,
+      55.64509033
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Gadus morhua",
+    "family": "Gadidae",
+    "class": "Teleostei",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=126436/model=mpaeu/predictions/taxonid=126436_model=mpaeu_method=ensemble_scen=ssp370_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=126436/model=mpaeu/predictions/taxonid=126436_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=126436/model=mpaeu/predictions/taxonid=126436_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=126436/model=mpaeu/metrics/taxonid=126436_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 31,
+    "height": 26,
+    "bounds": [
+      2.7500000932611215,
+      54.34999907828264,
+      4.300000145826473,
+      55.64999905623605
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.81",
+    "value": 81.0
+  },
+  "statistics": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 94.66420664206642,
+    "median": 95.0,
+    "sd": 1.0172729706339647,
+    "min": 92.0,
+    "max": 97.0,
+    "area_weighted_mean": 94.66185431056606,
+    "suitable_cells": 271,
+    "suitable_area_km2": 4809.08051424978,
+    "suitable_fraction": 1.0
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 94.71586715867159,
+    "median": 95.0,
+    "sd": 1.6492442317190976,
+    "min": 91.0,
+    "max": 97.0,
+    "area_weighted_mean": 94.70918329254015,
+    "suitable_cells": 271,
+    "suitable_area_km2": 4809.08051424978,
+    "suitable_fraction": 1.0
+  },
+  "change": {
+    "common_valid_cells": 271,
+    "common_valid_area_km2": 4809.08051424978,
+    "current_suitable_area_km2": 4809.08051424978,
+    "future_suitable_area_km2": 4809.08051424978,
+    "gain_area_km2": 0.0,
+    "loss_area_km2": 0.0,
+    "stable_area_km2": 4809.08051424978,
+    "gain_cells": 0,
+    "loss_cells": 0,
+    "stable_cells": 271,
+    "net_change_km2": 0.0,
+    "pct_change": 0.0,
+    "mean_suitability_change": -0.05166051660516757
+  },
+  "runtime_s": 6.21
+}

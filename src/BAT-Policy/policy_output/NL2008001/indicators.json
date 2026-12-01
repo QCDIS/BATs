@@ -1,0 +1,224 @@
+{
+  "aoi_id": "NL2008001",
+  "name": "Doggersbank (NL)",
+  "kind": "natura2000",
+  "role": "pilot",
+  "reference_aoi": "REF_NORTHSEA",
+  "context_aoi": "CTX_NL2008001",
+  "area_ha_official": 473500.0,
+  "sdm_taxa_assessed": 322,
+  "sdm_taxa_outside_model_extent": 107,
+  "protected_taxa_with_suitable_habitat_now": 110,
+  "present_now_HD": 32,
+  "present_now_BD": 11,
+  "present_now_OSPAR": 20,
+  "present_now_Barcelona": 44,
+  "present_now_HELCOM": 49,
+  "present_now_EU2019/1241": 6,
+  "taxa_losing_gt30pct_dec50_any_ssp": 24,
+  "taxa_losing_gt30pct_dec50_all_ssp": 16,
+  "taxa_losing_gt50pct_dec50_any_ssp": 21,
+  "taxa_losing_gt50pct_dec50_all_ssp": 12,
+  "median_pct_change_ssp126_dec50": 0.0,
+  "median_pct_change_ssp245_dec50": 0.0,
+  "median_pct_change_ssp370_dec50": 0.0,
+  "median_pct_change_ssp460_dec50": 0.0,
+  "median_pct_change_ssp585_dec50": 0.0,
+  "taxa_losing_gt30pct_dec100_any_ssp": 40,
+  "taxa_losing_gt30pct_dec100_all_ssp": 18,
+  "taxa_losing_gt50pct_dec100_any_ssp": 37,
+  "taxa_losing_gt50pct_dec100_all_ssp": 14,
+  "median_pct_change_ssp126_dec100": 0.0,
+  "median_pct_change_ssp245_dec100": 0.0,
+  "median_pct_change_ssp370_dec100": 0.0,
+  "median_pct_change_ssp460_dec100": 0.0,
+  "median_pct_change_ssp585_dec100": 0.0,
+  "median_share_of_region_pct": 0.874209,
+  "confidence_counts": {
+    "high": 91,
+    "medium": 19,
+    "low": 0
+  },
+  "area_km2_richness_declines_ssp245_dec50": 0.0,
+  "area_km2_richness_increases_ssp245_dec50": 4809.080514,
+  "area_km2_richness_declines_ssp585_dec100": 1688.128598,
+  "area_km2_richness_increases_ssp585_dec100": 2801.186487,
+  "sea_area_km2": 4739.56,
+  "heterogeneity": {
+    "combined": {
+      "richness": 38,
+      "shannon": 2.159732,
+      "simpson": 0.80353,
+      "effective_number": 8.668815,
+      "evenness": 0.593727,
+      "classified_fraction": 0.9986
+    },
+    "eunis": {
+      "richness": 9,
+      "shannon": 1.340167,
+      "simpson": 0.680243,
+      "effective_number": 3.81968,
+      "evenness": 0.609936,
+      "classified_fraction": 0.9986
+    },
+    "substrate": {
+      "richness": 3,
+      "shannon": 0.567702,
+      "simpson": 0.330298,
+      "effective_number": 1.764208,
+      "evenness": 0.516745,
+      "classified_fraction": 0.9986
+    },
+    "landform": {
+      "richness": 5,
+      "shannon": 0.932037,
+      "simpson": 0.442364,
+      "effective_number": 2.539678,
+      "evenness": 0.579107,
+      "classified_fraction": 1.0
+    },
+    "biozone": {
+      "richness": 3,
+      "shannon": 0.838203,
+      "simpson": 0.538667,
+      "effective_number": 2.312207,
+      "evenness": 0.762965,
+      "classified_fraction": 0.9986
+    },
+    "depth_zone": {
+      "richness": 2,
+      "shannon": 0.636301,
+      "simpson": 0.44424,
+      "effective_number": 1.88948,
+      "evenness": 0.917989,
+      "classified_fraction": 1.0
+    },
+    "kmeans": {
+      "richness": 6,
+      "shannon": 1.587545,
+      "simpson": 0.770138,
+      "effective_number": 4.891726,
+      "evenness": 0.886026,
+      "classified_fraction": 1.0
+    }
+  },
+  "eunis_classes": 9,
+  "protected_habitat_types_present": 1,
+  "protected_habitat_types_by_framework": {
+    "HD Annex I": 1
+  },
+  "hd_annex_i_types_present": [
+    "1110"
+  ],
+  "barcelona_possible_subtypes": 0,
+  "hd_annex_i_not_inferable_from_eunis": [
+    "1130",
+    "1150",
+    "1160"
+  ],
+  "habitat_warnings": [
+    "substrate: 171 valid sea cells without an EUSeaMap value (no polygon or placeholder such as 'Na'/'Seabed') (0.1% of AOI); left unclassified",
+    "biozone: 171 valid sea cells without an EUSeaMap value (no polygon or placeholder such as 'Na'/'Seabed') (0.1% of AOI); left unclassified",
+    "eunis: 171 valid sea cells without an EUSeaMap value (no polygon or placeholder such as 'Na'/'Seabed') (0.1% of AOI); left unclassified"
+  ],
+  "context_heterogeneity": {
+    "combined": {
+      "richness": 52,
+      "shannon": 2.115722,
+      "simpson": 0.780366,
+      "effective_number": 8.295571,
+      "evenness": 0.535457,
+      "classified_fraction": 0.9984
+    },
+    "eunis": {
+      "richness": 10,
+      "shannon": 1.360653,
+      "simpson": 0.664902,
+      "effective_number": 3.898736,
+      "evenness": 0.590924,
+      "classified_fraction": 0.9984
+    },
+    "substrate": {
+      "richness": 6,
+      "shannon": 0.944612,
+      "simpson": 0.488151,
+      "effective_number": 2.571814,
+      "evenness": 0.527198,
+      "classified_fraction": 0.9984
+    },
+    "landform": {
+      "richness": 6,
+      "shannon": 0.698803,
+      "simpson": 0.317029,
+      "effective_number": 2.011343,
+      "evenness": 0.390009,
+      "classified_fraction": 1.0
+    },
+    "biozone": {
+      "richness": 3,
+      "shannon": 0.667247,
+      "simpson": 0.37705,
+      "effective_number": 1.948865,
+      "evenness": 0.607354,
+      "classified_fraction": 0.9984
+    },
+    "depth_zone": {
+      "richness": 3,
+      "shannon": 0.469155,
+      "simpson": 0.264612,
+      "effective_number": 1.598643,
+      "evenness": 0.427043,
+      "classified_fraction": 1.0
+    },
+    "kmeans": {
+      "richness": 6,
+      "shannon": 1.402483,
+      "simpson": 0.716447,
+      "effective_number": 4.065282,
+      "evenness": 0.782741,
+      "classified_fraction": 1.0
+    }
+  },
+  "heterogeneity_ratio_to_context": {
+    "combined": 1.044993,
+    "eunis": 0.979723
+  },
+  "eunis_representativity_pct": 90.0,
+  "eunis_classes_in_context_not_in_site": [
+    "MD42"
+  ],
+  "edna_samples": 6,
+  "edna_samples_inside_area": 0,
+  "edna_protected_taxa_detected": 6,
+  "edna_protected_taxa_detected_inside_area": 0,
+  "edna_detections_outside_modelled_habitat": 1,
+  "trends_headline": [
+    [
+      "n_species",
+      "no trend, Sen slope -0.15 per year, Mann-Kendall p = 0.71, 6 time bins"
+    ],
+    [
+      "richness_rarefied",
+      "no trend, Sen slope -0.138 per year, Mann-Kendall p = 0.71, 6 time bins"
+    ],
+    [
+      "shannon",
+      "no trend, Sen slope -0.026 per year, Mann-Kendall p = 0.13, 6 time bins"
+    ],
+    [
+      "n_records",
+      "no trend, Sen slope +4.4 per year, Mann-Kendall p = 0.71, 6 time bins"
+    ],
+    [
+      "protected species status",
+      "insufficient data: 24, stable: 18"
+    ],
+    [
+      "records used",
+      "1740 records of 42 species"
+    ]
+  ],
+  "trends_protected_taxa": 70,
+  "protected_taxa_not_assessable_by_sdm": 84,
+  "warnings": []
+}

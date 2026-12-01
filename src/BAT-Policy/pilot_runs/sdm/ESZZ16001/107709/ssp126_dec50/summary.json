@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:36:57+00:00"
+  },
+  "parameters": {
+    "taxonid": 107709,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp126",
+    "decade": "dec50",
+    "aoi": "ESZZ16001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.17460529,
+      42.23399954,
+      3.5998257,
+      42.62154092
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Scyllarus arctus",
+    "family": "Scyllaridae",
+    "class": "Malacostraca",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=107709/model=mpaeu/predictions/taxonid=107709_model=mpaeu_method=ensemble_scen=ssp126_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=107709/model=mpaeu/predictions/taxonid=107709_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=107709/model=mpaeu/predictions/taxonid=107709_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=107709/model=mpaeu/metrics/taxonid=107709_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 9,
+    "height": 9,
+    "bounds": [
+      3.1500001068263543,
+      42.199999284333536,
+      3.600000122087263,
+      42.64999927670202
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.81",
+    "value": 81.0
+  },
+  "statistics": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 62.625,
+    "median": 63.5,
+    "sd": 12.380806718465482,
+    "min": 28.0,
+    "max": 88.0,
+    "area_weighted_mean": 62.62705356646722,
+    "suitable_cells": 4,
+    "suitable_area_km2": 91.52461269945289,
+    "suitable_fraction": 0.10008247450908724
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 74.525,
+    "median": 74.0,
+    "sd": 10.51662374529012,
+    "min": 42.0,
+    "max": 96.0,
+    "area_weighted_mean": 74.53013225217173,
+    "suitable_cells": 12,
+    "suitable_area_km2": 274.43002847120795,
+    "suitable_fraction": 0.30009016721205894
+  },
+  "change": {
+    "common_valid_cells": 40,
+    "common_valid_area_km2": 914.4919042858266,
+    "current_suitable_area_km2": 274.43002847120795,
+    "future_suitable_area_km2": 91.52461269945289,
+    "gain_area_km2": 0.0,
+    "loss_area_km2": 182.90541577175503,
+    "stable_area_km2": 91.52461269945289,
+    "gain_cells": 0,
+    "loss_cells": 8,
+    "stable_cells": 4,
+    "net_change_km2": -182.90541577175506,
+    "pct_change": -66.64919899279343,
+    "mean_suitability_change": -11.900000000000006
+  },
+  "runtime_s": 5.91
+}

@@ -1,0 +1,23 @@
+{
+  "input": "/runs/synthetic_input/synthetic_run",
+  "outdir": "/runs/north_sea_synthetic",
+  "classifier": "auto",
+  "metadata": "/runs/synthetic_input/metadata.csv",
+  "protected_list": "/lists/eu_protected_marine_species.csv",
+  "species_list": "/sdm/species-details.csv",
+  "rank_labels": null,
+  "diversity_level": "asv",
+  "rarefy": null,
+  "seed": 42,
+  "min_reads": 2,
+  "min_relative_abundance": 0.0,
+  "min_confidence": 0.0,
+  "min_identity": 0.0,
+  "detection_rank": "species",
+  "group_column": null,
+  "plot_ranks": "phylum,genus",
+  "top_taxa": 8,
+  "plots": true,
+  "marker_gene": null,
+  "dataset_name": null
+}

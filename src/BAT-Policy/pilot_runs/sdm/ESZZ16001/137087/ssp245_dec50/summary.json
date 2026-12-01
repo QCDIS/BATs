@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:38:39+00:00"
+  },
+  "parameters": {
+    "taxonid": 137087,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp245",
+    "decade": "dec50",
+    "aoi": "ESZZ16001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.17460529,
+      42.23399954,
+      3.5998257,
+      42.62154092
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Balaenoptera acutorostrata",
+    "family": "Balaenopteridae",
+    "class": "Mammalia",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137087/model=mpaeu/predictions/taxonid=137087_model=mpaeu_method=ensemble_scen=ssp245_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137087/model=mpaeu/predictions/taxonid=137087_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137087/model=mpaeu/predictions/taxonid=137087_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137087/model=mpaeu/metrics/taxonid=137087_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 9,
+    "height": 9,
+    "bounds": [
+      3.1500001068263543,
+      42.199999284333536,
+      3.600000122087263,
+      42.64999927670202
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.61",
+    "value": 61.0
+  },
+  "statistics": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 61.825,
+    "median": 63.0,
+    "sd": 6.4299591756091266,
+    "min": 45.0,
+    "max": 71.0,
+    "area_weighted_mean": 61.82231334989044,
+    "suitable_cells": 28,
+    "suitable_area_km2": 639.9180305837052,
+    "suitable_fraction": 0.699752537539903
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 72.225,
+    "median": 75.0,
+    "sd": 10.579431695511815,
+    "min": 56.0,
+    "max": 86.0,
+    "area_weighted_mean": 72.21506760471965,
+    "suitable_cells": 30,
+    "suitable_area_km2": 685.5189846510999,
+    "suitable_fraction": 0.7496173355262851
+  },
+  "change": {
+    "common_valid_cells": 40,
+    "common_valid_area_km2": 914.4919042858266,
+    "current_suitable_area_km2": 685.5189846510999,
+    "future_suitable_area_km2": 639.9180305837052,
+    "gain_area_km2": 91.63218088767437,
+    "loss_area_km2": 137.23313495506858,
+    "stable_area_km2": 548.285849696031,
+    "gain_cells": 4,
+    "loss_cells": 6,
+    "stable_cells": 24,
+    "net_change_km2": -45.600954067394696,
+    "pct_change": -6.652033727498247,
+    "mean_suitability_change": -10.399999999999991
+  },
+  "runtime_s": 5.06
+}

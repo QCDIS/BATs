@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T13:58:19+00:00"
+  },
+  "parameters": {
+    "taxonid": 137141,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp370",
+    "decade": "dec50",
+    "aoi": "ESZZ16001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.17460529,
+      42.23399954,
+      3.5998257,
+      42.62154092
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Larus canus",
+    "family": "Laridae",
+    "class": "Aves",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137141/model=mpaeu/predictions/taxonid=137141_model=mpaeu_method=ensemble_scen=ssp370_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137141/model=mpaeu/predictions/taxonid=137141_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137141/model=mpaeu/predictions/taxonid=137141_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137141/model=mpaeu/metrics/taxonid=137141_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 9,
+    "height": 9,
+    "bounds": [
+      3.1500001068263543,
+      42.199999284333536,
+      3.600000122087263,
+      42.64999927670202
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.41",
+    "value": 41.0
+  },
+  "statistics": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 41.85,
+    "median": 41.0,
+    "sd": 9.916022388034428,
+    "min": 23.0,
+    "max": 64.0,
+    "area_weighted_mean": 41.8566112340018,
+    "suitable_cells": 26,
+    "suitable_area_km2": 594.8561272818628,
+    "suitable_fraction": 0.650477193394529
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 46.125,
+    "median": 43.0,
+    "sd": 10.941177953035952,
+    "min": 26.0,
+    "max": 72.0,
+    "area_weighted_mean": 46.130610580661866,
+    "suitable_cells": 29,
+    "suitable_area_km2": 663.2749764989866,
+    "suitable_fraction": 0.7252934371430787
+  },
+  "change": {
+    "common_valid_cells": 40,
+    "common_valid_area_km2": 914.4919042858266,
+    "current_suitable_area_km2": 663.2749764989866,
+    "future_suitable_area_km2": 594.8561272818628,
+    "gain_area_km2": 0.0,
+    "loss_area_km2": 68.41884921712399,
+    "stable_area_km2": 594.8561272818628,
+    "gain_cells": 0,
+    "loss_cells": 3,
+    "stable_cells": 26,
+    "net_change_km2": -68.4188492171238,
+    "pct_change": -10.315306869899432,
+    "mean_suitability_change": -4.274999999999999
+  },
+  "runtime_s": 6.11
+}

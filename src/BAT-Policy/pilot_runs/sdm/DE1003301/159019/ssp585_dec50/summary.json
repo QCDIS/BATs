@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:43:34+00:00"
+  },
+  "parameters": {
+    "taxonid": 159019,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp585",
+    "decade": "dec50",
+    "aoi": "DE1003301.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.63758952,
+      55.3650814,
+      4.69985639,
+      55.81011807
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Pagophilus groenlandicus",
+    "family": "Phocidae",
+    "class": "Mammalia",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=159019/model=mpaeu/predictions/taxonid=159019_model=mpaeu_method=ensemble_scen=ssp585_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=159019/model=mpaeu/predictions/taxonid=159019_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=159019/model=mpaeu/predictions/taxonid=159019_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=159019/model=mpaeu/metrics/taxonid=159019_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 22,
+    "height": 10,
+    "bounds": [
+      3.600000122087266,
+      55.34999906132373,
+      4.70000015939171,
+      55.84999905284427
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.6",
+    "value": 60.0
+  },
+  "statistics": {
+    "n_cells": 96,
+    "valid_area_km2": 1684.8155878544053,
+    "mean": 54.697916666666664,
+    "median": 56.0,
+    "sd": 7.690795081983108,
+    "min": 49.0,
+    "max": 77.0,
+    "area_weighted_mean": 54.704130827747825,
+    "suitable_cells": 14,
+    "suitable_area_km2": 245.85286283104213,
+    "suitable_fraction": 0.14592271379927885
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 96,
+    "valid_area_km2": 1684.8155878544053,
+    "mean": 48.541666666666664,
+    "median": 50.0,
+    "sd": 9.617601774293261,
+    "min": 36.0,
+    "max": 73.0,
+    "area_weighted_mean": 48.552251376277155,
+    "suitable_cells": 4,
+    "suitable_area_km2": 70.33554266102423,
+    "suitable_fraction": 0.04174673072119175
+  },
+  "change": {
+    "common_valid_cells": 96,
+    "common_valid_area_km2": 1684.8155878544053,
+    "current_suitable_area_km2": 70.33554266102423,
+    "future_suitable_area_km2": 245.85286283104213,
+    "gain_area_km2": 228.25237129352868,
+    "loss_area_km2": 52.7350511235108,
+    "stable_area_km2": 17.600491537513438,
+    "gain_cells": 13,
+    "loss_cells": 3,
+    "stable_cells": 1,
+    "net_change_km2": 175.5173201700179,
+    "pct_change": 249.54285348434394,
+    "mean_suitability_change": 6.15625
+  },
+  "runtime_s": 5.23
+}

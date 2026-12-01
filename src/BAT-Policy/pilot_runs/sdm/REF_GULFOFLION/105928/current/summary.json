@@ -1,0 +1,80 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:21:43+00:00"
+  },
+  "parameters": {
+    "taxonid": 105928,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "current",
+    "decade": null,
+    "aoi": "0.0000,40.0000,6.5000,43.7000",
+    "aoi_kind": "bbox",
+    "aoi_bounds": [
+      0.0,
+      40.0,
+      6.5,
+      43.7
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Squatina squatina",
+    "family": "Squatinidae",
+    "class": "Elasmobranchii",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105928/model=mpaeu/predictions/taxonid=105928_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105928/model=mpaeu/predictions/taxonid=105928_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105928/model=mpaeu/metrics/taxonid=105928_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 130,
+    "height": 74,
+    "bounds": [
+      0.0,
+      39.99999932164316,
+      6.500000220435346,
+      43.699999258895154
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.76",
+    "value": 76.0
+  },
+  "statistics": {
+    "n_cells": 5379,
+    "valid_area_km2": 124675.50849819978,
+    "mean": 26.26863729317717,
+    "median": 10.0,
+    "sd": 27.197264070404078,
+    "min": 5.0,
+    "max": 95.0,
+    "area_weighted_mean": 26.127837022335488,
+    "suitable_cells": 527,
+    "suitable_area_km2": 11978.141055822325,
+    "suitable_fraction": 0.09607453139840437
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "runtime_s": 4.11
+}

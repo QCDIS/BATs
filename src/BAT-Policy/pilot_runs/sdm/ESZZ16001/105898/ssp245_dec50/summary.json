@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:19:38+00:00"
+  },
+  "parameters": {
+    "taxonid": 105898,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp245",
+    "decade": "dec50",
+    "aoi": "ESZZ16001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.17460529,
+      42.23399954,
+      3.5998257,
+      42.62154092
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Rhinobatos rhinobatos",
+    "family": "Rhinobatidae",
+    "class": "Elasmobranchii",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105898/model=mpaeu/predictions/taxonid=105898_model=mpaeu_method=ensemble_scen=ssp245_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105898/model=mpaeu/predictions/taxonid=105898_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105898/model=mpaeu/predictions/taxonid=105898_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105898/model=mpaeu/metrics/taxonid=105898_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 9,
+    "height": 9,
+    "bounds": [
+      3.1500001068263543,
+      42.199999284333536,
+      3.600000122087263,
+      42.64999927670202
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.78",
+    "value": 78.0
+  },
+  "statistics": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 52.925,
+    "median": 46.0,
+    "sd": 19.66899527174685,
+    "min": 18.0,
+    "max": 78.0,
+    "area_weighted_mean": 52.91978192087567,
+    "suitable_cells": 4,
+    "suitable_area_km2": 91.52461269945289,
+    "suitable_fraction": 0.10008247450908724
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 51.875,
+    "median": 56.5,
+    "sd": 19.438605274041652,
+    "min": 14.0,
+    "max": 78.0,
+    "area_weighted_mean": 51.87060748966673,
+    "suitable_cells": 3,
+    "suitable_area_km2": 68.61656747753429,
+    "suitable_fraction": 0.07503244933712176
+  },
+  "change": {
+    "common_valid_cells": 40,
+    "common_valid_area_km2": 914.4919042858266,
+    "current_suitable_area_km2": 68.61656747753429,
+    "future_suitable_area_km2": 91.52461269945289,
+    "gain_area_km2": 22.90804522191859,
+    "loss_area_km2": 0.0,
+    "stable_area_km2": 68.61656747753429,
+    "gain_cells": 1,
+    "loss_cells": 0,
+    "stable_cells": 3,
+    "net_change_km2": 22.9080452219186,
+    "pct_change": 33.38558902617638,
+    "mean_suitability_change": 1.0499999999999972
+  },
+  "runtime_s": 5.87
+}

@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:17:08+00:00"
+  },
+  "parameters": {
+    "taxonid": 105821,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp245",
+    "decade": "dec50",
+    "aoi": "NL2008002.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      2.78348385,
+      53.84812278,
+      3.31776409,
+      54.29246987
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Mustelus asterias",
+    "family": "Triakidae",
+    "class": "Elasmobranchii",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105821/model=mpaeu/predictions/taxonid=105821_model=mpaeu_method=ensemble_scen=ssp245_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105821/model=mpaeu/predictions/taxonid=105821_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105821/model=mpaeu/predictions/taxonid=105821_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105821/model=mpaeu/metrics/taxonid=105821_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 12,
+    "height": 10,
+    "bounds": [
+      2.7500000932611215,
+      53.799999087610054,
+      3.3500001136089996,
+      54.29999907913059
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.605",
+    "value": 60.0
+  },
+  "statistics": {
+    "n_cells": 83,
+    "valid_area_km2": 1511.446057701163,
+    "mean": 59.626506024096386,
+    "median": 61.0,
+    "sd": 3.528578140802162,
+    "min": 44.0,
+    "max": 63.0,
+    "area_weighted_mean": 59.62132632573133,
+    "suitable_cells": 57,
+    "suitable_area_km2": 1037.1263513345264,
+    "suitable_fraction": 0.6861815187185349
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 83,
+    "valid_area_km2": 1511.446057701163,
+    "mean": 73.65060240963855,
+    "median": 74.0,
+    "sd": 3.4794880351138175,
+    "min": 64.0,
+    "max": 78.0,
+    "area_weighted_mean": 73.65090813990359,
+    "suitable_cells": 83,
+    "suitable_area_km2": 1511.446057701163,
+    "suitable_fraction": 1.0
+  },
+  "change": {
+    "common_valid_cells": 83,
+    "common_valid_area_km2": 1511.446057701163,
+    "current_suitable_area_km2": 1511.446057701163,
+    "future_suitable_area_km2": 1037.1263513345264,
+    "gain_area_km2": 0.0,
+    "loss_area_km2": 474.319706366637,
+    "stable_area_km2": 1037.1263513345264,
+    "gain_cells": 0,
+    "loss_cells": 26,
+    "stable_cells": 57,
+    "net_change_km2": -474.31970636663664,
+    "pct_change": -31.381848128146512,
+    "mean_suitability_change": -14.024096385542165
+  },
+  "runtime_s": 5.38
+}

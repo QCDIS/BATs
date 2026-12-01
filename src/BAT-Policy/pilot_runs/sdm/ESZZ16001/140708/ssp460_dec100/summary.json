@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:34:06+00:00"
+  },
+  "parameters": {
+    "taxonid": 140708,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp460",
+    "decade": "dec100",
+    "aoi": "ESZZ16001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.17460529,
+      42.23399954,
+      3.5998257,
+      42.62154092
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Palliolum incomparabile",
+    "family": "Pectinidae",
+    "class": "Bivalvia",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140708/model=mpaeu/predictions/taxonid=140708_model=mpaeu_method=ensemble_scen=ssp460_dec100_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140708/model=mpaeu/predictions/taxonid=140708_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140708/model=mpaeu/predictions/taxonid=140708_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140708/model=mpaeu/metrics/taxonid=140708_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 9,
+    "height": 9,
+    "bounds": [
+      3.1500001068263543,
+      42.199999284333536,
+      3.600000122087263,
+      42.64999927670202
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.65",
+    "value": 65.0
+  },
+  "statistics": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 60.75,
+    "median": 65.0,
+    "sd": 12.525474042925481,
+    "min": 28.0,
+    "max": 77.0,
+    "area_weighted_mean": 60.74710000755087,
+    "suitable_cells": 24,
+    "suitable_area_km2": 548.6267373700405,
+    "suitable_fraction": 0.5999251986801251
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 51.1,
+    "median": 49.0,
+    "sd": 14.473769377739854,
+    "min": 30.0,
+    "max": 82.0,
+    "area_weighted_mean": 51.09770292876427,
+    "suitable_cells": 6,
+    "suitable_area_km2": 137.2329393010207,
+    "suitable_fraction": 0.15006468472587836
+  },
+  "change": {
+    "common_valid_cells": 40,
+    "common_valid_area_km2": 914.4919042858266,
+    "current_suitable_area_km2": 137.2329393010207,
+    "future_suitable_area_km2": 548.6267373700405,
+    "gain_area_km2": 411.39379806901985,
+    "loss_area_km2": 0.0,
+    "stable_area_km2": 137.2329393010207,
+    "gain_cells": 18,
+    "loss_cells": 0,
+    "stable_cells": 6,
+    "net_change_km2": 411.3937980690198,
+    "pct_change": 299.7777356984439,
+    "mean_suitability_change": 9.649999999999999
+  },
+  "runtime_s": 4.95
+}

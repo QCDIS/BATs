@@ -1,0 +1,90 @@
+habitat_id,framework,code_original,name,priority,match,area_km2,pct_of_aoi,eunis_classes
+BARC_MD4.5,Barcelona,MD4.5,Offshore circalittoral mixed sediment,False,candidate,372.64,39.705,MD451
+BARC_MD4.51,Barcelona,MD4.51,Offshore circalittoral detritic bottoms [See MD3.51 for examples of reference facies],False,possible sub-type,372.64,39.705,MD451
+BARC_MF6.5,Barcelona,MF6.5,Lower bathyal muds,False,candidate,225.96,24.076,MF65
+BARC_MF6.51,Barcelona,MF6.51,Sandy muds,False,possible sub-type,225.96,24.076,MF65
+BARC_MF6.512,Barcelona,MF6.512,Facies with Alcyonacea (e.g. Isidella elongata),False,possible sub-type,225.96,24.076,MF65
+BARC_MF6.514,Barcelona,MF6.514,"Facies with Pennatulacea (e.g. Pennatula spp., Funiculina quadrangularis)",False,possible sub-type,225.96,24.076,MF65
+BARC_ME6.5,Barcelona,ME6.5,Upper bathyal muds,False,candidate,211.36,22.521,ME65
+BARC_ME6.51,Barcelona,ME6.51,Upper bathyal muds,False,possible sub-type,211.36,22.521,ME65
+BARC_ME6.512,Barcelona,ME6.512,"Facies with Pennatulacea (e.g. Pennatula spp., Funiculina quadrangularis)",False,possible sub-type,211.36,22.521,ME65
+BARC_ME6.513,Barcelona,ME6.513,Facies with Alcyonacea (e.g. Isidella elongata),False,possible sub-type,211.36,22.521,ME65
+BARC_ME6.514,Barcelona,ME6.514,"Facies with Scleractinia (e.g. Dendrophyllia spp., Madrepora oculata, Desmophyllum cristagalli)",False,possible sub-type,211.36,22.521,ME65
+BARC_ME6.516,Barcelona,ME6.516,Facies with Crinoidea (e.g. Leptometra spp.),False,possible sub-type,211.36,22.521,ME65
+BARC_ME6.518,Barcelona,ME6.518,Facies with the Bivalvia Neopycnodonte spp.,False,possible sub-type,211.36,22.521,ME65
+BARC_ME6.51B,Barcelona,ME6.51B,"Facies with Bryozoa (e.g. Candidae spp., Kinetoskias spp.)",False,possible sub-type,211.36,22.521,ME65
+BARC_ME6.51C,Barcelona,ME6.51C,Facies with giant Foraminifera (e.g. Astrorhizida ),False,possible sub-type,211.36,22.521,ME65
+BARC_MD6.5,Barcelona,MD6.5,Offshore circalittoral mud,False,candidate,76.0,8.098,MD651
+BARC_MD6.51,Barcelona,MD6.51,Offshore terrigenous sticky muds,False,possible sub-type,76.0,8.098,MD651
+BARC_MD6.511,Barcelona,MD6.511,"Facies with Pennatulacea (e.g. Pennatula spp., Virgularia mirabilis)",False,possible sub-type,76.0,8.098,MD651
+BARC_MD6.513,Barcelona,MD6.513,Facies with the Bivalvia Neopycnodonte spp.,False,possible sub-type,76.0,8.098,MD651
+BARC_ME5.5,Barcelona,ME5.5,Upper bathyal sand,False,candidate,18.0,1.918,ME55
+BARC_ME5.512,Barcelona,ME5.512,"Facies with Pennatulacea (e.g. Pennatula spp., Pteroeides griseum)",False,possible sub-type,18.0,1.918,ME55
+BARC_ME5.513,Barcelona,ME5.513,Facies with Crinoidea (e.g. Leptometra spp.),False,possible sub-type,18.0,1.918,ME55
+BARC_ME5.515,Barcelona,ME5.515,Facies with the Bivalvia Neopycnodonte spp.,False,possible sub-type,18.0,1.918,ME55
+BARC_ME5.517,Barcelona,ME5.517,Facies with Bryozoa,False,possible sub-type,18.0,1.918,ME55
+BARC_ME5.518,Barcelona,ME5.518,Facies with Scleractinia (e.g. Caryophyllia cyathus),False,possible sub-type,18.0,1.918,ME55
+BARC_ME5.51Uppe,Barcelona,ME5.51Uppe,r bathyal detritic sand,False,possible sub-type,18.0,1.918,ME55
+HD1160,HD Annex I,1160,Large shallow inlets and bays,False,not inferable,9.04,0.963,MB55;MC35;MC651
+HD1130,HD Annex I,1130,Estuaries,False,not inferable,8.48,0.904,MB55;MC651
+BARC_MC6.5,Barcelona,MC6.5,Circalittoral mud sediment,False,candidate,8.44,0.899,MC651
+BARC_MC6.51,Barcelona,MC6.51,Coastal terrigenous muds,False,possible sub-type,8.44,0.899,MC651
+BARC_MC6.511,Barcelona,MC6.511,Facies with Alcyonacea (e.g. Alcyonium spp.) and Holothuroidea (e.g. Parastichopus spp.),False,possible sub-type,8.44,0.899,MC651
+BARC_MC6.512,Barcelona,MC6.512,"Facies with Pennatulacea (e.g. Pennatula spp., Virgularia mirabilis)",False,possible sub-type,8.44,0.899,MC651
+HD1170,HD Annex I,1170,Reefs,False,candidate,4.68,0.499,MD25;ME15;ME25
+BARC_ME2.51,Barcelona,ME2.51,Upper bathyal reefs,False,possible sub-type,4.28,0.456,ME25
+BARC_ME2.512,Barcelona,ME2.512,Facies with large and erect sponges (e.g. Leiodermatium spp.),False,possible sub-type,4.28,0.456,ME25
+BARC_ME2.513,Barcelona,ME2.513,"Facies with Scleractinia (e.g. Madrepora oculata, Desmophyllum cristagalli)",False,possible sub-type,4.28,0.456,ME25
+BARC_ME2.514,Barcelona,ME2.514,Facies with the Bivalvia Neopycnodonte spp.,False,possible sub-type,4.28,0.456,ME25
+BARC_ME2.515,Barcelona,ME2.515,Facies with Serpulidae reefs (e.g. Serpula vermicularis),False,possible sub-type,4.28,0.456,ME25
+BARC_ME2.52,Barcelona,ME2.52,"Thanatocoenosis of corals, or Brachiopoda, or Bivalvia, or sponges [See ME1.51 for examples of reference facies]",False,possible sub-type,4.28,0.456,ME25
+BARC_ME2.5Upper,Barcelona,ME2.5Upper,bathyal biogenic habitat,False,possible sub-type,4.28,0.456,ME25
+BARC_ME4.5,Barcelona,ME4.5,Upper bathyal mixed sediment,False,candidate,2.44,0.26,ME45
+BARC_ME4.51,Barcelona,ME4.51,Upper bathyal mixed sediment,False,possible sub-type,2.44,0.26,ME45
+BARC_ME4.511,Barcelona,ME4.511,Facies with the Bivalvia Neopycnodonte spp.,False,possible sub-type,2.44,0.26,ME45
+BARC_MC4.5,Barcelona,MC4.5,Circalittoral mixed sediment,False,candidate,1.8,0.192,MC451
+BARC_MC4.51,Barcelona,MC4.51,Muddy detritic bottoms,False,possible sub-type,1.8,0.192,MC451
+BARC_MC4.512,Barcelona,MC4.512,"Facies with Alcyonacea (e.g. Alcyonium spp., Spinimuricea spp.)",False,possible sub-type,1.8,0.192,MC451
+BARC_MC4.513,Barcelona,MC4.513,Facies with Pennatulacea (e.g. Veretillum cynomorium ),False,possible sub-type,1.8,0.192,MC451
+HD1110,HD Annex I,1110,Sandbanks which are slightly covered by sea water all the time,False,candidate,0.6,0.064,MB55;MC35
+BARC_MC3.5,Barcelona,MC3.5,Circalittoral coarse sediment,False,candidate,0.56,0.06,MC35
+BARC_MC3.51,Barcelona,MC3.51,Coastal detritic bottoms (without rhodoliths),False,possible sub-type,0.56,0.06,MC35
+BARC_MC3.511,Barcelona,MC3.511,Association with Laminariales,False,possible sub-type,0.56,0.06,MC35
+BARC_MC3.512,Barcelona,MC3.512,"Facies with large and erect sponges (e.g. Spongia lamella, Sarcotragus foetidus, Axinella spp.)",False,possible sub-type,0.56,0.06,MC35
+BARC_MC3.514,Barcelona,MC3.514,"Facies with Alcyonacea (e.g. Alcyonium spp., Eunicella spp., Leptogorgia spp.)",False,possible sub-type,0.56,0.06,MC35
+BARC_MC3.515,Barcelona,MC3.515,"Facies with Pennatulacea (e.g. Pennatula spp., Virgularia mirabilis )",False,possible sub-type,0.56,0.06,MC35
+BARC_MC3.518,Barcelona,MC3.518,"Facies with Bryozoa (e.g. Turbicellepora incrassata, Frondipora verrucosa, Pentapora fascialis)",False,possible sub-type,0.56,0.06,MC35
+BARC_MC3.519,Barcelona,MC3.519,Facies with Crinoidea (e.g. Leptometra spp.),False,possible sub-type,0.56,0.06,MC35
+BARC_MC3.52,Barcelona,MC3.52,Coastal detritic bottoms with rhodoliths,False,possible sub-type,0.56,0.06,MC35
+BARC_MC3.521,Barcelona,MC3.521,"Association with maërl (e.g. Lithothamnion spp., Neogoniolithon spp., Lithophyllum spp., Spongites fruticulosa)",False,possible sub-type,0.56,0.06,MC35
+BARC_MC3.522,Barcelona,MC3.522,Association with Peyssonnelia spp.,False,possible sub-type,0.56,0.06,MC35
+BARC_MC3.523,Barcelona,MC3.523,Association with Laminariales,False,possible sub-type,0.56,0.06,MC35
+BARC_MC3.524,Barcelona,MC3.524,"Facies with large and erect sponges (e.g. Spongia lamella, Sarcotragus foetidus, Axinella spp.)",False,possible sub-type,0.56,0.06,MC35
+BARC_MC3.526,Barcelona,MC3.526,"Facies with Alcyonacea (e.g. Alcyonium spp., Paralcyonium spinulosum)",False,possible sub-type,0.56,0.06,MC35
+BARC_MC3.527,Barcelona,MC3.527,Facies with Pennatulacea (e.g. Veretillum cynomorium ),False,possible sub-type,0.56,0.06,MC35
+BARC_ME1.5,Barcelona,ME1.5,Upper bathyal rock,False,candidate,0.36,0.038,ME15
+BARC_ME1.51,Barcelona,ME1.51,Upper bathyal rock invertebrate-dominated,False,possible sub-type,0.36,0.038,ME15
+BARC_ME1.512,Barcelona,ME1.512,"Facies with large and erect sponges (e.g. Spongia lamella, Axinella spp.)",False,possible sub-type,0.36,0.038,ME15
+BARC_ME1.513,Barcelona,ME1.513,"Facies with Antipatharia (e.g. Antipathes spp., Leiopathes glaberrima, Parantipathes larix)",False,possible sub-type,0.36,0.038,ME15
+BARC_ME1.514,Barcelona,ME1.514,"Facies with Alcyonacea (e.g. Acanthogorgia spp., Callogorgia verticillata, Placogorgia spp., Swiftia pallida, Corallium rubrum)",False,possible sub-type,0.36,0.038,ME15
+BARC_ME1.515,Barcelona,ME1.515,"Facies with Scleractinia (e.g. Dendrophyllia spp., Madrepora oculata, Desmophyllum cristagalli, Desmophyllum pertusum, Madracis pharensis)",False,possible sub-type,0.36,0.038,ME15
+BARC_ME1.516,Barcelona,ME1.516,"Facies with Cirripeda (e.g. Megabalanus spp., Pachylasma giganteum)",False,possible sub-type,0.36,0.038,ME15
+BARC_ME1.517,Barcelona,ME1.517,Facies with Crinoidea (e.g. Leptometra spp.),False,possible sub-type,0.36,0.038,ME15
+BARC_ME1.518,Barcelona,ME1.518,Facies with the Bivalvia Neopycnodonte spp.,False,possible sub-type,0.36,0.038,ME15
+BARC_ME1.52,Barcelona,ME1.52,Caves and ducts in total darkness,False,possible sub-type,0.36,0.038,ME15
+HD8330,HD Annex I,8330,Submerged or partially submerged sea caves,False,not inferable,0.36,0.038,ME15
+BARC_MB5.5,Barcelona,MB5.5,Infralittoral sand,False,candidate,0.04,0.004,MB55
+BARC_MB5.52,Barcelona,MB5.52,Well sorted fine sand,False,possible sub-type,0.04,0.004,MB55
+BARC_MB5.521,Barcelona,MB5.521,Association with indigenous marine angiosperms,False,possible sub-type,0.04,0.004,MB55
+BARC_MB5.53,Barcelona,MB5.53,Fine sand in sheltered waters,False,possible sub-type,0.04,0.004,MB55
+BARC_MB5.531,Barcelona,MB5.531,Association with indigenous marine angiosperms,False,possible sub-type,0.04,0.004,MB55
+BARC_MB5.533,Barcelona,MB5.533,Association with indigenous Mediterranean Caulerpa spp.,False,possible sub-type,0.04,0.004,MB55
+BARC_MB5.539,Barcelona,MB5.539,Facies of Tritia neritea and nematodes (in hydrothermal vents),False,possible sub-type,0.04,0.004,MB55
+BARC_MB5.54,Barcelona,MB5.54,Habitats of transitional waters (e.g. estuaries and lagoons),False,possible sub-type,0.04,0.004,MB55
+BARC_MB5.541,Barcelona,MB5.541,Association with marine angiosperms or other halophytes,False,possible sub-type,0.04,0.004,MB55
+BARC_MB5.542,Barcelona,MB5.542,Association with Fucales,False,possible sub-type,0.04,0.004,MB55
+BARC_MD2.5,Barcelona,MD2.5,Offshore circalittoral biogenic habitat,False,candidate,0.04,0.004,MD25
+BARC_MD2.51,Barcelona,MD2.51,Offshore reefs,False,possible sub-type,0.04,0.004,MD25
+BARC_MD2.511,Barcelona,MD2.511,Facies with Vermetidae and/or Serpulidae,False,possible sub-type,0.04,0.004,MD25
+BARC_MD2.52,Barcelona,MD2.52,"Thanatocoenosis of corals, or Brachiopoda, or Bivalvia (e.g. Modiolus modiolus ) [See MD1.51 for examples of reference facies]",False,possible sub-type,0.04,0.004,MD25
+HD1150,HD Annex I,1150,Coastal lagoons,True,not inferable,0.04,0.004,MB55

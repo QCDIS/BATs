@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:34:17+00:00"
+  },
+  "parameters": {
+    "taxonid": 124316,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp370",
+    "decade": "dec100",
+    "aoi": "ESZZ16001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.17460529,
+      42.23399954,
+      3.5998257,
+      42.62154092
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Paracentrotus lividus",
+    "family": "Parechinidae",
+    "class": "Echinoidea",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=124316/model=mpaeu/predictions/taxonid=124316_model=mpaeu_method=ensemble_scen=ssp370_dec100_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=124316/model=mpaeu/predictions/taxonid=124316_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=124316/model=mpaeu/predictions/taxonid=124316_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=124316/model=mpaeu/metrics/taxonid=124316_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 9,
+    "height": 9,
+    "bounds": [
+      3.1500001068263543,
+      42.199999284333536,
+      3.600000122087263,
+      42.64999927670202
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.69",
+    "value": 69.0
+  },
+  "statistics": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 52.45,
+    "median": 50.0,
+    "sd": 11.870025273772587,
+    "min": 32.0,
+    "max": 73.0,
+    "area_weighted_mean": 52.45550758480057,
+    "suitable_cells": 5,
+    "suitable_area_km2": 114.50439378680102,
+    "suitable_fraction": 0.1252109430932834
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 56.175,
+    "median": 52.0,
+    "sd": 18.145092311696846,
+    "min": 23.0,
+    "max": 90.0,
+    "area_weighted_mean": 56.17820805215533,
+    "suitable_cells": 11,
+    "suitable_area_km2": 251.5757495415188,
+    "suitable_fraction": 0.2750989356630632
+  },
+  "change": {
+    "common_valid_cells": 40,
+    "common_valid_area_km2": 914.4919042858266,
+    "current_suitable_area_km2": 251.5757495415188,
+    "future_suitable_area_km2": 114.50439378680102,
+    "gain_area_km2": 91.59634856488242,
+    "loss_area_km2": 228.6677043196002,
+    "stable_area_km2": 22.90804522191859,
+    "gain_cells": 4,
+    "loss_cells": 10,
+    "stable_cells": 1,
+    "net_change_km2": -137.07135575471779,
+    "pct_change": -54.485122673597054,
+    "mean_suitability_change": -3.7249999999999943
+  },
+  "runtime_s": 5.94
+}

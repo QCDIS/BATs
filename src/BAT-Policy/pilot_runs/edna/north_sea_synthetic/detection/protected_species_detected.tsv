@@ -1,0 +1,7 @@
+detected_name	listed_scientific_name	aphia_id	group	lists	n_samples_detected	samples_detected	total_reads
+Gadus morhua	Gadus morhua	126436	fish	OSPAR; HELCOM EN	4	S01,S02,S03,S04	1820
+Merlangius merlangus	Merlangius merlangus	126438	fish	HELCOM VU	6	S01,S02,S03,S04,S05,S06	1560
+Alosa fallax	Alosa fallax	126415	fish	HD Annex II;V; Barcelona Annex III	3	S04,S05,S06	495
+Raja clavata	Raja clavata	105883	fish	OSPAR; HELCOM VU	3	S01,S02,S03	98
+Anguilla anguilla	Anguilla anguilla	126281	fish	OSPAR; Barcelona Annex III; HELCOM CR	1	S06	46
+Phocoena phocoena	Phocoena phocoena	137117	mammal	HD Annex II;IV; OSPAR; Barcelona Annex II; HELCOM CR	2	S02,S04	42

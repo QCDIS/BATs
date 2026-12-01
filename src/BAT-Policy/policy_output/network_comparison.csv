@@ -1,0 +1,5 @@
+aoi_id,name,role,sea_area_km2,protected_taxa_suitable_now,taxa_unique_to_this_area,taxa_losing_gt50pct_2050_any_ssp,median_pct_change_ssp245_2050,median_pct_change_ssp585_2050,protected_habitat_types,habitat_types_unique_to_this_area,heterogeneity_effective_number_combined,heterogeneity_shannon_combined
+NL2008001,Doggersbank (NL),pilot,4739.56,110,0,21,0.0,0.0,1,0,8.669,2.16
+ESZZ16001,Sistema de canones submarinos occidentales del Golfo de Leon (ES),pilot,938.52,161,96,65,-5.399,-12.501,14,13,19.624,2.977
+DE1003301,Doggerbank (DE),compare,1691.56,98,0,14,0.0,0.0,1,0,5.056,1.621
+NL2008002,Klaverbank (NL),compare,1539.48,112,4,15,0.0,0.0,1,0,5.468,1.699

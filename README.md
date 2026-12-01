@@ -13,6 +13,7 @@ engine (Argo in BMD, or NaaVRE).
 | [BAT-eu_protected_marine_lists](./src/BAT-eu_protected_marine_lists/README.md) | Input lists for BAT-SDM_MPAEU: 406 EU-protected marine species (one row per WoRMS AphiaID, with GBIF Backbone keys, OBIS taxon ids and Catalogue of Life ids) and 314 protected or threatened marine habitat types (with EUNIS 2022 codes and key species ids), merged from the Habitats and Birds Directives, OSPAR, the Barcelona Convention and the HELCOM Red List. `build_lists.py` rebuilds both CSVs from the official sources in `raw/`; `validate_lists.py` checks them. `mpaeu_s3_sdm_species.csv` is a copy of the SDM BAT's species list, for cross-referencing. | Official texts, WoRMS, GBIF, OBIS, Catalogue of Life, EUNIS 2022 |
 | [BAT-marine_habitat_diversity](./src/BAT-marine_habitat_diversity/README.md) | Marine habitat and seafloor heterogeneity: for an area of interest, derives seabed morphology (slope, VRM rugosity, BPI, landform classes) from EMODnet bathymetry, adds EUSeaMap 2025 substrate / biozone / EUNIS habitats and Bio-ORACLE seafloor temperature, salinity and currents, builds habitat class maps (incl. combined and k-means classes) and computes habitat richness, Shannon and Simpson diversity for the whole area and in a moving window. Ships with a small Iroise Sea sample dataset for offline tests, and is validated on the same North Sea and European extents as the SDM BAT. | EMODnet Bathymetry, EMODnet Seabed Habitats, Bio-ORACLE v3 |
 | [BAT-temporal_trends](./src/BAT-temporal_trends/README.md) | Temporal trends in marine biodiversity: per time bin and taxonomic group, effort-standardised species richness (rarefaction), Shannon/Simpson, community shares and abundance, Mann-Kendall/Sen trend tests, compositional turnover (Jaccard, Baselga, Bray-Curtis), species gained/lost and winners/losers, from OBIS, GBIF or your own Darwin Core data, optionally limited to EU-protected species. | OBIS and GBIF APIs, Darwin Core |
+| [BAT-Policy](./src/BAT-Policy/README.md) | BAT outputs for policy makers: `policy_aggregator.py` joins the outputs of the other BATs for an area (a Natura 2000 site) on WoRMS AphiaID and EUNIS codes and writes indicators, a one-page area brief, Habitats Directive Art. 17 and MSFD support tables, GeoTIFF layers (protected-species richness, climate refugia) and a dashboard. `fetch_aois.py` builds the AOI library, `run_sdm_batch.py` runs the SDM BAT over the protected list, `argo/` chains everything as a BMD Argo workflow. Plan: [PLAN-BATs_for_policy.md](./src/BAT-Policy/PLAN-BATs_for_policy.md). | All BATs above, EEA Natura 2000 |
 
 BAT-eDNA_PEMA, BAT-SDM_MPAEU, BAT-marine_habitat_diversity and BAT-temporal_trends each contain a `Dockerfile` and a `run_validation.sh` that builds the image and runs
 every test configuration in Docker. All five folders have a `VALIDATION.md` with the results.
@@ -28,7 +29,7 @@ BATs/
 │   ├── BAT-SDM_MPAEU/                        # BAT: marine SDM / habitat suitability (Python + Docker)
 │   ├── BAT-eu_protected_marine_lists/        # BAT input: EU-protected marine species and habitat lists (CSV)
 │   ├── BAT-marine_habitat_diversity/         # BAT: marine habitat / seafloor diversity (Python + Docker)
-│   ├── BAT-Policy/                           # plan: BAT outputs for policy makers (indicators, briefs, roadmap)
+│   ├── BAT-Policy/                           # BAT outputs for policy makers: plan, aggregator, briefs (Python + Docker)
 │   ├── BAT-temporal_trends/                  # BAT: temporal trends in marine biodiversity (Python + Docker)
 │   ├── BIO-PEMA/                             # upstream: PEMA Nextflow pipeline (reference for BAT-eDNA_PEMA)
 │   ├── BIO-MPA-mpaeu_sdm-main/               # upstream: MPA Europe SDM modelling code (R)
@@ -75,7 +76,7 @@ summary and main communities. Rebuild it with `/graphify` in Claude Code.
 - [Freshwater SDM scan report](./docs/BMD-freshwater_sdm_IAS_scan_report.html): review of the freshwater SDM example.
 - [Marine SDM for NaaVRE plan](./docs/PLAN-Marine%20SDM%20for%20BMD%20in%20the%20NaaVRE-20261125.html): plan for running the marine SDM BAT in the NaaVRE.
 - [Marine study areas and Natura 2000 extents](./docs/marine_natura2000_extents_summary.html): map of the study extents used by the BATs, with Natura 2000 site points and habitat polygons.
-- [BAT outputs for policy makers](./src/BAT-Policy/PLAN-BATs_for_policy.md): plan for turning BAT outputs into indicators, maps and reporting templates for marine policy (MSFD, Habitats/Birds Directives, MPAs, MSP).
+- [BAT outputs for policy makers](./src/BAT-Policy/PLAN-BATs_for_policy.md): plan for turning BAT outputs into indicators, maps and reporting templates for marine policy (MSFD, Habitats/Birds Directives, MPAs, MSP); implemented in [src/BAT-Policy](./src/BAT-Policy/README.md).
 - [GBIF vs. OBIS](./docs/GBIF-OBIS_WoRMS.md): how the two handle taxonomic names and identifiers (WoRMS).
 - The MPA Europe data paper (PDF) the SDM BAT is based on.
 
@@ -92,6 +93,7 @@ against the actual files:
 | `src/BAT-marine_habitat_diversity/validation_runs/` | Habitat diversity validation runs | ~8 MB |
 | `src/BAT-marine_habitat_diversity/validation_runs_20261201T103238Z/` | Habitat diversity validation incl. the SDM North Sea and Europe extents | ~157 MB |
 | `src/BAT-temporal_trends/validation_runs/` | Temporal trends validation runs (OBIS, GBIF, Darwin Core and CSV inputs) | ~13 MB |
+| `src/BAT-Policy/pilot_runs/`, `src/BAT-Policy/policy_output/` | Policy pilot: BAT runs for 4 Natura 2000 sites (SDM `summary.json` only; rasters re-created by `run_pilot.sh`) and the aggregated briefs, tables and layers | see `src/BAT-Policy/VALIDATION.md` |
 
 Test inputs are in Git too: the eDNA test reads (`src/BAT-eDNA_PEMA/data/16S_real/`, `COI_mock/`, and `markers/`
 for 12S, 16S, 18S, COI and ITS), the Iroise sample for the habitat diversity BAT, and the cached WoRMS, GBIF, OBIS

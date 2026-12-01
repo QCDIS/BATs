@@ -1,0 +1,12 @@
+msfd_criterion,item,value,unit,share_pct,source
+D6C5/D1C6 context: broad habitat type extent,Offshore circalittoral sand,841.92,km2,54.689,EUSeaMap 2025 via BAT-marine_habitat_diversity (modelled)
+D6C5/D1C6 context: broad habitat type extent,Offshore circalittoral coarse sediment,493.84,km2,32.078,EUSeaMap 2025 via BAT-marine_habitat_diversity (modelled)
+D6C5/D1C6 context: broad habitat type extent,Offshore circalittoral mud,199.76,km2,12.976,EUSeaMap 2025 via BAT-marine_habitat_diversity (modelled)
+D6C5/D1C6 context: broad habitat type extent,Circalittoral sand,0.36,km2,0.023,EUSeaMap 2025 via BAT-marine_habitat_diversity (modelled)
+habitat heterogeneity (supporting),combined classes,5.468,effective number of classes (exp H'),,BAT-marine_habitat_diversity
+habitat heterogeneity (supporting),eunis classes,2.616,effective number of classes (exp H'),,BAT-marine_habitat_diversity
+habitat heterogeneity (supporting),substrate classes,2.756,effective number of classes (exp H'),,BAT-marine_habitat_diversity
+habitat heterogeneity (supporting),landform classes,2.43,effective number of classes (exp H'),,BAT-marine_habitat_diversity
+habitat heterogeneity (supporting),biozone classes,1.002,effective number of classes (exp H'),,BAT-marine_habitat_diversity
+habitat heterogeneity (supporting),depth_zone classes,1.012,effective number of classes (exp H'),,BAT-marine_habitat_diversity
+habitat heterogeneity (supporting),kmeans classes,4.943,effective number of classes (exp H'),,BAT-marine_habitat_diversity

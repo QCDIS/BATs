@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:46:09+00:00"
+  },
+  "parameters": {
+    "taxonid": 145794,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp460",
+    "decade": "dec50",
+    "aoi": "ESZZ16001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.17460529,
+      42.23399954,
+      3.5998257,
+      42.62154092
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Posidonia oceanica",
+    "family": "Posidoniaceae",
+    "class": "Magnoliopsida",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=145794/model=mpaeu/predictions/taxonid=145794_model=mpaeu_method=ensemble_scen=ssp460_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=145794/model=mpaeu/predictions/taxonid=145794_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=145794/model=mpaeu/predictions/taxonid=145794_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=145794/model=mpaeu/metrics/taxonid=145794_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 9,
+    "height": 9,
+    "bounds": [
+      3.1500001068263543,
+      42.199999284333536,
+      3.600000122087263,
+      42.64999927670202
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.8",
+    "value": 80.0
+  },
+  "statistics": {
+    "n_cells": 9,
+    "valid_area_km2": 205.93937225514946,
+    "mean": 73.0,
+    "median": 76.0,
+    "sd": 8.31330927555995,
+    "min": 60.0,
+    "max": 86.0,
+    "area_weighted_mean": 72.99825711549359,
+    "suitable_cells": 2,
+    "suitable_area_km2": 45.76228854784513,
+    "suitable_fraction": 0.22221243100201232
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 9,
+    "valid_area_km2": 205.93937225514946,
+    "mean": 79.22222222222223,
+    "median": 86.0,
+    "sd": 14.558523870363732,
+    "min": 57.0,
+    "max": 93.0,
+    "area_weighted_mean": 79.22012250816627,
+    "suitable_cells": 6,
+    "suitable_area_km2": 137.26900288162312,
+    "suitable_fraction": 0.6665505550417679
+  },
+  "change": {
+    "common_valid_cells": 9,
+    "common_valid_area_km2": 205.93937225514946,
+    "current_suitable_area_km2": 137.26900288162312,
+    "future_suitable_area_km2": 45.76228854784513,
+    "gain_area_km2": 0.0,
+    "loss_area_km2": 91.50671433377799,
+    "stable_area_km2": 45.76228854784513,
+    "gain_cells": 0,
+    "loss_cells": 4,
+    "stable_cells": 2,
+    "net_change_km2": -91.50671433377799,
+    "pct_change": -66.66232901297519,
+    "mean_suitability_change": -6.2222222222222285
+  },
+  "runtime_s": 4.67
+}

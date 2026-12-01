@@ -1,0 +1,244 @@
+instrument,scientific_name,aphiaid,group,habitat_for_species_km2_in_area,share_of_regional_habitat_pct,projected_change_2050_pct_range,projected_change_2100_pct_range,future_prospects_indicator,confidence,status_of_information
+HELCOM EN,Stomphia coccinea,100854,invertebrate,0.0,0.0,,,not suitable now; suitable under some scenarios by 2050,low,modelled supporting information (MPA Europe SDM); not an assessment
+HD II;V; Barcelona III,Lampetra fluviatilis,101172,fish,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HD II; OSPAR; Barcelona III; HELCOM VU,Petromyzon marinus,101174,fish,211.139,0.142,+224 to +282,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM CR,Haploops tubicola,101958,invertebrate,1684.816,0.323,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM EN,Talitrus saltator,103220,invertebrate,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Pelonaia corrugata,103894,invertebrate,1684.816,0.62,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II,Prionace glauca,105801,fish,0.0,0.0,,,not suitable now; suitable under some scenarios by 2050,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II,Sphyrna zygaena,105819,fish,1404.804,0.727,+20 to +20,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II,Galeorhinus galeus,105820,fish,1684.816,0.532,-100 to -100,,poor: loses more than half of suitable habitat under at least one scenario,high,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona III,Mustelus asterias,105821,fish,123.114,0.031,+85 to +156,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona III,Mustelus mustelus,105822,fish,0.0,0.0,,,not suitable now; suitable under some scenarios by 2050,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona III,Heptranchias perlo,105832,fish,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona III,Hexanchus griseus,105833,fish,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II,Alopias superciliosus,105835,fish,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II,Alopias vulpinus,105836,fish,1684.816,0.515,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+OSPAR; Barcelona II; EU2019/1241,Cetorhinus maximus,105837,fish,1684.816,0.294,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II; EU2019/1241,Carcharodon carcharias,105838,fish,1684.816,0.37,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II,Isurus oxyrinchus,105839,fish,1281.001,0.318,+32 to +32,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+OSPAR; Barcelona II; HELCOM CR,Lamna nasus,105841,fish,1684.816,0.349,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II,Carcharias taurus,105843,fish,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II,Odontaspis ferox,105844,fish,1684.816,0.301,+0 to +0,,good: stable or increasing under all scenarios,medium,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II,Dasyatis pastinaca,105851,fish,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II,Myliobatis aquila,105860,fish,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Amblyraja radiata,105865,fish,1684.816,0.336,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+OSPAR; Barcelona II,Dipturus batis,105869,fish,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II,Leucoraja circularis,105873,fish,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+OSPAR; HELCOM VU,Raja clavata,105883,fish,1597.19,0.859,-100 to -100,,poor: loses more than half of suitable habitat under at least one scenario,high,modelled supporting information (MPA Europe SDM); not an assessment
+OSPAR,Raja montagui,105887,fish,88.135,0.038,-100 to -100,,poor: loses more than half of suitable habitat under at least one scenario,high,modelled supporting information (MPA Europe SDM); not an assessment
+OSPAR; Barcelona II; EU2019/1241,Rostroraja alba,105896,fish,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+OSPAR; Barcelona II,Centrophorus granulosus,105899,fish,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+OSPAR; Barcelona II,Centrophorus squamosus,105901,fish,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II,Centrophorus uyato,105902,fish,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+OSPAR,Centroscymnus coelolepis,105907,fish,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II,Dalatias licha,105910,fish,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II,Echinorhinus brucus,105922,fish,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+OSPAR; Barcelona III; HELCOM CR,Squalus acanthias,105923,fish,1684.816,0.315,-1 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+OSPAR; Barcelona II; EU2019/1241,Squatina squatina,105928,fish,1019.1,0.624,-90 to -76,,poor: loses more than half of suitable habitat under at least one scenario,medium,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona III; EU2019/1241,Homarus gammarus,107253,invertebrate,1684.816,0.652,-1 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Atelecyclus rotundatus,107273,invertebrate,1544.787,0.385,-100 to -100,,poor: loses more than half of suitable habitat under at least one scenario,high,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Corystes cassivelaunus,107277,invertebrate,1614.813,0.612,-100 to -100,,poor: loses more than half of suitable habitat under at least one scenario,high,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Eurynome aspera,107318,invertebrate,1684.816,0.597,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Eurynome spinosa,107319,invertebrate,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona III,Maja squinado,107350,invertebrate,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Pinnotheres pisum,107473,invertebrate,1474.851,0.789,-49 to -43,,inadequate: loses 30-50 % of suitable habitat under at least one scenario,high,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Hippolyte varians,107518,invertebrate,1684.816,0.702,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona III; EU2019/1241,Palinurus elephas,107703,invertebrate,1684.816,0.555,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+EU2019/1241,Palinurus mauritanicus,107704,invertebrate,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona III,Scyllarus arctus,107709,invertebrate,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Calocaris macandreae,107726,invertebrate,1684.816,0.307,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM EN,Upogebia stellata,107742,invertebrate,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Diastylis cornuta,110474,invertebrate,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Campylaspis costata,110542,invertebrate,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II,Hornera lichenoides,111723,invertebrate,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM EN,Hippasteria phrygiana,124043,invertebrate,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Solaster endeca,124160,invertebrate,0.0,0.0,,,not suitable now; suitable under some scenarios by 2050,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona III,Paracentrotus lividus,124316,invertebrate,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II,Desmophyllum pertusum,1245747,invertebrate,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Ophiura robusta,124933,invertebrate,614.443,0.143,+83 to +86,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Amphipholis squamata,125064,invertebrate,1684.816,0.295,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HD V,Acipenser gueldenstaedtii,126275,invertebrate,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HD II;IV; OSPAR; Barcelona II; EU2019/1241,Acipenser sturio,126279,invertebrate,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+OSPAR; Barcelona III; HELCOM CR,Anguilla anguilla,126281,fish,1456.497,0.699,-0 to +1,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+OSPAR,Hoplostethus atlanticus,126402,fish,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HD II;V; OSPAR; Barcelona III,Alosa alosa,126413,fish,1684.816,0.739,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HD II;V; Barcelona III,Alosa fallax,126415,fish,580.794,0.324,+190 to +190,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+OSPAR; HELCOM EN,Gadus morhua,126436,fish,1684.816,0.298,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Merlangius merlangus,126438,fish,1684.816,0.305,-21 to +0,,slight decline (< 30 %) under some scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Enchelyopus cimbrius,126450,fish,1684.816,0.36,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM EN,Molva molva,126461,fish,1684.816,0.453,-60 to -54,,poor: loses more than half of suitable habitat under at least one scenario,high,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM EN,Anarhichas lupus,126758,fish,1632.058,0.378,+0 to +3,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+OSPAR; Barcelona III,Thunnus thynnus,127029,fish,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona III,Epinephelus marginatus,127036,fish,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona III,Xiphias gladius,127094,fish,0.0,0.0,,,not suitable now; suitable under some scenarios by 2050,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Zoarces viviparus,127123,fish,1282.421,0.569,+31 to +31,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM EN,Glyptocephalus cynoglossus,127136,fish,1684.816,0.364,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HD V,Coregonus albula,127178,fish,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HD V,Coregonus lavaretus,127180,fish,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HD II;V; OSPAR; HELCOM EN; EU2019/1241,Salmo salar,127186,fish,0.0,0.0,,,not suitable now; suitable under some scenarios by 2050,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU; EU2019/1241,Salmo trutta,127187,fish,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HD II,Cottus gobio,127196,fish,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Myoxocephalus scorpius,127203,fish,1684.816,0.484,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Cyclopterus lumpus,127214,fish,1632.058,0.381,+1 to +1,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM EN,Liparis liparis,127219,fish,1684.816,0.524,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+OSPAR; Barcelona II,Hippocampus hippocampus,127380,fish,298.965,0.222,+53 to +76,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Eupolymnia nesidensis,131490,invertebrate,1684.816,0.374,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II,Poecillastra compressa,134083,invertebrate,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM EN,Cliona celata,134121,invertebrate,368.436,0.322,+57 to +57,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II,Pheronema carpenteri,134378,invertebrate,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II,Desmophyllum dianthus,135159,invertebrate,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II,Madrepora oculata,135209,invertebrate,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Clangula hyemalis,137071,bird,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Melanitta fusca,137072,bird,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM CR,Somateria mollissima,137074,bird,17.534,0.007,-100 to -100,,poor: loses more than half of suitable habitat under at least one scenario,high,modelled supporting information (MPA Europe SDM); not an assessment
+HD II;IV,Lutra lutra,137076,mammal,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HD V,Cystophora cristata,137078,mammal,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HD V,Erignathus barbatus,137079,mammal,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HD II;V,Halichoerus grypus,137080,mammal,1684.816,0.326,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HD II;V,Phoca vitulina,137084,mammal,1544.3,0.491,+3 to +3,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV; OSPAR,Balaena mysticetus,137086,mammal,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV; Barcelona II,Balaenoptera acutorostrata,137087,mammal,1684.816,0.294,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV; Barcelona II,Balaenoptera borealis,137088,mammal,263.652,0.08,+419 to +459,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV,Balaenoptera edeni,137089,mammal,70.358,0.043,+2295 to +2295,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV; OSPAR,Balaenoptera musculus,137090,mammal,0.0,0.0,,,not suitable now; suitable under some scenarios by 2050,low,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV; Barcelona II,Balaenoptera physalus,137091,mammal,1684.816,0.294,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV; Barcelona II,Megaptera novaeangliae,137092,mammal,1684.816,0.296,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV; Barcelona II,Delphinus delphis,137094,mammal,1684.816,0.297,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV,Globicephala macrorhynchus,137096,mammal,0.0,0.0,,,not suitable now; suitable under some scenarios by 2050,low,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV; Barcelona II,Globicephala melas,137097,mammal,1684.816,0.294,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV; Barcelona II,Grampus griseus,137098,mammal,1684.816,0.297,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV,Lagenodelphis hosei,137099,mammal,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV,Lagenorhynchus albirostris,137101,mammal,1684.816,0.3,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV; Barcelona II,Orcinus orca,137102,mammal,701.98,0.14,+105 to +110,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV,Peponocephala electra,137103,mammal,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV; Barcelona II,Pseudorca crassidens,137104,mammal,1684.816,0.307,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV,Stenella clymene,137106,mammal,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV; Barcelona II,Stenella coeruleoalba,137107,mammal,123.38,0.075,+1009 to +1009,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV,Stenella frontalis,137108,mammal,0.0,0.0,,,not suitable now; suitable under some scenarios by 2050,low,modelled supporting information (MPA Europe SDM); not an assessment
+HD II;IV; Barcelona II,Tursiops truncatus,137111,mammal,1684.816,0.381,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV,Eschrichtius robustus,137112,mammal,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV,Kogia breviceps,137113,mammal,615.109,0.364,+174 to +174,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV,Delphinapterus leucas,137115,mammal,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV,Monodon monoceros,137116,mammal,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HD II;IV; OSPAR; Barcelona II; HELCOM CR,Phocoena phocoena,137117,mammal,1684.816,0.295,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV; Barcelona II,Physeter macrocephalus,137119,mammal,210.94,0.078,+208 to +208,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV,Mesoplodon bidens,137121,mammal,369.411,0.21,+162 to +195,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV; Barcelona II,Mesoplodon densirostris,137122,mammal,1684.816,0.919,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV,Mesoplodon mirus,137126,mammal,1684.816,0.539,+0 to +0,,good: stable or increasing under all scenarios,medium,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV; Barcelona II,Ziphius cavirostris,137127,mammal,1299.289,0.287,+30 to +30,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+BD; OSPAR,Uria aalge,137133,bird,1684.816,0.296,-75 to -50,,poor: loses more than half of suitable habitat under at least one scenario,high,modelled supporting information (MPA Europe SDM); not an assessment
+OSPAR,Uria lomvia,137134,bird,0.0,0.0,,,not suitable now; suitable under some scenarios by 2050,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Chlidonias hybrida,137135,bird,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Chlidonias niger,137137,bird,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Larus argentatus,137138,bird,1684.816,0.294,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Larus canus,137141,bird,1684.816,0.297,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+OSPAR; HELCOM EN,Larus fuscus,137142,bird,1684.816,0.294,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Larus marinus,137146,bird,1684.816,0.294,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+OSPAR,Pagophila eburnea,137154,bird,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+OSPAR; HELCOM EN,Rissa tridactyla,137156,bird,1684.816,0.295,-1 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+BD; OSPAR,Sterna dougallii,137160,bird,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Sterna hirundo,137162,bird,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Sterna paradisaea,137165,bird,1684.816,0.294,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+BD; Barcelona II,Thalasseus sandvicensis,413044,bird,1684.816,0.623,-8 to +0,,slight decline (< 30 %) under some scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Phalaropus lobatus,137169,bird,334.121,0.1,+147 to +147,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+BD; Barcelona II,Pelecanus crispus,137175,bird,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD; Barcelona II,Pelecanus onocrotalus,137176,bird,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD; Barcelona II,Gulosus aristotelis,1704278,bird,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Podiceps auritus,137181,bird,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Gavia arctica,137186,bird,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Gavia immer,137187,bird,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Gavia stellata,137188,bird,88.113,0.028,+239 to +239,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+BD; Barcelona II,Hydrobates pelagicus,137189,bird,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Hydrobates castro,1806345,bird,0.0,0.0,,,not suitable now; suitable under some scenarios by 2050,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Oceanodroma leucorhoa,137192,bird,1684.816,0.294,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Bulweria bulwerii,137193,bird,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD; Barcelona II,Calonectris diomedea,137194,bird,0.0,0.0,,,not suitable now; suitable under some scenarios by 2050,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Pterodroma feae,137197,bird,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Puffinus assimilis,137200,bird,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HD II;IV; OSPAR; Barcelona II,Caretta caretta,137205,reptile,1212.152,0.272,+39 to +39,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HD II;IV; Barcelona II,Chelonia mydas,137206,reptile,456.195,0.247,-65 to -65,,poor: loses more than half of suitable habitat under at least one scenario,high,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV; Barcelona II,Eretmochelys imbricata,137207,reptile,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV; Barcelona II,Lepidochelys kempii,137208,reptile,246.207,0.121,+570 to +584,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV; OSPAR; Barcelona II,Dermochelys coriacea,137209,reptile,1684.816,0.326,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+OSPAR,Arctica islandica,138802,invertebrate,1684.816,0.332,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Roxania utriculus,139486,invertebrate,647.649,0.299,-100 to -92,,poor: loses more than half of suitable habitat under at least one scenario,high,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM EN,Epitonium turtonis,139738,invertebrate,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM EN,Hanleya hanleyi,140082,invertebrate,1684.816,0.962,-90 to -83,,poor: loses more than half of suitable habitat under at least one scenario,high,modelled supporting information (MPA Europe SDM); not an assessment
+OSPAR,Nucella lapillus,140403,invertebrate,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Mya truncata,140431,invertebrate,1684.816,0.394,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Crenella decussata,140440,invertebrate,1632.058,0.394,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Modiolus modiolus,140467,invertebrate,1684.816,0.32,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Musculus niger,140474,invertebrate,542.534,0.245,+29 to +29,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Amauropsis islandica,140521,invertebrate,192.297,0.108,+776 to +776,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Euspira pallida,140536,invertebrate,1684.816,0.312,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Nuculana pernula,140579,invertebrate,0.0,0.0,,,not suitable now; suitable under some scenarios by 2050,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Nucula nucleus,140590,invertebrate,1562.055,0.592,+4 to +4,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+OSPAR,Ostrea edulis,140658,invertebrate,1632.324,0.765,-2 to -0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Palliolum incomparabile,140708,invertebrate,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II; EU2019/1241,Pholas dactylus,140770,invertebrate,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II,Charonia lampas,141101,invertebrate,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II,Ranella olearium,141115,invertebrate,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Alvania testae,141251,invertebrate,0.0,0.0,,,not suitable now; suitable under some scenarios by 2050,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Scrobicularia plana,141424,invertebrate,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Macoma calcarea,141580,invertebrate,0.0,0.0,,,not suitable now; suitable under some scenarios by 2050,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Clelandella miliaris,141774,invertebrate,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II,Lithophyllum byssoides,145140,algae,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HD V,Boreolithothamnion corallioides,1871796,algae,1614.813,1.258,+4 to +4,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HD V,Phymatolithon calcareum,145199,algae,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II,Cystoseira foeniculacea,145518,algae,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II,Cystoseira humilis,145520,algae,1474.962,5.681,-100 to -100,,poor: loses more than half of suitable habitat under at least one scenario,medium,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II,Gymnogongrus crenulatus,145656,algae,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II,Zostera marina,495077,plant,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM EN,Boreotrophon truncatus,146733,invertebrate,1684.816,0.317,+0 to +0,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM EN,Arenaria interpres,147431,bird,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD; Barcelona II,Gelochelidon nilotica,148798,bird,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD; Barcelona II,Chroicocephalus genei,1488274,bird,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HD V,Acipenser oxyrinchus,151802,invertebrate,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HD V; HELCOM CR,Thymallus thymallus,154375,fish,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+OSPAR; Barcelona II,Hippocampus guttulatus,154776,fish,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD; Barcelona II; HELCOM EN,Ichthyaetus melanocephalus,1584284,bird,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Plegadis falcinellus,158977,bird,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HD V,Pagophilus groenlandicus,159019,mammal,70.336,0.06,+250 to +324,,good: stable or increasing under all scenarios,high,modelled supporting information (MPA Europe SDM); not an assessment
+HD II;V; HELCOM EN,Pusa hispida,159021,mammal,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV; OSPAR; Barcelona II,Eubalaena glacialis,159023,mammal,0.0,0.0,,,not suitable now; suitable under some scenarios by 2050,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II,Kogia sima,159025,mammal,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Limosa lapponica,159034,bird,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD; HELCOM CR,Philomachus pugnax,159046,bird,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD; HELCOM CR,Calidris alpina,159047,bird,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Egretta garzetta,159115,bird,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Pluvialis apricaria,159135,bird,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM EN,Aythya marila,159172,bird,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD; Barcelona II,Pandion haliaetus,159377,bird,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Belknapchiton alveolus,1610477,invertebrate,1684.816,0.317,-13 to -11,,slight decline (< 30 %) under some scenarios,medium,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM EN,Lamprothamnium papulosum,179053,algae,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD; HELCOM CR,Xenus cinereus,212602,bird,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Actitis hypoleucos,212603,bird,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Himantopus himantopus,212609,bird,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD; Barcelona II; HELCOM CR,Charadrius alexandrinus,212611,bird,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II,Charadrius leschenaultii,212616,bird,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Recurvirostra avosetta,212721,bird,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Glareola pratincola,212723,bird,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD; OSPAR; HELCOM CR,Polysticta stelleri,232041,bird,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Charadrius morinellus,232043,bird,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Haliaeetus albicilla,232053,bird,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM VU,Deshayesorchestia deshayesii,236548,invertebrate,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HD IV,Hyperoodon ampullatus,343899,mammal,0.0,0.0,,,not suitable now; suitable under some scenarios by 2050,low,modelled supporting information (MPA Europe SDM); not an assessment
+HELCOM CR,Calidris temminckii,366591,bird,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD; Barcelona II,Numenius tenuirostris,366864,bird,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Platalea leucorodia,416678,bird,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Anser erythropus,416684,bird,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Aythya nyroca,416686,bird,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Branta ruficollis,416687,bird,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Tadorna ferruginea,416689,bird,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Porzana porzana,416693,bird,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Burhinus oedicnemus,416696,bird,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Cursorius cursor,416697,bird,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Gallinago media,416701,bird,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD; OSPAR; Barcelona II,Puffinus mauretanicus,445503,bird,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+Barcelona II; HELCOM VU,Zostera noltei,145796,plant,,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+OSPAR,Puffinus baroli,514084,bird,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD,Hydrocoloeus minutus,567449,bird,665.272,0.305,-100 to -100,,poor: loses more than half of suitable habitat under at least one scenario,high,modelled supporting information (MPA Europe SDM); not an assessment
+BD; Barcelona II,Sternula albifrons,567480,bird,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+BD; Barcelona II,Hydroprogne caspia,567825,bird,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment
+HD V; HELCOM EN,Coregonus maraena,712453,fish,0.0,0.0,,,not suitable now,low,modelled supporting information (MPA Europe SDM); not an assessment

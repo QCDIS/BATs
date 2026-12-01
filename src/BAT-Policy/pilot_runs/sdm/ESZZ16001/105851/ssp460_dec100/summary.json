@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:11:50+00:00"
+  },
+  "parameters": {
+    "taxonid": 105851,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp460",
+    "decade": "dec100",
+    "aoi": "ESZZ16001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.17460529,
+      42.23399954,
+      3.5998257,
+      42.62154092
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Dasyatis pastinaca",
+    "family": "Dasyatidae",
+    "class": "Elasmobranchii",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105851/model=mpaeu/predictions/taxonid=105851_model=mpaeu_method=ensemble_scen=ssp460_dec100_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105851/model=mpaeu/predictions/taxonid=105851_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105851/model=mpaeu/predictions/taxonid=105851_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105851/model=mpaeu/metrics/taxonid=105851_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 9,
+    "height": 9,
+    "bounds": [
+      3.1500001068263543,
+      42.199999284333536,
+      3.600000122087263,
+      42.64999927670202
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.73",
+    "value": 73.0
+  },
+  "statistics": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 56.95,
+    "median": 60.5,
+    "sd": 12.275891006358764,
+    "min": 23.0,
+    "max": 83.0,
+    "area_weighted_mean": 56.95115237947787,
+    "suitable_cells": 2,
+    "suitable_area_km2": 45.76232415160774,
+    "suitable_fraction": 0.050041256720961214
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 61.75,
+    "median": 62.5,
+    "sd": 14.352264629667333,
+    "min": 33.0,
+    "max": 96.0,
+    "area_weighted_mean": 61.755444385201464,
+    "suitable_cells": 9,
+    "suitable_area_km2": 205.92138488622828,
+    "suitable_fraction": 0.22517573301760696
+  },
+  "change": {
+    "common_valid_cells": 40,
+    "common_valid_area_km2": 914.4919042858266,
+    "current_suitable_area_km2": 205.92138488622828,
+    "future_suitable_area_km2": 45.76232415160774,
+    "gain_area_km2": 0.0,
+    "loss_area_km2": 160.15906073462054,
+    "stable_area_km2": 45.76232415160774,
+    "gain_cells": 0,
+    "loss_cells": 7,
+    "stable_cells": 2,
+    "net_change_km2": -160.15906073462054,
+    "pct_change": -77.77679856956506,
+    "mean_suitability_change": -4.799999999999997
+  },
+  "runtime_s": 5.13
+}

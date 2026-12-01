@@ -1,0 +1,17 @@
+msfd_criterion,item,value,unit,share_pct,source
+D6C5/D1C6 context: broad habitat type extent,Offshore circalittoral sand,1983.92,km2,41.859,EUSeaMap 2025 via BAT-marine_habitat_diversity (modelled)
+D6C5/D1C6 context: broad habitat type extent,Circalittoral sand,1625.16,km2,34.289,EUSeaMap 2025 via BAT-marine_habitat_diversity (modelled)
+D6C5/D1C6 context: broad habitat type extent,Circalittoral coarse sediment,735.8,km2,15.525,EUSeaMap 2025 via BAT-marine_habitat_diversity (modelled)
+D6C5/D1C6 context: broad habitat type extent,Infralittoral sand,164.24,km2,3.465,EUSeaMap 2025 via BAT-marine_habitat_diversity (modelled)
+D6C5/D1C6 context: broad habitat type extent,Offshore circalittoral coarse sediment,98.84,km2,2.085,EUSeaMap 2025 via BAT-marine_habitat_diversity (modelled)
+D6C5/D1C6 context: broad habitat type extent,Offshore circalittoral mud,74.6,km2,1.574,EUSeaMap 2025 via BAT-marine_habitat_diversity (modelled)
+D6C5/D1C6 context: broad habitat type extent,Infralittoral coarse sediment,33.8,km2,0.713,EUSeaMap 2025 via BAT-marine_habitat_diversity (modelled)
+D6C5/D1C6 context: broad habitat type extent,Circalittoral mud,13.64,km2,0.288,EUSeaMap 2025 via BAT-marine_habitat_diversity (modelled)
+D6C5/D1C6 context: broad habitat type extent,Infralittoral mud,2.72,km2,0.057,EUSeaMap 2025 via BAT-marine_habitat_diversity (modelled)
+habitat heterogeneity (supporting),combined classes,8.669,effective number of classes (exp H'),,BAT-marine_habitat_diversity
+habitat heterogeneity (supporting),eunis classes,3.82,effective number of classes (exp H'),,BAT-marine_habitat_diversity
+habitat heterogeneity (supporting),substrate classes,1.764,effective number of classes (exp H'),,BAT-marine_habitat_diversity
+habitat heterogeneity (supporting),landform classes,2.54,effective number of classes (exp H'),,BAT-marine_habitat_diversity
+habitat heterogeneity (supporting),biozone classes,2.312,effective number of classes (exp H'),,BAT-marine_habitat_diversity
+habitat heterogeneity (supporting),depth_zone classes,1.889,effective number of classes (exp H'),,BAT-marine_habitat_diversity
+habitat heterogeneity (supporting),kmeans classes,4.892,effective number of classes (exp H'),,BAT-marine_habitat_diversity

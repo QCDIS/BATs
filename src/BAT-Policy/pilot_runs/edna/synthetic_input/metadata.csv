@@ -1,0 +1,7 @@
+sample_id,latitude,longitude,date,depth,site,ecosystem
+S01,54.7512,2.2031,2025-06-03,25,Dogger Bank,offshore sandbank
+S02,54.6833,2.4167,2025-06-03,30,Dogger Bank,offshore sandbank
+S03,52.3021,3.0144,2025-06-10,20,Southern Bight,coastal shelf
+S04,52.1488,3.2203,2025-06-10,22,Southern Bight,coastal shelf
+S05,53.4502,5.6011,2025-06-17,5,Wadden Sea,estuary
+S06,53.395,5.8012,2025-06-17,4,Wadden Sea,estuary

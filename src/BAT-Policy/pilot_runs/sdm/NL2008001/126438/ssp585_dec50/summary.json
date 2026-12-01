@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:16:01+00:00"
+  },
+  "parameters": {
+    "taxonid": 126438,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp585",
+    "decade": "dec50",
+    "aoi": "NL2008001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      2.76328554,
+      54.37888559,
+      4.26007141,
+      55.64509033
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Merlangius merlangus",
+    "family": "Gadidae",
+    "class": "Teleostei",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=126438/model=mpaeu/predictions/taxonid=126438_model=mpaeu_method=ensemble_scen=ssp585_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=126438/model=mpaeu/predictions/taxonid=126438_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=126438/model=mpaeu/predictions/taxonid=126438_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=126438/model=mpaeu/metrics/taxonid=126438_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 31,
+    "height": 26,
+    "bounds": [
+      2.7500000932611215,
+      54.34999907828264,
+      4.300000145826473,
+      55.64999905623605
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.46",
+    "value": 46.0
+  },
+  "statistics": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 44.435424354243544,
+    "median": 44.0,
+    "sd": 2.396661212504794,
+    "min": 40.0,
+    "max": 50.0,
+    "area_weighted_mean": 44.421319479487686,
+    "suitable_cells": 99,
+    "suitable_area_km2": 1745.079139351574,
+    "suitable_fraction": 0.3628716828883884
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 77.05535055350553,
+    "median": 77.0,
+    "sd": 2.425395879504043,
+    "min": 73.0,
+    "max": 82.0,
+    "area_weighted_mean": 77.04088301352056,
+    "suitable_cells": 271,
+    "suitable_area_km2": 4809.08051424978,
+    "suitable_fraction": 1.0
+  },
+  "change": {
+    "common_valid_cells": 271,
+    "common_valid_area_km2": 4809.08051424978,
+    "current_suitable_area_km2": 4809.08051424978,
+    "future_suitable_area_km2": 1745.079139351574,
+    "gain_area_km2": 0.0,
+    "loss_area_km2": 3064.0013748982055,
+    "stable_area_km2": 1745.079139351574,
+    "gain_cells": 0,
+    "loss_cells": 172,
+    "stable_cells": 99,
+    "net_change_km2": -3064.0013748982064,
+    "pct_change": -63.712831711161165,
+    "mean_suitability_change": -32.61992619926199
+  },
+  "runtime_s": 6.07
+}

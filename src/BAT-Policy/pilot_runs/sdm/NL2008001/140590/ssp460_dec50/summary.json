@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:32:42+00:00"
+  },
+  "parameters": {
+    "taxonid": 140590,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp460",
+    "decade": "dec50",
+    "aoi": "NL2008001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      2.76328554,
+      54.37888559,
+      4.26007141,
+      55.64509033
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Nucula nucleus",
+    "family": "Nuculidae",
+    "class": "Bivalvia",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140590/model=mpaeu/predictions/taxonid=140590_model=mpaeu_method=ensemble_scen=ssp460_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140590/model=mpaeu/predictions/taxonid=140590_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140590/model=mpaeu/predictions/taxonid=140590_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140590/model=mpaeu/metrics/taxonid=140590_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 31,
+    "height": 26,
+    "bounds": [
+      2.7500000932611215,
+      54.34999907828264,
+      4.300000145826473,
+      55.64999905623605
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.79",
+    "value": 79.0
+  },
+  "statistics": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 82.30996309963099,
+    "median": 85.0,
+    "sd": 10.457780715305388,
+    "min": 46.0,
+    "max": 91.0,
+    "area_weighted_mean": 82.30581761822896,
+    "suitable_cells": 238,
+    "suitable_area_km2": 4222.506329859481,
+    "suitable_fraction": 0.8780277887525023
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 82.90036900369003,
+    "median": 87.0,
+    "sd": 10.04240271361193,
+    "min": 44.0,
+    "max": 91.0,
+    "area_weighted_mean": 82.89679170856597,
+    "suitable_cells": 245,
+    "suitable_area_km2": 4347.693161375786,
+    "suitable_fraction": 0.9040591332362065
+  },
+  "change": {
+    "common_valid_cells": 271,
+    "common_valid_area_km2": 4809.08051424978,
+    "current_suitable_area_km2": 4347.693161375786,
+    "future_suitable_area_km2": 4222.506329859481,
+    "gain_area_km2": 17.777114787449673,
+    "loss_area_km2": 142.96394630375423,
+    "stable_area_km2": 4204.729215072032,
+    "gain_cells": 1,
+    "loss_cells": 8,
+    "stable_cells": 237,
+    "net_change_km2": -125.18683151630466,
+    "pct_change": -2.879385155982132,
+    "mean_suitability_change": -0.5904059040590397
+  },
+  "runtime_s": 5.23
+}

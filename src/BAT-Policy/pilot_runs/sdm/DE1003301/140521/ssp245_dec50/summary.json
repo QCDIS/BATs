@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:23:20+00:00"
+  },
+  "parameters": {
+    "taxonid": 140521,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp245",
+    "decade": "dec50",
+    "aoi": "DE1003301.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.63758952,
+      55.3650814,
+      4.69985639,
+      55.81011807
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Amauropsis islandica",
+    "family": "Naticidae",
+    "class": "Gastropoda",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140521/model=mpaeu/predictions/taxonid=140521_model=mpaeu_method=ensemble_scen=ssp245_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140521/model=mpaeu/predictions/taxonid=140521_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140521/model=mpaeu/predictions/taxonid=140521_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140521/model=mpaeu/metrics/taxonid=140521_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 22,
+    "height": 10,
+    "bounds": [
+      3.600000122087266,
+      55.34999906132373,
+      4.70000015939171,
+      55.84999905284427
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.7",
+    "value": 70.0
+  },
+  "statistics": {
+    "n_cells": 96,
+    "valid_area_km2": 1684.8155878544053,
+    "mean": 75.94791666666667,
+    "median": 76.0,
+    "sd": 1.4095639963202176,
+    "min": 73.0,
+    "max": 80.0,
+    "area_weighted_mean": 75.94538642769933,
+    "suitable_cells": 96,
+    "suitable_area_km2": 1684.8155878544053,
+    "suitable_fraction": 1.0
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 96,
+    "valid_area_km2": 1684.8155878544053,
+    "mean": 66.02083333333333,
+    "median": 65.0,
+    "sd": 2.9579665265554005,
+    "min": 59.0,
+    "max": 73.0,
+    "area_weighted_mean": 66.0145640791386,
+    "suitable_cells": 11,
+    "suitable_area_km2": 192.2972465322314,
+    "suitable_fraction": 0.11413548635142906
+  },
+  "change": {
+    "common_valid_cells": 96,
+    "common_valid_area_km2": 1684.8155878544053,
+    "current_suitable_area_km2": 192.2972465322314,
+    "future_suitable_area_km2": 1684.8155878544053,
+    "gain_area_km2": 1492.5183413221737,
+    "loss_area_km2": 0.0,
+    "stable_area_km2": 192.2972465322314,
+    "gain_cells": 85,
+    "loss_cells": 0,
+    "stable_cells": 11,
+    "net_change_km2": 1492.518341322174,
+    "pct_change": 776.1516965205267,
+    "mean_suitability_change": 9.927083333333343
+  },
+  "runtime_s": 5.47
+}

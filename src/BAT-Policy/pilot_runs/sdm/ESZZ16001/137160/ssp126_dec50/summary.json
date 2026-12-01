@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:04:17+00:00"
+  },
+  "parameters": {
+    "taxonid": 137160,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp126",
+    "decade": "dec50",
+    "aoi": "ESZZ16001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.17460529,
+      42.23399954,
+      3.5998257,
+      42.62154092
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Sterna dougallii",
+    "family": "Laridae",
+    "class": "Aves",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137160/model=mpaeu/predictions/taxonid=137160_model=mpaeu_method=ensemble_scen=ssp126_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137160/model=mpaeu/predictions/taxonid=137160_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137160/model=mpaeu/predictions/taxonid=137160_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137160/model=mpaeu/metrics/taxonid=137160_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 9,
+    "height": 9,
+    "bounds": [
+      3.1500001068263543,
+      42.199999284333536,
+      3.600000122087263,
+      42.64999927670202
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.27",
+    "value": 27.0
+  },
+  "statistics": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 23.65,
+    "median": 20.0,
+    "sd": 10.0487561419312,
+    "min": 10.0,
+    "max": 52.0,
+    "area_weighted_mean": 23.65399057148674,
+    "suitable_cells": 8,
+    "suitable_area_km2": 183.08512892922295,
+    "suitable_fraction": 0.20020420965038882
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 42.0,
+    "median": 38.0,
+    "sd": 11.173629669896886,
+    "min": 27.0,
+    "max": 72.0,
+    "area_weighted_mean": 42.005575765852896,
+    "suitable_cells": 40,
+    "suitable_area_km2": 914.4919042858266,
+    "suitable_fraction": 1.0
+  },
+  "change": {
+    "common_valid_cells": 40,
+    "common_valid_area_km2": 914.4919042858266,
+    "current_suitable_area_km2": 914.4919042858266,
+    "future_suitable_area_km2": 183.08512892922295,
+    "gain_area_km2": 0.0,
+    "loss_area_km2": 731.4067753566037,
+    "stable_area_km2": 183.08512892922295,
+    "gain_cells": 0,
+    "loss_cells": 32,
+    "stable_cells": 8,
+    "net_change_km2": -731.4067753566037,
+    "pct_change": -79.97957903496112,
+    "mean_suitability_change": -18.35
+  },
+  "runtime_s": 6.93
+}

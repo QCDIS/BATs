@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:41:06+00:00"
+  },
+  "parameters": {
+    "taxonid": 343899,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp585",
+    "decade": "dec50",
+    "aoi": "NL2008001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      2.76328554,
+      54.37888559,
+      4.26007141,
+      55.64509033
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Hyperoodon ampullatus",
+    "family": "Ziphiidae",
+    "class": "Mammalia",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=343899/model=mpaeu/predictions/taxonid=343899_model=mpaeu_method=ensemble_scen=ssp585_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=343899/model=mpaeu/predictions/taxonid=343899_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=343899/model=mpaeu/predictions/taxonid=343899_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=343899/model=mpaeu/metrics/taxonid=343899_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 31,
+    "height": 26,
+    "bounds": [
+      2.7500000932611215,
+      54.34999907828264,
+      4.300000145826473,
+      55.64999905623605
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.67",
+    "value": 67.0
+  },
+  "statistics": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 66.47970479704797,
+    "median": 67.0,
+    "sd": 9.305721442928098,
+    "min": 45.0,
+    "max": 85.0,
+    "area_weighted_mean": 66.47562297738283,
+    "suitable_cells": 137,
+    "suitable_area_km2": 2431.7347662673974,
+    "suitable_fraction": 0.5056548250880657
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 60.413284132841326,
+    "median": 60.0,
+    "sd": 8.020203312272766,
+    "min": 46.0,
+    "max": 80.0,
+    "area_weighted_mean": 60.43245131109829,
+    "suitable_cells": 65,
+    "suitable_area_km2": 1157.1096021421376,
+    "suitable_fraction": 0.2406093220343281
+  },
+  "change": {
+    "common_valid_cells": 271,
+    "common_valid_area_km2": 4809.08051424978,
+    "current_suitable_area_km2": 1157.1096021421376,
+    "future_suitable_area_km2": 2431.7347662673974,
+    "gain_area_km2": 1274.6251641252595,
+    "loss_area_km2": 0.0,
+    "stable_area_km2": 1157.1096021421376,
+    "gain_cells": 72,
+    "loss_cells": 0,
+    "stable_cells": 65,
+    "net_change_km2": 1274.6251641252597,
+    "pct_change": 110.1559577213401,
+    "mean_suitability_change": 6.066420664206646
+  },
+  "runtime_s": 5.38
+}

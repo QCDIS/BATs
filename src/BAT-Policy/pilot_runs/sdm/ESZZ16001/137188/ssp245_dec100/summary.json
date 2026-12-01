@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T13:55:20+00:00"
+  },
+  "parameters": {
+    "taxonid": 137188,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp245",
+    "decade": "dec100",
+    "aoi": "ESZZ16001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.17460529,
+      42.23399954,
+      3.5998257,
+      42.62154092
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Gavia stellata",
+    "family": "Gaviidae",
+    "class": "Aves",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137188/model=mpaeu/predictions/taxonid=137188_model=mpaeu_method=ensemble_scen=ssp245_dec100_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137188/model=mpaeu/predictions/taxonid=137188_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137188/model=mpaeu/predictions/taxonid=137188_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137188/model=mpaeu/metrics/taxonid=137188_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 9,
+    "height": 9,
+    "bounds": [
+      3.1500001068263543,
+      42.199999284333536,
+      3.600000122087263,
+      42.64999927670202
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.34",
+    "value": 34.0
+  },
+  "statistics": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 28.35,
+    "median": 22.0,
+    "sd": 15.942945148246606,
+    "min": 6.0,
+    "max": 62.0,
+    "area_weighted_mean": 28.357947630233397,
+    "suitable_cells": 14,
+    "suitable_area_km2": 320.21049991859104,
+    "suitable_fraction": 0.35015126806252017
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 54.55,
+    "median": 50.5,
+    "sd": 13.692972650231942,
+    "min": 32.0,
+    "max": 81.0,
+    "area_weighted_mean": 54.55546025167099,
+    "suitable_cells": 39,
+    "suitable_area_km2": 891.6376609598999,
+    "suitable_fraction": 0.9750088073838392
+  },
+  "change": {
+    "common_valid_cells": 40,
+    "common_valid_area_km2": 914.4919042858266,
+    "current_suitable_area_km2": 891.6376609598999,
+    "future_suitable_area_km2": 320.21049991859104,
+    "gain_area_km2": 0.0,
+    "loss_area_km2": 571.427161041309,
+    "stable_area_km2": 320.21049991859104,
+    "gain_cells": 0,
+    "loss_cells": 25,
+    "stable_cells": 14,
+    "net_change_km2": -571.4271610413089,
+    "pct_change": -64.08737383592951,
+    "mean_suitability_change": -26.199999999999996
+  },
+  "runtime_s": 7.44
+}

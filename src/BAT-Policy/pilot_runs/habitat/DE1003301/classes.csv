@@ -1,0 +1,35 @@
+scheme,code,label,n_cells,area_km2,proportion
+landform,1,Broad depression,5284,211.36,0.12495
+landform,2,Broad crest / high,5044,201.76,0.119275
+landform,4,Local depression,1512,60.48,0.035754
+landform,5,Local crest,1941,77.64,0.045898
+landform,6,Flat,28508,1140.32,0.674123
+depth_zone,1,0-30 m,1000,40.0,0.023647
+depth_zone,2,30-80 m,41289,1651.56,0.976353
+substrate,2,Fine mud,58,2.32,0.001372
+substrate,4,Muddy sand,26,1.04,0.000615
+substrate,5,Sand,42181,1687.24,0.998013
+biozone,1,Deep circalittoral,14959,598.36,0.353934
+biozone,3,Shallow circalittoral,27306,1092.24,0.646066
+eunis,4,MC52: Atlantic circalittoral sand,27306,1092.24,0.646066
+eunis,8,MD52: Atlantic offshore circalittoral sand,14875,595.0,0.351946
+eunis,9,MD62: Atlantic offshore circalittoral mud,84,3.36,0.001987
+combined,1,Deep circalittoral | Fine mud | Broad depression,58,2.32,0.001372
+combined,2,Deep circalittoral | Muddy sand | Broad depression,22,0.88,0.000521
+combined,3,Deep circalittoral | Muddy sand | Flat,4,0.16,9.5e-05
+combined,4,Deep circalittoral | Sand | Broad depression,4403,176.12,0.104176
+combined,5,Deep circalittoral | Sand | Broad crest / high,1459,58.36,0.03452
+combined,6,Deep circalittoral | Sand | Local depression,754,30.16,0.01784
+combined,7,Deep circalittoral | Sand | Local crest,685,27.4,0.016207
+combined,8,Deep circalittoral | Sand | Flat,7574,302.96,0.179203
+combined,9,Shallow circalittoral | Sand | Broad depression,792,31.68,0.018739
+combined,10,Shallow circalittoral | Sand | Broad crest / high,3582,143.28,0.084751
+combined,11,Shallow circalittoral | Sand | Local depression,757,30.28,0.017911
+combined,12,Shallow circalittoral | Sand | Local crest,1255,50.2,0.029694
+combined,13,Shallow circalittoral | Sand | Flat,20920,836.8,0.494972
+kmeans,1,"K1: depth=31.5, slope=0.0282, vrm=1.17e-08, bpi_broad=0.505",9334,373.36,0.220719
+kmeans,2,"K2: depth=33.3, slope=0.0251, vrm=8.72e-09, bpi_broad=-0.00348",13251,530.04,0.313344
+kmeans,3,"K3: depth=38.5, slope=0.0427, vrm=1.64e-08, bpi_broad=-0.725",8615,344.6,0.203717
+kmeans,4,"K4: depth=38.9, slope=0.12, vrm=4.61e-08, bpi_broad=-0.67",4086,163.44,0.096621
+kmeans,5,"K5: depth=38.9, slope=0.0477, vrm=2.29e-08, bpi_broad=0.625",6774,270.96,0.160183
+kmeans,6,"K6: depth=39.2, slope=0.158, vrm=7.95e-07, bpi_broad=0.36",229,9.16,0.005415

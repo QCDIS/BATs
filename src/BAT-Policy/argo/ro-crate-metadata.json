@@ -1,0 +1,73 @@
+{
+  "@context": ["https://w3id.org/ro/crate/1.1/context"],
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {"@id": "./"},
+      "conformsTo": [{"@id": "https://w3id.org/ro/crate/1.1"}, {"@id": "https://w3id.org/workflowhub/workflow-ro-crate/1.0"}]
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "BAT outputs for policy makers: protected features, climate exposure and habitat heterogeneity of a marine site",
+      "description": "Argo workflow that chains the BMD marine BATs for one Natura 2000 site: the EU protected marine species list drives a batch of MPA Europe species distribution model analyses (current and SSP scenarios) on the site and its reference region; the marine habitat diversity BAT runs on the site and a context box; the temporal trends BAT summarises OBIS records of protected taxa; the policy aggregator joins everything on WoRMS AphiaID and EUNIS codes and writes indicators, a one-page area brief, Habitats Directive Art. 17 and MSFD support tables, GeoTIFF layers and a dashboard page. All outputs are supporting information, not official assessments.",
+      "version": "1.0.0",
+      "dateCreated": "2026-12-01",
+      "conformsTo": [{"@id": "https://w3id.org/workflowhub/workflow-ro-crate/1.0"}],
+      "hasPart": [{"@id": "workflow.yaml"}],
+      "mainEntity": {"@id": "workflow.yaml"},
+      "keywords": ["BMD", "Biodiversity Meets Data", "marine", "policy", "Natura 2000", "Habitats Directive", "MSFD", "maritime spatial planning", "species distribution model", "habitat diversity", "temporal trends", "Workflow"],
+      "license": {"@id": "https://spdx.org/licenses/Apache-2.0"},
+      "creator": {"@id": "#bmd-marine-bats"},
+      "isBasedOn": [
+        {"@id": "https://doi.org/10.5281/zenodo.23018410"},
+        {"@id": "https://doi.org/10.12770/ff3aff8a-cff1-44a3-a2c8-1910bf109f85"},
+        {"@id": "https://emodnet.ec.europa.eu/en/seabed-habitats"},
+        {"@id": "https://doi.org/10.1111/geb.13813"},
+        {"@id": "https://ows.emodnet-humanactivities.eu/wfs?typeNames=emodnet:natura2000areas"},
+        {"@id": "https://obis.org"},
+        {"@id": "https://www.marinespecies.org"}
+      ]
+    },
+    {
+      "@id": "#bmd-marine-bats",
+      "@type": "Organization",
+      "name": "Biodiversity Meets Data (BMD) project, marine BATs (WP5)"
+    },
+    {
+      "@id": "workflow.yaml",
+      "@type": ["File", "ComputationalWorkflow", "SoftwareSourceCode"],
+      "name": "workflow.yaml",
+      "description": "Argo workflow: fetch-aoi -> (sdm-batch, habitat-site, habitat-context, trends) -> aggregate",
+      "encodingFormat": "text/yaml",
+      "programmingLanguage": {"@id": "https://argoproj.github.io/workflows"},
+      "input": [
+        {"@id": "#sitecode"}, {"@id": "#reference_bbox"}, {"@id": "#context_pad"}, {"@id": "#instruments"},
+        {"@id": "#scenario_set"}, {"@id": "#taxa_limit"}, {"@id": "#sdm_workers"}, {"@id": "#habitat_resolution"},
+        {"@id": "#trends_start_year"}, {"@id": "#trends_end_year"}, {"@id": "#key_scenarios"}
+      ],
+      "output": [{"@id": "#policy-report"}]
+    },
+    {"@id": "https://argoproj.github.io/workflows", "@type": "ComputerLanguage", "name": "Argo", "url": "https://argoproj.github.io/workflows"},
+    {"@id": "#sitecode", "@type": "FormalParameter", "additionalType": "Text", "name": "sitecode", "description": "Natura 2000 site code (EEA Natura 2000 dataset via the EMODnet Human Activities WFS)", "defaultValue": "NL2008001", "valueRequired": "true"},
+    {"@id": "#reference_bbox", "@type": "FormalParameter", "additionalType": "Text", "name": "reference_bbox", "description": "Reference region minx,miny,maxx,maxy in EPSG:4326", "defaultValue": "-4,51,9,61", "valueRequired": "true"},
+    {"@id": "#context_pad", "@type": "FormalParameter", "additionalType": "Float", "name": "context_pad", "description": "Context box = site envelope + this many degrees", "defaultValue": "0.5", "valueRequired": "false"},
+    {"@id": "#instruments", "@type": "FormalParameter", "additionalType": "Text", "name": "instruments", "description": "Protected lists to include: hd, bd, ospar, barcelona, helcom, eu1241 (empty = all)", "defaultValue": "", "valueRequired": "false"},
+    {"@id": "#scenario_set", "@type": "FormalParameter", "additionalType": "Text", "name": "scenario_set", "description": "current, compare (current + SSP2-4.5 and SSP5-8.5 2030-2050) or full (current + 5 SSPs x 2 periods)", "defaultValue": "full", "valueRequired": "false"},
+    {"@id": "#taxa_limit", "@type": "FormalParameter", "additionalType": "Integer", "name": "taxa_limit", "description": "Only the first N selected taxa (0 = all)", "defaultValue": "0", "valueRequired": "false"},
+    {"@id": "#sdm_workers", "@type": "FormalParameter", "additionalType": "Integer", "name": "sdm_workers", "description": "Parallel SDM runs", "defaultValue": "16", "valueRequired": "false"},
+    {"@id": "#habitat_resolution", "@type": "FormalParameter", "additionalType": "Float", "name": "habitat_resolution", "description": "Habitat diversity cell size (m)", "defaultValue": "200", "valueRequired": "false"},
+    {"@id": "#trends_start_year", "@type": "FormalParameter", "additionalType": "Integer", "name": "trends_start_year", "description": "First year of the trend analysis", "defaultValue": "1990", "valueRequired": "false"},
+    {"@id": "#trends_end_year", "@type": "FormalParameter", "additionalType": "Integer", "name": "trends_end_year", "description": "Last year of the trend analysis", "defaultValue": "2019", "valueRequired": "false"},
+    {"@id": "#key_scenarios", "@type": "FormalParameter", "additionalType": "Text", "name": "key_scenarios", "description": "Scenarios mapped in the brief", "defaultValue": "ssp245_dec50,ssp585_dec100", "valueRequired": "false"},
+    {"@id": "#policy-report", "@type": "FormalParameter", "additionalType": "Dataset", "name": "policy-report", "description": "Per site: indicators.json/csv, species_indicators.csv, art17_support.csv, msfd_support.csv, habitat_types.csv, protected_habitat_types.csv, msfd_broad_habitat_types.csv, assessability_gaps.csv, trends_protected_taxa.csv, richness_*/refugia_* GeoTIFFs, PNG maps, brief.html; plus network_comparison.csv, index.html, run_manifest.json"},
+    {"@id": "https://doi.org/10.5281/zenodo.23018410", "@type": "Dataset", "name": "MPA Europe species range maps (Principe et al. 2025)", "license": "https://creativecommons.org/licenses/by-nc/4.0/"},
+    {"@id": "https://doi.org/10.12770/ff3aff8a-cff1-44a3-a2c8-1910bf109f85", "@type": "Dataset", "name": "EMODnet Digital Bathymetry (DTM)", "license": "https://creativecommons.org/licenses/by/4.0/"},
+    {"@id": "https://emodnet.ec.europa.eu/en/seabed-habitats", "@type": "Dataset", "name": "EMODnet Seabed Habitats EUSeaMap 2025", "license": "https://creativecommons.org/licenses/by/4.0/"},
+    {"@id": "https://doi.org/10.1111/geb.13813", "@type": "Dataset", "name": "Bio-ORACLE v3.0 (Assis et al. 2024)", "license": "https://creativecommons.org/licenses/by/4.0/"},
+    {"@id": "https://ows.emodnet-humanactivities.eu/wfs?typeNames=emodnet:natura2000areas", "@type": "Dataset", "name": "Natura 2000 data - the European network of protected sites (EEA), via EMODnet Human Activities"},
+    {"@id": "https://obis.org", "@type": "Dataset", "name": "Ocean Biodiversity Information System (OBIS) occurrence records"},
+    {"@id": "https://www.marinespecies.org", "@type": "Dataset", "name": "World Register of Marine Species (WoRMS)"}
+  ]
+}

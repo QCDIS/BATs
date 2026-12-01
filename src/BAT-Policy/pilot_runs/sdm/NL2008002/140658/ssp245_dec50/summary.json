@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:33:40+00:00"
+  },
+  "parameters": {
+    "taxonid": 140658,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp245",
+    "decade": "dec50",
+    "aoi": "NL2008002.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      2.78348385,
+      53.84812278,
+      3.31776409,
+      54.29246987
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Ostrea edulis",
+    "family": "Ostreidae",
+    "class": "Bivalvia",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140658/model=mpaeu/predictions/taxonid=140658_model=mpaeu_method=ensemble_scen=ssp245_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140658/model=mpaeu/predictions/taxonid=140658_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140658/model=mpaeu/predictions/taxonid=140658_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140658/model=mpaeu/metrics/taxonid=140658_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 12,
+    "height": 10,
+    "bounds": [
+      2.7500000932611215,
+      53.799999087610054,
+      3.3500001136089996,
+      54.29999907913059
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.71",
+    "value": 71.0
+  },
+  "statistics": {
+    "n_cells": 83,
+    "valid_area_km2": 1511.446057701163,
+    "mean": 76.66265060240964,
+    "median": 78.0,
+    "sd": 4.997052404502379,
+    "min": 64.0,
+    "max": 85.0,
+    "area_weighted_mean": 76.66399492651401,
+    "suitable_cells": 68,
+    "suitable_area_km2": 1238.009037605457,
+    "suitable_fraction": 0.8190891307681926
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 83,
+    "valid_area_km2": 1511.446057701163,
+    "mean": 78.95180722891567,
+    "median": 82.0,
+    "sd": 5.594540399004402,
+    "min": 67.0,
+    "max": 85.0,
+    "area_weighted_mean": 78.9510934228292,
+    "suitable_cells": 68,
+    "suitable_area_km2": 1237.9439404151028,
+    "suitable_fraction": 0.8190460612917647
+  },
+  "change": {
+    "common_valid_cells": 83,
+    "common_valid_area_km2": 1511.446057701163,
+    "current_suitable_area_km2": 1237.9439404151028,
+    "future_suitable_area_km2": 1238.009037605457,
+    "gain_area_km2": 54.53510569341741,
+    "loss_area_km2": 54.4700085030631,
+    "stable_area_km2": 1183.47393191204,
+    "gain_cells": 3,
+    "loss_cells": 3,
+    "stable_cells": 65,
+    "net_change_km2": 0.06509719035420858,
+    "pct_change": 0.005258492588313848,
+    "mean_suitability_change": -2.2891566265060277
+  },
+  "runtime_s": 5.45
+}

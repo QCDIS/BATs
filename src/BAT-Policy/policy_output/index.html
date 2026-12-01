@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>BAT policy dashboard</title>
+<style>
+:root{--bg:#f6f8f8;--fg:#13222a;--muted:#5b6d74;--line:#d6e0e2;--card:#fff;--acc:#0f6f78;--warn:#9a5b00;
+--warnbg:#fbf0dc;--hi:#2f7a3b;--lo:#a3302a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0d1619;--fg:#dce8ea;--muted:#93a8ae;
+--line:#26393f;--card:#132126;--acc:#5cc3cc;--warn:#e8b260;--warnbg:#33270f;--hi:#86d093;--lo:#ec8a83}}
+:root[data-theme="dark"]{--bg:#0d1619;--fg:#dce8ea;--muted:#93a8ae;--line:#26393f;--card:#132126;--acc:#5cc3cc;
+--warn:#e8b260;--warnbg:#33270f;--hi:#86d093;--lo:#ec8a83}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,"Segoe UI",sans-serif;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 16px 48px;display:grid;gap:22px}
+h1{font-size:1.6rem;margin:0}h2{font-size:1.15rem;margin:0 0 8px}p{margin:0;max-width:78ch}
+.muted{color:var(--muted)}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+.tile b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums}.tile span{color:var(--muted);font-size:.82rem}
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px}
+.maps img{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:6px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.84rem}th,td{padding:5px 8px;border-bottom:1px solid var(--line);
+text-align:left;vertical-align:top}th{background:var(--bg);font-weight:600}td.n{text-align:right;
+font-variant-numeric:tabular-nums;white-space:nowrap}.caveat{background:var(--warnbg);border-left:3px solid var(--warn);
+padding:10px 14px;border-radius:0 6px 6px 0}.caveat ul{margin:6px 0 0;padding-left:18px}
+.c-high{color:var(--hi);font-weight:600}.c-low{color:var(--lo);font-weight:600}a{color:var(--acc)}
+footer{font-size:.78rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+</style></head><body><div class="wrap">
+<header><p class="muted">BMD marine BATs · generated 2026-12-01 15:09 UTC</p>
+<h1>Protected features and climate exposure by area</h1>
+<p class="muted">Precomputed from the BAT outputs. Each area has a one-page brief with maps, tables and caveats.</p></header>
+<div class="caveat"><b>Supporting information only.</b><ul><li>Suitable habitat is where the environment fits the species according to a model (MPA Europe). It does not show where the species lives today or how many there are.</li>
+<li>Future values are for five climate scenarios (SSP1-2.6 to SSP5-8.5). They are not predictions. Use the range across scenarios; the scenarios do not always rank from mild to severe for a species.</li><li>Habitat diversity describes the variety of seafloor types, not the number of species. Compare areas only when they were computed with the same settings.</li></ul></div>
+<section><h2>Area briefs</h2><ul><li><a href="NL2008001/brief.html">Doggersbank (NL)</a> <span class="muted">(NL2008001, pilot)</span></li><li><a href="ESZZ16001/brief.html">Sistema de canones submarinos occidentales del Golfo de Leon (ES)</a> <span class="muted">(ESZZ16001, pilot)</span></li><li><a href="DE1003301/brief.html">Doggerbank (DE)</a> <span class="muted">(DE1003301, compare)</span></li><li><a href="NL2008002/brief.html">Klaverbank (NL)</a> <span class="muted">(NL2008002, compare)</span></li></ul></section>
+<section><h2>Comparison (use case B)</h2><div class="tbl"><table><thead><tr><th>Area</th><th>Name</th><th>Role</th><th>Sea km²</th><th>Protected taxa now</th><th>Unique taxa</th><th>&gt;50 % loss by 2050</th><th>Median % change SSP2-4.5 2050</th><th>Listed habitat types</th><th>Heterogeneity (eff. no.)</th></tr></thead><tbody><tr><td>NL2008001</td><td>Doggersbank (NL)</td><td>pilot</td><td class="n">4,739.6</td><td class="n">110</td><td class="n">0</td><td class="n">21</td><td class="n">0.0</td><td class="n">1</td><td class="n">8.7</td></tr><tr><td>ESZZ16001</td><td>Sistema de canones submarinos occidentales del Golfo de Leon (ES)</td><td>pilot</td><td class="n">938.5</td><td class="n">161</td><td class="n">96</td><td class="n">65</td><td class="n">-5.4</td><td class="n">14</td><td class="n">19.6</td></tr><tr><td>DE1003301</td><td>Doggerbank (DE)</td><td>compare</td><td class="n">1,691.6</td><td class="n">98</td><td class="n">0</td><td class="n">14</td><td class="n">0.0</td><td class="n">1</td><td class="n">5.1</td></tr><tr><td>NL2008002</td><td>Klaverbank (NL)</td><td>compare</td><td class="n">1,539.5</td><td class="n">112</td><td class="n">4</td><td class="n">15</td><td class="n">0.0</td><td class="n">1</td><td class="n">5.5</td></tr></tbody></table></div>
+<p class="muted">Unique = present in this area and in none of the other areas listed. network_comparison.csv has the
+same table.</p></section>
+<footer><p>Species distribution models: MPA Europe (OBIS, IOC-UNESCO), Principe et al. 2025, doi:10.5281/zenodo.23018410, CC BY-NC 4.0 (some species CC BY 4.0).<br>Bathymetry and seabed habitats: EMODnet Bathymetry DTM and EMODnet Seabed Habitats EUSeaMap 2025, CC BY 4.0.<br>Seafloor environment: Bio-ORACLE v3, Assis et al. 2024, CC BY 4.0.<br>Natura 2000 boundaries: EEA Natura 2000 data via EMODnet Human Activities.<br>Protected lists: Habitats and Birds Directives (EUR-Lex), OSPAR, Barcelona Convention, HELCOM; taxonomy WoRMS.</p></footer></div></body></html>

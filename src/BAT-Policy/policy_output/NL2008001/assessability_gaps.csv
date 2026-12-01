@@ -1,0 +1,85 @@
+aphiaid,scientific_name,group,instruments,reason
+145515,Cystoseira crinitophylla,algae,Barcelona II,no MPA Europe SDM
+145527,Cystoseira pelagosae,algae,Barcelona II,no MPA Europe SDM
+145529,Cystoseira platyclada,algae,Barcelona II,no MPA Europe SDM
+145531,Cystoseira schiffneri,algae,Barcelona II,only an ESM model (not readable by BAT-SDM_MPAEU)
+1871814,Felicinia spathulata,algae,Barcelona II,no MPA Europe SDM
+145549,Fucus virsoides,algae,Barcelona II,only an ESM model (not readable by BAT-SDM_MPAEU)
+1359379,Lithophyllum woelkerlingii,algae,Barcelona II,no MPA Europe SDM
+1535048,Ptilophora dentata,algae,Barcelona II,no MPA Europe SDM
+494809,Sargassum hornschuchii,algae,Barcelona II,only an ESM model (not readable by BAT-SDM_MPAEU)
+145564,Sargassum trichocarpum,algae,Barcelona II,no MPA Europe SDM
+145234,Schimmelmannia schousboei,algae,Barcelona II,no MPA Europe SDM
+145909,Sphaerococcus rhizophylloides,algae,Barcelona II,only an ESM model (not readable by BAT-SDM_MPAEU)
+376538,Titanoderma trochanter,algae,Barcelona II,no MPA Europe SDM
+343953,Phalacrocorax pygmaeus,bird,BD,no MPA Europe SDM
+212708,Phoenicopterus ruber,bird,BD;Barcelona II,no MPA Europe SDM
+137198,Pterodroma madeira,bird,BD,no MPA Europe SDM
+307757,Alburnus chalcoides,fish,HD II,no MPA Europe SDM
+126414,Alosa caspia,fish,HD II;V,no MPA Europe SDM
+272251,Alosa immaculata,fish,HD II;V,no MPA Europe SDM
+272253,Alosa maeotica,fish,HD II;V,no MPA Europe SDM
+217374,Anoxypristis cuspidata,fish,EU2019/1241,no MPA Europe SDM
+127179,Coregonus autumnalis,fish,HD V,no MPA Europe SDM
+154238,Coregonus oxyrinchus,fish,HD II;IV;OSPAR;EU2019/1241,only an ESM model (not readable by BAT-SDM_MPAEU)
+127181,Coregonus sardinella,fish,HD V,no MPA Europe SDM
+105871,Dipturus nidarosiensis,fish,EU2019/1241,no MPA Europe SDM
+126901,Knipowitschia panizzae,fish,HD II,no MPA Europe SDM
+1015724,Leuciscus aspius,fish,HD II;V;HELCOM VU,no MPA Europe SDM
+105875,Leucoraja melitensis,fish,Barcelona II,no MPA Europe SDM
+154352,Misgurnus fossilis,fish,HD II,no MPA Europe SDM
+1042871,Mobula alfredi,fish,EU2019/1241,no MPA Europe SDM
+217434,Mobula eregoodootenkee,fish,EU2019/1241,no MPA Europe SDM
+158530,Mobula hypostoma,fish,EU2019/1241,no MPA Europe SDM
+217436,Mobula kuhlii,fish,EU2019/1241,no MPA Europe SDM
+105859,Mobula tarapacana,fish,EU2019/1241,no MPA Europe SDM
+217430,Mobula thurstoni,fish,EU2019/1241,no MPA Europe SDM
+105823,Mustelus punctulatus,fish,Barcelona III,only an ESM model (not readable by BAT-SDM_MPAEU)
+1605283,Ninnigobius canestrinii,fish,HD II;Barcelona II,no MPA Europe SDM
+126932,Pomatoschistus tortonesei,fish,Barcelona II,no MPA Europe SDM
+271422,Pristis clavata,fish,EU2019/1241,no MPA Europe SDM
+105849,Pristis pristis,fish,Barcelona II;EU2019/1241,no MPA Europe SDM
+217375,Pristis zijsron,fish,EU2019/1241,no MPA Europe SDM
+275346,Rutilus frisii,fish,HD V,no MPA Europe SDM
+306012,Salmo macrostigma,fish,HD II,no MPA Europe SDM
+105817,Sphyrna mokarran,fish,Barcelona II,no MPA Europe SDM
+299295,Acipenser huso,invertebrate,Barcelona II,no MPA Europe SDM
+126276,Acipenser naccarii,invertebrate,HD II;IV;Barcelona II;EU2019/1241,no MPA Europe SDM
+126277,Acipenser nudiventris,invertebrate,HD V,no MPA Europe SDM
+238344,Acipenser persicus,invertebrate,HD V,no MPA Europe SDM
+233941,Acipenser ruthenus,invertebrate,HD V,no MPA Europe SDM
+126278,Acipenser stellatus,invertebrate,HD V,no MPA Europe SDM
+103302,Antipathes,invertebrate,Barcelona III,no MPA Europe SDM
+103311,Antipathes fragilis,invertebrate,Barcelona II,no MPA Europe SDM
+131975,Aplysina,invertebrate,Barcelona II,no MPA Europe SDM
+102096,Corophium multisetosum,invertebrate,HELCOM EN,no MPA Europe SDM
+456662,Cymbula safiana,invertebrate,Barcelona II,no MPA Europe SDM
+195911,Dendropoma cristatum,invertebrate,Barcelona II,only an ESM model (not readable by BAT-SDM_MPAEU)
+125358,Ellisella paraplexauroides,invertebrate,Barcelona II,only an ESM model (not readable by BAT-SDM_MPAEU)
+1060402,Episcomitra zonata,invertebrate,Barcelona II,only an ESM model (not readable by BAT-SDM_MPAEU)
+117957,Errina aspera,invertebrate,Barcelona II,no MPA Europe SDM
+1535651,Foraminospongia balearica,invertebrate,Barcelona II,no MPA Europe SDM
+132842,Haliclona poecillastroides,invertebrate,Barcelona II,no MPA Europe SDM
+101957,Haploops tenuis,invertebrate,HELCOM CR,no MPA Europe SDM
+134344,Leiodermatium lynceus,invertebrate,Barcelona II,no MPA Europe SDM
+134345,Leiodermatium pfeifferae,invertebrate,Barcelona II,no MPA Europe SDM
+863529,Lycopodina hypogea,invertebrate,Barcelona II,no MPA Europe SDM
+558164,Neophrissospongia endoumensis,invertebrate,Barcelona II,no MPA Europe SDM
+382169,Neophrissospongia nana,invertebrate,Barcelona II,no MPA Europe SDM
+171086,Neophrissospongia nolitangere,invertebrate,Barcelona II,no MPA Europe SDM
+558213,Neophrissospongia radjae,invertebrate,Barcelona II,no MPA Europe SDM
+106240,Pachylasma giganteum,invertebrate,Barcelona II,no MPA Europe SDM
+103328,Parantipathes larix,invertebrate,Barcelona II,no MPA Europe SDM
+456570,Patella aspera,invertebrate,OSPAR,no MPA Europe SDM
+164644,Petrobiona massiliana,invertebrate,Barcelona II,only an ESM model (not readable by BAT-SDM_MPAEU)
+165085,Sarcotragus pipetta,invertebrate,Barcelona II,no MPA Europe SDM
+383014,Savalia savaglia,invertebrate,Barcelona II,no MPA Europe SDM
+1510192,Schilderina achatidea,invertebrate,Barcelona II,no MPA Europe SDM
+107712,Scyllarus pygmaeus,invertebrate,Barcelona III,no MPA Europe SDM
+165251,Spongia (Spongia) zimocca,invertebrate,Barcelona III,only an ESM model (not readable by BAT-SDM_MPAEU)
+1039848,Steromphala nivosa,invertebrate,HD II;IV;Barcelona II,no MPA Europe SDM
+132077,Tethya,invertebrate,Barcelona II,no MPA Europe SDM
+231407,Mesoplodon ginkgodens,mammal,HD IV,no MPA Europe SDM
+137125,Mesoplodon hectori,mammal,HD IV,no MPA Europe SDM
+383586,Sousa plumbea,mammal,HD IV,no MPA Europe SDM
+397354,Trionyx triunguis,reptile,Barcelona II,no MPA Europe SDM

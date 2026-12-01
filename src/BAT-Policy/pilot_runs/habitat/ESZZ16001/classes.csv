@@ -1,0 +1,112 @@
+scheme,code,label,n_cells,area_km2,proportion
+landform,1,Broad depression,3815,152.6,0.162596
+landform,2,Broad crest / high,3526,141.04,0.150279
+landform,3,Slope,3538,141.52,0.150791
+landform,4,Local depression,1106,44.24,0.047138
+landform,5,Local crest,1167,46.68,0.049738
+landform,6,Flat,10311,412.44,0.439458
+depth_zone,1,0-30 m,4,0.16,0.00017
+depth_zone,2,30-80 m,589,23.56,0.025103
+depth_zone,3,80-200 m,11743,469.72,0.50049
+depth_zone,4,200-1000 m,10927,437.08,0.465712
+depth_zone,5,>1000 m,200,8.0,0.008524
+substrate,1,Coarse & mixed sediment,516,20.64,0.022177
+substrate,2,Cold water coral reefs,107,4.28,0.004599
+substrate,4,Fine mud,9170,366.8,0.39412
+substrate,5,Muddy sand,6903,276.12,0.296686
+substrate,6,Rock or other hard substrata,9,0.36,0.000387
+substrate,8,Sandy mud,6561,262.44,0.281987
+substrate,9,Worm reefs,1,0.04,4.3e-05
+biozone,2,Deep circalittoral,11217,448.68,0.482099
+biozone,3,Infralittoral,1,0.04,4.3e-05
+biozone,4,Lower bathyal,5868,234.72,0.252203
+biozone,5,Shallow circalittoral,270,10.8,0.011604
+biozone,6,Upper Bathyal,5911,236.44,0.254051
+eunis,3,MB55: Mediterranean infralittoral sand,1,0.04,4.3e-05
+eunis,7,MC35: Mediterranean circalittoral coarse sediment,14,0.56,0.000602
+eunis,8,MC451: Biocenosis of Mediterranean muddy detritic bottoms,45,1.8,0.001934
+eunis,10,MC651: Biocenosis of Mediterranean circalittoral coastal terrigenous muds,211,8.44,0.009069
+eunis,11,MD25: Mediterranean offshore circalittoral biogenic habitats,1,0.04,4.3e-05
+eunis,12,MD451: Biocenosis of Mediterranean open-sea detritic bottoms on shelf-edge,9316,372.64,0.400395
+eunis,13,MD651: Biocenosis of Mediterranean offshore circalittoral coastal terrigenous muds,1900,76.0,0.081661
+eunis,14,ME15: Mediterranean upper bathyal rock,9,0.36,0.000387
+eunis,15,ME25: Mediterranean upper bathyal biogenic habitat,107,4.28,0.004599
+eunis,17,ME45: Mediterranean upper bathyal mixed sediment,61,2.44,0.002622
+eunis,18,ME55: Mediterranean upper bathyal sand,450,18.0,0.019341
+eunis,19,ME65: Mediterranean upper bathyal mud,5284,211.36,0.227103
+eunis,20,MF55: Mediterranean lower bathyal sand,219,8.76,0.009412
+eunis,21,MF65: Mediterranean lower bathyal mud,5649,225.96,0.24279
+combined,1,Deep circalittoral | Coarse & mixed sediment | Broad crest / high,167,6.68,0.007178
+combined,2,Deep circalittoral | Coarse & mixed sediment | Slope,19,0.76,0.000817
+combined,3,Deep circalittoral | Coarse & mixed sediment | Flat,269,10.76,0.011561
+combined,4,Deep circalittoral | Fine mud | Broad crest / high,75,3.0,0.003223
+combined,5,Deep circalittoral | Fine mud | Slope,14,0.56,0.000602
+combined,6,Deep circalittoral | Fine mud | Flat,1811,72.44,0.077836
+combined,7,Deep circalittoral | Muddy sand | Broad crest / high,640,25.6,0.027507
+combined,8,Deep circalittoral | Muddy sand | Slope,76,3.04,0.003266
+combined,9,Deep circalittoral | Muddy sand | Local crest,59,2.36,0.002536
+combined,10,Deep circalittoral | Muddy sand | Flat,5444,217.76,0.233979
+combined,11,Deep circalittoral | Sandy mud | Broad crest / high,418,16.72,0.017965
+combined,12,Deep circalittoral | Sandy mud | Slope,79,3.16,0.003395
+combined,13,Deep circalittoral | Sandy mud | Local crest,56,2.24,0.002407
+combined,14,Deep circalittoral | Sandy mud | Flat,2089,83.56,0.089784
+combined,15,Deep circalittoral | Worm reefs | Broad crest / high,1,0.04,4.3e-05
+combined,16,Infralittoral | Muddy sand | Slope,1,0.04,4.3e-05
+combined,17,Lower bathyal | Fine mud | Broad depression,2684,107.36,0.115357
+combined,18,Lower bathyal | Fine mud | Broad crest / high,52,2.08,0.002235
+combined,19,Lower bathyal | Fine mud | Slope,1140,45.6,0.048996
+combined,20,Lower bathyal | Fine mud | Local depression,370,14.8,0.015902
+combined,21,Lower bathyal | Fine mud | Local crest,183,7.32,0.007865
+combined,22,Lower bathyal | Fine mud | Flat,76,3.04,0.003266
+combined,23,Lower bathyal | Muddy sand | Broad depression,144,5.76,0.006189
+combined,24,Lower bathyal | Muddy sand | Broad crest / high,12,0.48,0.000516
+combined,25,Lower bathyal | Muddy sand | Slope,24,0.96,0.001032
+combined,26,Lower bathyal | Muddy sand | Local depression,22,0.88,0.000946
+combined,27,Lower bathyal | Muddy sand | Local crest,10,0.4,0.00043
+combined,28,Lower bathyal | Muddy sand | Flat,7,0.28,0.000301
+combined,29,Lower bathyal | Sandy mud | Broad depression,470,18.8,0.0202
+combined,30,Lower bathyal | Sandy mud | Broad crest / high,23,0.92,0.000989
+combined,31,Lower bathyal | Sandy mud | Slope,374,14.96,0.016074
+combined,32,Lower bathyal | Sandy mud | Local depression,138,5.52,0.005931
+combined,33,Lower bathyal | Sandy mud | Local crest,127,5.08,0.005458
+combined,34,Lower bathyal | Sandy mud | Flat,12,0.48,0.000516
+combined,35,Shallow circalittoral | Fine mud | Slope,9,0.36,0.000387
+combined,36,Shallow circalittoral | Fine mud | Flat,202,8.08,0.008682
+combined,37,Shallow circalittoral | Muddy sand | Slope,10,0.4,0.00043
+combined,38,Shallow circalittoral | Muddy sand | Flat,4,0.16,0.000172
+combined,39,Shallow circalittoral | Sandy mud | Slope,9,0.36,0.000387
+combined,40,Shallow circalittoral | Sandy mud | Flat,36,1.44,0.001547
+combined,41,Upper Bathyal | Coarse & mixed sediment | Broad crest / high,47,1.88,0.00202
+combined,42,Upper Bathyal | Coarse & mixed sediment | Slope,11,0.44,0.000473
+combined,43,Upper Bathyal | Coarse & mixed sediment | Local depression,3,0.12,0.000129
+combined,44,Upper Bathyal | Cold water coral reefs | Broad depression,21,0.84,0.000903
+combined,45,Upper Bathyal | Cold water coral reefs | Slope,44,1.76,0.001891
+combined,46,Upper Bathyal | Cold water coral reefs | Local depression,9,0.36,0.000387
+combined,47,Upper Bathyal | Cold water coral reefs | Local crest,33,1.32,0.001418
+combined,48,Upper Bathyal | Fine mud | Broad depression,345,13.8,0.014828
+combined,49,Upper Bathyal | Fine mud | Broad crest / high,930,37.2,0.039971
+combined,50,Upper Bathyal | Fine mud | Slope,603,24.12,0.025917
+combined,51,Upper Bathyal | Fine mud | Local depression,237,9.48,0.010186
+combined,52,Upper Bathyal | Fine mud | Local crest,355,14.2,0.015258
+combined,53,Upper Bathyal | Fine mud | Flat,84,3.36,0.00361
+combined,54,Upper Bathyal | Muddy sand | Broad depression,4,0.16,0.000172
+combined,55,Upper Bathyal | Muddy sand | Broad crest / high,121,4.84,0.0052
+combined,56,Upper Bathyal | Muddy sand | Slope,203,8.12,0.008725
+combined,57,Upper Bathyal | Muddy sand | Local depression,41,1.64,0.001762
+combined,58,Upper Bathyal | Muddy sand | Local crest,79,3.16,0.003395
+combined,59,Upper Bathyal | Muddy sand | Flat,2,0.08,8.6e-05
+combined,60,Upper Bathyal | Rock or other hard substrata | Slope,4,0.16,0.000172
+combined,61,Upper Bathyal | Rock or other hard substrata | Local depression,4,0.16,0.000172
+combined,62,Upper Bathyal | Rock or other hard substrata | Flat,1,0.04,4.3e-05
+combined,63,Upper Bathyal | Sandy mud | Broad depression,130,5.2,0.005587
+combined,64,Upper Bathyal | Sandy mud | Broad crest / high,973,38.92,0.041819
+combined,65,Upper Bathyal | Sandy mud | Slope,865,34.6,0.037177
+combined,66,Upper Bathyal | Sandy mud | Local depression,268,10.72,0.011518
+combined,67,Upper Bathyal | Sandy mud | Local crest,252,10.08,0.010831
+combined,68,Upper Bathyal | Sandy mud | Flat,242,9.68,0.010401
+kmeans,1,"K1: depth=104, slope=0.416, vrm=1.92e-05, bpi_broad=0.036",6633,265.32,0.2827
+kmeans,2,"K2: depth=154, slope=2.02, vrm=0.000328, bpi_broad=0.416",5117,204.68,0.218088
+kmeans,3,"K3: depth=266, slope=3.32, vrm=0.000651, bpi_broad=1.32",3158,126.32,0.134595
+kmeans,4,"K4: depth=418, slope=14.6, vrm=0.00226, bpi_broad=0.0057",2967,118.68,0.126454
+kmeans,5,"K5: depth=558, slope=10.3, vrm=0.00787, bpi_broad=-0.796",991,39.64,0.042237
+kmeans,6,"K6: depth=725, slope=6.87, vrm=0.00113, bpi_broad=-1.26",4597,183.88,0.195925

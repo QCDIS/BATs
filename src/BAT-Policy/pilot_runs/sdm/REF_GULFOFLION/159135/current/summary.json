@@ -1,0 +1,80 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:02:02+00:00"
+  },
+  "parameters": {
+    "taxonid": 159135,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "current",
+    "decade": null,
+    "aoi": "0.0000,40.0000,6.5000,43.7000",
+    "aoi_kind": "bbox",
+    "aoi_bounds": [
+      0.0,
+      40.0,
+      6.5,
+      43.7
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Pluvialis apricaria",
+    "family": "Charadriidae",
+    "class": "Aves",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=159135/model=mpaeu/predictions/taxonid=159135_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=159135/model=mpaeu/predictions/taxonid=159135_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=159135/model=mpaeu/metrics/taxonid=159135_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 130,
+    "height": 74,
+    "bounds": [
+      0.0,
+      39.99999932164316,
+      6.500000220435346,
+      43.699999258895154
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.67",
+    "value": 67.0
+  },
+  "statistics": {
+    "n_cells": 399,
+    "valid_area_km2": 9164.350274119159,
+    "mean": 60.58646616541353,
+    "median": 64.0,
+    "sd": 20.624265273906225,
+    "min": 15.0,
+    "max": 91.0,
+    "area_weighted_mean": 60.52867977324118,
+    "suitable_cells": 187,
+    "suitable_area_km2": 4283.496602354446,
+    "suitable_fraction": 0.4674086513750325
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "runtime_s": 4.05
+}

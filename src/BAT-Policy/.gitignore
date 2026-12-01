@@ -1,0 +1,18 @@
+# Pilot SDM batch: keep summary.json (all numbers) and the run manifests; the per-run rasters and CSV copies are
+# re-created by run_pilot.sh (run_sdm_batch.py re-runs any run whose binary_cog.tif is missing).
+pilot_runs/sdm/**/*.tif
+pilot_runs/sdm/**/summary.csv
+# Habitat diversity pilot runs: keep summaries, class tables, quick-looks, the EUNIS class map and the
+# moving-window diversity raster (used by the aggregator); drop the other large rasters.
+pilot_runs/habitat/**/terrain_cog.tif
+pilot_runs/habitat/**/environment_cog.tif
+pilot_runs/habitat/**/class_landform_cog.tif
+pilot_runs/habitat/**/class_depth_zone_cog.tif
+pilot_runs/habitat/**/class_substrate_cog.tif
+pilot_runs/habitat/**/class_biozone_cog.tif
+pilot_runs/habitat/**/class_combined_cog.tif
+pilot_runs/habitat/**/class_kmeans_cog.tif
+# temporal trends: raw records are re-downloadable from OBIS
+pilot_runs/trends/**/records.csv
+output/
+__pycache__/

@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:38:01+00:00"
+  },
+  "parameters": {
+    "taxonid": 141687,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp585",
+    "decade": "dec50",
+    "aoi": "ESZZ16001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.17460529,
+      42.23399954,
+      3.5998257,
+      42.62154092
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Tonna galea",
+    "family": "Tonnidae",
+    "class": "Gastropoda",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=141687/model=mpaeu/predictions/taxonid=141687_model=mpaeu_method=ensemble_scen=ssp585_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=141687/model=mpaeu/predictions/taxonid=141687_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=141687/model=mpaeu/predictions/taxonid=141687_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=141687/model=mpaeu/metrics/taxonid=141687_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 9,
+    "height": 9,
+    "bounds": [
+      3.1500001068263543,
+      42.199999284333536,
+      3.600000122087263,
+      42.64999927670202
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.81",
+    "value": 81.0
+  },
+  "statistics": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 77.725,
+    "median": 78.5,
+    "sd": 11.84691415517138,
+    "min": 37.0,
+    "max": 95.0,
+    "area_weighted_mean": 77.72052111407345,
+    "suitable_cells": 16,
+    "suitable_area_km2": 365.70335214863786,
+    "suitable_fraction": 0.39989785632299746
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 71.95,
+    "median": 77.5,
+    "sd": 15.717744749168055,
+    "min": 39.0,
+    "max": 94.0,
+    "area_weighted_mean": 71.94355516033997,
+    "suitable_cells": 16,
+    "suitable_area_km2": 365.7032987615215,
+    "suitable_fraction": 0.39989779794400465
+  },
+  "change": {
+    "common_valid_cells": 40,
+    "common_valid_area_km2": 914.4919042858266,
+    "current_suitable_area_km2": 365.7032987615215,
+    "future_suitable_area_km2": 365.70335214863786,
+    "gain_area_km2": 91.47070406619329,
+    "loss_area_km2": 91.47065067907698,
+    "stable_area_km2": 274.23264808244454,
+    "gain_cells": 4,
+    "loss_cells": 4,
+    "stable_cells": 12,
+    "net_change_km2": 5.338711633839921e-05,
+    "pct_change": 1.4598478197817251e-05,
+    "mean_suitability_change": 5.7749999999999915
+  },
+  "runtime_s": 5.22
+}

@@ -1,0 +1,1 @@
+{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"aoi_id": "CTX_NL2008001", "name": "Doggersbank + 0.5 deg context box", "source": "defined in fetch_aois.py", "retrieved": "2026-12-01"}, "geometry": {"type": "Polygon", "coordinates": [[[2.26, 53.88], [4.76, 53.88], [4.76, 56.15], [2.26, 56.15], [2.26, 53.88]]]}}]}

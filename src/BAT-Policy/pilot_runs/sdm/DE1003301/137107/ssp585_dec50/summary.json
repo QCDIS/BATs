@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:44:58+00:00"
+  },
+  "parameters": {
+    "taxonid": 137107,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp585",
+    "decade": "dec50",
+    "aoi": "DE1003301.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.63758952,
+      55.3650814,
+      4.69985639,
+      55.81011807
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Stenella coeruleoalba",
+    "family": "Delphinidae",
+    "class": "Mammalia",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137107/model=mpaeu/predictions/taxonid=137107_model=mpaeu_method=ensemble_scen=ssp585_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137107/model=mpaeu/predictions/taxonid=137107_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137107/model=mpaeu/predictions/taxonid=137107_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137107/model=mpaeu/metrics/taxonid=137107_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 22,
+    "height": 10,
+    "bounds": [
+      3.600000122087266,
+      55.34999906132373,
+      4.70000015939171,
+      55.84999905284427
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.6",
+    "value": 60.0
+  },
+  "statistics": {
+    "n_cells": 96,
+    "valid_area_km2": 1684.8155878544053,
+    "mean": 64.97916666666667,
+    "median": 66.0,
+    "sd": 6.737610800985433,
+    "min": 52.0,
+    "max": 84.0,
+    "area_weighted_mean": 64.98073172224642,
+    "suitable_cells": 78,
+    "suitable_area_km2": 1368.6270286172853,
+    "suitable_fraction": 0.812330464226187
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 96,
+    "valid_area_km2": 1684.8155878544053,
+    "mean": 44.010416666666664,
+    "median": 41.5,
+    "sd": 9.640944360368554,
+    "min": 31.0,
+    "max": 71.0,
+    "area_weighted_mean": 44.01412084815053,
+    "suitable_cells": 7,
+    "suitable_area_km2": 123.38044388130933,
+    "suitable_fraction": 0.07323082999156781
+  },
+  "change": {
+    "common_valid_cells": 96,
+    "common_valid_area_km2": 1684.8155878544053,
+    "current_suitable_area_km2": 123.38044388130933,
+    "future_suitable_area_km2": 1368.6270286172853,
+    "gain_area_km2": 1245.2465847359754,
+    "loss_area_km2": 0.0,
+    "stable_area_km2": 123.38044388130933,
+    "gain_cells": 71,
+    "loss_cells": 0,
+    "stable_cells": 7,
+    "net_change_km2": 1245.246584735976,
+    "pct_change": 1009.2738732030256,
+    "mean_suitability_change": 20.968750000000007
+  },
+  "runtime_s": 5.01
+}

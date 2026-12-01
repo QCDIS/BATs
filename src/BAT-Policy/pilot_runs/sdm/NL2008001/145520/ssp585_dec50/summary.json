@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T13:48:06+00:00"
+  },
+  "parameters": {
+    "taxonid": 145520,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp585",
+    "decade": "dec50",
+    "aoi": "NL2008001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      2.76328554,
+      54.37888559,
+      4.26007141,
+      55.64509033
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Cystoseira humilis",
+    "family": "Sargassaceae",
+    "class": "Phaeophyceae",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=145520/model=mpaeu/predictions/taxonid=145520_model=mpaeu_method=ensemble_scen=ssp585_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=145520/model=mpaeu/predictions/taxonid=145520_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=145520/model=mpaeu/predictions/taxonid=145520_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=145520/model=mpaeu/metrics/taxonid=145520_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 31,
+    "height": 26,
+    "bounds": [
+      2.7500000932611215,
+      54.34999907828264,
+      4.300000145826473,
+      55.64999905623605
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.605",
+    "value": 60.0
+  },
+  "statistics": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 56.210332103321036,
+    "median": 57.0,
+    "sd": 3.764767268163375,
+    "min": 48.0,
+    "max": 63.0,
+    "area_weighted_mean": 56.197656246985225,
+    "suitable_cells": 70,
+    "suitable_area_km2": 1240.2515844419056,
+    "suitable_fraction": 0.2578978623391556
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 65.52767527675277,
+    "median": 66.0,
+    "sd": 4.735647352820348,
+    "min": 55.0,
+    "max": 74.0,
+    "area_weighted_mean": 65.51286570516278,
+    "suitable_cells": 236,
+    "suitable_area_km2": 4180.996880266965,
+    "suitable_fraction": 0.8693963155489408
+  },
+  "change": {
+    "common_valid_cells": 271,
+    "common_valid_area_km2": 4809.08051424978,
+    "current_suitable_area_km2": 4180.996880266965,
+    "future_suitable_area_km2": 1240.2515844419056,
+    "gain_area_km2": 0.0,
+    "loss_area_km2": 2940.7452958250597,
+    "stable_area_km2": 1240.2515844419056,
+    "gain_cells": 0,
+    "loss_cells": 166,
+    "stable_cells": 70,
+    "net_change_km2": -2940.7452958250587,
+    "pct_change": -70.33598397799537,
+    "mean_suitability_change": -9.317343173431738
+  },
+  "runtime_s": 5.82
+}

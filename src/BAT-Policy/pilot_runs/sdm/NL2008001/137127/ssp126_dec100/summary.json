@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:45:36+00:00"
+  },
+  "parameters": {
+    "taxonid": 137127,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp126",
+    "decade": "dec100",
+    "aoi": "NL2008001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      2.76328554,
+      54.37888559,
+      4.26007141,
+      55.64509033
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Ziphius cavirostris",
+    "family": "Ziphiidae",
+    "class": "Mammalia",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137127/model=mpaeu/predictions/taxonid=137127_model=mpaeu_method=ensemble_scen=ssp126_dec100_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137127/model=mpaeu/predictions/taxonid=137127_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137127/model=mpaeu/predictions/taxonid=137127_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=137127/model=mpaeu/metrics/taxonid=137127_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 31,
+    "height": 26,
+    "bounds": [
+      2.7500000932611215,
+      54.34999907828264,
+      4.300000145826473,
+      55.64999905623605
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.46",
+    "value": 46.0
+  },
+  "statistics": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 65.22878228782288,
+    "median": 64.0,
+    "sd": 6.2776518920154105,
+    "min": 56.0,
+    "max": 81.0,
+    "area_weighted_mean": 65.2290285060591,
+    "suitable_cells": 271,
+    "suitable_area_km2": 4809.08051424978,
+    "suitable_fraction": 1.0
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 52.579335793357934,
+    "median": 53.0,
+    "sd": 7.8505515542814575,
+    "min": 40.0,
+    "max": 74.0,
+    "area_weighted_mean": 52.579110023166976,
+    "suitable_cells": 217,
+    "suitable_area_km2": 3850.1046376948434,
+    "suitable_fraction": 0.8005905965364072
+  },
+  "change": {
+    "common_valid_cells": 271,
+    "common_valid_area_km2": 4809.08051424978,
+    "current_suitable_area_km2": 3850.1046376948434,
+    "future_suitable_area_km2": 4809.08051424978,
+    "gain_area_km2": 958.9758765549363,
+    "loss_area_km2": 0.0,
+    "stable_area_km2": 3850.1046376948434,
+    "gain_cells": 54,
+    "loss_cells": 0,
+    "stable_cells": 217,
+    "net_change_km2": 958.9758765549368,
+    "pct_change": 24.90778736676363,
+    "mean_suitability_change": 12.649446494464947
+  },
+  "runtime_s": 5.42
+}

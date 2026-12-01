@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:18:22+00:00"
+  },
+  "parameters": {
+    "taxonid": 101174,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp126",
+    "decade": "dec50",
+    "aoi": "NL2008001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      2.76328554,
+      54.37888559,
+      4.26007141,
+      55.64509033
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Petromyzon marinus",
+    "family": "Petromyzontidae",
+    "class": "Petromyzonti",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=101174/model=mpaeu/predictions/taxonid=101174_model=mpaeu_method=ensemble_scen=ssp126_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=101174/model=mpaeu/predictions/taxonid=101174_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=101174/model=mpaeu/predictions/taxonid=101174_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=101174/model=mpaeu/metrics/taxonid=101174_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 31,
+    "height": 26,
+    "bounds": [
+      2.7500000932611215,
+      54.34999907828264,
+      4.300000145826473,
+      55.64999905623605
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.71",
+    "value": 71.0
+  },
+  "statistics": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 67.08856088560886,
+    "median": 67.0,
+    "sd": 10.138137149704532,
+    "min": 44.0,
+    "max": 88.0,
+    "area_weighted_mean": 67.07353564417312,
+    "suitable_cells": 103,
+    "suitable_area_km2": 1824.853751689577,
+    "suitable_fraction": 0.37946001242490224
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 271,
+    "valid_area_km2": 4809.08051424978,
+    "mean": 62.974169741697416,
+    "median": 66.0,
+    "sd": 9.122135437384024,
+    "min": 41.0,
+    "max": 85.0,
+    "area_weighted_mean": 62.97977850323087,
+    "suitable_cells": 41,
+    "suitable_area_km2": 729.5135269755657,
+    "suitable_fraction": 0.15169501213671618
+  },
+  "change": {
+    "common_valid_cells": 271,
+    "common_valid_area_km2": 4809.08051424978,
+    "current_suitable_area_km2": 729.5135269755657,
+    "future_suitable_area_km2": 1824.853751689577,
+    "gain_area_km2": 1184.4894459793636,
+    "loss_area_km2": 89.14922126535187,
+    "stable_area_km2": 640.3643057102139,
+    "gain_cells": 67,
+    "loss_cells": 5,
+    "stable_cells": 36,
+    "net_change_km2": 1095.3402247140111,
+    "pct_change": 150.14666407285117,
+    "mean_suitability_change": 4.1143911439114405
+  },
+  "runtime_s": 6.74
+}

@@ -1,0 +1,40 @@
+### 2026-12-01 15:05 UTC  BAT-Policy pilot -> policy_output
+### 1. build
+build exit=0
+bmd-bat-policy:1.0.0 531MB
+bmd-bat-temporal-trends:1.0.0 750MB
+bmd-bat-marine-habitat-diversity:1.0.0 786MB
+bmd-bat-sdm-mpaeu:1.0.0 1.01GB
+bmd-bat-edna-pema:1.0.0 3.29GB
+### 2. AOI library
+aoi/aois.csv exists (use --refresh-aois to re-download)
+### 3. SDM batch (resumable)
+sdm batch exit=0 (7 s); finished: 9660 runs, 0 failed, 6 s
+### 4. habitat diversity (default parameters: EPSG:3035, 200 m, window 9)
+NL2008001 exists
+ESZZ16001 exists
+DE1003301 exists
+NL2008002 exists
+CTX_NL2008001 exists
+CTX_ESZZ16001 exists
+### 5. temporal trends (OBIS, protected taxa, 1990-2019, 5-year bins)
+NL2008001 exists
+ESZZ16001 exists
+DE1003301 exists
+NL2008002 exists
+### 6. eDNA (synthetic 12S North Sea survey of the eDNA BAT; coordinates assumed)
+north_sea_synthetic exists
+### 7. unit tests (offline)
+pytest exit=0  20 passed, 31 warnings in 1.69s
+### 8. aggregator
+aggregator exit=0 (198 s); 2026-12-01 15:09:01,585 INFO done: 4 areas in 195.7 s -> /output
+### 9. independent output checks (tests/validate_outputs.py)
+validate exit=0  78 PASS, 0 FAIL  ALL CHECKS PASSED
+### 10. error cases (expected exit codes in brackets)
+[2] exit=2  --aois NOPE :: invalid input: unknown AOI(s) ['NOPE']; known: ['CTX_ESZZ16001', 'CTX_NL2008001', 'DE1003301', 'ESZZ16001', 'NL2008001', 'NL2008002', 'REF_GULFOFLION', 'REF_NORTHSEA']
+[2] exit=2  --key-scenarios ssp999_dec50 :: invalid input: bad scenario 'ssp999_dec50' in --key-scenarios (e.g. ssp245_dec50)
+[2] exit=2  --edna NL2008001 :: invalid input: --edna item 'NL2008001' must be AOI_ID=FOLDER
+[3] exit=3  --edna NL2008001=/policy/pilot_runs/does_not_exist :: not found: folder not found: /policy/pilot_runs/does_not_exist
+[3] exit=3  --trends NL2008001=/policy/pilot_runs/edna :: not found: no summary.json in trends folder /policy/pilot_runs/edna
+leftover containers: 0
+### done 2026-12-01 15:10 UTC

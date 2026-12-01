@@ -1,0 +1,18 @@
+msfd_criterion,item,value,unit,share_pct,source
+D6C5/D1C6 context: broad habitat type extent,Offshore circalittoral mixed sediment,372.64,km2,39.705,EUSeaMap 2025 via BAT-marine_habitat_diversity (modelled)
+D6C5/D1C6 context: broad habitat type extent,Lower bathyal sediment,234.72,km2,25.01,EUSeaMap 2025 via BAT-marine_habitat_diversity (modelled)
+D6C5/D1C6 context: broad habitat type extent,Upper bathyal sediment,231.8,km2,24.698,EUSeaMap 2025 via BAT-marine_habitat_diversity (modelled)
+D6C5/D1C6 context: broad habitat type extent,Offshore circalittoral mud,76.0,km2,8.098,EUSeaMap 2025 via BAT-marine_habitat_diversity (modelled)
+D6C5/D1C6 context: broad habitat type extent,Circalittoral mud,8.44,km2,0.899,EUSeaMap 2025 via BAT-marine_habitat_diversity (modelled)
+D6C5/D1C6 context: broad habitat type extent,Upper bathyal rock and biogenic reef,4.64,km2,0.494,EUSeaMap 2025 via BAT-marine_habitat_diversity (modelled)
+D6C5/D1C6 context: broad habitat type extent,Circalittoral mixed sediment,1.8,km2,0.192,EUSeaMap 2025 via BAT-marine_habitat_diversity (modelled)
+D6C5/D1C6 context: broad habitat type extent,Circalittoral coarse sediment,0.56,km2,0.06,EUSeaMap 2025 via BAT-marine_habitat_diversity (modelled)
+D6C5/D1C6 context: broad habitat type extent,Infralittoral sand,0.04,km2,0.004,EUSeaMap 2025 via BAT-marine_habitat_diversity (modelled)
+D6C5/D1C6 context: broad habitat type extent,Offshore circalittoral rock and biogenic reef,0.04,km2,0.004,EUSeaMap 2025 via BAT-marine_habitat_diversity (modelled)
+habitat heterogeneity (supporting),combined classes,19.624,effective number of classes (exp H'),,BAT-marine_habitat_diversity
+habitat heterogeneity (supporting),eunis classes,4.371,effective number of classes (exp H'),,BAT-marine_habitat_diversity
+habitat heterogeneity (supporting),substrate classes,3.311,effective number of classes (exp H'),,BAT-marine_habitat_diversity
+habitat heterogeneity (supporting),landform classes,4.572,effective number of classes (exp H'),,BAT-marine_habitat_diversity
+habitat heterogeneity (supporting),biozone classes,3.002,effective number of classes (exp H'),,BAT-marine_habitat_diversity
+habitat heterogeneity (supporting),depth_zone classes,2.309,effective number of classes (exp H'),,BAT-marine_habitat_diversity
+habitat heterogeneity (supporting),kmeans classes,5.332,effective number of classes (exp H'),,BAT-marine_habitat_diversity

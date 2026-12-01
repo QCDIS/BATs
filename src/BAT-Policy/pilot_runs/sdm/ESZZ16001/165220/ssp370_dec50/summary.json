@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:37:29+00:00"
+  },
+  "parameters": {
+    "taxonid": 165220,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp370",
+    "decade": "dec50",
+    "aoi": "ESZZ16001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.17460529,
+      42.23399954,
+      3.5998257,
+      42.62154092
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Spongia (Spongia) officinalis",
+    "family": "Spongiidae",
+    "class": "Demospongiae",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=165220/model=mpaeu/predictions/taxonid=165220_model=mpaeu_method=ensemble_scen=ssp370_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=165220/model=mpaeu/predictions/taxonid=165220_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=165220/model=mpaeu/predictions/taxonid=165220_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=165220/model=mpaeu/metrics/taxonid=165220_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 9,
+    "height": 9,
+    "bounds": [
+      3.1500001068263543,
+      42.199999284333536,
+      3.600000122087263,
+      42.64999927670202
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.82",
+    "value": 82.0
+  },
+  "statistics": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 74.075,
+    "median": 77.5,
+    "sd": 10.591004437729218,
+    "min": 47.0,
+    "max": 89.0,
+    "area_weighted_mean": 74.07467511676332,
+    "suitable_cells": 11,
+    "suitable_area_km2": 251.53989941068534,
+    "suitable_fraction": 0.2750597334233655
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 67.5,
+    "median": 67.0,
+    "sd": 15.960889699512368,
+    "min": 37.0,
+    "max": 99.0,
+    "area_weighted_mean": 67.50209419936155,
+    "suitable_cells": 7,
+    "suitable_area_km2": 160.1409845229393,
+    "suitable_fraction": 0.17511470989784383
+  },
+  "change": {
+    "common_valid_cells": 40,
+    "common_valid_area_km2": 914.4919042858266,
+    "current_suitable_area_km2": 160.1409845229393,
+    "future_suitable_area_km2": 251.53989941068534,
+    "gain_area_km2": 114.30696010966463,
+    "loss_area_km2": 22.90804522191859,
+    "stable_area_km2": 137.2329393010207,
+    "gain_cells": 5,
+    "loss_cells": 1,
+    "stable_cells": 6,
+    "net_change_km2": 91.39891488774603,
+    "pct_change": 57.07403083603101,
+    "mean_suitability_change": 6.575000000000003
+  },
+  "runtime_s": 5.42
+}

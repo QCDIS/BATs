@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:07:20+00:00"
+  },
+  "parameters": {
+    "taxonid": 105836,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp460",
+    "decade": "dec100",
+    "aoi": "ESZZ16001.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.17460529,
+      42.23399954,
+      3.5998257,
+      42.62154092
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Alopias vulpinus",
+    "family": "Alopiidae",
+    "class": "Elasmobranchii",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105836/model=mpaeu/predictions/taxonid=105836_model=mpaeu_method=ensemble_scen=ssp460_dec100_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105836/model=mpaeu/predictions/taxonid=105836_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105836/model=mpaeu/predictions/taxonid=105836_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=105836/model=mpaeu/metrics/taxonid=105836_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 9,
+    "height": 9,
+    "bounds": [
+      3.1500001068263543,
+      42.199999284333536,
+      3.600000122087263,
+      42.64999927670202
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.64",
+    "value": 64.0
+  },
+  "statistics": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 59.725,
+    "median": 60.5,
+    "sd": 7.092205228277027,
+    "min": 35.0,
+    "max": 71.0,
+    "area_weighted_mean": 59.72537398157859,
+    "suitable_cells": 11,
+    "suitable_area_km2": 251.6299783493692,
+    "suitable_fraction": 0.2751582350484337
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 40,
+    "valid_area_km2": 914.4919042858266,
+    "mean": 73.75,
+    "median": 75.5,
+    "sd": 7.1510488741163,
+    "min": 62.0,
+    "max": 86.0,
+    "area_weighted_mean": 73.74859387519321,
+    "suitable_cells": 34,
+    "suitable_area_km2": 777.1869978615659,
+    "suitable_fraction": 0.8498566189806905
+  },
+  "change": {
+    "common_valid_cells": 40,
+    "common_valid_area_km2": 914.4919042858266,
+    "current_suitable_area_km2": 777.1869978615659,
+    "future_suitable_area_km2": 251.6299783493692,
+    "gain_area_km2": 45.78025812104523,
+    "loss_area_km2": 571.337277633242,
+    "stable_area_km2": 205.84972022832397,
+    "gain_cells": 2,
+    "loss_cells": 25,
+    "stable_cells": 9,
+    "net_change_km2": -525.5570195121968,
+    "pct_change": -67.62298146498458,
+    "mean_suitability_change": -14.024999999999999
+  },
+  "runtime_s": 6.3
+}

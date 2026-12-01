@@ -1,0 +1,110 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-01T14:29:17+00:00"
+  },
+  "parameters": {
+    "taxonid": 140536,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "ssp245",
+    "decade": "dec50",
+    "aoi": "DE1003301.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      3.63758952,
+      55.3650814,
+      4.69985639,
+      55.81011807
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Euspira pallida",
+    "family": "Naticidae",
+    "class": "Gastropoda",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140536/model=mpaeu/predictions/taxonid=140536_model=mpaeu_method=ensemble_scen=ssp245_dec50_cog.tif",
+    "current": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140536/model=mpaeu/predictions/taxonid=140536_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140536/model=mpaeu/predictions/taxonid=140536_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=140536/model=mpaeu/metrics/taxonid=140536_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 22,
+    "height": 10,
+    "bounds": [
+      3.600000122087266,
+      55.34999906132373,
+      4.70000015939171,
+      55.84999905284427
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.56",
+    "value": 56.0
+  },
+  "statistics": {
+    "n_cells": 96,
+    "valid_area_km2": 1684.8155878544053,
+    "mean": 85.25,
+    "median": 85.0,
+    "sd": 0.7071067811865476,
+    "min": 84.0,
+    "max": 88.0,
+    "area_weighted_mean": 85.24986192408856,
+    "suitable_cells": 96,
+    "suitable_area_km2": 1684.8155878544053,
+    "suitable_fraction": 1.0
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 96,
+    "valid_area_km2": 1684.8155878544053,
+    "mean": 73.875,
+    "median": 74.0,
+    "sd": 3.7811208655635435,
+    "min": 67.0,
+    "max": 80.0,
+    "area_weighted_mean": 73.87087784390225,
+    "suitable_cells": 96,
+    "suitable_area_km2": 1684.8155878544053,
+    "suitable_fraction": 1.0
+  },
+  "change": {
+    "common_valid_cells": 96,
+    "common_valid_area_km2": 1684.8155878544053,
+    "current_suitable_area_km2": 1684.8155878544053,
+    "future_suitable_area_km2": 1684.8155878544053,
+    "gain_area_km2": 0.0,
+    "loss_area_km2": 0.0,
+    "stable_area_km2": 1684.8155878544053,
+    "gain_cells": 0,
+    "loss_cells": 0,
+    "stable_cells": 96,
+    "net_change_km2": 0.0,
+    "pct_change": 0.0,
+    "mean_suitability_change": 11.375
+  },
+  "runtime_s": 6.21
+}

@@ -1,0 +1,4 @@
+NL2008001 exit=0 80s
+ESZZ16001 exit=0 16s
+DE1003301 exit=0 27s
+NL2008002 exit=0 36s

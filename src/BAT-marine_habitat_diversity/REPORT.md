@@ -31,7 +31,13 @@ Constraints:
 Done criteria: the folder exists, the image builds, the tests pass, a validation run on a small AOI produces habitat
 maps and diversity metrics, and README and VALIDATION are written.
 
-Later additions from the user during the work: export this plan/implementation report, and add references to the README.
+Later additions from the user during the work:
+- export this plan/implementation report;
+- add references to the README;
+- commit;
+- re-run the validation on the same areas as BAT-SDM_MPAEU (North Sea `-4,51,9,61` and the MPA Europe extent
+  `-41,20,47,89`), saved to `validation_runs_20261201T103238Z/` (§3 step 8);
+- commit only the changes made for that validation.
 
 ## 2. Plan
 
@@ -44,7 +50,8 @@ Later additions from the user during the work: export this plan/implementation r
 | 5 | First real run on a small AOI (Iroise Sea); save the raw sources as the offline sample | done |
 | 6 | Write tests: offline unit + end-to-end (synthetic seascape + bundled sample), gated online test, independent `validate_outputs.py` | done (31 offline tests) |
 | 7 | `run_validation.sh`: build, pytest online/offline, real runs, offline reproduction, env-only run, error cases, independent checks | done |
-| 8 | README (with references), VALIDATION.md from the real output, this report, root README entry | done |
+| 8 | README (with references), VALIDATION.md from the real output, this report, root README entry | done (commit `a852774`) |
+| 9 | Extend the validation to the BAT-SDM_MPAEU areas (North Sea, MPA Europe extent); adapt data access to AOIs of that size | done (code: commit `666263a`; results: `validation_runs_20261201T103238Z/`) |
 
 ## 3. Detailed steps as executed
 
@@ -154,6 +161,61 @@ H′ only 0.013, 99.8 % sand); Cap de Creus canyon S = 73, H′ = 3.05.
 - VALIDATION.md written from `validation_runs/commands_and_results.txt` and the run summaries.
 - Root README: new row in the BAT table and in the layout tree.
 
+### Step 8: Validation on the BAT-SDM_MPAEU areas (North Sea and MPA Europe extent)
+
+The SDM BAT is validated on the North Sea bbox `-4,51,9,61` and uses the MPA Europe study area `-41,20,47,89` as its
+default AOI. Both were added to `run_validation.sh`, at 1 km and 5 km. The BPI radii are scaled by 5 and 25, so the
+landforms keep their meaning in cells. At 200 m the two AOIs would be about 27 million and 1.7 billion cells.
+
+Service probes (2026-12-01):
+
+| Probe | Finding |
+|---|---|
+| WCS `GetCoverage` for the whole North Sea, with and without `SCALEFACTOR` | HTTP 500. A 2×2° box at full resolution works (16 MB, 7.6 s), 3×3° works (37 MB), 4×4° fails, also scaled → the limit is on the source read |
+| WCS `SCALEFACTOR=0.25/0.125` on 2×2° | Works and is fast (0.4 s) |
+| WCS tiles over Africa / the open Atlantic / the Arctic | GeoTIFF (nodata) |
+| WCS tile east of 43°E | HTTP 404 "Empty intersection after subsetting" |
+| DescribeCoverage | gzip-compressed even without `Accept-Encoding`; envelope lat 11–90, lon −70.5–43 |
+| WFS `resultType=hits` | North Sea `_800` 16,256 (`_200` 101,766); Europe `_800` 192,371 |
+| WFS GetFeature, North Sea `_800` | Returns exactly 1,000 features (server maximum per request) |
+| Grid envelope | The EPSG:3035 grid around the Europe extent spans −92…108°E, 6–88°N in lon/lat |
+
+Implementation (commit `666263a`):
+- **Tiled bathymetry.** Tiles of ≤ 2° with a 0.02° overlap and a SCALEFACTOR that gives a source about one third of
+  the target cell; mosaic with `rasterio.merge`. The tile grid is clipped to the coverage envelope, empty tiles are
+  skipped, and failed tiles get a second pass.
+- **Paged WFS.** `--eusm-layer auto` (`_200` / `_400` / `_800` by resolution). The first trial lost 1,000 of 35,730
+  features, because the unpaged first page and the paged requests come back in different orders. Once paging is
+  needed it now restarts from `startIndex=0`.
+- **Fetch box.** All requests are limited to the AOI plus the padding distance and clamped to ±90/±180. Without this
+  the WFS rejected `90.005°N` (HTTP 400), and the Europe run would have needed about 4,000 WCS tiles.
+- **Retries.** HTTP 5xx gets 7 attempts with 2–64 s backoff. The EMODnet WCS answered 502 in bursts of up to about
+  30 s, which stopped two runs before this change.
+- **EUSeaMap placeholders.** The first complete Europe run showed `Na` (EUNIS) as the largest class, 44 %, on the
+  same cells as substrate `Seabed`. Both are placeholders for "no information" in the deep sea; they are now
+  unclassified. `SAND` / `Sand` are merged, and `validate_outputs.py` checks that no placeholder labels remain.
+- New tests: layer and scale choice, fetch box, tiled mosaic with a fake WCS (envelope clip, empty tiles, retried
+  tile), 502 retry, placeholder/case labels. 36 offline tests in total.
+
+Validation attempts into `validation_runs_20261201T103238Z/`:
+1. North Sea and the rest passed; Europe exit 3 (empty tile east of 43°E).
+2. North Sea exit 1 (502 burst); Europe failed at the WFS (lat 90.005).
+3. Everything passed, but the placeholder problem showed up in the Europe classes.
+4. Europe exit 1 (502 burst at tile 798).
+5. **Final: everything passed.** Build 0; pytest 38 online and 36 + 2 skipped offline; 6 real runs exit 0; error
+   cases 2/2/2/2/2/3/3; offline = online; 497 PASS, 1 SKIP; 0 leftover containers. The North Sea took 22 min (16
+   WCS 502s, all recovered) and Europe 45 min (1,692 tiles, 194 WFS requests).
+
+A killed earlier run left a `run_validation.sh` subshell that kept starting containers; it was found with `ps` and
+killed. Results: [VALIDATION.md](VALIDATION.md).
+
+Key results:
+
+| AOI | Combined classes S | H′ | Dominant EUNIS |
+|---|---|---|---|
+| North Sea (1 km) | 167 | 2.21 | MD52 offshore circalittoral sand, 48 % |
+| Europe extent (5 km) | 704 | 4.75 | MG62 Atlantic abyssal mud, 20 % of classified cells; only 46 % of the sea has an EUSeaMap substrate |
+
 ## 4. Design decisions
 
 | Decision | Why |
@@ -167,6 +229,8 @@ H′ only 0.013, 99.8 % sand); Cap de Creus canyon S = 73, H′ = 3.05.
 | Own k-means (numpy) | Avoids a scikit-learn dependency (~100 MB); seeded, deterministic, clusters ordered by depth |
 | Moving window via one box filter per class | O(classes × cells), fast for tens of classes; checked against a brute-force loop in the tests and in `validate_outputs.py` |
 | `--save-sources` | Makes offline re-runs and the bundled sample reproducible with the same code path |
+| Tiles + server-side scaling instead of a coarser product | Keeps one data source (EMODnet DTM) at every scale; the source is ~1/3 of the target cell and averaged locally |
+| Placeholders as unclassified | `Na` / `Seabed` mean "no information"; counting them as a habitat would inflate richness and dominate the proportions |
 | Graceful WFS fallback | A slow third-party service should not make an Argo step fail when the other layers are available; the run states it in `warnings` |
 
 ## 5. Not done / possible extensions

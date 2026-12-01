@@ -223,7 +223,8 @@ docker run --rm --name bmd-bat-marine-habitat-diversity --network none --entrypo
 | `run_validation.sh` | full in-Docker validation |
 | `VALIDATION.md` | validation results |
 | `REPORT.md` | task, plan, design decisions and implementation steps |
-| `docs/quicklook_iroise.png`, `docs/quicklook_capdecreus.png` | quick-looks from the validation runs |
+| `docs/quicklook_{iroise,capdecreus,northsea,europe}.png` | quick-looks from the validation runs |
+| `validation_runs_20261201T103238Z/` | latest validation output (all 6 areas incl. the BAT-SDM_MPAEU North Sea and Europe extents) |
 
 ## Caveats
 

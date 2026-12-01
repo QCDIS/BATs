@@ -1,0 +1,587 @@
+### docker build
+build exit=0
+bmd-bat-marine-habitat-diversity:1.0.0 785MB
+### pytest (network, MHD_RUN_INTEGRATION=1)
+tests/test_unit.py::test_invalid_parameters[argv0-env0] PASSED           [ 13%]
+tests/test_unit.py::test_invalid_parameters[argv1-env1] PASSED           [ 15%]
+tests/test_unit.py::test_invalid_parameters[argv2-env2] PASSED           [ 18%]
+tests/test_unit.py::test_invalid_parameters[argv3-env3] PASSED           [ 21%]
+tests/test_unit.py::test_invalid_parameters[argv4-env4] PASSED           [ 23%]
+tests/test_unit.py::test_invalid_parameters[argv5-env5] PASSED           [ 26%]
+tests/test_unit.py::test_invalid_parameters[argv6-env6] PASSED           [ 28%]
+tests/test_unit.py::test_invalid_parameters[argv7-env7] PASSED           [ 31%]
+tests/test_unit.py::test_invalid_parameters[argv8-env8] PASSED           [ 34%]
+tests/test_unit.py::test_bad_bbox[5,50,4,51] PASSED                      [ 36%]
+tests/test_unit.py::test_bad_bbox[a,b,c,d] PASSED                        [ 39%]
+tests/test_unit.py::test_bad_bbox[0,0,200,1] PASSED                      [ 42%]
+tests/test_unit.py::test_str2bool PASSED                                 [ 44%]
+tests/test_unit.py::test_slope_of_plane PASSED                           [ 47%]
+tests/test_unit.py::test_bpi_hill_pit_plane PASSED                       [ 50%]
+tests/test_unit.py::test_vrm_flat_vs_rough PASSED                        [ 52%]
+tests/test_unit.py::test_landform_classes PASSED                         [ 55%]
+tests/test_unit.py::test_depth_zones PASSED                              [ 57%]
+tests/test_unit.py::test_diversity_from_counts PASSED                    [ 60%]
+tests/test_unit.py::test_window_diversity_against_brute_force PASSED     [ 63%]
+tests/test_unit.py::test_window_two_halves PASSED                        [ 65%]
+tests/test_unit.py::test_kmeans_separated_blobs_and_determinism PASSED   [ 68%]
+tests/test_unit.py::test_full_run_synthetic PASSED                       [ 71%]
+tests/test_unit.py::test_env_only_run PASSED                             [ 73%]
+tests/test_unit.py::test_polygon_aoi PASSED                              [ 76%]
+tests/test_unit.py::test_land_is_excluded PASSED                         [ 78%]
+tests/test_unit.py::test_error_exit_codes PASSED                         [ 81%]
+tests/test_unit.py::test_habitat_rasterization_independent_of_feature_order PASSED [ 84%]
+tests/test_unit.py::test_placeholder_and_case_labels PASSED              [ 86%]
+tests/test_unit.py::test_eusm_layer_and_wcs_scale PASSED                 [ 89%]
+tests/test_unit.py::test_fetch_bounds_limited_to_aoi_plus_pad PASSED     [ 92%]
+tests/test_unit.py::test_http_get_retries_bad_gateway PASSED             [ 94%]
+tests/test_unit.py::test_tiled_wcs_mosaic PASSED                         [ 97%]
+tests/test_unit.py::test_bundled_iroise_sample PASSED                    [100%]
+
+============================= 38 passed in 30.95s ==============================
+### pytest offline (--network none)
+36 passed, 2 skipped in 11.77s
+### real runs (online: EMODnet Bathymetry WCS + EUSeaMap 2025 WFS + Bio-ORACLE v3 ERDDAP)
+iroise_online exit=0  args: --aoi -5.25,48.30,-4.95,48.50 --save-sources true
+dogger_online exit=0  args: --aoi 1.6,54.6,2.4,55.0
+### North Sea (same AOI as BAT-SDM_MPAEU), 1 km, BPI radii x5: tiled WCS + paged WFS (_800 layer)
+northsea_sdm_aoi exit=0  args: --aoi -4,51,9,61 --resolution 1000 --bpi-fine 1000,5000 --bpi-broad 5000,25000 --save-sources true
+### MPA Europe study-area extent (BAT-SDM_MPAEU 'europe' AOI), 5 km, BPI radii x25 (~1,500 WCS tiles, ~190 WFS pages)
+europe_sdm_extent exit=0  args: --aoi -41,20,47,89 --resolution 5000 --bpi-fine 5000,25000 --bpi-broad 25000,125000 --timeout 300
+### offline run from the bundled sample (--network none); must reproduce iroise_online
+iroise_offline exit=0
+  offline == online (exact / rel 1e-6): diversity True True
+  offline == online (exact / rel 1e-6): window_diversity True True
+  offline == online (exact / rel 1e-6): terrain True True
+  offline == online (exact / rel 1e-6): environment True True
+  offline == online (exact / rel 1e-6): area True True
+  offline == online (exact / rel 1e-6): grid True True
+  offline == online (exact / rel 1e-6): kmeans False True
+### env-only run (Argo style): polygon AOI, 250 m, primary scheme eunis, window 7, k=5
+env_only_capdecreus exit=0
+### error handling
+no_args exit=2
+bad_bbox exit=2  args: --aoi 10,50,5,60
+bad_window exit=2  args: --aoi -5.25,48.30,-4.95,48.50 --window 4
+bad_env_var_env exit=2
+too_large exit=2  args: --aoi -10,40,10,60
+sahara exit=3  args: --aoi 10,25,10.1,25.1 --habitats none --env-source none
+missing_bathy exit=3  args: --aoi -5.25,48.30,-4.95,48.50 --bathymetry /nope/bathy.tif
+  no_args: ERROR invalid input: aoi is required (--aoi or MHD_AOI): bbox 'minx,miny,maxx,maxy' or GeoJSON path
+  bad_bbox: ERROR invalid input: bbox must satisfy minx<maxx and miny<maxy, got '10,50,5,60'
+  bad_window: ERROR invalid input: --window must be an odd number >= 3, got 4
+  bad_env_var_env: ERROR invalid input: unknown Bio-ORACLE variable(s) ['xyz']; allowed: ['thetao', 'so', 'sws', 'o2', 'ph', 'no3', 'po4', 'si', 'chl', 'phyc']
+  too_large: ERROR invalid input: grid would have 8541x11961=102,158,901 cells (> --max-cells 4,000,000); use a smaller AOI or a coarser --resolution
+  sahara: ERROR not found: no sea cells in the AOI (all land or outside the bathymetry coverage)
+  missing_bathy: ERROR not found: bathymetry file not found: /nope/bathy.tif
+### independent validation (tests/validate_outputs.py)
+== /runs/iroise_online
+  PASS output file terrain_cog.tif exists
+  PASS output file environment_cog.tif exists
+  PASS output file class_landform_cog.tif exists
+  PASS output file class_depth_zone_cog.tif exists
+  PASS output file class_substrate_cog.tif exists
+  PASS output file class_biozone_cog.tif exists
+  PASS output file class_eunis_cog.tif exists
+  PASS output file class_combined_cog.tif exists
+  PASS output file class_kmeans_cog.tif exists
+  PASS output file diversity_combined_cog.tif exists
+  PASS output file classes.csv exists
+  PASS output file quicklook.png exists
+  PASS output file summary.json exists
+  PASS output file summary.csv exists
+  PASS summary.json has no NaN/inf numbers
+  PASS landform: CRS/resolution match
+  PASS landform: richness 6 == 6
+  PASS landform: Shannon 1.112435 == 1.112435
+  PASS landform: Simpson 0.518021 == 0.518021
+  PASS landform: classes.csv counts match raster (6 classes)
+  PASS landform: class areas = n_cells x cell area
+  PASS landform: proportions sum to 1
+  PASS landform: no placeholder or case-duplicate labels
+  PASS depth_zone: CRS/resolution match
+  PASS depth_zone: richness 3 == 3
+  PASS depth_zone: Shannon 1.022031 == 1.022031
+  PASS depth_zone: Simpson 0.621033 == 0.621033
+  PASS depth_zone: classes.csv counts match raster (3 classes)
+  PASS depth_zone: class areas = n_cells x cell area
+  PASS depth_zone: proportions sum to 1
+  PASS depth_zone: no placeholder or case-duplicate labels
+  PASS substrate: CRS/resolution match
+  PASS substrate: richness 3 == 3
+  PASS substrate: Shannon 0.942218 == 0.942218
+  PASS substrate: Simpson 0.568986 == 0.568986
+  PASS substrate: classes.csv counts match raster (3 classes)
+  PASS substrate: class areas = n_cells x cell area
+  PASS substrate: proportions sum to 1
+  PASS substrate: no placeholder or case-duplicate labels
+  PASS biozone: CRS/resolution match
+  PASS biozone: richness 3 == 3
+  PASS biozone: Shannon 0.959575 == 0.959575
+  PASS biozone: Simpson 0.577016 == 0.577016
+  PASS biozone: classes.csv counts match raster (3 classes)
+  PASS biozone: class areas = n_cells x cell area
+  PASS biozone: proportions sum to 1
+  PASS biozone: no placeholder or case-duplicate labels
+  PASS eunis: CRS/resolution match
+  PASS eunis: richness 9 == 9
+  PASS eunis: Shannon 1.710480 == 1.71048
+  PASS eunis: Simpson 0.767080 == 0.76708
+  PASS eunis: classes.csv counts match raster (9 classes)
+  PASS eunis: class areas = n_cells x cell area
+  PASS eunis: proportions sum to 1
+  PASS eunis: no placeholder or case-duplicate labels
+  PASS combined: CRS/resolution match
+  PASS combined: richness 44 == 44
+  PASS combined: Shannon 2.608249 == 2.608249
+  PASS combined: Simpson 0.852965 == 0.852965
+  PASS combined: classes.csv counts match raster (44 classes)
+  PASS combined: class areas = n_cells x cell area
+  PASS combined: proportions sum to 1
+  PASS combined: no placeholder or case-duplicate labels
+  PASS kmeans: CRS/resolution match
+  PASS kmeans: richness 6 == 6
+  PASS kmeans: Shannon 1.439616 == 1.439616
+  PASS kmeans: Simpson 0.700511 == 0.700511
+  PASS kmeans: classes.csv counts match raster (6 classes)
+  PASS kmeans: class areas = n_cells x cell area
+  PASS kmeans: proportions sum to 1
+  PASS kmeans: no placeholder or case-duplicate labels
+  PASS window diversity (combined, 9x9): brute force agrees at 300 random cells (0 mismatches)
+  PASS slope vs numpy.gradient: median |diff| 0.064 deg, r=0.986 (n=10860)
+  PASS depth mean in raster == summary (68.786 m)
+  PASS no land cells (depth <= min_depth) in output
+  PASS depth vs raw source (sources/bathymetry.tif): median |diff| 0.43 m < 5.2 m at 300 cells
+  PASS k-means codes ordered by mean depth [15.2, 38.0, 40.2, 57.4, 88.4, 114.8]
+  PASS environment thetao: defined on every sea cell
+  PASS environment thetao: raster mean == summary
+  PASS environment so: defined on every sea cell
+  PASS environment so: raster mean == summary
+  PASS environment sws: defined on every sea cell
+  PASS environment sws: raster mean == summary
+== /runs/dogger_online
+  PASS output file terrain_cog.tif exists
+  PASS output file environment_cog.tif exists
+  PASS output file class_landform_cog.tif exists
+  PASS output file class_depth_zone_cog.tif exists
+  PASS output file class_substrate_cog.tif exists
+  PASS output file class_biozone_cog.tif exists
+  PASS output file class_eunis_cog.tif exists
+  PASS output file class_combined_cog.tif exists
+  PASS output file class_kmeans_cog.tif exists
+  PASS output file diversity_combined_cog.tif exists
+  PASS output file classes.csv exists
+  PASS output file quicklook.png exists
+  PASS output file summary.json exists
+  PASS output file summary.csv exists
+  PASS summary.json has no NaN/inf numbers
+  PASS landform: CRS/resolution match
+  PASS landform: richness 5 == 5
+  PASS landform: Shannon 1.014190 == 1.01419
+  PASS landform: Simpson 0.501964 == 0.501964
+  PASS landform: classes.csv counts match raster (5 classes)
+  PASS landform: class areas = n_cells x cell area
+  PASS landform: proportions sum to 1
+  PASS landform: no placeholder or case-duplicate labels
+  PASS depth_zone: CRS/resolution match
+  PASS depth_zone: richness 2 == 2
+  PASS depth_zone: Shannon 0.143665 == 0.143665
+  PASS depth_zone: Simpson 0.063073 == 0.063073
+  PASS depth_zone: classes.csv counts match raster (2 classes)
+  PASS depth_zone: class areas = n_cells x cell area
+  PASS depth_zone: proportions sum to 1
+  PASS depth_zone: no placeholder or case-duplicate labels
+  PASS substrate: CRS/resolution match
+  PASS substrate: richness 2 == 2
+  PASS substrate: Shannon 0.012746 == 0.012746
+  PASS substrate: Simpson 0.003459 == 0.003459
+  PASS substrate: classes.csv counts match raster (2 classes)
+  PASS substrate: class areas = n_cells x cell area
+  PASS substrate: proportions sum to 1
+  PASS substrate: no placeholder or case-duplicate labels
+  PASS biozone: CRS/resolution match
+  PASS biozone: richness 3 == 3
+  PASS biozone: Shannon 0.706454 == 0.706454
+  PASS biozone: Simpson 0.482360 == 0.48236
+  PASS biozone: classes.csv counts match raster (3 classes)
+  PASS biozone: class areas = n_cells x cell area
+  PASS biozone: proportions sum to 1
+  PASS biozone: no placeholder or case-duplicate labels
+  PASS eunis: CRS/resolution match
+  PASS eunis: richness 4 == 4
+  PASS eunis: Shannon 0.717541 == 0.717541
+  PASS eunis: Simpson 0.483687 == 0.483687
+  PASS eunis: classes.csv counts match raster (4 classes)
+  PASS eunis: class areas = n_cells x cell area
+  PASS eunis: proportions sum to 1
+  PASS eunis: no placeholder or case-duplicate labels
+  PASS combined: CRS/resolution match
+  PASS combined: richness 17 == 17
+  PASS combined: Shannon 1.653020 == 1.65302
+  PASS combined: Simpson 0.726000 == 0.726
+  PASS combined: classes.csv counts match raster (17 classes)
+  PASS combined: class areas = n_cells x cell area
+  PASS combined: proportions sum to 1
+  PASS combined: no placeholder or case-duplicate labels
+  PASS kmeans: CRS/resolution match
+  PASS kmeans: richness 6 == 6
+  PASS kmeans: Shannon 1.618550 == 1.61855
+  PASS kmeans: Simpson 0.786557 == 0.786557
+  PASS kmeans: classes.csv counts match raster (6 classes)
+  PASS kmeans: class areas = n_cells x cell area
+  PASS kmeans: proportions sum to 1
+  PASS kmeans: no placeholder or case-duplicate labels
+  PASS window diversity (combined, 9x9): brute force agrees at 300 random cells (0 mismatches)
+  PASS slope vs numpy.gradient: median |diff| 0.003 deg, r=0.994 (n=56216)
+  PASS depth mean in raster == summary (23.697 m)
+  PASS no land cells (depth <= min_depth) in output
+/app/tests/validate_outputs.py:173: RuntimeWarning: invalid value encountered in cast
+  a = src.read(1).astype("float64")
+  PASS depth vs raw source (WCS re-request): median |diff| 0.06 m < 2.4 m at 300 cells
+  PASS k-means codes ordered by mean depth [18.4, 19.9, 21.7, 24.1, 26.0, 27.9]
+  PASS environment thetao: defined on every sea cell
+  PASS environment thetao: raster mean == summary
+  PASS environment so: defined on every sea cell
+  PASS environment so: raster mean == summary
+  PASS environment sws: defined on every sea cell
+  PASS environment sws: raster mean == summary
+== /runs/northsea_sdm_aoi
+  PASS output file terrain_cog.tif exists
+  PASS output file environment_cog.tif exists
+  PASS output file class_landform_cog.tif exists
+  PASS output file class_depth_zone_cog.tif exists
+  PASS output file class_substrate_cog.tif exists
+  PASS output file class_biozone_cog.tif exists
+  PASS output file class_eunis_cog.tif exists
+  PASS output file class_combined_cog.tif exists
+  PASS output file class_kmeans_cog.tif exists
+  PASS output file diversity_combined_cog.tif exists
+  PASS output file classes.csv exists
+  PASS output file quicklook.png exists
+  PASS output file summary.json exists
+  PASS output file summary.csv exists
+  PASS summary.json has no NaN/inf numbers
+  PASS landform: CRS/resolution match
+  PASS landform: richness 6 == 6
+  PASS landform: Shannon 0.365485 == 0.365485
+  PASS landform: Simpson 0.154404 == 0.154404
+  PASS landform: classes.csv counts match raster (6 classes)
+  PASS landform: class areas = n_cells x cell area
+  PASS landform: proportions sum to 1
+  PASS landform: no placeholder or case-duplicate labels
+  PASS depth_zone: CRS/resolution match
+  PASS depth_zone: richness 5 == 5
+  PASS depth_zone: Shannon 1.257028 == 1.257028
+  PASS depth_zone: Simpson 0.688720 == 0.68872
+  PASS depth_zone: classes.csv counts match raster (5 classes)
+  PASS depth_zone: class areas = n_cells x cell area
+  PASS depth_zone: proportions sum to 1
+  PASS depth_zone: no placeholder or case-duplicate labels
+  PASS substrate: CRS/resolution match
+  PASS substrate: richness 16 == 16
+  PASS substrate: Shannon 1.362475 == 1.362475
+  PASS substrate: Simpson 0.611373 == 0.611373
+  PASS substrate: classes.csv counts match raster (16 classes)
+  PASS substrate: class areas = n_cells x cell area
+  PASS substrate: proportions sum to 1
+  PASS substrate: no placeholder or case-duplicate labels
+  PASS biozone: CRS/resolution match
+  PASS biozone: richness 8 == 8
+  PASS biozone: Shannon 0.825394 == 0.825394
+  PASS biozone: Simpson 0.410344 == 0.410344
+  PASS biozone: classes.csv counts match raster (8 classes)
+  PASS biozone: class areas = n_cells x cell area
+  PASS biozone: proportions sum to 1
+  PASS biozone: no placeholder or case-duplicate labels
+  PASS eunis: CRS/resolution match
+  PASS eunis: richness 33 == 33
+  PASS eunis: Shannon 1.747369 == 1.747369
+  PASS eunis: Simpson 0.721804 == 0.721804
+  PASS eunis: classes.csv counts match raster (33 classes)
+  PASS eunis: class areas = n_cells x cell area
+  PASS eunis: proportions sum to 1
+  PASS eunis: no placeholder or case-duplicate labels
+  PASS combined: CRS/resolution match
+  PASS combined: richness 167 == 167
+  PASS combined: Shannon 2.210330 == 2.21033
+  PASS combined: Simpson 0.754756 == 0.754756
+  PASS combined: classes.csv counts match raster (167 classes)
+  PASS combined: class areas = n_cells x cell area
+  PASS combined: proportions sum to 1
+  PASS combined: no placeholder or case-duplicate labels
+  PASS kmeans: CRS/resolution match
+  PASS kmeans: richness 6 == 6
+  PASS kmeans: Shannon 1.069393 == 1.069393
+  PASS kmeans: Simpson 0.577747 == 0.577747
+  PASS kmeans: classes.csv counts match raster (6 classes)
+  PASS kmeans: class areas = n_cells x cell area
+  PASS kmeans: proportions sum to 1
+  PASS kmeans: no placeholder or case-duplicate labels
+  PASS window diversity (combined, 9x9): brute force agrees at 300 random cells (0 mismatches)
+  PASS slope vs numpy.gradient: median |diff| 0.007 deg, r=0.988 (n=566161)
+  PASS depth mean in raster == summary (84.624 m)
+  PASS no land cells (depth <= min_depth) in output
+  PASS depth vs raw source (sources/bathymetry.tif): median |diff| 0.23 m < 11.0 m at 300 cells
+  PASS k-means codes ordered by mean depth [22.4, 80.8, 101.9, 162.2, 332.0, 458.6]
+  PASS environment thetao: defined on every sea cell
+  PASS environment thetao: raster mean == summary
+  PASS environment so: defined on every sea cell
+  PASS environment so: raster mean == summary
+  PASS environment sws: defined on every sea cell
+  PASS environment sws: raster mean == summary
+== /runs/europe_sdm_extent
+  PASS output file terrain_cog.tif exists
+  PASS output file environment_cog.tif exists
+  PASS output file class_landform_cog.tif exists
+  PASS output file class_depth_zone_cog.tif exists
+  PASS output file class_substrate_cog.tif exists
+  PASS output file class_biozone_cog.tif exists
+  PASS output file class_eunis_cog.tif exists
+  PASS output file class_combined_cog.tif exists
+  PASS output file class_kmeans_cog.tif exists
+  PASS output file diversity_combined_cog.tif exists
+  PASS output file classes.csv exists
+  PASS output file quicklook.png exists
+  PASS output file summary.json exists
+  PASS output file summary.csv exists
+  PASS summary.json has no NaN/inf numbers
+  PASS landform: CRS/resolution match
+  PASS landform: richness 6 == 6
+  PASS landform: Shannon 1.170512 == 1.170512
+  PASS landform: Simpson 0.543181 == 0.543181
+  PASS landform: classes.csv counts match raster (6 classes)
+  PASS landform: class areas = n_cells x cell area
+  PASS landform: proportions sum to 1
+  PASS landform: no placeholder or case-duplicate labels
+  PASS depth_zone: CRS/resolution match
+  PASS depth_zone: richness 5 == 5
+  PASS depth_zone: Shannon 0.994673 == 0.994673
+  PASS depth_zone: Simpson 0.484376 == 0.484376
+  PASS depth_zone: classes.csv counts match raster (5 classes)
+  PASS depth_zone: class areas = n_cells x cell area
+  PASS depth_zone: proportions sum to 1
+  PASS depth_zone: no placeholder or case-duplicate labels
+  PASS substrate: CRS/resolution match
+  PASS substrate: richness 21 == 21
+  PASS substrate: Shannon 1.670275 == 1.670275
+  PASS substrate: Simpson 0.737941 == 0.737941
+  PASS substrate: classes.csv counts match raster (21 classes)
+  PASS substrate: class areas = n_cells x cell area
+  PASS substrate: proportions sum to 1
+  PASS substrate: no placeholder or case-duplicate labels
+  PASS biozone: CRS/resolution match
+  PASS biozone: richness 21 == 21
+  PASS biozone: Shannon 2.580679 == 2.580679
+  PASS biozone: Simpson 0.898107 == 0.898107
+  PASS biozone: classes.csv counts match raster (21 classes)
+  PASS biozone: class areas = n_cells x cell area
+  PASS biozone: proportions sum to 1
+  PASS biozone: no placeholder or case-duplicate labels
+  PASS eunis: CRS/resolution match
+  PASS eunis: richness 145 == 145
+  PASS eunis: Shannon 3.163126 == 3.163126
+  PASS eunis: Simpson 0.913122 == 0.913122
+  PASS eunis: classes.csv counts match raster (145 classes)
+  PASS eunis: class areas = n_cells x cell area
+  PASS eunis: proportions sum to 1
+  PASS eunis: no placeholder or case-duplicate labels
+  PASS combined: CRS/resolution match
+  PASS combined: richness 704 == 704
+  PASS combined: Shannon 4.753519 == 4.753519
+  PASS combined: Simpson 0.982504 == 0.982504
+  PASS combined: classes.csv counts match raster (704 classes)
+  PASS combined: class areas = n_cells x cell area
+  PASS combined: proportions sum to 1
+  PASS combined: no placeholder or case-duplicate labels
+  PASS kmeans: CRS/resolution match
+  PASS kmeans: richness 6 == 6
+  PASS kmeans: Shannon 1.330618 == 1.330618
+  PASS kmeans: Simpson 0.671357 == 0.671357
+  PASS kmeans: classes.csv counts match raster (6 classes)
+  PASS kmeans: class areas = n_cells x cell area
+  PASS kmeans: proportions sum to 1
+  PASS kmeans: no placeholder or case-duplicate labels
+  PASS window diversity (combined, 9x9): brute force agrees at 300 random cells (0 mismatches)
+  PASS slope vs numpy.gradient: median |diff| 0.044 deg, r=0.985 (n=750013)
+  PASS depth mean in raster == summary (2435.818 m)
+  PASS no land cells (depth <= min_depth) in output
+  SKIP depth vs raw source (tiled WCS download and no sources/bathymetry.tif saved)
+  PASS k-means codes ordered by mean depth [658.4, 719.9, 808.5, 1121.9, 2396.5, 3897.0]
+  PASS environment thetao: defined on every sea cell
+  PASS environment thetao: raster mean == summary
+  PASS environment so: defined on every sea cell
+  PASS environment so: raster mean == summary
+  PASS environment sws: defined on every sea cell
+  PASS environment sws: raster mean == summary
+== /runs/iroise_offline
+  PASS output file terrain_cog.tif exists
+  PASS output file environment_cog.tif exists
+  PASS output file class_landform_cog.tif exists
+  PASS output file class_depth_zone_cog.tif exists
+  PASS output file class_substrate_cog.tif exists
+  PASS output file class_biozone_cog.tif exists
+  PASS output file class_eunis_cog.tif exists
+  PASS output file class_combined_cog.tif exists
+  PASS output file class_kmeans_cog.tif exists
+  PASS output file diversity_combined_cog.tif exists
+  PASS output file classes.csv exists
+  PASS output file quicklook.png exists
+  PASS output file summary.json exists
+  PASS output file summary.csv exists
+  PASS summary.json has no NaN/inf numbers
+  PASS landform: CRS/resolution match
+  PASS landform: richness 6 == 6
+  PASS landform: Shannon 1.112435 == 1.112435
+  PASS landform: Simpson 0.518021 == 0.518021
+  PASS landform: classes.csv counts match raster (6 classes)
+  PASS landform: class areas = n_cells x cell area
+  PASS landform: proportions sum to 1
+  PASS landform: no placeholder or case-duplicate labels
+  PASS depth_zone: CRS/resolution match
+  PASS depth_zone: richness 3 == 3
+  PASS depth_zone: Shannon 1.022031 == 1.022031
+  PASS depth_zone: Simpson 0.621033 == 0.621033
+  PASS depth_zone: classes.csv counts match raster (3 classes)
+  PASS depth_zone: class areas = n_cells x cell area
+  PASS depth_zone: proportions sum to 1
+  PASS depth_zone: no placeholder or case-duplicate labels
+  PASS substrate: CRS/resolution match
+  PASS substrate: richness 3 == 3
+  PASS substrate: Shannon 0.942218 == 0.942218
+  PASS substrate: Simpson 0.568986 == 0.568986
+  PASS substrate: classes.csv counts match raster (3 classes)
+  PASS substrate: class areas = n_cells x cell area
+  PASS substrate: proportions sum to 1
+  PASS substrate: no placeholder or case-duplicate labels
+  PASS biozone: CRS/resolution match
+  PASS biozone: richness 3 == 3
+  PASS biozone: Shannon 0.959575 == 0.959575
+  PASS biozone: Simpson 0.577016 == 0.577016
+  PASS biozone: classes.csv counts match raster (3 classes)
+  PASS biozone: class areas = n_cells x cell area
+  PASS biozone: proportions sum to 1
+  PASS biozone: no placeholder or case-duplicate labels
+  PASS eunis: CRS/resolution match
+  PASS eunis: richness 9 == 9
+  PASS eunis: Shannon 1.710480 == 1.71048
+  PASS eunis: Simpson 0.767080 == 0.76708
+  PASS eunis: classes.csv counts match raster (9 classes)
+  PASS eunis: class areas = n_cells x cell area
+  PASS eunis: proportions sum to 1
+  PASS eunis: no placeholder or case-duplicate labels
+  PASS combined: CRS/resolution match
+  PASS combined: richness 44 == 44
+  PASS combined: Shannon 2.608249 == 2.608249
+  PASS combined: Simpson 0.852965 == 0.852965
+  PASS combined: classes.csv counts match raster (44 classes)
+  PASS combined: class areas = n_cells x cell area
+  PASS combined: proportions sum to 1
+  PASS combined: no placeholder or case-duplicate labels
+  PASS kmeans: CRS/resolution match
+  PASS kmeans: richness 6 == 6
+  PASS kmeans: Shannon 1.439616 == 1.439616
+  PASS kmeans: Simpson 0.700511 == 0.700511
+  PASS kmeans: classes.csv counts match raster (6 classes)
+  PASS kmeans: class areas = n_cells x cell area
+  PASS kmeans: proportions sum to 1
+  PASS kmeans: no placeholder or case-duplicate labels
+  PASS window diversity (combined, 9x9): brute force agrees at 300 random cells (0 mismatches)
+  PASS slope vs numpy.gradient: median |diff| 0.064 deg, r=0.986 (n=10860)
+  PASS depth mean in raster == summary (68.786 m)
+  PASS no land cells (depth <= min_depth) in output
+  PASS depth vs raw source (/app/data/sample_iroise/bathymetry.tif): median |diff| 0.43 m < 5.2 m at 300 cells
+  PASS k-means codes ordered by mean depth [15.2, 38.0, 40.2, 57.4, 88.4, 114.8]
+  PASS environment thetao: defined on every sea cell
+  PASS environment thetao: raster mean == summary
+  PASS environment so: defined on every sea cell
+  PASS environment so: raster mean == summary
+  PASS environment sws: defined on every sea cell
+  PASS environment sws: raster mean == summary
+== /runs/env_only_capdecreus
+  PASS output file terrain_cog.tif exists
+  PASS output file environment_cog.tif exists
+  PASS output file class_landform_cog.tif exists
+  PASS output file class_depth_zone_cog.tif exists
+  PASS output file class_substrate_cog.tif exists
+  PASS output file class_biozone_cog.tif exists
+  PASS output file class_eunis_cog.tif exists
+  PASS output file class_combined_cog.tif exists
+  PASS output file class_kmeans_cog.tif exists
+  PASS output file diversity_eunis_cog.tif exists
+  PASS output file classes.csv exists
+  PASS output file quicklook.png exists
+  PASS output file summary.json exists
+  PASS output file summary.csv exists
+  PASS summary.json has no NaN/inf numbers
+  PASS landform: CRS/resolution match
+  PASS landform: richness 6 == 6
+  PASS landform: Shannon 1.536872 == 1.536872
+  PASS landform: Simpson 0.739772 == 0.739772
+  PASS landform: classes.csv counts match raster (6 classes)
+  PASS landform: class areas = n_cells x cell area
+  PASS landform: proportions sum to 1
+  PASS landform: no placeholder or case-duplicate labels
+  PASS depth_zone: CRS/resolution match
+  PASS depth_zone: richness 4 == 4
+  PASS depth_zone: Shannon 0.882816 == 0.882816
+  PASS depth_zone: Simpson 0.546042 == 0.546042
+  PASS depth_zone: classes.csv counts match raster (4 classes)
+  PASS depth_zone: class areas = n_cells x cell area
+  PASS depth_zone: proportions sum to 1
+  PASS depth_zone: no placeholder or case-duplicate labels
+  PASS substrate: CRS/resolution match
+  PASS substrate: richness 7 == 7
+  PASS substrate: Shannon 1.221579 == 1.221579
+  PASS substrate: Simpson 0.674313 == 0.674313
+  PASS substrate: classes.csv counts match raster (7 classes)
+  PASS substrate: class areas = n_cells x cell area
+  PASS substrate: proportions sum to 1
+  PASS substrate: no placeholder or case-duplicate labels
+  PASS biozone: CRS/resolution match
+  PASS biozone: richness 5 == 5
+  PASS biozone: Shannon 1.133333 == 1.133333
+  PASS biozone: Simpson 0.645196 == 0.645196
+  PASS biozone: classes.csv counts match raster (5 classes)
+  PASS biozone: class areas = n_cells x cell area
+  PASS biozone: proportions sum to 1
+  PASS biozone: no placeholder or case-duplicate labels
+  PASS eunis: CRS/resolution match
+  PASS eunis: richness 15 == 15
+  PASS eunis: Shannon 1.546054 == 1.546054
+  PASS eunis: Simpson 0.729146 == 0.729146
+  PASS eunis: classes.csv counts match raster (15 classes)
+  PASS eunis: class areas = n_cells x cell area
+  PASS eunis: proportions sum to 1
+  PASS eunis: no placeholder or case-duplicate labels
+  PASS combined: CRS/resolution match
+  PASS combined: richness 73 == 73
+  PASS combined: Shannon 3.046688 == 3.046688
+  PASS combined: Simpson 0.909534 == 0.909534
+  PASS combined: classes.csv counts match raster (73 classes)
+  PASS combined: class areas = n_cells x cell area
+  PASS combined: proportions sum to 1
+  PASS combined: no placeholder or case-duplicate labels
+  PASS kmeans: CRS/resolution match
+  PASS kmeans: richness 5 == 5
+  PASS kmeans: Shannon 1.414380 == 1.41438
+  PASS kmeans: Simpson 0.725353 == 0.725353
+  PASS kmeans: classes.csv counts match raster (5 classes)
+  PASS kmeans: class areas = n_cells x cell area
+  PASS kmeans: proportions sum to 1
+  PASS kmeans: no placeholder or case-duplicate labels
+  PASS window diversity (eunis, 7x7): brute force agrees at 300 random cells (0 mismatches)
+  PASS slope vs numpy.gradient: median |diff| 0.081 deg, r=0.997 (n=13465)
+  PASS depth mean in raster == summary (372.464 m)
+  PASS no land cells (depth <= min_depth) in output
+  PASS depth vs raw source (WCS re-request): median |diff| 0.97 m < 32.9 m at 300 cells
+  PASS k-means codes ordered by mean depth [113.2, 289.6, 447.8, 782.5, 869.8]
+  PASS environment thetao: defined on every sea cell
+  PASS environment thetao: raster mean == summary
+  PASS environment so: defined on every sea cell
+  PASS environment so: raster mean == summary
+  PASS environment sws: defined on every sea cell
+  PASS environment sws: raster mean == summary
+
+ALL CHECKS PASSED
+validate exit=0
+### leftover containers
+0

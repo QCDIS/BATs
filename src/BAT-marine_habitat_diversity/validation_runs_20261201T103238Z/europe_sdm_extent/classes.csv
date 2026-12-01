@@ -1,0 +1,909 @@
+scheme,code,label,n_cells,area_km2,proportion
+landform,1,Broad depression,74921,1873025.0,0.09636
+landform,2,Broad crest / high,85710,2142750.0,0.110236
+landform,3,Slope,40128,1003200.0,0.051611
+landform,4,Local depression,38226,955650.0,0.049165
+landform,5,Local crest,29345,733625.0,0.037742
+landform,6,Flat,509182,12729550.0,0.654886
+depth_zone,1,0-30 m,26391,659775.0,0.033943
+depth_zone,2,30-80 m,42318,1057950.0,0.054427
+depth_zone,3,80-200 m,61164,1529100.0,0.078666
+depth_zone,4,200-1000 m,105003,2625075.0,0.13505
+depth_zone,5,>1000 m,542636,13565900.0,0.697913
+substrate,3,Coarse & mixed sediment,964,24100.0,0.002706
+substrate,4,Coarse substrate,21282,532050.0,0.059746
+substrate,5,Cold water coral reefs,1,25.0,3e-06
+substrate,6,Dead mattes of [Posidonia oceanica],23,575.0,6.5e-05
+substrate,7,Facies with [Ficopomatus enigmaticus] of the euryhaline and/or eurythermal lagoon biocenosis,1,25.0,3e-06
+substrate,8,Fine mud,153431,3835775.0,0.430732
+substrate,9,Fine mud or Sandy mud or Muddy sand,10038,250950.0,0.02818
+substrate,10,Mixed sediment,15746,393650.0,0.044204
+substrate,11,Muddy sand,22566,564150.0,0.06335
+substrate,12,Mussel beds,1,25.0,3e-06
+substrate,13,Rock or other hard substrata,7631,190775.0,0.021423
+substrate,14,Sand,38569,964225.0,0.108276
+substrate,15,Sandy mud,82735,2068375.0,0.232265
+substrate,16,Sandy mud or Muddy sand,2764,69100.0,0.007759
+substrate,17,Worm reefs,10,250.0,2.8e-05
+substrate,19,[Lophelia pertusa] reefs,23,575.0,6.5e-05
+substrate,20,[Modiolus modiolus] beds,4,100.0,1.1e-05
+substrate,21,[Mytilus edulis] beds,4,100.0,1.1e-05
+substrate,23,[Posidonia oceanica] meadows,392,9800.0,0.0011
+substrate,24,[Sabellaria alveolata] reefs,1,25.0,3e-06
+substrate,25,[Sabellaria spinulosa] reefs,24,600.0,6.7e-05
+biozone,1,Abyssal,16930,423250.0,0.026477
+biozone,2,Arctic lower bathyal,18035,450875.0,0.028205
+biozone,3,Arctic mid bathyal,12047,301175.0,0.018841
+biozone,4,Arctic upper abyssal,18921,473025.0,0.029591
+biozone,5,Atlantic lower abyssal,121355,3033875.0,0.18979
+biozone,7,Atlantic lower bathyal,39685,992125.0,0.062064
+biozone,8,Atlantic mid abyssal,103476,2586900.0,0.161829
+biozone,9,Atlantic mid bathyal,11409,285225.0,0.017843
+biozone,10,Atlantic upper abyssal,58915,1472875.0,0.092139
+biozone,11,Atlantic upper bathyal,10846,271150.0,0.016962
+biozone,12,Atlantic upper bathyal in North Arctic,14910,372750.0,0.023318
+biozone,13,Atlantic upper bathyal in South Arctic,5962,149050.0,0.009324
+biozone,14,Atlanto-Arctic upper bathyal in North Arctic,12997,324925.0,0.020326
+biozone,15,Atlanto-Arctic upper bathyal in South Arctic,3034,75850.0,0.004745
+biozone,16,Atlanto-Mediterranean mid bathyal,5336,133400.0,0.008345
+biozone,17,Bathyal,8495,212375.0,0.013286
+biozone,18,Deep circalittoral,69030,1725750.0,0.107958
+biozone,19,Infralittoral,8067,201675.0,0.012616
+biozone,20,Lower bathyal,57061,1426525.0,0.089239
+biozone,21,Shallow circalittoral,33138,828450.0,0.051825
+biozone,22,Upper Bathyal,9768,244200.0,0.015276
+eunis,1,MB11: Arctic infralittoral rock,12,300.0,3.4e-05
+eunis,2,MB12: Atlantic infralittoral rock,210,5250.0,0.00059
+eunis,3,MB13: Baltic infralittoral rock,170,4250.0,0.000477
+eunis,4,MB14: Black Sea infralittoral rock,8,200.0,2.2e-05
+eunis,5,MB152: Biocoenosis of the Mediterranean euryhaline and/or eurythermal lagoon  on rock,1,25.0,3e-06
+eunis,6,MB15: Mediterranean infralittoral rock,38,950.0,0.000107
+eunis,9,MB221: Worm reefs in the Atlantic infralittoral zone,1,25.0,3e-06
+eunis,16,"MB2523: Facies of dead ""mattes"" of [Posidonia oceanica] without much epiflora",23,575.0,6.5e-05
+eunis,17,MB252: Biocenosis of [Posidonia oceanica],392,9800.0,0.0011
+eunis,18,MB2531: Facies with [Ficopomatus enigmaticus],1,25.0,3e-06
+eunis,20,MB31: Arctic infralittoral coarse sediment,52,1300.0,0.000146
+eunis,21,MB32: Atlantic infralittoral coarse sediment,230,5750.0,0.000646
+eunis,22,MB33: Baltic infralittoral coarse sediment,286,7150.0,0.000803
+eunis,23,MB34: Black Sea infralittoral coarse sediment,154,3850.0,0.000432
+eunis,24,MB35: Mediterranean infralittoral coarse sediment,74,1850.0,0.000208
+eunis,26,MB42: Atlantic infralittoral mixed sediment,81,2025.0,0.000227
+eunis,27,MB43: Baltic infralittoral mixed sediment,679,16975.0,0.001906
+eunis,28,MB44: Black Sea infralittoral mixed sediment,163,4075.0,0.000458
+eunis,29,MB51: Arctic infralittoral sand,58,1450.0,0.000163
+eunis,30,MB52: Atlantic infralittoral sand,751,18775.0,0.002108
+eunis,31,MB53 or MB63: Baltic infralittoral sand or Baltic infralittoral mud,109,2725.0,0.000306
+eunis,32,MB53: Baltic infralittoral sand,909,22725.0,0.002552
+eunis,34,MB54: Black Sea infralittoral sand,107,2675.0,0.0003
+eunis,35,MB554: Assemblages of Mediterranean euryhaline and/or eurythermal lagoon biocenosis on sand,9,225.0,2.5e-05
+eunis,36,MB55: Mediterranean infralittoral sand,1842,46050.0,0.005171
+eunis,37,MB61: Arctic infralittoral mud,99,2475.0,0.000278
+eunis,38,MB62: Atlantic infralittoral mud,121,3025.0,0.00034
+eunis,39,MB63: Baltic infralittoral mud,93,2325.0,0.000261
+eunis,40,MB64: Black Sea infralittoral mud,49,1225.0,0.000138
+eunis,41,MB65 or MB55: Mediterranean infralittoral mud or Mediterranean infralittoral sand,49,1225.0,0.000138
+eunis,42,MB652: Assemblages of the euryhaline and/or eurythermal lagoon biocenosis on mud,23,575.0,6.5e-05
+eunis,43,MB65: Mediterranean infralittoral mud,443,11075.0,0.001244
+eunis,44,MC11: Arctic circalittoral rock,206,5150.0,0.000578
+eunis,45,MC12: Atlantic circalittoral rock,803,20075.0,0.002254
+eunis,46,MC13: Baltic ciralittoral rock,281,7025.0,0.000789
+eunis,47,MC14: Black Sea circalittoral rock,6,150.0,1.7e-05
+eunis,48,MC151: Coralligenous biocenosis,92,2300.0,0.000258
+eunis,49,MC2211: [Sabellaria spinulosa] on stable Atlantic circalittoral mixed sediment,16,400.0,4.5e-05
+eunis,50,MC221: Worm reefs in the Atlantic circalittoral zone,4,100.0,1.1e-05
+eunis,51,MC2235: [Mytilus edulis] beds on Atlantic circalittoral sediment,4,100.0,1.1e-05
+eunis,54,MC31: Arctic circalittoral coarse sediment,822,20550.0,0.002308
+eunis,55,MC32: Atlantic circalittoral coarse sediment,2613,65325.0,0.007336
+eunis,56,MC33: Baltic circalittoral coarse sediment,429,10725.0,0.001204
+eunis,57,MC34: Black Sea circalittoral coarse sediment,146,3650.0,0.00041
+eunis,58,MC35: Mediterranean circalittoral coarse sediment,5092,127300.0,0.014295
+eunis,59,MC41: Arctic circalittoral mixed sediment,39,975.0,0.000109
+eunis,60,MC42: Atlantic circalittoral mixed sediment,260,6500.0,0.00073
+eunis,61,MC43: Baltic circalittoral mixed sediment,3778,94450.0,0.010606
+eunis,62,MC44: Black Sea circalittoral mixed sediment,682,17050.0,0.001915
+eunis,63,MC451: Biocenosis of Mediterranean muddy detritic bottoms,2318,57950.0,0.006507
+eunis,64,MC45: Mediterranean circalittoral mixed sediment,244,6100.0,0.000685
+eunis,65,MC51: Arctic circalittoral sand,585,14625.0,0.001642
+eunis,66,MC52: Atlantic circalittoral sand,4287,107175.0,0.012035
+eunis,67,MC53 or MC63: Baltic circalittoral sand or Baltic circalittoral mud,1895,47375.0,0.00532
+eunis,68,MC53: Baltic circalittoral sand,1218,30450.0,0.003419
+eunis,69,MC54 or MC64: Black Sea circalittoral sand or Black Sea circalittoral mud,1,25.0,3e-06
+eunis,70,MC54: Black Sea circalittoral sand,30,750.0,8.4e-05
+eunis,71,MC55: Mediterranean Circalittoral sand,237,5925.0,0.000665
+eunis,72,MC61: Arctic circalittoral mud,718,17950.0,0.002016
+eunis,73,MC62: Atlantic circalittoral mud,565,14125.0,0.001586
+eunis,74,MC63: Baltic circalittoral mud,1240,31000.0,0.003481
+eunis,75,MC64: Black Sea circalittoral mud,951,23775.0,0.00267
+eunis,76,MC651 or MC451 or MC35: Biocenosis of Mediterranean circalittoral coastal terrigenous muds or Biocenosis of Mediterranean muddy detritic bottoms or Mediterranean circalittoral coarse sediment,233,5825.0,0.000654
+eunis,77,MC651: Biocenosis of Mediterranean circalittoral coastal terrigenous muds,1713,42825.0,0.004809
+eunis,78,MD11: Arctic offshore circalittoral rock,623,15575.0,0.001749
+eunis,79,MD12: Atlantic offshore circalittoral rock,1699,42475.0,0.00477
+eunis,80,MD13: Baltic offshore circalittoral rock,9,225.0,2.5e-05
+eunis,81,MD151: Biocenosis of Mediterranean shelf-edge rock,45,1125.0,0.000126
+eunis,83,MD22: Atlantic offshore circalittoral biogenic habitat,19,475.0,5.3e-05
+eunis,84,MD31: Arctic offshore circalittoral coarse sediment,583,14575.0,0.001637
+eunis,85,MD32: Atlantic offshore circalittoral coarse sediment,10460,261500.0,0.029365
+eunis,86,MD33: Baltic offshore circalittoral coarse sediment,37,925.0,0.000104
+eunis,87,MD34: Black Sea offshore circalittoral coarse sediment,2,50.0,6e-06
+eunis,88,MD41: Arctic offshore circalittoral mixed sediment,1047,26175.0,0.002939
+eunis,89,MD42: Atlantic offshore circalittoral mixed sediment,786,19650.0,0.002207
+eunis,90,MD43: Baltic offshore circalittoral mixed sediment,1036,25900.0,0.002908
+eunis,91,MD44: Black Sea offshore circalittoral mixed sediment,789,19725.0,0.002215
+eunis,92,MD451: Biocenosis of Mediterranean open-sea detritic bottoms on shelf-edge,4264,106600.0,0.01197
+eunis,93,MD51: Arctic offshore circalittoral sand,411,10275.0,0.001154
+eunis,94,MD52: Atlantic offshore circalittoral sand,20573,514325.0,0.057755
+eunis,95,MD53 or MD63: Baltic offshore circalittoral sand or Baltic offshore circalittoral mud,1660,41500.0,0.00466
+eunis,96,MD53: Baltic offshore circalittoral sand,133,3325.0,0.000373
+eunis,98,MD54: Black Sea offshore circalittoral sand,60,1500.0,0.000168
+eunis,99,MD61: Arctic offshore circalittoral mud,4182,104550.0,0.01174
+eunis,100,MD62: Atlantic offshore circalittoral mud,10911,272775.0,0.030631
+eunis,101,MD63: Baltic offshore circalittoral mud,723,18075.0,0.00203
+eunis,102,MD64: Black Sea offshore circalittoral mud,1152,28800.0,0.003234
+eunis,103,MD651 or MD451: Biocenosis of Mediterranean offshore circalittoral coastal terrigenous muds or Biocenosis of Mediterranean open-sea detritic bottoms on shelf-edge,202,5050.0,0.000567
+eunis,104,MD651: Biocenosis of Mediterranean offshore circalittoral coastal terrigenous muds,1301,32525.0,0.003652
+eunis,105,ME11: Arctic upper bathyal rock,90,2250.0,0.000253
+eunis,106,ME12: Atlantic upper bathyal rock,1592,39800.0,0.004469
+eunis,107,ME15: Mediterranean upper bathyal rock,65,1625.0,0.000182
+eunis,108,ME21: Arctic upper bathyal biogenic habitat,3,75.0,8e-06
+eunis,109,ME221: Atlantic upper bathyal cold water coral reef,20,500.0,5.6e-05
+eunis,112,ME31: Arctic upper bathyal coarse sediment,422,10550.0,0.001185
+eunis,113,ME32: Atlantic upper bathyal coarse sediment,4422,110550.0,0.012414
+eunis,114,ME34 or MF34: Black Sea upper bathyal coarse sediment or Black Sea lower bathyal coarse sediment,2,50.0,6e-06
+eunis,115,ME35: Mediterranean upper bathyal coarse sediment,11,275.0,3.1e-05
+eunis,116,ME41: Arctic upper bathyal mixed sediment,1077,26925.0,0.003023
+eunis,117,ME42: Atlantic upper bathyal mixed sediment,3514,87850.0,0.009865
+eunis,118,ME44 or MF44: Black Sea upper bathyal mixed sediment or Black Sea lower bathyal mixed sediment,63,1575.0,0.000177
+eunis,119,ME45: Mediterranean upper bathyal mixed sediment,154,3850.0,0.000432
+eunis,120,ME51: Arctic upper bathyal sand,32,800.0,9e-05
+eunis,121,ME52: Atlantic upper bathyal sand,2931,73275.0,0.008228
+eunis,122,ME54 or MF54 or ME64 or MF64: Black Sea upper bathyal sand or Black Sea lower bathyal sand or Black Sea upper bathyal mud or Black Sea lower bathyal mud,37,925.0,0.000104
+eunis,123,ME54 or MF54: Black Sea upper bathyal sand or Black Sea lower bathyal sand,30,750.0,8.4e-05
+eunis,124,ME55: Mediterranean upper bathyal sand,813,20325.0,0.002282
+eunis,125,ME61: Arctic upper bathyal mud,4482,112050.0,0.012582
+eunis,126,ME62: Atlantic upper bathyal mud,38094,952350.0,0.106943
+eunis,127,ME64 or MF64: Black Sea upper bathyal mud or Black Sea lower bathyal mud,8538,213450.0,0.023969
+eunis,128,ME65 or ME55: Mediterranean upper bathyal mud or Mediterranean upper bathyal sand,1108,27700.0,0.003111
+eunis,129,ME65: Mediterranean upper bathyal mud,7476,186900.0,0.020988
+eunis,130,MF11: Arctic lower bathyal rock,30,750.0,8.4e-05
+eunis,131,MF12: Atlantic lower bathyal rock,525,13125.0,0.001474
+eunis,132,MF15: Mediterranean lower bathyal rock,180,4500.0,0.000505
+eunis,133,MF221: Atlantic lower bathyal cold water coral reef,1,25.0,3e-06
+eunis,134,MF31: Arctic lower bathyal coarse sediment,14,350.0,3.9e-05
+eunis,135,MF32: Atlantic lower bathyal coarse sediment,564,14100.0,0.001583
+eunis,136,MF35: Mediterranean lower bathyal coarse sediment,29,725.0,8.1e-05
+eunis,137,MF41: Arctic lower bathyal mixed sediment,402,10050.0,0.001129
+eunis,138,MF42: Atlantic lower bathyal mixed sediment,992,24800.0,0.002785
+eunis,139,MF45: Mediterranean lower bathyal mixed sediment,20,500.0,5.6e-05
+eunis,141,MF52: Atlantic lower bathyal sand,860,21500.0,0.002414
+eunis,142,MF55: Mediterranean lower bathyal sand,433,10825.0,0.001216
+eunis,143,MF61: Arctic lower bathyal mud,5816,145400.0,0.016327
+eunis,144,MF62: Atlantic lower bathyal mud,23055,576375.0,0.064723
+eunis,145,MF65 or MF55: Mediterranean lower bathyal mud or Mediterranean lower bathyal sand,2050,51250.0,0.005755
+eunis,146,MF65: Mediterranean lower bathyal mud,54066,1351650.0,0.151781
+eunis,147,MG11: Arctic abyssal rock,4,100.0,1.1e-05
+eunis,148,MG12: Atlantic abyssal rock,938,23450.0,0.002633
+eunis,149,MG15: Mediterranean abyssal rock,4,100.0,1.1e-05
+eunis,151,MG32: Atlantic abyssal coarse sediment,46,1150.0,0.000129
+eunis,152,MG35: Mediterranean abyssal coarse sediment,46,1150.0,0.000129
+eunis,153,MG41: Arctic abyssal mixed sediment,54,1350.0,0.000152
+eunis,154,MG42: Atlantic abyssal mixed sediment,305,7625.0,0.000856
+eunis,155,MG44: Black Sea abyssal mixed sediment,2,50.0,6e-06
+eunis,156,MG52: Atlantic abyssal sand,1738,43450.0,0.004879
+eunis,157,MG54 or MG64: Black Sea abyssal sand or Black Sea abyssal mud,1,25.0,3e-06
+eunis,158,MG54: Black Sea abyssal sand,7,175.0,2e-05
+eunis,159,MG55: Mediterranean abyssal sand,162,4050.0,0.000455
+eunis,160,MG61: Arctic abyssal mud,670,16750.0,0.001881
+eunis,161,MG62: Atlantic abyssal mud,70061,1751525.0,0.196685
+eunis,162,MG64: Black Sea abyssal mud,4008,100200.0,0.011252
+eunis,163,MG65 or MG55: Mediterranean abyssal mud or Mediterranean abyssal sand,5,125.0,1.4e-05
+eunis,164,MG65: Mediterranean abyssal mud,12694,317350.0,0.035636
+combined,1,Abyssal | Coarse & mixed sediment | Broad depression,43,1075.0,0.000121
+combined,2,Abyssal | Coarse & mixed sediment | Flat,3,75.0,8e-06
+combined,3,Abyssal | Fine mud | Broad depression,5883,147075.0,0.016516
+combined,4,Abyssal | Fine mud | Broad crest / high,16,400.0,4.5e-05
+combined,5,Abyssal | Fine mud | Slope,66,1650.0,0.000185
+combined,6,Abyssal | Fine mud | Local depression,301,7525.0,0.000845
+combined,7,Abyssal | Fine mud | Local crest,134,3350.0,0.000376
+combined,8,Abyssal | Fine mud | Flat,9667,241675.0,0.027138
+combined,9,Abyssal | Fine mud or Sandy mud or Muddy sand | Broad depression,5,125.0,1.4e-05
+combined,10,Abyssal | Fine mud or Sandy mud or Muddy sand | Local depression,1,25.0,3e-06
+combined,11,Abyssal | Mixed sediment | Broad depression,2,50.0,6e-06
+combined,12,Abyssal | Muddy sand | Broad depression,20,500.0,5.6e-05
+combined,13,Abyssal | Muddy sand | Flat,5,125.0,1.4e-05
+combined,14,Abyssal | Rock or other hard substrata | Local crest,2,50.0,6e-06
+combined,15,Abyssal | Rock or other hard substrata | Flat,2,50.0,6e-06
+combined,16,Abyssal | Sand | Broad depression,133,3325.0,0.000373
+combined,17,Abyssal | Sand | Flat,11,275.0,3.1e-05
+combined,18,Abyssal | Sandy mud | Broad depression,183,4575.0,0.000514
+combined,19,Abyssal | Sandy mud | Local depression,3,75.0,8e-06
+combined,20,Abyssal | Sandy mud | Flat,449,11225.0,0.00126
+combined,21,Arctic lower bathyal | Coarse substrate | Broad depression,8,200.0,2.2e-05
+combined,22,Arctic lower bathyal | Coarse substrate | Slope,4,100.0,1.1e-05
+combined,23,Arctic lower bathyal | Coarse substrate | Local crest,2,50.0,6e-06
+combined,24,Arctic lower bathyal | Fine mud | Broad depression,334,8350.0,0.000938
+combined,25,Arctic lower bathyal | Fine mud | Broad crest / high,44,1100.0,0.000124
+combined,26,Arctic lower bathyal | Fine mud | Slope,146,3650.0,0.00041
+combined,27,Arctic lower bathyal | Fine mud | Local depression,130,3250.0,0.000365
+combined,28,Arctic lower bathyal | Fine mud | Local crest,18,450.0,5.1e-05
+combined,29,Arctic lower bathyal | Fine mud | Flat,1493,37325.0,0.004191
+combined,30,Arctic lower bathyal | Mixed sediment | Broad depression,125,3125.0,0.000351
+combined,31,Arctic lower bathyal | Mixed sediment | Broad crest / high,23,575.0,6.5e-05
+combined,32,Arctic lower bathyal | Mixed sediment | Slope,88,2200.0,0.000247
+combined,33,Arctic lower bathyal | Mixed sediment | Local depression,10,250.0,2.8e-05
+combined,34,Arctic lower bathyal | Mixed sediment | Local crest,16,400.0,4.5e-05
+combined,35,Arctic lower bathyal | Mixed sediment | Flat,135,3375.0,0.000379
+combined,36,Arctic lower bathyal | Muddy sand | Broad depression,26,650.0,7.3e-05
+combined,37,Arctic lower bathyal | Muddy sand | Broad crest / high,5,125.0,1.4e-05
+combined,38,Arctic lower bathyal | Muddy sand | Slope,20,500.0,5.6e-05
+combined,39,Arctic lower bathyal | Muddy sand | Local depression,6,150.0,1.7e-05
+combined,40,Arctic lower bathyal | Muddy sand | Flat,75,1875.0,0.000211
+combined,41,Arctic lower bathyal | Rock or other hard substrata | Broad depression,16,400.0,4.5e-05
+combined,42,Arctic lower bathyal | Rock or other hard substrata | Broad crest / high,1,25.0,3e-06
+combined,43,Arctic lower bathyal | Rock or other hard substrata | Slope,8,200.0,2.2e-05
+combined,44,Arctic lower bathyal | Rock or other hard substrata | Local depression,7,175.0,2e-05
+combined,45,Arctic lower bathyal | Sandy mud | Broad depression,515,12875.0,0.001446
+combined,46,Arctic lower bathyal | Sandy mud | Broad crest / high,114,2850.0,0.00032
+combined,47,Arctic lower bathyal | Sandy mud | Slope,127,3175.0,0.000357
+combined,48,Arctic lower bathyal | Sandy mud | Local depression,55,1375.0,0.000154
+combined,49,Arctic lower bathyal | Sandy mud | Local crest,40,1000.0,0.000112
+combined,50,Arctic lower bathyal | Sandy mud | Flat,2668,66700.0,0.00749
+combined,51,Arctic mid bathyal | Coarse substrate | Broad depression,6,150.0,1.7e-05
+combined,52,Arctic mid bathyal | Coarse substrate | Broad crest / high,63,1575.0,0.000177
+combined,53,Arctic mid bathyal | Coarse substrate | Slope,52,1300.0,0.000146
+combined,54,Arctic mid bathyal | Coarse substrate | Local depression,7,175.0,2e-05
+combined,55,Arctic mid bathyal | Coarse substrate | Local crest,17,425.0,4.8e-05
+combined,56,Arctic mid bathyal | Coarse substrate | Flat,277,6925.0,0.000778
+combined,57,Arctic mid bathyal | Fine mud | Broad depression,71,1775.0,0.000199
+combined,58,Arctic mid bathyal | Fine mud | Broad crest / high,159,3975.0,0.000446
+combined,59,Arctic mid bathyal | Fine mud | Slope,18,450.0,5.1e-05
+combined,60,Arctic mid bathyal | Fine mud | Local depression,10,250.0,2.8e-05
+combined,61,Arctic mid bathyal | Fine mud | Local crest,22,550.0,6.2e-05
+combined,62,Arctic mid bathyal | Fine mud | Flat,1172,29300.0,0.00329
+combined,63,Arctic mid bathyal | Mixed sediment | Broad depression,154,3850.0,0.000432
+combined,64,Arctic mid bathyal | Mixed sediment | Broad crest / high,87,2175.0,0.000244
+combined,65,Arctic mid bathyal | Mixed sediment | Slope,73,1825.0,0.000205
+combined,66,Arctic mid bathyal | Mixed sediment | Local depression,20,500.0,5.6e-05
+combined,67,Arctic mid bathyal | Mixed sediment | Local crest,27,675.0,7.6e-05
+combined,68,Arctic mid bathyal | Mixed sediment | Flat,721,18025.0,0.002024
+combined,69,Arctic mid bathyal | Muddy sand | Broad depression,109,2725.0,0.000306
+combined,70,Arctic mid bathyal | Muddy sand | Broad crest / high,168,4200.0,0.000472
+combined,71,Arctic mid bathyal | Muddy sand | Slope,145,3625.0,0.000407
+combined,72,Arctic mid bathyal | Muddy sand | Local depression,46,1150.0,0.000129
+combined,73,Arctic mid bathyal | Muddy sand | Local crest,4,100.0,1.1e-05
+combined,74,Arctic mid bathyal | Muddy sand | Flat,488,12200.0,0.00137
+combined,75,Arctic mid bathyal | Rock or other hard substrata | Broad depression,2,50.0,6e-06
+combined,76,Arctic mid bathyal | Rock or other hard substrata | Broad crest / high,14,350.0,3.9e-05
+combined,77,Arctic mid bathyal | Rock or other hard substrata | Slope,14,350.0,3.9e-05
+combined,78,Arctic mid bathyal | Rock or other hard substrata | Local depression,15,375.0,4.2e-05
+combined,79,Arctic mid bathyal | Rock or other hard substrata | Local crest,14,350.0,3.9e-05
+combined,80,Arctic mid bathyal | Rock or other hard substrata | Flat,31,775.0,8.7e-05
+combined,81,Arctic mid bathyal | Sand | Broad depression,1,25.0,3e-06
+combined,82,Arctic mid bathyal | Sand | Slope,5,125.0,1.4e-05
+combined,83,Arctic mid bathyal | Sand | Flat,26,650.0,7.3e-05
+combined,84,Arctic mid bathyal | Sandy mud | Broad depression,166,4150.0,0.000466
+combined,85,Arctic mid bathyal | Sandy mud | Broad crest / high,217,5425.0,0.000609
+combined,86,Arctic mid bathyal | Sandy mud | Slope,126,3150.0,0.000354
+combined,87,Arctic mid bathyal | Sandy mud | Local depression,24,600.0,6.7e-05
+combined,88,Arctic mid bathyal | Sandy mud | Local crest,74,1850.0,0.000208
+combined,89,Arctic mid bathyal | Sandy mud | Flat,1395,34875.0,0.003916
+combined,90,Arctic mid bathyal | Sandy mud or Muddy sand | Flat,68,1700.0,0.000191
+combined,91,Arctic mid bathyal | [Lophelia pertusa] reefs | Flat,3,75.0,8e-06
+combined,92,Arctic upper abyssal | Fine mud | Broad depression,196,4900.0,0.00055
+combined,93,Arctic upper abyssal | Mixed sediment | Broad depression,54,1350.0,0.000152
+combined,94,Arctic upper abyssal | Muddy sand | Broad depression,5,125.0,1.4e-05
+combined,95,Arctic upper abyssal | Rock or other hard substrata | Broad depression,4,100.0,1.1e-05
+combined,96,Arctic upper abyssal | Sandy mud | Broad depression,213,5325.0,0.000598
+combined,97,Arctic upper abyssal | Sandy mud | Slope,13,325.0,3.6e-05
+combined,98,Arctic upper abyssal | Sandy mud | Local depression,8,200.0,2.2e-05
+combined,99,Arctic upper abyssal | Sandy mud | Local crest,9,225.0,2.5e-05
+combined,100,Arctic upper abyssal | Sandy mud | Flat,226,5650.0,0.000634
+combined,101,Atlantic lower abyssal | Coarse substrate | Broad depression,9,225.0,2.5e-05
+combined,102,Atlantic lower abyssal | Coarse substrate | Local crest,1,25.0,3e-06
+combined,103,Atlantic lower abyssal | Fine mud | Broad depression,1643,41075.0,0.004612
+combined,104,Atlantic lower abyssal | Fine mud | Broad crest / high,85,2125.0,0.000239
+combined,105,Atlantic lower abyssal | Fine mud | Slope,863,21575.0,0.002423
+combined,106,Atlantic lower abyssal | Fine mud | Local depression,1030,25750.0,0.002892
+combined,107,Atlantic lower abyssal | Fine mud | Local crest,576,14400.0,0.001617
+combined,108,Atlantic lower abyssal | Fine mud | Flat,7310,182750.0,0.020522
+combined,109,Atlantic lower abyssal | Muddy sand | Broad depression,619,15475.0,0.001738
+combined,110,Atlantic lower abyssal | Muddy sand | Slope,30,750.0,8.4e-05
+combined,111,Atlantic lower abyssal | Muddy sand | Local depression,28,700.0,7.9e-05
+combined,112,Atlantic lower abyssal | Muddy sand | Local crest,4,100.0,1.1e-05
+combined,113,Atlantic lower abyssal | Muddy sand | Flat,1170,29250.0,0.003285
+combined,114,Atlantic lower abyssal | Rock or other hard substrata | Broad depression,29,725.0,8.1e-05
+combined,115,Atlantic lower abyssal | Rock or other hard substrata | Slope,3,75.0,8e-06
+combined,116,Atlantic lower abyssal | Rock or other hard substrata | Local depression,3,75.0,8e-06
+combined,117,Atlantic lower abyssal | Rock or other hard substrata | Local crest,1,25.0,3e-06
+combined,118,Atlantic lower abyssal | Rock or other hard substrata | Flat,5,125.0,1.4e-05
+combined,119,Atlantic lower abyssal | Sand | Broad depression,148,3700.0,0.000415
+combined,120,Atlantic lower abyssal | Sand | Local depression,17,425.0,4.8e-05
+combined,121,Atlantic lower abyssal | Sand | Local crest,1,25.0,3e-06
+combined,122,Atlantic lower abyssal | Sand | Flat,367,9175.0,0.00103
+combined,123,Atlantic lower abyssal | Sandy mud | Broad depression,880,22000.0,0.00247
+combined,124,Atlantic lower abyssal | Sandy mud | Slope,14,350.0,3.9e-05
+combined,125,Atlantic lower abyssal | Sandy mud | Local depression,33,825.0,9.3e-05
+combined,126,Atlantic lower abyssal | Sandy mud | Local crest,11,275.0,3.1e-05
+combined,127,Atlantic lower abyssal | Sandy mud | Flat,709,17725.0,0.00199
+combined,128,Atlantic lower bathyal | Coarse substrate | Broad depression,210,5250.0,0.00059
+combined,129,Atlantic lower bathyal | Coarse substrate | Broad crest / high,29,725.0,8.1e-05
+combined,130,Atlantic lower bathyal | Coarse substrate | Slope,48,1200.0,0.000135
+combined,131,Atlantic lower bathyal | Coarse substrate | Local depression,13,325.0,3.6e-05
+combined,132,Atlantic lower bathyal | Coarse substrate | Local crest,4,100.0,1.1e-05
+combined,133,Atlantic lower bathyal | Coarse substrate | Flat,260,6500.0,0.00073
+combined,134,Atlantic lower bathyal | Cold water coral reefs | Broad crest / high,1,25.0,3e-06
+combined,135,Atlantic lower bathyal | Fine mud | Broad depression,151,3775.0,0.000424
+combined,136,Atlantic lower bathyal | Fine mud | Broad crest / high,2153,53825.0,0.006044
+combined,137,Atlantic lower bathyal | Fine mud | Slope,1320,33000.0,0.003706
+combined,138,Atlantic lower bathyal | Fine mud | Local depression,1158,28950.0,0.003251
+combined,139,Atlantic lower bathyal | Fine mud | Local crest,989,24725.0,0.002776
+combined,140,Atlantic lower bathyal | Fine mud | Flat,5670,141750.0,0.015918
+combined,141,Atlantic lower bathyal | Fine mud or Sandy mud or Muddy sand | Broad crest / high,7,175.0,2e-05
+combined,142,Atlantic lower bathyal | Fine mud or Sandy mud or Muddy sand | Slope,33,825.0,9.3e-05
+combined,143,Atlantic lower bathyal | Fine mud or Sandy mud or Muddy sand | Local depression,3,75.0,8e-06
+combined,144,Atlantic lower bathyal | Fine mud or Sandy mud or Muddy sand | Local crest,5,125.0,1.4e-05
+combined,145,Atlantic lower bathyal | Fine mud or Sandy mud or Muddy sand | Flat,190,4750.0,0.000533
+combined,146,Atlantic lower bathyal | Mixed sediment | Broad depression,6,150.0,1.7e-05
+combined,147,Atlantic lower bathyal | Mixed sediment | Broad crest / high,113,2825.0,0.000317
+combined,148,Atlantic lower bathyal | Mixed sediment | Slope,162,4050.0,0.000455
+combined,149,Atlantic lower bathyal | Mixed sediment | Local depression,75,1875.0,0.000211
+combined,150,Atlantic lower bathyal | Mixed sediment | Local crest,97,2425.0,0.000272
+combined,151,Atlantic lower bathyal | Mixed sediment | Flat,539,13475.0,0.001513
+combined,152,Atlantic lower bathyal | Muddy sand | Broad depression,140,3500.0,0.000393
+combined,153,Atlantic lower bathyal | Muddy sand | Broad crest / high,196,4900.0,0.00055
+combined,154,Atlantic lower bathyal | Muddy sand | Slope,152,3800.0,0.000427
+combined,155,Atlantic lower bathyal | Muddy sand | Local depression,45,1125.0,0.000126
+combined,156,Atlantic lower bathyal | Muddy sand | Local crest,6,150.0,1.7e-05
+combined,157,Atlantic lower bathyal | Muddy sand | Flat,1195,29875.0,0.003355
+combined,158,Atlantic lower bathyal | Rock or other hard substrata | Broad crest / high,331,8275.0,0.000929
+combined,159,Atlantic lower bathyal | Rock or other hard substrata | Slope,37,925.0,0.000104
+combined,160,Atlantic lower bathyal | Rock or other hard substrata | Local depression,35,875.0,9.8e-05
+combined,161,Atlantic lower bathyal | Rock or other hard substrata | Local crest,20,500.0,5.6e-05
+combined,162,Atlantic lower bathyal | Rock or other hard substrata | Flat,102,2550.0,0.000286
+combined,163,Atlantic lower bathyal | Sand | Broad depression,36,900.0,0.000101
+combined,164,Atlantic lower bathyal | Sand | Broad crest / high,203,5075.0,0.00057
+combined,165,Atlantic lower bathyal | Sand | Slope,98,2450.0,0.000275
+combined,166,Atlantic lower bathyal | Sand | Local depression,66,1650.0,0.000185
+combined,167,Atlantic lower bathyal | Sand | Local crest,59,1475.0,0.000166
+combined,168,Atlantic lower bathyal | Sand | Flat,398,9950.0,0.001117
+combined,169,Atlantic lower bathyal | Sandy mud | Broad depression,1191,29775.0,0.003344
+combined,170,Atlantic lower bathyal | Sandy mud | Broad crest / high,252,6300.0,0.000707
+combined,171,Atlantic lower bathyal | Sandy mud | Slope,396,9900.0,0.001112
+combined,172,Atlantic lower bathyal | Sandy mud | Local depression,318,7950.0,0.000893
+combined,173,Atlantic lower bathyal | Sandy mud | Local crest,94,2350.0,0.000264
+combined,174,Atlantic lower bathyal | Sandy mud | Flat,7161,179025.0,0.020103
+combined,175,Atlantic lower bathyal | Sandy mud or Muddy sand | Broad depression,11,275.0,3.1e-05
+combined,176,Atlantic lower bathyal | Sandy mud or Muddy sand | Broad crest / high,1,25.0,3e-06
+combined,177,Atlantic lower bathyal | Sandy mud or Muddy sand | Slope,2,50.0,6e-06
+combined,178,Atlantic lower bathyal | Sandy mud or Muddy sand | Local depression,12,300.0,3.4e-05
+combined,179,Atlantic lower bathyal | Sandy mud or Muddy sand | Flat,204,5100.0,0.000573
+combined,180,Atlantic mid abyssal | Coarse substrate | Broad depression,5,125.0,1.4e-05
+combined,181,Atlantic mid abyssal | Coarse substrate | Broad crest / high,5,125.0,1.4e-05
+combined,182,Atlantic mid abyssal | Coarse substrate | Local depression,1,25.0,3e-06
+combined,183,Atlantic mid abyssal | Coarse substrate | Local crest,6,150.0,1.7e-05
+combined,184,Atlantic mid abyssal | Coarse substrate | Flat,4,100.0,1.1e-05
+combined,185,Atlantic mid abyssal | Fine mud | Broad depression,2700,67500.0,0.00758
+combined,186,Atlantic mid abyssal | Fine mud | Broad crest / high,876,21900.0,0.002459
+combined,187,Atlantic mid abyssal | Fine mud | Slope,2056,51400.0,0.005772
+combined,188,Atlantic mid abyssal | Fine mud | Local depression,2086,52150.0,0.005856
+combined,189,Atlantic mid abyssal | Fine mud | Local crest,2216,55400.0,0.006221
+combined,190,Atlantic mid abyssal | Fine mud | Flat,17624,440600.0,0.049476
+combined,191,Atlantic mid abyssal | Mixed sediment | Broad depression,13,325.0,3.6e-05
+combined,192,Atlantic mid abyssal | Mixed sediment | Slope,1,25.0,3e-06
+combined,193,Atlantic mid abyssal | Mixed sediment | Local crest,1,25.0,3e-06
+combined,194,Atlantic mid abyssal | Mixed sediment | Flat,29,725.0,8.1e-05
+combined,195,Atlantic mid abyssal | Muddy sand | Broad depression,272,6800.0,0.000764
+combined,196,Atlantic mid abyssal | Muddy sand | Broad crest / high,49,1225.0,0.000138
+combined,197,Atlantic mid abyssal | Muddy sand | Slope,6,150.0,1.7e-05
+combined,198,Atlantic mid abyssal | Muddy sand | Local crest,21,525.0,5.9e-05
+combined,199,Atlantic mid abyssal | Muddy sand | Flat,6,150.0,1.7e-05
+combined,200,Atlantic mid abyssal | Rock or other hard substrata | Broad depression,28,700.0,7.9e-05
+combined,201,Atlantic mid abyssal | Rock or other hard substrata | Broad crest / high,46,1150.0,0.000129
+combined,202,Atlantic mid abyssal | Rock or other hard substrata | Slope,55,1375.0,0.000154
+combined,203,Atlantic mid abyssal | Rock or other hard substrata | Local depression,60,1500.0,0.000168
+combined,204,Atlantic mid abyssal | Rock or other hard substrata | Local crest,31,775.0,8.7e-05
+combined,205,Atlantic mid abyssal | Rock or other hard substrata | Flat,231,5775.0,0.000648
+combined,206,Atlantic mid abyssal | Sand | Broad depression,217,5425.0,0.000609
+combined,207,Atlantic mid abyssal | Sand | Broad crest / high,1,25.0,3e-06
+combined,208,Atlantic mid abyssal | Sand | Slope,2,50.0,6e-06
+combined,209,Atlantic mid abyssal | Sand | Local depression,4,100.0,1.1e-05
+combined,210,Atlantic mid abyssal | Sand | Local crest,7,175.0,2e-05
+combined,211,Atlantic mid abyssal | Sand | Flat,6,150.0,1.7e-05
+combined,212,Atlantic mid abyssal | Sandy mud | Broad depression,639,15975.0,0.001794
+combined,213,Atlantic mid abyssal | Sandy mud | Broad crest / high,42,1050.0,0.000118
+combined,214,Atlantic mid abyssal | Sandy mud | Slope,23,575.0,6.5e-05
+combined,215,Atlantic mid abyssal | Sandy mud | Local depression,31,775.0,8.7e-05
+combined,216,Atlantic mid abyssal | Sandy mud | Local crest,29,725.0,8.1e-05
+combined,217,Atlantic mid abyssal | Sandy mud | Flat,531,13275.0,0.001491
+combined,218,Atlantic mid abyssal | Sandy mud or Muddy sand | Broad depression,39,975.0,0.000109
+combined,219,Atlantic mid abyssal | Sandy mud or Muddy sand | Local crest,2,50.0,6e-06
+combined,220,Atlantic mid bathyal | Coarse substrate | Broad depression,66,1650.0,0.000185
+combined,221,Atlantic mid bathyal | Coarse substrate | Broad crest / high,72,1800.0,0.000202
+combined,222,Atlantic mid bathyal | Coarse substrate | Slope,63,1575.0,0.000177
+combined,223,Atlantic mid bathyal | Coarse substrate | Local depression,68,1700.0,0.000191
+combined,224,Atlantic mid bathyal | Coarse substrate | Local crest,22,550.0,6.2e-05
+combined,225,Atlantic mid bathyal | Coarse substrate | Flat,404,10100.0,0.001134
+combined,226,Atlantic mid bathyal | Fine mud | Broad depression,32,800.0,9e-05
+combined,227,Atlantic mid bathyal | Fine mud | Broad crest / high,165,4125.0,0.000463
+combined,228,Atlantic mid bathyal | Fine mud | Slope,54,1350.0,0.000152
+combined,229,Atlantic mid bathyal | Fine mud | Local depression,4,100.0,1.1e-05
+combined,230,Atlantic mid bathyal | Fine mud | Local crest,8,200.0,2.2e-05
+combined,231,Atlantic mid bathyal | Fine mud | Flat,82,2050.0,0.00023
+combined,232,Atlantic mid bathyal | Fine mud or Sandy mud or Muddy sand | Broad crest / high,371,9275.0,0.001042
+combined,233,Atlantic mid bathyal | Fine mud or Sandy mud or Muddy sand | Slope,1,25.0,3e-06
+combined,234,Atlantic mid bathyal | Fine mud or Sandy mud or Muddy sand | Local crest,5,125.0,1.4e-05
+combined,235,Atlantic mid bathyal | Fine mud or Sandy mud or Muddy sand | Flat,265,6625.0,0.000744
+combined,236,Atlantic mid bathyal | Mixed sediment | Broad depression,3,75.0,8e-06
+combined,237,Atlantic mid bathyal | Mixed sediment | Broad crest / high,271,6775.0,0.000761
+combined,238,Atlantic mid bathyal | Mixed sediment | Slope,98,2450.0,0.000275
+combined,239,Atlantic mid bathyal | Mixed sediment | Local depression,16,400.0,4.5e-05
+combined,240,Atlantic mid bathyal | Mixed sediment | Local crest,27,675.0,7.6e-05
+combined,241,Atlantic mid bathyal | Mixed sediment | Flat,511,12775.0,0.001435
+combined,242,Atlantic mid bathyal | Muddy sand | Broad crest / high,320,8000.0,0.000898
+combined,243,Atlantic mid bathyal | Muddy sand | Slope,111,2775.0,0.000312
+combined,244,Atlantic mid bathyal | Muddy sand | Local depression,10,250.0,2.8e-05
+combined,245,Atlantic mid bathyal | Muddy sand | Local crest,20,500.0,5.6e-05
+combined,246,Atlantic mid bathyal | Muddy sand | Flat,749,18725.0,0.002103
+combined,247,Atlantic mid bathyal | Rock or other hard substrata | Broad depression,1,25.0,3e-06
+combined,248,Atlantic mid bathyal | Rock or other hard substrata | Broad crest / high,110,2750.0,0.000309
+combined,249,Atlantic mid bathyal | Rock or other hard substrata | Slope,7,175.0,2e-05
+combined,250,Atlantic mid bathyal | Rock or other hard substrata | Local crest,4,100.0,1.1e-05
+combined,251,Atlantic mid bathyal | Rock or other hard substrata | Flat,54,1350.0,0.000152
+combined,252,Atlantic mid bathyal | Sand | Broad crest / high,9,225.0,2.5e-05
+combined,253,Atlantic mid bathyal | Sand | Slope,24,600.0,6.7e-05
+combined,254,Atlantic mid bathyal | Sand | Local depression,14,350.0,3.9e-05
+combined,255,Atlantic mid bathyal | Sand | Flat,432,10800.0,0.001213
+combined,256,Atlantic mid bathyal | Sandy mud | Broad depression,61,1525.0,0.000171
+combined,257,Atlantic mid bathyal | Sandy mud | Broad crest / high,437,10925.0,0.001227
+combined,258,Atlantic mid bathyal | Sandy mud | Slope,250,6250.0,0.000702
+combined,259,Atlantic mid bathyal | Sandy mud | Local depression,110,2750.0,0.000309
+combined,260,Atlantic mid bathyal | Sandy mud | Local crest,69,1725.0,0.000194
+combined,261,Atlantic mid bathyal | Sandy mud | Flat,1618,40450.0,0.004542
+combined,262,Atlantic mid bathyal | Sandy mud or Muddy sand | Broad crest / high,8,200.0,2.2e-05
+combined,263,Atlantic mid bathyal | Sandy mud or Muddy sand | Slope,43,1075.0,0.000121
+combined,264,Atlantic mid bathyal | Sandy mud or Muddy sand | Local depression,13,325.0,3.6e-05
+combined,265,Atlantic mid bathyal | Sandy mud or Muddy sand | Local crest,7,175.0,2e-05
+combined,266,Atlantic mid bathyal | Sandy mud or Muddy sand | Flat,1417,35425.0,0.003978
+combined,267,Atlantic mid bathyal | [Lophelia pertusa] reefs | Local depression,2,50.0,6e-06
+combined,268,Atlantic mid bathyal | [Lophelia pertusa] reefs | Flat,4,100.0,1.1e-05
+combined,269,Atlantic upper abyssal | Coarse substrate | Broad crest / high,8,200.0,2.2e-05
+combined,270,Atlantic upper abyssal | Coarse substrate | Local depression,7,175.0,2e-05
+combined,271,Atlantic upper abyssal | Fine mud | Broad depression,1012,25300.0,0.002841
+combined,272,Atlantic upper abyssal | Fine mud | Broad crest / high,1183,29575.0,0.003321
+combined,273,Atlantic upper abyssal | Fine mud | Slope,1742,43550.0,0.00489
+combined,274,Atlantic upper abyssal | Fine mud | Local depression,2098,52450.0,0.00589
+combined,275,Atlantic upper abyssal | Fine mud | Local crest,1750,43750.0,0.004913
+combined,276,Atlantic upper abyssal | Fine mud | Flat,8952,223800.0,0.025131
+combined,277,Atlantic upper abyssal | Fine mud or Sandy mud or Muddy sand | Broad depression,128,3200.0,0.000359
+combined,278,Atlantic upper abyssal | Fine mud or Sandy mud or Muddy sand | Slope,14,350.0,3.9e-05
+combined,279,Atlantic upper abyssal | Fine mud or Sandy mud or Muddy sand | Local depression,21,525.0,5.9e-05
+combined,280,Atlantic upper abyssal | Fine mud or Sandy mud or Muddy sand | Local crest,1,25.0,3e-06
+combined,281,Atlantic upper abyssal | Fine mud or Sandy mud or Muddy sand | Flat,345,8625.0,0.000969
+combined,282,Atlantic upper abyssal | Mixed sediment | Broad depression,72,1800.0,0.000202
+combined,283,Atlantic upper abyssal | Mixed sediment | Broad crest / high,5,125.0,1.4e-05
+combined,284,Atlantic upper abyssal | Mixed sediment | Slope,78,1950.0,0.000219
+combined,285,Atlantic upper abyssal | Mixed sediment | Local depression,12,300.0,3.4e-05
+combined,286,Atlantic upper abyssal | Mixed sediment | Local crest,24,600.0,6.7e-05
+combined,287,Atlantic upper abyssal | Mixed sediment | Flat,70,1750.0,0.000197
+combined,288,Atlantic upper abyssal | Muddy sand | Broad depression,350,8750.0,0.000983
+combined,289,Atlantic upper abyssal | Muddy sand | Slope,3,75.0,8e-06
+combined,290,Atlantic upper abyssal | Muddy sand | Local depression,1,25.0,3e-06
+combined,291,Atlantic upper abyssal | Muddy sand | Local crest,3,75.0,8e-06
+combined,292,Atlantic upper abyssal | Muddy sand | Flat,523,13075.0,0.001468
+combined,293,Atlantic upper abyssal | Rock or other hard substrata | Broad depression,16,400.0,4.5e-05
+combined,294,Atlantic upper abyssal | Rock or other hard substrata | Broad crest / high,182,4550.0,0.000511
+combined,295,Atlantic upper abyssal | Rock or other hard substrata | Slope,95,2375.0,0.000267
+combined,296,Atlantic upper abyssal | Rock or other hard substrata | Local depression,88,2200.0,0.000247
+combined,297,Atlantic upper abyssal | Rock or other hard substrata | Local crest,38,950.0,0.000107
+combined,298,Atlantic upper abyssal | Rock or other hard substrata | Flat,27,675.0,7.6e-05
+combined,299,Atlantic upper abyssal | Sand | Broad depression,353,8825.0,0.000991
+combined,300,Atlantic upper abyssal | Sand | Broad crest / high,1,25.0,3e-06
+combined,301,Atlantic upper abyssal | Sand | Slope,33,825.0,9.3e-05
+combined,302,Atlantic upper abyssal | Sand | Local depression,31,775.0,8.7e-05
+combined,303,Atlantic upper abyssal | Sand | Local crest,31,775.0,8.7e-05
+combined,304,Atlantic upper abyssal | Sand | Flat,519,12975.0,0.001457
+combined,305,Atlantic upper abyssal | Sandy mud | Broad depression,1694,42350.0,0.004756
+combined,306,Atlantic upper abyssal | Sandy mud | Broad crest / high,76,1900.0,0.000213
+combined,307,Atlantic upper abyssal | Sandy mud | Slope,60,1500.0,0.000168
+combined,308,Atlantic upper abyssal | Sandy mud | Local depression,90,2250.0,0.000253
+combined,309,Atlantic upper abyssal | Sandy mud | Local crest,29,725.0,8.1e-05
+combined,310,Atlantic upper abyssal | Sandy mud | Flat,4971,124275.0,0.013955
+combined,311,Atlantic upper abyssal | Sandy mud or Muddy sand | Broad depression,14,350.0,3.9e-05
+combined,312,Atlantic upper abyssal | Sandy mud or Muddy sand | Slope,4,100.0,1.1e-05
+combined,313,Atlantic upper abyssal | Sandy mud or Muddy sand | Local crest,2,50.0,6e-06
+combined,314,Atlantic upper abyssal | Sandy mud or Muddy sand | Flat,742,18550.0,0.002083
+combined,315,Atlantic upper bathyal | Coarse substrate | Broad crest / high,151,3775.0,0.000424
+combined,316,Atlantic upper bathyal | Coarse substrate | Slope,54,1350.0,0.000152
+combined,317,Atlantic upper bathyal | Coarse substrate | Local depression,2,50.0,6e-06
+combined,318,Atlantic upper bathyal | Coarse substrate | Local crest,78,1950.0,0.000219
+combined,319,Atlantic upper bathyal | Coarse substrate | Flat,483,12075.0,0.001356
+combined,320,Atlantic upper bathyal | Fine mud | Broad depression,2,50.0,6e-06
+combined,321,Atlantic upper bathyal | Fine mud | Broad crest / high,108,2700.0,0.000303
+combined,322,Atlantic upper bathyal | Fine mud | Slope,7,175.0,2e-05
+combined,323,Atlantic upper bathyal | Fine mud | Local depression,3,75.0,8e-06
+combined,324,Atlantic upper bathyal | Fine mud | Flat,1562,39050.0,0.004385
+combined,325,Atlantic upper bathyal | Fine mud or Sandy mud or Muddy sand | Broad crest / high,183,4575.0,0.000514
+combined,326,Atlantic upper bathyal | Fine mud or Sandy mud or Muddy sand | Local crest,1,25.0,3e-06
+combined,327,Atlantic upper bathyal | Fine mud or Sandy mud or Muddy sand | Flat,53,1325.0,0.000149
+combined,328,Atlantic upper bathyal | Mixed sediment | Broad crest / high,285,7125.0,0.0008
+combined,329,Atlantic upper bathyal | Mixed sediment | Slope,6,150.0,1.7e-05
+combined,330,Atlantic upper bathyal | Mixed sediment | Local crest,3,75.0,8e-06
+combined,331,Atlantic upper bathyal | Mixed sediment | Flat,6,150.0,1.7e-05
+combined,332,Atlantic upper bathyal | Muddy sand | Broad crest / high,815,20375.0,0.002288
+combined,333,Atlantic upper bathyal | Muddy sand | Slope,14,350.0,3.9e-05
+combined,334,Atlantic upper bathyal | Muddy sand | Local depression,1,25.0,3e-06
+combined,335,Atlantic upper bathyal | Muddy sand | Flat,489,12225.0,0.001373
+combined,336,Atlantic upper bathyal | Rock or other hard substrata | Broad crest / high,150,3750.0,0.000421
+combined,337,Atlantic upper bathyal | Rock or other hard substrata | Slope,1,25.0,3e-06
+combined,338,Atlantic upper bathyal | Rock or other hard substrata | Local depression,3,75.0,8e-06
+combined,339,Atlantic upper bathyal | Rock or other hard substrata | Flat,214,5350.0,0.000601
+combined,340,Atlantic upper bathyal | Sand | Broad crest / high,503,12575.0,0.001412
+combined,341,Atlantic upper bathyal | Sand | Slope,24,600.0,6.7e-05
+combined,342,Atlantic upper bathyal | Sand | Local depression,3,75.0,8e-06
+combined,343,Atlantic upper bathyal | Sand | Local crest,13,325.0,3.6e-05
+combined,344,Atlantic upper bathyal | Sand | Flat,601,15025.0,0.001687
+combined,345,Atlantic upper bathyal | Sandy mud | Broad crest / high,1166,29150.0,0.003273
+combined,346,Atlantic upper bathyal | Sandy mud | Slope,43,1075.0,0.000121
+combined,347,Atlantic upper bathyal | Sandy mud | Local depression,2,50.0,6e-06
+combined,348,Atlantic upper bathyal | Sandy mud | Local crest,21,525.0,5.9e-05
+combined,349,Atlantic upper bathyal | Sandy mud | Flat,1532,38300.0,0.004301
+combined,350,Atlantic upper bathyal | Sandy mud or Muddy sand | Broad crest / high,10,250.0,2.8e-05
+combined,351,Atlantic upper bathyal | Sandy mud or Muddy sand | Flat,137,3425.0,0.000385
+combined,352,Atlantic upper bathyal | [Lophelia pertusa] reefs | Broad crest / high,1,25.0,3e-06
+combined,353,Atlantic upper bathyal | [Lophelia pertusa] reefs | Slope,1,25.0,3e-06
+combined,354,Atlantic upper bathyal | [Lophelia pertusa] reefs | Local crest,2,50.0,6e-06
+combined,355,Atlantic upper bathyal | [Lophelia pertusa] reefs | Flat,1,25.0,3e-06
+combined,356,Atlantic upper bathyal in North Arctic | Coarse substrate | Broad crest / high,117,2925.0,0.000328
+combined,357,Atlantic upper bathyal in North Arctic | Coarse substrate | Local depression,1,25.0,3e-06
+combined,358,Atlantic upper bathyal in North Arctic | Coarse substrate | Local crest,1,25.0,3e-06
+combined,359,Atlantic upper bathyal in North Arctic | Coarse substrate | Flat,541,13525.0,0.001519
+combined,360,Atlantic upper bathyal in North Arctic | Fine mud | Broad crest / high,20,500.0,5.6e-05
+combined,361,Atlantic upper bathyal in North Arctic | Fine mud | Flat,2812,70300.0,0.007894
+combined,362,Atlantic upper bathyal in North Arctic | Mixed sediment | Broad crest / high,48,1200.0,0.000135
+combined,363,Atlantic upper bathyal in North Arctic | Mixed sediment | Slope,2,50.0,6e-06
+combined,364,Atlantic upper bathyal in North Arctic | Mixed sediment | Flat,324,8100.0,0.00091
+combined,365,Atlantic upper bathyal in North Arctic | Muddy sand | Broad crest / high,35,875.0,9.8e-05
+combined,366,Atlantic upper bathyal in North Arctic | Muddy sand | Flat,817,20425.0,0.002294
+combined,367,Atlantic upper bathyal in North Arctic | Rock or other hard substrata | Broad crest / high,31,775.0,8.7e-05
+combined,368,Atlantic upper bathyal in North Arctic | Rock or other hard substrata | Slope,3,75.0,8e-06
+combined,369,Atlantic upper bathyal in North Arctic | Rock or other hard substrata | Local crest,1,25.0,3e-06
+combined,370,Atlantic upper bathyal in North Arctic | Rock or other hard substrata | Flat,265,6625.0,0.000744
+combined,371,Atlantic upper bathyal in North Arctic | Sand | Broad crest / high,74,1850.0,0.000208
+combined,372,Atlantic upper bathyal in North Arctic | Sand | Local depression,2,50.0,6e-06
+combined,373,Atlantic upper bathyal in North Arctic | Sand | Flat,149,3725.0,0.000418
+combined,374,Atlantic upper bathyal in North Arctic | Sandy mud | Broad crest / high,39,975.0,0.000109
+combined,375,Atlantic upper bathyal in North Arctic | Sandy mud | Flat,8498,212450.0,0.023857
+combined,376,Atlantic upper bathyal in South Arctic | Coarse substrate | Broad crest / high,191,4775.0,0.000536
+combined,377,Atlantic upper bathyal in South Arctic | Coarse substrate | Slope,2,50.0,6e-06
+combined,378,Atlantic upper bathyal in South Arctic | Coarse substrate | Local crest,1,25.0,3e-06
+combined,379,Atlantic upper bathyal in South Arctic | Coarse substrate | Flat,796,19900.0,0.002235
+combined,380,Atlantic upper bathyal in South Arctic | Fine mud | Flat,264,6600.0,0.000741
+combined,381,Atlantic upper bathyal in South Arctic | Mixed sediment | Broad crest / high,144,3600.0,0.000404
+combined,382,Atlantic upper bathyal in South Arctic | Mixed sediment | Slope,13,325.0,3.6e-05
+combined,383,Atlantic upper bathyal in South Arctic | Mixed sediment | Local crest,32,800.0,9e-05
+combined,384,Atlantic upper bathyal in South Arctic | Mixed sediment | Flat,488,12200.0,0.00137
+combined,385,Atlantic upper bathyal in South Arctic | Muddy sand | Broad crest / high,35,875.0,9.8e-05
+combined,386,Atlantic upper bathyal in South Arctic | Muddy sand | Slope,1,25.0,3e-06
+combined,387,Atlantic upper bathyal in South Arctic | Muddy sand | Flat,592,14800.0,0.001662
+combined,388,Atlantic upper bathyal in South Arctic | Rock or other hard substrata | Broad crest / high,25,625.0,7e-05
+combined,389,Atlantic upper bathyal in South Arctic | Rock or other hard substrata | Slope,2,50.0,6e-06
+combined,390,Atlantic upper bathyal in South Arctic | Rock or other hard substrata | Local depression,6,150.0,1.7e-05
+combined,391,Atlantic upper bathyal in South Arctic | Rock or other hard substrata | Local crest,1,25.0,3e-06
+combined,392,Atlantic upper bathyal in South Arctic | Rock or other hard substrata | Flat,265,6625.0,0.000744
+combined,393,Atlantic upper bathyal in South Arctic | Sand | Broad crest / high,44,1100.0,0.000124
+combined,394,Atlantic upper bathyal in South Arctic | Sand | Local depression,2,50.0,6e-06
+combined,395,Atlantic upper bathyal in South Arctic | Sand | Flat,372,9300.0,0.001044
+combined,396,Atlantic upper bathyal in South Arctic | Sandy mud | Broad crest / high,16,400.0,4.5e-05
+combined,397,Atlantic upper bathyal in South Arctic | Sandy mud | Flat,493,12325.0,0.001384
+combined,398,Atlanto-Arctic upper bathyal in North Arctic | Coarse substrate | Broad crest / high,111,2775.0,0.000312
+combined,399,Atlanto-Arctic upper bathyal in North Arctic | Coarse substrate | Slope,22,550.0,6.2e-05
+combined,400,Atlanto-Arctic upper bathyal in North Arctic | Coarse substrate | Local depression,1,25.0,3e-06
+combined,401,Atlanto-Arctic upper bathyal in North Arctic | Coarse substrate | Local crest,6,150.0,1.7e-05
+combined,402,Atlanto-Arctic upper bathyal in North Arctic | Coarse substrate | Flat,482,12050.0,0.001353
+combined,403,Atlanto-Arctic upper bathyal in North Arctic | Fine mud | Broad crest / high,26,650.0,7.3e-05
+combined,404,Atlanto-Arctic upper bathyal in North Arctic | Fine mud | Local depression,11,275.0,3.1e-05
+combined,405,Atlanto-Arctic upper bathyal in North Arctic | Fine mud | Local crest,3,75.0,8e-06
+combined,406,Atlanto-Arctic upper bathyal in North Arctic | Fine mud | Flat,2517,62925.0,0.007066
+combined,407,Atlanto-Arctic upper bathyal in North Arctic | Mixed sediment | Broad crest / high,16,400.0,4.5e-05
+combined,408,Atlanto-Arctic upper bathyal in North Arctic | Mixed sediment | Slope,4,100.0,1.1e-05
+combined,409,Atlanto-Arctic upper bathyal in North Arctic | Mixed sediment | Local crest,4,100.0,1.1e-05
+combined,410,Atlanto-Arctic upper bathyal in North Arctic | Mixed sediment | Flat,478,11950.0,0.001342
+combined,411,Atlanto-Arctic upper bathyal in North Arctic | Muddy sand | Broad crest / high,37,925.0,0.000104
+combined,412,Atlanto-Arctic upper bathyal in North Arctic | Muddy sand | Slope,10,250.0,2.8e-05
+combined,413,Atlanto-Arctic upper bathyal in North Arctic | Muddy sand | Local crest,6,150.0,1.7e-05
+combined,414,Atlanto-Arctic upper bathyal in North Arctic | Muddy sand | Flat,456,11400.0,0.00128
+combined,415,Atlanto-Arctic upper bathyal in North Arctic | Rock or other hard substrata | Broad crest / high,24,600.0,6.7e-05
+combined,416,Atlanto-Arctic upper bathyal in North Arctic | Rock or other hard substrata | Slope,6,150.0,1.7e-05
+combined,417,Atlanto-Arctic upper bathyal in North Arctic | Rock or other hard substrata | Local depression,1,25.0,3e-06
+combined,418,Atlanto-Arctic upper bathyal in North Arctic | Rock or other hard substrata | Local crest,13,325.0,3.6e-05
+combined,419,Atlanto-Arctic upper bathyal in North Arctic | Rock or other hard substrata | Flat,78,1950.0,0.000219
+combined,420,Atlanto-Arctic upper bathyal in North Arctic | Sand | Broad crest / high,9,225.0,2.5e-05
+combined,421,Atlanto-Arctic upper bathyal in North Arctic | Sand | Slope,1,25.0,3e-06
+combined,422,Atlanto-Arctic upper bathyal in North Arctic | Sand | Flat,49,1225.0,0.000138
+combined,423,Atlanto-Arctic upper bathyal in North Arctic | Sandy mud | Broad crest / high,121,3025.0,0.00034
+combined,424,Atlanto-Arctic upper bathyal in North Arctic | Sandy mud | Slope,8,200.0,2.2e-05
+combined,425,Atlanto-Arctic upper bathyal in North Arctic | Sandy mud | Local depression,7,175.0,2e-05
+combined,426,Atlanto-Arctic upper bathyal in North Arctic | Sandy mud | Flat,6438,160950.0,0.018074
+combined,427,Atlanto-Arctic upper bathyal in South Arctic | Coarse substrate | Broad crest / high,49,1225.0,0.000138
+combined,428,Atlanto-Arctic upper bathyal in South Arctic | Coarse substrate | Slope,4,100.0,1.1e-05
+combined,429,Atlanto-Arctic upper bathyal in South Arctic | Coarse substrate | Local crest,2,50.0,6e-06
+combined,430,Atlanto-Arctic upper bathyal in South Arctic | Coarse substrate | Flat,609,15225.0,0.00171
+combined,431,Atlanto-Arctic upper bathyal in South Arctic | Fine mud | Slope,1,25.0,3e-06
+combined,432,Atlanto-Arctic upper bathyal in South Arctic | Fine mud | Flat,105,2625.0,0.000295
+combined,433,Atlanto-Arctic upper bathyal in South Arctic | Mixed sediment | Broad crest / high,31,775.0,8.7e-05
+combined,434,Atlanto-Arctic upper bathyal in South Arctic | Mixed sediment | Slope,42,1050.0,0.000118
+combined,435,Atlanto-Arctic upper bathyal in South Arctic | Mixed sediment | Local crest,9,225.0,2.5e-05
+combined,436,Atlanto-Arctic upper bathyal in South Arctic | Mixed sediment | Flat,286,7150.0,0.000803
+combined,437,Atlanto-Arctic upper bathyal in South Arctic | Muddy sand | Broad crest / high,19,475.0,5.3e-05
+combined,438,Atlanto-Arctic upper bathyal in South Arctic | Muddy sand | Slope,5,125.0,1.4e-05
+combined,439,Atlanto-Arctic upper bathyal in South Arctic | Muddy sand | Local crest,2,50.0,6e-06
+combined,440,Atlanto-Arctic upper bathyal in South Arctic | Muddy sand | Flat,262,6550.0,0.000736
+combined,441,Atlanto-Arctic upper bathyal in South Arctic | Rock or other hard substrata | Broad crest / high,5,125.0,1.4e-05
+combined,442,Atlanto-Arctic upper bathyal in South Arctic | Rock or other hard substrata | Slope,4,100.0,1.1e-05
+combined,443,Atlanto-Arctic upper bathyal in South Arctic | Rock or other hard substrata | Local depression,3,75.0,8e-06
+combined,444,Atlanto-Arctic upper bathyal in South Arctic | Rock or other hard substrata | Local crest,2,50.0,6e-06
+combined,445,Atlanto-Arctic upper bathyal in South Arctic | Rock or other hard substrata | Flat,56,1400.0,0.000157
+combined,446,Atlanto-Arctic upper bathyal in South Arctic | Sand | Local depression,2,50.0,6e-06
+combined,447,Atlanto-Arctic upper bathyal in South Arctic | Sand | Flat,80,2000.0,0.000225
+combined,448,Atlanto-Arctic upper bathyal in South Arctic | Sandy mud | Broad crest / high,79,1975.0,0.000222
+combined,449,Atlanto-Arctic upper bathyal in South Arctic | Sandy mud | Slope,2,50.0,6e-06
+combined,450,Atlanto-Arctic upper bathyal in South Arctic | Sandy mud | Local depression,4,100.0,1.1e-05
+combined,451,Atlanto-Arctic upper bathyal in South Arctic | Sandy mud | Local crest,4,100.0,1.1e-05
+combined,452,Atlanto-Arctic upper bathyal in South Arctic | Sandy mud | Flat,671,16775.0,0.001884
+combined,453,Atlanto-Arctic upper bathyal in South Arctic | Sandy mud or Muddy sand | Flat,8,200.0,2.2e-05
+combined,454,Atlanto-Mediterranean mid bathyal | Coarse substrate | Broad crest / high,19,475.0,5.3e-05
+combined,455,Atlanto-Mediterranean mid bathyal | Coarse substrate | Flat,4,100.0,1.1e-05
+combined,456,Atlanto-Mediterranean mid bathyal | Fine mud | Broad crest / high,778,19450.0,0.002184
+combined,457,Atlanto-Mediterranean mid bathyal | Fine mud | Slope,50,1250.0,0.00014
+combined,458,Atlanto-Mediterranean mid bathyal | Fine mud | Local depression,29,725.0,8.1e-05
+combined,459,Atlanto-Mediterranean mid bathyal | Fine mud | Local crest,60,1500.0,0.000168
+combined,460,Atlanto-Mediterranean mid bathyal | Fine mud | Flat,221,5525.0,0.00062
+combined,461,Atlanto-Mediterranean mid bathyal | Mixed sediment | Broad crest / high,287,7175.0,0.000806
+combined,462,Atlanto-Mediterranean mid bathyal | Mixed sediment | Slope,24,600.0,6.7e-05
+combined,463,Atlanto-Mediterranean mid bathyal | Mixed sediment | Local depression,14,350.0,3.9e-05
+combined,464,Atlanto-Mediterranean mid bathyal | Mixed sediment | Local crest,31,775.0,8.7e-05
+combined,465,Atlanto-Mediterranean mid bathyal | Mixed sediment | Flat,11,275.0,3.1e-05
+combined,466,Atlanto-Mediterranean mid bathyal | Muddy sand | Broad crest / high,49,1225.0,0.000138
+combined,467,Atlanto-Mediterranean mid bathyal | Muddy sand | Slope,6,150.0,1.7e-05
+combined,468,Atlanto-Mediterranean mid bathyal | Muddy sand | Local depression,2,50.0,6e-06
+combined,469,Atlanto-Mediterranean mid bathyal | Muddy sand | Flat,9,225.0,2.5e-05
+combined,470,Atlanto-Mediterranean mid bathyal | Rock or other hard substrata | Broad crest / high,233,5825.0,0.000654
+combined,471,Atlanto-Mediterranean mid bathyal | Rock or other hard substrata | Slope,6,150.0,1.7e-05
+combined,472,Atlanto-Mediterranean mid bathyal | Rock or other hard substrata | Local depression,5,125.0,1.4e-05
+combined,473,Atlanto-Mediterranean mid bathyal | Rock or other hard substrata | Local crest,4,100.0,1.1e-05
+combined,474,Atlanto-Mediterranean mid bathyal | Rock or other hard substrata | Flat,7,175.0,2e-05
+combined,475,Atlanto-Mediterranean mid bathyal | Sand | Broad crest / high,406,10150.0,0.00114
+combined,476,Atlanto-Mediterranean mid bathyal | Sand | Slope,20,500.0,5.6e-05
+combined,477,Atlanto-Mediterranean mid bathyal | Sand | Local depression,7,175.0,2e-05
+combined,478,Atlanto-Mediterranean mid bathyal | Sand | Local crest,10,250.0,2.8e-05
+combined,479,Atlanto-Mediterranean mid bathyal | Sand | Flat,81,2025.0,0.000227
+combined,480,Atlanto-Mediterranean mid bathyal | Sandy mud | Broad crest / high,36,900.0,0.000101
+combined,481,Atlanto-Mediterranean mid bathyal | Sandy mud | Slope,12,300.0,3.4e-05
+combined,482,Atlanto-Mediterranean mid bathyal | Sandy mud | Local depression,10,250.0,2.8e-05
+combined,483,Atlanto-Mediterranean mid bathyal | Sandy mud | Local crest,4,100.0,1.1e-05
+combined,484,Atlanto-Mediterranean mid bathyal | Sandy mud | Flat,25,625.0,7e-05
+combined,485,Atlanto-Mediterranean mid bathyal | [Lophelia pertusa] reefs | Broad crest / high,9,225.0,2.5e-05
+combined,486,Bathyal | Coarse substrate | Broad crest / high,1,25.0,3e-06
+combined,487,Bathyal | Coarse substrate | Slope,1,25.0,3e-06
+combined,488,Bathyal | Fine mud | Broad depression,736,18400.0,0.002066
+combined,489,Bathyal | Fine mud | Broad crest / high,1155,28875.0,0.003242
+combined,490,Bathyal | Fine mud | Slope,484,12100.0,0.001359
+combined,491,Bathyal | Fine mud | Local depression,638,15950.0,0.001791
+combined,492,Bathyal | Fine mud | Local crest,28,700.0,7.9e-05
+combined,493,Bathyal | Fine mud | Flat,4047,101175.0,0.011361
+combined,494,Bathyal | Fine mud or Sandy mud or Muddy sand | Broad crest / high,15,375.0,4.2e-05
+combined,495,Bathyal | Fine mud or Sandy mud or Muddy sand | Slope,6,150.0,1.7e-05
+combined,496,Bathyal | Fine mud or Sandy mud or Muddy sand | Local depression,15,375.0,4.2e-05
+combined,497,Bathyal | Fine mud or Sandy mud or Muddy sand | Flat,1,25.0,3e-06
+combined,498,Bathyal | Mixed sediment | Broad depression,50,1250.0,0.00014
+combined,499,Bathyal | Mixed sediment | Broad crest / high,2,50.0,6e-06
+combined,500,Bathyal | Mixed sediment | Slope,4,100.0,1.1e-05
+combined,501,Bathyal | Mixed sediment | Local depression,1,25.0,3e-06
+combined,502,Bathyal | Mixed sediment | Flat,6,150.0,1.7e-05
+combined,503,Bathyal | Muddy sand | Broad depression,1,25.0,3e-06
+combined,504,Bathyal | Muddy sand | Broad crest / high,1,25.0,3e-06
+combined,505,Bathyal | Muddy sand | Flat,5,125.0,1.4e-05
+combined,506,Bathyal | Sand | Broad crest / high,23,575.0,6.5e-05
+combined,507,Bathyal | Sandy mud | Broad depression,34,850.0,9.5e-05
+combined,508,Bathyal | Sandy mud | Broad crest / high,187,4675.0,0.000525
+combined,509,Bathyal | Sandy mud | Slope,47,1175.0,0.000132
+combined,510,Bathyal | Sandy mud | Local depression,142,3550.0,0.000399
+combined,511,Bathyal | Sandy mud | Local crest,2,50.0,6e-06
+combined,512,Bathyal | Sandy mud | Flat,863,21575.0,0.002423
+combined,513,Deep circalittoral | Coarse & mixed sediment | Broad crest / high,93,2325.0,0.000261
+combined,514,Deep circalittoral | Coarse & mixed sediment | Local crest,10,250.0,2.8e-05
+combined,515,Deep circalittoral | Coarse & mixed sediment | Flat,37,925.0,0.000104
+combined,516,Deep circalittoral | Coarse substrate | Broad crest / high,1408,35200.0,0.003953
+combined,517,Deep circalittoral | Coarse substrate | Slope,4,100.0,1.1e-05
+combined,518,Deep circalittoral | Coarse substrate | Local crest,29,725.0,8.1e-05
+combined,519,Deep circalittoral | Coarse substrate | Flat,9641,241025.0,0.027065
+combined,520,Deep circalittoral | Fine mud | Broad crest / high,1273,31825.0,0.003574
+combined,521,Deep circalittoral | Fine mud | Slope,17,425.0,4.8e-05
+combined,522,Deep circalittoral | Fine mud | Local depression,1,25.0,3e-06
+combined,523,Deep circalittoral | Fine mud | Local crest,78,1950.0,0.000219
+combined,524,Deep circalittoral | Fine mud | Flat,3205,80125.0,0.008998
+combined,525,Deep circalittoral | Fine mud or Sandy mud or Muddy sand | Broad crest / high,350,8750.0,0.000983
+combined,526,Deep circalittoral | Fine mud or Sandy mud or Muddy sand | Slope,1,25.0,3e-06
+combined,527,Deep circalittoral | Fine mud or Sandy mud or Muddy sand | Local depression,2,50.0,6e-06
+combined,528,Deep circalittoral | Fine mud or Sandy mud or Muddy sand | Local crest,19,475.0,5.3e-05
+combined,529,Deep circalittoral | Fine mud or Sandy mud or Muddy sand | Flat,2550,63750.0,0.007159
+combined,530,Deep circalittoral | Mixed sediment | Broad crest / high,411,10275.0,0.001154
+combined,531,Deep circalittoral | Mixed sediment | Slope,1,25.0,3e-06
+combined,532,Deep circalittoral | Mixed sediment | Local depression,1,25.0,3e-06
+combined,533,Deep circalittoral | Mixed sediment | Local crest,15,375.0,4.2e-05
+combined,534,Deep circalittoral | Mixed sediment | Flat,3230,80750.0,0.009068
+combined,535,Deep circalittoral | Muddy sand | Broad crest / high,1521,38025.0,0.00427
+combined,536,Deep circalittoral | Muddy sand | Slope,8,200.0,2.2e-05
+combined,537,Deep circalittoral | Muddy sand | Local crest,34,850.0,9.5e-05
+combined,538,Deep circalittoral | Muddy sand | Flat,4582,114550.0,0.012863
+combined,539,Deep circalittoral | Mussel beds | Flat,1,25.0,3e-06
+combined,540,Deep circalittoral | Rock or other hard substrata | Broad crest / high,517,12925.0,0.001451
+combined,541,Deep circalittoral | Rock or other hard substrata | Slope,18,450.0,5.1e-05
+combined,542,Deep circalittoral | Rock or other hard substrata | Local depression,4,100.0,1.1e-05
+combined,543,Deep circalittoral | Rock or other hard substrata | Local crest,26,650.0,7.3e-05
+combined,544,Deep circalittoral | Rock or other hard substrata | Flat,1811,45275.0,0.005084
+combined,545,Deep circalittoral | Sand | Broad crest / high,2935,73375.0,0.00824
+combined,546,Deep circalittoral | Sand | Slope,13,325.0,3.6e-05
+combined,547,Deep circalittoral | Sand | Local depression,1,25.0,3e-06
+combined,548,Deep circalittoral | Sand | Local crest,37,925.0,0.000104
+combined,549,Deep circalittoral | Sand | Flat,18548,463700.0,0.05207
+combined,550,Deep circalittoral | Sandy mud | Broad crest / high,1493,37325.0,0.004191
+combined,551,Deep circalittoral | Sandy mud | Slope,18,450.0,5.1e-05
+combined,552,Deep circalittoral | Sandy mud | Local crest,72,1800.0,0.000202
+combined,553,Deep circalittoral | Sandy mud | Flat,8654,216350.0,0.024295
+combined,554,Deep circalittoral | Sandy mud or Muddy sand | Broad crest / high,20,500.0,5.6e-05
+combined,555,Deep circalittoral | Worm reefs | Flat,6,150.0,1.7e-05
+combined,556,Deep circalittoral | [Modiolus modiolus] beds | Flat,4,100.0,1.1e-05
+combined,557,Deep circalittoral | [Sabellaria spinulosa] reefs | Flat,8,200.0,2.2e-05
+combined,558,Infralittoral | Coarse & mixed sediment | Broad crest / high,39,975.0,0.000109
+combined,559,Infralittoral | Coarse & mixed sediment | Local crest,2,50.0,6e-06
+combined,560,Infralittoral | Coarse & mixed sediment | Flat,34,850.0,9.5e-05
+combined,561,Infralittoral | Coarse substrate | Broad crest / high,21,525.0,5.9e-05
+combined,562,Infralittoral | Coarse substrate | Flat,700,17500.0,0.001965
+combined,563,Infralittoral | Dead mattes of [Posidonia oceanica] | Broad crest / high,23,575.0,6.5e-05
+combined,564,Infralittoral | Facies with [Ficopomatus enigmaticus] of the euryhaline and/or eurythermal lagoon biocenosis | Flat,1,25.0,3e-06
+combined,565,Infralittoral | Fine mud | Broad crest / high,71,1775.0,0.000199
+combined,566,Infralittoral | Fine mud | Local crest,8,200.0,2.2e-05
+combined,567,Infralittoral | Fine mud | Flat,185,4625.0,0.000519
+combined,568,Infralittoral | Fine mud or Sandy mud or Muddy sand | Broad crest / high,25,625.0,7e-05
+combined,569,Infralittoral | Fine mud or Sandy mud or Muddy sand | Local crest,1,25.0,3e-06
+combined,570,Infralittoral | Fine mud or Sandy mud or Muddy sand | Flat,134,3350.0,0.000376
+combined,571,Infralittoral | Mixed sediment | Broad crest / high,15,375.0,4.2e-05
+combined,572,Infralittoral | Mixed sediment | Flat,908,22700.0,0.002549
+combined,573,Infralittoral | Muddy sand | Broad crest / high,199,4975.0,0.000559
+combined,574,Infralittoral | Muddy sand | Slope,3,75.0,8e-06
+combined,575,Infralittoral | Muddy sand | Local crest,9,225.0,2.5e-05
+combined,576,Infralittoral | Muddy sand | Flat,626,15650.0,0.001757
+combined,577,Infralittoral | Rock or other hard substrata | Broad crest / high,68,1700.0,0.000191
+combined,578,Infralittoral | Rock or other hard substrata | Slope,1,25.0,3e-06
+combined,579,Infralittoral | Rock or other hard substrata | Local crest,4,100.0,1.1e-05
+combined,580,Infralittoral | Rock or other hard substrata | Flat,366,9150.0,0.001027
+combined,581,Infralittoral | Sand | Broad crest / high,666,16650.0,0.00187
+combined,582,Infralittoral | Sand | Local crest,8,200.0,2.2e-05
+combined,583,Infralittoral | Sand | Flat,2309,57725.0,0.006482
+combined,584,Infralittoral | Sandy mud | Broad crest / high,122,3050.0,0.000342
+combined,585,Infralittoral | Sandy mud | Slope,5,125.0,1.4e-05
+combined,586,Infralittoral | Sandy mud | Local crest,14,350.0,3.9e-05
+combined,587,Infralittoral | Sandy mud | Flat,277,6925.0,0.000778
+combined,588,Infralittoral | Worm reefs | Flat,1,25.0,3e-06
+combined,589,Infralittoral | [Posidonia oceanica] meadows | Broad crest / high,172,4300.0,0.000483
+combined,590,Infralittoral | [Posidonia oceanica] meadows | Slope,1,25.0,3e-06
+combined,591,Infralittoral | [Posidonia oceanica] meadows | Local crest,5,125.0,1.4e-05
+combined,592,Infralittoral | [Posidonia oceanica] meadows | Flat,214,5350.0,0.000601
+combined,593,Lower bathyal | Coarse & mixed sediment | Broad depression,17,425.0,4.8e-05
+combined,594,Lower bathyal | Coarse & mixed sediment | Broad crest / high,3,75.0,8e-06
+combined,595,Lower bathyal | Coarse & mixed sediment | Slope,6,150.0,1.7e-05
+combined,596,Lower bathyal | Coarse & mixed sediment | Local depression,11,275.0,3.1e-05
+combined,597,Lower bathyal | Coarse & mixed sediment | Local crest,7,175.0,2e-05
+combined,598,Lower bathyal | Coarse & mixed sediment | Flat,5,125.0,1.4e-05
+combined,599,Lower bathyal | Fine mud | Broad depression,9825,245625.0,0.027582
+combined,600,Lower bathyal | Fine mud | Broad crest / high,3435,85875.0,0.009643
+combined,601,Lower bathyal | Fine mud | Slope,3201,80025.0,0.008986
+combined,602,Lower bathyal | Fine mud | Local depression,3189,79725.0,0.008953
+combined,603,Lower bathyal | Fine mud | Local crest,1378,34450.0,0.003869
+combined,604,Lower bathyal | Fine mud | Flat,19428,485700.0,0.054541
+combined,605,Lower bathyal | Fine mud or Sandy mud or Muddy sand | Broad depression,344,8600.0,0.000966
+combined,606,Lower bathyal | Fine mud or Sandy mud or Muddy sand | Broad crest / high,220,5500.0,0.000618
+combined,607,Lower bathyal | Fine mud or Sandy mud or Muddy sand | Slope,194,4850.0,0.000545
+combined,608,Lower bathyal | Fine mud or Sandy mud or Muddy sand | Local depression,240,6000.0,0.000674
+combined,609,Lower bathyal | Fine mud or Sandy mud or Muddy sand | Local crest,76,1900.0,0.000213
+combined,610,Lower bathyal | Fine mud or Sandy mud or Muddy sand | Flat,976,24400.0,0.00274
+combined,611,Lower bathyal | Muddy sand | Broad depression,44,1100.0,0.000124
+combined,612,Lower bathyal | Muddy sand | Broad crest / high,109,2725.0,0.000306
+combined,613,Lower bathyal | Muddy sand | Slope,29,725.0,8.1e-05
+combined,614,Lower bathyal | Muddy sand | Local depression,66,1650.0,0.000185
+combined,615,Lower bathyal | Muddy sand | Local crest,5,125.0,1.4e-05
+combined,616,Lower bathyal | Muddy sand | Flat,77,1925.0,0.000216
+combined,617,Lower bathyal | Rock or other hard substrata | Broad depression,59,1475.0,0.000166
+combined,618,Lower bathyal | Rock or other hard substrata | Broad crest / high,27,675.0,7.6e-05
+combined,619,Lower bathyal | Rock or other hard substrata | Slope,34,850.0,9.5e-05
+combined,620,Lower bathyal | Rock or other hard substrata | Local depression,8,200.0,2.2e-05
+combined,621,Lower bathyal | Rock or other hard substrata | Local crest,38,950.0,0.000107
+combined,622,Lower bathyal | Rock or other hard substrata | Flat,14,350.0,3.9e-05
+combined,623,Lower bathyal | Sand | Broad depression,18,450.0,5.1e-05
+combined,624,Lower bathyal | Sand | Broad crest / high,34,850.0,9.5e-05
+combined,625,Lower bathyal | Sand | Slope,9,225.0,2.5e-05
+combined,626,Lower bathyal | Sand | Local depression,9,225.0,2.5e-05
+combined,627,Lower bathyal | Sand | Flat,33,825.0,9.3e-05
+combined,628,Lower bathyal | Sandy mud | Broad depression,1035,25875.0,0.002906
+combined,629,Lower bathyal | Sandy mud | Broad crest / high,2641,66025.0,0.007414
+combined,630,Lower bathyal | Sandy mud | Slope,999,24975.0,0.002805
+combined,631,Lower bathyal | Sandy mud | Local depression,900,22500.0,0.002527
+combined,632,Lower bathyal | Sandy mud | Local crest,411,10275.0,0.001154
+combined,633,Lower bathyal | Sandy mud | Flat,7738,193450.0,0.021723
+combined,634,Shallow circalittoral | Coarse & mixed sediment | Broad crest / high,390,9750.0,0.001095
+combined,635,Shallow circalittoral | Coarse & mixed sediment | Local crest,7,175.0,2e-05
+combined,636,Shallow circalittoral | Coarse & mixed sediment | Flat,92,2300.0,0.000258
+combined,637,Shallow circalittoral | Coarse substrate | Broad crest / high,95,2375.0,0.000267
+combined,638,Shallow circalittoral | Coarse substrate | Slope,1,25.0,3e-06
+combined,639,Shallow circalittoral | Coarse substrate | Flat,3913,97825.0,0.010985
+combined,640,Shallow circalittoral | Fine mud | Broad crest / high,1001,25025.0,0.00281
+combined,641,Shallow circalittoral | Fine mud | Slope,1,25.0,3e-06
+combined,642,Shallow circalittoral | Fine mud | Local crest,20,500.0,5.6e-05
+combined,643,Shallow circalittoral | Fine mud | Flat,2128,53200.0,0.005974
+combined,644,Shallow circalittoral | Fine mud or Sandy mud or Muddy sand | Broad crest / high,93,2325.0,0.000261
+combined,645,Shallow circalittoral | Fine mud or Sandy mud or Muddy sand | Slope,2,50.0,6e-06
+combined,646,Shallow circalittoral | Fine mud or Sandy mud or Muddy sand | Local crest,9,225.0,2.5e-05
+combined,647,Shallow circalittoral | Fine mud or Sandy mud or Muddy sand | Flat,2025,50625.0,0.005685
+combined,648,Shallow circalittoral | Mixed sediment | Broad crest / high,154,3850.0,0.000432
+combined,649,Shallow circalittoral | Mixed sediment | Flat,4602,115050.0,0.012919
+combined,650,Shallow circalittoral | Muddy sand | Broad crest / high,1447,36175.0,0.004062
+combined,651,Shallow circalittoral | Muddy sand | Slope,3,75.0,8e-06
+combined,652,Shallow circalittoral | Muddy sand | Local depression,2,50.0,6e-06
+combined,653,Shallow circalittoral | Muddy sand | Local crest,54,1350.0,0.000152
+combined,654,Shallow circalittoral | Muddy sand | Flat,2369,59225.0,0.006651
+combined,655,Shallow circalittoral | Rock or other hard substrata | Broad crest / high,233,5825.0,0.000654
+combined,656,Shallow circalittoral | Rock or other hard substrata | Local crest,8,200.0,2.2e-05
+combined,657,Shallow circalittoral | Rock or other hard substrata | Flat,1147,28675.0,0.00322
+combined,658,Shallow circalittoral | Sand | Broad crest / high,1121,28025.0,0.003147
+combined,659,Shallow circalittoral | Sand | Slope,7,175.0,2e-05
+combined,660,Shallow circalittoral | Sand | Local crest,14,350.0,3.9e-05
+combined,661,Shallow circalittoral | Sand | Flat,6825,170625.0,0.01916
+combined,662,Shallow circalittoral | Sandy mud | Broad crest / high,706,17650.0,0.001982
+combined,663,Shallow circalittoral | Sandy mud | Slope,11,275.0,3.1e-05
+combined,664,Shallow circalittoral | Sandy mud | Local crest,50,1250.0,0.00014
+combined,665,Shallow circalittoral | Sandy mud | Flat,2954,73850.0,0.008293
+combined,666,Shallow circalittoral | Worm reefs | Flat,3,75.0,8e-06
+combined,667,Shallow circalittoral | [Mytilus edulis] beds | Flat,4,100.0,1.1e-05
+combined,668,Shallow circalittoral | [Sabellaria alveolata] reefs | Flat,1,25.0,3e-06
+combined,669,Shallow circalittoral | [Sabellaria spinulosa] reefs | Flat,16,400.0,4.5e-05
+combined,670,Upper Bathyal | Coarse & mixed sediment | Broad crest / high,32,800.0,9e-05
+combined,671,Upper Bathyal | Coarse & mixed sediment | Slope,5,125.0,1.4e-05
+combined,672,Upper Bathyal | Coarse & mixed sediment | Local crest,32,800.0,9e-05
+combined,673,Upper Bathyal | Coarse & mixed sediment | Flat,96,2400.0,0.00027
+combined,674,Upper Bathyal | Fine mud | Broad depression,11,275.0,3.1e-05
+combined,675,Upper Bathyal | Fine mud | Broad crest / high,921,23025.0,0.002586
+combined,676,Upper Bathyal | Fine mud | Slope,219,5475.0,0.000615
+combined,677,Upper Bathyal | Fine mud | Local depression,20,500.0,5.6e-05
+combined,678,Upper Bathyal | Fine mud | Local crest,91,2275.0,0.000255
+combined,679,Upper Bathyal | Fine mud | Flat,590,14750.0,0.001656
+combined,680,Upper Bathyal | Fine mud or Sandy mud or Muddy sand | Broad crest / high,443,11075.0,0.001244
+combined,681,Upper Bathyal | Fine mud or Sandy mud or Muddy sand | Slope,27,675.0,7.6e-05
+combined,682,Upper Bathyal | Fine mud or Sandy mud or Muddy sand | Local depression,2,50.0,6e-06
+combined,683,Upper Bathyal | Fine mud or Sandy mud or Muddy sand | Local crest,30,750.0,8.4e-05
+combined,684,Upper Bathyal | Fine mud or Sandy mud or Muddy sand | Flat,606,15150.0,0.001701
+combined,685,Upper Bathyal | Muddy sand | Broad crest / high,341,8525.0,0.000957
+combined,686,Upper Bathyal | Muddy sand | Slope,26,650.0,7.3e-05
+combined,687,Upper Bathyal | Muddy sand | Local depression,2,50.0,6e-06
+combined,688,Upper Bathyal | Muddy sand | Local crest,31,775.0,8.7e-05
+combined,689,Upper Bathyal | Muddy sand | Flat,159,3975.0,0.000446
+combined,690,Upper Bathyal | Rock or other hard substrata | Broad crest / high,40,1000.0,0.000112
+combined,691,Upper Bathyal | Rock or other hard substrata | Slope,5,125.0,1.4e-05
+combined,692,Upper Bathyal | Rock or other hard substrata | Local depression,1,25.0,3e-06
+combined,693,Upper Bathyal | Rock or other hard substrata | Local crest,11,275.0,3.1e-05
+combined,694,Upper Bathyal | Rock or other hard substrata | Flat,8,200.0,2.2e-05
+combined,695,Upper Bathyal | Sand | Broad crest / high,142,3550.0,0.000399
+combined,696,Upper Bathyal | Sand | Slope,18,450.0,5.1e-05
+combined,697,Upper Bathyal | Sand | Local depression,7,175.0,2e-05
+combined,698,Upper Bathyal | Sand | Local crest,7,175.0,2e-05
+combined,699,Upper Bathyal | Sand | Flat,80,2000.0,0.000225
+combined,700,Upper Bathyal | Sandy mud | Broad crest / high,1884,47100.0,0.005289
+combined,701,Upper Bathyal | Sandy mud | Slope,284,7100.0,0.000797
+combined,702,Upper Bathyal | Sandy mud | Local depression,30,750.0,8.4e-05
+combined,703,Upper Bathyal | Sandy mud | Local crest,292,7300.0,0.00082
+combined,704,Upper Bathyal | Sandy mud | Flat,3195,79875.0,0.008969
+kmeans,1,"K1: depth=663, slope=0.374, vrm=2.5e-05, bpi_broad=0.00584",33834,845850.0,0.043516
+kmeans,2,"K2: depth=721, slope=0.594, vrm=3.88e-05, bpi_broad=0.354",178171,4454275.0,0.229155
+kmeans,3,"K3: depth=830, slope=0.885, vrm=4.17e-05, bpi_broad=0.248",8914,222850.0,0.011465
+kmeans,4,"K4: depth=1.12e+03, slope=0.774, vrm=6.68e-05, bpi_broad=0.249",134316,3357900.0,0.172751
+kmeans,5,"K5: depth=2.4e+03, slope=5.01, vrm=0.00131, bpi_broad=1.08",40106,1002650.0,0.051582
+kmeans,6,"K6: depth=3.9e+03, slope=0.888, vrm=0.000107, bpi_broad=-0.368",382171,9554275.0,0.491531

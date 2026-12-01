@@ -21,6 +21,27 @@ env wins over default). See README.md, section "SSP scenarios".
 Exit codes: 0 all runs ok, 2 invalid input, 3 at least one run failed because
 a remote file / species was not found (and no other error), 1 any other error.
 The combined outputs are written whenever at least one run was attempted.
+
+How it works (top to bottom in this file):
+
+1. ``parse_args``   - read CLI flags / MPA_* env vars and check them all
+                      *before* anything is downloaded (bad input -> exit 2).
+2. ``plan_runs``    - turn the selection into a list of runs, e.g.
+                      current, ssp126_dec50, ssp126_dec100, ..., ssp585_dec100.
+3. ``run_all``      - call ``mpa_sdm_analysis.run()`` once per run, each with
+                      its own output sub-folder; record ok / not_found / error.
+4. ``write_summaries`` / ``overview_png`` - combine all runs into one table,
+                      one JSON file and one chart.
+5. ``exit_code``    - map the run statuses to the process exit code.
+
+Examples::
+
+    # all 11 layers for one species in the North Sea
+    python mpa_sdm_ssp_analysis.py --taxonid 151324 --aoi=-4,51,9,61
+
+    # only SSP1-2.6 and SSP5-8.5 by 2100, set through environment variables
+    MPA_TAXONID=151324 MPA_SCENARIOS=ssp126,ssp585 MPA_DECADES=dec100 \
+        python mpa_sdm_ssp_analysis.py
 """
 from __future__ import annotations
 
@@ -35,13 +56,22 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+# The single-scenario tool lives next to this file. Everything that touches the
+# rasters (URLs, windowed reads, masks, thresholds, statistics, COG/PNG output)
+# is done there; this script only loops over scenarios and combines results.
 import mpa_sdm_analysis as sdm
 
 __version__ = "1.0.0"
 LOG = logging.getLogger("mpa_sdm_ssp")
 
+# --------------------------------------------------------------------------
+# Scenario metadata
+# --------------------------------------------------------------------------
+# Future scenarios published by MPA Europe: ssp126, ssp245, ssp370, ssp460, ssp585
+# (taken from the core tool so both scripts always agree).
 FUTURE_SCENARIOS = [s for s in sdm.SCENARIOS if s != "current"]
-# CLI code -> (scenario name, SSP narrative), see README "SSP scenarios"
+# CLI code -> (scenario name, SSP narrative), see README "SSP scenarios".
+# Only used for labels in the summary table and chart, not for file names.
 SCENARIO_INFO = {
     "current": ("Current", "Present-day baseline"),
     "ssp126": ("SSP1-2.6", "Sustainability"),
@@ -50,12 +80,20 @@ SCENARIO_INFO = {
     "ssp460": ("SSP4-6.0", "Inequality"),
     "ssp585": ("SSP5-8.5", "Fossil-fuelled development"),
 }
-# periods as averaged by the upstream pipeline (mpaeu_sdm/codes/get_env_data.R)
+# Years behind each period token. The upstream pipeline
+# (mpaeu_sdm/codes/get_env_data.R) averages two Bio-ORACLE v3 decades per period,
+# e.g. dec50 = mean of 2030-2040 and 2040-2050.
 PERIODS = {"current": "2000-2020", "dec50": "2030-2050", "dec100": "2080-2100"}
 
-# parameters shared with mpa_sdm_analysis.py (all but scenario / decade) ...
+# --------------------------------------------------------------------------
+# Parameters
+# --------------------------------------------------------------------------
+# Re-use every parameter of mpa_sdm_analysis.py (same flag, env var, default
+# and help) except scenario / decade, which select ONE layer there ...
 _SHARED = [p for p in sdm.PARAMS if p[0] not in ("scenario", "decade")]
-# ... plus the multi-scenario ones. (dest, flag, env, type, default, help, choices)
+# ... and add the multi-scenario ones. Each row is
+# (dest, flag, env, type, default, help, choices). They are inserted after
+# taxonid and model (_SHARED[:2]) so --help lists them near the top.
 PARAMS = _SHARED[:2] + [
     ("scenarios", "--scenarios", "MPA_SCENARIOS", str, "all",
      f"Comma-separated future scenarios or 'all' ({','.join(FUTURE_SCENARIOS)}); "
@@ -68,6 +106,9 @@ PARAMS = _SHARED[:2] + [
      "Keep going when one scenario fails (e.g. not published for this species)", None),
 ] + _SHARED[2:]
 
+# Column order of ssp_summary.csv (and the keys of each entry in
+# ssp_summary.json "runs"). Statistics are None/empty for runs that failed;
+# change columns are empty for `current` and when --compare-current is false.
 SUMMARY_FIELDS = [
     "run", "status", "error", "scenario", "scenario_name", "narrative", "decade", "period",
     "taxonid", "scientific_name", "model", "aoi", "mask", "threshold_label", "threshold",
@@ -95,11 +136,14 @@ def build_parser(env=None) -> argparse.ArgumentParser:
         allow_abbrev=False,
     )
     for dest, flag, envname, typ, default, hlp, choices in PARAMS:
+        # A set env var replaces the built-in *default*; a CLI flag given on
+        # the command line still overrides it. An empty env var counts as unset.
         if envname in env and env[envname] != "":
             try:
                 default = typ(env[envname])
             except (ValueError, argparse.ArgumentTypeError) as exc:
                 raise sdm.InputError(f"bad value for {envname}={env[envname]!r}: {exc}") from exc
+        # the env var name is shown in --help so users can find it
         kw = dict(dest=dest, type=typ, default=default, help=f"{hlp} [env {envname}]")
         if choices:
             kw["choices"] = choices
@@ -117,6 +161,7 @@ def parse_list(text, allowed, what, allow_none=False) -> list:
     duplicates; 'none' (if ``allow_none``) returns []. Raises InputError for
     unknown values or an empty list.
     """
+    # e.g. "SSP585, ssp126,ssp585" -> ["ssp126", "ssp585"]
     s = str(text).strip().lower()
     if s == "all":
         return list(allowed)
@@ -126,6 +171,8 @@ def parse_list(text, allowed, what, allow_none=False) -> list:
     bad = [x for x in items if x not in allowed]
     if bad or not items:
         raise sdm.InputError(f"{what} must be 'all' or a comma list of {allowed}, got {text!r}")
+    # iterate over `allowed` (not `items`) so the run order is always
+    # ssp126 -> ssp585 and dec50 -> dec100, whatever order the user typed
     return [x for x in allowed if x in items]
 
 
@@ -143,18 +190,25 @@ def parse_args(argv=None, env=None) -> argparse.Namespace:
         if argv[i] in ("--aoi", "--threshold") and argv[i + 1].startswith("-"):
             argv[i:i + 2] = [f"{argv[i]}={argv[i + 1]}"]
     args = p.parse_args(argv)
+    # argparse checks `choices` only for values typed on the CLI, not for
+    # defaults that came from env vars -> check them all here
     for dest, _flag, envname, _t, _d, _h, choices in PARAMS:
         if choices and getattr(args, dest) not in choices:
             raise sdm.InputError(f"{dest}={getattr(args, dest)!r} not in {choices} (check {envname})")
+    # Everything below is validated up front, so a typo fails in a second
+    # with exit code 2 instead of after several runs have been downloaded.
     if args.taxonid is None:
         raise sdm.InputError("taxonid is required (--taxonid or MPA_TAXONID)")
     if args.taxonid <= 0:
         raise sdm.InputError(f"taxonid must be a positive AphiaID, got {args.taxonid}")
     kind, value = sdm.parse_threshold(args.threshold)
+    # gain / loss / stable need a threshold; the core tool would only notice
+    # this inside the first future run, so catch it here for all runs at once
     if args.compare_current and kind == "named" and value == "none":
         raise sdm.InputError("compare-current needs a threshold (not 'none'); "
                              "set --compare-current false or choose a threshold")
     sdm.resolve_aoi(args.aoi)  # validate bbox / polygon file early
+    # the expanded selections, used by plan_runs() and stored in ssp_summary.json
     args.scenario_list = parse_list(args.scenarios, FUTURE_SCENARIOS, "scenarios", allow_none=True)
     args.decade_list = parse_list(args.decades, sdm.DECADES, "decades")
     if not args.scenario_list and not args.include_current:
@@ -166,8 +220,15 @@ def parse_args(argv=None, env=None) -> argparse.Namespace:
 # Runs
 # --------------------------------------------------------------------------
 def plan_runs(args) -> list:
-    """Return the list of (run_name, scenario, decade or None) to execute."""
+    """Return the list of (run_name, scenario, decade or None) to execute.
+
+    run_name is also the output sub-folder and matches the file token in the
+    bucket, e.g. ("ssp245_dec50", "ssp245", "dec50") reads
+    ..._scen=ssp245_dec50_cog.tif. `current` has no period (decade None).
+    """
+    # current first, so its row heads the summary table
     runs = [("current", "current", None)] if args.include_current else []
+    # every selected scenario x every selected period
     for scen in args.scenario_list:
         for dec in args.decade_list:
             runs.append((f"{scen}_{dec}", scen, dec))
@@ -175,7 +236,12 @@ def plan_runs(args) -> list:
 
 
 def single_args(args, scenario, decade, out_dir) -> argparse.Namespace:
-    """Namespace for one mpa_sdm_analysis.run() call."""
+    """Namespace for one mpa_sdm_analysis.run() call.
+
+    It looks exactly like the result of mpa_sdm_analysis.parse_args(): all
+    shared settings (model, AOI, mask, threshold, ...) are copied unchanged,
+    only scenario, decade and output_dir differ per run.
+    """
     d = {p[0]: getattr(args, p[0]) for p in _SHARED}
     # decade must be a valid value even for current (it is ignored there)
     d.update(scenario=scenario, decade=decade or sdm.DECADES[0], output_dir=str(out_dir))
@@ -185,11 +251,15 @@ def single_args(args, scenario, decade, out_dir) -> argparse.Namespace:
 def summary_row(name, scenario, decade, status, error, result, out_dir) -> dict:
     """One row of ssp_summary.csv from a run's summary dict (or None if it failed)."""
     sname, narrative = SCENARIO_INFO[scenario]
+    # start with every column empty (None), so failed runs still give a full row
     row = dict.fromkeys(SUMMARY_FIELDS)
+    # columns known without running anything
     row.update(run=name, status=status, error=error, scenario=scenario, scenario_name=sname,
                narrative=narrative, decade=decade or "", period=PERIODS[decade or "current"],
                output_dir=name)
     if result:
+        # copy from the run's summary.json content: "statistics" is the
+        # selected layer; "change" (future runs only) compares it with current
         st, ch = result["statistics"], result.get("change") or {}
         row.update(
             taxonid=result["parameters"]["taxonid"], scientific_name=result["species"]["scientific_name"],
@@ -214,19 +284,26 @@ def run_all(args) -> tuple[list, dict | None]:
     out = Path(args.output_dir)
     out.mkdir(parents=True, exist_ok=True)
     runs = plan_runs(args)
+    # `first` keeps the first successful result: species, threshold and AOI
+    # are the same for every run, so the combined outputs take them from it
     rows, first = [], None
     for i, (name, scen, dec) in enumerate(runs, start=1):
         LOG.info("=== run %d/%d: %s", i, len(runs), name)
         status, error, result = "ok", None, None
         try:
+            # the actual analysis; writes COGs, summary.json/csv and PNG
+            # into <output_dir>/<name>/ and returns the summary dict
             result = sdm.run(single_args(args, scen, dec, out / name))
             first = first or result
         except sdm.InputError:
+            # bad input is the same for every run -> stop everything (exit 2)
             raise
         except sdm.NotFoundError as e:
+            # typical case: this scenario / model is not published for the species
             status, error = "not_found", str(e)
             LOG.error("%s: not found: %s", name, e)
         except Exception as e:  # noqa: BLE001
+            # anything else (network, GDAL, ...): keep the message, go on
             status, error = "error", f"{type(e).__name__}: {e}"
             LOG.exception("%s failed: %s", name, e)
         rows.append(summary_row(name, scen, dec, status, error, result, out / name))
@@ -242,10 +319,13 @@ def run_all(args) -> tuple[list, dict | None]:
 def write_summaries(args, rows, first, out_dir, runtime_s) -> dict:
     """Write ssp_summary.csv and return the ssp_summary.json content (written by run())."""
     out_dir = Path(out_dir)
+    # the table: one row per run, None is written as an empty cell
     with open(out_dir / "ssp_summary.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=SUMMARY_FIELDS)
         w.writeheader()
         w.writerows(rows)
+    # the JSON: the settings used (paths and log level are left out because
+    # they do not affect the results), shared context, then the same rows
     params = {p[0]: getattr(args, p[0]) for p in PARAMS if p[0] not in ("output_dir", "log_level")}
     params.update(scenario_list=args.scenario_list, decade_list=args.decade_list)
     summary = {
@@ -276,21 +356,29 @@ def overview_png(path, rows, title) -> bool:
     ok = [r for r in rows if r["status"] == "ok"]
     if not ok:
         return False
+    # imported here so the rest of the script works without a display / matplotlib
     import matplotlib
-    matplotlib.use("Agg")
+    matplotlib.use("Agg")  # file output only, no window
     import matplotlib.pyplot as plt
     import matplotlib.ticker  # noqa: F401  (FuncFormatter below)
 
+    # text / grid / background colours, and one colour per period
+    # (a colourblind-safe pair: blue = 2050, orange = 2100)
     ink, ink2, grid, surface = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
     colours = {"dec50": "#2a78d6", "dec100": "#eb6834"}  # validated categorical slots 1-2
+    # look-up of successful runs by (scenario, decade); current has decade None
     by = {(r["scenario"], r["decade"] or None): r for r in ok}
     cur = by.get(("current", None))
+    # only the scenarios / periods that have at least one successful run
     scens = [s for s in FUTURE_SCENARIOS if any(k[0] == s for k in by)]
     decs = [d for d in sdm.DECADES if any(k[1] == d for k in by)]
 
     def has(key):
         return any(r[key] is not None for r in ok)
 
+    # Panels: (column, title, draw the current value as a reference line?).
+    # Area needs a threshold, % change needs --compare-current; mean always exists.
+    # Each metric gets its own panel and y-axis, never two scales on one axis.
     panels = []
     if has("suitable_area_km2"):
         panels.append(("suitable_area_km2", "Suitable area (km²)", True))
@@ -300,6 +388,8 @@ def overview_png(path, rows, title) -> bool:
 
     fig, axes = plt.subplots(1, len(panels), figsize=(5.2 * len(panels), 4.6), facecolor=surface)
     axes = [axes] if len(panels) == 1 else list(axes)
+    # grouped bars: one group per SSP (x = 0, 1, ...), one bar per period,
+    # the group together 0.8 wide and centred on its tick
     width = 0.8 / max(len(decs), 1)
     for ax, (key, label, show_current) in zip(axes, panels):
         ax.set_facecolor(surface)
@@ -307,18 +397,22 @@ def overview_png(path, rows, title) -> bool:
             xs, ys = [], []
             for i, s in enumerate(scens):
                 r = by.get((s, dec))
-                if r is not None and r[key] is not None:
+                if r is not None and r[key] is not None:  # failed runs leave a gap
                     xs.append(i + (j - (len(decs) - 1) / 2) * width)
                     ys.append(r[key])
+            # a 2 px edge in the background colour separates neighbouring bars
             ax.bar(xs, ys, width=width, color=colours.get(dec, ink2), edgecolor=surface, linewidth=2,
                    label=f"{dec} ({PERIODS[dec]})", zorder=3)
+        # current as a dashed line, labelled at the right end
         if show_current and cur is not None and cur[key] is not None:
             ax.axhline(cur[key], color=ink2, linestyle="--", linewidth=1.2, zorder=4)
             ax.annotate(f"current ({PERIODS['current']})", xy=(1, cur[key]), xycoords=("axes fraction", "data"),
                         xytext=(-2, 3), textcoords="offset points", ha="right", va="bottom",
                         fontsize=8, color=ink2)
         if key == "pct_change":
+            # zero line = no change; bars below it are losses
             ax.axhline(0, color=ink2, linewidth=0.8, zorder=4)
+        # thousands separators (150,000 km²) and quiet axes / grid
         ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _p: f"{v:,.0f}"))
         ax.set_xticks(range(len(scens)))
         ax.set_xticklabels([SCENARIO_INFO[s][0] for s in scens], fontsize=9, color=ink)
@@ -328,6 +422,7 @@ def overview_png(path, rows, title) -> bool:
         for side in ("top", "right", "left"):
             ax.spines[side].set_visible(False)
         ax.spines["bottom"].set_color(ink2)
+    # one shared legend (the periods) at the top right, title at the top left
     handles, labels = axes[0].get_legend_handles_labels()
     if handles:  # no future bars when only `current` succeeded
         fig.legend(handles, labels, loc="upper right", ncol=len(labels), frameon=False, fontsize=9,
@@ -341,6 +436,7 @@ def overview_png(path, rows, title) -> bool:
 
 def run(args) -> dict:
     """Run every planned scenario, then write the combined outputs. Returns the summary dict."""
+    # GDAL settings for anonymous, efficient HTTPS reads from the S3 bucket
     sdm.configure_gdal_env()
     t0 = time.time()
     out_dir = Path(args.output_dir)
@@ -348,17 +444,20 @@ def run(args) -> dict:
              args.taxonid, args.model, args.scenario_list, args.decade_list, args.include_current, args.aoi)
     # fail fast (NotFoundError, exit 3) for an AphiaID without any published model
     sdm.lookup_species(args.species_csv, args.taxonid)
+    # 1) all single-scenario runs, 2) the combined table, 3) the chart
     rows, first = run_all(args)
     summary = write_summaries(args, rows, first, out_dir, time.time() - t0)
-    if args.png and first:
+    if args.png and first:  # no chart if every run failed
         name = first["species"]["scientific_name"] or f"AphiaID {args.taxonid}"
         title = (f"{name} - {args.model} - mask {args.mask} - threshold {first['threshold']['label']}"
                  f" - AOI {first['parameters']['aoi']}")
         if overview_png(out_dir / "ssp_overview.png", rows, title):
             summary["outputs"]["overview"] = "ssp_overview.png"
+    # the JSON is written last so it includes the chart and the total runtime
     summary["runtime_s"] = round(time.time() - t0, 2)
     with open(out_dir / "ssp_summary.json", "w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2, default=str)
+    # short overview in the log: one line per run ("-" = not available)
     for r in rows:
         pct = r["pct_change"]
         LOG.info("%-14s %-9s mean %s area %s km2 change %s%%", r["run"], r["status"],
@@ -371,6 +470,8 @@ def run(args) -> dict:
 
 def exit_code(summary) -> int:
     """0 if all runs ok; 1 if any run had an unexpected error; else 3 (not found)."""
+    # one failed run is enough for a non-zero exit, so a workflow engine
+    # (e.g. Argo) notices it; the combined outputs are written either way
     statuses = {r["status"] for r in summary["runs"]}
     if statuses <= {"ok"}:
         return sdm.EXIT_OK

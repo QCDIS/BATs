@@ -440,6 +440,7 @@ attached, 2 x 250 bp reads, 0.3 % substitution errors, two samples of known comp
 | `validation_runs/` | `<run>/` outputs, `<run>.log`, `build.log`, `validate.log`, `validation_report.md`, `commands_and_results.txt` |
 | `edna_biodiversity.py` | composition, diversity, detections and occurrences from the results (single file; numpy, matplotlib) |
 | `run_biodiversity_validation.sh` | its in-Docker validation -> `biodiversity_runs/` |
+| `REPORT.md` | its task, plan, implementation and the steps carried out |
 | `tests/test_edna_biodiversity.py` | its unit and end-to-end tests (pytest, offline) |
 | `tests/make_biodiversity_data.py` | synthetic North Sea survey + metadata + list extracts -> `data/biodiversity_synthetic/` |
 | `tests/validate_biodiversity.py` | independent checks of its outputs -> `biodiversity_report.md` |

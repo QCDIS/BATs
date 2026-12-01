@@ -1,0 +1,46 @@
+# Files graphify leaves out of the knowledge graph (gitignore syntax).
+# Keeps the graph about the code and docs, not run outputs, caches or vendored assets.
+
+# ---------- Run outputs of the BATs ----------
+src/*/validation_runs*/
+src/*/scenario_runs*/
+src/*/pilot_runs/
+src/*/policy_output/
+src/*/data/
+
+# ---------- API response caches and unpacked packages ----------
+src/BAT-eu_protected_marine_lists/raw/*_cache/
+src/BAT-eu_protected_marine_lists/raw/worms_attr/
+src/BAT-eu_protected_marine_lists/raw/eunis/
+# The raw legal texts are graphed from their .txt copies; the PDFs duplicate them
+src/BAT-eu_protected_marine_lists/raw/*.pdf
+
+# ---------- Vendored / minified web assets ----------
+**/libs/
+**/*.min.js
+**/*.min.css
+src/BIO-PEMA/docs/public/css/
+src/BIO-MPA-mpaeu_map_platform-main/_extensions/
+
+# ---------- Rendered outputs that duplicate their .qmd / .md source ----------
+src/BIO-MPA-mpaeu_map_platform-main/index.html
+src/BIO-MPA-mpaeu_maps-main/index.html
+src/Example-BMD-SDMExample/sdm_example.html
+src/Example-BMD-SDMExample/sdm_example_files/
+
+# ---------- Logos, icons and Jekyll scaffolding ----------
+src/BIO-MPA-mpaeu_maps-main/logos/
+src/BIO-MPA-mpaeu_map_platform-main/www/*.png
+src/BIO-MPA-mpaeu_sdm-main/mpaeu_obis_logo.jpg
+src/BIO-PEMA/docs/public/*.png
+src/BIO-PEMA/docs/public/*.jpg
+src/BIO-PEMA/docs/_layouts/
+src/BIO-PEMA/docs/_includes/
+src/BIO-PEMA/docs/_posts/2020-04-01-whats-jekyll.md
+src/BIO-PEMA/docs/404.md
+src/BIO-PEMA/docs/LICENSE.md
+src/BIO-PEMA/docs/blog.html
+
+# ---------- renv bootstrap ----------
+**/renv/activate.R
+**/renv/settings.json

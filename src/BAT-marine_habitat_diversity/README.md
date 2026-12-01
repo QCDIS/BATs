@@ -46,18 +46,38 @@ protected habitat list.
 | Input | Default source | Access | Resolution | Licence |
 |---|---|---|---|---|
 | Bathymetry | EMODnet Bathymetry DTM, coverage `emodnet__mean` (latest DTM) | WCS 2.0.1 `https://ows.emodnet-bathymetry.eu/wcs`, `GetCoverage … subset=Lat(…)&subset=Long(…)&format=image/tiff`. Values are elevation in m (negative = below sea level); land has positive values, no nodata | 1/16 arc-minute (~115 m N–S) | CC-BY 4.0 |
-| Seabed habitats | EMODnet Seabed Habitats **EUSeaMap 2025**, layer `emodnet_view:eusm2025_eunis2019_200` (generalised for 1:200k; `_full`, `_400`, `_800` also exist) | WFS 2.0.0 `https://ows.emodnet-seabedhabitats.eu/geoserver/emodnet_view/wfs`, GeoJSON, bbox in EPSG:4326 (lon,lat order). Attributes `substrate`, `biozone`, `energy`, `eunis2019c`, `eunis2019d`, `all2019d`, … | polygons | CC-BY 4.0 |
+| Seabed habitats | EMODnet Seabed Habitats **EUSeaMap 2025**, layer `emodnet_view:eusm2025_eunis2019_{200,400,800}` (generalised; chosen by resolution, see below; `_full` also exists) | WFS 2.0.0 `https://ows.emodnet-seabedhabitats.eu/geoserver/emodnet_view/wfs`, GeoJSON, bbox in EPSG:4326 (lon,lat order). Attributes `substrate`, `biozone`, `energy`, `eunis2019c`, `eunis2019d`, `all2019d`, … | polygons | CC-BY 4.0 |
 | Seafloor environment | **Bio-ORACLE v3** `{var}_baseline_2000_2019_depthmax` (2000–2018 for biogeochemistry), variable `{var}_mean`, last decade (2010–2019) | ERDDAP griddap CSV `https://erddap.bio-oracle.org/erddap/griddap/<dataset>.csv?<var>[(last)][lat][lon]` | 0.05° | CC-BY 4.0 |
 
 Copernicus Marine products need a login, so they are not fetched directly. Bio-ORACLE v3 is itself built from
 Copernicus Marine reanalyses. To use your own layers (Copernicus Marine, model output, survey grids), put
 `<var>.tif` files in a folder and pass `--env-source <folder>`.
 
-Not used / checked:
-- The full-resolution EUSeaMap layer (`_full`) returned 29 MB for 5 features in a 0.3° box (whole dissolved
-  polygons), so the default is the `_200` generalised layer (2.4 MB for the same box).
-- The WFS is much slower with `count`/`startIndex` paging, so the tool sends one request and warns when
-  `numberMatched > numberReturned`.
+Service limits (checked 2026-12-01) and how the tool handles them:
+- **WCS size limit.** The bathymetry WCS answers HTTP 500 for boxes larger than about 3 × 3° (a 3 × 3° box at full
+  resolution, 37 MB, works; 4 × 4° fails, also with `SCALEFACTOR`). Larger AOIs are fetched in **tiles of ≤ 2°**
+  (with a 0.02° overlap) and mosaicked. When the grid is coarse, the WCS `SCALEFACTOR` is set so the source is
+  about one third of the target cell (e.g. 0.348 at 1 km, ~190 m source cells); then the cells are averaged locally.
+- **WFS feature limit.** The WFS returns **at most 1,000 features** per request. When `numberMatched` is larger, the
+  tool pages from `startIndex=0` with `count=1000` and de-duplicates by feature id; a warning is written if features
+  are still missing.
+- **EUSeaMap layer size.** The full-resolution layer (`_full`) returned 29 MB for 5 features in a 0.3° box (whole
+  dissolved polygons). `--eusm-layer auto` therefore picks the generalised layer for the grid: `_200` below 400 m,
+  `_400` below 800 m, `_800` from 800 m. For the North Sea bbox `-4,51,9,61` the `_800` layer has about 36,000
+  features (`_200`: about 102,000).
+
+- **Fetch box.** All requests cover only the AOI plus the padding distance. They do not cover the whole lon/lat
+  envelope of the projected grid, which for the MPA Europe extent in EPSG:3035 would be -92…108 °E.
+
+**Large AOIs**: scale the cell size and the BPI radii together, so that `--max-cells` (4 million, padding included)
+is not exceeded and the landforms keep the same meaning in cells:
+
+| AOI (as in BAT-SDM_MPAEU) | Suggested settings | Data requests |
+|---|---|---|
+| North Sea `-4,51,9,61` | `--resolution 1000 --bpi-fine 1000,5000 --bpi-broad 5000,25000` | ~70 WCS tiles, ~36 WFS pages (`_800`) |
+| MPA Europe study area `-41,20,47,89` (SDM default `europe`) | `--resolution 5000 --bpi-fine 5000,25000 --bpi-broad 25000,125000 --timeout 300` | ~1,500 WCS tiles, ~190 WFS pages (`_800`, 192,371 features) |
+
+At 200 m the North Sea would be about 27 million cells and the Europe extent about 1.7 billion.
 
 Coastal Bio-ORACLE cells that are missing are filled with the nearest valid value on the 0.05° grid before
 bilinear resampling, so every sea cell gets a value.
@@ -97,7 +117,8 @@ Runs that use only environment variables work (that is how Argo/NaaVRE call the 
 | png | `--png` | `MHD_PNG` | bool | `true` | true/false | Write `quicklook.png` |
 | output_dir | `--output-dir` | `MHD_OUTPUT_DIR` | path | `./output` (`/output` in the image) | writable dir | Output directory |
 | wcs_url, bathy_coverage | `--wcs-url`, `--bathy-coverage` | `MHD_WCS_URL`, `MHD_BATHY_COVERAGE` | str | see Data sources | | EMODnet Bathymetry endpoint and coverage (e.g. `emodnet__mean_2022`) |
-| wfs_url, eusm_layer | `--wfs-url`, `--eusm-layer` | `MHD_WFS_URL`, `MHD_EUSM_LAYER` | str | see Data sources | | EUSeaMap endpoint and layer |
+| wfs_url | `--wfs-url` | `MHD_WFS_URL` | str | see Data sources | | EUSeaMap WFS endpoint |
+| eusm_layer | `--eusm-layer` | `MHD_EUSM_LAYER` | str | `auto` | `auto` or a type name such as `emodnet_view:eusm2025_eunis2019_200` | EUSeaMap layer; `auto` = `_200` below 400 m, `_400` below 800 m, else `_800` |
 | erddap_url | `--erddap-url` | `MHD_ERDDAP_URL` | str | `https://erddap.bio-oracle.org/erddap/griddap` | | Bio-ORACLE ERDDAP |
 | timeout | `--timeout` | `MHD_TIMEOUT` | int | `180` | s | Hard limit on the total time of one HTTP attempt (3 attempts; 2 for the WFS) |
 | log_level | `--log-level` | `MHD_LOG_LEVEL` | str | `INFO` | `DEBUG, INFO, WARNING, ERROR` | Logs go to stderr |
@@ -144,6 +165,18 @@ Online run (Iroise Sea, Brittany):
 
 ```powershell
 docker run --rm --name bmd-bat-marine-habitat-diversity -v "${PWD}/out:/output" bmd-bat-marine-habitat-diversity:1.0.0 --aoi "-5.25,48.30,-4.95,48.50"
+```
+
+Whole North Sea (same AOI as BAT-SDM_MPAEU) at 1 km:
+
+```powershell
+docker run --rm --name bmd-bat-marine-habitat-diversity -v "${PWD}/out_ns:/output" bmd-bat-marine-habitat-diversity:1.0.0 --aoi "-4,51,9,61" --resolution 1000 --bpi-fine 1000,5000 --bpi-broad 5000,25000
+```
+
+MPA Europe study-area extent at 5 km (takes tens of minutes, mostly for the EUSeaMap WFS pages):
+
+```powershell
+docker run --rm --name bmd-bat-marine-habitat-diversity -v "${PWD}/out_eu:/output" bmd-bat-marine-habitat-diversity:1.0.0 --aoi "-41,20,47,89" --resolution 5000 --bpi-fine 5000,25000 --bpi-broad 25000,125000 --timeout 300
 ```
 
 Offline run from the bundled sample (no network):
@@ -200,6 +233,10 @@ docker run --rm --name bmd-bat-marine-habitat-diversity --network none --entrypo
   confidence varies (EMODnet publishes confidence layers). About 3 % of the Iroise sea cells fall in coastal gaps
   between the generalised polygons and the DTM coastline; they stay unclassified for the EUSeaMap schemes and are
   reported in `warnings`.
+- **EUSeaMap placeholders.** In the deep sea EUSeaMap often has a biozone but no substrate or EUNIS class. There
+  it stores `Seabed` (substrate) and `Na` (EUNIS); in the MPA Europe extent these cover 44 % of the sea. They are
+  treated as unclassified, not as habitat classes, so `classified_fraction` of the substrate and EUNIS schemes is
+  much lower than 1 for continental AOIs. Labels that differ only in case (`SAND` / `Sand`) are merged.
 - The generalised EUSeaMap polygons overlap slightly. They are rasterised largest first (then by feature id), so
   results do not depend on the order the WFS returns them in.
 - **Landform** is a simplified BTM (six classes, SD-standardised BPI instead of BTM's ×100 integer scaling). It is

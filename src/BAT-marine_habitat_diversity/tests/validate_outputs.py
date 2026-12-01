@@ -73,7 +73,7 @@ def source_bathy(run, s):
     src = s["sources"]["bathymetry"]
     if src.get("path") and Path(src["path"]).exists():
         return rasterio.open(src["path"]), src["path"]
-    if src.get("url"):
+    if src.get("url") and src.get("tiles", 1) == 1:
         data = urllib.request.urlopen(src["url"], timeout=180).read()
         return MemoryFile(data).open(), "WCS re-request"
     return None, None
@@ -109,6 +109,10 @@ def validate(run):
               f"{name}: class areas = n_cells x cell area")
         if r:
             check(abs(sum(float(x["proportion"]) for x in r) - 1) < 1e-4, f"{name}: proportions sum to 1")
+            labs = [x["label"] for x in r]
+            check(not any(lab.strip().lower() in ("na", "n/a", "seabed", "no data", "unknown", "") for lab in labs)
+                  and len({lab.lower() for lab in labs}) == len(labs),
+                  f"{name}: no placeholder or case-duplicate labels")
 
     # ---- moving-window diversity, brute force
     w = s["window_diversity"]
@@ -175,6 +179,8 @@ def validate(run):
         check(np.median(diff) < tol, f"depth vs raw source ({label}): median |diff| {np.median(diff):.2f} m "
                                      f"< {tol:.1f} m at {len(pick)} cells")
         src.close()
+    else:
+        print("  SKIP depth vs raw source (tiled WCS download and no sources/bathymetry.tif saved)")
 
     # ---- k-means order and environment
     if "kmeans" in s["diversity"] and "depth" in s["kmeans"]["features"]:

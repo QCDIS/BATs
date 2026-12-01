@@ -59,6 +59,11 @@ WCS_URL = "https://ows.emodnet-bathymetry.eu/wcs"
 BATHY_COVERAGE = "emodnet__mean"
 WFS_URL = "https://ows.emodnet-seabedhabitats.eu/geoserver/emodnet_view/wfs"
 EUSM_LAYER = "emodnet_view:eusm2025_eunis2019_200"
+EUSM_LAYER_TEMPLATE = "emodnet_view:eusm2025_eunis2019_{}"   # full | 200 | 400 | 800 (generalisation level)
+MISSING_LABELS = {"", "na", "n/a", "none", "null", "no data", "unknown", "seabed"}   # EUSeaMap placeholders
+EMODNET_RES_DEG = 1 / 960       # EMODnet DTM cell size (1/16 arc-minute)
+WCS_TILE_DEG = 2.0               # max tile edge for WCS requests (server fails above ~3x3 deg)
+WFS_PAGE = 1000                  # server-side maximum features per WFS response
 ERDDAP_URL = "https://erddap.bio-oracle.org/erddap/griddap"
 # Bio-ORACLE v3 short name -> (dataset id, variable); "depthmax" = values at the seafloor
 BIOORACLE = {
@@ -166,7 +171,8 @@ PARAMS = [
     ("wcs_url", "--wcs-url", "MHD_WCS_URL", str, WCS_URL, "EMODnet Bathymetry WCS endpoint", None),
     ("bathy_coverage", "--bathy-coverage", "MHD_BATHY_COVERAGE", str, BATHY_COVERAGE, "WCS coverage id", None),
     ("wfs_url", "--wfs-url", "MHD_WFS_URL", str, WFS_URL, "EMODnet Seabed Habitats WFS endpoint", None),
-    ("eusm_layer", "--eusm-layer", "MHD_EUSM_LAYER", str, EUSM_LAYER, "EUSeaMap WFS layer (type name)", None),
+    ("eusm_layer", "--eusm-layer", "MHD_EUSM_LAYER", str, "auto",
+     "EUSeaMap WFS layer (type name), or 'auto' = _200 below 400 m, _400 below 800 m, else _800", None),
     ("erddap_url", "--erddap-url", "MHD_ERDDAP_URL", str, ERDDAP_URL, "Bio-ORACLE ERDDAP griddap base URL", None),
     ("timeout", "--timeout", "MHD_TIMEOUT", pos_int, 180, "HTTP timeout in seconds", None),
     ("log_level", "--log-level", "MHD_LOG_LEVEL", str, "INFO", "Logging level",
@@ -336,7 +342,15 @@ class Grid:
         t = self.transform
         b = (t.c, t.f + self.height * t.e, t.c + self.width * t.a, t.f)
         w = transform_bounds(self.crs, "EPSG:4326", *b, densify_pts=21)
-        return (w[0] - margin_deg, w[1] - margin_deg, w[2] + margin_deg, w[3] + margin_deg)
+        # For large AOIs the lon/lat bounds of the projected rectangle are far wider than the AOI (EPSG:3035
+        # around -41..47 E, 20..89 N spans -92..108 E), so data requests are limited to the AOI plus the
+        # padding distance: nothing outside it can influence a cell in the AOI.
+        f = self.extra.get("fetch")
+        if f:
+            w = (max(w[0], f[0]), max(w[1], f[1]), min(w[2], f[2]), min(w[3], f[3]))
+        # clamp: the WFS rejects latitudes beyond 90 (HTTP 400), e.g. the MPA Europe extent padded to 90.005
+        return (max(-180.0, w[0] - margin_deg), max(-90.0, w[1] - margin_deg),
+                min(180.0, w[2] + margin_deg), min(90.0, w[3] + margin_deg))
 
 
 def make_grid(aoi: AOI, crs_text: str, res: float, pad_m: float, max_cells: int) -> Grid:
@@ -364,7 +378,14 @@ def make_grid(aoi: AOI, crs_text: str, res: float, pad_m: float, max_cells: int)
     if w - 2 * pad < 3 or h - 2 * pad < 3:
         raise InputError(f"AOI is smaller than 3x3 cells at {res:g} m resolution")
     tr = from_origin(minx - pad * res, maxy + pad * res, res, res)
-    return Grid(crs, tr, w, h, pad, res)
+    # AOI bounds widened by the padding distance (+1 cell) in degrees; longitude margin taken at the
+    # highest |latitude| of the AOI (capped at 80 deg) so it is never too small.
+    a = aoi.bounds
+    pd = pad * res + res
+    lat_m = pd / 111_320
+    lon_m = pd / (111_320 * math.cos(math.radians(min(80.0, max(abs(a[1]), abs(a[3]))))))
+    fetch = (max(-180.0, a[0] - lon_m), max(-90.0, a[1] - lat_m), min(180.0, a[2] + lon_m), min(90.0, a[3] + lat_m))
+    return Grid(crs, tr, w, h, pad, res, {"fetch": fetch})
 
 
 # --------------------------------------------------------------------------
@@ -372,9 +393,15 @@ def make_grid(aoi: AOI, crs_text: str, res: float, pad_m: float, max_cells: int)
 # --------------------------------------------------------------------------
 def http_get(url: str, timeout: int, retries: int = 3) -> bytes:
     """GET with retries. ``timeout`` is a hard limit on the *total* time of one attempt
-    (a slowly trickling server would otherwise never hit the per-socket timeout)."""
+    (a slowly trickling server would otherwise never hit the per-socket timeout).
+
+    ``retries`` limits attempts after timeouts / connection errors. Quick HTTP 5xx answers (e.g. the
+    EMODnet WCS's 502 Bad Gateway bursts of up to ~30 s) get at least 7 attempts, backoff 2..64 s (~2 min).
+    """
     last = None
-    for attempt in range(1, retries + 1):
+    attempt = 0
+    while True:
+        attempt += 1
         try:
             req = urllib.request.Request(url, headers={"User-Agent": f"bmd-bat-habitat-diversity/{__version__}"})
             deadline = time.monotonic() + timeout
@@ -394,9 +421,11 @@ def http_get(url: str, timeout: int, retries: int = 3) -> bytes:
             last = e
         except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
             last = e
-        LOG.warning("request failed (attempt %d/%d): %s", attempt, retries, last)
-        time.sleep(2 * attempt)
-    raise RuntimeError(f"request failed after {retries} attempts: {url}: {last}")
+        limit = max(retries, 7) if isinstance(last, urllib.error.HTTPError) else retries
+        LOG.warning("request failed (attempt %d/%d): %s", attempt, limit, last)
+        if attempt >= limit:
+            raise RuntimeError(f"request failed after {attempt} attempts: {url}: {last}")
+        time.sleep(2 ** attempt)
 
 
 # --------------------------------------------------------------------------
@@ -423,22 +452,133 @@ def _read_src(src, band):
     return a, src.transform, src.crs
 
 
+def eusm_layer_for(layer: str, res_m: float) -> str:
+    """Pick the EUSeaMap generalisation level that matches the grid resolution."""
+    if layer.lower() != "auto":
+        return layer
+    return EUSM_LAYER_TEMPLATE.format("200" if res_m < 400 else "400" if res_m < 800 else "800")
+
+
+def wcs_scale_factor(target_res_m: float) -> float:
+    """Server-side WCS scale factor so the source is ~1/3 of the target cell (then averaged locally)."""
+    s = 3 * EMODNET_RES_DEG * 111_320 / target_res_m
+    return 1.0 if s >= 0.95 else round(s, 4)
+
+
+def wcs_envelope(args):
+    """(lon_min, lat_min, lon_max, lat_max) of the WCS coverage from DescribeCoverage, or None.
+
+    The server sends the DescribeCoverage XML gzip-compressed even without Accept-Encoding (2026-12-01).
+    """
+    import gzip
+    import re
+    q = [("service", "WCS"), ("version", "2.0.1"), ("request", "DescribeCoverage"),
+         ("coverageId", args.bathy_coverage)]
+    try:
+        data = http_get(args.wcs_url + "?" + urllib.parse.urlencode(q), min(args.timeout, 60), retries=2)
+        if data[:2] == b"\x1f\x8b":
+            data = gzip.decompress(data)
+        text = data.decode("utf-8", "replace")
+        lo = re.search(r"lowerCorner>\s*([-\d.]+)\s+([-\d.]+)", text)
+        hi = re.search(r"upperCorner>\s*([-\d.]+)\s+([-\d.]+)", text)
+        if not (lo and hi):
+            return None
+        # axis order of EPSG:4326 in WCS 2.0: lat lon
+        return (float(lo.group(2)), float(lo.group(1)), float(hi.group(2)), float(hi.group(1)))
+    except (NotFoundError, RuntimeError, TimeoutError, ValueError, OSError) as exc:
+        LOG.warning("could not read the WCS coverage envelope (%s); requesting every tile", exc)
+        return None
+
+
 def fetch_bathymetry(args, grid: Grid, sources: dict, src_dir):
     if args.bathymetry.lower() == "emodnet":
         minx, miny, maxx, maxy = grid.bounds_wgs84(margin_deg=0.01)
-        q = [("service", "WCS"), ("version", "2.0.1"), ("request", "GetCoverage"),
-             ("coverageId", args.bathy_coverage), ("subset", f"Lat({miny:.6f},{maxy:.6f})"),
-             ("subset", f"Long({minx:.6f},{maxx:.6f})"), ("format", "image/tiff")]
-        url = args.wcs_url + "?" + urllib.parse.urlencode(q)
-        LOG.info("fetching EMODnet bathymetry: %s", url)
-        data = http_get(url, args.timeout)
-        if not data.startswith((b"II*\x00", b"MM\x00*")):
-            raise NotFoundError(f"WCS did not return a GeoTIFF (outside EMODnet coverage?): {data[:300]!r}")
+        if (maxx - minx) > WCS_TILE_DEG or (maxy - miny) > WCS_TILE_DEG:
+            env = wcs_envelope(args)
+            if env:
+                LOG.info("WCS coverage envelope lon %.2f..%.2f, lat %.2f..%.2f", env[0], env[2], env[1], env[3])
+                minx, miny = max(minx, env[0]), max(miny, env[1])
+                maxx, maxy = min(maxx, env[2]), min(maxy, env[3])
+                if minx >= maxx or miny >= maxy:
+                    raise NotFoundError("AOI is outside the EMODnet bathymetry coverage")
+        scale = wcs_scale_factor(args.resolution)
+        # The WCS answers HTTP 500 for requests larger than about 3x3 degrees (verified 2026-12-01, also with
+        # SCALEFACTOR), so large AOIs are fetched in tiles of <= WCS_TILE_DEG and mosaicked.
+        nx = max(1, math.ceil((maxx - minx) / WCS_TILE_DEG))
+        ny = max(1, math.ceil((maxy - miny) / WCS_TILE_DEG))
+        ov = 0.02 if nx * ny > 1 else 0.0        # small overlap between tiles
+        dx, dy = (maxx - minx) / nx, (maxy - miny) / ny
+        todo = []
+        for j in range(ny):
+            for i in range(nx):
+                x0, x1 = minx + i * dx - ov, minx + (i + 1) * dx + ov
+                y0, y1 = miny + j * dy - ov, miny + (j + 1) * dy + ov
+                q = [("service", "WCS"), ("version", "2.0.1"), ("request", "GetCoverage"),
+                     ("coverageId", args.bathy_coverage), ("subset", f"Lat({y0:.6f},{y1:.6f})"),
+                     ("subset", f"Long({x0:.6f},{x1:.6f})"), ("format", "image/tiff")]
+                if scale < 1:
+                    q.append(("SCALEFACTOR", f"{scale:g}"))
+                todo.append(args.wcs_url + "?" + urllib.parse.urlencode(q))
+        urls, tiles, skipped, deferred = [], [], 0, []
+        # pass 1 over all tiles; tiles that still fail after http_get's retries (server error bursts) are
+        # retried once more in pass 2 after a pause, so a temporary outage does not end a long run
+        for pass_no, batch in ((1, todo), (2, None)):
+            if pass_no == 2:
+                if not deferred:
+                    break
+                LOG.warning("retrying %d failed tile(s) after a 60 s pause", len(deferred))
+                time.sleep(60)
+                batch, deferred = deferred, []
+            for k, url in enumerate(batch, start=1):
+                LOG.info("fetching EMODnet bathymetry tile %d/%d (pass %d): %s", k, len(batch), pass_no, url)
+                try:
+                    data = http_get(url, args.timeout)
+                except NotFoundError as exc:
+                    # tiles outside the coverage: HTTP 404 "Empty intersection after subsetting"
+                    if len(todo) > 1 and "Empty intersection" in str(exc):
+                        skipped += 1
+                        continue
+                    raise
+                except (RuntimeError, TimeoutError):
+                    if pass_no == 2 or len(todo) == 1:
+                        raise
+                    deferred.append(url)
+                    continue
+                if not data.startswith((b"II*\x00", b"MM\x00*")):
+                    raise NotFoundError(f"WCS did not return a GeoTIFF (outside EMODnet coverage?): {data[:300]!r}")
+                urls.append(url)
+                tiles.append(data)
+        if not tiles:
+            raise NotFoundError("no EMODnet bathymetry tile intersects the AOI")
+        if skipped:
+            LOG.info("skipped %d tile(s) outside the coverage", skipped)
+        sources["bathymetry"] = {"source": "EMODnet Bathymetry DTM", "coverage": args.bathy_coverage, "url": urls[0],
+                                 "tiles": len(urls), "tiles_skipped_outside_coverage": skipped,
+                                 "scale_factor": scale, "licence": "CC-BY 4.0"}
+        if len(urls) > 1:
+            sources["bathymetry"]["urls"] = urls
+        if len(tiles) == 1:
+            if src_dir:
+                (src_dir / "bathymetry.tif").write_bytes(tiles[0])
+            return read_raster(tiles[0])
+        import rasterio
+        from rasterio.io import MemoryFile
+        from rasterio.merge import merge
+        mfs = [MemoryFile(t) for t in tiles]
+        dss = [mf.open() for mf in mfs]
+        try:
+            mosaic, tr = merge(dss, nodata=np.nan, dtype="float32")
+            crs = dss[0].crs
+        finally:
+            for d in dss:
+                d.close()
+            for mf in mfs:
+                mf.close()
+        a = mosaic[0].astype("float64")
+        LOG.info("bathymetry mosaic of %d tiles: %dx%d cells", len(tiles), a.shape[1], a.shape[0])
         if src_dir:
-            (src_dir / "bathymetry.tif").write_bytes(data)
-        sources["bathymetry"] = {"source": "EMODnet Bathymetry DTM", "coverage": args.bathy_coverage, "url": url,
-                                 "licence": "CC-BY 4.0"}
-        return read_raster(data)
+            write_geotiff(src_dir / "bathymetry.tif", a, tr, crs, desc="elevation_m")
+        return a, tr, crs
     p = Path(args.bathymetry)
     if not p.exists():
         raise NotFoundError(f"bathymetry file not found: {p}")
@@ -469,14 +609,38 @@ def fetch_habitats(args, grid: Grid, sources: dict, src_dir, warnings: list):
         return None
     if h.lower() == "emodnet":
         minx, miny, maxx, maxy = grid.bounds_wgs84(margin_deg=0.005)
-        # one request without count/startIndex: paging made the GeoServer much slower (2026-12-01)
-        q = [("service", "WFS"), ("version", "2.0.0"), ("request", "GetFeature"),
-             ("typeNames", args.eusm_layer), ("outputFormat", "application/json"), ("srsName", "EPSG:4326"),
-             ("bbox", f"{minx:.6f},{miny:.6f},{maxx:.6f},{maxy:.6f},EPSG:4326")]
-        url = args.wfs_url + "?" + urllib.parse.urlencode(q)
-        LOG.info("fetching EUSeaMap features: %s", url)
+        layer = eusm_layer_for(args.eusm_layer, args.resolution)
+        base = [("service", "WFS"), ("version", "2.0.0"), ("request", "GetFeature"),
+                ("typeNames", layer), ("outputFormat", "application/json"), ("srsName", "EPSG:4326"),
+                ("bbox", f"{minx:.6f},{miny:.6f},{maxx:.6f},{maxy:.6f},EPSG:4326")]
+        url = args.wfs_url + "?" + urllib.parse.urlencode(base)
+        # The server returns at most 1000 features per request (verified 2026-12-01). The first request has no
+        # paging parameters (paging was much slower under load); only if numberMatched exceeds what came back
+        # are further pages requested with count/startIndex. Features are de-duplicated by id.
+        # The unpaged order differs from the paged order, so once paging is needed it restarts at startIndex 0.
+        byid, matched, pages, start, paged = {}, None, 0, 0, False
         try:
-            data = http_get(url, args.timeout, retries=2)
+            while True:
+                q = base + [("count", str(WFS_PAGE)), ("startIndex", str(start))] if paged else base
+                u = args.wfs_url + "?" + urllib.parse.urlencode(q)
+                LOG.info("fetching EUSeaMap features (request %d, startIndex %d): %s", pages + 1, start, u)
+                data = http_get(u, args.timeout, retries=2)
+                try:
+                    gj = json.loads(data)
+                except ValueError:
+                    raise NotFoundError(f"WFS did not return GeoJSON: {data[:300]!r}") from None
+                got = gj.get("features", [])
+                pages += 1
+                if not paged:
+                    matched = gj.get("numberMatched")
+                    if isinstance(matched, int) and matched > len(got):
+                        paged = True           # discard and page through from the start
+                        continue
+                for k, f in enumerate(got):
+                    byid.setdefault(f.get("id") or f"p{pages}_{k}", f)
+                start += len(got)
+                if not paged or not got or start >= matched:
+                    break
         except (RuntimeError, TimeoutError) as exc:
             if args.habitats_required:
                 raise
@@ -484,22 +648,18 @@ def fetch_habitats(args, grid: Grid, sources: dict, src_dir, warnings: list):
                             "'combined' uses depth zones (set --habitats-required true to fail instead)")
             LOG.warning(warnings[-1])
             return None
-        try:
-            gj = json.loads(data)
-        except ValueError:
-            raise NotFoundError(f"WFS did not return GeoJSON: {data[:300]!r}") from None
-        feats = gj.get("features", [])
-        matched = gj.get("numberMatched")
+        feats = list(byid.values())
         if isinstance(matched, int) and matched > len(feats):
-            warnings.append(f"EUSeaMap WFS returned {len(feats)} of {matched} features (server limit); "
-                            "use a smaller AOI or a local --habitats file")
+            warnings.append(f"EUSeaMap WFS returned {len(feats)} of {matched} features after {pages} page(s); "
+                            "habitat maps may have gaps")
             LOG.warning(warnings[-1])
-        LOG.info("EUSeaMap: %d features", len(feats))
+        LOG.info("EUSeaMap (%s): %d features in %d page(s)", layer, len(feats), pages)
         fc = {"type": "FeatureCollection", "features": feats}
         if src_dir:
             (src_dir / "habitats.geojson").write_text(json.dumps(fc), encoding="utf-8")
-        sources["habitats"] = {"source": "EMODnet Seabed Habitats EUSeaMap 2025", "layer": args.eusm_layer,
-                               "url": url, "licence": "CC-BY 4.0"}
+        sources["habitats"] = {"source": "EMODnet Seabed Habitats EUSeaMap 2025", "layer": layer,
+                               "url": url, "features": len(feats), "number_matched": matched, "pages": pages,
+                               "licence": "CC-BY 4.0"}
     else:
         p = Path(h)
         if not p.exists():
@@ -525,6 +685,8 @@ def fetch_habitats(args, grid: Grid, sources: dict, src_dir, warnings: list):
         g = shape(f["geometry"])
         if not g.is_valid:
             g = g.buffer(0)
+        if g.is_empty:
+            continue
         out.append((stransform(tf, g), f.get("properties") or {}, str(f.get("id", ""))))
     # The generalised EUSeaMap polygons overlap slightly and rasterize() lets later shapes win, so the
     # result would depend on the (unstable) WFS feature order: draw large polygons first, then by id.
@@ -533,13 +695,32 @@ def fetch_habitats(args, grid: Grid, sources: dict, src_dir, warnings: list):
 
 
 def rasterize_attr(feats, attr, grid: Grid):
-    """Rasterize a string attribute -> (codes uint16 array, {code: label})."""
+    """Rasterize a string attribute -> (codes uint16 array, {code: label}).
+
+    Placeholder values ('Na' in the EUNIS columns, 'Seabed' = substrate not known; both cover the
+    same deep-sea polygons in EUSeaMap 2025) are burnt as 0 = unclassified, so they neither count as a
+    habitat class nor let an overlapping polygon show through. Labels that differ only in case
+    ('SAND' / 'Sand') are merged, keeping the variant that is not all upper case.
+    """
     from rasterio.features import rasterize
-    labels = sorted({str(p.get(attr) or "").strip() for _, p in feats} - {""})
+
+    def norm(p):
+        s = str(p.get(attr) or "").strip()
+        return "" if s.lower() in MISSING_LABELS else s
+
+    variants: dict = {}
+    for _, p in feats:
+        s = norm(p)
+        if s:
+            variants.setdefault(s.lower(), set()).add(s)
+    canon = {k: sorted(v, key=lambda x: (x.isupper(), x))[0] for k, v in variants.items()}
+    labels = sorted(set(canon.values()))
     lut = {lab: i + 1 for i, lab in enumerate(labels)}
-    shapes = [(g, lut[str(p.get(attr) or "").strip()]) for g, p in feats
-              if str(p.get(attr) or "").strip() in lut]
-    if not shapes:
+    shapes = []
+    for g, p in feats:
+        s = norm(p)
+        shapes.append((g, lut[canon[s.lower()]] if s else 0))
+    if not labels:
         return np.zeros(grid.shape, "uint16"), {}
     arr = rasterize(shapes, out_shape=grid.shape, transform=grid.transform, fill=0, dtype="uint16")
     return arr, {v: k for k, v in lut.items()}
@@ -565,6 +746,9 @@ def fetch_env(args, grid: Grid, sources: dict, src_dir, warnings: list):
     if src.lower() == "biooracle":
         minx, miny, maxx, maxy = grid.bounds_wgs84(margin_deg=0.1)
         sources["environment"] = {}
+        # stay inside the dataset's coordinate range (0.05 deg cell centres -89.975..89.975, -179.975..179.975)
+        minx, maxx = max(minx, -179.975), min(maxx, 179.975)
+        miny, maxy = max(miny, -89.975), min(maxy, 89.975)
         for v in args.env_list:
             ds, var = BIOORACLE[v]
             sel = (f"{var}[(last)][({miny:.4f}):1:({maxy:.4f})][({minx:.4f}):1:({maxx:.4f})]")
@@ -997,7 +1181,8 @@ def run(args) -> dict:
                 add(s, arr, labels, f"EUSeaMap attribute '{attr}'")
                 unc = valid & (arr == 0)
                 if unc.any():
-                    warnings.append(f"{s}: {unc.sum()} valid sea cells not covered by EUSeaMap polygons "
+                    warnings.append(f"{s}: {unc.sum()} valid sea cells without an EUSeaMap value (no polygon or "
+                                    f"placeholder such as 'Na'/'Seabed') "
                                     f"({100 * unc.mean() / max(valid.mean(), 1e-12):.1f}% of AOI); left unclassified")
     else:
         for s in ("substrate", "biozone", "eunis"):

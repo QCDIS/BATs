@@ -14,6 +14,8 @@ rm -rf "$OUT" && mkdir -p "$OUT"
 echo "output folder: $OUT"
 IROISE="-5.25,48.30,-4.95,48.50"          # Iroise Sea / Ouessant, Brittany (rocky, heterogeneous)
 DOGGER="1.6,54.6,2.4,55.0"                # Dogger Bank, North Sea (sandy, homogeneous)
+NS="-4,51,9,61"                           # North Sea bbox used by BAT-SDM_MPAEU's validation
+EUROPE="-41,20,47,89"                     # MPA Europe study-area extent (BAT-SDM_MPAEU default AOI 'europe')
 run(){ name=$1; shift; mkdir -p $OUT/$name
   docker run --rm --name $NAME -v "$HERE/$OUT/$name:/output" $IMG "$@" > $OUT/$name.log 2>&1
   echo "$name exit=$?  args: $*"; }
@@ -32,6 +34,10 @@ docker run --rm --name $NAME --network none --entrypoint python -w /app $IMG -m 
 echo "### real runs (online: EMODnet Bathymetry WCS + EUSeaMap 2025 WFS + Bio-ORACLE v3 ERDDAP)"
 run iroise_online   --aoi "$IROISE" --save-sources true
 run dogger_online   --aoi "$DOGGER"
+echo "### North Sea (same AOI as BAT-SDM_MPAEU), 1 km, BPI radii x5: tiled WCS + paged WFS (_800 layer)"
+run northsea_sdm_aoi --aoi "$NS" --resolution 1000 --bpi-fine 1000,5000 --bpi-broad 5000,25000 --save-sources true
+echo "### MPA Europe study-area extent (BAT-SDM_MPAEU 'europe' AOI), 5 km, BPI radii x25 (~1,500 WCS tiles, ~190 WFS pages)"
+run europe_sdm_extent --aoi "$EUROPE" --resolution 5000 --bpi-fine 5000,25000 --bpi-broad 25000,125000 --timeout 300
 echo "### offline run from the bundled sample (--network none); must reproduce iroise_online"
 mkdir -p $OUT/iroise_offline
 docker run --rm --name $NAME --network none -v "$HERE/$OUT/iroise_offline:/output" $IMG --aoi "$IROISE" \
@@ -66,7 +72,8 @@ for f in no_args bad_bbox bad_window bad_env_var_env too_large sahara missing_ba
   echo "  $f: $(grep ERROR $OUT/$f.log | sed 's/^[0-9-]* [0-9:,]* //' | cut -c1-200)"; done
 echo "### independent validation (tests/validate_outputs.py)"
 docker run --rm --name $NAME --entrypoint python -v "$HERE/$OUT:/runs:ro" $IMG /app/tests/validate_outputs.py \
-  /runs/iroise_online /runs/dogger_online /runs/iroise_offline /runs/env_only_capdecreus
+  /runs/iroise_online /runs/dogger_online /runs/northsea_sdm_aoi /runs/europe_sdm_extent /runs/iroise_offline \
+  /runs/env_only_capdecreus
 echo "validate exit=$?"
 echo "### leftover containers"; docker ps -a --filter name=$NAME --format '{{.Names}}' | wc -l
 } 2>&1 | tee $OUT/commands_and_results.txt

@@ -292,6 +292,141 @@ def test_habitat_rasterization_independent_of_feature_order(tmp_path):
     assert {"Sand", "Rock", "Mud"} <= set(np.unique(rasters[0]))   # small polygon drawn on top
 
 
+def test_placeholder_and_case_labels(tmp_path):
+    """'Na' / 'Seabed' are unclassified (and mask what lies below); 'SAND' and 'Sand' are one class."""
+    import argparse
+
+    def sq(i, x0, x1, sub, eun):
+        return {"type": "Feature", "id": f"f.{i}", "properties": {"substrate": sub, "eunis2019d": eun},
+                "geometry": {"type": "Polygon", "coordinates": [[[x0, 54.0], [x1, 54.0], [x1, 54.3], [x0, 54.3],
+                                                                 [x0, 54.0]]]}}
+    feats = [sq(1, 2.0, 3.0, "Sand", "MC52: Atlantic circalittoral sand"),
+             sq(2, 2.4, 2.6, "Seabed", "Na"), sq(3, 2.7, 2.9, "SAND", "MC52: Atlantic circalittoral sand")]
+    p = tmp_path / "h.geojson"
+    p.write_text(json.dumps({"type": "FeatureCollection", "features": feats}))
+    grid = m.make_grid(m.resolve_aoi("2.0,54.0,3.0,54.3"), "EPSG:3035", 1000, 0, 10**6)
+    f = m.fetch_habitats(argparse.Namespace(habitats=str(p), habitats_required=False), grid, {}, None, [])
+    for attr in ("substrate", "eunis2019d"):
+        arr, labels = m.rasterize_attr(f, attr, grid)
+        assert len(labels) == 1 and list(labels.values())[0] in ("Sand", "MC52: Atlantic circalittoral sand")
+        assert (arr == 0).sum() > 0.1 * arr.size          # the 'Seabed'/'Na' strip is unclassified
+
+
+def test_eusm_layer_and_wcs_scale():
+    assert m.eusm_layer_for("auto", 200).endswith("_200") and m.eusm_layer_for("auto", 500).endswith("_400")
+    assert m.eusm_layer_for("auto", 1000).endswith("_800") and m.eusm_layer_for("x:y", 1000) == "x:y"
+    assert m.wcs_scale_factor(200) == 1.0 and m.wcs_scale_factor(250) == 1.0
+    assert 0.3 < m.wcs_scale_factor(1000) < 0.4
+
+
+def test_fetch_bounds_limited_to_aoi_plus_pad():
+    """EPSG:3035 rectangle around the MPA Europe extent spans -92..108 E; requests must stay near the AOI."""
+    g = m.make_grid(m.resolve_aoi("-41,20,47,89"), "EPSG:3035", 5000, 170_000, 10**7)
+    b = g.bounds_wgs84()
+    assert b[0] >= -180 and b[2] <= 180 and b[1] > 18 and b[3] <= 90
+    assert g.bounds_wgs84(margin_deg=0.005)[3] <= 90          # WFS rejects lat > 90 (HTTP 400)
+    assert b[0] < -41 and b[2] > 47 and b[1] < 20
+    small = m.make_grid(m.resolve_aoi("-5.25,48.30,-4.95,48.50"), "EPSG:3035", 200, 6800, 10**7)
+    sb = small.bounds_wgs84()
+    # AOI +- 6.8 km (+1 cell): ~0.06 deg lat, ~0.1 deg lon
+    assert -5.40 < sb[0] < -5.30 and -4.90 < sb[2] < -4.80 and 48.22 < sb[1] < 48.25 and 48.55 < sb[3] < 48.58
+
+
+def test_http_get_retries_bad_gateway(monkeypatch):
+    import io
+    import urllib.error
+    import urllib.request
+    calls = []
+
+    class Resp(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def fake_urlopen(req, timeout):
+        calls.append(1)
+        if len(calls) < 4:
+            raise urllib.error.HTTPError(req.full_url, 502, "Bad Gateway", {}, io.BytesIO(b""))
+        return Resp(b"ok")
+
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(m.time, "sleep", lambda s: None)
+    assert m.http_get("https://x/y", 5, retries=2) == b"ok" and len(calls) == 4   # 5xx: >= 5 attempts
+    calls.clear()
+    monkeypatch.setattr(urllib.request, "urlopen", lambda req, timeout: (_ for _ in ()).throw(
+        urllib.error.HTTPError(req.full_url, 404, "nf", {}, io.BytesIO(b"x"))))
+    with pytest.raises(m.NotFoundError):
+        m.http_get("https://x/y", 5)
+
+
+def test_tiled_wcs_mosaic(monkeypatch):
+    """Large AOIs are fetched as several WCS tiles (server limit) and mosaicked without seams."""
+    import argparse
+    import re
+    from rasterio.io import MemoryFile
+    from rasterio.transform import from_origin
+
+    def surface(lon, lat):
+        return -50 - 10 * (lon - 2) - 5 * (lat - 54)
+
+    calls = []
+
+    def fake_get(url, timeout, retries=3):
+        if "DescribeCoverage" in url:      # envelope lat 11..90, lon -70.5..4.5 (clips the AOI at 4.5 E)
+            return b"<x><gml:lowerCorner>11.0 -70.5</gml:lowerCorner><gml:upperCorner>90.0 4.5</gml:upperCorner></x>"
+        lon_lo = float(re.search(r"Long%28([-\d.]+)%2C", url).group(1))
+        if lon_lo > 4.5:
+            raise m.NotFoundError("HTTP 404: Empty intersection after subsetting")
+        lat0, lat1 = map(float, re.search(r"Lat%28([-\d.]+)%2C([-\d.]+)%29", url).groups())
+        lon0, lon1 = map(float, re.search(r"Long%28([-\d.]+)%2C([-\d.]+)%29", url).groups())
+        sf = re.search(r"SCALEFACTOR=([\d.]+)", url)
+        res = m.EMODNET_RES_DEG / (float(sf.group(1)) if sf else 1)
+        assert lon1 - lon0 <= m.WCS_TILE_DEG + 0.05 and lat1 - lat0 <= m.WCS_TILE_DEG + 0.05
+        lon = np.arange(lon0, lon1, res) + res / 2
+        lat = np.arange(lat1, lat0, -res) - res / 2
+        a = surface(*np.meshgrid(lon, lat)).astype("float32")
+        calls.append(url)
+        with MemoryFile() as mf:
+            with mf.open(driver="GTiff", width=a.shape[1], height=a.shape[0], count=1, dtype="float32",
+                         crs="EPSG:4326", transform=from_origin(lon0, lat1, res, res)) as d:
+                d.write(a, 1)
+            return mf.read()
+
+    flaky = {"n": 0}
+
+    def flaky_get(url, timeout, retries=3):
+        # the first tile request fails after all retries once (server error burst) -> retried in pass 2
+        if "GetCoverage" in url and flaky["n"] == 0:
+            flaky["n"] += 1
+            raise RuntimeError("request failed after 7 attempts: HTTP Error 502: Bad Gateway")
+        return fake_get(url, timeout, retries)
+
+    monkeypatch.setattr(m, "http_get", flaky_get)
+    monkeypatch.setattr(m.time, "sleep", lambda s: None)
+    aoi = m.resolve_aoi("1.0,53.0,6.0,56.0")
+    grid = m.make_grid(aoi, "EPSG:3035", 2000, 0, 10**6)
+    args = argparse.Namespace(bathymetry="emodnet", resolution=2000.0, wcs_url="https://x/wcs",
+                              bathy_coverage="emodnet__mean", timeout=10)
+    src = {}
+    a, tr, crs = m.fetch_bathymetry(args, grid, src, None)
+    # envelope clips the AOI at 4.5 E -> fewer tiles, all of them inside the coverage
+    assert src["bathymetry"]["tiles"] == len(calls) >= 4 and src["bathymetry"]["scale_factor"] < 1
+    assert all(float(re.search(r"Long%28([-\d.]+)%2C", u).group(1)) < 4.5 for u in calls)
+    z = m.warp_to_grid(a, tr, crs, grid, "average")
+    from rasterio.warp import transform as wt
+    rows, cols = np.mgrid[0:grid.height, 0:grid.width]
+    xs, ys = grid.transform * (cols + 0.5, rows + 0.5)
+    lon, lat = wt(grid.crs, "EPSG:4326", xs.ravel(), ys.ravel())
+    lon, lat = np.array(lon).reshape(z.shape), np.array(lat).reshape(z.shape)
+    expected = surface(lon, lat)
+    # corners outside the AOI and the part east of the coverage envelope are not fetched
+    inside = (lon > 1.0) & (lon < 4.45) & (lat > 53.0) & (lat < 56.0)
+    assert np.isnan(z[(lon > 4.6) & (lat > 53.2) & (lat < 55.8)]).all()
+    assert np.isfinite(z[inside]).mean() > 0.99 and np.nanmax(np.abs(z - expected)[inside]) < 0.2
+
+
 # ---------------------------------------------------------------- bundled real sample (offline)
 def test_bundled_iroise_sample(tmp_path):
     out = tmp_path / "iroise"

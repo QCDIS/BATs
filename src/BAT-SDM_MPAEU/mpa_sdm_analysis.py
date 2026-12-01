@@ -14,6 +14,25 @@ for one species / model / scenario / decade:
   area and % change),
 * writes clipped COGs, summary.json, summary.csv and a quick-look PNG.
 
+Data flow of one run (see ``run()``)::
+
+    CLI flags / MPA_* env vars --> parse_args()        validated parameters
+    --taxonid                  --> lookup_species()    name/taxonomy/licence from species-details.csv
+    taxonid/model/scenario     --> build_urls()        S3 URLs of prediction, current, mask, thresholds
+    --aoi                      --> resolve_aoi()       bbox or polygon in EPSG:4326
+    prediction COG             --> read_window()       only the cells covering the AOI
+    mask COG (one band)        --> keep cells where mask == 1 (and inside the polygon AOI)
+    thresholds.parquet         --> load_threshold()    threshold on the same 0-100 scale as the raster
+    cell areas (WGS84)         --> suitability_stats() mean/median/SD, suitable area (km2)
+    current COG (future only)  --> change_stats()      gain / loss / stable area, % change
+    everything                 --> output dir          *_cog.tif, quicklook.png, summary.json/.csv
+
+Inputs: the public MPA Europe bucket (or a local copy with the same layout,
+``--base-url``), the bundled species list and, optionally, a polygon file.
+Outputs (in ``--output-dir``): suitability_cog.tif, binary_cog.tif,
+change_cog.tif (future scenarios only), quicklook.png, summary.json and
+summary.csv.
+
 Every CLI flag can also be set via an ``MPA_*`` environment variable
 (CLI wins over env, env wins over default). See README.md.
 
@@ -49,22 +68,32 @@ LOG = logging.getLogger("mpa_sdm")
 DEFAULT_BASE_URL = "https://obis-maps.s3.amazonaws.com/sdm/species"
 MODEL_ACRO = "mpaeu"
 # CLI model name -> (method token in file names, model name in thresholds.parquet)
+# The names differ only for random forest: the files say "rf_classification_ds"
+# (down-sampled classification RF), the thresholds table says "rf".
 MODELS = {
     "ensemble": ("ensemble", "ensemble"),
     "maxent": ("maxent", "maxent"),
     "rf": ("rf_classification_ds", "rf"),
     "xgboost": ("xgboost", "xgboost"),
 }
+# "current" = 2000-2020 baseline; sspXXX = CMIP6 scenarios (Bio-ORACLE v3.0 layers).
 SCENARIOS = ["current", "ssp126", "ssp245", "ssp370", "ssp460", "ssp585"]
+# dec50 = mean of 2030-2050, dec100 = mean of 2080-2100 (only used for SSP scenarios).
 DECADES = ["dec50", "dec100"]
+# Band names (band descriptions) of the published *_what=mask_cog.tif file;
+# "none" means no mask is applied.
 MASKS = [
     "none", "native_ecoregions", "fit_ecoregions", "fit_region",
     "fit_region_max_depth", "convex_hull", "minbounding_circle", "buffer100m",
 ]
+# Column names in thresholds.parquet: p10 = 10th percentile training presence,
+# mtp = minimum training presence, max_spec_sens = maximum sensitivity +
+# specificity. "none" = no threshold (no suitable area, binary or change map).
 NAMED_THRESHOLDS = ["p10", "mtp", "max_spec_sens", "none"]
 # MPA Europe study-area extent (+-5 deg) used by the modelling pipeline
 # (mpaeu_sdm/codes/prepare_envdata.R: ext(-41, 47, 20, 89)).
 EUROPE_BBOX = (-41.0, 20.0, 47.0, 89.0)
+# WGS84 ellipsoid, used to compute true cell areas in km2 (see cell_area_km2)
 WGS84_A_KM = 6378.137              # semi-major axis
 WGS84_F = 1 / 298.257223563         # flattening
 SPECIES_CSV_DEFAULT = str(Path(__file__).resolve().parent / "data" / "species-details.csv")
@@ -72,6 +101,8 @@ SPECIES_CSV_DEFAULT = str(Path(__file__).resolve().parent / "data" / "species-de
 EXIT_OK, EXIT_ERROR, EXIT_INPUT, EXIT_NOTFOUND = 0, 1, 2, 3
 
 
+# The two exception types below are caught in main() and turned into exit
+# codes; any other exception gives exit code 1.
 class InputError(Exception):
     """Invalid user input -> exit code 2."""
 
@@ -84,6 +115,10 @@ class NotFoundError(Exception):
 # Parameter parsing
 # --------------------------------------------------------------------------
 def str2bool(v) -> bool:
+    """Parse a boolean from a CLI/env string (true/false, 1/0, yes/no, on/off; '' = False).
+
+    Raises argparse.ArgumentTypeError for anything else.
+    """
     if isinstance(v, bool):
         return v
     s = str(v).strip().lower()
@@ -94,6 +129,8 @@ def str2bool(v) -> bool:
     raise argparse.ArgumentTypeError(f"not a boolean: {v!r}")
 
 
+# Single table of all parameters; build_parser() turns each row into a CLI flag
+# whose default can be overridden by the matching MPA_* environment variable.
 # (dest, flag, env, type, default, help, choices)
 PARAMS = [
     ("taxonid", "--taxonid", "MPA_TAXONID", int, None, "WoRMS AphiaID of the species (required)", None),
@@ -122,6 +159,14 @@ PARAMS = [
 
 
 def build_parser(env=None) -> argparse.ArgumentParser:
+    """Build the argparse parser from PARAMS.
+
+    Precedence is CLI flag > MPA_* environment variable > built-in default:
+    a set (non-empty) environment variable replaces the argparse *default*,
+    so a flag given on the command line still wins. ``env`` defaults to
+    os.environ (tests pass a dict). Raises InputError if an env value cannot
+    be converted to the parameter's type.
+    """
     env = os.environ if env is None else env
     p = argparse.ArgumentParser(
         prog="mpa_sdm_analysis",
@@ -129,6 +174,7 @@ def build_parser(env=None) -> argparse.ArgumentParser:
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
     for dest, flag, envname, typ, default, hlp, choices in PARAMS:
+        # an empty env var counts as "not set" and keeps the built-in default
         if envname in env and env[envname] != "":
             try:
                 default = typ(env[envname])
@@ -145,6 +191,12 @@ def build_parser(env=None) -> argparse.ArgumentParser:
 
 
 def parse_args(argv=None, env=None) -> argparse.Namespace:
+    """Parse and validate CLI arguments (default: sys.argv) merged with MPA_* env vars.
+
+    Returns the argparse Namespace. Raises InputError for a missing or
+    non-positive taxonid, a value outside the allowed choices or an invalid
+    threshold; argparse itself exits with code 2 on unknown/malformed flags.
+    """
     env = os.environ if env is None else env
     p = build_parser(env)
     argv = list(sys.argv[1:] if argv is None else argv)
@@ -167,7 +219,12 @@ def parse_args(argv=None, env=None) -> argparse.Namespace:
 
 
 def parse_threshold(value):
-    """Return ('named', name) or ('value', float 0-100)."""
+    """Return ('named', name) or ('value', float 0-100).
+
+    Named thresholds (p10, mtp, max_spec_sens, none) are looked up later in
+    the species' thresholds.parquet (see load_threshold); a number is taken as
+    a value on the 0-100 suitability scale. Raises InputError otherwise.
+    """
     s = str(value).strip().lower()
     if s in NAMED_THRESHOLDS:
         return ("named", s)
@@ -181,6 +238,11 @@ def parse_threshold(value):
 
 
 def parse_bbox(text: str):
+    """Parse 'minx,miny,maxx,maxy' (EPSG:4326 degrees) into a float tuple.
+
+    Raises InputError for a wrong number of values, non-numbers, inverted
+    corners or coordinates outside the lon/lat range.
+    """
     parts = [x.strip() for x in str(text).split(",")]
     if len(parts) != 4:
         raise InputError(f"bbox must be 'minx,miny,maxx,maxy', got {text!r}")
@@ -195,8 +257,13 @@ def parse_bbox(text: str):
     return (minx, miny, maxx, maxy)
 
 
+# --------------------------------------------------------------------------
+# Area of interest (AOI)
+# --------------------------------------------------------------------------
 @dataclass
 class AOI:
+    """Area of interest. ``bounds`` selects the raster window; for a polygon
+    AOI, ``geometry`` further restricts the analysis to cells inside it."""
     kind: str            # 'bbox' or 'polygon'
     bounds: tuple        # (minx, miny, maxx, maxy) in EPSG:4326
     geometry: object = None  # GeoJSON-like mapping (polygon AOI only)
@@ -204,6 +271,12 @@ class AOI:
 
 
 def resolve_aoi(text: str) -> AOI:
+    """Turn the --aoi value into an AOI.
+
+    Checked in this order: 'europe' (also '' / 'default'), 'global', an
+    existing file path (read as polygon), a 'minx,miny,maxx,maxy' bbox.
+    Raises InputError if none of these match (e.g. a missing file).
+    """
     s = str(text).strip()
     if s.lower() in ("europe", "default", ""):
         return AOI("bbox", EUROPE_BBOX, label="europe")
@@ -219,6 +292,12 @@ def resolve_aoi(text: str) -> AOI:
 
 
 def _aoi_from_file(path: str) -> AOI:
+    """Read a polygon AOI (GeoJSON/GPKG/Shapefile) and dissolve it to one geometry.
+
+    The layer is reprojected to EPSG:4326 (the raster CRS); a file without CRS
+    is assumed to be EPSG:4326 already. Raises InputError if the file cannot
+    be read, is empty, or does not contain polygons.
+    """
     try:
         import geopandas as gpd
         from shapely.geometry import mapping
@@ -234,6 +313,8 @@ def _aoi_from_file(path: str) -> AOI:
         LOG.warning("AOI file has no CRS; assuming EPSG:4326")
         gdf = gdf.set_crs(4326)
     gdf = gdf.to_crs(4326)
+    # merge all features into one (Multi)Polygon; union_all() is the newer
+    # geopandas name, unary_union the older one
     geom = gdf.geometry.union_all() if hasattr(gdf.geometry, "union_all") else gdf.geometry.unary_union
     if geom.is_empty or geom.geom_type not in ("Polygon", "MultiPolygon"):
         raise InputError(f"AOI file {path} must contain polygon geometries (got {geom.geom_type})")
@@ -243,11 +324,24 @@ def _aoi_from_file(path: str) -> AOI:
 # --------------------------------------------------------------------------
 # URL building
 # --------------------------------------------------------------------------
+# Bucket layout (one folder per species and model realisation):
+#   {base}/taxonid={ID}/model=mpaeu/
+#       predictions/taxonid={ID}_model=mpaeu_method={METHOD}_scen={SCEN}_cog.tif
+#       predictions/taxonid={ID}_model=mpaeu_what=mask_cog.tif
+#       metrics/taxonid={ID}_model=mpaeu_what=thresholds.parquet
+#       taxonid={ID}_model=mpaeu_what=log.json
 def species_root(base_url: str, taxonid: int, acro: str = MODEL_ACRO) -> str:
+    """Folder of one species' model outputs: {base}/taxonid={ID}/model={acro}."""
     return f"{base_url.rstrip('/')}/taxonid={taxonid}/model={acro}"
 
 
 def scenario_token(scenario: str, decade: str) -> str:
+    """Value of the ``scen=`` token in the file name.
+
+    'current' has no period (decade is ignored); future scenarios combine
+    scenario and period, e.g. 'ssp245_dec50'. Raises InputError for an
+    unknown decade.
+    """
     if scenario == "current":
         return "current"
     if decade not in DECADES:
@@ -256,13 +350,23 @@ def scenario_token(scenario: str, decade: str) -> str:
 
 
 def build_urls(base_url, taxonid, model, scenario, decade, acro=MODEL_ACRO) -> dict:
+    """Return the URLs (or local paths) of all files a run may need.
+
+    Keys: 'prediction' (requested scenario), 'current' (baseline of the same
+    algorithm, for the change analysis), 'mask', 'thresholds' and 'log' (used
+    only to tell "species not modelled" from "scenario/model missing").
+    Raises InputError for an unknown model or scenario.
+    """
     if model not in MODELS:
         raise InputError(f"model must be one of {list(MODELS)}, got {model!r}")
     if scenario not in SCENARIOS:
         raise InputError(f"scenario must be one of {SCENARIOS}, got {scenario!r}")
     root = species_root(base_url, taxonid, acro)
     pre = f"taxonid={taxonid}_model={acro}"
+    # file-name method token, e.g. "rf" -> "rf_classification_ds"
     method = MODELS[model][0]
+    # template with a {scen} placeholder (doubled braces survive the f-string),
+    # filled below for the requested scenario and for "current"
     pred = f"{root}/predictions/{pre}_method={method}_scen={{scen}}_cog.tif"
     return {
         "prediction": pred.format(scen=scenario_token(scenario, decade)),
@@ -274,10 +378,13 @@ def build_urls(base_url, taxonid, model, scenario, decade, acro=MODEL_ACRO) -> d
 
 
 def is_remote(path: str) -> bool:
+    """True for http(s) URLs, False for local paths (a local mirror of the bucket)."""
     return path.startswith(("http://", "https://"))
 
 
 def gdal_path(url: str) -> str:
+    """Path for rasterio/GDAL: remote files are read via /vsicurl/, which fetches
+    only the byte ranges (tiles) needed instead of the whole global file."""
     return f"/vsicurl/{url}" if is_remote(url) else url
 
 
@@ -298,11 +405,13 @@ def resource_exists(url: str, retries: int = 3) -> bool:
         except urllib.error.URLError:
             if attempt == retries - 1:
                 raise
+        # other HTTP errors / network problems: back off (2 s, 4 s, ...) and retry
         time.sleep(2 * (attempt + 1))
     return False
 
 
 def read_bytes(url: str) -> bytes:
+    """Download a whole (small) file, e.g. thresholds.parquet, or read it locally."""
     if not is_remote(url):
         return Path(url).read_bytes()
     with urllib.request.urlopen(url, timeout=60) as r:
@@ -313,7 +422,11 @@ def read_bytes(url: str) -> bytes:
 # Species list
 # --------------------------------------------------------------------------
 def lookup_species(csv_path: str, taxonid: int) -> dict | None:
-    """Return the species row as dict, None if CSV unavailable. Raises NotFoundError if absent."""
+    """Return the species row as dict, None if CSV unavailable. Raises NotFoundError if absent.
+
+    The check runs before any download, so an AphiaID without a published
+    model fails fast with exit code 3. '' or 'none' skips the check.
+    """
     if not csv_path or str(csv_path).lower() == "none":
         return None
     if not os.path.exists(csv_path):
@@ -332,6 +445,12 @@ def lookup_species(csv_path: str, taxonid: int) -> dict | None:
 # Raster helpers
 # --------------------------------------------------------------------------
 def configure_gdal_env():
+    """Set GDAL options for fast anonymous reads of COGs over HTTPS.
+
+    Only fills in variables that are not already set, so users can override
+    them: no directory listing on open, only .tif via curl, unsigned (public)
+    S3 access, HTTP retries and an in-memory block cache.
+    """
     defaults = {
         "GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR",
         "CPL_VSIL_CURL_ALLOWED_EXTENSIONS": ".tif",
@@ -357,8 +476,15 @@ def cell_area_km2(transform, height: int) -> np.ndarray:
 
     Returns shape (height, 1). Area of a cell between latitudes p1, p2 and dlon
     radians is  b^2 * dlon / 2 * |q(p2) - q(p1)|  (b = semi-minor axis).
+
+    All cells of one row have the same area, so one value per row is enough;
+    the (height, 1) column broadcasts over the columns of the window. A
+    0.05 deg cell is ~31 km2 at the equator and shrinks towards the poles,
+    which is why areas are not simply cell count x constant.
     """
     b = WGS84_A_KM * (1 - WGS84_F)
+    # transform.a = cell width (deg), transform.e = cell height (deg, negative
+    # for north-up), transform.f = latitude of the window's top edge
     dlon = math.radians(abs(transform.a))
     top = transform.f + np.arange(height) * transform.e
     bottom = top + transform.e
@@ -369,7 +495,18 @@ def cell_area_km2(transform, height: int) -> np.ndarray:
 
 
 def read_window(path, bounds, band=1, band_name=None):
-    """Read a window of one band covering `bounds`. Returns (masked array, transform, profile)."""
+    """Read a window of one band covering `bounds`. Returns (masked array, transform, profile).
+
+    Only the cells overlapping the AOI bounds are read (no reprojection: the
+    published grids are EPSG:4326 and the AOI is already in EPSG:4326). The
+    window is snapped outward to whole cells, so the returned grid is aligned
+    with the source grid and the same for every layer of a species. Cells
+    equal to the file's nodata value are masked. ``band_name`` selects a band
+    by its description (used for the mask file); it overrides ``band``.
+    The returned transform/profile describe the window, not the whole file.
+    Raises InputError for a wrong CRS, no overlap or a sub-cell AOI, and
+    NotFoundError for an unknown band name.
+    """
     import rasterio
     from rasterio.windows import from_bounds
 
@@ -379,12 +516,15 @@ def read_window(path, bounds, band=1, band_name=None):
         if band_name is not None:
             if band_name not in src.descriptions:
                 raise NotFoundError(f"band {band_name!r} not found in {path}; available: {src.descriptions}")
+            # rasterio band numbers are 1-based
             band = src.descriptions.index(band_name) + 1
+        # clip the AOI bounds to the raster extent
         b = src.bounds
         minx, miny = max(bounds[0], b.left), max(bounds[1], b.bottom)
         maxx, maxy = min(bounds[2], b.right), min(bounds[3], b.top)
         if minx >= maxx or miny >= maxy:
             raise InputError(f"AOI {bounds} does not overlap raster bounds {tuple(b)}")
+        # fractional window (row/column offsets in cells) of those bounds
         fw = from_bounds(minx, miny, maxx, maxy, transform=src.transform)
         # snap outward to whole cells; the published grid origin is off by ~1e-6 deg,
         # so tolerate 1/1000 of a cell to avoid reading an extra row/column
@@ -396,7 +536,9 @@ def read_window(path, bounds, band=1, band_name=None):
         win = rasterio.windows.Window(c0, r0, c1 - c0, r1 - r0)
         if win.width < 1 or win.height < 1:
             raise InputError(f"AOI {bounds} is smaller than one raster cell")
+        # masked=True: nodata cells (255 in the published uint8 files) are masked
         data = src.read(band, window=win, masked=True)
+        # georeferencing of the window: top-left corner at the window origin
         transform = src.window_transform(win)
         profile = src.profile.copy()
         profile.update(width=int(win.width), height=int(win.height), transform=transform, count=1)
@@ -405,7 +547,12 @@ def read_window(path, bounds, band=1, band_name=None):
 
 
 def aoi_mask(aoi: AOI, transform, shape) -> np.ndarray:
-    """True where the cell is inside the AOI."""
+    """True where the cell is inside the AOI.
+
+    For a bbox AOI every cell of the window is inside. For a polygon, a cell
+    counts as inside when its centre falls inside the polygon (rasterio's
+    default, all_touched=False).
+    """
     if aoi.kind != "polygon":
         return np.ones(shape, dtype=bool)
     from rasterio.features import geometry_mask
@@ -413,7 +560,11 @@ def aoi_mask(aoi: AOI, transform, shape) -> np.ndarray:
 
 
 def detect_scale(arr: np.ma.MaskedArray, dtype: str) -> float:
-    """Upper end of the suitability scale: 100 for 0-100 integers, 1 for 0-1 floats."""
+    """Upper end of the suitability scale: 100 for 0-100 integers, 1 for 0-1 floats.
+
+    The published files are uint8 0-100; float input is checked by its
+    maximum value so that thresholds are converted to the matching scale.
+    """
     if np.issubdtype(np.dtype(dtype), np.integer):
         return 100.0
     vmax = float(arr.max()) if arr.count() else 0.0
@@ -424,8 +575,16 @@ def detect_scale(arr: np.ma.MaskedArray, dtype: str) -> float:
 # Statistics
 # --------------------------------------------------------------------------
 def suitability_stats(values: np.ma.MaskedArray, area_row: np.ndarray, threshold) -> dict:
-    """Stats over unmasked cells. `threshold` on the same scale as values (None -> no area)."""
+    """Stats over unmasked cells. `threshold` on the same scale as values (None -> no area).
+
+    Unmasked = has data, inside the AOI and inside the mask. ``area_row`` is
+    the per-row cell area from cell_area_km2(). A cell is "suitable" when its
+    value is >= threshold. SD is the population SD (ddof=0). Returns a dict
+    (the ``statistics`` block of summary.json); values are None when there
+    are no valid cells or no threshold.
+    """
     valid = ~np.ma.getmaskarray(values)
+    # 1-D arrays of the valid cells' values and their areas (km2)
     v = np.asarray(values.data, dtype="float64")[valid]
     area = np.broadcast_to(area_row, values.shape)[valid]
     out = {"n_cells": int(v.size), "valid_area_km2": float(area.sum())}
@@ -453,6 +612,12 @@ def change_stats(current: np.ma.MaskedArray, future: np.ma.MaskedArray, area_row
     """Binary change on cells valid in both layers.
 
     Returns (stats dict, change array uint8: 0 unsuitable both, 1 loss, 2 stable, 3 gain, 255 nodata).
+
+    Both layers are made binary with the same threshold (suitable = value >=
+    threshold). Per cell: gain = suitable only in the future, loss = suitable
+    only now, stable = suitable in both. Only cells valid in both layers are
+    used, so gain + stable = future area and loss + stable = current area.
+    pct_change = (future - current) / current * 100 (None if current is 0).
     """
     valid = ~np.ma.getmaskarray(current) & ~np.ma.getmaskarray(future)
     cur = np.asarray(current.data, dtype="float64") >= threshold
@@ -461,6 +626,7 @@ def change_stats(current: np.ma.MaskedArray, future: np.ma.MaskedArray, area_row
     gain = valid & fut & ~cur
     loss = valid & cur & ~fut
     stable = valid & cur & fut
+    # a(m): total area (km2) of the cells where m is True
     a = lambda m: float(area[m].sum())
     cur_area, fut_area = a(valid & cur), a(valid & fut)
     stats = {
@@ -476,6 +642,8 @@ def change_stats(current: np.ma.MaskedArray, future: np.ma.MaskedArray, area_row
             np.asarray(future.data, "float64")[valid].mean() - np.asarray(current.data, "float64")[valid].mean()
         ) if valid.any() else None,
     }
+    # change map: start as nodata (255), then label valid cells; gain/loss/stable
+    # are disjoint, so the order of the assignments does not matter
     code = np.full(current.shape, 255, dtype="uint8")
     code[valid] = 0
     code[loss] = 1
@@ -488,6 +656,13 @@ def change_stats(current: np.ma.MaskedArray, future: np.ma.MaskedArray, area_row
 # Output helpers
 # --------------------------------------------------------------------------
 def write_cog(path, array, profile, nodata, dtype="uint8", description=None):
+    """Write a single-band 2-D array as a Cloud-Optimised GeoTIFF (DEFLATE).
+
+    CRS and transform come from ``profile`` (the window read by read_window).
+    The data are first written to a tiled GeoTIFF in a temp dir, then copied
+    with the COG driver, which adds overviews (nearest resampling, so class
+    codes stay intact). ``description`` becomes the band description.
+    """
     import rasterio
     from rasterio.shutil import copy as rio_copy
 
@@ -508,13 +683,20 @@ def write_cog(path, array, profile, nodata, dtype="uint8", description=None):
 
 
 def quicklook_png(path, suit, transform, title, scale, second=None, second_kind=None):
+    """Write a quick-look PNG: suitability map, plus an optional second panel.
+
+    ``second`` is the change map (second_kind='change': 0-3 codes) or the
+    binary map (0/1); 255 is shown as no data (grey background).
+    """
     import matplotlib
+    # non-interactive backend: works in a container without a display
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.colors import ListedColormap, BoundaryNorm
     from matplotlib.patches import Patch
 
     h, w = suit.shape
+    # map extent (left, right, bottom, top) in degrees, for axis labels in lon/lat
     extent = (transform.c, transform.c + w * transform.a, transform.f + h * transform.e, transform.f)
     ncol = 2 if second is not None else 1
     fig, axes = plt.subplots(1, ncol, figsize=(7 * ncol, 6), squeeze=False)
@@ -534,6 +716,7 @@ def quicklook_png(path, suit, transform, title, scale, second=None, second_kind=
             cols = ["#f0f0f0", "#2c7fb8"]
             labels = ["unsuitable", "suitable"]
         cmap = ListedColormap(cols)
+        # one colour per integer class code 0, 1, 2, ...
         norm = BoundaryNorm(np.arange(len(cols) + 1) - 0.5, len(cols))
         ax2.imshow(np.ma.masked_equal(second, 255), extent=extent, cmap=cmap, norm=norm, interpolation="nearest")
         ax2.legend(handles=[Patch(color=c, label=l) for c, l in zip(cols, labels)], loc="lower left", fontsize=8)
@@ -547,6 +730,11 @@ def quicklook_png(path, suit, transform, title, scale, second=None, second_kind=
 
 
 def flatten(d, prefix=""):
+    """Flatten a nested dict to one level for summary.csv.
+
+    Nested keys are joined with '.', e.g. {'change': {'gain_area_km2': 1}}
+    -> {'change.gain_area_km2': 1}; lists are joined with ';'.
+    """
     out = {}
     for k, v in d.items():
         key = f"{prefix}{k}"
@@ -563,15 +751,27 @@ def flatten(d, prefix=""):
 # Main workflow
 # --------------------------------------------------------------------------
 def load_threshold(args, urls, scale):
+    """Resolve --threshold to a value on the raster's scale.
+
+    Returns (value, label): value is None for 'none'; label records where the
+    value came from ('user:40', 'p10:0.71', 'none') and goes to summary.json.
+    - numeric: given on the 0-100 scale, rescaled to the raster scale;
+    - p10 / mtp / max_spec_sens: read from the species' thresholds.parquet,
+      row of the selected algorithm (stored 0-1, converted to 0-100).
+    Raises NotFoundError if the parquet file or the algorithm's row is
+    missing, InputError if the threshold column is missing.
+    """
     kind, val = parse_threshold(args.threshold)
     if kind == "value":
         return val * scale / 100.0, f"user:{val:g}"
     if val == "none":
         return None, "none"
+    # named threshold: one row per algorithm, one column per threshold type
     if not resource_exists(urls["thresholds"]):
         raise NotFoundError(f"thresholds file not found: {urls['thresholds']}")
     import pandas as pd
     th = pd.read_parquet(io.BytesIO(read_bytes(urls["thresholds"])))
+    # model name as used in the parquet, e.g. "rf" (not the file token)
     name = MODELS[args.model][1]
     row = th[th["model"] == name]
     if row.empty:
@@ -585,6 +785,15 @@ def load_threshold(args, urls, scale):
 
 
 def run(args) -> dict:
+    """Run the whole analysis for parsed ``args`` and write all outputs.
+
+    Steps: build URLs and AOI -> check the species and that the files exist
+    -> read prediction window -> apply AOI polygon and mask -> threshold ->
+    statistics -> write suitability/binary COGs -> (future scenarios) read
+    current, compute change, write change COG -> quick-look PNG ->
+    summary.json / summary.csv. Returns the summary dict.
+    Raises InputError / NotFoundError (exit codes 2 / 3) or other errors.
+    """
     configure_gdal_env()
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -606,6 +815,8 @@ def run(args) -> dict:
     # existence checks -> clear error messages instead of GDAL tracebacks
     LOG.info("checking source files")
     if not resource_exists(urls["prediction"]):
+        # log.json exists for every modelled species: if it is missing too, the
+        # species has no model at all; otherwise only this model/scenario is missing
         root_ok = resource_exists(urls["log"])
         if not root_ok:
             raise NotFoundError(f"no published model for AphiaID {args.taxonid}: {urls['log']} not found")
@@ -616,25 +827,32 @@ def run(args) -> dict:
         raise NotFoundError(f"current prediction not found: {urls['current']}")
 
     LOG.info("reading prediction window: %s", urls["prediction"])
+    # read only the AOI window (band 1 = suitability; the ensemble's SD band is not used)
     pred, transform, profile = read_window(gdal_path(urls["prediction"]), aoi.bounds)
     scale = detect_scale(pred, profile["dtype"])
     LOG.info("window %dx%d cells, dtype %s, nodata %s, scale 0-%g",
              pred.shape[1], pred.shape[0], profile["dtype"], profile.get("nodata"), scale)
 
+    # `keep` = cells to analyse: inside the AOI (polygon) AND inside the mask
     keep = aoi_mask(aoi, transform, pred.shape)
     mask_cells = None
     if args.mask != "none":
         LOG.info("reading mask band %s", args.mask)
+        # the mask file has one band per mask type, selected by band name
         m, mt, _ = read_window(gdal_path(urls["mask"]), aoi.bounds, band_name=args.mask)
         if m.shape != pred.shape or not mt.almost_equals(transform):
             raise RuntimeError("mask grid does not match prediction grid")
+        # mask band semantics: 1 = inside the mask (keep), anything else or
+        # nodata = outside (dropped)
         mask_cells = np.ma.filled(m, 0) == 1
         keep &= mask_cells
 
     def apply(a):
+        """Mask cells that are nodata in `a` or outside `keep` (AOI and mask)."""
         return np.ma.array(a.data, mask=np.ma.getmaskarray(a) | ~keep)
 
     pred = apply(pred)
+    # one area value (km2) per grid row, reused for all statistics
     area_row = cell_area_km2(transform, pred.shape[0])
     thr, thr_label = load_threshold(args, urls, scale)
     LOG.info("threshold %s -> %s (on 0-%g scale)", thr_label, thr, scale)
@@ -643,6 +861,7 @@ def run(args) -> dict:
     if stats["n_cells"] == 0:
         LOG.warning("no valid cells in AOI after masking")
 
+    # summary.json content; outputs and change blocks are filled in below
     result = {
         "tool": {"name": "mpa_sdm_analysis", "version": __version__,
                  "run_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")},
@@ -676,6 +895,7 @@ def run(args) -> dict:
     if args.mask == "none":
         result["sources"].pop("mask", None)
 
+    # suitability COG: same dtype as the source; all dropped cells become nodata
     nodata = 255 if profile["dtype"] == "uint8" else -9999
     suit_out = np.ma.filled(pred.astype(profile["dtype"]), nodata)
     f = out_dir / "suitability_cog.tif"
@@ -684,11 +904,14 @@ def run(args) -> dict:
 
     binary = None
     if args.binary and thr is not None:
+        # 1 = suitable (>= threshold), 0 = not suitable, 255 = no data / dropped
         binary = np.where(np.ma.getmaskarray(pred), 255, (pred.data >= thr).astype("uint8")).astype("uint8")
         f = out_dir / "binary_cog.tif"
         write_cog(f, binary, profile, 255, description=f"suitable_ge_{thr:g}")
         result["outputs"]["binary"] = f.name
 
+    # future scenario: compare with the current layer of the same algorithm,
+    # same window, same AOI/mask and same threshold
     change = None
     if future and args.compare_current:
         if thr is None:
@@ -712,6 +935,7 @@ def run(args) -> dict:
         name = result["species"]["scientific_name"] or f"AphiaID {args.taxonid}"
         scen = args.scenario + (f" {decade}" if decade else "")
         title = f"{name} - {args.model} - {scen} - mask {args.mask} - threshold {thr_label}"
+        # second panel: change map for future scenarios, else the binary map (if any)
         second, kind = (change, "change") if change is not None else (binary, "binary")
         f = out_dir / "quicklook.png"
         quicklook_png(f, np.ma.masked_equal(suit_out, nodata), transform, title, scale, second, kind)
@@ -722,6 +946,7 @@ def run(args) -> dict:
     result["runtime_s"] = round(time.time() - t0, 2)
     with open(out_dir / "summary.json", "w", encoding="utf-8") as fh:
         json.dump(result, fh, indent=2)
+    # summary.csv: the same content as one flat row (without the file list)
     flat = flatten({k: v for k, v in result.items() if k != "outputs"})
     with open(out_dir / "summary.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(flat))
@@ -735,6 +960,11 @@ def run(args) -> dict:
 
 
 def main(argv=None) -> int:
+    """CLI entry point: parse arguments, run, and map errors to exit codes.
+
+    0 = success, 2 = invalid input (InputError), 3 = species / remote file not
+    found (NotFoundError), 1 = any other error (full traceback in the log).
+    """
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", stream=sys.stderr)
     try:
         args = parse_args(argv)

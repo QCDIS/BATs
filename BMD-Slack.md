@@ -49,3 +49,7 @@ Please let me know if you need any further information or details on these BATs!
 Best regards,
 
 Quan Pan
+
+# 20261201, wp5 monthly meeting
+
+BATs output for policy (stack holder), may from WP1.

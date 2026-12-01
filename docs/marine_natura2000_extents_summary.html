@@ -219,6 +219,7 @@ function geometryCentroid(geometry) {
 }
 let selectedFeature=null;
 let restoreSelectedFeature=null;
+const selectedFeatureStyle={color:'#ffd43b',weight:4,fillColor:'#ffd43b',fillOpacity:.65,opacity:1};
 function highlightFeature(layer) {
   if(restoreSelectedFeature) restoreSelectedFeature();
   selectedFeature=layer;
@@ -232,11 +233,11 @@ function highlightFeature(layer) {
       }
     };
     layer.setRadius(Math.max(originalRadius+4,10));
-    layer.setStyle({color:'#ffd43b',weight:4,fillOpacity:1});
+    layer.setStyle(selectedFeatureStyle);
   } else if(layer.setStyle) {
     const originalStyle={...layer.options};
     restoreSelectedFeature=()=>layer.setStyle(originalStyle);
-    layer.setStyle({color:'#ffd43b',weight:4,fillColor:'#ffd43b',fillOpacity:.55});
+    layer.setStyle(selectedFeatureStyle);
     if(layer.bringToFront) layer.bringToFront();
   }
 }

@@ -155,7 +155,7 @@ DEFAULTS = {
         "mount_crest_dbs": None,
         "download_url": "https://zenodo.org/records/23298141/files",
         "search_algo": "blast",
-        "min_score": None,          # None: 155 for blast, 0.75 for vsearch
+        "min_score": None,          # None: CREST_DEFAULT_MIN_SCORE (155 for blast, 0.75 for vsearch)
         "min_smlrty": True,
         "score_drop": 2.0,
         "threads": None,            # None: the global threads
@@ -185,6 +185,45 @@ PEMA_CREST_DBS = {"unite2025": "unite2025"}                      # downloaded fr
 PEMA_RDP_DBS = {"12S_v200": "12S_v200", "12S_v2.0.0": "12S_v200", "midori_1": "midori_1", "midori_2": "midori_2"}
 RDP_BUILTIN_GENES = ["16srrna", "fungallsu", "fungalits_warcup", "fungalits_unite"]  # shipped with RDPClassifier 2.13
 NCBI_DATASETS_API = "https://api.ncbi.nlm.nih.gov/datasets/v2"
+
+# ---------------------------------------------------------------------------------------------
+# FIXED SETTINGS: limits, retries and file-format facts used by the steps below. These are not user
+# parameters (those are in DEFAULTS); they are gathered here so that every number in the code has a name.
+# ---------------------------------------------------------------------------------------------
+# crest4 --min_score when crest.min_score is not set, per crest.search_algo (PEMA's defaults)
+CREST_DEFAULT_MIN_SCORE = {"blast": 155.0, "vsearch": 0.75}
+# Building a CREST database (as make_new_crest_db.py): minimum similarity of a hit per tree depth,
+# CREST_SMLRTY_DEEPEST at the deepest level, CREST_SMLRTY_STEP less for each level up, 0 for the top levels
+CREST_SMLRTY_DEEPEST = 0.99
+CREST_SMLRTY_STEP = 0.02
+CREST_SMLRTY_FREE_LEVELS = 3            # depths 0, 1, 2 (root, domain, ...) get 0
+NEWICK_RECURSION_LIMIT = 10000          # the Newick writer recurses once per taxonomy level
+
+# NCBI Taxonomy (Datasets API) rate limits: requests at once, and seconds between requests of one worker
+NCBI_MAX_PARALLEL_WITH_KEY, NCBI_MAX_PARALLEL_NO_KEY = 4, 2
+NCBI_MIN_SLEEP_WITH_KEY, NCBI_MIN_SLEEP_NO_KEY = 0.1, 0.4
+NCBI_TIMEOUT_S = 60                     # per request
+NCBI_RETRIES = 3                        # extra attempts after a rate-limit / server / network error
+NCBI_RETRY_BACKOFF_S = 2                # pause before retry n = n * NCBI_RETRY_BACKOFF_S seconds
+NCBI_RETRY_HTTP_CODES = (429, 500, 502, 503, 504)
+NCBI_ERROR_TEXT_CHARS = 500             # characters of an unexpected NCBI response kept in the error report
+
+# Reference database downloads (crest.download_url, rdp.download_url)
+DOWNLOAD_ATTEMPTS = 10
+DOWNLOAD_RETRY_WAIT_S = 10
+DOWNLOAD_TIMEOUT_S = 120
+DOWNLOAD_CHUNK_BYTES = 1 << 20          # 1 MiB
+USER_AGENT = "bmd-bat-edna-pema"        # sent with every HTTP request
+
+# Tools
+JAVA_HEAP_FRACTION = 0.9                # RDPClassifier's Java heap (-Xmx): this share of rdp.memory / rdp.train.memory
+JAVA_MIN_HEAP_MB = 512                  # ... but at least this
+FASTP_MAX_THREADS = 16                  # fastp uses at most 16 worker threads
+FASTQ_LINES_PER_READ = 4
+
+# Error messages
+TOOL_STDERR_TAIL_LINES = 25             # last lines of a failed tool's stderr shown in the error
+MAX_LISTED_PROBLEMS = 20                # items listed in an error message (problems, missing sequences, ...)
 
 
 class PemaError(Exception):
@@ -232,7 +271,7 @@ def run(cmd, cwd=None, stdin_path=None, stdout_path=None, env=None, quiet=False)
     if LOG_HANDLE and err:
         LOG_HANDLE.write(err if err.endswith("\n") else err + "\n")
     if proc.returncode != 0:
-        tail = "\n".join(err.strip().splitlines()[-25:])
+        tail = "\n".join(err.strip().splitlines()[-TOOL_STDERR_TAIL_LINES:])
         raise PemaError(f"{cmd[0]} failed (exit code {proc.returncode}):\n{tail}")
     if not quiet and err.strip() and not LOG_HANDLE:
         sys.stderr.write(err)
@@ -347,8 +386,8 @@ def resolve_params(cfg):
         raise PemaError(f"clustering_algo '{p['clustering_algo']}' is not supported. Please select {', '.join(CLUSTERING)}.")
     if p["classifier"] not in CLASSIFIERS:
         raise PemaError(f"classifier '{p['classifier']}' is not supported. Please select 'crest' or 'rdp'.")
-    p["threads"] = int(value_or(p.get("threads"), 3))
-    p["min_oligotons"] = int(value_or(p.get("min_oligotons"), 5))
+    p["threads"] = int(value_or(p.get("threads"), DEFAULTS["threads"]))
+    p["min_oligotons"] = int(value_or(p.get("min_oligotons"), DEFAULTS["min_oligotons"]))
 
     # cutadapt: on for ITS (PEMA), or when explicitly enabled
     ca = p["cutadapt"] = dict(p.get("cutadapt") or {})
@@ -371,7 +410,7 @@ def resolve_params(cfg):
     # swarm
     if p["clustering_algo"] == "swarm":
         sw = p["swarm"] = dict(p.get("swarm") or {})
-        d = int(value_or(sw.get("differences"), 1))
+        d = int(value_or(sw.get("differences"), DEFAULTS["swarm"]["differences"]))
         sw["differences"] = d
         if d != 1 and sw.get("fastidious") is True:
             sw["fastidious"] = False
@@ -386,7 +425,7 @@ def resolve_params(cfg):
     # vsearch
     if p["clustering_algo"] == "vsearch":
         vs = p["vsearch"] = dict(p.get("vsearch") or {})
-        vs["threshold"] = float(value_or(vs.get("threshold"), 0.97))
+        vs["threshold"] = float(value_or(vs.get("threshold"), DEFAULTS["vsearch"]["threshold"]))
         vs["min_oligotons"] = int(value_or(vs.get("min_oligotons"), p["min_oligotons"]))
         if not 0 < vs["threshold"] <= 1:
             raise PemaError(f"vsearch.threshold must be between 0 and 1 (e.g. 0.97), not {vs['threshold']}.")
@@ -397,11 +436,11 @@ def resolve_params(cfg):
             raise PemaError("clustering_algo dada2 needs R and DADA2: use the image built with "
                             "--build-arg WITH_DADA2=true (bmd-bat-edna-pema:1.0.0-dada2).")
         dd = p["dada2"] = dict(p.get("dada2") or {})
-        dd["pool"] = str(value_or(dd.get("pool"), False)).lower()
-        dd["min_overlap"] = int(value_or(dd.get("min_overlap"), 12))
-        dd["max_mismatch"] = int(value_or(dd.get("max_mismatch"), 0))
-        dd["chimera_method"] = value_or(dd.get("chimera_method"), "consensus")
-        dd["nbases"] = float(value_or(dd.get("nbases"), 1e8))
+        dd["pool"] = str(value_or(dd.get("pool"), DEFAULTS["dada2"]["pool"])).lower()
+        dd["min_overlap"] = int(value_or(dd.get("min_overlap"), DEFAULTS["dada2"]["min_overlap"]))
+        dd["max_mismatch"] = int(value_or(dd.get("max_mismatch"), DEFAULTS["dada2"]["max_mismatch"]))
+        dd["chimera_method"] = value_or(dd.get("chimera_method"), DEFAULTS["dada2"]["chimera_method"])
+        dd["nbases"] = float(value_or(dd.get("nbases"), DEFAULTS["dada2"]["nbases"]))
         if dd["pool"] not in ("false", "true", "pseudo"):
             raise PemaError(f"dada2.pool must be false, true or pseudo, not {dd['pool']}.")
         if dd["chimera_method"] not in ("consensus", "pooled", "per-sample"):
@@ -422,12 +461,13 @@ def resolve_params(cfg):
     nc = p["ncbi_taxonomy"] = dict(p.get("ncbi_taxonomy") or {})
     nc["get_ncbi_taxonomy"] = as_bool(nc.get("get_ncbi_taxonomy"))
     nc["ncbi_api_key"] = nc.get("ncbi_api_key") or os.environ.get("NCBI_API_KEY")
-    cap = 4 if nc["ncbi_api_key"] else 2
+    cap = NCBI_MAX_PARALLEL_WITH_KEY if nc["ncbi_api_key"] else NCBI_MAX_PARALLEL_NO_KEY
     requested = nc.get("max_parallel")
     nc["max_parallel"] = min(int(value_or(requested, cap)), cap)
     if nc["get_ncbi_taxonomy"] and requested is not None and int(requested) > cap:
         warnings.append(f"ncbi_taxonomy.max_parallel lowered from {requested} to {cap} (NCBI rate limit).")
-    nc["sleep"] = max(float(value_or(nc.get("sleep"), 0.4)), 0.1 if nc["ncbi_api_key"] else 0.4)
+    nc["sleep"] = max(float(value_or(nc.get("sleep"), DEFAULTS["ncbi_taxonomy"]["sleep"])),
+                      NCBI_MIN_SLEEP_WITH_KEY if nc["ncbi_api_key"] else NCBI_MIN_SLEEP_NO_KEY)
     return p, warnings
 
 
@@ -443,12 +483,12 @@ def resolve_crest(p, warnings):
     """
     c = dict(p.get("crest") or {})
     c["train"] = dict(c.get("train") or {})
-    c["search_algo"] = c.get("search_algo") or "blast"
+    c["search_algo"] = c.get("search_algo") or DEFAULTS["crest"]["search_algo"]
     if c["search_algo"] not in ("blast", "vsearch"):
         raise PemaError(f"crest.search_algo must be blast or vsearch, not {c['search_algo']}.")
-    c["min_score"] = float(value_or(c.get("min_score"), 155.0 if c["search_algo"] == "blast" else 0.75))
-    c["min_smlrty"] = as_bool(value_or(c.get("min_smlrty"), True))
-    c["score_drop"] = float(value_or(c.get("score_drop"), 2.0))
+    c["min_score"] = float(value_or(c.get("min_score"), CREST_DEFAULT_MIN_SCORE[c["search_algo"]]))
+    c["min_smlrty"] = as_bool(value_or(c.get("min_smlrty"), DEFAULTS["crest"]["min_smlrty"]))
+    c["score_drop"] = float(value_or(c.get("score_drop"), DEFAULTS["crest"]["score_drop"]))
     c["threads"] = int(value_or(c.get("threads"), p["threads"]))
     db = c.get("database")
     if not db:
@@ -514,8 +554,8 @@ def resolve_rdp(p, warnings):
                         f"database folder, a PEMA database ({', '.join(PEMA_RDP_DBS)}), or a model shipped with "
                         f"RDPClassifier ({', '.join(RDP_BUILTIN_GENES)}).")
     db = str(db)
-    r["confidence"] = float(value_or(r.get("confidence"), 0.8))
-    r["memory"] = value_or(r.get("memory"), "8 GB")
+    r["confidence"] = float(value_or(r.get("confidence"), DEFAULTS["rdp"]["confidence"]))
+    r["memory"] = value_or(r.get("memory"), DEFAULTS["rdp"]["memory"])
     r["builtin_gene"] = None
     r["needs_training"] = r["needs_download"] = False
     ddir = r.get("databases_dir")
@@ -534,7 +574,7 @@ def resolve_rdp(p, warnings):
                 if not f or not Path(f).is_file():
                     raise PemaError(f"rdp.train.{key}: file '{f}' not found.")
             r["train"]["rename_duplicates"] = as_bool(r["train"].get("rename_duplicates"))
-            r["train"]["memory"] = value_or(r["train"].get("memory"), "16 GB")
+            r["train"]["memory"] = value_or(r["train"].get("memory"), DEFAULTS["rdp"]["train"]["memory"])
             r["needs_training"] = True
     elif not trained and db in RDP_BUILTIN_GENES:
         r["builtin_gene"] = db
@@ -668,13 +708,13 @@ def fasta_iter(path):
 
 
 def count_fastq_reads(path):
-    """Number of reads in a FASTQ file (plain or .gz): number of lines / 4."""
+    """Number of reads in a FASTQ file (plain or .gz): number of lines / FASTQ_LINES_PER_READ."""
     opener = gzip.open if str(path).endswith(".gz") else open
     n = 0
     with opener(path, "rb") as f:
         for n, _ in enumerate(f, start=1):
             pass
-    return n // 4
+    return n // FASTQ_LINES_PER_READ
 
 
 def reverse_complement(seq):
@@ -706,19 +746,21 @@ def read_tsv(path):
 
 
 def download(url, dest):
-    """Download `url` to the file `dest`; retries up to 10 times, 10 s apart, before giving up with a PemaError."""
+    """Download `url` to the file `dest`; tries DOWNLOAD_ATTEMPTS times, DOWNLOAD_RETRY_WAIT_S seconds apart, before
+    giving up with a PemaError.
+    """
     log(f"Downloading {url}")
-    for attempt in range(1, 11):
+    for attempt in range(1, DOWNLOAD_ATTEMPTS + 1):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "bmd-bat-edna-pema"})
-            with urllib.request.urlopen(req, timeout=120) as resp, open(dest, "wb") as out:
-                shutil.copyfileobj(resp, out, length=1 << 20)
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=DOWNLOAD_TIMEOUT_S) as resp, open(dest, "wb") as out:
+                shutil.copyfileobj(resp, out, length=DOWNLOAD_CHUNK_BYTES)
             return
         except (urllib.error.URLError, OSError) as e:
-            if attempt == 10:
+            if attempt == DOWNLOAD_ATTEMPTS:
                 raise PemaError(f"Download of {url} failed: {e}")
-            log(f"Download attempt {attempt} failed ({e}); retrying in 10 s", "WARN")
-            time.sleep(10)
+            log(f"Download attempt {attempt} failed ({e}); retrying in {DOWNLOAD_RETRY_WAIT_S} s", "WARN")
+            time.sleep(DOWNLOAD_RETRY_WAIT_S)
 
 
 def safe_extract(tar_path, dest):
@@ -782,7 +824,7 @@ def run_fastp(samples, p, out, work, merge):
                        "--merge", "--merged_out", merged_dir / f"{sample}.fastq.gz"]
         else:
             outputs = ["--out1", filt_dir / f"{sample}_1.fastq.gz", "--out2", filt_dir / f"{sample}_2.fastq.gz"]
-        run(["fastp", "--in1", r1, "--in2", r2, *outputs, "--thread", min(p["threads"], 16),
+        run(["fastp", "--in1", r1, "--in2", r2, *outputs, "--thread", min(p["threads"], FASTP_MAX_THREADS),
              "--html", qc / f"{sample}.html", "--json", qc / f"{sample}.json", *fastp_args])
         if merge:
             for f in (work / f"{sample}_proc_R1.fastq.gz", work / f"{sample}_proc_R2.fastq.gz"):
@@ -1159,16 +1201,16 @@ def prepare_crest_training(taxonomy, sequences, name, dest_dir):
             else:
                 lineages[acc] = taxa
     if problems:
-        raise PemaError(f"Problems in the taxonomy file {taxonomy}:\n  - " + "\n  - ".join(problems[:20]))
+        raise PemaError(f"Problems in the taxonomy file {taxonomy}:\n  - " + "\n  - ".join(problems[:MAX_LISTED_PROBLEMS]))
     seqs = OrderedDict()
     for header, seq in fasta_iter(sequences):
         seqs[header.split()[0]] = seq.replace("-", "").replace(".", "")
     missing = [a for a in seqs if a not in lineages]
     if missing:
-        raise PemaError(f"{len(missing)} sequences of {sequences} are not in the taxonomy file: {missing[:20]}")
+        raise PemaError(f"{len(missing)} sequences of {sequences} are not in the taxonomy file: {missing[:MAX_LISTED_PROBLEMS]}")
     empty = [a for a, s in seqs.items() if not s]
     if empty:
-        raise PemaError(f"{len(empty)} sequences of {sequences} are empty: {empty[:20]}")
+        raise PemaError(f"{len(empty)} sequences of {sequences} are empty: {empty[:MAX_LISTED_PROBLEMS]}")
     db_dir = Path(dest_dir) / name
     db_dir.mkdir(parents=True, exist_ok=True)
     with open(db_dir / f"{name}.tsv", "w") as o:
@@ -1229,11 +1271,12 @@ def make_new_crest_db(tsv_path):
                 path.append(a.taxa)
                 a = a.parent
             raise PemaError(f"Leaf node {leaf.num} ({leaf.taxa}) is missing an accession ('{'/'.join(reversed(path))}').")
-    # minimum similarity per tree depth (crest4's min_smlrty filter): 0.99 at the deepest level, 0.02 less for each
-    # level up, 0 for the top 3 levels (as make_new_crest_db.py)
+    # minimum similarity per tree depth (crest4's min_smlrty filter): CREST_SMLRTY_DEEPEST at the deepest level,
+    # CREST_SMLRTY_STEP less for each level up, 0 for the top CREST_SMLRTY_FREE_LEVELS levels (as make_new_crest_db.py)
     max_depth = max(d for _, d in leaves)
-    smlrty = {d: round(0.99 - 0.02 * (max_depth - d), 2) for d in range(3, max_depth + 1)}
-    smlrty.update({0: 0.0, 1: 0.0, 2: 0.0})
+    smlrty = {d: round(CREST_SMLRTY_DEEPEST - CREST_SMLRTY_STEP * (max_depth - d), 2)
+              for d in range(CREST_SMLRTY_FREE_LEVELS, max_depth + 1)}
+    smlrty.update({d: 0.0 for d in range(CREST_SMLRTY_FREE_LEVELS)})
     prefix = os.path.splitext(str(tsv_path))[0]
     with open(prefix + ".names", "w") as o:
         for node, depth in levels:
@@ -1249,7 +1292,7 @@ def make_new_crest_db(tsv_path):
             return str(node.num)
         return "(" + ",".join(newick(c) for c in node.children) + ")" + str(node.num)
 
-    sys.setrecursionlimit(max(10000, sys.getrecursionlimit()))
+    sys.setrecursionlimit(max(NEWICK_RECURSION_LIMIT, sys.getrecursionlimit()))
     with open(prefix + ".tre", "w") as o:
         o.write(newick(root) + ";\n")
     log(f"crest4 database files written: {prefix}.tre/.map/.names ({len(levels)} nodes)")
@@ -1396,7 +1439,7 @@ def prepare_rdp_training(taxonomy, sequences, rename, out_tax, out_seqs):
             else:
                 lineages[sid] = names
     if problems:
-        raise PemaError(f"Problems in the taxonomy file {taxonomy}:\n  - " + "\n  - ".join(problems[:20]))
+        raise PemaError(f"Problems in the taxonomy file {taxonomy}:\n  - " + "\n  - ".join(problems[:MAX_LISTED_PROBLEMS]))
 
     parents = defaultdict(set)
     for names in lineages.values():
@@ -1410,7 +1453,7 @@ def prepare_rdp_training(taxonomy, sequences, rename, out_tax, out_seqs):
                        for (i, name), pl in sorted(duplicates.items())]
             raise PemaError("The same taxon name appears under different parent lineages, which the RDP Classifier "
                             "does not allow. Fix the taxonomy file, or set rdp.train.rename_duplicates: true:\n  - "
-                            + "\n  - ".join(listing[:20]))
+                            + "\n  - ".join(listing[:MAX_LISTED_PROBLEMS]))
         new_name = {(i, name, parent): f"{name}_{k}" for (i, name), pl in duplicates.items()
                     for k, parent in enumerate(pl, start=1)}
         lineages = OrderedDict((sid, [new_name.get((i, nm, tuple(x for x in names[:i] if x)), nm) if nm else nm
@@ -1440,7 +1483,7 @@ def prepare_rdp_training(taxonomy, sequences, rename, out_tax, out_seqs):
             o.write(f">{sid}\t{';'.join(['Root'] + [n for n in lineages[sid] if n])}\n{seq}\n")
             written += 1
     if missing:
-        raise PemaError(f"{len(missing)} sequences of {sequences} are not in the taxonomy file: {missing[:20]}")
+        raise PemaError(f"{len(missing)} sequences of {sequences} are not in the taxonomy file: {missing[:MAX_LISTED_PROBLEMS]}")
     if not written:
         raise PemaError(f"No sequences found in {sequences}.")
     log(f"{written} sequences, {len(lineages)} taxonomies, ranks: {', '.join(ranks)}")
@@ -1489,7 +1532,7 @@ def run_rdp(clusters, p, out, work):
         tax, seqs = work / "ready4train_taxonomy.txt", work / "ready4train_seqs.fasta"
         prepare_rdp_training(r["train"]["taxonomy"], r["train"]["sequences"], r["train"]["rename_duplicates"],
                              tax, seqs)
-        heap = max(int(memory_mb(r["train"]["memory"]) * 0.9), 512)
+        heap = max(int(memory_mb(r["train"]["memory"]) * JAVA_HEAP_FRACTION), JAVA_MIN_HEAP_MB)
         db_path.parent.mkdir(parents=True, exist_ok=True)
         run(["rdp_classifier", f"-Xmx{heap}m", "train", "-o", db_path, "-s", seqs, "-t", tax])
         (db_path / "rRNAClassifier.properties").write_text(RDP_PROPERTIES)
@@ -1512,7 +1555,7 @@ def run_rdp(clusters, p, out, work):
     step(f"Taxonomy assignment (RDPClassifier, {label})")
     rdir = out / "rdp_assignment"
     rdir.mkdir(parents=True, exist_ok=True)
-    heap = max(int(memory_mb(r["memory"]) * 0.9), 512)
+    heap = max(int(memory_mb(r["memory"]) * JAVA_HEAP_FRACTION), JAVA_MIN_HEAP_MB)
     db_args = ["-g", r["builtin_gene"]] if r["builtin_gene"] else ["-t", db_path / "rRNAClassifier.properties"]
     run(["rdp_classifier", f"-Xmx{heap}m", "classify", *db_args, "-o", rdir / "rdp_assignments.txt",
          clusters["representatives"]])
@@ -1534,28 +1577,28 @@ NCBI_RANKS = ["domain", "kingdom", "phylum", "class", "order", "family", "genus"
 def ncbi_get(path, api_key):
     """GET one NCBI Datasets v2 endpoint and return its JSON.
 
-    Retries rate-limit and server errors (429, 5xx) and network errors 3 times with a growing pause; never raises: a
-    failure is returned as {'error': ...}.
+    Retries rate-limit and server errors (NCBI_RETRY_HTTP_CODES) and network errors NCBI_RETRIES times with a growing
+    pause; never raises: a failure is returned as {'error': ...}.
     """
     url = f"{NCBI_DATASETS_API}/{path}"
-    headers = {"Accept": "application/json", "User-Agent": "bmd-bat-edna-pema"}
+    headers = {"Accept": "application/json", "User-Agent": USER_AGENT}
     if api_key:
         headers["api-key"] = api_key
-    for attempt in range(4):
+    for attempt in range(NCBI_RETRIES + 1):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60) as resp:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=NCBI_TIMEOUT_S) as resp:
                 return json.loads(resp.read().decode())
         except urllib.error.HTTPError as e:
-            if e.code in (429, 500, 502, 503, 504) and attempt < 3:
-                time.sleep(2 * (attempt + 1))
+            if e.code in NCBI_RETRY_HTTP_CODES and attempt < NCBI_RETRIES:
+                time.sleep(NCBI_RETRY_BACKOFF_S * (attempt + 1))
                 continue
             try:
                 return json.loads(e.read().decode())
             except Exception:
                 return {"error": f"HTTP {e.code}"}
         except (urllib.error.URLError, OSError) as e:
-            if attempt < 3:
-                time.sleep(2 * (attempt + 1))
+            if attempt < NCBI_RETRIES:
+                time.sleep(NCBI_RETRY_BACKOFF_S * (attempt + 1))
                 continue
             return {"error": str(e)}
     return {"error": "no response"}
@@ -1578,7 +1621,7 @@ def ncbi_lookup(taxon, nc):
         candidates = [r for r in more.get("reports", []) if r.get("taxonomy")]
     if candidates:
         return None, f"{taxon}: matches more than one taxid", candidates
-    return None, f"{taxon}: {text[:500]}", []
+    return None, f"{taxon}: {text[:NCBI_ERROR_TEXT_CHARS]}", []
 
 
 def _classification(report):

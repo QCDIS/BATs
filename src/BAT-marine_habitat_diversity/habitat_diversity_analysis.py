@@ -1,0 +1,1222 @@
+#!/usr/bin/env python3
+"""Marine habitat and seafloor diversity analysis (BAT step).
+
+For an area of interest (bbox or GeoJSON polygon) the tool:
+
+* gets **bathymetry** (EMODnet Bathymetry DTM via WCS, or a local GeoTIFF) and
+  projects it onto an equal-area grid (default EPSG:3035, 200 m cells),
+* derives **seabed morphology**: slope, vector ruggedness (VRM, Sappington et
+  al. 2007), fine- and broad-scale bathymetric position index (BPI) and a
+  benthic-terrain landform class (after the BTM of Lundblad et al. 2006),
+* gets **seabed substrate, biological zone, energy and EUNIS 2019 habitat**
+  from the EMODnet Seabed Habitats EUSeaMap 2025 model (WFS, or a local
+  GeoJSON file),
+* gets **seafloor environmental conditions** (temperature, salinity, current
+  speed, ...) from Bio-ORACLE v3 (ERDDAP, depthmax = at the seafloor), or a
+  local folder of GeoTIFFs,
+* builds habitat class maps (landform, depth zone, substrate, biozone, EUNIS,
+  combined zone x substrate x landform, and unsupervised k-means classes on
+  the terrain + environment stack),
+* computes habitat diversity for every scheme over the whole area (richness,
+  Shannon, Gini-Simpson, inverse Simpson, Pielou evenness, effective number)
+  and as moving-window rasters for one primary scheme,
+* writes COGs, ``classes.csv``, ``summary.json``, ``summary.csv`` and a
+  quick-look PNG.
+
+Every CLI flag can also be set via an ``MHD_*`` environment variable
+(CLI wins over env, env wins over default). See README.md.
+
+Exit codes: 0 ok, 2 invalid input, 3 data / file not found, 1 other error.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import io
+import json
+import logging
+import math
+import os
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+
+__version__ = "1.0.0"
+LOG = logging.getLogger("habitat_diversity")
+
+# --------------------------------------------------------------------------
+# Constants (endpoints verified 2026-12-01, see README.md "Data sources")
+# --------------------------------------------------------------------------
+WCS_URL = "https://ows.emodnet-bathymetry.eu/wcs"
+BATHY_COVERAGE = "emodnet__mean"
+WFS_URL = "https://ows.emodnet-seabedhabitats.eu/geoserver/emodnet_view/wfs"
+EUSM_LAYER = "emodnet_view:eusm2025_eunis2019_200"
+ERDDAP_URL = "https://erddap.bio-oracle.org/erddap/griddap"
+# Bio-ORACLE v3 short name -> (dataset id, variable); "depthmax" = values at the seafloor
+BIOORACLE = {
+    "thetao": ("thetao_baseline_2000_2019_depthmax", "thetao_mean"),   # temperature, degC
+    "so": ("so_baseline_2000_2019_depthmax", "so_mean"),               # salinity, PSU
+    "sws": ("sws_baseline_2000_2019_depthmax", "sws_mean"),            # current speed, m/s
+    "o2": ("o2_baseline_2000_2018_depthmax", "o2_mean"),               # dissolved O2, mmol/m3
+    "ph": ("ph_baseline_2000_2018_depthmax", "ph_mean"),
+    "no3": ("no3_baseline_2000_2018_depthmax", "no3_mean"),
+    "po4": ("po4_baseline_2000_2018_depthmax", "po4_mean"),
+    "si": ("si_baseline_2000_2018_depthmax", "si_mean"),
+    "chl": ("chl_baseline_2000_2018_depthmax", "chl_mean"),
+    "phyc": ("phyc_baseline_2000_2020_depthmax", "phyc_mean"),
+}
+ALL_SCHEMES = ["landform", "depth_zone", "substrate", "biozone", "eunis", "combined", "kmeans"]
+EUSM_SCHEMES = {"substrate": "substrate", "biozone": "biozone", "eunis": "eunis2019d"}
+LANDFORMS = {1: "Broad depression", 2: "Broad crest / high", 3: "Slope",
+             4: "Local depression", 5: "Local crest", 6: "Flat"}
+NODATA_CLASS = 0          # class rasters: uint16, 0 = no data / outside AOI
+NODATA_F = -9999.0        # float rasters
+EXIT_OK, EXIT_ERROR, EXIT_INPUT, EXIT_NOTFOUND = 0, 1, 2, 3
+
+
+class InputError(Exception):
+    """Invalid user input -> exit code 2."""
+
+
+class NotFoundError(Exception):
+    """File, remote data or sea cells not found -> exit code 3."""
+
+
+# --------------------------------------------------------------------------
+# Parameter parsing
+# --------------------------------------------------------------------------
+def str2bool(v) -> bool:
+    if isinstance(v, bool):
+        return v
+    s = str(v).strip().lower()
+    if s in ("1", "true", "yes", "y", "on"):
+        return True
+    if s in ("0", "false", "no", "n", "off", ""):
+        return False
+    raise argparse.ArgumentTypeError(f"not a boolean: {v!r}")
+
+
+def pos_float(v) -> float:
+    f = float(v)
+    if not f > 0:
+        raise argparse.ArgumentTypeError(f"must be > 0, got {v}")
+    return f
+
+
+def pos_int(v) -> int:
+    i = int(v)
+    if i <= 0:
+        raise argparse.ArgumentTypeError(f"must be a positive integer, got {v}")
+    return i
+
+
+# (dest, flag, env, type, default, help, choices)
+PARAMS = [
+    ("aoi", "--aoi", "MHD_AOI", str, None,
+     "Area of interest (required): bbox 'minx,miny,maxx,maxy' in EPSG:4326 degrees or path to a GeoJSON polygon", None),
+    ("crs", "--crs", "MHD_CRS", str, "EPSG:3035",
+     "Analysis grid CRS (projected, metres; equal-area recommended)", None),
+    ("resolution", "--resolution", "MHD_RESOLUTION", pos_float, 200.0, "Grid cell size in metres", None),
+    ("bathymetry", "--bathymetry", "MHD_BATHYMETRY", str, "emodnet",
+     "'emodnet' (EMODnet Bathymetry WCS) or path to a GeoTIFF of elevation (m, negative below sea level)", None),
+    ("habitats", "--habitats", "MHD_HABITATS", str, "emodnet",
+     "'emodnet' (EUSeaMap WFS), path to a GeoJSON with EUSeaMap attributes, or 'none'", None),
+    ("habitats_required", "--habitats-required", "MHD_HABITATS_REQUIRED", str2bool, False,
+     "Fail (instead of warn and skip EUSeaMap schemes) when the EUSeaMap WFS times out", None),
+    ("env_source", "--env-source", "MHD_ENV_SOURCE", str, "biooracle",
+     "'biooracle' (Bio-ORACLE v3 ERDDAP, seafloor), a folder with <var>.tif files, or 'none'", None),
+    ("env_vars", "--env-vars", "MHD_ENV_VARS", str, "thetao,so,sws",
+     f"Comma list of environmental variables ({', '.join(BIOORACLE)})", None),
+    ("schemes", "--schemes", "MHD_SCHEMES", str, ",".join(ALL_SCHEMES),
+     "Comma list of habitat class schemes to compute", None),
+    ("primary_scheme", "--primary-scheme", "MHD_PRIMARY_SCHEME", str, "combined",
+     "Scheme used for the moving-window diversity rasters", ALL_SCHEMES),
+    ("window", "--window", "MHD_WINDOW", pos_int, 9, "Moving-window size in cells (odd)", None),
+    ("window_min_valid", "--window-min-valid", "MHD_WINDOW_MIN_VALID", float, 0.5,
+     "Minimum fraction of valid sea cells in a window", None),
+    ("depth_breaks", "--depth-breaks", "MHD_DEPTH_BREAKS", str, "30,80,200,1000",
+     "Depth-zone breaks in metres (increasing)", None),
+    ("bpi_fine", "--bpi-fine", "MHD_BPI_FINE", str, "200,1000", "Fine BPI annulus 'inner,outer' radius in metres", None),
+    ("bpi_broad", "--bpi-broad", "MHD_BPI_BROAD", str, "1000,5000",
+     "Broad BPI annulus 'inner,outer' radius in metres", None),
+    ("bpi_threshold", "--bpi-threshold", "MHD_BPI_THRESHOLD", pos_float, 1.0,
+     "Standardised BPI threshold (SD units) for crests / depressions", None),
+    ("slope_threshold", "--slope-threshold", "MHD_SLOPE_THRESHOLD", pos_float, 2.0,
+     "Slope (degrees) above which a broad-neutral cell is 'Slope'", None),
+    ("vrm_window", "--vrm-window", "MHD_VRM_WINDOW", pos_int, 3, "VRM window size in cells (odd)", None),
+    ("n_clusters", "--n-clusters", "MHD_N_CLUSTERS", pos_int, 6, "Number of k-means classes", None),
+    ("kmeans_features", "--kmeans-features", "MHD_KMEANS_FEATURES", str, "depth,slope,vrm,bpi_broad,env",
+     "Features for k-means: depth, slope, vrm, bpi_fine, bpi_broad, env (= all env vars) or env var names", None),
+    ("seed", "--seed", "MHD_SEED", int, 42, "Random seed for k-means", None),
+    ("min_depth", "--min-depth", "MHD_MIN_DEPTH", float, 0.0,
+     "Cells shallower than this depth (m) are treated as land", None),
+    ("max_cells", "--max-cells", "MHD_MAX_CELLS", pos_int, 4_000_000, "Refuse grids larger than this", None),
+    ("save_sources", "--save-sources", "MHD_SAVE_SOURCES", str2bool, False,
+     "Save the downloaded raw inputs in OUTPUT_DIR/sources (reusable as local inputs)", None),
+    ("png", "--png", "MHD_PNG", str2bool, True, "Write quick-look PNG", None),
+    ("output_dir", "--output-dir", "MHD_OUTPUT_DIR", str, "./output", "Output directory", None),
+    ("wcs_url", "--wcs-url", "MHD_WCS_URL", str, WCS_URL, "EMODnet Bathymetry WCS endpoint", None),
+    ("bathy_coverage", "--bathy-coverage", "MHD_BATHY_COVERAGE", str, BATHY_COVERAGE, "WCS coverage id", None),
+    ("wfs_url", "--wfs-url", "MHD_WFS_URL", str, WFS_URL, "EMODnet Seabed Habitats WFS endpoint", None),
+    ("eusm_layer", "--eusm-layer", "MHD_EUSM_LAYER", str, EUSM_LAYER, "EUSeaMap WFS layer (type name)", None),
+    ("erddap_url", "--erddap-url", "MHD_ERDDAP_URL", str, ERDDAP_URL, "Bio-ORACLE ERDDAP griddap base URL", None),
+    ("timeout", "--timeout", "MHD_TIMEOUT", pos_int, 180, "HTTP timeout in seconds", None),
+    ("log_level", "--log-level", "MHD_LOG_LEVEL", str, "INFO", "Logging level",
+     ["DEBUG", "INFO", "WARNING", "ERROR"]),
+]
+
+
+def build_parser(env=None) -> argparse.ArgumentParser:
+    env = os.environ if env is None else env
+    p = argparse.ArgumentParser(
+        prog="habitat_diversity_analysis",
+        description="Map marine habitat / seafloor classes and their diversity for an area of interest.",
+        formatter_class=argparse.ArgumentDefaultsHelpFormatter,
+    )
+    for dest, flag, envname, typ, default, hlp, choices in PARAMS:
+        if envname in env and env[envname] != "":
+            try:
+                default = typ(env[envname])
+            except (ValueError, argparse.ArgumentTypeError) as exc:
+                raise InputError(f"bad value for {envname}={env[envname]!r}: {exc}") from exc
+        kw = dict(dest=dest, type=typ, default=default, help=f"{hlp} [env {envname}]")
+        if choices:
+            kw["choices"] = choices
+        if typ is str2bool:
+            kw["metavar"] = "BOOL"
+        p.add_argument(flag, **kw)
+    p.add_argument("--version", action="version", version=__version__)
+    return p
+
+
+def parse_list(text, typ=str):
+    return [typ(x.strip()) for x in str(text).split(",") if x.strip()]
+
+
+def parse_args(argv=None, env=None) -> argparse.Namespace:
+    env = os.environ if env is None else env
+    p = build_parser(env)
+    argv = list(sys.argv[1:] if argv is None else argv)
+    # a bbox such as "-5.3,48.2,-4.9,48.5" starts with '-' -> glue it to its option
+    for i in range(len(argv) - 2, -1, -1):
+        if argv[i] == "--aoi" and argv[i + 1].startswith("-"):
+            argv[i:i + 2] = [f"{argv[i]}={argv[i + 1]}"]
+    try:
+        args = p.parse_args(argv)
+    except SystemExit as e:
+        if e.code in (0, None):
+            raise
+        raise InputError("invalid command line (see message above)") from None
+    for dest, _flag, envname, _t, _d, _h, choices in PARAMS:
+        if choices and getattr(args, dest) not in choices:
+            raise InputError(f"{dest}={getattr(args, dest)!r} not in {choices} (check {envname})")
+    if not args.aoi:
+        raise InputError("aoi is required (--aoi or MHD_AOI): bbox 'minx,miny,maxx,maxy' or GeoJSON path")
+    args.scheme_list = parse_list(args.schemes)
+    bad = [s for s in args.scheme_list if s not in ALL_SCHEMES]
+    if bad or not args.scheme_list:
+        raise InputError(f"unknown scheme(s) {bad} in --schemes; allowed: {ALL_SCHEMES}")
+    if args.primary_scheme not in args.scheme_list:
+        args.scheme_list.append(args.primary_scheme)
+    args.env_list = parse_list(args.env_vars) if args.env_source.lower() != "none" else []
+    if args.env_source.lower() == "biooracle":
+        bad = [v for v in args.env_list if v not in BIOORACLE]
+        if bad:
+            raise InputError(f"unknown Bio-ORACLE variable(s) {bad}; allowed: {list(BIOORACLE)}")
+    try:
+        args.depth_break_list = parse_list(args.depth_breaks, float)
+        args.bpi_fine_m = parse_list(args.bpi_fine, float)
+        args.bpi_broad_m = parse_list(args.bpi_broad, float)
+    except ValueError as exc:
+        raise InputError(f"bad numeric list: {exc}") from None
+    if not args.depth_break_list or any(b <= 0 for b in args.depth_break_list) or \
+            sorted(set(args.depth_break_list)) != args.depth_break_list:
+        raise InputError(f"depth breaks must be positive and strictly increasing, got {args.depth_breaks!r}")
+    for name, v in (("bpi-fine", args.bpi_fine_m), ("bpi-broad", args.bpi_broad_m)):
+        if len(v) != 2 or not 0 <= v[0] < v[1]:
+            raise InputError(f"--{name} must be 'inner,outer' with 0 <= inner < outer, got {v}")
+    if args.window % 2 == 0 or args.window < 3:
+        raise InputError(f"--window must be an odd number >= 3, got {args.window}")
+    if args.vrm_window % 2 == 0 or args.vrm_window < 3:
+        raise InputError(f"--vrm-window must be an odd number >= 3, got {args.vrm_window}")
+    if not 0 < args.window_min_valid <= 1:
+        raise InputError(f"--window-min-valid must be in (0, 1], got {args.window_min_valid}")
+    if args.n_clusters < 2:
+        raise InputError("--n-clusters must be >= 2")
+    return args
+
+
+def parse_bbox(text: str):
+    parts = [x.strip() for x in str(text).split(",")]
+    if len(parts) != 4:
+        raise InputError(f"bbox must be 'minx,miny,maxx,maxy', got {text!r}")
+    try:
+        minx, miny, maxx, maxy = (float(x) for x in parts)
+    except ValueError:
+        raise InputError(f"bbox values must be numbers, got {text!r}") from None
+    if not (minx < maxx and miny < maxy):
+        raise InputError(f"bbox must satisfy minx<maxx and miny<maxy, got {text!r}")
+    if not (-180 <= minx <= 180 and -180 <= maxx <= 180 and -90 <= miny <= 90 and -90 <= maxy <= 90):
+        raise InputError(f"bbox must be in EPSG:4326 degrees, got {text!r}")
+    return (minx, miny, maxx, maxy)
+
+
+@dataclass
+class AOI:
+    kind: str                     # 'bbox' or 'polygon'
+    bounds: tuple                 # EPSG:4326
+    label: str
+    geometry: object = None       # shapely geometry in EPSG:4326 (polygon only)
+
+
+def resolve_aoi(text: str) -> AOI:
+    s = str(text).strip()
+    if "," in s and not os.path.exists(s):
+        b = parse_bbox(s)
+        return AOI("bbox", b, s)
+    path = Path(s)
+    if not path.exists():
+        raise NotFoundError(f"AOI file not found: {s}")
+    from shapely.geometry import shape
+    from shapely.ops import unary_union
+    try:
+        gj = json.loads(path.read_text(encoding="utf-8"))
+    except (ValueError, UnicodeDecodeError) as exc:
+        raise InputError(f"AOI file is not valid GeoJSON: {exc}") from None
+    feats = gj.get("features") if gj.get("type") == "FeatureCollection" else \
+        [gj] if gj.get("type") == "Feature" else [{"geometry": gj}]
+    geoms = [shape(f["geometry"]) for f in feats if f.get("geometry")]
+    geoms = [g for g in geoms if g.geom_type in ("Polygon", "MultiPolygon") and not g.is_empty]
+    if not geoms:
+        raise InputError(f"AOI file has no Polygon/MultiPolygon geometry: {s}")
+    g = unary_union(geoms)
+    b = g.bounds
+    if not (-180 <= b[0] <= 180 and -90 <= b[1] <= 90 and -180 <= b[2] <= 180 and -90 <= b[3] <= 90):
+        raise InputError("AOI GeoJSON must be in EPSG:4326 (lon/lat degrees)")
+    return AOI("polygon", tuple(b), path.name, g)
+
+
+# --------------------------------------------------------------------------
+# Grid
+# --------------------------------------------------------------------------
+@dataclass
+class Grid:
+    crs: object
+    transform: object
+    width: int
+    height: int
+    pad: int                      # padding cells on every side (for BPI edge effects)
+    res: float
+    extra: dict = field(default_factory=dict)
+
+    @property
+    def shape(self):
+        return (self.height, self.width)
+
+    def inner(self, a):
+        """Crop a padded array to the analysis extent."""
+        p = self.pad
+        return a[..., p:a.shape[-2] - p, p:a.shape[-1] - p] if p else a
+
+    def inner_transform(self):
+        from rasterio.transform import Affine
+        t = self.transform
+        return Affine(t.a, t.b, t.c + self.pad * t.a, t.d, t.e, t.f + self.pad * t.e)
+
+    def bounds_wgs84(self, margin_deg=0.0):
+        from rasterio.warp import transform_bounds
+        t = self.transform
+        b = (t.c, t.f + self.height * t.e, t.c + self.width * t.a, t.f)
+        w = transform_bounds(self.crs, "EPSG:4326", *b, densify_pts=21)
+        return (w[0] - margin_deg, w[1] - margin_deg, w[2] + margin_deg, w[3] + margin_deg)
+
+
+def make_grid(aoi: AOI, crs_text: str, res: float, pad_m: float, max_cells: int) -> Grid:
+    from rasterio.crs import CRS
+    from rasterio.errors import CRSError
+    from rasterio.transform import from_origin
+    from rasterio.warp import transform_bounds
+    try:
+        crs = CRS.from_user_input(crs_text)
+    except CRSError as exc:
+        raise InputError(f"bad --crs {crs_text!r}: {exc}") from None
+    if not crs.is_projected:
+        raise InputError(f"--crs must be a projected CRS in metres, got {crs_text!r}")
+    minx, miny, maxx, maxy = transform_bounds("EPSG:4326", crs, *aoi.bounds, densify_pts=21)
+    if not all(map(math.isfinite, (minx, miny, maxx, maxy))):
+        raise InputError(f"AOI cannot be projected to {crs_text}")
+    minx, miny = math.floor(minx / res) * res, math.floor(miny / res) * res
+    maxx, maxy = math.ceil(maxx / res) * res, math.ceil(maxy / res) * res
+    pad = int(math.ceil(pad_m / res))
+    w = int(round((maxx - minx) / res)) + 2 * pad
+    h = int(round((maxy - miny) / res)) + 2 * pad
+    if w * h > max_cells:
+        raise InputError(f"grid would have {w}x{h}={w * h:,} cells (> --max-cells {max_cells:,}); "
+                         "use a smaller AOI or a coarser --resolution")
+    if w - 2 * pad < 3 or h - 2 * pad < 3:
+        raise InputError(f"AOI is smaller than 3x3 cells at {res:g} m resolution")
+    tr = from_origin(minx - pad * res, maxy + pad * res, res, res)
+    return Grid(crs, tr, w, h, pad, res)
+
+
+# --------------------------------------------------------------------------
+# HTTP helpers
+# --------------------------------------------------------------------------
+def http_get(url: str, timeout: int, retries: int = 3) -> bytes:
+    """GET with retries. ``timeout`` is a hard limit on the *total* time of one attempt
+    (a slowly trickling server would otherwise never hit the per-socket timeout)."""
+    last = None
+    for attempt in range(1, retries + 1):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": f"bmd-bat-habitat-diversity/{__version__}"})
+            deadline = time.monotonic() + timeout
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                chunks = []
+                while True:
+                    if time.monotonic() > deadline:
+                        raise TimeoutError(f"no complete response within {timeout} s")
+                    b = r.read(1 << 16)
+                    if not b:
+                        return b"".join(chunks)
+                    chunks.append(b)
+        except urllib.error.HTTPError as e:
+            body = e.read()[:500].decode("utf-8", "replace")
+            if e.code in (400, 404):
+                raise NotFoundError(f"HTTP {e.code} for {url}: {body}") from None
+            last = e
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            last = e
+        LOG.warning("request failed (attempt %d/%d): %s", attempt, retries, last)
+        time.sleep(2 * attempt)
+    raise RuntimeError(f"request failed after {retries} attempts: {url}: {last}")
+
+
+# --------------------------------------------------------------------------
+# Data access
+# --------------------------------------------------------------------------
+def read_raster(path_or_bytes, band=1):
+    """Return (array float64 with NaN for nodata, transform, crs)."""
+    import rasterio
+    from rasterio.io import MemoryFile
+    if isinstance(path_or_bytes, (bytes, bytearray)):
+        with MemoryFile(path_or_bytes) as mf, mf.open() as src:
+            return _read_src(src, band)
+    with rasterio.open(path_or_bytes) as src:
+        return _read_src(src, band)
+
+
+def _read_src(src, band):
+    a = src.read(band).astype("float64")
+    if src.nodata is not None:
+        a[a == src.nodata] = np.nan
+    a[~np.isfinite(a)] = np.nan
+    if src.crs is None:
+        raise InputError("raster has no CRS")
+    return a, src.transform, src.crs
+
+
+def fetch_bathymetry(args, grid: Grid, sources: dict, src_dir):
+    if args.bathymetry.lower() == "emodnet":
+        minx, miny, maxx, maxy = grid.bounds_wgs84(margin_deg=0.01)
+        q = [("service", "WCS"), ("version", "2.0.1"), ("request", "GetCoverage"),
+             ("coverageId", args.bathy_coverage), ("subset", f"Lat({miny:.6f},{maxy:.6f})"),
+             ("subset", f"Long({minx:.6f},{maxx:.6f})"), ("format", "image/tiff")]
+        url = args.wcs_url + "?" + urllib.parse.urlencode(q)
+        LOG.info("fetching EMODnet bathymetry: %s", url)
+        data = http_get(url, args.timeout)
+        if not data.startswith((b"II*\x00", b"MM\x00*")):
+            raise NotFoundError(f"WCS did not return a GeoTIFF (outside EMODnet coverage?): {data[:300]!r}")
+        if src_dir:
+            (src_dir / "bathymetry.tif").write_bytes(data)
+        sources["bathymetry"] = {"source": "EMODnet Bathymetry DTM", "coverage": args.bathy_coverage, "url": url,
+                                 "licence": "CC-BY 4.0"}
+        return read_raster(data)
+    p = Path(args.bathymetry)
+    if not p.exists():
+        raise NotFoundError(f"bathymetry file not found: {p}")
+    sources["bathymetry"] = {"source": "local file", "path": str(p)}
+    return read_raster(str(p))
+
+
+def warp_to_grid(arr, src_transform, src_crs, grid: Grid, method="bilinear"):
+    from rasterio.warp import reproject, Resampling
+    dst = np.full(grid.shape, np.nan, dtype="float64")
+    reproject(source=arr.astype("float64"), destination=dst, src_transform=src_transform, src_crs=src_crs,
+              src_nodata=np.nan, dst_transform=grid.transform, dst_crs=grid.crs, dst_nodata=np.nan,
+              resampling=getattr(Resampling, method))
+    return dst
+
+
+def src_res_m(transform, crs, lat):
+    """Approximate source cell size in metres."""
+    if crs.is_geographic:
+        return abs(transform.a) * 111_320 * math.cos(math.radians(lat))
+    return abs(transform.a)
+
+
+def fetch_habitats(args, grid: Grid, sources: dict, src_dir, warnings: list):
+    """Return list of (shapely geometry in grid CRS, properties) or None."""
+    h = args.habitats
+    if h.lower() == "none":
+        return None
+    if h.lower() == "emodnet":
+        minx, miny, maxx, maxy = grid.bounds_wgs84(margin_deg=0.005)
+        # one request without count/startIndex: paging made the GeoServer much slower (2026-12-01)
+        q = [("service", "WFS"), ("version", "2.0.0"), ("request", "GetFeature"),
+             ("typeNames", args.eusm_layer), ("outputFormat", "application/json"), ("srsName", "EPSG:4326"),
+             ("bbox", f"{minx:.6f},{miny:.6f},{maxx:.6f},{maxy:.6f},EPSG:4326")]
+        url = args.wfs_url + "?" + urllib.parse.urlencode(q)
+        LOG.info("fetching EUSeaMap features: %s", url)
+        try:
+            data = http_get(url, args.timeout, retries=2)
+        except (RuntimeError, TimeoutError) as exc:
+            if args.habitats_required:
+                raise
+            warnings.append(f"EUSeaMap WFS unavailable ({exc}); substrate/biozone/eunis schemes skipped and "
+                            "'combined' uses depth zones (set --habitats-required true to fail instead)")
+            LOG.warning(warnings[-1])
+            return None
+        try:
+            gj = json.loads(data)
+        except ValueError:
+            raise NotFoundError(f"WFS did not return GeoJSON: {data[:300]!r}") from None
+        feats = gj.get("features", [])
+        matched = gj.get("numberMatched")
+        if isinstance(matched, int) and matched > len(feats):
+            warnings.append(f"EUSeaMap WFS returned {len(feats)} of {matched} features (server limit); "
+                            "use a smaller AOI or a local --habitats file")
+            LOG.warning(warnings[-1])
+        LOG.info("EUSeaMap: %d features", len(feats))
+        fc = {"type": "FeatureCollection", "features": feats}
+        if src_dir:
+            (src_dir / "habitats.geojson").write_text(json.dumps(fc), encoding="utf-8")
+        sources["habitats"] = {"source": "EMODnet Seabed Habitats EUSeaMap 2025", "layer": args.eusm_layer,
+                               "url": url, "licence": "CC-BY 4.0"}
+    else:
+        p = Path(h)
+        if not p.exists():
+            raise NotFoundError(f"habitats file not found: {p}")
+        try:
+            fc = json.loads(p.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            raise InputError(f"habitats file is not valid GeoJSON: {exc}") from None
+        feats = fc.get("features", [])
+        sources["habitats"] = {"source": "local file", "path": str(p)}
+    if not feats:
+        warnings.append("no EUSeaMap habitat polygons in the AOI; substrate/biozone/eunis schemes skipped")
+        LOG.warning(warnings[-1])
+        return None
+    from pyproj import Transformer
+    from shapely.geometry import shape
+    from shapely.ops import transform as stransform
+    tf = Transformer.from_crs("EPSG:4326", grid.crs, always_xy=True).transform
+    out = []
+    for f in feats:
+        if not f.get("geometry"):
+            continue
+        g = shape(f["geometry"])
+        if not g.is_valid:
+            g = g.buffer(0)
+        out.append((stransform(tf, g), f.get("properties") or {}, str(f.get("id", ""))))
+    # The generalised EUSeaMap polygons overlap slightly and rasterize() lets later shapes win, so the
+    # result would depend on the (unstable) WFS feature order: draw large polygons first, then by id.
+    out.sort(key=lambda t: (-round(t[0].area, 1), t[2]))
+    return [(g, p) for g, p, _ in out]
+
+
+def rasterize_attr(feats, attr, grid: Grid):
+    """Rasterize a string attribute -> (codes uint16 array, {code: label})."""
+    from rasterio.features import rasterize
+    labels = sorted({str(p.get(attr) or "").strip() for _, p in feats} - {""})
+    lut = {lab: i + 1 for i, lab in enumerate(labels)}
+    shapes = [(g, lut[str(p.get(attr) or "").strip()]) for g, p in feats
+              if str(p.get(attr) or "").strip() in lut]
+    if not shapes:
+        return np.zeros(grid.shape, "uint16"), {}
+    arr = rasterize(shapes, out_shape=grid.shape, transform=grid.transform, fill=0, dtype="uint16")
+    return arr, {v: k for k, v in lut.items()}
+
+
+def fill_nearest(a):
+    """Fill NaNs with the nearest valid value (for coastal gaps in coarse env grids)."""
+    from scipy.ndimage import distance_transform_edt
+    bad = ~np.isfinite(a)
+    if not bad.any() or bad.all():
+        return a
+    idx = distance_transform_edt(bad, return_distances=False, return_indices=True)
+    return a[tuple(idx)]
+
+
+def fetch_env(args, grid: Grid, sources: dict, src_dir, warnings: list):
+    """Return {var: array on grid}."""
+    from rasterio.transform import from_origin
+    out = {}
+    src = args.env_source
+    if src.lower() == "none" or not args.env_list:
+        return out
+    if src.lower() == "biooracle":
+        minx, miny, maxx, maxy = grid.bounds_wgs84(margin_deg=0.1)
+        sources["environment"] = {}
+        for v in args.env_list:
+            ds, var = BIOORACLE[v]
+            sel = (f"{var}[(last)][({miny:.4f}):1:({maxy:.4f})][({minx:.4f}):1:({maxx:.4f})]")
+            url = f"{args.erddap_url}/{ds}.csv?{urllib.parse.quote(sel, safe='():,')}"
+            LOG.info("fetching Bio-ORACLE %s: %s", v, url)
+            text = http_get(url, args.timeout).decode("utf-8")
+            rows = list(csv.reader(io.StringIO(text)))[2:]  # header + units
+            if not rows:
+                raise NotFoundError(f"Bio-ORACLE returned no data for {v}")
+            lat = np.array([float(r[1]) for r in rows])
+            lon = np.array([float(r[2]) for r in rows])
+            val = np.array([float(r[3]) if r[3] not in ("", "NaN") else np.nan for r in rows])
+            ulat, ulon = np.unique(lat), np.unique(lon)
+            dy = float(np.median(np.diff(ulat))) if len(ulat) > 1 else 0.05
+            dx = float(np.median(np.diff(ulon))) if len(ulon) > 1 else 0.05
+            a = np.full((len(ulat), len(ulon)), np.nan)
+            a[len(ulat) - 1 - np.searchsorted(ulat, lat), np.searchsorted(ulon, lon)] = val
+            tr = from_origin(ulon[0] - dx / 2, ulat[-1] + dy / 2, dx, dy)
+            if np.isnan(a).all():
+                warnings.append(f"Bio-ORACLE {v}: all values missing in AOI; variable dropped")
+                LOG.warning(warnings[-1])
+                continue
+            if src_dir:
+                write_geotiff(src_dir / f"{v}.tif", a, tr, "EPSG:4326", desc=v)
+            sources["environment"][v] = {"source": "Bio-ORACLE v3", "dataset": ds, "variable": var,
+                                         "url": url, "licence": "CC-BY 4.0"}
+            out[v] = warp_to_grid(fill_nearest(a), tr, _crs("EPSG:4326"), grid, "bilinear")
+        return out
+    d = Path(src)
+    if not d.is_dir():
+        raise NotFoundError(f"environment folder not found: {d}")
+    sources["environment"] = {}
+    for v in args.env_list:
+        p = d / f"{v}.tif"
+        if not p.exists():
+            raise NotFoundError(f"environment layer not found: {p}")
+        a, tr, crs = read_raster(str(p))
+        out[v] = warp_to_grid(fill_nearest(a), tr, crs, grid, "bilinear")
+        sources["environment"][v] = {"source": "local file", "path": str(p)}
+    return out
+
+
+def _crs(text):
+    from rasterio.crs import CRS
+    return CRS.from_user_input(text)
+
+
+# --------------------------------------------------------------------------
+# Terrain
+# --------------------------------------------------------------------------
+def _neighbours(z):
+    """Return the 3x3 neighbourhood (a..i) of every cell.
+
+    A missing (NaN / off-grid) neighbour is extrapolated linearly from the opposite
+    neighbour (2*centre - opposite), which is exact on a planar surface; if both are
+    missing it takes the centre value. This avoids flattening slopes along coasts.
+    """
+    zp = np.pad(z, 1, constant_values=np.nan)
+    h, w = z.shape
+    offs = dict(zip("abcdefghi", [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 0), (0, 1),
+                                  (1, -1), (1, 0), (1, 1)]))
+    raw = {k: zp[1 + dr:1 + dr + h, 1 + dc:1 + dc + w] for k, (dr, dc) in offs.items()}
+    opposite = dict(zip("abcdefghi", "ihgfedcba"))
+    nb = {}
+    for k in "bdfh":                       # edge neighbours
+        ext = 2 * z - raw[opposite[k]]
+        nb[k] = np.where(np.isnan(raw[k]), np.where(np.isnan(ext), z, ext), raw[k])
+    nb["e"] = z
+    for k, (p, q) in {"a": ("b", "d"), "c": ("b", "f"), "g": ("d", "h"), "i": ("f", "h")}.items():
+        ext = 2 * z - raw[opposite[k]]
+        plane = nb[p] + nb[q] - z          # corner on the plane through the edge neighbours
+        nb[k] = np.where(np.isnan(raw[k]), np.where(np.isnan(ext), plane, ext), raw[k])
+    return nb
+
+
+def gradient_horn(z, res):
+    """Horn (1981) gradient. Rows run north -> south. Returns (dz/dx east, dz/dy north)."""
+    n = _neighbours(z)
+    dzdx = ((n["c"] + 2 * n["f"] + n["i"]) - (n["a"] + 2 * n["d"] + n["g"])) / (8 * res)
+    dzdy = ((n["a"] + 2 * n["b"] + n["c"]) - (n["g"] + 2 * n["h"] + n["i"])) / (8 * res)
+    return dzdx, dzdy
+
+
+def slope_deg(z, res):
+    gx, gy = gradient_horn(z, res)
+    return np.degrees(np.arctan(np.hypot(gx, gy)))
+
+
+def box_sum(a, size):
+    """Sum over a size x size window (zero outside the array)."""
+    from scipy.ndimage import uniform_filter
+    return uniform_filter(a.astype("float64"), size=size, mode="constant", cval=0.0) * (size * size)
+
+
+def vrm(z, res, size):
+    """Vector ruggedness measure (Sappington et al. 2007), 0 = flat, 1 = maximally rugged."""
+    gx, gy = gradient_horn(z, res)
+    norm = np.sqrt(gx ** 2 + gy ** 2 + 1)
+    valid = np.isfinite(z)
+    comps = [np.where(valid, c / norm, 0.0) for c in (-gx, -gy, np.ones_like(gx))]
+    sums = [box_sum(c, size) for c in comps]
+    cnt = box_sum(valid, size)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        r = np.sqrt(sums[0] ** 2 + sums[1] ** 2 + sums[2] ** 2) / cnt
+    out = 1 - r
+    out[~valid] = np.nan
+    return np.clip(out, 0, 1)
+
+
+def annulus(r_in, r_out):
+    r = int(math.ceil(r_out))
+    yy, xx = np.mgrid[-r:r + 1, -r:r + 1]
+    d = np.hypot(yy, xx)
+    k = ((d >= r_in) & (d <= r_out)).astype("float64")
+    if r_in > 0:
+        k[r, r] = 0.0
+    return k
+
+
+def bpi(z, res, r_in_m, r_out_m):
+    """Bathymetric position index: elevation minus mean elevation in an annulus (m)."""
+    from scipy.signal import fftconvolve
+    r_in, r_out = r_in_m / res, max(r_out_m / res, 1.0)
+    k = annulus(r_in, r_out)
+    valid = np.isfinite(z)
+    zf = np.where(valid, z, 0.0)
+    s = fftconvolve(zf, k, mode="same")
+    c = fftconvolve(valid.astype("float64"), k, mode="same")
+    with np.errstate(invalid="ignore", divide="ignore"):
+        m = s / c
+    m[c < 0.5] = np.nan
+    out = z - m
+    out[~valid] = np.nan
+    return out
+
+
+def standardise(a, mask):
+    v = a[mask & np.isfinite(a)]
+    if v.size < 2 or np.std(v) == 0:
+        return np.zeros_like(a)
+    return (a - v.mean()) / v.std()
+
+
+def landform_classes(bpi_f_z, bpi_b_z, slope, t, slope_t):
+    """Simplified benthic terrain classification (after Lundblad et al. 2006 / Weiss 2001)."""
+    out = np.full(slope.shape, 6, dtype="uint16")  # Flat
+    out[slope >= slope_t] = 3
+    out[bpi_f_z >= t] = 5
+    out[bpi_f_z <= -t] = 4
+    out[bpi_b_z >= t] = 2
+    out[bpi_b_z <= -t] = 1
+    return out
+
+
+def depth_zones(depth, breaks):
+    edges = [0.0] + list(breaks)
+    codes = np.digitize(depth, breaks, right=False).astype("uint16") + 1
+    labels = {}
+    for i in range(len(edges)):
+        lo = edges[i]
+        labels[i + 1] = f"{lo:g}-{edges[i + 1]:g} m" if i + 1 < len(edges) else f">{lo:g} m"
+    return codes, labels
+
+
+# --------------------------------------------------------------------------
+# k-means (numpy, deterministic)
+# --------------------------------------------------------------------------
+def _sqdist(X, C):
+    return (X ** 2).sum(1)[:, None] - 2 * X @ C.T + (C ** 2).sum(1)[None, :]
+
+
+def kmeans(X, k, seed=42, iters=100, fit_max=200_000):
+    rng = np.random.default_rng(seed)
+    n = X.shape[0]
+    if n < k:
+        raise InputError(f"k-means: only {n} valid cells for {k} clusters")
+    fit = X[rng.choice(n, fit_max, replace=False)] if n > fit_max else X
+    # k-means++ initialisation
+    C = [fit[rng.integers(len(fit))]]
+    d2 = _sqdist(fit, np.array(C))[:, 0]
+    for _ in range(1, k):
+        p = np.maximum(d2, 0)
+        p = p / p.sum() if p.sum() > 0 else np.full(len(fit), 1 / len(fit))
+        C.append(fit[rng.choice(len(fit), p=p)])
+        d2 = np.minimum(d2, _sqdist(fit, np.array(C[-1:]))[:, 0])
+    C = np.array(C)
+    for _ in range(iters):
+        lab = np.argmin(_sqdist(fit, C), axis=1)
+        newC = np.array([fit[lab == j].mean(0) if np.any(lab == j) else C[j] for j in range(k)])
+        if np.allclose(newC, C, atol=1e-8):
+            break
+        C = newC
+    lab = np.concatenate([np.argmin(_sqdist(X[i:i + 100_000], C), axis=1) for i in range(0, n, 100_000)])
+    return lab, C
+
+
+# --------------------------------------------------------------------------
+# Diversity
+# --------------------------------------------------------------------------
+def diversity_from_counts(counts):
+    counts = np.asarray([c for c in counts if c > 0], dtype="float64")
+    n = counts.sum()
+    s = int(len(counts))
+    if n == 0:
+        return {"richness": 0, "shannon": None, "simpson": None, "inverse_simpson": None,
+                "evenness": None, "effective_number": None}
+    p = counts / n
+    H = float(-(p * np.log(p)).sum())
+    sp = float((p ** 2).sum())
+    return {"richness": s, "shannon": H, "simpson": 1 - sp, "inverse_simpson": 1 / sp,
+            "evenness": H / math.log(s) if s > 1 else None, "effective_number": math.exp(H)}
+
+
+def window_diversity(classes, valid, size, min_valid):
+    """Moving-window richness, Shannon, Gini-Simpson and Pielou evenness rasters."""
+    n = box_sum(valid, size)
+    codes = np.unique(classes[valid])
+    H = np.zeros(classes.shape)
+    sp = np.zeros(classes.shape)
+    S = np.zeros(classes.shape)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        for c in codes:
+            cnt = np.rint(box_sum(valid & (classes == c), size))
+            p = np.where(n > 0, cnt / n, 0)
+            H -= np.where(p > 0, p * np.log(p), 0)
+            sp += p ** 2
+            S += cnt > 0
+        E = np.where(S > 1, H / np.log(np.maximum(S, 2)), np.nan)
+    ok = valid & (n >= min_valid * size * size - 1e-9)
+    # clip tiny negative rounding residues (-1e-16) so they do not show as -0.0
+    res = {"richness": S, "shannon": np.maximum(H, 0.0), "simpson": np.clip(1 - sp, 0.0, 1.0), "evenness": E}
+    for k in res:
+        res[k] = np.where(ok, res[k], np.nan)
+    return res
+
+
+# --------------------------------------------------------------------------
+# Output helpers
+# --------------------------------------------------------------------------
+def write_geotiff(path, arr, transform, crs, desc=None, nodata=NODATA_F, dtype="float32"):
+    import rasterio
+    a = np.where(np.isfinite(arr), arr, nodata).astype(dtype)
+    with rasterio.open(path, "w", driver="GTiff", width=a.shape[1], height=a.shape[0], count=1, dtype=dtype,
+                       crs=crs, transform=transform, nodata=nodata, compress="deflate") as dst:
+        dst.write(a, 1)
+        if desc:
+            dst.set_band_description(1, desc)
+
+
+def write_cog(path, bands: dict, transform, crs, nodata, dtype, resampling="nearest"):
+    """Write a (multi-band) COG; bands = {description: array}."""
+    import rasterio
+    from rasterio.shutil import copy as rio_copy
+    arrs = list(bands.values())
+    h, w = arrs[0].shape
+    prof = {"driver": "GTiff", "dtype": dtype, "count": len(arrs), "nodata": nodata, "width": w, "height": h,
+            "crs": crs, "transform": transform, "tiled": True, "blockxsize": 256, "blockysize": 256,
+            "compress": "deflate"}
+    with tempfile.TemporaryDirectory() as td:
+        tmp = os.path.join(td, "tmp.tif")
+        with rasterio.open(tmp, "w", **prof) as dst:
+            for i, (d, a) in enumerate(bands.items(), start=1):
+                if np.issubdtype(np.dtype(dtype), np.floating):
+                    a = np.where(np.isfinite(a), a, nodata)
+                dst.write(a.astype(dtype), i)
+                dst.set_band_description(i, d)
+        rio_copy(tmp, str(path), driver="COG", compress="DEFLATE", overview_resampling=resampling)
+    LOG.info("wrote %s", path)
+
+
+def stats(a, mask):
+    v = a[mask & np.isfinite(a)]
+    if v.size == 0:
+        return {"n": 0, "mean": None, "sd": None, "min": None, "p10": None, "median": None, "p90": None,
+                "max": None}
+    q = np.percentile(v, [10, 50, 90])
+    return {"n": int(v.size), "mean": float(v.mean()), "sd": float(v.std()), "min": float(v.min()),
+            "p10": float(q[0]), "median": float(q[1]), "p90": float(q[2]), "max": float(v.max())}
+
+
+def quicklook_png(path, inner_t, depth, schemes, primary, win, title):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import ListedColormap, BoundaryNorm
+    from matplotlib.patches import Patch
+
+    h, w = depth.shape
+    ext = (inner_t.c, inner_t.c + w * inner_t.a, inner_t.f + h * inner_t.e, inner_t.f)
+    panels = [("depth", None)]
+    if "landform" in schemes:
+        panels.append(("landform", schemes["landform"]))
+    if primary in schemes and primary != "landform":
+        panels.append((primary, schemes[primary]))
+    panels.append(("window_shannon", None))
+    fig, axes = plt.subplots(1, len(panels), figsize=(5.2 * len(panels), 5.4), squeeze=False)
+    cmap20 = plt.get_cmap("tab20")
+    for ax, (name, sch) in zip(axes[0], panels):
+        ax.set_facecolor("#d9d9d9")
+        if name == "depth":
+            im = ax.imshow(depth, extent=ext, cmap="viridis_r", interpolation="nearest")
+            fig.colorbar(im, ax=ax, shrink=0.7, label="depth (m)")
+            ax.set_title("Bathymetry")
+        elif name == "window_shannon":
+            im = ax.imshow(win["shannon"], extent=ext, cmap="magma", interpolation="nearest")
+            fig.colorbar(im, ax=ax, shrink=0.7, label="Shannon H'")
+            ax.set_title(f"Moving-window Shannon ({primary})")
+        else:
+            arr, labels = sch["array"], sch["labels"]
+            codes = sorted(labels)
+            ncol = max(codes) if codes else 1
+            cols = [cmap20(i % 20) for i in range(ncol)]
+            cm = ListedColormap(cols)
+            norm = BoundaryNorm(np.arange(ncol + 1) + 0.5, ncol)
+            ax.imshow(np.ma.masked_equal(arr, 0), extent=ext, cmap=cm, norm=norm, interpolation="nearest")
+            counts = {c: int((arr == c).sum()) for c in codes}
+            top = sorted(codes, key=lambda c: -counts[c])[:12]
+            ax.legend(handles=[Patch(color=cols[c - 1], label=str(labels[c])[:38]) for c in top],
+                      loc="upper center", bbox_to_anchor=(0.5, -0.06), fontsize=6, ncol=2, frameon=False)
+            ax.set_title(f"{name} classes ({len(codes)})")
+        ax.set_xticks([]); ax.set_yticks([])
+    fig.suptitle(title, fontsize=11)
+    fig.tight_layout()
+    fig.savefig(path, dpi=110)
+    plt.close(fig)
+    LOG.info("wrote %s", path)
+
+
+def _r(x, nd=6):
+    return None if x is None else round(float(x), nd)
+
+
+# --------------------------------------------------------------------------
+# Main workflow
+# --------------------------------------------------------------------------
+def run(args) -> dict:
+    t0 = time.time()
+    out_dir = Path(args.output_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    src_dir = None
+    if args.save_sources:
+        src_dir = out_dir / "sources"
+        src_dir.mkdir(exist_ok=True)
+    warnings: list = []
+    sources: dict = {}
+
+    aoi = resolve_aoi(args.aoi)
+    pad_m = max(args.bpi_broad_m[1], args.bpi_fine_m[1]) + args.window * args.resolution
+    grid = make_grid(aoi, args.crs, args.resolution, pad_m, args.max_cells)
+    LOG.info("AOI %s %s -> grid %s %dx%d (%d pad) at %g m", aoi.label, tuple(round(x, 4) for x in aoi.bounds),
+             grid.crs.to_string(), grid.width, grid.height, grid.pad, grid.res)
+
+    # ---- bathymetry -------------------------------------------------------
+    elev_src, tr_src, crs_src = fetch_bathymetry(args, grid, sources, src_dir)
+    if np.isnan(elev_src).all():
+        raise NotFoundError("bathymetry has no valid values in the AOI")
+    lat_c = (aoi.bounds[1] + aoi.bounds[3]) / 2
+    sres = src_res_m(tr_src, crs_src, lat_c)
+    method = "average" if args.resolution >= 1.5 * sres else "bilinear"
+    LOG.info("bathymetry source %dx%d (~%.0f m cells) -> resampling '%s'", elev_src.shape[1], elev_src.shape[0],
+             sres, method)
+    elev = warp_to_grid(elev_src, tr_src, crs_src, grid, method)
+    sea = np.isfinite(elev) & (elev < -args.min_depth)
+    elev = np.where(sea, elev, np.nan)
+
+    # AOI mask on the padded grid
+    from rasterio.features import geometry_mask
+    if aoi.kind == "polygon":
+        from pyproj import Transformer
+        from shapely.ops import transform as stransform
+        g = stransform(Transformer.from_crs("EPSG:4326", grid.crs, always_xy=True).transform, aoi.geometry)
+        in_aoi = ~geometry_mask([g], out_shape=grid.shape, transform=grid.transform, all_touched=False)
+    else:
+        from pyproj import Transformer
+        from shapely.geometry import box
+        from shapely.ops import transform as stransform
+        g = stransform(Transformer.from_crs("EPSG:4326", grid.crs, always_xy=True).transform,
+                       box(*aoi.bounds).segmentize(0.01))
+        in_aoi = ~geometry_mask([g], out_shape=grid.shape, transform=grid.transform, all_touched=False)
+    core = np.zeros(grid.shape, bool)
+    p = grid.pad
+    core[p:grid.height - p, p:grid.width - p] = True
+    in_aoi &= core
+    valid = sea & in_aoi
+    if valid.sum() == 0:
+        raise NotFoundError("no sea cells in the AOI (all land or outside the bathymetry coverage)")
+    LOG.info("valid sea cells in AOI: %d (%.1f km2)", valid.sum(), valid.sum() * grid.res ** 2 / 1e6)
+
+    # ---- terrain ----------------------------------------------------------
+    depth = -elev
+    slope = slope_deg(elev, grid.res)
+    rug = vrm(elev, grid.res, args.vrm_window)
+    bpi_f = bpi(elev, grid.res, *args.bpi_fine_m)
+    bpi_b = bpi(elev, grid.res, *args.bpi_broad_m)
+    bpi_fz = standardise(bpi_f, valid)
+    bpi_bz = standardise(bpi_b, valid)
+    for name, a in (("slope", slope), ("vrm", rug), ("bpi_fine", bpi_f), ("bpi_broad", bpi_b)):
+        a[~sea] = np.nan
+
+    # ---- habitats / environment ------------------------------------------
+    need_eusm = any(s in args.scheme_list for s in ("substrate", "biozone", "eunis", "combined"))
+    feats = fetch_habitats(args, grid, sources, src_dir, warnings) if need_eusm else None
+    env = fetch_env(args, grid, sources, src_dir, warnings)
+
+    # ---- class schemes ----------------------------------------------------
+    schemes: dict = {}
+
+    def add(name, arr, labels, note):
+        arr = np.where(valid, arr, NODATA_CLASS).astype("uint16")
+        present = {c: l for c, l in labels.items() if np.any(arr == c)}
+        schemes[name] = {"array": arr, "labels": present, "note": note}
+
+    lf = landform_classes(bpi_fz, bpi_bz, slope, args.bpi_threshold, args.slope_threshold)
+    dz, dz_labels = depth_zones(depth, args.depth_break_list)
+    if "landform" in args.scheme_list or "combined" in args.scheme_list:
+        add("landform", lf, LANDFORMS, "benthic terrain landform from standardised fine/broad BPI and slope")
+    if "depth_zone" in args.scheme_list or "combined" in args.scheme_list:
+        add("depth_zone", dz, dz_labels, f"depth bands with breaks {args.depth_break_list} m")
+    eusm = {}
+    if feats:
+        for s, attr in EUSM_SCHEMES.items():
+            if s in args.scheme_list or (s in ("substrate", "biozone") and "combined" in args.scheme_list):
+                arr, labels = rasterize_attr(feats, attr, grid)
+                arr = np.where(valid, arr, 0)
+                if not labels or not np.any(arr):
+                    warnings.append(f"EUSeaMap attribute '{attr}' empty in AOI; scheme '{s}' skipped")
+                    LOG.warning(warnings[-1])
+                    continue
+                eusm[s] = (arr, labels)
+                add(s, arr, labels, f"EUSeaMap attribute '{attr}'")
+                unc = valid & (arr == 0)
+                if unc.any():
+                    warnings.append(f"{s}: {unc.sum()} valid sea cells not covered by EUSeaMap polygons "
+                                    f"({100 * unc.mean() / max(valid.mean(), 1e-12):.1f}% of AOI); left unclassified")
+    else:
+        for s in ("substrate", "biozone", "eunis"):
+            if s in args.scheme_list:
+                warnings.append(f"scheme '{s}' needs EUSeaMap habitats (--habitats) and was skipped")
+                LOG.warning(warnings[-1])
+
+    if "combined" in args.scheme_list:
+        parts = []
+        zone = eusm.get("biozone") or (schemes["depth_zone"]["array"], dz_labels)
+        parts.append(("biozone" if "biozone" in eusm else "depth_zone", zone))
+        if "substrate" in eusm:
+            parts.append(("substrate", eusm["substrate"]))
+        parts.append(("landform", (lf, LANDFORMS)))
+        ok = valid.copy()
+        for _, (a, _l) in parts:
+            ok &= a > 0
+        keys = np.zeros(grid.shape, dtype="int64")
+        for _, (a, labs) in parts:
+            keys = keys * 1000 + a.astype("int64")
+        uk = np.unique(keys[ok])
+        lut = {int(k): i + 1 for i, k in enumerate(uk)}
+        comb = np.zeros(grid.shape, "uint16")
+        if uk.size:
+            comb[ok] = np.searchsorted(uk, keys[ok]) + 1
+        labels = {}
+        for k, c in lut.items():
+            vals, kk = [], k
+            for _, (a, labs) in reversed(parts):
+                vals.append(labs.get(kk % 1000, "?"))
+                kk //= 1000
+            labels[c] = " | ".join(reversed(vals))
+        add("combined", comb, labels, " x ".join(n for n, _ in parts))
+
+    kmeans_info = None
+    if "kmeans" in args.scheme_list:
+        avail = {"depth": depth, "slope": slope, "vrm": rug, "bpi_fine": bpi_fz, "bpi_broad": bpi_bz, **env}
+        names = []
+        for f in parse_list(args.kmeans_features):
+            if f == "env":
+                names.extend(env)
+            elif f in avail:
+                names.append(f)
+            else:
+                warnings.append(f"k-means feature '{f}' not available; ignored")
+                LOG.warning(warnings[-1])
+        names = list(dict.fromkeys(names))
+        if not names:
+            raise InputError("no usable k-means features")
+        X = np.column_stack([avail[n][valid] for n in names])
+        okrow = np.isfinite(X).all(1)
+        mu, sd = X[okrow].mean(0), X[okrow].std(0)
+        sd[sd == 0] = 1
+        Xs = (X[okrow] - mu) / sd
+        lab, C = kmeans(Xs, args.n_clusters, args.seed)
+        # order clusters by mean depth (or first feature) so codes are stable
+        order_f = names.index("depth") if "depth" in names else 0
+        centres = C * sd + mu
+        order = np.argsort(centres[:, order_f])
+        rank = np.empty_like(order)
+        rank[order] = np.arange(len(order))
+        km = np.zeros(grid.shape, "uint16")
+        idx = np.flatnonzero(valid)[okrow]
+        km.flat[idx] = rank[lab] + 1
+        labels = {}
+        for j in range(args.n_clusters):
+            c = centres[order[j]]
+            labels[j + 1] = f"K{j + 1}: " + ", ".join(f"{n}={c[i]:.3g}" for i, n in enumerate(names[:4]))
+        add("kmeans", km, labels, f"k-means (k={args.n_clusters}, seed {args.seed}) on standardised {names}")
+        kmeans_info = {"features": names, "k": args.n_clusters, "seed": args.seed,
+                       "centres": [{"code": j + 1, **{n: _r(centres[order[j]][i], 5) for i, n in enumerate(names)}}
+                                   for j in range(args.n_clusters)]}
+
+    # keep only requested schemes (helpers computed for 'combined' are dropped if not requested)
+    schemes = {k: v for k, v in schemes.items() if k in args.scheme_list}
+    if args.primary_scheme not in schemes:
+        raise NotFoundError(f"primary scheme '{args.primary_scheme}' could not be computed (missing input data)")
+
+    # ---- diversity --------------------------------------------------------
+    cell_km2 = grid.res ** 2 / 1e6
+    vin = grid.inner(valid)
+    diversity, class_rows = {}, []
+    for name, sch in schemes.items():
+        arr = grid.inner(sch["array"])
+        codes, counts = np.unique(arr[arr > 0], return_counts=True)
+        d = diversity_from_counts(counts)
+        n_cls = int(counts.sum())
+        d = {k: _r(v) if isinstance(v, float) else v for k, v in d.items()}
+        d["classified_cells"] = n_cls
+        d["classified_area_km2"] = _r(n_cls * cell_km2, 3)
+        d["classified_fraction"] = _r(n_cls / max(int(vin.sum()), 1), 4)
+        d["note"] = sch["note"]
+        d["classes"] = []
+        for c, n in zip(codes.tolist(), counts.tolist()):
+            row = {"code": int(c), "label": sch["labels"].get(int(c), "?"), "n_cells": int(n),
+                   "area_km2": _r(n * cell_km2, 3), "proportion": _r(n / n_cls)}
+            d["classes"].append(row)
+            class_rows.append({"scheme": name, **row})
+        diversity[name] = d
+        LOG.info("%-10s richness %3d  Shannon %s  Simpson %s", name, d["richness"], d["shannon"], d["simpson"])
+
+    prim = schemes[args.primary_scheme]
+    win = window_diversity(prim["array"], prim["array"] > 0, args.window, args.window_min_valid)
+    win = {k: grid.inner(v) for k, v in win.items()}
+    vmask = np.isfinite(win["shannon"])
+    window_summary = {
+        "scheme": args.primary_scheme, "window_cells": args.window, "window_m": args.window * grid.res,
+        "min_valid_fraction": args.window_min_valid,
+        **{k: {m: _r(x) if isinstance(x, float) else x for m, x in stats(v, vmask).items()}
+           for k, v in win.items()},
+    }
+
+    # ---- outputs ----------------------------------------------------------
+    it = grid.inner_transform()
+    outputs = {}
+    terr = {"depth_m": depth, "slope_deg": slope, "vrm": rug, "bpi_fine_m": bpi_f, "bpi_broad_m": bpi_b,
+            "bpi_fine_z": bpi_fz, "bpi_broad_z": bpi_bz}
+    terr_in = {k: np.where(vin, grid.inner(v), np.nan) for k, v in terr.items()}
+    write_cog(out_dir / "terrain_cog.tif", terr_in, it, grid.crs, NODATA_F, "float32", "average")
+    outputs["terrain"] = "terrain_cog.tif"
+    if env:
+        write_cog(out_dir / "environment_cog.tif", {k: np.where(vin, grid.inner(v), np.nan) for k, v in env.items()},
+                  it, grid.crs, NODATA_F, "float32", "average")
+        outputs["environment"] = "environment_cog.tif"
+    for name, sch in schemes.items():
+        f = out_dir / f"class_{name}_cog.tif"
+        write_cog(f, {name: grid.inner(sch["array"])}, it, grid.crs, NODATA_CLASS, "uint16")
+        outputs[f"class_{name}"] = f.name
+    write_cog(out_dir / f"diversity_{args.primary_scheme}_cog.tif", win, it, grid.crs, NODATA_F, "float32",
+              "average")
+    outputs["window_diversity"] = f"diversity_{args.primary_scheme}_cog.tif"
+    with open(out_dir / "classes.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=["scheme", "code", "label", "n_cells", "area_km2", "proportion"])
+        w.writeheader()
+        w.writerows(class_rows)
+    outputs["classes"] = "classes.csv"
+
+    ib = (it.c, it.f + vin.shape[0] * it.e, it.c + vin.shape[1] * it.a, it.f)
+    result = {
+        "tool": {"name": "habitat_diversity_analysis", "version": __version__,
+                 "run_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")},
+        "parameters": {
+            "aoi": aoi.label, "aoi_kind": aoi.kind, "aoi_bounds_wgs84": list(aoi.bounds), "crs": args.crs,
+            "resolution_m": grid.res, "bathymetry": args.bathymetry, "habitats": args.habitats,
+            "habitats_required": args.habitats_required, "env_source": args.env_source, "env_vars": args.env_list, "schemes": list(schemes),
+            "primary_scheme": args.primary_scheme, "window": args.window,
+            "window_min_valid": args.window_min_valid, "depth_breaks_m": args.depth_break_list,
+            "bpi_fine_m": args.bpi_fine_m, "bpi_broad_m": args.bpi_broad_m, "bpi_threshold": args.bpi_threshold,
+            "slope_threshold_deg": args.slope_threshold, "vrm_window": args.vrm_window,
+            "n_clusters": args.n_clusters, "kmeans_features": args.kmeans_features, "seed": args.seed,
+            "min_depth_m": args.min_depth,
+        },
+        "sources": sources,
+        "grid": {"crs": grid.crs.to_string(), "resolution_m": grid.res, "width": int(vin.shape[1]),
+                 "height": int(vin.shape[0]), "bounds": list(ib), "cell_area_km2": cell_km2,
+                 "bathymetry_resampling": method, "bathymetry_source_res_m": _r(sres, 1)},
+        "area": {"aoi_cells": int(grid.inner(in_aoi).sum()), "sea_cells": int(vin.sum()),
+                 "sea_area_km2": _r(vin.sum() * cell_km2, 3),
+                 "land_or_nodata_fraction": _r(1 - vin.sum() / max(int(grid.inner(in_aoi).sum()), 1), 4)},
+        "terrain": {k: {m: _r(x) if isinstance(x, float) else x for m, x in stats(grid.inner(v), vin).items()}
+                    for k, v in terr.items() if not k.endswith("_z")},
+        "environment": {k: {m: _r(x) if isinstance(x, float) else x for m, x in stats(grid.inner(v), vin).items()}
+                        for k, v in env.items()},
+        "diversity": diversity,
+        "window_diversity": window_summary,
+        "kmeans": kmeans_info,
+        "warnings": warnings,
+        "outputs": outputs,
+    }
+
+    if args.png:
+        title = (f"Habitat diversity - {aoi.label} - {grid.res:g} m - primary '{args.primary_scheme}': "
+                 f"S={diversity[args.primary_scheme]['richness']}, H'={diversity[args.primary_scheme]['shannon']}")
+        quicklook_png(out_dir / "quicklook.png", it, np.where(vin, grid.inner(depth), np.nan),
+                      {k: {"array": grid.inner(v["array"]), "labels": v["labels"]} for k, v in schemes.items()},
+                      args.primary_scheme, win, title)
+        outputs["quicklook"] = "quicklook.png"
+    if src_dir:
+        outputs["sources_dir"] = "sources/"
+    outputs["summary_json"] = "summary.json"
+    outputs["summary_csv"] = "summary.csv"
+    result["runtime_s"] = round(time.time() - t0, 2)
+    with open(out_dir / "summary.json", "w", encoding="utf-8") as fh:
+        json.dump(result, fh, indent=2)
+    # flat CSV: one row per scheme
+    t = result["terrain"]
+    with open(out_dir / "summary.csv", "w", newline="", encoding="utf-8") as fh:
+        cols = ["aoi", "resolution_m", "sea_area_km2", "depth_mean", "depth_sd", "slope_mean", "vrm_mean",
+                "scheme", "richness", "shannon", "simpson", "inverse_simpson", "evenness", "effective_number",
+                "classified_area_km2", "classified_fraction"]
+        w = csv.DictWriter(fh, fieldnames=cols)
+        w.writeheader()
+        for name, d in diversity.items():
+            w.writerow({"aoi": aoi.label, "resolution_m": grid.res, "sea_area_km2": result["area"]["sea_area_km2"],
+                        "depth_mean": t["depth_m"]["mean"], "depth_sd": t["depth_m"]["sd"],
+                        "slope_mean": t["slope_deg"]["mean"], "vrm_mean": t["vrm"]["mean"], "scheme": name,
+                        **{k: d[k] for k in cols[8:]}})
+    LOG.info("done in %.1fs: %d schemes, sea area %.1f km2, %d warning(s)", result["runtime_s"], len(schemes),
+             result["area"]["sea_area_km2"], len(warnings))
+    return result
+
+
+def main(argv=None) -> int:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", stream=sys.stderr)
+    try:
+        args = parse_args(argv)
+        logging.getLogger().setLevel(args.log_level)
+        run(args)
+        return EXIT_OK
+    except InputError as e:
+        LOG.error("invalid input: %s", e)
+        return EXIT_INPUT
+    except NotFoundError as e:
+        LOG.error("not found: %s", e)
+        return EXIT_NOTFOUND
+    except Exception as e:  # noqa: BLE001
+        LOG.exception("failed: %s", e)
+        return EXIT_ERROR
+
+
+if __name__ == "__main__":
+    sys.exit(main())

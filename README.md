@@ -11,11 +11,12 @@ engine (Argo in BMD, or NaaVRE).
 | [BAT-eDNA_PEMA](./src/BAT-eDNA_PEMA/README.md) | eDNA metabarcoding: turns paired-end amplicon reads (16S/18S, COI, ITS, 12S) into an ASV/OTU abundance table with a taxonomy for each ASV/OTU. Re-implements PEMA's Nextflow pipeline as one Python file (`pema_edna.py`) and one Docker image. | [PEMA](https://github.com/hariszaf/pema) v3.0.0 |
 | [BAT-SDM_MPAEU](./src/BAT-SDM_MPAEU/README.md) | Marine species distribution and habitat suitability: reads the published MPA Europe SDMs (12,039 species) from the public `s3://obis-maps/sdm/` bucket, clips them to an area of interest, and reports suitability statistics, suitable area in km², and gain/loss under future SSP scenarios. | [MPA Europe](https://mpa-europe.eu/) SDMs by OBIS |
 | [BAT-eu_protected_marine_lists](./src/BAT-eu_protected_marine_lists/README.md) | Input lists for BAT-SDM_MPAEU: 406 EU-protected marine species (one row per WoRMS AphiaID, with GBIF keys) and 314 protected or threatened marine habitat types, merged from the Habitats and Birds Directives, OSPAR, the Barcelona Convention and the HELCOM Red List. `build_lists.py` rebuilds both CSVs from the official sources in `raw/`; `validate_lists.py` checks them. | Official texts, WoRMS, GBIF, EUNIS 2022 |
+| [BAT-marine_habitat_diversity](./src/BAT-marine_habitat_diversity/README.md) | Marine habitat and seafloor heterogeneity: for an area of interest, derives seabed morphology (slope, VRM rugosity, BPI, landform classes) from EMODnet bathymetry, adds EUSeaMap 2025 substrate / biozone / EUNIS habitats and Bio-ORACLE seafloor temperature, salinity and currents, builds habitat class maps (incl. combined and k-means classes) and computes habitat richness, Shannon and Simpson diversity for the whole area and in a moving window. | EMODnet Bathymetry, EMODnet Seabed Habitats, Bio-ORACLE v3 |
 
-BAT-eDNA_PEMA and BAT-SDM_MPAEU each contain a `Dockerfile` and a `run_validation.sh` that builds the image and runs
-every test configuration in Docker. All three folders have a `VALIDATION.md` with the results.
+BAT-eDNA_PEMA, BAT-SDM_MPAEU and BAT-marine_habitat_diversity each contain a `Dockerfile` and a `run_validation.sh` that builds the image and runs
+every test configuration in Docker. All four folders have a `VALIDATION.md` with the results.
 
-Planned marine BATs (see [BMD-Slack.md](./BMD-Slack.md)): temporal trends in marine biodiversity, and marine habitat diversity.
+Planned marine BATs (see [BMD-Slack.md](./BMD-Slack.md)): temporal trends in marine biodiversity.
 
 ## Repository layout
 
@@ -25,6 +26,7 @@ BATs/
 │   ├── BAT-eDNA_PEMA/                        # BAT: eDNA metabarcoding (Python + Docker)
 │   ├── BAT-SDM_MPAEU/                        # BAT: marine SDM / habitat suitability (Python + Docker)
 │   ├── BAT-eu_protected_marine_lists/        # BAT input: EU-protected marine species and habitat lists (CSV)
+│   ├── BAT-marine_habitat_diversity/         # BAT: marine habitat / seafloor diversity (Python + Docker)
 │   ├── BIO-PEMA/                             # upstream: PEMA Nextflow pipeline (reference for BAT-eDNA_PEMA)
 │   ├── BIO-MPA-mpaeu_sdm-main/               # upstream: MPA Europe SDM modelling code (R)
 │   ├── BIO-MPA-mpaeu_msdm-main/              # upstream: obissdm R package (OBIS/GBIF data functions)

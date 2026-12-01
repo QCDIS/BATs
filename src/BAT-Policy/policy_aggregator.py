@@ -112,6 +112,90 @@ LICENCE_LINES = [
     "Protected lists: Habitats and Birds Directives (EUR-Lex), OSPAR, Barcelona Convention, HELCOM; taxonomy WoRMS.",
 ]
 
+# ----------------------------------------------------------------------------------------- rules and thresholds
+# All the numbers that turn model output into a label. They are this tool's reading of the data (README "Rules"),
+# so change them here, not in the functions below.
+
+# SDM confidence (sdm_confidence, plan section 6.5)
+CONF_MIN_RECORDS_HIGH = 100      # fitting records needed for "high"
+CONF_MIN_RECORDS_LOW = 30        # fewer fitting records than this -> "low"
+CONFIDENCE_LEVELS = ("high", "medium", "low")
+# eDNA confidence from the mean best-hit identity (%) of a detection
+EDNA_IDENTITY_HIGH = 99.0
+EDNA_IDENTITY_MEDIUM = 97.0
+EDNA_MIN_CLASSIFIERS_AGREE = 2   # fallback rule (no identity): classifiers that must agree for a species-level hit
+# Future prospects (future_prospects): % change of suitable habitat under the worst / best scenario
+PROSPECTS_POOR_PCT = -50.0       # worst <= this -> "poor"
+PROSPECTS_INADEQUATE_PCT = -30.0  # worst <= this -> "inadequate"
+PROSPECTS_STABLE_PCT = 5.0       # changes within +- this count as stable
+CHANGE_SIGN_DECIMALS = 1         # % changes are rounded to this before taking the sign (< 0.05 % = no change)
+
+# SDM algorithms BAT-SDM_MPAEU can read; a taxon with none of these has only an ESM model.
+ENSEMBLE_MODEL = "ensemble"
+READABLE_SDM_MODELS = (ENSEMBLE_MODEL, "maxent", "rf", "xgboost")
+TRUE_STRINGS = {"1", "true", "yes", "on"}     # accepted spellings of a CSV boolean
+# Instruments whose label keeps the annex / category text ("HD II;IV", "HELCOM CR"); the others are plain flags.
+INSTRUMENTS_WITH_CATEGORY = ("HD", "Barcelona", "HELCOM")
+# AOI roles reported when --aois is empty
+REPORTED_ROLES = ("pilot", "compare")
+
+# Habitat diversity: class schemes and metrics copied from the habitat BAT summary, and the schemes whose
+# site / context ratio is reported.
+HETEROGENEITY_SCHEMES = ("combined", "eunis", "substrate", "landform", "biozone", "depth_zone", "kmeans")
+HETEROGENEITY_METRICS = ("richness", "shannon", "simpson", "effective_number", "evenness", "classified_fraction")
+CONTEXT_RATIO_SCHEMES = ("combined", "eunis")
+# Temporal trends: whole-assemblage metrics shown in the brief
+TREND_METRICS = ("n_species", "richness_rarefied", "shannon", "n_records")
+
+# ----------------------------------------------------------------------------------------- BAT input files
+SUMMARY_JSON = "summary.json"                 # every BAT run folder
+AOI_INDEX_CSV = "aois.csv"                    # fetch_aois.py
+SDM_BINARY_MAP = "binary_cog.tif"             # BAT-SDM_MPAEU, per run
+SDM_CHANGE_MAP = "change_cog.tif"             # BAT-SDM_MPAEU, per future run
+HABITAT_EUNIS_MAP = "class_eunis_cog.tif"     # BAT-marine_habitat_diversity
+HABITAT_SHANNON_BAND = 2                      # band of diversity_<scheme>_cog.tif with moving-window Shannon H'
+EDNA_PROTECTED_TSV = os.path.join("detection", "protected_species_detected.tsv")
+EDNA_SPECIES_TSV = os.path.join("detection", "species_detections.tsv")
+EDNA_POINTS_CSV = os.path.join("occurrence", "sdm_presence_points.csv")
+TRENDS_SPECIES_CSV = "species_trends.csv"
+TRENDS_CSV = "trends.csv"
+
+# Raster codes. binary_cog.tif: 1 suitable, 0 not suitable, 255 no data (outside the species' mask);
+# change_cog.tif: 0 unsuitable in both, 1 loss, 2 stable, 3 gain, 255 no data.
+SDM_SUITABLE = 1
+SDM_NODATA = 255
+CHANGE_STABLE = 2
+OUTPUT_NODATA = -1                            # nodata of the richness / refugia GeoTIFFs written here
+COG_TILE = 256                                # tile size of the GeoTIFFs; smaller grids are written untiled
+
+# WGS84 ellipsoid (for cell areas)
+WGS84_A = 6378137.0                           # semi-major axis, m
+WGS84_F = 1 / 298.257223563                   # flattening
+
+# ----------------------------------------------------------------------------------------- maps and brief
+MAP_FIGSIZE = (5.2, 4.4)                      # inches
+MAP_DPI = 110
+MAP_FONT_TITLE, MAP_FONT_LABEL, MAP_FONT_TICK, MAP_FONT_NOTE = 9, 8, 7, 6
+MAP_OUTLINE_COLOUR = "#d62728"                # area boundary (red)
+MAP_OUTLINE_COLOUR_DIFF = "#222"              # area boundary on the red/blue change map (black)
+MAP_OUTLINE_WIDTH = 1.1
+MAP_NOTE_COLOUR = "#555"
+MAP_PAD_FRACTION = 0.03                       # margin around the data, fraction of the extent
+MAP_DIFF_PAD_DEG = 0.02                       # margin of the change map, degrees
+EDNA_MAP_PAD_DEG = 0.3                        # margin of the eDNA sample map, degrees
+MIN_COS_LAT = 0.2                             # caps the lon/lat aspect correction near the poles
+CMAP_RICHNESS = "viridis"
+CMAP_CHANGE = "RdBu"
+CMAP_REFUGIA = "YlGn"
+CMAP_HETEROGENEITY = "magma"
+HABITAT_OTHER_COLOUR = "#c7c7c7"              # EUNIS classes without a listed habitat type
+HABITAT_PROTECTED_COLOUR = "#2b8cbe"          # EUNIS classes with a candidate listed habitat type
+DEFAULT_KEY_SCENARIOS = "ssp245_dec50,ssp585_dec100"   # scenarios drawn as maps in the brief
+N_MAP_SCENARIOS_FALLBACK = 2                  # maps drawn when none of the key scenarios was run
+BRIEF_TOP_AT_RISK = 10                        # rows of "taxa most exposed to climate change"
+BRIEF_MAX_HABITATS = 25                       # rows of "listed habitat types"
+BRIEF_MAX_TREND_TAXA = 15                     # rows of protected winners / losers
+
 
 class InputError(Exception):
     """Invalid parameter or input content (exit 2)."""

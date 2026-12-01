@@ -1734,16 +1734,16 @@
     "semantic_hash": "2125f9f9738b30603c21579444d428a7"
   },
   "src/BAT-Policy/fetch_aois.py": {
-    "mtime": 1796138224.6351109,
-    "seen": 1796155066.9543166,
-    "ast_hash": "f71391ce636c2ba011b9c6a64f0b3bb1",
-    "semantic_hash": "f71391ce636c2ba011b9c6a64f0b3bb1"
+    "mtime": 1796155222.4959602,
+    "seen": 1796155492.7774405,
+    "ast_hash": "f78c0c37f1c7a932d2d7bc5edc0980a9",
+    "semantic_hash": "f78c0c37f1c7a932d2d7bc5edc0980a9"
   },
   "src/BAT-Policy/policy_aggregator.py": {
-    "mtime": 1796138229.6912005,
-    "seen": 1796155066.9543166,
-    "ast_hash": "af8a10174ac5e674a350a48c59055fe0",
-    "semantic_hash": "af8a10174ac5e674a350a48c59055fe0"
+    "mtime": 1796155222.4980931,
+    "seen": 1796155492.7774405,
+    "ast_hash": "80ab00c7c0b49a15771f2683d88c94a2",
+    "semantic_hash": "80ab00c7c0b49a15771f2683d88c94a2"
   },
   "src/BAT-Policy/run_pilot.sh": {
     "mtime": 1796138229.7416534,
@@ -1752,10 +1752,10 @@
     "semantic_hash": "2130eceff13cfc7065c03b31c749bec2"
   },
   "src/BAT-Policy/run_sdm_batch.py": {
-    "mtime": 1796138229.7426534,
-    "seen": 1796155066.9543166,
-    "ast_hash": "99ecf22cf270417eec08eba9f0071afa",
-    "semantic_hash": "99ecf22cf270417eec08eba9f0071afa"
+    "mtime": 1796155222.4994705,
+    "seen": 1796155492.7774405,
+    "ast_hash": "986d274750d73f96e1522eb007fefbee",
+    "semantic_hash": "986d274750d73f96e1522eb007fefbee"
   },
   "src/BAT-Policy/tests/test_unit.py": {
     "mtime": 1796138229.7426534,
@@ -1920,10 +1920,10 @@
     "semantic_hash": "11e36601061bbea833e1c9d0e56ff6b9"
   },
   ".claude/skills/bat-validate/SKILL.md": {
-    "mtime": 1796154780.0540998,
-    "seen": 1796155066.9543166,
-    "ast_hash": "e2d545b6927d2181fbe23ef8958e92c5",
-    "semantic_hash": "e2d545b6927d2181fbe23ef8958e92c5"
+    "mtime": 1796155223.2711601,
+    "seen": 1796155492.7789614,
+    "ast_hash": "9d10bb4eae7fe8ef5684d0c68e9abfa2",
+    "semantic_hash": "9d10bb4eae7fe8ef5684d0c68e9abfa2"
   },
   ".claude/skills/edna-pema-run/SKILL.md": {
     "mtime": 1796154777.371553,
@@ -1932,22 +1932,22 @@
     "semantic_hash": "c8496b76790cca7ac15fe72c0f5f7afb"
   },
   ".claude/skills/habitat-diversity-run/SKILL.md": {
-    "mtime": 1796154822.591262,
-    "seen": 1796155066.9543166,
-    "ast_hash": "9c0fa4fdeec1a8f60a79312822657d1a",
-    "semantic_hash": "9c0fa4fdeec1a8f60a79312822657d1a"
+    "mtime": 1796155223.2741592,
+    "seen": 1796155492.7789614,
+    "ast_hash": "b4da0fbf67c0017c1f79c13e5efb3fdc",
+    "semantic_hash": "b4da0fbf67c0017c1f79c13e5efb3fdc"
   },
   ".claude/skills/new-bat/SKILL.md": {
-    "mtime": 1796154827.9358504,
-    "seen": 1796155066.9543166,
-    "ast_hash": "8fec81126a61869a76aa8bcc33b12fd6",
-    "semantic_hash": "8fec81126a61869a76aa8bcc33b12fd6"
+    "mtime": 1796155223.2751598,
+    "seen": 1796155492.7789614,
+    "ast_hash": "bbfd26a74fa56e4cd3cdcd5b2116a1a6",
+    "semantic_hash": "bbfd26a74fa56e4cd3cdcd5b2116a1a6"
   },
   ".claude/skills/protected-lists/SKILL.md": {
-    "mtime": 1796154820.157277,
-    "seen": 1796155066.9543166,
-    "ast_hash": "de454595ae431eaebda7e0280d2495f0",
-    "semantic_hash": "de454595ae431eaebda7e0280d2495f0"
+    "mtime": 1796155223.2786722,
+    "seen": 1796155492.7789614,
+    "ast_hash": "e6eebd52eb8d30db466f235fe65bcb95",
+    "semantic_hash": "e6eebd52eb8d30db466f235fe65bcb95"
   },
   ".claude/skills/sdm-mpaeu-run/SKILL.md": {
     "mtime": 1796154778.6143508,
@@ -1968,10 +1968,10 @@
     "semantic_hash": "fc394b526e78d4d141584b18a3fa87ce"
   },
   "src/BAT-Policy/README.md": {
-    "mtime": 1796138224.615944,
-    "seen": 1796155066.9543166,
-    "ast_hash": "54e263acbc4f996bdfa7550401dc5ef1",
-    "semantic_hash": "54e263acbc4f996bdfa7550401dc5ef1"
+    "mtime": 1796155222.4937453,
+    "seen": 1796155492.7789614,
+    "ast_hash": "d8eae7494fbf07ba77082f2a21f5c591",
+    "semantic_hash": "d8eae7494fbf07ba77082f2a21f5c591"
   },
   "src/BAT-Policy/VALIDATION.md": {
     "mtime": 1796138224.6169503,
@@ -2068,5 +2068,29 @@
     "seen": 1796155066.9543166,
     "ast_hash": "1b2ef12d0612d63f0ede9ad60454e49f",
     "semantic_hash": "1b2ef12d0612d63f0ede9ad60454e49f"
+  },
+  ".claude/skills/bundled-data-sync/SKILL.md": {
+    "mtime": 1796155223.2721586,
+    "seen": 1796155492.7789614,
+    "ast_hash": "cd2dbc13275c0cef4e512cf8893fbbca",
+    "semantic_hash": "cd2dbc13275c0cef4e512cf8893fbbca"
+  },
+  ".claude/skills/policy-brief/SKILL.md": {
+    "mtime": 1796155223.2766654,
+    "seen": 1796155492.7789614,
+    "ast_hash": "28f4431aa16e7df17cd60c9fd628f77f",
+    "semantic_hash": "28f4431aa16e7df17cd60c9fd628f77f"
+  },
+  ".claude/skills/temporal-trends-run/SKILL.md": {
+    "mtime": 1796155223.2816763,
+    "seen": 1796155492.7789614,
+    "ast_hash": "8c321d0ea87ed5b847051580b0683633",
+    "semantic_hash": "8c321d0ea87ed5b847051580b0683633"
+  },
+  "src/BAT-Policy/REPORT.md": {
+    "mtime": 1796155222.4946113,
+    "seen": 1796155492.7789614,
+    "ast_hash": "bea654cb2acb5980ed1c2400dc269efb",
+    "semantic_hash": "bea654cb2acb5980ed1c2400dc269efb"
   }
 }

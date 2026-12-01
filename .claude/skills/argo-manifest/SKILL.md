@@ -5,7 +5,9 @@ description: Write an Argo Workflows manifest (workflow.yaml) and RO-Crate metad
 
 # Argo manifest + RO-Crate for a BAT
 
-Templates: `src/Example-BMD-bat-workflow-manifests-main/` (one folder per workflow with `workflow.yaml` + `ro-crate-metadata.json`; `sdm-terrestrial/` is the filled example). RO-Crate examples also in `src/Example-BMD-freshwater_sdm_IAS/ro-crate/` and `src/Example-BMD-SDMExample/sdm_example_rocrate.R`. NaaVRE plan for the marine SDM: `docs/PLAN-Marine SDM for BMD in the NaaVRE-20261125.html`.
+**In-repo working example: `src/BAT-Policy/argo/`.** Its `workflow.yaml` is a multi-BAT DAG: `fetch-aoi`, then `sdm-batch`, `habitat-site`, `habitat-context` and `trends` in parallel, then `aggregate`. Its `ro-crate-metadata.json` is a Workflow RO-Crate 1.0. It passes artifacts between steps, runs the BAT images with env vars, and lists the needed egress in its header. It was checked with `argo lint --offline` but not run on a cluster. Copy its patterns first.
+
+BMD templates: `src/Example-BMD-bat-workflow-manifests-main/` (one folder per workflow with `workflow.yaml` + `ro-crate-metadata.json`; `sdm-terrestrial/` is the filled example). RO-Crate examples also in `src/Example-BMD-freshwater_sdm_IAS/ro-crate/` and `src/Example-BMD-SDMExample/sdm_example_rocrate.R`. NaaVRE plan for the marine SDM: `docs/PLAN-Marine SDM for BMD in the NaaVRE-20261125.html`.
 
 ## workflow.yaml
 
@@ -26,6 +28,20 @@ Templates: `src/Example-BMD-bat-workflow-manifests-main/` (one folder per workfl
 
 Copy the structure of `sdm-terrestrial/ro-crate-metadata.json`: workflow name, description, version, license, creator, the input parameters (`FormalParameter`), the data sources and output files. Example data sources: the MPA Europe dataset (doi:10.5281/zenodo.23018410, CC BY-NC 4.0) for SDM; EMODnet Bathymetry DTM, EUSeaMap 2025 and Bio-ORACLE v3 (all CC-BY 4.0, citations in the README) for habitat diversity.
 
+## Env var prefixes
+
+| BAT | Prefix |
+|---|---|
+| SDM | `MPA_*` (all-SSP runner: `MPA_SCENARIOS`, `MPA_DECADES`) |
+| Habitat diversity | `MHD_*` |
+| Temporal trends | `TT_*` |
+| eDNA PEMA | config file, or `--set` |
+| eDNA biodiversity | `EDNA_BIO_*` |
+| Policy aggregator | `POL_*` |
+| AOI fetch | `POL_SITE`, `POL_REFERENCE_BBOX`, `POL_CONTEXT_PAD` |
+
+Egress: OBIS/GBIF APIs for trends; the EMODnet Human Activities WFS for Natura 2000 polygons.
+
 ## Check
 
-Validate YAML syntax (`python -c "import yaml,sys;yaml.safe_load(open(sys.argv[1]))" workflow.yaml`) and JSON. If `argo` CLI is available, `argo lint workflow.yaml`. Confirm the same env-only command works locally with `docker run` before handing over.
+Validate YAML syntax (`python -c "import yaml,sys;yaml.safe_load(open(sys.argv[1]))" workflow.yaml`) and JSON. If the `argo` CLI is available, run `argo lint --offline workflow.yaml`. Replace the local image tags with the BMD registry tags before submitting. Confirm the same env-only command works locally with `docker run` before handing over.

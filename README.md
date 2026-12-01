@@ -57,9 +57,12 @@ Project skills in [.claude/skills/](./.claude/skills/) load automatically when C
 
 | Skill | Use it to |
 |---|---|
-| `sdm-mpaeu-run` | Run BAT-SDM_MPAEU for one or many species, scenarios and areas, including batch runs over the protected species list. |
-| `edna-pema-run` | Run BAT-eDNA_PEMA on amplicon reads, write its YAML config, or compare it with the PEMA Nextflow pipeline. |
+| `sdm-mpaeu-run` | Run BAT-SDM_MPAEU for one or many species, one or all SSP scenarios and areas, including batch runs over the protected species list. |
+| `edna-pema-run` | Run BAT-eDNA_PEMA on amplicon reads and analyse the results with `edna_biodiversity.py`, write its YAML config, or compare it with the PEMA Nextflow pipeline. |
 | `habitat-diversity-run` | Run BAT-marine_habitat_diversity for an area of interest and compare habitat diversity between areas. |
+| `temporal-trends-run` | Run BAT-temporal_trends on OBIS, GBIF or Darwin Core data and report trends, turnover and winners/losers. |
+| `policy-brief` | Produce area briefs, indicators and Art. 17 / MSFD support tables for Natura 2000 sites with BAT-Policy, or add a site to the pilot. |
+| `bundled-data-sync` | Check and refresh the copies of the protected lists and the SDM species list that other BATs bundle. |
 | `protected-lists` | Query, subset, rebuild or extend the EU protected marine species and habitat lists. |
 | `bat-validate` | Build a BAT in Docker, run its validation, and update its `VALIDATION.md` from the real results. |
 | `new-bat` | Scaffold a new BAT under `src/BAT-<name>/` following the conventions of the existing ones. |

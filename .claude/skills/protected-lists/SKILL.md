@@ -38,9 +38,14 @@ python validate_lists.py         # rewrites VALIDATION.md; --no-s3 skips the AWS
 ```
 
 - `build_lists.py` needs only the standard library and `openpyxl`. It exits 0 on success, 1 on an API or other error, and 2 on invalid input.
-- Cached API responses live in `raw/worms_cache/`, `raw/gbif_cache/`, `raw/obis_cache/` and `raw/col_cache/` (~4,500 files, git-ignored). Delete a cache only when the user wants that source refreshed. A rebuild then makes thousands of requests, so keep the default delay.
+- Cached API responses live in `raw/worms_cache/`, `raw/gbif_cache/`, `raw/obis_cache/` and `raw/col_cache/`: about 5,700 files, **tracked in Git** so a rebuild is offline and reproducible.
+  - Delete a cache only when the user wants that source refreshed. A rebuild then makes thousands of requests, so keep the default delay.
+  - Commit the new cache files together with the CSVs, and say so in the commit message.
 - The COL release is pinned in `build_log.json` (`col_releases`, currently COL26.11 / COL26.11 XR). Changing it changes the ids: say so in the summary.
 - After a rebuild, compare the CSVs, `build_log.json` and `VALIDATION.md` with git. Summarise rows added or removed, changed ids, and new unresolved, fuzzy, MISMATCH or XR-only entries. Update the coverage numbers in the README if they changed.
+
+- **The lists are copied into other BATs**: `BAT-temporal_trends/data/` and `BAT-Policy/data/`. The `eu_protected` column of `BAT-SDM_MPAEU/data/mpaeu_sdm_species.csv` derives from them. After any rebuild, follow the `bundled-data-sync` skill.
+- `mpaeu_s3_sdm_species.csv` in this folder is a copy of the SDM BAT's species list, kept for cross-referencing. Do not edit it here.
 
 ## Adding a source
 

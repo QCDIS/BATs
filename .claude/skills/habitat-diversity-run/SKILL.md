@@ -27,9 +27,13 @@ docker run --rm --name bmd-bat-marine-habitat-diversity -v "${PWD}/out:/output" 
 - `--save-sources true` keeps the downloaded inputs in `out/sources/`, so a rerun with other parameters can reuse them offline.
 - Parallel runs need unique `--name` suffixes.
 
+## Large areas
+
+The BAT has been validated on the SDM BAT's extents: the North Sea box `-4,51,9,61` at `--resolution 1000`, and the Europe extent `-41,20,47,89` at `--resolution 5000`. The Europe run takes about 45 min, so run it in the background. EMODnet WCS 502 bursts are retried automatically; `request failed` lines in the log show them.
+
 ## Comparing areas
 
-Compare only runs with the same `--resolution`, `--crs`, BPI radii, window and scheme. All metrics depend on scale. For several areas, run each into its own folder and concatenate the `summary.csv` files (one row per scheme).
+Compare only runs with the same `--resolution`, `--crs`, BPI radii, window, depth breaks and scheme. All metrics depend on scale. BAT-Policy's heterogeneity ratio (site vs context box) is computed only when these match (`policy-brief` skill). For several areas, run each into its own folder and concatenate the `summary.csv` files (one row per scheme).
 
 ## Reporting results
 
@@ -37,4 +41,4 @@ From `summary.json` / `summary.csv` for each scheme, report richness, Shannon Hâ
 
 ## Linking to the protected habitat list
 
-EUNIS class labels (`eunis` scheme, e.g. `MC12`) can be matched to the `eunis_codes` column of `src/BAT-eu_protected_marine_lists/eu_protected_marine_habitats.csv`, which says which protected/threatened habitat types may occur in the AOI. The list uses EUNIS 2022 and EUSeaMap uses EUNIS 2019; the marine codes are the same, but say so when you report a match.
+EUNIS class labels (`eunis` scheme, e.g. `MC12`) can be matched to the `eunis_codes` column of `src/BAT-eu_protected_marine_lists/eu_protected_marine_habitats.csv`, which says which protected/threatened habitat types may occur in the AOI. The list uses EUNIS 2022 and EUSeaMap uses EUNIS 2019; the marine codes are the same, but say so when you report a match. BAT-Policy's aggregator does this matching systematically. It produces candidate, possible-sub-type and not-inferable habitat types, plus MSFD broad habitat types (`policy-brief` skill), so prefer it over a hand-made match.

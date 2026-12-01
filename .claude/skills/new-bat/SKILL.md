@@ -8,11 +8,20 @@ description: Scaffold a new Biodiversity Analysis Tool (BAT) under src/BAT-<name
 The existing BATs are the templates. Read the closest one before writing anything:
 
 - `src/BAT-marine_habitat_diversity/` — newest and most complete template for a BAT that **fetches several online services** (WCS/WFS/ERDDAP). It has per-request timeouts and retries, degrades gracefully with `warnings` when an optional source fails, can work fully from local files (`--bathymetry/--habitats/--env-source`), saves the downloaded inputs (`--save-sources`), bundles a small offline sample in `data/` with a `SOURCE.md`, and has an offline-equals-online reproduction check. **Default template for new marine BATs.**
-- `src/BAT-SDM_MPAEU/` — a BAT that reads a single cloud dataset (S3 COGs, anonymous HTTPS), using a slim Python image.
+- `src/BAT-temporal_trends/` — template for a BAT that reads **occurrence APIs (OBIS/GBIF) or a user-supplied Darwin Core file**. It has paging, hard per-request time limits with retries, a never-silently-truncated `--max-records`, and a statistics module checked by an independent scipy-based validator.
+- `src/BAT-SDM_MPAEU/` — a BAT that reads a single cloud dataset (S3 COGs, anonymous HTTPS), using a slim Python image. It also shows a **companion runner** (`mpa_sdm_ssp_analysis.py` calls `run()` of the main tool) and a **catalogue builder** (`build_species_list.py`).
+- `src/BAT-Policy/` — an **integration layer**: it reads the other BATs' outputs, joins them on AphiaID/EUNIS, and has a multi-step Argo workflow. Use it as the model when a new BAT should feed the policy briefs.
 - `src/BAT-eDNA_PEMA/` — bioinformatics BAT wrapping CLI tools in a micromamba image, YAML config.
 - `src/BAT-eu_protected_marine_lists/` — data-product BAT (build + validate scripts, cached API responses, CSV outputs, no Docker).
 
-Status (see root `README.md` and `BMD-Slack.md`): SDM, eDNA and habitat diversity are built. **Temporal trends in marine biodiversity** is still planned, and the 5th marine BAT is undecided. For temporal trends, likely inputs are OBIS/GBIF occurrences. Use `obis_taxon_id` / `gbif_taxon_key` from the protected species list (`protected-lists` skill) and read `docs/GBIF-OBIS_WoRMS.md` first.
+Status (see root `README.md` and `BMD-Slack.md`): all four planned marine BATs are built (SDM, temporal trends, habitat diversity, eDNA), plus BAT-Policy. Only the **5th marine BAT is still open**. The 2026-12-01 WP5 note asks for outputs aimed at policy makers. Ask the user what the new BAT is before scaffolding.
+
+Integration rules for a new BAT:
+
+- Key species by **WoRMS AphiaID**, and habitats by **EUNIS** codes. That is how BAT-Policy joins outputs (`docs/GBIF-OBIS_WoRMS.md` explains the ids).
+- Use the same AOI conventions: bbox/GeoJSON in EPSG:4326, `europe` = −41,20,47,89, and the North Sea test box −4,51,9,61.
+- If the BAT needs the protected lists, bundle a copy in `data/` and add it to the `bundled-data-sync` skill.
+- Once the BAT works, wire it into `BAT-Policy/policy_aggregator.py` and `argo/workflow.yaml` if it should appear in the briefs.
 
 ## Conventions every BAT follows
 
@@ -28,9 +37,13 @@ Status (see root `README.md` and `BMD-Slack.md`): SDM, eDNA and habitat diversit
 10. **README.md** sections: what it does, data sources (endpoints, with the date they were verified, plus licence), parameter table (Name | CLI flag | Env var | Type | Default | Allowed | Description), exit codes, outputs table, build and run (PowerShell blocks: online, offline, env-only), tests, files, caveats, data licences and citation, references (full citations with DOIs for the methods and the data).
 11. **REPORT.md**: the task, plan, design decisions and the implementation steps actually carried out, as in `BAT-marine_habitat_diversity/REPORT.md` and `BAT-eu_protected_marine_lists/REPORT.md`.
 12. **Online data**: per-request timeout and retries, `--timeout` parameter, and endpoint/layer URLs as parameters. A missing optional source gives a `warnings` entry, not a crash. Offer a local-file alternative for every remote input. Record the source URLs and licences in `summary.json`.
-13. Add `.dockerignore` (exclude `validation_runs*/`, `scenario_runs*/`, `data/dbs/`, caches). Add any new large/generated paths to the root `.gitignore`.
+13. Add `.dockerignore` (exclude `validation_runs*/`, `scenario_runs*/`, `data/dbs/`, caches).
+    - **Validation outputs, test data and API caches are committed to Git** (root README, "Validation results and test data"), so reviewers can check `VALIDATION.md` against the files.
+    - Git-ignore only what can't or shouldn't be committed: downloaded reference databases, large rasters that a script re-creates, `*.aux.xml`.
+    - Add the new folder to the root README's validation table with its size.
+    - Comment the tool for readers. The existing tools all got explanatory comments.
 14. Add a row to the BAT table and the layout tree in the root `README.md`, update the sentence that counts the BATs with a `Dockerfile`/`VALIDATION.md`, and update the "Planned marine BATs" line.
-15. Add a `<bat>-run` skill in `.claude/skills/` (like `habitat-diversity-run`) and a row in the `bat-validate` skill table with the expected results.
+15. Add a `<bat>-run` skill in `.claude/skills/` (like `habitat-diversity-run`), a row in the root README's "Claude Code skills" table, and a row in the `bat-validate` skill table with the expected results.
 
 ## Steps
 

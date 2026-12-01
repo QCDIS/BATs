@@ -1,13 +1,17 @@
 ---
 name: sdm-mpaeu-run
-description: Run the MPA Europe marine SDM BAT (src/BAT-SDM_MPAEU, mpa_sdm_analysis.py) for one or many species, scenarios and areas of interest, including batch runs over the EU protected species list, and interpret summary.json. Use for questions like "habitat suitability of species X in the North Sea under SSP5-8.5" or "run all protected species".
+description: Run the MPA Europe marine SDM BAT (src/BAT-SDM_MPAEU) - mpa_sdm_analysis.py for one species/scenario/area, mpa_sdm_ssp_analysis.py for current + all SSP scenarios in one go, batch runs over the EU protected species list - check which species and models are published (data/mpaeu_sdm_species.csv, build_species_list.py), and interpret the summaries. Use for questions like "habitat suitability of species X in the North Sea under SSP5-8.5", "how does species X fare across all climate scenarios", "is species X modelled", or "run all protected species".
 ---
 
 # Run the MPA Europe SDM BAT
 
 Full reference: `src/BAT-SDM_MPAEU/README.md` (parameter table, outputs, caveats). Key facts:
 
-- Input is a **WoRMS AphiaID** that exists in `src/BAT-SDM_MPAEU/data/species-details.csv` (12,039 species). Resolve names → AphiaID with that CSV first; for protected species use `mpaeu_taxonid` from `src/BAT-eu_protected_marine_lists/eu_protected_marine_species.csv` (differs from `aphiaid` for 7 taxa).
+- Input is a **WoRMS AphiaID** that exists in `src/BAT-SDM_MPAEU/data/species-details.csv` (12,039 species). For protected species, use `mpaeu_taxonid` from `src/BAT-eu_protected_marine_lists/eu_protected_marine_species.csv`; it differs from `aphiaid` for 7 taxa.
+- **Before a run, look the taxon up in `data/mpaeu_sdm_species.csv`**: columns `methods`, `has_ensemble`, `fit_n_points`, `eu_protected`, and `valid_AphiaID` (428 names are not accepted in WoRMS).
+  - Only 9,392 taxa have an ensemble. For the other 2,647, the default `--model ensemble` fails with exit 3, so pass a model from `methods`.
+  - 1,284 rare taxa are ESM-only, which the tool cannot read. Say so rather than retrying.
+  - Refresh the list with `python build_species_list.py` (about 7 min, cached). Then follow the `bundled-data-sync` skill.
 - Parameters (CLI or `MPA_*` env): `--model ensemble|maxent|rf|xgboost`, `--scenario current|ssp126|ssp245|ssp370|ssp460|ssp585`, `--decade dec50|dec100`. The periods are Bio-ORACLE v3 two-decade means: `current` = 2000–2020, `dec50` = 2030–2050, `dec100` = 2080–2100. Only these 11 combinations exist; other SSPs and years do not, and SSPs are not always ordered by severity for a given species (see the README "SSP scenarios" section). Further parameters: `--aoi europe|global|minx,miny,maxx,maxy|file.geojson`, `--mask` (default `fit_region_max_depth`), `--threshold p10|mtp|max_spec_sens|none|0-100`.
 - Exit codes: 0 ok, 2 bad input, 3 not found, 1 other.
 - Reads S3 anonymously (`https://obis-maps.s3.amazonaws.com/sdm/species`); needs internet.
@@ -20,11 +24,28 @@ docker run --rm --name bmd-bat-sdm-mpaeu -v ${PWD}\output:/output bmd-bat-sdm-mp
 
 Polygon AOI: mount it read-only (`-v ${PWD}\aoi:/aoi:ro`, `--aoi /aoi/x.geojson`). Bboxes starting with `-` need `--aoi=...`. Without Docker: `python mpa_sdm_analysis.py ... --output-dir out` after `pip install -r requirements.txt`.
 
+## All scenarios for one species: `mpa_sdm_ssp_analysis.py`
+
+Use it for "across all climate scenarios" questions. It runs current plus all 11 layers by default, about 36 s for a North Sea run. It takes the same parameters, but `--scenarios all|none|ssp126,...` and `--decades all|dec50,dec100` replace `--scenario`/`--decade`; `--continue-on-error` defaults to true. Override the image entrypoint:
+
+```powershell
+docker run --rm --name bmd-bat-sdm-mpaeu --entrypoint python -v ${PWD}\output:/output bmd-bat-sdm-mpaeu:1.0.0 /app/mpa_sdm_ssp_analysis.py --taxonid 151324 --aoi=-4,51,9,61
+```
+
+Outputs:
+
+- one sub-folder per layer;
+- `ssp_summary.csv`/`.json`, with `status` per layer and the change compared with current;
+- `ssp_overview.png`.
+
+Exit codes: 3 if any layer was not found, but the combined files are still written.
+
 ## Batch runs
 
 - One output folder per run, e.g. `out/<taxonid>_<scenario>_<decade|now>`.
 - Parallel Docker runs need unique `--name` suffixes.
-- Over the protected list: filter `has_mpaeu_sdm == True`, loop `mpaeu_taxonid` (loop example in `src/BAT-eu_protected_marine_lists/README.md`, "How to feed the lists to the SDM tool").
+- Over the protected list, prefer **`src/BAT-Policy/run_sdm_batch.py`**. It runs inside the SDM image with a thread pool and picks the ensemble, or else a single algorithm. It lists ESM-only taxa in `not_modelled.csv`, resumes finished runs, and writes `runs.csv`. Choose the scenarios with `--plan AOI:current|compare|full` and filter the lists with `--instruments`. See the `policy-brief` skill.
+- A hand-written loop works too: filter `has_mpaeu_sdm == True` and loop over `mpaeu_taxonid` (example in `src/BAT-eu_protected_marine_lists/README.md`).
 - Afterwards, combine the `summary.csv` files into one table (as `run_all_scenarios.sh` does with `all_scenarios_summary.csv`) and list non-zero exits separately.
 - Habitats: the tool handles species only. Habitat products are separate rasters under `s3://obis-maps/sdm/habitat/model=mpaeu/` — see the README of the lists BAT.
 

@@ -185,5 +185,6 @@ run on a cluster.
 | `data/` | Bundled copies of the protected lists and the SDM species list (for the image) |
 | `Dockerfile`, `requirements.txt`, `pytest.ini` | Image `bmd-bat-policy:1.0.0` |
 | `VALIDATION.md` | Pilot results and checks |
+| `REPORT.md` | Implementation report: task, plan, every step as executed, problems found and fixed, design decisions |
 
 Code licence: Apache 2.0 (repository [LICENSE](../../LICENSE)).

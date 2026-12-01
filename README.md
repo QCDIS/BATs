@@ -9,9 +9,9 @@ engine (Argo in BMD, or NaaVRE).
 | BAT | What it does | Based on |
 |---|---|---|
 | [BAT-eDNA_PEMA](./src/BAT-eDNA_PEMA/README.md) | eDNA metabarcoding: turns paired-end amplicon reads (16S/18S, COI, ITS, 12S) into an ASV/OTU abundance table with a taxonomy for each ASV/OTU. Re-implements PEMA's Nextflow pipeline as one Python file (`pema_edna.py`) and one Docker image. | [PEMA](https://github.com/hariszaf/pema) v3.0.0 |
-| [BAT-SDM_MPAEU](./src/BAT-SDM_MPAEU/README.md) | Marine species distribution and habitat suitability: reads the published MPA Europe SDMs (12,039 species) from the public `s3://obis-maps/sdm/` bucket, clips them to an area of interest, and reports suitability statistics, suitable area in km², and gain/loss under future SSP scenarios. | [MPA Europe](https://mpa-europe.eu/) SDMs by OBIS |
-| [BAT-eu_protected_marine_lists](./src/BAT-eu_protected_marine_lists/README.md) | Input lists for BAT-SDM_MPAEU: 406 EU-protected marine species (one row per WoRMS AphiaID, with GBIF keys) and 314 protected or threatened marine habitat types, merged from the Habitats and Birds Directives, OSPAR, the Barcelona Convention and the HELCOM Red List. `build_lists.py` rebuilds both CSVs from the official sources in `raw/`; `validate_lists.py` checks them. | Official texts, WoRMS, GBIF, EUNIS 2022 |
-| [BAT-marine_habitat_diversity](./src/BAT-marine_habitat_diversity/README.md) | Marine habitat and seafloor heterogeneity: for an area of interest, derives seabed morphology (slope, VRM rugosity, BPI, landform classes) from EMODnet bathymetry, adds EUSeaMap 2025 substrate / biozone / EUNIS habitats and Bio-ORACLE seafloor temperature, salinity and currents, builds habitat class maps (incl. combined and k-means classes) and computes habitat richness, Shannon and Simpson diversity for the whole area and in a moving window. | EMODnet Bathymetry, EMODnet Seabed Habitats, Bio-ORACLE v3 |
+| [BAT-SDM_MPAEU](./src/BAT-SDM_MPAEU/README.md) | Marine species distribution and habitat suitability: reads the published MPA Europe SDMs (12,039 species) from the public `s3://obis-maps/sdm/` bucket, clips them to an area of interest, and reports suitability statistics, suitable area in km², and gain/loss under future climate: SSP1-2.6, SSP2-4.5, SSP3-7.0, SSP4-6.0 and SSP5-8.5, each for 2030–2050 (`dec50`) and 2080–2100 (`dec100`). | [MPA Europe](https://mpa-europe.eu/) SDMs by OBIS |
+| [BAT-eu_protected_marine_lists](./src/BAT-eu_protected_marine_lists/README.md) | Input lists for BAT-SDM_MPAEU: 406 EU-protected marine species (one row per WoRMS AphiaID, with GBIF Backbone keys, OBIS taxon ids and Catalogue of Life ids) and 314 protected or threatened marine habitat types (with EUNIS 2022 codes and key species ids), merged from the Habitats and Birds Directives, OSPAR, the Barcelona Convention and the HELCOM Red List. `build_lists.py` rebuilds both CSVs from the official sources in `raw/`; `validate_lists.py` checks them. | Official texts, WoRMS, GBIF, OBIS, Catalogue of Life, EUNIS 2022 |
+| [BAT-marine_habitat_diversity](./src/BAT-marine_habitat_diversity/README.md) | Marine habitat and seafloor heterogeneity: for an area of interest, derives seabed morphology (slope, VRM rugosity, BPI, landform classes) from EMODnet bathymetry, adds EUSeaMap 2025 substrate / biozone / EUNIS habitats and Bio-ORACLE seafloor temperature, salinity and currents, builds habitat class maps (incl. combined and k-means classes) and computes habitat richness, Shannon and Simpson diversity for the whole area and in a moving window. Ships with a small Iroise Sea sample dataset for offline tests. | EMODnet Bathymetry, EMODnet Seabed Habitats, Bio-ORACLE v3 |
 
 BAT-eDNA_PEMA, BAT-SDM_MPAEU and BAT-marine_habitat_diversity each contain a `Dockerfile` and a `run_validation.sh` that builds the image and runs
 every test configuration in Docker. All four folders have a `VALIDATION.md` with the results.
@@ -35,6 +35,8 @@ BATs/
 │   ├── Example-BMD-SDMExample/               # BMD example: annotated SDM workflow in R
 │   ├── Example-BMD-freshwater_sdm_IAS/       # BMD example: freshwater SDM workflow (Docker Compose)
 │   └── Example-BMD-bat-workflow-manifests-main/  # BMD example: Argo workflow manifests + RO-Crate metadata
+├── .claude/skills/                           # Claude Code skills for working on the BATs (see below)
+├── graphify-out/                             # graphify knowledge graph of the repository (graph.html, GRAPH_REPORT.md)
 ├── docs/                                     # code scan reports, NaaVRE plan, GBIF vs OBIS notes, MPA Europe paper
 ├── archive/                                  # zipped upstream repos (not in Git) and two prototype scripts
 ├── BMD-Slack.md                              # list of freshwater and marine BATs (WP5 channel, 2026-10-30)
@@ -43,6 +45,26 @@ BATs/
 
 Folder prefixes: `BAT-` = tools built here, `BIO-` = third-party upstream code kept for reference,
 `Example-` = examples from the BMD project.
+
+## Claude Code skills
+
+Project skills in [.claude/skills/](./.claude/skills/) load automatically when Claude Code runs in this repository:
+
+| Skill | Use it to |
+|---|---|
+| `sdm-mpaeu-run` | Run BAT-SDM_MPAEU for one or many species, scenarios and areas, including batch runs over the protected species list. |
+| `edna-pema-run` | Run BAT-eDNA_PEMA on amplicon reads, write its YAML config, or compare it with the PEMA Nextflow pipeline. |
+| `habitat-diversity-run` | Run BAT-marine_habitat_diversity for an area of interest and compare habitat diversity between areas. |
+| `protected-lists` | Query, subset, rebuild or extend the EU protected marine species and habitat lists. |
+| `bat-validate` | Build a BAT in Docker, run its validation, and update its `VALIDATION.md` from the real results. |
+| `new-bat` | Scaffold a new BAT under `src/BAT-<name>/` following the conventions of the existing ones. |
+| `argo-manifest` | Write an Argo `workflow.yaml` and RO-Crate metadata so a BAT image runs as a BMD workflow, or plan a NaaVRE workflow. |
+
+## Knowledge graph
+
+[graphify-out/](./graphify-out/) holds a graphify knowledge graph of the
+repository (built 2026-11-30): open `graph.html` in a browser to explore it, or read `GRAPH_REPORT.md` for the
+summary and main communities. Rebuild it with `/graphify` in Claude Code.
 
 ## Docs
 
@@ -59,10 +81,13 @@ Large and generated files are excluded by [.gitignore](./.gitignore):
 - `src/BAT-eDNA_PEMA/data/`: reference databases (~8 GB, downloaded by `run_validation.sh`) and test datasets
   (regenerated by `tests/make_test_data.py`).
 - `validation_runs*/` and `scenario_runs*/` output folders.
-- `src/BAT-eu_protected_marine_lists/raw/worms_cache/` and `raw/gbif_cache/`: cached WoRMS and GBIF API responses
-  (`build_lists.py` queries the APIs again when they are missing), and the unpacked `raw/eunis/eunis.habitats/` package.
 - `archive/*.zip`.
-- `session/` and `session-export-*`: AI session exports.
+- `.session/` and `session-export-*`: AI session exports.
+- `graphify-out/cache/` and graphify's machine-local state files.
+
+The cached WoRMS, GBIF, OBIS and Catalogue of Life API responses in
+`src/BAT-eu_protected_marine_lists/raw/{worms,gbif,obis,col}_cache/` *are* in Git (~5,700 files), so
+`build_lists.py` rebuilds the lists offline with exactly the same taxonomy.
 
 ## License
 

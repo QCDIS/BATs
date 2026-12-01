@@ -1,0 +1,1 @@
+{"url": "https://api.obis.org/v3/statistics?taxonid=140480", "data": {"records": 167165, "species": 1, "taxa": 1, "datasets": 319, "specieslevel": 167165, "yearrange": [1758, 2026]}}

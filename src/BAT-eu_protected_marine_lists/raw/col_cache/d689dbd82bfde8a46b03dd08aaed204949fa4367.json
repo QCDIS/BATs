@@ -1,0 +1,1 @@
+{"url": "https://api.checklistbank.org/dataset/317005/taxon/64KGJ/source", "data": {"id": 372586054, "datasetKey": 317005, "sectorKey": 60427, "sourceId": "urn:lsid:marinespecies.org:taxname:233941", "sourceDatasetKey": 1010, "sourceEntity": "name usage", "issues": ["homotypic name outside synonymy"]}}

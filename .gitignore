@@ -56,12 +56,13 @@ src/BAT-eDNA_PEMA/data/markers/
 
 # ---------- BAT-eu_protected_marine_lists: API caches and unpacked package ----------
 # cached WoRMS/GBIF/OBIS/ChecklistBank responses (~4,500 files, ~25 MB); build_lists.py re-queries the APIs when they are missing
-src/BAT-eu_protected_marine_lists/raw/worms_cache/
-src/BAT-eu_protected_marine_lists/raw/gbif_cache/
-src/BAT-eu_protected_marine_lists/raw/obis_cache/
-src/BAT-eu_protected_marine_lists/raw/col_cache/
-# Unpacked copy of eunis.habitats_0.1.0.tar.gz (the tarball and exported CSVs are kept)
-src/BAT-eu_protected_marine_lists/raw/eunis/eunis.habitats/
+# src/BAT-eu_protected_marine_lists/raw/worms_cache/
+# src/BAT-eu_protected_marine_lists/raw/gbif_cache/
+# src/BAT-eu_protected_marine_lists/raw/obis_cache/
+# src/BAT-eu_protected_marine_lists/raw/col_cache/
+
+# # Unpacked copy of eunis.habitats_0.1.0.tar.gz (the tarball and exported CSVs are kept)
+# src/BAT-eu_protected_marine_lists/raw/eunis/eunis.habitats/
 
 # ---------- Example-BMD-SDMExample ----------
 src/Example-BMD-SDMExample/raster_data/

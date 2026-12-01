@@ -1,0 +1,1 @@
+{"url": "https://api.gbif.org/v1/species/match?name=Callistephanus+dubia&strict=true&verbose=false&kingdom=Animalia&phylum=Cnidaria", "data": {"matchType": "NONE", "synonym": false}}

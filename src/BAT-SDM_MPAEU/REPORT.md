@@ -1,0 +1,227 @@
+# MPA Europe marine SDM analysis: task plan, implementation and detailed steps
+
+This document records **what was asked**, **how it was planned**, **how it was implemented** and **each step that
+was carried out** to build `BAT-SDM_MPAEU` (2026-11-30 to 2026-12-01). For parameters, outputs and references, see
+[README.md](./README.md). For the check results, see [VALIDATION.md](./VALIDATION.md).
+
+---
+
+## 1. Task
+
+Build a Biodiversity Analysis Tool (BAT) for **marine species distribution and habitat suitability** (BMD WP5, item 1
+of the marine BATs in `BMD-Slack.md`):
+
+> Model the potential distribution and habitat suitability of marine species under present and future environmental
+> conditions, considering changes in oceanographic variables and habitat characteristics, from local marine protected
+> areas to the European scale.
+
+Requirements and follow-up requests:
+
+- One Python file per tool, every parameter as CLI flag and environment variable, exit codes 0/1/2/3, Dockerfile,
+  offline tests, `run_validation.sh`, `VALIDATION.md`, README (this BAT set the convention the later BATs follow).
+- Areas from a single MPA (bbox or polygon) to the European study area; present and future (SSP) conditions.
+- Build and validate in Docker and record the real results.
+- Follow-ups on 2026-12-01: document the SSP scenarios with references; a list of every species with published
+  models; one run over all SSP scenarios; comments for readers; named constants instead of hardcoded values; this report.
+
+## 2. Plan
+
+| # | Step | Output |
+|---|---|---|
+| 1 | Study the upstream MPA Europe code (`BIO-MPA-mpaeu_sdm-main`, `_msdm-main`, `_maps-main`, `_map_platform-main`) and decide between re-running and consuming the models | Design: consume published outputs |
+| 2 | Verify the real bucket layout, file names, data type and scale on `s3://obis-maps/sdm/` | Data-access design |
+| 3 | Write `mpa_sdm_analysis.py`: parameters → URLs → AOI → windowed read → mask → threshold → statistics → change → outputs | The tool |
+| 4 | Dockerfile, pinned `requirements.txt`, bundled species list | Image `bmd-bat-sdm-mpaeu:1.0.0` |
+| 5 | Offline tests on a synthetic local mirror of the bucket, opt-in S3 tests, independent output checker, `run_validation.sh` | `tests/`, `run_validation.sh` |
+| 6 | Validate in Docker; fix what the runs reveal; write `VALIDATION.md` from the actual output | `VALIDATION.md` |
+| 7 | All 11 scenario layers for two areas (`run_all_scenarios.sh`) | `scenario_runs_20261130_all_ssp/` |
+| 8 | Follow-ups: SSP docs, species list, SSP runner, comments, constants, report | Sections 5.6–5.10 |
+
+## 3. Design decisions
+
+### 3.1 Consume the published models, do not re-run them
+
+The upstream R pipeline (`iobis/mpaeu_sdm`, R package `obissdm`) fits MaxEnt, random forest, XGBoost and an ensemble
+for 12,039 species. It needs a 40–110-core server, full OBIS/GBIF exports and hardcoded paths, so it cannot run as a
+portable container step. MPA Europe publishes every result as cloud-optimised GeoTIFFs (COGs) in the public bucket
+`s3://obis-maps/sdm/`. The BAT therefore **reads those outputs** and does the analysis a user needs on top of them:
+clip to an area, apply a mask and threshold, compute statistics and compare future with present. Fitting new models
+is out of scope (see section 7).
+
+### 3.2 Data access
+
+- **Windowed reads over anonymous HTTPS.** The predictions are global 7200×3600 grids. Through GDAL's `/vsicurl/`
+  only the tiles covering the area of interest are fetched, so a North Sea run takes seconds.
+- **File names built from parameters.** `taxonid={ID}_model=mpaeu_method={METHOD}_scen={current|sspXXX_decNN}_cog.tif`;
+  `rf` maps to the file token `rf_classification_ds`. The `log.json` file of a species tells "species not modelled"
+  apart from "this model / scenario not published".
+- **Existence checks first** (HTTP HEAD, 403/404 = missing) so the user gets a clear exit code 3 instead of a GDAL
+  traceback.
+- **Local mirror.** `--base-url` also accepts a local folder with the same layout; the offline tests use this.
+
+### 3.3 Analysis
+
+- **AOI:** `europe` (study-area extent `-41,20,47,89` from `prepare_envdata.R`), `global`, a bbox, or a
+  GeoJSON/GPKG/Shapefile polygon (reprojected to EPSG:4326; a cell counts when its centre is inside).
+- **Mask:** one of the 7 published mask bands (default `fit_region_max_depth`, as on the map platform); cells with
+  mask = 1 are kept.
+- **Threshold:** `p10`, `mtp` or `max_spec_sens` from the species' `thresholds.parquet` (0–1, converted with
+  `round(th*100)` like the map platform), a number 0–100, or `none`.
+- **Statistics:** mean, median, population SD, min, max, area-weighted mean, suitable area and fraction.
+- **Cell areas:** exact zone areas on the WGS84 ellipsoid (Snyder 1987), one value per grid row.
+- **Change:** both layers thresholded the same way; gain / loss / stable on the cells valid in both, so gain + stable =
+  future area and loss + stable = current area.
+
+### 3.4 Conventions (later reused by the other BATs)
+
+A single `PARAMS` table drives argparse and the `MPA_*` environment variables (CLI > env > default); choices are
+re-checked for env-provided values; a bbox starting with `-` is glued to its flag; `InputError` / `NotFoundError` map
+to exit 2 / 3; logs go to stderr; `summary.json` plus a flat `summary.csv`; `python:3.12-slim-bookworm`; non-root user
+`bat` (uid 1000); `ENTRYPOINT` = the script; container name = image name; an output checker that does not import the
+tool.
+
+## 4. Implementation
+
+| File | Content |
+|---|---|
+| `mpa_sdm_analysis.py` | The single-scenario tool (1,045 lines). Sections: constants; parameter parsing; AOI; URL building and HTTP checks; species list; raster helpers (GDAL env, cell areas, windowed read, AOI mask, scale); statistics; outputs (COG, PNG, flatten); `load_threshold`, `run`, `main` |
+| `mpa_sdm_ssp_analysis.py` | Multi-scenario runner (529 lines): calls `mpa_sdm_analysis.run()` for current + each SSP × period, writes `ssp_summary.csv/json` and `ssp_overview.png` |
+| `build_species_list.py` | Builds `data/mpaeu_sdm_species.csv` from the bucket listing, STAC items, the project's source species list and WoRMS (333 lines, standard library only) |
+| `data/species-details.csv` | Species list from `BIO-MPA-mpaeu_maps-main` (AphiaID, taxonomy, `possibleLicense`); used to check the AphiaID |
+| `data/mpaeu_sdm_species.csv` | 12,039 taxa with published outputs: names, taxonomy, methods, scenarios, EU-protected flag |
+| `Dockerfile`, `requirements.txt`, `.dockerignore`, `pytest.ini` | numpy 2.2.6, rasterio 1.4.3, pandas 2.2.3, pyarrow 20.0.0, matplotlib 3.10.3, shapely 2.1.1, pyproj 3.7.1, pyogrio 0.11.0, geopandas 1.1.0, pytest 8.4.1; image 1.01 GB |
+| `tests/conftest.py` | Synthetic local mirror of the bucket layout (predictions, mask, thresholds, log) |
+| `tests/test_unit.py` | Offline tests: parameters and env vars, URL building, AOIs, cell areas (globe = 510,065,621.7 km²), statistics and change identities, window snapping, end-to-end runs, exit codes |
+| `tests/test_ssp_unit.py` | Offline tests of the SSP runner: list parsing, run plan, parameter checks, combined outputs, exit codes |
+| `tests/test_integration_s3.py` | Two runs against the real bucket (opt-in, `MPA_RUN_INTEGRATION=1`) |
+| `tests/validate_outputs.py` | Independent checker: re-reads the source COG and mask from S3, recomputes statistics, geodesic areas with pyproj `Geod`, checks CRS, bounds, value ranges and area identities |
+| `run_validation.sh` | Build → pytest (online and offline) → 5 real runs → 5 error cases → output checks |
+| `run_all_scenarios.sh` | Current + 5 SSPs × 2 periods on the North Sea bbox and the European extent, validated |
+
+Outputs per run: `suitability_cog.tif`, `binary_cog.tif`, `change_cog.tif` (future only), `quicklook.png`,
+`summary.json`, `summary.csv`. The SSP runner adds `ssp_summary.csv`, `ssp_summary.json` and `ssp_overview.png`.
+
+## 5. Detailed steps as executed
+
+### Step 1: Context and upstream code
+
+Read the four upstream MPA Europe folders. Findings that shaped the design:
+
+- The modelling pipeline is not portable (section 3.1).
+- The R notebook in `mpaeu_maps` uses `results/species` and `_mask_cog.tif`; both are wrong. The Python notebook's
+  `sdm/species` and `_what=mask_cog.tif` are correct (confirmed on S3 in step 2).
+- The map platform applies `round(th*100)` to thresholds and uses the `fit_region_max_depth` mask by default.
+- `prepare_envdata.R` defines the study-area extent `ext(-41, 47, 20, 89)`; `get_env_data.R` averages two Bio-ORACLE
+  v3 decades per period (2000–2020, 2030–2050, 2080–2100).
+
+### Step 2: Bucket layout (2026-11-30)
+
+`aws s3 ls --no-sign-request s3://obis-maps/sdm/species/taxonid=151324/ --recursive` and probing with rasterio gave:
+four methods (`ensemble`, `maxent`, `rf_classification_ds`, `xgboost`); 11 scenario tokens; a 7-band mask file; a
+thresholds parquet with rows `maxent`/`rf`/`xgboost`/`ensemble` on a 0–1 scale; global 0.05° EPSG:4326 grids, **uint8
+0–100, nodata 255**, overviews 2/4/8; no depth token in the file names.
+
+### Step 3: Tool, image and tests
+
+Wrote the tool, Dockerfile and tests as in section 4. Test species: AphiaID 151324, *Sebastes norvegicus*.
+
+### Step 4: Validation runs and fixes
+
+`run_validation.sh` was run in Docker. Four problems were found and fixed (details in VALIDATION.md):
+
+1. **Bbox starting with a minus sign.** argparse read `--aoi -4,51,9,61` as a flag (exit 2). Fixed by gluing
+   `--aoi` / `--threshold` to their value; unit test added.
+2. **`CMD ["--help"]` in the Dockerfile.** An env-only run printed help and exited 0 without validating (e.g.
+   `MPA_MODEL=glm` returned 0). The CMD was removed; a bad env value now exits 2.
+3. **One extra row at the top of the window.** The published grid origin is 89.9999985, not 90, so outputs ended at
+   61.05 instead of 61.0. Fixed by snapping with a tolerance of 1/1000 of a cell.
+4. **Spherical cell areas** were 0.5–0.7 % below the WGS84 geodesic areas. Replaced by the exact ellipsoidal
+   zone-area formula, which agrees with pyproj to under 1e-7.
+
+Final validation (2026-11-30, re-run into `validation_runs_20261130T115116Z/`): build exit 0; pytest 31 passed online,
+29 passed + 2 skipped offline; 5 real runs exit 0; error cases exit 3/3/2/2/2; 191 output checks PASS; statistics
+identical to the earlier run; GDAL `ComputeStatistics` matches the tool's mean and SD exactly.
+
+### Step 5: All SSP scenarios (2026-11-30)
+
+`bash run_all_scenarios.sh scenario_runs_20261130_all_ssp 151324 ensemble`: 22 runs (11 layers × North Sea and
+Europe), all exit 0; 789 output checks PASS, 0 FAIL. The results are in VALIDATION.md, section "All SSP scenarios".
+
+### Step 6: SSP scenarios documented (2026-12-01, commit `d7f53113`)
+
+Scanned the code and the upstream R scripts for the supported scenarios and periods and added the README section
+"SSP scenarios": a table of `current` + SSP1-2.6, SSP2-4.5, SSP3-7.0, SSP4-6.0, SSP5-8.5 with periods, notes, and
+references (O'Neill et al. 2016; Riahi et al. 2017; Eyring et al. 2016; Assis et al. 2024, Bio-ORACLE v3.0;
+Principe et al. 2025, the dataset; the `mpaeu_sdm` pipeline). The `decade` row was corrected from "2050 / 2100" to
+the averaged periods 2030–2050 / 2080–2100.
+
+### Step 7: Species with published models (commit `6ae7ea16`)
+
+`build_species_list.py` lists the `taxonid=` prefixes in the bucket, reads each taxon's STAC item, joins the project's
+source species list, resolves missing ids through WoRMS and flags taxa in the bundled CSV and the EU protected lists.
+Result: 12,039 taxa, all named, 333 EU-protected, every taxon with all 11 scenario layers. **2,647 taxa have no
+ensemble**, so the default `--model ensemble` fails for them. For 1,284 rare taxa the only model is `esm`, which this
+tool does not read. The README documents the columns and how to refresh the list (about 7 minutes, cached).
+
+### Step 8: Multi-scenario runner (commit `1f78aaea`)
+
+`mpa_sdm_ssp_analysis.py` runs current + every selected SSP × period in one process (`--scenarios`, `--decades`,
+`--include-current`, `--continue-on-error`), records `ok` / `not_found` / `error` per run and writes the combined
+table, JSON and chart. All inputs are checked before the first download. All 11 North Sea runs for *S. norvegicus*
+took about 36 s and match `scenario_runs_20261130_all_ssp/all_scenarios_summary.csv` exactly. Offline tests were
+added and the script was copied into the image.
+
+### Step 9: Comments for readers (commits `66389d80`, `db381eae`)
+
+Added a data-flow overview, section headers, docstrings and inline comments to both analysis scripts (S3 file-name
+tokens, windowed reads, mask semantics, thresholds, cell areas, change logic, CLI > env > default). Comments only;
+identical syntax tree; offline tests unchanged.
+
+### Step 10: Named constants (commit `76a6c5f8`)
+
+Moved hardcoded values in the three scripts to named, commented constants at the top of each file: bucket paths and
+patterns, HTTP retries / timeouts / back-off, WoRMS batch size, nodata and scale values, the mask "inside" value,
+change codes, GDAL settings, output file names, COG tiling and compression, and plot styling. The SSP runner reuses
+the core tool's constants. Behaviour unchanged: **45 passed + 2 skipped offline, 47 passed with S3** (2026-12-01).
+`build_species_list.py` is not in the image; it was checked locally (compiles, `--help`, STAC scenario parsing).
+
+## 6. Results summary
+
+See [VALIDATION.md](./VALIDATION.md) for all numbers. In short, for *Sebastes norvegicus* (ensemble, P10 = 71):
+
+- North Sea (`-4,51,9,61`): 147,756 km² suitable today; −24.16 % under SSP2-4.5 by 2030–2050; −98.79 % under
+  SSP5-8.5 and −99.05 % under SSP4-6.0 by 2080–2100.
+- European extent: 1,961,243 km² today; losses are partly offset by gains elsewhere (SSP1-2.6 by 2080–2100: +9.26 %;
+  SSP5-8.5: −32.57 %).
+- The scenarios are not ordered by severity: SSP4-6.0 is more severe than SSP5-8.5 in some runs. This is in the
+  published layers, not a tool issue.
+- Every statistic was confirmed by an independent re-read of the source data, geodesic areas and GDAL statistics.
+
+## 7. Open points and possible follow-ups
+
+- Read the `esm` models (ensemble of small models) so the 1,284 rare taxa without other models can be analysed.
+- Use the irregular study-area polygon for `europe` instead of the rectangular extent.
+- Run the polygon AOI and the `rf` / `xgboost` models against S3 (so far tested offline / by URL building only).
+- Read the current layer and mask once in the SSP runner instead of once per future run.
+- A smaller image without geopandas/pyarrow for bbox-only use.
+- Re-fitting models with new data or variables would need the upstream R pipeline on a compute cluster, not this BAT.
+- An Argo manifest (`argo-manifest` skill) for BMD workflows.
+
+## 8. Reproduce
+
+```powershell
+cd C:\DockerShare\BATs\src\BAT-SDM_MPAEU
+docker build -t bmd-bat-sdm-mpaeu:1.0.0 .
+```
+
+```powershell
+docker run --rm --name bmd-bat-sdm-mpaeu --network none --entrypoint python -w /app bmd-bat-sdm-mpaeu:1.0.0 -m pytest -q
+```
+
+```powershell
+bash run_validation.sh
+```
+
+```powershell
+bash run_all_scenarios.sh scenario_runs_new 151324 ensemble
+```

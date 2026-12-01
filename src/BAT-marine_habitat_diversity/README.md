@@ -126,6 +126,23 @@ Runs that use only environment variables work (that is how Argo/NaaVRE call the 
 The analysis grid is padded by the broad BPI outer radius plus one window, so BPI and window values at the AOI
 edge are not truncated by the grid edge. Padding cells are not written to the outputs.
 
+**Where the values live in the code.** All fixed values are named constants in one `CONFIGURATION` block at the
+top of `habitat_diversity_analysis.py`, grouped by topic, each with a comment giving its unit and what it controls:
+
+1. data sources (URLs, layers, protocol versions, Bio-ORACLE datasets);
+2. service limits, HTTP retries and download margins;
+3. analysis defaults (the `DEFAULT_*` constants behind every default in the table above);
+4. class schemes and algorithm settings (landform codes, k-means, Shannon log base);
+5. geography;
+6. output file names and quick-look styling;
+7. exit codes.
+
+To change a default for every run (for example a Docker image for one region), edit the `DEFAULT_*` constant;
+per run, use the flag or environment variable. The other constants have no flag. They hold service limits
+(e.g. `WCS_TILE_DEG`, `WFS_PAGE`, `HTTP_5XX_MIN_ATTEMPTS`) and fixed algorithm settings (e.g. `KMEANS_MAX_ITER`,
+`AVERAGE_RESAMPLING_FACTOR`, `SHANNON_LOG_BASE` = e, so Shannon is in nats). Changing them changes the results
+or how the services are used, so re-run the validation afterwards.
+
 ## Exit codes
 
 | Code | Meaning | Examples |

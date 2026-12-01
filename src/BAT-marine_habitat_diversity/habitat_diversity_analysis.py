@@ -214,6 +214,7 @@ WINDOW_COUNT_TOL = 1e-9          # tolerance when comparing a window's cell coun
 # ---- 5. Geography -------------------------------------------------------------
 WGS84 = "EPSG:4326"              # lon/lat CRS of the AOI, GeoJSON files and the web services
 M_PER_DEG_LAT = 111_320          # metres per degree of latitude (and of longitude at the equator)
+M2_PER_KM2 = 1e6                 # square metres per square kilometre (cell areas are reported in km2)
 LON_MARGIN_MAX_LAT = 80.0        # latitude cap (deg) when converting a padding distance to degrees of
                                  # longitude (avoids huge margins near the poles)
 TRANSFORM_DENSIFY_PTS = 21       # points per edge when projecting a box (edges become curves)
@@ -1502,7 +1503,7 @@ def run(args) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     src_dir = None
     if args.save_sources:
-        src_dir = out_dir / "sources"
+        src_dir = out_dir / SOURCES_DIR
         src_dir.mkdir(exist_ok=True)
     warnings: list = []
     sources: dict = {}
@@ -1524,7 +1525,7 @@ def run(args) -> dict:
     # source cells inside each grid cell; otherwise interpolate bilinearly.
     lat_c = (aoi.bounds[1] + aoi.bounds[3]) / 2
     sres = src_res_m(tr_src, crs_src, lat_c)
-    method = "average" if args.resolution >= 1.5 * sres else "bilinear"
+    method = "average" if args.resolution >= AVERAGE_RESAMPLING_FACTOR * sres else "bilinear"
     LOG.info("bathymetry source %dx%d (~%.0f m cells) -> resampling '%s'", elev_src.shape[1], elev_src.shape[0],
              sres, method)
     elev = warp_to_grid(elev_src, tr_src, crs_src, grid, method)
@@ -1540,14 +1541,14 @@ def run(args) -> dict:
     if aoi.kind == "polygon":
         from pyproj import Transformer
         from shapely.ops import transform as stransform
-        g = stransform(Transformer.from_crs("EPSG:4326", grid.crs, always_xy=True).transform, aoi.geometry)
+        g = stransform(Transformer.from_crs(WGS84, grid.crs, always_xy=True).transform, aoi.geometry)
         in_aoi = ~geometry_mask([g], out_shape=grid.shape, transform=grid.transform, all_touched=False)
     else:
         from pyproj import Transformer
         from shapely.geometry import box
         from shapely.ops import transform as stransform
-        g = stransform(Transformer.from_crs("EPSG:4326", grid.crs, always_xy=True).transform,
-                       box(*aoi.bounds).segmentize(0.01))
+        g = stransform(Transformer.from_crs(WGS84, grid.crs, always_xy=True).transform,
+                       box(*aoi.bounds).segmentize(AOI_SEGMENT_DEG))
         in_aoi = ~geometry_mask([g], out_shape=grid.shape, transform=grid.transform, all_touched=False)
     core = np.zeros(grid.shape, bool)            # the grid without its padding ring
     p = grid.pad
@@ -1558,7 +1559,7 @@ def run(args) -> dict:
     valid = sea & in_aoi
     if valid.sum() == 0:
         raise NotFoundError("no sea cells in the AOI (all land or outside the bathymetry coverage)")
-    LOG.info("valid sea cells in AOI: %d (%.1f km2)", valid.sum(), valid.sum() * grid.res ** 2 / 1e6)
+    LOG.info("valid sea cells in AOI: %d (%.1f km2)", valid.sum(), valid.sum() * grid.res ** 2 / M2_PER_KM2)
 
     # ---- terrain ----------------------------------------------------------
     depth = -elev
@@ -1583,7 +1584,7 @@ def run(args) -> dict:
     schemes: dict = {}
 
     def add(name, arr, labels, note):
-        arr = np.where(valid, arr, NODATA_CLASS).astype("uint16")
+        arr = np.where(valid, arr, NODATA_CLASS).astype(CLASS_DTYPE)
         present = {c: l for c, l in labels.items() if np.any(arr == c)}
         schemes[name] = {"array": arr, "labels": present, "note": note}
 
@@ -1635,18 +1636,18 @@ def run(args) -> dict:
         # landform; each part has fewer than 1000 classes), then number the distinct keys 1, 2, 3, ...
         keys = np.zeros(grid.shape, dtype="int64")
         for _, (a, labs) in parts:
-            keys = keys * 1000 + a.astype("int64")
+            keys = keys * COMBINED_KEY_BASE + a.astype("int64")
         uk = np.unique(keys[ok])
         lut = {int(k): i + 1 for i, k in enumerate(uk)}
-        comb = np.zeros(grid.shape, "uint16")
+        comb = np.zeros(grid.shape, CLASS_DTYPE)
         if uk.size:
             comb[ok] = np.searchsorted(uk, keys[ok]) + 1
         labels = {}
         for k, c in lut.items():
             vals, kk = [], k
             for _, (a, labs) in reversed(parts):
-                vals.append(labs.get(kk % 1000, "?"))
-                kk //= 1000
+                vals.append(labs.get(kk % COMBINED_KEY_BASE, "?"))
+                kk //= COMBINED_KEY_BASE
             labels[c] = " | ".join(reversed(vals))
         add("combined", comb, labels, " x ".join(n for n, _ in parts))
 
@@ -1683,13 +1684,14 @@ def run(args) -> dict:
         rank = np.empty_like(order)
         rank[order] = np.arange(len(order))
         # write the labels back into a raster: idx = flat positions of the cells that were clustered
-        km = np.zeros(grid.shape, "uint16")
+        km = np.zeros(grid.shape, CLASS_DTYPE)
         idx = np.flatnonzero(valid)[okrow]
         km.flat[idx] = rank[lab] + 1
         labels = {}
         for j in range(args.n_clusters):
             c = centres[order[j]]
-            labels[j + 1] = f"K{j + 1}: " + ", ".join(f"{n}={c[i]:.3g}" for i, n in enumerate(names[:4]))
+            labels[j + 1] = f"K{j + 1}: " + ", ".join(f"{n}={c[i]:.3g}"
+                                                      for i, n in enumerate(names[:KMEANS_LABEL_FEATURES]))
         add("kmeans", km, labels, f"k-means (k={args.n_clusters}, seed {args.seed}) on standardised {names}")
         kmeans_info = {"features": names, "k": args.n_clusters, "seed": args.seed,
                        "centres": [{"code": j + 1, **{n: _r(centres[order[j]][i], 5) for i, n in enumerate(names)}}
@@ -1704,7 +1706,7 @@ def run(args) -> dict:
     # Whole-AOI diversity per scheme: count the cells of each class, turn the counts into indices,
     # and keep a class table (also written to classes.csv). On an equal-area grid every cell has the
     # same area, so cell counts are proportional to areas.
-    cell_km2 = grid.res ** 2 / 1e6
+    cell_km2 = grid.res ** 2 / M2_PER_KM2
     vin = grid.inner(valid)
     diversity, class_rows = {}, []
     for name, sch in schemes.items():
@@ -1714,13 +1716,13 @@ def run(args) -> dict:
         n_cls = int(counts.sum())
         d = {k: _r(v) if isinstance(v, float) else v for k, v in d.items()}
         d["classified_cells"] = n_cls
-        d["classified_area_km2"] = _r(n_cls * cell_km2, 3)
-        d["classified_fraction"] = _r(n_cls / max(int(vin.sum()), 1), 4)
+        d["classified_area_km2"] = _r(n_cls * cell_km2, AREA_DECIMALS)
+        d["classified_fraction"] = _r(n_cls / max(int(vin.sum()), 1), FRACTION_DECIMALS)
         d["note"] = sch["note"]
         d["classes"] = []
         for c, n in zip(codes.tolist(), counts.tolist()):
             row = {"code": int(c), "label": sch["labels"].get(int(c), "?"), "n_cells": int(n),
-                   "area_km2": _r(n * cell_km2, 3), "proportion": _r(n / n_cls)}
+                   "area_km2": _r(n * cell_km2, AREA_DECIMALS), "proportion": _r(n / n_cls)}
             d["classes"].append(row)
             class_rows.append({"scheme": name, **row})
         diversity[name] = d
@@ -1746,24 +1748,24 @@ def run(args) -> dict:
     terr = {"depth_m": depth, "slope_deg": slope, "vrm": rug, "bpi_fine_m": bpi_f, "bpi_broad_m": bpi_b,
             "bpi_fine_z": bpi_fz, "bpi_broad_z": bpi_bz}
     terr_in = {k: np.where(vin, grid.inner(v), np.nan) for k, v in terr.items()}
-    write_cog(out_dir / "terrain_cog.tif", terr_in, it, grid.crs, NODATA_F, "float32", "average")
-    outputs["terrain"] = "terrain_cog.tif"
+    write_cog(out_dir / TERRAIN_COG, terr_in, it, grid.crs, NODATA_F, FLOAT_DTYPE, "average")
+    outputs["terrain"] = TERRAIN_COG
     if env:
-        write_cog(out_dir / "environment_cog.tif", {k: np.where(vin, grid.inner(v), np.nan) for k, v in env.items()},
-                  it, grid.crs, NODATA_F, "float32", "average")
-        outputs["environment"] = "environment_cog.tif"
+        write_cog(out_dir / ENVIRONMENT_COG, {k: np.where(vin, grid.inner(v), np.nan) for k, v in env.items()},
+                  it, grid.crs, NODATA_F, FLOAT_DTYPE, "average")
+        outputs["environment"] = ENVIRONMENT_COG
     for name, sch in schemes.items():
-        f = out_dir / f"class_{name}_cog.tif"
-        write_cog(f, {name: grid.inner(sch["array"])}, it, grid.crs, NODATA_CLASS, "uint16")
+        f = out_dir / CLASS_COG.format(name)
+        write_cog(f, {name: grid.inner(sch["array"])}, it, grid.crs, NODATA_CLASS, CLASS_DTYPE)
         outputs[f"class_{name}"] = f.name
-    write_cog(out_dir / f"diversity_{args.primary_scheme}_cog.tif", win, it, grid.crs, NODATA_F, "float32",
+    write_cog(out_dir / DIVERSITY_COG.format(args.primary_scheme), win, it, grid.crs, NODATA_F, FLOAT_DTYPE,
               "average")
-    outputs["window_diversity"] = f"diversity_{args.primary_scheme}_cog.tif"
-    with open(out_dir / "classes.csv", "w", newline="", encoding="utf-8") as fh:
+    outputs["window_diversity"] = DIVERSITY_COG.format(args.primary_scheme)
+    with open(out_dir / CLASSES_CSV, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=["scheme", "code", "label", "n_cells", "area_km2", "proportion"])
         w.writeheader()
         w.writerows(class_rows)
-    outputs["classes"] = "classes.csv"
+    outputs["classes"] = CLASSES_CSV
 
     # summary.json: everything needed to interpret and reproduce the run (see README "Outputs")
     ib = (it.c, it.f + vin.shape[0] * it.e, it.c + vin.shape[1] * it.a, it.f)   # (minx, miny, maxx, maxy)
@@ -1802,20 +1804,20 @@ def run(args) -> dict:
     if args.png:
         title = (f"Habitat diversity - {aoi.label} - {grid.res:g} m - primary '{args.primary_scheme}': "
                  f"S={diversity[args.primary_scheme]['richness']}, H'={diversity[args.primary_scheme]['shannon']}")
-        quicklook_png(out_dir / "quicklook.png", it, np.where(vin, grid.inner(depth), np.nan),
+        quicklook_png(out_dir / QUICKLOOK_PNG, it, np.where(vin, grid.inner(depth), np.nan),
                       {k: {"array": grid.inner(v["array"]), "labels": v["labels"]} for k, v in schemes.items()},
                       args.primary_scheme, win, title)
-        outputs["quicklook"] = "quicklook.png"
+        outputs["quicklook"] = QUICKLOOK_PNG
     if src_dir:
-        outputs["sources_dir"] = "sources/"
-    outputs["summary_json"] = "summary.json"
-    outputs["summary_csv"] = "summary.csv"
+        outputs["sources_dir"] = SOURCES_DIR + "/"
+    outputs["summary_json"] = SUMMARY_JSON
+    outputs["summary_csv"] = SUMMARY_CSV
     result["runtime_s"] = round(time.time() - t0, 2)
-    with open(out_dir / "summary.json", "w", encoding="utf-8") as fh:
+    with open(out_dir / SUMMARY_JSON, "w", encoding="utf-8") as fh:
         json.dump(result, fh, indent=2)
     # flat CSV: one row per scheme
     t = result["terrain"]
-    with open(out_dir / "summary.csv", "w", newline="", encoding="utf-8") as fh:
+    with open(out_dir / SUMMARY_CSV, "w", newline="", encoding="utf-8") as fh:
         cols = ["aoi", "resolution_m", "sea_area_km2", "depth_mean", "depth_sd", "slope_mean", "vrm_mean",
                 "scheme", "richness", "shannon", "simpson", "inverse_simpson", "evenness", "effective_number",
                 "classified_area_km2", "classified_fraction"]

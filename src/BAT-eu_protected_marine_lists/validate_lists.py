@@ -4,6 +4,17 @@
 Usage:  python validate_lists.py [--mpaeu-csv PATH] [--no-s3]
 Needs pandas (the check that matters to users is that pandas.read_csv loads the files) and, for the optional
 S3 spot check, the AWS CLI (anonymous access, --no-sign-request).
+
+What it does, in order:
+    1. Structure checks on both CSVs: columns, data types, unique ids, allowed values.
+    2. GBIF / OBIS / Catalogue of Life columns: allowed match types, ids filled only for accepted matches,
+       cross-check columns consistent, habitat key-species lists aligned with the species CSV.
+    3. MPA Europe consistency: has_mpaeu_sdm / mpaeu_taxonid / mpaeu_license agree with species-details.csv,
+       and (unless --no-s3) a sample of SDM folders really exists on S3.
+    4. Spot checks of well-known protected species and habitats.
+    5. Cross-check with the conservation tags WoRMS itself keeps (HD, BD, OSPAR, HELCOM).
+    6. Write VALIDATION.md: a PASS/FAIL table, then coverage numbers and review lists taken from build_log.json.
+Exit code: 0 if every check passes, 1 if any check fails.
 """
 import argparse
 import json
@@ -22,7 +33,8 @@ import build_lists as B  # noqa: E402  (reuses the cached WoRMS client)
 
 import pandas as pd  # noqa: E402
 
-PRODUCTS = set(B.MPAEU_PRODUCTS)
+PRODUCTS = set(B.MPAEU_PRODUCTS)   # the 6 MPA Europe habitat product ids (seagrass, kelp, ...)
+# Species CSV columns that say "this species is on list X" (one per source list)
 LISTS = ["hd_annex", "bd_annex_i", "ospar", "barcelona_annex", "helcom_category", "other_lists"]
 
 
@@ -31,13 +43,15 @@ def main():
     ap.add_argument("--mpaeu-csv", default=os.environ.get("MPAEU_SPECIES_CSV", B.DEFAULT_MPAEU_CSV))
     ap.add_argument("--no-s3", action="store_true")
     a = ap.parse_args()
-    res, fails = [], []
+    res, fails = [], []   # res: every check as (name, PASS/FAIL, detail); fails: names of the failed checks
 
     def check(name, ok, detail=""):
+        """Record one check result. Checks never stop the script: all results go to the table in VALIDATION.md."""
         res.append((name, "PASS" if ok else "FAIL", detail))
         if not ok:
             fails.append(name)
 
+    # ---------------------------------------------------------------- 1. structure of both CSVs
     sp_path = os.path.join(HERE, "eu_protected_marine_species.csv")
     hb_path = os.path.join(HERE, "eu_protected_marine_habitats.csv")
     sp = pd.read_csv(sp_path, encoding="utf-8")
@@ -61,6 +75,7 @@ def main():
         check(f"{c} is boolean", sp[c].dtype == bool, str(sp[c].dtype))
     check("priority (habitats) is boolean", hb["priority"].dtype == bool, str(hb["priority"].dtype))
 
+    # A species is only in the CSV because some list protects it, so every row needs at least one list column set.
     flag = (sp["hd_annex"].notna() | sp["bd_annex_i"] | sp["ospar"] | sp["barcelona_annex"].notna() |
             sp["helcom_category"].notna() | sp["other_lists"].notna())
     check("every species row has at least one list flag", bool(flag.all()),
@@ -75,9 +90,11 @@ def main():
     bad_keys = [k for k in ";".join(hb["key_species_aphiaids"].dropna().astype(str)).split(";") if k and not k.isdigit()]
     check("key_species_aphiaids are semicolon-separated integers", not bad_keys, str(bad_keys[:5]))
 
+    # ---------------------------------------------------------------- 2. GBIF / OBIS / COL columns
     # GBIF columns
     for c in ("gbif_taxon_key", "gbif_scientific_name", "gbif_rank", "gbif_match_type", "gbif_confidence"):
         check(f"species CSV has column {c}", c in sp.columns)
+    # Re-read with the nullable Int64 type: it raises if any non-empty key is not an integer.
     gk = pd.read_csv(sp_path, encoding="utf-8", dtype={"gbif_taxon_key": "Int64"})["gbif_taxon_key"]
     check("gbif_taxon_key: non-empty values are integers (read with dtype Int64)", True, f"{int(gk.notna().sum())} keys")
     check("gbif_match_type values in EXACT/FUZZY/HIGHERRANK/NONE",
@@ -86,6 +103,7 @@ def main():
         (sp["gbif_match_type"] == "EXACT") | ((sp["gbif_match_type"] == "FUZZY") & (sp["gbif_confidence"] >= B.GBIF_FUZZY_MIN_CONF)))]
     check(f"gbif_taxon_key filled only for EXACT or FUZZY>={B.GBIF_FUZZY_MIN_CONF} matches", bad_rule.empty,
           ", ".join(bad_rule["scientific_name"]))
+    # In the habitat CSV, the n-th GBIF key must belong to the n-th AphiaID: both lists need the same length.
     align_bad = []
     for r in hb.itertuples():
         ka = "" if pd.isna(r.key_species_aphiaids) else str(r.key_species_aphiaids)
@@ -107,6 +125,7 @@ def main():
     check("obis_taxon_id empty exactly when obis_match_type is NONE",
           bool(((sp["obis_match_type"] == "NONE") == sp["obis_taxon_id"].isna()).all()))
     check("obis_xcheck values in agrees/MISMATCH/no OBIS taxon", set(sp["obis_xcheck"]) <= {"agrees", "MISMATCH", "no OBIS taxon"})
+    # OBIS uses WoRMS ids, so recompute "agrees" (OBIS id == AphiaID) and compare it with what the build wrote.
     has_o = ok["obis_taxon_id"].notna()
     bad_x = sp[has_o & ((ok["obis_taxon_id"] == sp["aphiaid"]).fillna(False) != (sp["obis_xcheck"] == "agrees"))]
     check("obis_xcheck = 'agrees' exactly when obis_taxon_id == aphiaid (recomputed)", bad_x.empty, ", ".join(bad_x["scientific_name"]))
@@ -118,6 +137,7 @@ def main():
           str(sorted(set(sp["col_match_type"]))))
     bad_c = sp[sp["col_id"].notna() & ~sp["col_match_type"].isin(B.COL_ACCEPT)]
     check("col_id filled only for exact/variant/canonical matches", bad_c.empty, ", ".join(bad_c["scientific_name"]))
+    # COL releases the build actually used (alias, ChecklistBank key, version, DOI), saved by build_lists.py.
     rel = json.load(open(os.path.join(HERE, "build_log.json"), encoding="utf-8")).get("col_releases", {})
     aliases = {v["alias"] for v in rel.values()}
     check("col_dataset is one of the COL releases recorded in build_log.json (and set iff col_id)",
@@ -152,7 +172,7 @@ def main():
           len(pp) == 1 and int(ok.loc[pp.index[0], "obis_taxon_id"]) == 137117 and bool(pp["col_id"].notna().all()),
           f"COL {pp['col_id'].iloc[0] if len(pp) else '?'}")
 
-    # MPA Europe consistency
+    # ---------------------------------------------------------------- 3. MPA Europe consistency
     mpa = pd.read_csv(a.mpaeu_csv, encoding="utf-8")
     mpa_ids = set(mpa["AphiaID"].astype(int))
     lic = dict(zip(mpa["AphiaID"].astype(int), mpa["possibleLicense"]))
@@ -163,9 +183,11 @@ def main():
     check("mpaeu_license equals species-details.csv possibleLicense", ok_lic)
     f_ = sp[~sp["has_mpaeu_sdm"]]
     check("has_mpaeu_sdm=False rows: accepted aphiaid not in species-details.csv", not f_["aphiaid"].isin(mpa_ids).any())
+    # species whose SDM is published under another taxonid than their accepted AphiaID (listed in VALIDATION.md)
     diff_key = t[t["mpaeu_taxonid"].astype(int) != t["aphiaid"]]
 
     # S3 spot check: the SDM prefix exists for a random sample of has_mpaeu_sdm rows
+    # (8 random rows + up to 4 rows with a different taxonid; fixed seed so the sample is the same on every run)
     s3_lines = []
     if not a.no_s3:
         random.seed(42)
@@ -190,7 +212,8 @@ def main():
         except Exception as e:  # pragma: no cover
             check("S3: habitat product listing", False, repr(e))
 
-    # spot checks of well-known listings
+    # ---------------------------------------------------------------- 4. spot checks of well-known listings
+    # species name -> a list column it must have set (one example per source list)
     expect = {"Pinna nobilis": "hd_annex", "Phocoena phocoena": "hd_annex", "Caretta caretta": "hd_annex",
               "Acipenser sturio": "ospar", "Corallium rubrum": "hd_annex", "Posidonia oceanica": "barcelona_annex",
               "Desmophyllum pertusum": "barcelona_annex", "Phymatolithon calcareum": "hd_annex", "Puffinus mauretanicus": "bd_annex_i",
@@ -209,7 +232,10 @@ def main():
 
     log = json.load(open(os.path.join(HERE, "build_log.json"), encoding="utf-8"))
 
-    # WoRMS attribute cross-check (WoRMS' own 'Habitats Directive Annex' / 'Birds Directive Annex' / OSPAR / HELCOM tags)
+    # ---------------------------------------------------------------- 5. WoRMS attribute cross-check
+    # WoRMS' own 'Habitats Directive Annex' / 'Birds Directive Annex' / OSPAR / HELCOM tags. For each tag (WoRMS attribute
+    # type id 26, 27, 25, 131): list every AphiaID WoRMS tags, then name the accepted marine taxa that are tagged but not
+    # in our CSV. These are review candidates for VALIDATION.md, not check failures.
     xchk = []
     for key, col, label in [(26, "hd_annex", "Habitats Directive Annex"), (27, "bd_annex_i", "Birds Directive Annex"),
                             (25, "ospar", "OSPAR threatened/declining"), (131, "helcom_category", "HELCOM Red List Category")]:
@@ -229,6 +255,7 @@ def main():
         for i in not_in_ours[:400]:
             r = B.record(i)
             if r and B.is_marine(r) and r.get("status") == "accepted":
+                # Read the tag value (e.g. annex "II") from the taxon's attribute tree, which can be nested.
                 vals = set()
                 try:
                     stack = list(B.worms(f"AphiaAttributesByAphiaID/{i}") or [])
@@ -242,7 +269,8 @@ def main():
                 names.append(f"{r['scientificname']} [{'/'.join(sorted(vals)) or '?'}]")
         xchk.append((label, len(ids), len(ids & ours), names, err))
 
-    # ---------------------------------------------------------------- write VALIDATION.md
+    # ---------------------------------------------------------------- 6. write VALIDATION.md
+    # L collects the Markdown lines; each section below appends to it. Lists that are empty print "- none".
     c = log["counts"]
     sp_l = {k: int((sp[k].notna() & (sp[k] != False)).sum()) for k in LISTS}  # noqa: E712
     sdm_l = {k: int(((sp[k].notna() & (sp[k] != False)) & sp["has_mpaeu_sdm"]).sum()) for k in LISTS}  # noqa: E712
@@ -267,6 +295,7 @@ def main():
           ", ".join(f"{k}: {v}" for k, v in c["listing_entries_per_source"].items()) +
           f". HELCOM rows read (all categories): {c.get('helcom_rows_read')}. Barcelona Reference List habitat entries: "
           f"{c.get('barcelona_reference_list_entries')}.", ""]
+    # The same name can be unresolved several times (e.g. listed in two annexes): report each source+name once.
     uniq, seen = [], set()
     for u in log["unresolved"]:
         k = (u["source"], u["entry"].lstrip("* "))
@@ -321,6 +350,7 @@ def main():
           + (f" (confidence {x['confidence']})" if x["confidence"] not in ("", None) else "")
           + (f"; GBIF's WoRMS checklist links it to {x['xkey']}" if x["xkey"] else "")
           for x in gl if x["key"] in ("", None)] or ["- none"]
+    # Count, per AphiaID, the habitat rows where that key species has no GBIF key.
     empty_hab = {}
     for r in hb.itertuples():
         if pd.isna(r.key_species_aphiaids):
@@ -356,6 +386,7 @@ def main():
           for x in ol if x["xcheck"] == "MISMATCH"] or ["- none"]
     # COL statistics
     cl = log.get("col", [])
+    # "agrees (...)" values are counted together in cxc and broken down by kind in cxd
     cmt = Counter(x["match_type"] for x in cl)
     cxc = Counter(("agrees" if x["xcheck"].startswith("agrees") else x["xcheck"]) for x in cl)
     cxd = Counter(x["xcheck"] for x in cl if x["xcheck"].startswith("agrees"))
@@ -389,6 +420,7 @@ def main():
     L += ["", "## Build warnings", ""] + [f"- {w}" for w in log["warnings"]]
     with open(os.path.join(HERE, "VALIDATION.md"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(L) + "\n")
+    # Also print the check table to the console.
     print(f"[validate] {len(res) - len(fails)}/{len(res)} checks pass; VALIDATION.md written")
     for n, s, d in res:
         print(f"  {s}  {n}  {d}")

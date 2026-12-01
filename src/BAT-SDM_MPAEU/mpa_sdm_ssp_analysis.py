@@ -84,22 +84,49 @@ SCENARIO_INFO = {
 # (mpaeu_sdm/codes/get_env_data.R) averages two Bio-ORACLE v3 decades per period,
 # e.g. dec50 = mean of 2030-2040 and 2040-2050.
 PERIODS = {"current": "2000-2020", "dec50": "2030-2050", "dec100": "2080-2100"}
+# keywords accepted by --scenarios / --decades
+ALL_KEYWORD = "all"
+NONE_KEYWORD = "none"     # --scenarios none = run current only
+
+# --------------------------------------------------------------------------
+# Output files
+# --------------------------------------------------------------------------
+SSP_SUMMARY_CSV = "ssp_summary.csv"
+SSP_SUMMARY_JSON = "ssp_summary.json"
+SSP_OVERVIEW_PNG = "ssp_overview.png"
+# parameters left out of ssp_summary.json because they do not affect results
+NON_RESULT_PARAMS = ("output_dir", "log_level")
+
+# --------------------------------------------------------------------------
+# Overview chart (ssp_overview.png)
+# --------------------------------------------------------------------------
+CHART_INK = "#0b0b0b"          # titles and tick labels
+CHART_INK_MUTED = "#52514e"    # axes, reference lines, secondary text
+CHART_GRID = "#e4e3df"
+CHART_SURFACE = "#fcfcfb"      # figure / panel background
+# one colour per period (a colourblind-safe pair: blue = 2050, orange = 2100)
+PERIOD_COLOURS = {"dec50": "#2a78d6", "dec100": "#eb6834"}
+CHART_PANEL_SIZE = (5.2, 4.6)  # inches (width, height) per panel
+CHART_BAR_GROUP_WIDTH = 0.8    # total width of the bars of one SSP
+CHART_TITLE_SPACE = 0.93       # top of the plot area, leaves room for title/legend
+CHART_DPI = 130
 
 # --------------------------------------------------------------------------
 # Parameters
 # --------------------------------------------------------------------------
 # Re-use every parameter of mpa_sdm_analysis.py (same flag, env var, default
 # and help) except scenario / decade, which select ONE layer there ...
-_SHARED = [p for p in sdm.PARAMS if p[0] not in ("scenario", "decade")]
+_SINGLE_LAYER_PARAMS = ("scenario", "decade")
+_SHARED = [p for p in sdm.PARAMS if p[0] not in _SINGLE_LAYER_PARAMS]
 # ... and add the multi-scenario ones. Each row is
 # (dest, flag, env, type, default, help, choices). They are inserted after
 # taxonid and model (_SHARED[:2]) so --help lists them near the top.
 PARAMS = _SHARED[:2] + [
-    ("scenarios", "--scenarios", "MPA_SCENARIOS", str, "all",
-     f"Comma-separated future scenarios or 'all' ({','.join(FUTURE_SCENARIOS)}); "
-     "'none' runs current only", None),
-    ("decades", "--decades", "MPA_DECADES", str, "all",
-     f"Comma-separated future periods or 'all' ({','.join(sdm.DECADES)})", None),
+    ("scenarios", "--scenarios", "MPA_SCENARIOS", str, ALL_KEYWORD,
+     f"Comma-separated future scenarios or '{ALL_KEYWORD}' ({','.join(FUTURE_SCENARIOS)}); "
+     f"'{NONE_KEYWORD}' runs current only", None),
+    ("decades", "--decades", "MPA_DECADES", str, ALL_KEYWORD,
+     f"Comma-separated future periods or '{ALL_KEYWORD}' ({','.join(sdm.DECADES)})", None),
     ("include_current", "--include-current", "MPA_INCLUDE_CURRENT", sdm.str2bool, True,
      "Also run (and report) the current layer", None),
     ("continue_on_error", "--continue-on-error", "MPA_CONTINUE_ON_ERROR", sdm.str2bool, True,
@@ -163,9 +190,9 @@ def parse_list(text, allowed, what, allow_none=False) -> list:
     """
     # e.g. "SSP585, ssp126,ssp585" -> ["ssp126", "ssp585"]
     s = str(text).strip().lower()
-    if s == "all":
+    if s == ALL_KEYWORD:
         return list(allowed)
-    if allow_none and s == "none":
+    if allow_none and s == NONE_KEYWORD:
         return []
     items = [x.strip() for x in s.split(",") if x.strip()]
     bad = [x for x in items if x not in allowed]
@@ -187,7 +214,7 @@ def parse_args(argv=None, env=None) -> argparse.Namespace:
     argv = list(sys.argv[1:] if argv is None else argv)
     # glue a bbox / value starting with '-' to its option (see mpa_sdm_analysis)
     for i in range(len(argv) - 2, -1, -1):
-        if argv[i] in ("--aoi", "--threshold") and argv[i + 1].startswith("-"):
+        if argv[i] in sdm.NEGATIVE_VALUE_OPTIONS and argv[i + 1].startswith("-"):
             argv[i:i + 2] = [f"{argv[i]}={argv[i + 1]}"]
     args = p.parse_args(argv)
     # argparse checks `choices` only for values typed on the CLI, not for
@@ -320,13 +347,13 @@ def write_summaries(args, rows, first, out_dir, runtime_s) -> dict:
     """Write ssp_summary.csv and return the ssp_summary.json content (written by run())."""
     out_dir = Path(out_dir)
     # the table: one row per run, None is written as an empty cell
-    with open(out_dir / "ssp_summary.csv", "w", newline="", encoding="utf-8") as fh:
+    with open(out_dir / SSP_SUMMARY_CSV, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=SUMMARY_FIELDS)
         w.writeheader()
         w.writerows(rows)
     # the JSON: the settings used (paths and log level are left out because
     # they do not affect the results), shared context, then the same rows
-    params = {p[0]: getattr(args, p[0]) for p in PARAMS if p[0] not in ("output_dir", "log_level")}
+    params = {p[0]: getattr(args, p[0]) for p in PARAMS if p[0] not in NON_RESULT_PARAMS}
     params.update(scenario_list=args.scenario_list, decade_list=args.decade_list)
     summary = {
         "tool": {"name": "mpa_sdm_ssp_analysis", "version": __version__, "core_version": sdm.__version__,
@@ -340,7 +367,7 @@ def write_summaries(args, rows, first, out_dir, runtime_s) -> dict:
         "n_runs": len(rows),
         "n_ok": sum(r["status"] == "ok" for r in rows),
         "runs": rows,
-        "outputs": {"summary_csv": "ssp_summary.csv", "summary_json": "ssp_summary.json"},
+        "outputs": {"summary_csv": SSP_SUMMARY_CSV, "summary_json": SSP_SUMMARY_JSON},
         "runtime_s": round(runtime_s, 2),
     }
     return summary
@@ -362,10 +389,9 @@ def overview_png(path, rows, title) -> bool:
     import matplotlib.pyplot as plt
     import matplotlib.ticker  # noqa: F401  (FuncFormatter below)
 
-    # text / grid / background colours, and one colour per period
-    # (a colourblind-safe pair: blue = 2050, orange = 2100)
-    ink, ink2, grid, surface = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
-    colours = {"dec50": "#2a78d6", "dec100": "#eb6834"}  # validated categorical slots 1-2
+    # short local names for the chart colours (see CHART_* / PERIOD_COLOURS)
+    ink, ink2, grid, surface = CHART_INK, CHART_INK_MUTED, CHART_GRID, CHART_SURFACE
+    colours = PERIOD_COLOURS
     # look-up of successful runs by (scenario, decade); current has decade None
     by = {(r["scenario"], r["decade"] or None): r for r in ok}
     cur = by.get(("current", None))
@@ -386,11 +412,12 @@ def overview_png(path, rows, title) -> bool:
         panels.append(("pct_change", "Change in suitable area vs current (%)", False))
     panels.append(("mean", "Mean habitat suitability (0-100)", True))
 
-    fig, axes = plt.subplots(1, len(panels), figsize=(5.2 * len(panels), 4.6), facecolor=surface)
+    pw, ph = CHART_PANEL_SIZE
+    fig, axes = plt.subplots(1, len(panels), figsize=(pw * len(panels), ph), facecolor=surface)
     axes = [axes] if len(panels) == 1 else list(axes)
     # grouped bars: one group per SSP (x = 0, 1, ...), one bar per period,
-    # the group together 0.8 wide and centred on its tick
-    width = 0.8 / max(len(decs), 1)
+    # the group together CHART_BAR_GROUP_WIDTH wide and centred on its tick
+    width = CHART_BAR_GROUP_WIDTH / max(len(decs), 1)
     for ax, (key, label, show_current) in zip(axes, panels):
         ax.set_facecolor(surface)
         for j, dec in enumerate(decs):
@@ -428,8 +455,8 @@ def overview_png(path, rows, title) -> bool:
         fig.legend(handles, labels, loc="upper right", ncol=len(labels), frameon=False, fontsize=9,
                    labelcolor=ink)
     fig.suptitle(title, x=0.01, ha="left", fontsize=11, color=ink)
-    fig.tight_layout(rect=(0, 0, 1, 0.93))
-    fig.savefig(path, dpi=130, facecolor=surface)
+    fig.tight_layout(rect=(0, 0, 1, CHART_TITLE_SPACE))
+    fig.savefig(path, dpi=CHART_DPI, facecolor=surface)
     plt.close(fig)
     return True
 
@@ -451,11 +478,11 @@ def run(args) -> dict:
         name = first["species"]["scientific_name"] or f"AphiaID {args.taxonid}"
         title = (f"{name} - {args.model} - mask {args.mask} - threshold {first['threshold']['label']}"
                  f" - AOI {first['parameters']['aoi']}")
-        if overview_png(out_dir / "ssp_overview.png", rows, title):
-            summary["outputs"]["overview"] = "ssp_overview.png"
+        if overview_png(out_dir / SSP_OVERVIEW_PNG, rows, title):
+            summary["outputs"]["overview"] = SSP_OVERVIEW_PNG
     # the JSON is written last so it includes the chart and the total runtime
     summary["runtime_s"] = round(time.time() - t0, 2)
-    with open(out_dir / "ssp_summary.json", "w", encoding="utf-8") as fh:
+    with open(out_dir / SSP_SUMMARY_JSON, "w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2, default=str)
     # short overview in the log: one line per run ("-" = not available)
     for r in rows:
@@ -482,7 +509,7 @@ def exit_code(summary) -> int:
 
 def main(argv=None) -> int:
     """CLI entry point: parse, run all scenarios, map the outcome to an exit code."""
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", stream=sys.stderr)
+    logging.basicConfig(level=logging.INFO, format=sdm.LOG_FORMAT, stream=sys.stderr)
     try:
         args = parse_args(argv)
         logging.getLogger().setLevel(args.log_level)

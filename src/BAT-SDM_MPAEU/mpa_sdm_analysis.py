@@ -100,6 +100,73 @@ SPECIES_CSV_DEFAULT = str(Path(__file__).resolve().parent / "data" / "species-de
 
 EXIT_OK, EXIT_ERROR, EXIT_INPUT, EXIT_NOTFOUND = 0, 1, 2, 3
 
+# --------------------------------------------------------------------------
+# Area of interest
+# --------------------------------------------------------------------------
+GLOBAL_BBOX = (-180.0, -90.0, 180.0, 90.0)
+# --aoi values that mean the default MPA Europe study area
+EUROPE_AOI_ALIASES = ("europe", "default", "")
+# polygon file types accepted by --aoi
+AOI_FILE_EXTENSIONS = (".geojson", ".json", ".gpkg", ".shp")
+# options whose value may start with '-' (a bbox "-4,51,9,61" or a negative
+# number) and must therefore be glued to the flag ("--aoi=-4,51,9,61")
+NEGATIVE_VALUE_OPTIONS = ("--aoi", "--threshold")
+
+# --------------------------------------------------------------------------
+# Raster values and scales
+# --------------------------------------------------------------------------
+# The published predictions are uint8 on a 0-100 scale; thresholds.parquet
+# stores thresholds on a 0-1 scale.
+SUITABILITY_MAX = 100.0
+NODATA_UINT8 = 255         # nodata of the published files and of our uint8 outputs
+NODATA_FLOAT = -9999       # nodata for float outputs (only with float input)
+MASK_INSIDE = 1            # value of a mask band for cells inside the mask
+# codes of change_cog.tif
+CHANGE_UNSUITABLE, CHANGE_LOSS, CHANGE_STABLE, CHANGE_GAIN = 0, 1, 2, 3
+CHANGE_NODATA = NODATA_UINT8
+# The published grid origin is off by ~1e-6 deg; tolerate 1/1000 of a cell
+# when snapping the read window to whole cells.
+WINDOW_SNAP_EPS_CELLS = 1e-3
+
+# --------------------------------------------------------------------------
+# Network / GDAL
+# --------------------------------------------------------------------------
+HTTP_HEAD_RETRIES = 3       # attempts of the existence check
+HTTP_HEAD_TIMEOUT_S = 30
+HTTP_GET_TIMEOUT_S = 60     # download of small files (thresholds.parquet)
+RETRY_BACKOFF_S = 2         # wait 2, 4, ... s between attempts
+# GDAL options for fast anonymous reads of COGs over HTTPS; only set when the
+# user has not set them already (see configure_gdal_env)
+GDAL_ENV_DEFAULTS = {
+    "GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR",   # no directory listing on open
+    "CPL_VSIL_CURL_ALLOWED_EXTENSIONS": ".tif",    # only fetch .tif via curl
+    "AWS_NO_SIGN_REQUEST": "YES",                  # public bucket, unsigned requests
+    "GDAL_HTTP_MAX_RETRY": "4",
+    "GDAL_HTTP_RETRY_DELAY": "2",
+    "VSI_CACHE": "TRUE",                           # in-memory block cache
+}
+
+# --------------------------------------------------------------------------
+# Output files and layout
+# --------------------------------------------------------------------------
+SUITABILITY_COG = "suitability_cog.tif"
+BINARY_COG = "binary_cog.tif"
+CHANGE_COG = "change_cog.tif"
+QUICKLOOK_PNG = "quicklook.png"
+SUMMARY_JSON = "summary.json"
+SUMMARY_CSV = "summary.csv"
+COG_BLOCK_SIZE = 256        # internal tile size (pixels) of the output COGs
+COG_COMPRESSION = "deflate"
+# quick-look PNG
+QUICKLOOK_DPI = 110
+QUICKLOOK_PANEL_SIZE = (7, 6)          # inches (width, height) per panel
+QUICKLOOK_CMAP = "viridis"             # suitability colour map
+QUICKLOOK_NODATA_COLOUR = "#d9d9d9"    # background = no data
+# (colour, label) per class code of the second panel
+CHANGE_CLASSES = [("#f0f0f0", "unsuitable"), ("#d7301f", "loss"), ("#2c7fb8", "stable"), ("#31a354", "gain")]
+BINARY_CLASSES = [("#f0f0f0", "unsuitable"), ("#2c7fb8", "suitable")]
+LOG_FORMAT = "%(asctime)s %(levelname)s %(message)s"
+
 
 # The two exception types below are caught in main() and turned into exit
 # codes; any other exception gives exit code 1.
@@ -203,7 +270,7 @@ def parse_args(argv=None, env=None) -> argparse.Namespace:
     # a bbox such as "-4,51,9,61" starts with '-' and would be taken for a flag:
     # glue it to its option ("--aoi=-4,51,9,61")
     for i in range(len(argv) - 2, -1, -1):
-        if argv[i] in ("--aoi", "--threshold") and argv[i + 1].startswith("-"):
+        if argv[i] in NEGATIVE_VALUE_OPTIONS and argv[i + 1].startswith("-"):
             argv[i:i + 2] = [f"{argv[i]}={argv[i + 1]}"]
     args = p.parse_args(argv)
     # choices are not checked for env-provided defaults -> check here
@@ -232,7 +299,7 @@ def parse_threshold(value):
         v = float(s)
     except ValueError:
         raise InputError(f"threshold must be one of {NAMED_THRESHOLDS} or a number 0-100, got {value!r}")
-    if not 0 <= v <= 100:
+    if not 0 <= v <= SUITABILITY_MAX:
         raise InputError(f"numeric threshold must be within 0-100 (suitability scale), got {v}")
     return ("value", v)
 
@@ -278,15 +345,15 @@ def resolve_aoi(text: str) -> AOI:
     Raises InputError if none of these match (e.g. a missing file).
     """
     s = str(text).strip()
-    if s.lower() in ("europe", "default", ""):
+    if s.lower() in EUROPE_AOI_ALIASES:
         return AOI("bbox", EUROPE_BBOX, label="europe")
     if s.lower() == "global":
-        return AOI("bbox", (-180.0, -90.0, 180.0, 90.0), label="global")
+        return AOI("bbox", GLOBAL_BBOX, label="global")
     if os.path.exists(s):
         return _aoi_from_file(s)
     if s.count(",") == 3:
         return AOI("bbox", parse_bbox(s), label=s)
-    if s.lower().endswith((".geojson", ".json", ".gpkg", ".shp")):
+    if s.lower().endswith(AOI_FILE_EXTENSIONS):
         raise InputError(f"AOI file not found: {s}")
     raise InputError(f"AOI must be 'europe', 'global', a bbox 'minx,miny,maxx,maxy' or a file path, got {s!r}")
 
@@ -388,14 +455,14 @@ def gdal_path(url: str) -> str:
     return f"/vsicurl/{url}" if is_remote(url) else url
 
 
-def resource_exists(url: str, retries: int = 3) -> bool:
+def resource_exists(url: str, retries: int = HTTP_HEAD_RETRIES) -> bool:
     """HEAD request for remote URLs, os.path.exists for local paths. 404 -> False."""
     if not is_remote(url):
         return os.path.exists(url)
     for attempt in range(retries):
         try:
             req = urllib.request.Request(url, method="HEAD")
-            with urllib.request.urlopen(req, timeout=30) as r:
+            with urllib.request.urlopen(req, timeout=HTTP_HEAD_TIMEOUT_S) as r:
                 return 200 <= r.status < 300
         except urllib.error.HTTPError as e:
             if e.code in (403, 404):  # S3 returns 403 for missing keys when listing is denied
@@ -406,7 +473,7 @@ def resource_exists(url: str, retries: int = 3) -> bool:
             if attempt == retries - 1:
                 raise
         # other HTTP errors / network problems: back off (2 s, 4 s, ...) and retry
-        time.sleep(2 * (attempt + 1))
+        time.sleep(RETRY_BACKOFF_S * (attempt + 1))
     return False
 
 
@@ -414,7 +481,7 @@ def read_bytes(url: str) -> bytes:
     """Download a whole (small) file, e.g. thresholds.parquet, or read it locally."""
     if not is_remote(url):
         return Path(url).read_bytes()
-    with urllib.request.urlopen(url, timeout=60) as r:
+    with urllib.request.urlopen(url, timeout=HTTP_GET_TIMEOUT_S) as r:
         return r.read()
 
 
@@ -451,15 +518,7 @@ def configure_gdal_env():
     them: no directory listing on open, only .tif via curl, unsigned (public)
     S3 access, HTTP retries and an in-memory block cache.
     """
-    defaults = {
-        "GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR",
-        "CPL_VSIL_CURL_ALLOWED_EXTENSIONS": ".tif",
-        "AWS_NO_SIGN_REQUEST": "YES",
-        "GDAL_HTTP_MAX_RETRY": "4",
-        "GDAL_HTTP_RETRY_DELAY": "2",
-        "VSI_CACHE": "TRUE",
-    }
-    for k, v in defaults.items():
+    for k, v in GDAL_ENV_DEFAULTS.items():
         os.environ.setdefault(k, v)
 
 
@@ -526,9 +585,9 @@ def read_window(path, bounds, band=1, band_name=None):
             raise InputError(f"AOI {bounds} does not overlap raster bounds {tuple(b)}")
         # fractional window (row/column offsets in cells) of those bounds
         fw = from_bounds(minx, miny, maxx, maxy, transform=src.transform)
-        # snap outward to whole cells; the published grid origin is off by ~1e-6 deg,
-        # so tolerate 1/1000 of a cell to avoid reading an extra row/column
-        eps = 1e-3
+        # snap outward to whole cells, with a small tolerance so the ~1e-6 deg
+        # offset of the published grid does not add an extra row/column
+        eps = WINDOW_SNAP_EPS_CELLS
         c0 = max(0, math.floor(fw.col_off + eps))
         r0 = max(0, math.floor(fw.row_off + eps))
         c1 = min(src.width, math.ceil(fw.col_off + fw.width - eps))
@@ -566,9 +625,9 @@ def detect_scale(arr: np.ma.MaskedArray, dtype: str) -> float:
     maximum value so that thresholds are converted to the matching scale.
     """
     if np.issubdtype(np.dtype(dtype), np.integer):
-        return 100.0
+        return SUITABILITY_MAX
     vmax = float(arr.max()) if arr.count() else 0.0
-    return 1.0 if vmax <= 1.0 else 100.0
+    return 1.0 if vmax <= 1.0 else SUITABILITY_MAX
 
 
 # --------------------------------------------------------------------------
@@ -644,11 +703,11 @@ def change_stats(current: np.ma.MaskedArray, future: np.ma.MaskedArray, area_row
     }
     # change map: start as nodata (255), then label valid cells; gain/loss/stable
     # are disjoint, so the order of the assignments does not matter
-    code = np.full(current.shape, 255, dtype="uint8")
-    code[valid] = 0
-    code[loss] = 1
-    code[stable] = 2
-    code[gain] = 3
+    code = np.full(current.shape, CHANGE_NODATA, dtype="uint8")
+    code[valid] = CHANGE_UNSUITABLE
+    code[loss] = CHANGE_LOSS
+    code[stable] = CHANGE_STABLE
+    code[gain] = CHANGE_GAIN
     return stats, code
 
 
@@ -670,7 +729,7 @@ def write_cog(path, array, profile, nodata, dtype="uint8", description=None):
         "driver": "GTiff", "dtype": dtype, "count": 1, "nodata": nodata,
         "width": array.shape[1], "height": array.shape[0],
         "crs": profile["crs"], "transform": profile["transform"],
-        "tiled": True, "blockxsize": 256, "blockysize": 256, "compress": "deflate",
+        "tiled": True, "blockxsize": COG_BLOCK_SIZE, "blockysize": COG_BLOCK_SIZE, "compress": COG_COMPRESSION,
     }
     with tempfile.TemporaryDirectory() as td:
         tmp = os.path.join(td, "tmp.tif")
@@ -678,7 +737,7 @@ def write_cog(path, array, profile, nodata, dtype="uint8", description=None):
             dst.write(array.astype(dtype), 1)
             if description:
                 dst.set_band_description(1, description)
-        rio_copy(tmp, path, driver="COG", compress="DEFLATE", overview_resampling="nearest")
+        rio_copy(tmp, path, driver="COG", compress=COG_COMPRESSION.upper(), overview_resampling="nearest")
     LOG.info("wrote %s", path)
 
 
@@ -699,32 +758,30 @@ def quicklook_png(path, suit, transform, title, scale, second=None, second_kind=
     # map extent (left, right, bottom, top) in degrees, for axis labels in lon/lat
     extent = (transform.c, transform.c + w * transform.a, transform.f + h * transform.e, transform.f)
     ncol = 2 if second is not None else 1
-    fig, axes = plt.subplots(1, ncol, figsize=(7 * ncol, 6), squeeze=False)
+    pw, ph = QUICKLOOK_PANEL_SIZE
+    fig, axes = plt.subplots(1, ncol, figsize=(pw * ncol, ph), squeeze=False)
     ax = axes[0, 0]
-    ax.set_facecolor("#d9d9d9")
-    im = ax.imshow(suit, extent=extent, cmap="viridis", vmin=0, vmax=scale, interpolation="nearest")
+    ax.set_facecolor(QUICKLOOK_NODATA_COLOUR)
+    im = ax.imshow(suit, extent=extent, cmap=QUICKLOOK_CMAP, vmin=0, vmax=scale, interpolation="nearest")
     fig.colorbar(im, ax=ax, shrink=0.7, label=f"habitat suitability (0-{scale:g})")
     ax.set_title("Habitat suitability")
     ax.set_xlabel("lon"); ax.set_ylabel("lat")
     if second is not None:
         ax2 = axes[0, 1]
-        ax2.set_facecolor("#d9d9d9")
-        if second_kind == "change":
-            cols = ["#f0f0f0", "#d7301f", "#2c7fb8", "#31a354"]
-            labels = ["unsuitable", "loss", "stable", "gain"]
-        else:
-            cols = ["#f0f0f0", "#2c7fb8"]
-            labels = ["unsuitable", "suitable"]
+        ax2.set_facecolor(QUICKLOOK_NODATA_COLOUR)
+        classes = CHANGE_CLASSES if second_kind == "change" else BINARY_CLASSES
+        cols = [c for c, _ in classes]
+        labels = [label for _, label in classes]
         cmap = ListedColormap(cols)
         # one colour per integer class code 0, 1, 2, ...
         norm = BoundaryNorm(np.arange(len(cols) + 1) - 0.5, len(cols))
-        ax2.imshow(np.ma.masked_equal(second, 255), extent=extent, cmap=cmap, norm=norm, interpolation="nearest")
+        ax2.imshow(np.ma.masked_equal(second, NODATA_UINT8), extent=extent, cmap=cmap, norm=norm, interpolation="nearest")
         ax2.legend(handles=[Patch(color=c, label=l) for c, l in zip(cols, labels)], loc="lower left", fontsize=8)
         ax2.set_title("Change vs current" if second_kind == "change" else "Binary (>= threshold)")
         ax2.set_xlabel("lon")
     fig.suptitle(title, fontsize=11)
     fig.tight_layout()
-    fig.savefig(path, dpi=110)
+    fig.savefig(path, dpi=QUICKLOOK_DPI)
     plt.close(fig)
     LOG.info("wrote %s", path)
 
@@ -763,7 +820,7 @@ def load_threshold(args, urls, scale):
     """
     kind, val = parse_threshold(args.threshold)
     if kind == "value":
-        return val * scale / 100.0, f"user:{val:g}"
+        return val * scale / SUITABILITY_MAX, f"user:{val:g}"
     if val == "none":
         return None, "none"
     # named threshold: one row per algorithm, one column per threshold type
@@ -780,7 +837,7 @@ def load_threshold(args, urls, scale):
         raise InputError(f"threshold {val!r} not in thresholds.parquet columns {list(th.columns)}")
     raw = float(row[val].iloc[0])  # stored on 0-1 scale
     # Same convention as the MPA Europe map platform: round(th * 100) on the 0-100 scale
-    thr = round(raw * 100) if scale == 100 else raw
+    thr = round(raw * SUITABILITY_MAX) if scale == SUITABILITY_MAX else raw
     return float(thr), f"{val}:{raw:g}"
 
 
@@ -844,7 +901,7 @@ def run(args) -> dict:
             raise RuntimeError("mask grid does not match prediction grid")
         # mask band semantics: 1 = inside the mask (keep), anything else or
         # nodata = outside (dropped)
-        mask_cells = np.ma.filled(m, 0) == 1
+        mask_cells = np.ma.filled(m, 0) == MASK_INSIDE
         keep &= mask_cells
 
     def apply(a):
@@ -896,18 +953,18 @@ def run(args) -> dict:
         result["sources"].pop("mask", None)
 
     # suitability COG: same dtype as the source; all dropped cells become nodata
-    nodata = 255 if profile["dtype"] == "uint8" else -9999
+    nodata = NODATA_UINT8 if profile["dtype"] == "uint8" else NODATA_FLOAT
     suit_out = np.ma.filled(pred.astype(profile["dtype"]), nodata)
-    f = out_dir / "suitability_cog.tif"
+    f = out_dir / SUITABILITY_COG
     write_cog(f, suit_out, profile, nodata, dtype=profile["dtype"], description="habitat_suitability")
     result["outputs"]["suitability"] = f.name
 
     binary = None
     if args.binary and thr is not None:
         # 1 = suitable (>= threshold), 0 = not suitable, 255 = no data / dropped
-        binary = np.where(np.ma.getmaskarray(pred), 255, (pred.data >= thr).astype("uint8")).astype("uint8")
-        f = out_dir / "binary_cog.tif"
-        write_cog(f, binary, profile, 255, description=f"suitable_ge_{thr:g}")
+        binary = np.where(np.ma.getmaskarray(pred), NODATA_UINT8, (pred.data >= thr).astype("uint8")).astype("uint8")
+        f = out_dir / BINARY_COG
+        write_cog(f, binary, profile, NODATA_UINT8, description=f"suitable_ge_{thr:g}")
         result["outputs"]["binary"] = f.name
 
     # future scenario: compare with the current layer of the same algorithm,
@@ -924,8 +981,10 @@ def run(args) -> dict:
         result["statistics_current"] = suitability_stats(cur, area_row, thr)
         cstats, change = change_stats(cur, pred, area_row, thr)
         result["change"] = cstats
-        f = out_dir / "change_cog.tif"
-        write_cog(f, change, profile, 255, description="0=unsuitable,1=loss,2=stable,3=gain")
+        f = out_dir / CHANGE_COG
+        write_cog(f, change, profile, CHANGE_NODATA,
+                  description=f"{CHANGE_UNSUITABLE}=unsuitable,{CHANGE_LOSS}=loss,"
+                              f"{CHANGE_STABLE}=stable,{CHANGE_GAIN}=gain")
         result["outputs"]["change"] = f.name
         LOG.info("change: gain %.0f km2, loss %.0f km2, stable %.0f km2, %s%% change",
                  cstats["gain_area_km2"], cstats["loss_area_km2"], cstats["stable_area_km2"],
@@ -937,18 +996,18 @@ def run(args) -> dict:
         title = f"{name} - {args.model} - {scen} - mask {args.mask} - threshold {thr_label}"
         # second panel: change map for future scenarios, else the binary map (if any)
         second, kind = (change, "change") if change is not None else (binary, "binary")
-        f = out_dir / "quicklook.png"
+        f = out_dir / QUICKLOOK_PNG
         quicklook_png(f, np.ma.masked_equal(suit_out, nodata), transform, title, scale, second, kind)
         result["outputs"]["quicklook"] = f.name
 
-    result["outputs"]["summary_json"] = "summary.json"
-    result["outputs"]["summary_csv"] = "summary.csv"
+    result["outputs"]["summary_json"] = SUMMARY_JSON
+    result["outputs"]["summary_csv"] = SUMMARY_CSV
     result["runtime_s"] = round(time.time() - t0, 2)
-    with open(out_dir / "summary.json", "w", encoding="utf-8") as fh:
+    with open(out_dir / SUMMARY_JSON, "w", encoding="utf-8") as fh:
         json.dump(result, fh, indent=2)
     # summary.csv: the same content as one flat row (without the file list)
     flat = flatten({k: v for k, v in result.items() if k != "outputs"})
-    with open(out_dir / "summary.csv", "w", newline="", encoding="utf-8") as fh:
+    with open(out_dir / SUMMARY_CSV, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(flat))
         w.writeheader()
         w.writerow(flat)
@@ -965,7 +1024,7 @@ def main(argv=None) -> int:
     0 = success, 2 = invalid input (InputError), 3 = species / remote file not
     found (NotFoundError), 1 = any other error (full traceback in the log).
     """
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", stream=sys.stderr)
+    logging.basicConfig(level=logging.INFO, format=LOG_FORMAT, stream=sys.stderr)
     try:
         args = parse_args(argv)
         logging.getLogger().setLevel(args.log_level)

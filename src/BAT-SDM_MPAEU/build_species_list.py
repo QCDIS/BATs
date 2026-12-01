@@ -45,15 +45,60 @@ from pathlib import Path
 
 LOG = logging.getLogger("mpaeu_species_list")
 HERE = Path(__file__).resolve().parent
+DATA_DIR = HERE / "data"
+
+# --------------------------------------------------------------------------
+# Remote sources
+# --------------------------------------------------------------------------
+# Public MPA Europe bucket (anonymous HTTPS) and the key prefixes used in it
 BUCKET = "https://obis-maps.s3.amazonaws.com"
 SPECIES_PREFIX = "sdm/species/"
 STAC_ITEM = "sdm/stac/species-catalog/species-mpaeu/species-mpaeu-collection/taxonid={id}/taxonid={id}.json"
 SPLIST_PREFIX = "sdm/source/model=mpaeu/data/all_splist_"
+# WoRMS REST endpoint for looking up many AphiaIDs at once
 WORMS = "https://www.marinespecies.org/rest/AphiaRecordsByAphiaIDs"
+# XML namespace of S3 ListObjectsV2 responses
 S3NS = {"s3": "http://s3.amazonaws.com/doc/2006-03-01/"}
 UA = {"User-Agent": "BAT-SDM_MPAEU species-list builder"}
-SCEN_ORDER = ["current"] + [f"{s}_{d}" for s in ("ssp126", "ssp245", "ssp370", "ssp460", "ssp585")
-                            for d in ("dec50", "dec100")]
+
+# Patterns for taxon folders (sdm/species/taxonid=123/) and STAC prediction
+# asset keys (method=..._scen=ssp245_dec50_what=prediction)
+TAXON_PREFIX_RE = re.escape(SPECIES_PREFIX) + r"taxonid=(\d+)/"
+STAC_PREDICTION_ASSET_RE = r"method=.+?_scen=(.+)_what=prediction"
+
+# --------------------------------------------------------------------------
+# HTTP / download settings
+# --------------------------------------------------------------------------
+HTTP_RETRIES = 4              # attempts per request
+HTTP_TIMEOUT_S = 60           # per-request timeout
+SPLIST_TIMEOUT_S = 300        # the source species list CSV is large
+RETRY_BACKOFF_BASE_S = 2      # wait 1, 2, 4, ... s between attempts
+DEFAULT_WORKERS = 16          # parallel STAC item downloads
+PROGRESS_EVERY = 1000         # log progress every N STAC items
+WORMS_BATCH_SIZE = 50         # AphiaIDs per WoRMS request (API limit)
+WORMS_PAUSE_S = 0.5           # pause between WoRMS requests, to be polite
+
+# --------------------------------------------------------------------------
+# Files
+# --------------------------------------------------------------------------
+DEFAULT_OUTPUT = DATA_DIR / "mpaeu_sdm_species.csv"
+DEFAULT_BAT_SPECIES_CSV = DATA_DIR / "species-details.csv"
+DEFAULT_PROTECTED_CSV = HERE.parent / "BAT-eu_protected_marine_lists" / "eu_protected_marine_species.csv"
+DEFAULT_CACHE_DIR = os.path.join(tempfile.gettempdir(), "mpaeu_sdm_species_cache")
+STAC_CACHE_FILE = "stac_items.jsonl"   # inside --cache-dir
+WORMS_CACHE_FILE = "worms.json"        # inside --cache-dir
+# columns holding AphiaIDs in the bundled BAT species CSV and the protected list
+BAT_ID_COLUMNS = ["AphiaID"]
+PROTECTED_ID_COLUMNS = ["aphiaid", "mpaeu_taxonid"]
+
+# --------------------------------------------------------------------------
+# Scenarios, models and output columns
+# --------------------------------------------------------------------------
+FUTURE_SCENARIOS = ("ssp126", "ssp245", "ssp370", "ssp460", "ssp585")
+DECADES = ("dec50", "dec100")
+# canonical order of the 11 published layers: current, ssp126_dec50, ..., ssp585_dec100
+SCEN_ORDER = ["current"] + [f"{s}_{d}" for s in FUTURE_SCENARIOS for d in DECADES]
+UNKNOWN_SCENARIO_RANK = 99    # sorts scenario tokens not in SCEN_ORDER last
 # STAC method token -> BAT --model name
 METHOD_NAMES = {"rf_classification_ds": "rf"}
 TAXO = ["kingdom", "phylum", "class", "order", "family", "genus"]
@@ -62,7 +107,7 @@ COLUMNS = (["taxonid", "scientificName", "authority", "status", "valid_AphiaID",
                      "hab_depth", "name_source", "in_bat_species_csv", "eu_protected"])
 
 
-def get(url: str, retries: int = 4, timeout: int = 60) -> bytes | None:
+def get(url: str, retries: int = HTTP_RETRIES, timeout: int = HTTP_TIMEOUT_S) -> bytes | None:
     """GET with retries; returns None on 404 / 204."""
     for attempt in range(retries):
         try:
@@ -76,7 +121,7 @@ def get(url: str, retries: int = 4, timeout: int = 60) -> bytes | None:
         except (urllib.error.URLError, TimeoutError, ConnectionError):
             if attempt == retries - 1:
                 raise
-        time.sleep(2 ** attempt)
+        time.sleep(RETRY_BACKOFF_BASE_S ** attempt)
     return None
 
 
@@ -102,7 +147,7 @@ def list_taxonids() -> list[int]:
     ids = set()
     for _, prefixes in s3_list(SPECIES_PREFIX, "/"):
         for p in prefixes:
-            m = re.fullmatch(r"sdm/species/taxonid=(\d+)/", p)
+            m = re.fullmatch(TAXON_PREFIX_RE, p)
             if m:
                 ids.add(int(m.group(1)))
             else:
@@ -117,14 +162,14 @@ def parse_stac(taxonid: int, raw: bytes | None) -> dict:
     props = item.get("properties", {})
     scen = set()
     for key in item.get("assets", {}):
-        m = re.fullmatch(r"method=.+?_scen=(.+)_what=prediction", key)
+        m = re.fullmatch(STAC_PREDICTION_ASSET_RE, key)
         if m:
             scen.add(m.group(1))
     methods = [METHOD_NAMES.get(m, m) for m in props.get("methods", [])]
     return {"taxonid": taxonid, "stac": True, "scientificName": props.get("scientificName", ""),
             "group": props.get("group", ""), "methods": methods, "fit_n_points": props.get("fit_n_points"),
             "hab_depth": props.get("hab_depth", ""),
-            "scenarios": sorted(scen, key=lambda s: SCEN_ORDER.index(s) if s in SCEN_ORDER else 99)}
+            "scenarios": sorted(scen, key=lambda s: SCEN_ORDER.index(s) if s in SCEN_ORDER else UNKNOWN_SCENARIO_RANK)}
 
 
 def fetch_stac(ids: list[int], cache_file: Path, workers: int, refresh: bool) -> dict[int, dict]:
@@ -144,7 +189,7 @@ def fetch_stac(ids: list[int], cache_file: Path, workers: int, refresh: bool) ->
             rec = parse_stac(i, fut.result())
             cache[i] = rec
             fh.write(json.dumps(rec) + "\n")
-            if n % 1000 == 0:
+            if n % PROGRESS_EVERY == 0:
                 LOG.info("  %d / %d", n, len(todo))
     return cache
 
@@ -156,7 +201,7 @@ def load_splist() -> tuple[str, dict[int, dict]]:
         return "", {}
     key = sorted(keys)[-1]
     LOG.info("source species list: %s", key)
-    text = get(f"{BUCKET}/{key}", timeout=300).decode("utf-8")
+    text = get(f"{BUCKET}/{key}", timeout=SPLIST_TIMEOUT_S).decode("utf-8")
     rows = {}
     for r in csv.DictReader(io.StringIO(text)):
         try:
@@ -170,8 +215,8 @@ def worms_lookup(ids: list[int], cache_file: Path) -> dict[int, dict]:
     cache = json.loads(cache_file.read_text(encoding="utf-8")) if cache_file.exists() else {}
     todo = [i for i in ids if str(i) not in cache]
     LOG.info("WoRMS: %d cached, %d to resolve", len(ids) - len(todo), len(todo))
-    for k in range(0, len(todo), 50):
-        batch = todo[k:k + 50]
+    for k in range(0, len(todo), WORMS_BATCH_SIZE):
+        batch = todo[k:k + WORMS_BATCH_SIZE]
         q = urllib.parse.urlencode([("aphiaids[]", i) for i in batch] + [("marine_only", "false")])
         raw = get(f"{WORMS}?{q}")
         recs = json.loads(raw) if raw else []
@@ -179,7 +224,7 @@ def worms_lookup(ids: list[int], cache_file: Path) -> dict[int, dict]:
         for i in batch:
             cache[str(i)] = found.get(i)
         cache_file.write_text(json.dumps(cache), encoding="utf-8")
-        time.sleep(0.5)
+        time.sleep(WORMS_PAUSE_S)
     return {int(k): v for k, v in cache.items() if v and int(k) in set(ids)}
 
 
@@ -201,14 +246,14 @@ def build(args) -> int:
     cache_dir = Path(args.cache_dir)
     ids = list_taxonids()
     LOG.info("taxa with outputs under %s: %d", SPECIES_PREFIX, len(ids))
-    stac = fetch_stac(ids, cache_dir / "stac_items.jsonl", args.workers, args.refresh)
+    stac = fetch_stac(ids, cache_dir / STAC_CACHE_FILE, args.workers, args.refresh)
     splist_key, splist = load_splist()
 
     need_worms = [i for i in ids if i not in splist]
-    worms = worms_lookup(need_worms, cache_dir / "worms.json") if need_worms else {}
+    worms = worms_lookup(need_worms, cache_dir / WORMS_CACHE_FILE) if need_worms else {}
 
-    bat_ids = load_ids(Path(args.bat_species_csv), ["AphiaID"])
-    prot_ids = load_ids(Path(args.protected_csv), ["aphiaid", "mpaeu_taxonid"])
+    bat_ids = load_ids(Path(args.bat_species_csv), BAT_ID_COLUMNS)
+    prot_ids = load_ids(Path(args.protected_csv), PROTECTED_ID_COLUMNS)
 
     rows = []
     for i in ids:
@@ -264,18 +309,17 @@ def build(args) -> int:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--output", default=str(HERE / "data" / "mpaeu_sdm_species.csv"))
-    ap.add_argument("--cache-dir", default=os.path.join(tempfile.gettempdir(), "mpaeu_sdm_species_cache"))
-    ap.add_argument("--bat-species-csv", default=str(HERE / "data" / "species-details.csv"))
-    ap.add_argument("--protected-csv", default=str(HERE.parent / "BAT-eu_protected_marine_lists"
-                                                    / "eu_protected_marine_species.csv"))
-    ap.add_argument("--workers", type=int, default=16, help="parallel STAC item downloads")
+    ap.add_argument("--output", default=str(DEFAULT_OUTPUT))
+    ap.add_argument("--cache-dir", default=DEFAULT_CACHE_DIR)
+    ap.add_argument("--bat-species-csv", default=str(DEFAULT_BAT_SPECIES_CSV))
+    ap.add_argument("--protected-csv", default=str(DEFAULT_PROTECTED_CSV))
+    ap.add_argument("--workers", type=int, default=DEFAULT_WORKERS, help="parallel STAC item downloads")
     ap.add_argument("--refresh", action="store_true", help="ignore cached STAC items / WoRMS records")
     ap.add_argument("--log-level", default="INFO")
     args = ap.parse_args(argv)
     logging.basicConfig(level=args.log_level.upper(), format="%(asctime)s %(levelname)s %(message)s")
     if args.refresh:
-        wf = Path(args.cache_dir) / "worms.json"
+        wf = Path(args.cache_dir) / WORMS_CACHE_FILE
         if wf.exists():
             wf.unlink()
     try:

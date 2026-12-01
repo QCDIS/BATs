@@ -24,7 +24,7 @@ h2{font-size:23px;margin:8px 0 12px}h3{font-size:17px;margin:0 0 6px}.lead{font-
 .layer-statuses{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.layer-status{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:20px;background:#f7fafc;padding:3px 9px;font-size:12px;color:var(--muted)}.layer-status::before{content:"";width:7px;height:7px;border-radius:50%;background:#8a9aa7}.layer-status.loading::before{background:#d18b22;animation:pulse 1s ease-in-out infinite}.layer-status.ready::before{background:#138477}.layer-status.error::before{background:#b54a4a}.layer-status.hidden::before{background:#8a9aa7}@keyframes pulse{50%{opacity:.35}}
 #map{position:relative;height:540px;width:100%;background:#e8eff3}
 .legend{display:flex;flex-wrap:wrap;gap:10px 14px;padding:12px 18px;border-top:1px solid var(--line);font-size:13px;color:#435969;align-items:center}
-.key{display:inline-flex;align-items:center;gap:7px}.swatch{width:17px;height:12px;border:2px solid;border-radius:3px}.legend .layer-status{padding:2px 8px;border:1px solid var(--line);border-radius:20px;background:#f7fafc;font-size:11px}.legend .overall-status{margin-left:auto}.legend .zoom-level{margin-left:auto;font:600 12px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);padding:3px 8px;border-left:1px solid var(--line)}
+.key{display:inline-flex;align-items:center;gap:7px}.swatch{width:17px;height:12px;border:2px solid;border-radius:3px}.legend .layer-status{padding:2px 8px;border:1px solid var(--line);border-radius:20px;background:#f7fafc;font-size:11px}.legend .zoom-level{font:600 12px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);padding:3px 8px;border-left:1px solid var(--line)}.legend #map-zoom-status{margin-left:auto}
 table{width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden;margin:12px 0 22px}
 th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#edf3f6;font-size:13px}td{font-size:14px}
 code,.coords{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#edf3f6;padding:3px 6px;border-radius:5px}
@@ -74,7 +74,7 @@ code,.coords{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;backgrou
       <span class="key"><span class="swatch" style="border-color:#138477;background:#13847722"></span>Extent B</span>
       <span class="key"><span class="swatch" style="border-color:#c46a27;background:#c46a27;border-radius:50%;width:12px;height:12px"></span>N2K Sites <span id="points-status" class="layer-status loading">Loading…</span></span>
       <span class="key"><span class="swatch" style="border-color:#4c78a8;background:#4c78a822"></span>N2K Habitats <span id="polygons-status" class="layer-status hidden">Loading…</span></span>
-      <span id="habitat-zoom-status" class="zoom-level" aria-label="N2K Habitats zoom level">z0</span>
+      <span id="map-zoom-status" class="zoom-level" aria-label="Current map zoom level">Map zoom z0</span>
     </div>
   </div>
   <div class="grid">
@@ -134,12 +134,13 @@ code,.coords{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;backgrou
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
 const extentBBounds=[[25.6,-37],[84.9,38.8]];
-const map = L.map('map', {scrollWheelZoom:true}).fitBounds(extentBBounds,{padding:[18,18]});
+const map = L.map('map', {scrollWheelZoom:true}).setView([52.3676,4.9041],10);
 const initialView=new URLSearchParams(location.search);
+const hasInitialView=['lat','lon','zoom'].every(key=>initialView.has(key));
 const initialLatitude=Number(initialView.get('lat'));
 const initialLongitude=Number(initialView.get('lon'));
 const initialZoom=Number(initialView.get('zoom'));
-if(Number.isFinite(initialLatitude)&&Number.isFinite(initialLongitude)&&Number.isFinite(initialZoom)) {
+if(hasInitialView&&Number.isFinite(initialLatitude)&&Number.isFinite(initialLongitude)&&Number.isFinite(initialZoom)) {
   map.setView([initialLatitude,initialLongitude],initialZoom);
 }
 const osm = L.tileLayer('https://tile.openstreetmap.de/{z}/{x}/{y}.png',{
@@ -153,7 +154,11 @@ const statusElements={
   points:document.getElementById('points-status'),
   polygons:document.getElementById('polygons-status')
 };
-const habitatZoomStatus=document.getElementById('habitat-zoom-status');
+const mapZoomStatus=document.getElementById('map-zoom-status');
+const siteStatus = document.getElementById('site-status');
+const detailZoom=8;
+let mapZoom=map.getZoom();
+let activeSiteRequest;
 function setLayerStatus(key,state,message) {
   const element=statusElements[key];
   element.className=`layer-status ${state}`;
@@ -169,8 +174,6 @@ osm.on('tileerror',event=>{
   }
 });
 const siteQueryUrl = 'https://services6.arcgis.com/IrCHt1arNMmYtNtb/arcgis/rest/services/European_protected_sites_2009/FeatureServer/0/query';
-const detailZoom=8;
-let activeSiteRequest;
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
 }
@@ -180,7 +183,7 @@ function habitatColor(code) {
   return `hsl(${hash%360} 58% 48%)`;
 }
 function makePointFeature(properties) {
-  const longitude=Number(properties.longitude);
+  const longitude=-Number(properties.longitude);
   const latitude=Number(properties.latitude);
   if(!Number.isFinite(longitude)||!Number.isFinite(latitude)) return null;
   return {type:'Feature',properties,geometry:{type:'Point',coordinates:[longitude,latitude]}};
@@ -190,26 +193,84 @@ function normalizeN2KFeature(feature) {
   if(feature.properties.habitatCode!=null) properties.N2KHabitatCode=feature.properties.habitatCode;
   return {...feature,properties};
 }
+function geometryCentroid(geometry) {
+  if(!geometry) return null;
+  const polygons=geometry.type==='Polygon'?[geometry.coordinates]:geometry.type==='MultiPolygon'?geometry.coordinates:[];
+  let areaSum=0,weightedLongitude=0,weightedLatitude=0;
+  polygons.forEach(polygon=>{
+    const ring=polygon[0]||[];
+    if(ring.length<3) return;
+    let twiceArea=0,centroidLongitude=0,centroidLatitude=0;
+    for(let index=0;index<ring.length-1;index++) {
+      const [x1,y1]=ring[index];
+      const [x2,y2]=ring[index+1];
+      const cross=x1*y2-x2*y1;
+      twiceArea+=cross;
+      centroidLongitude+=(x1+x2)*cross;
+      centroidLatitude+=(y1+y2)*cross;
+    }
+    if(Math.abs(twiceArea)<1e-12) return;
+    const area=Math.abs(twiceArea)/2;
+    weightedLongitude+=area*(centroidLongitude/(3*twiceArea));
+    weightedLatitude+=area*(centroidLatitude/(3*twiceArea));
+    areaSum+=area;
+  });
+  return areaSum?[weightedLongitude/areaSum,weightedLatitude/areaSum]:null;
+}
+let selectedFeature=null;
+let restoreSelectedFeature=null;
+function highlightFeature(layer) {
+  if(restoreSelectedFeature) restoreSelectedFeature();
+  selectedFeature=layer;
+  if(layer.setRadius) {
+    const originalStyle={...layer.options};
+    const originalRadius=layer.getRadius();
+    restoreSelectedFeature=()=>{
+      if(layer.setRadius) {
+        layer.setRadius(originalRadius);
+        layer.setStyle(originalStyle);
+      }
+    };
+    layer.setRadius(Math.max(originalRadius+4,10));
+    layer.setStyle({color:'#ffd43b',weight:4,fillOpacity:1});
+  } else if(layer.setStyle) {
+    const originalStyle={...layer.options};
+    restoreSelectedFeature=()=>layer.setStyle(originalStyle);
+    layer.setStyle({color:'#ffd43b',weight:4,fillColor:'#ffd43b',fillOpacity:.55});
+    if(layer.bringToFront) layer.bringToFront();
+  }
+}
 const pointSource=L.geoJSON(null,{
-  pointToLayer:(feature,latlng)=>L.circleMarker(latlng,{radius:4,color:'#fff',weight:1,fillColor:'#c46a27',fillOpacity:.95}),
+  pointToLayer:(feature,latlng)=>L.circleMarker(latlng,{radius:sitePointRadius(),color:'#fff',weight:1,fillColor:'#c46a27',fillOpacity:.95}),
   onEachFeature:(feature,layer)=>{
     const p=feature.properties||{};
-    layer.bindPopup(`<b>${escapeHtml(p.siteName||p.N2KSiteCode||'Natura 2000 site')}</b><br>${escapeHtml(p.N2KSiteCode||'')} · ${escapeHtml(p.countryCode||'')}`);
+    layer.bindPopup(`<b>${escapeHtml(p.siteName||p.N2KSiteCode||'Natura 2000 site')}</b><br>${escapeHtml(p.N2KSiteCode||'')} · ${escapeHtml(p.countryCode||'')}<br>${layer.getLatLng().lat.toFixed(5)}, ${layer.getLatLng().lng.toFixed(5)}`);
+    layer.on('click',()=>highlightFeature(layer));
   }
 });
 const sitePoints=L.markerClusterGroup({disableClusteringAtZoom:detailZoom,chunkedLoading:true,chunkInterval:100,maxClusterRadius:45,showCoverageOnHover:false,spiderfyOnMaxZoom:true}).addTo(map);
+function sitePointRadius() {
+  return Math.min(10,Math.max(3,3+(mapZoom-4)*0.75));
+}
+function resizeSitePoints() {
+  mapZoom=map.getZoom();
+  sitePoints.eachLayer(layer=>{if(layer.setRadius) layer.setRadius(sitePointRadius());});
+}
+map.on('zoomend',resizeSitePoints);
 const sitePolygons=L.geoJSON(null,{
   style:feature=>({color:habitatColor(feature.properties.N2KSiteCode),weight:1,fillColor:habitatColor(feature.properties.N2KSiteCode),fillOpacity:.36}),
   onEachFeature:(feature,layer)=>{
     const p=feature.properties||{};
     layer.bindPopup(`<b>${escapeHtml(p.siteName||'Natura 2000 site')}</b><br>${escapeHtml(p.N2KSiteCode||'')} · ${escapeHtml(p.countryCode||'')}<br><b>Habitat:</b> ${escapeHtml(p.N2KHabitatCode||'Unknown')}`);
+    layer.on('click',()=>highlightFeature(layer));
   }
 });
 const polygonPointSource=L.geoJSON(null,{
   pointToLayer:(feature,latlng)=>L.circleMarker(latlng,{radius:4,color:'#4c78a8',weight:1.5,fillColor:'#4c78a8',fillOpacity:.95}),
   onEachFeature:(feature,layer)=>{
     const p=feature.properties||{};
-    layer.bindPopup(`<b>${escapeHtml(p.siteName||'Natura 2000 habitat')}</b><br>${escapeHtml(p.N2KSiteCode||'')} · ${escapeHtml(p.countryCode||'')}<br><b>Habitat:</b> ${escapeHtml(p.N2KHabitatCode||'Unknown')}<br>Zoom to ${detailZoom}+ for site geometry`);
+    layer.bindPopup(`<b>${escapeHtml(p.siteName||'Natura 2000 habitat')}</b><br>${escapeHtml(p.N2KSiteCode||'')} · ${escapeHtml(p.countryCode||'')}<br><b>Habitat:</b> ${escapeHtml(p.N2KHabitatCode||'Unknown')}<br>${layer.getLatLng().lat.toFixed(5)}, ${layer.getLatLng().lng.toFixed(5)}<br>Zoom to ${detailZoom}+ for site geometry`);
+    layer.on('click',()=>highlightFeature(layer));
   }
 });
 const habitatClusters=L.markerClusterGroup({disableClusteringAtZoom:detailZoom,chunkedLoading:true,chunkInterval:100,maxClusterRadius:45,showCoverageOnHover:false,spiderfyOnMaxZoom:true,iconCreateFunction:function(cluster){
@@ -224,20 +285,29 @@ function createExtentLayer(name,color,bounds,corners,dashArray) {
 }
 const extentA=createExtentLayer('Extent A · original broad extent','#176b9b',[[20,-41],[89,47]],[['SW',20,-41],['SE',20,47],['NE',89,47],['NW',89,-41]],null).addTo(map);
 const extentB=createExtentLayer('Extent B · approximate Natura 2000 extent (verify)','#138477',[[25.6,-37],[84.9,38.8]],[['SW',25.6,-37],['SE',25.6,38.8],['NE',84.9,38.8],['NW',84.9,-37]],'7 5').addTo(map);
-L.control.layers({'OpenStreetMap':osm},{'Natura 2000 site points · 2009 Europe-wide':sitePoints,'N2K Habitats · 2009 Europe-wide':habitatLayer,'Extent A · original broad extent':extentA,'Extent B · approximate Natura 2000 extent':extentB}).addTo(map);
+L.control.layers({'OpenStreetMap':osm},{'N2K Sites · 2009 Europe-wide':sitePoints,'N2K Habitats · 2009 Europe-wide':habitatLayer,'Extent A · original broad extent':extentA,'Extent B · approximate Natura 2000 extent':extentB}).addTo(map);
 let siteRequestVersion=0;
 async function queryFeatures(params,controller,keyFunction) {
+  const countParams={...params,returnCountOnly:'true',resultOffset:undefined,resultRecordCount:undefined};
+  Object.keys(countParams).forEach(key=>countParams[key]===undefined&&delete countParams[key]);
+  const countResponse=await fetch(`${siteQueryUrl}?${new URLSearchParams(countParams)}`,{signal:controller.signal});
+  if(!countResponse.ok) throw new Error(`Natura count returned HTTP ${countResponse.status}`);
+  const countData=await countResponse.json();
+  if(countData.error) throw new Error(countData.error.message||'Natura count failed');
+  const total=Math.min(Number(countData.count ?? countData.properties?.count)||0,50000);
+  if(!total) return [];
+  const pageSize=1000;
+  const offsets=Array.from({length:Math.ceil(total/pageSize)},(_,index)=>index*pageSize);
   const features=[];
-  let resultOffset=0;
-  while(true) {
-    const response=await fetch(`${siteQueryUrl}?${new URLSearchParams({...params,resultOffset:String(resultOffset)})}`,{signal:controller.signal});
-    if(!response.ok) throw new Error(`Natura query returned HTTP ${response.status}`);
-    const data=await response.json();
-    if(data.error) throw new Error(data.error.message||'Natura query failed');
-    const batch=data.features||[];
-    features.push(...batch.map(normalizeN2KFeature));
-    if(batch.length<1000||resultOffset>=50000) break;
-    resultOffset+=batch.length;
+  for(let start=0;start<offsets.length;start+=4) {
+    const pages=await Promise.all(offsets.slice(start,start+4).map(async resultOffset=>{
+      const response=await fetch(`${siteQueryUrl}?${new URLSearchParams({...params,resultOffset:String(resultOffset),resultRecordCount:String(pageSize)})}`,{signal:controller.signal});
+      if(!response.ok) throw new Error(`Natura query returned HTTP ${response.status}`);
+      const data=await response.json();
+      if(data.error) throw new Error(data.error.message||'Natura query failed');
+      return (data.features||[]).map(normalizeN2KFeature);
+    }));
+    pages.forEach(page=>features.push(...page));
   }
   return [...new Map(features.map(feature=>[keyFunction(feature),feature])).values()];
 }
@@ -247,47 +317,48 @@ async function updateSitePoints() {
   const requestVersion=++siteRequestVersion;
   const requestTimeout=setTimeout(()=>activeSiteRequest.abort(),60000);
   const bounds=map.getBounds();
-  const detailed=map.getZoom()>=detailZoom;
-  const currentZoom=map.getZoom();
-  habitatZoomStatus.textContent=`z${currentZoom}`;
+  mapZoom=map.getZoom();
+  const detailed=mapZoom>=detailZoom;
+  mapZoomStatus.textContent=`Map zoom z${mapZoom}`;
   setLayerStatus('points','loading','Loading…');
   setLayerStatus('polygons','loading','Loading...');
   const common={where:'1=1',geometry:[bounds.getWest(),bounds.getSouth(),bounds.getEast(),bounds.getNorth()].join(','),geometryType:'esriGeometryEnvelope',inSR:'4326',spatialRel:'esriSpatialRelIntersects',outFields:'SITECODE,siteName,countryCode,siteType,longitude,latitude',resultRecordCount:'1000',f:'geojson'};
   try {
-    const pointRows=await queryFeatures({...common,returnGeometry:'false'},activeSiteRequest,feature=>feature.properties.N2KSiteCode);
+    const pointRows=await queryFeatures({...common,returnGeometry:'false',returnDistinctValues:'true'},activeSiteRequest,feature=>feature.properties.N2KSiteCode);
     if(requestVersion!==siteRequestVersion) return;
     const points=pointRows.map(feature=>makePointFeature(feature.properties)).filter(Boolean);
     pointSource.clearLayers();
     pointSource.addData({type:'FeatureCollection',features:points});
     sitePoints.clearLayers();
     sitePoints.addLayers(pointSource.getLayers());
+    resizeSitePoints();
     setLayerStatus('points','ready',`${points.length.toLocaleString()} ready`);
+  } catch(error) {
+    if(requestVersion===siteRequestVersion) setLayerStatus('points','error','Failed');
+  }
+  try {
     sitePolygons.clearLayers();
     habitatClusters.clearLayers();
     polygonPointSource.clearLayers();
-    const habitatRows=await queryFeatures({...common,where:'habitatCode IS NOT NULL',outFields:'SITECODE,siteName,countryCode,siteType,longitude,latitude,habitatCode,descriptionEn',returnGeometry:'false'},activeSiteRequest,feature=>`${feature.properties.N2KSiteCode}|${feature.properties.N2KHabitatCode}`);
-    if(requestVersion!==siteRequestVersion) return;
-    const habitatPoints=habitatRows.map(feature=>makePointFeature(feature.properties)).filter(Boolean);
-    polygonPointSource.addData({type:'FeatureCollection',features:habitatPoints});
-    habitatClusters.addLayers(polygonPointSource.getLayers());
-    if(!habitatLayer.hasLayer(habitatClusters)) habitatLayer.addLayer(habitatClusters);
     if(detailed) {
-      const habitatPolygons=await queryFeatures({...common,where:'habitatCode IS NOT NULL',outFields:'SITECODE,siteName,countryCode,siteType,habitatCode,descriptionEn',returnGeometry:'true',outSR:'4326',geometryPrecision:'2',maxAllowableOffset:'0.01'},activeSiteRequest,feature=>`${feature.properties.N2KSiteCode}|${feature.properties.N2KHabitatCode}`);
+      const habitatPolygons=await queryFeatures({...common,where:'habitatCode IS NOT NULL',outFields:'SITECODE,siteName,countryCode,siteType,habitatCode,descriptionEn',returnGeometry:'true',outSR:'4326',geometryPrecision:'3',maxAllowableOffset:'0.02'},activeSiteRequest,feature=>`${feature.properties.N2KSiteCode}|${feature.properties.N2KHabitatCode}`);
       if(requestVersion!==siteRequestVersion) return;
       sitePolygons.addData({type:'FeatureCollection',features:habitatPolygons});
-      habitatClusters.clearLayers();
       if(habitatLayer.hasLayer(habitatClusters)) habitatLayer.removeLayer(habitatClusters);
       if(!habitatLayer.hasLayer(sitePolygons)) habitatLayer.addLayer(sitePolygons);
       setLayerStatus('polygons','ready',`${habitatPolygons.length.toLocaleString()} ready`);
     } else {
+      const habitatRows=await queryFeatures({...common,where:'habitatCode IS NOT NULL',outFields:'SITECODE,siteName,countryCode,siteType,longitude,latitude,habitatCode,descriptionEn',returnGeometry:'false',returnDistinctValues:'true'},activeSiteRequest,feature=>`${feature.properties.N2KSiteCode}|${feature.properties.N2KHabitatCode}`);
+      if(requestVersion!==siteRequestVersion) return;
+      const habitatPoints=habitatRows.map(feature=>makePointFeature(feature.properties)).filter(Boolean);
+      polygonPointSource.addData({type:'FeatureCollection',features:habitatPoints});
+      habitatClusters.addLayers(polygonPointSource.getLayers());
       if(habitatLayer.hasLayer(sitePolygons)) habitatLayer.removeLayer(sitePolygons);
+      if(!habitatLayer.hasLayer(habitatClusters)) habitatLayer.addLayer(habitatClusters);
       setLayerStatus('polygons','ready',`${habitatPoints.length.toLocaleString()} ready`);
     }
   } catch(error) {
-    if(requestVersion===siteRequestVersion) {
-      setLayerStatus('points','error','Failed');
-      if(detailed) setLayerStatus('polygons','error','Failed');
-    }
+    if(requestVersion===siteRequestVersion) setLayerStatus('polygons','error','Failed');
   } finally {
     clearTimeout(requestTimeout);
   }

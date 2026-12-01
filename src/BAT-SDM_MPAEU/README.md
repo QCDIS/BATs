@@ -98,6 +98,45 @@ averages two Bio-ORACLE decades for each period:
   For example, ssp460 is more severe than ssp585 for some runs of *S. norvegicus* (see [VALIDATION.md](VALIDATION.md)).
 - `run_all_scenarios.sh` runs all 11 combinations (see [Tests](#tests)).
 
+### All scenarios in one run: `mpa_sdm_ssp_analysis.py`
+
+`mpa_sdm_ssp_analysis.py` runs the analysis above for `current` and every selected SSP × period in one process.
+By default that is all 11 layers.
+Each run is a call to `mpa_sdm_analysis.run()`, so the results are identical to single runs.
+It accepts every parameter in [Input parameters](#input-parameters) except `--scenario` / `--decade`, which are replaced by:
+
+| Name | CLI flag | Environment variable | Type | Default | Allowed values | Description |
+|---|---|---|---|---|---|---|
+| scenarios | `--scenarios` | `MPA_SCENARIOS` | str | `all` | `all`, `none`, or a comma list of `ssp126,ssp245,ssp370,ssp460,ssp585` | Future scenarios to run (`none` = current only) |
+| decades | `--decades` | `MPA_DECADES` | str | `all` | `all` or a comma list of `dec50,dec100` | Future periods to run |
+| include_current | `--include-current` | `MPA_INCLUDE_CURRENT` | bool | `true` | true/false | Also run and report the `current` layer |
+| continue_on_error | `--continue-on-error` | `MPA_CONTINUE_ON_ERROR` | bool | `true` | true/false | Keep going when a scenario is not published for the species; `false` stops at the first failure |
+
+Outputs in `--output-dir`:
+
+- one sub-folder per run (`current`, `ssp126_dec50`, …, `ssp585_dec100`) with the usual files (see [Outputs](#outputs-in---output-dir));
+- `ssp_summary.csv`: one row per run with `status` (`ok` / `not_found` / `error`), `error`, scenario name, narrative and period, the statistics, and gain / loss / stable / % change vs current;
+- `ssp_summary.json`: the parameters, species, threshold, AOI, scenario and period metadata, and the same rows;
+- `ssp_overview.png`: suitable area, % change vs current and mean suitability per SSP, with `dec50` / `dec100` as grouped bars and current as a dashed line (`--png false` skips it).
+
+Exit codes: 0 if all runs are ok, 2 for invalid input (checked before any run), and 3 if the AphiaID is not in the species list or at least one run was not found.
+Any other error in a run gives exit code 1.
+The combined files are still written when some runs fail.
+
+```powershell
+# all 11 layers, North Sea bbox (the image's entrypoint is the single-scenario tool, so override it)
+docker run --rm --name bmd-bat-sdm-mpaeu --entrypoint python -v ${PWD}\output:/output bmd-bat-sdm-mpaeu:1.0.0 /app/mpa_sdm_ssp_analysis.py --taxonid 151324 --aoi=-4,51,9,61
+```
+
+```powershell
+# environment-only: SSP1-2.6 and SSP5-8.5 by 2100, maxent
+docker run --rm --name bmd-bat-sdm-mpaeu --entrypoint python -e MPA_TAXONID=151324 -e MPA_MODEL=maxent -e MPA_SCENARIOS=ssp126,ssp585 -e MPA_DECADES=dec100 -v ${PWD}\output:/output bmd-bat-sdm-mpaeu:1.0.0 /app/mpa_sdm_ssp_analysis.py
+```
+
+The current layer and the mask are re-read for each future run, as in a single run.
+That took about 36 s for all 11 North Sea runs of *Sebastes norvegicus*.
+Those results match `scenario_runs_20261130_all_ssp/all_scenarios_summary.csv` exactly.
+
 ### References
 
 - O'Neill, B. C., Tebaldi, C., van Vuuren, D. P., Eyring, V., Friedlingstein, P., Hurtt, G., et al. (2016).
@@ -217,10 +256,11 @@ Ids missing from the source list are resolved as AphiaIDs through the WoRMS REST
 | Path | Purpose |
 |---|---|
 | `mpa_sdm_analysis.py` | The tool (argparse CLI + `MPA_*` environment variables) |
+| `mpa_sdm_ssp_analysis.py` | Runs the tool for current + all SSP scenarios × periods and combines the results (see [SSP scenarios](#ssp-scenarios)) |
 | `data/species-details.csv` | Species list copied from `BIO-MPA-mpaeu_maps-main` (AphiaID, taxonomy, `possibleLicense`) |
 | `data/mpaeu_sdm_species.csv`, `build_species_list.py` | Every taxon that has outputs in the bucket, with its name and taxonomy, the methods and scenarios it has, and whether it is EU-protected. See "Species with published models" |
 | `Dockerfile`, `requirements.txt` | `python:3.12-slim-bookworm`, pinned rasterio/numpy/pandas/pyarrow/matplotlib/geopandas; non-root user; `ENTRYPOINT` = the script |
-| `tests/` | `test_unit.py` (offline), `test_integration_s3.py` (`MPA_RUN_INTEGRATION=1`), `validate_outputs.py` (independent checker) |
+| `tests/` | `test_unit.py` and `test_ssp_unit.py` (offline), `test_integration_s3.py` (`MPA_RUN_INTEGRATION=1`), `validate_outputs.py` (independent checker) |
 | `run_validation.sh`, `VALIDATION.md`, `validation_runs/` | Validation script, its record, and its outputs |
 
 ## Caveats

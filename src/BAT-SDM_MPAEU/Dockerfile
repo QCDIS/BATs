@@ -24,7 +24,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY mpa_sdm_analysis.py .
+COPY mpa_sdm_analysis.py mpa_sdm_ssp_analysis.py ./
 COPY data/ data/
 COPY pytest.ini .
 COPY tests/ tests/

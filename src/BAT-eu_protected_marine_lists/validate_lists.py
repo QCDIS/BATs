@@ -37,6 +37,70 @@ PRODUCTS = set(B.MPAEU_PRODUCTS)   # the 6 MPA Europe habitat product ids (seagr
 # Species CSV columns that say "this species is on list X" (one per source list)
 LISTS = ["hd_annex", "bd_annex_i", "ospar", "barcelona_annex", "helcom_category", "other_lists"]
 
+# ---- Files (same paths build_lists.py writes) ----------------------------------------------------------------------
+SPECIES_CSV = B.SPECIES_CSV
+HABITAT_CSV = B.HABITAT_CSV
+BUILD_LOG_JSON = B.BUILD_LOG_JSON
+VALIDATION_MD = os.path.join(HERE, "VALIDATION.md")
+
+# ---- Expected structure --------------------------------------------------------------------------------------------
+# Columns that must come first, in this order (the species CSV may have more columns after these).
+REQUIRED_SPECIES_COLUMNS = [
+    "aphiaid", "scientific_name", "name_as_listed", "common_name_en", "kingdom", "phylum", "class", "order", "family",
+    "group", "hd_annex", "bd_annex_i", "ospar", "barcelona_annex", "helcom_category", "other_lists", "has_mpaeu_sdm",
+    "mpaeu_license", "sources", "notes"]
+# The habitat CSV must have exactly these columns.
+REQUIRED_HABITAT_COLUMNS = [
+    "habitat_id", "name", "framework", "code_original", "priority", "eunis_codes", "regions", "mpaeu_habitat_product",
+    "key_species_aphiaids", "key_species_gbif_keys", "key_species_obis_ids", "key_species_col_ids", "sources", "notes"]
+BOOLEAN_SPECIES_COLUMNS = ("bd_annex_i", "ospar", "has_mpaeu_sdm")
+GBIF_COLUMNS = ("gbif_taxon_key", "gbif_scientific_name", "gbif_rank", "gbif_match_type", "gbif_confidence")
+OBIS_COLUMNS = ("obis_taxon_id", "obis_scientific_name", "obis_match_type", "obis_records", "obis_xcheck")
+COL_COLUMNS = ("col_id", "col_scientific_name", "col_rank", "col_match_type", "col_dataset", "col_source", "col_xcheck")
+
+# ---- Allowed values ------------------------------------------------------------------------------------------------
+HD_ANNEX_VALUES = {"II", "IV", "V"}
+BARCELONA_ANNEX_VALUES = {"II", "III"}
+HELCOM_CATEGORY_VALUES = set(B.HELCOM_THREATENED)          # CR, EN, VU
+GBIF_MATCH_TYPES = {"EXACT", "FUZZY", "HIGHERRANK", "NONE"}
+OBIS_MATCH_TYPES = {"EXACT", "SYNONYM", "BY_ID", "NONE"}
+OBIS_XCHECK_VALUES = {"agrees", "MISMATCH", "no OBIS taxon"}
+COL_MATCH_TYPES = {"exact", "variant", "canonical", "ambiguous", "none", "unsupported", "higherrank"}
+COL_XCHECK_VALUES = ("no COL id", "no source record", "no cross-reference", "MISMATCH")
+COL_XCHECK_PREFIXES = ("agrees", "no WoRMS ")              # e.g. "agrees (WoRMS AphiaID)", "no WoRMS tsn id"
+
+# ---- Spot checks ---------------------------------------------------------------------------------------------------
+# A species whose OBIS id must equal its AphiaID, and must have a COL id.
+SPOT_OBIS_SPECIES, SPOT_OBIS_ID = "Phocoena phocoena", 137117
+# Well-known protected taxa -> a list column that must be set for them (one example per source list).
+EXPECTED_SPECIES_FLAGS = {
+    "Pinna nobilis": "hd_annex", "Phocoena phocoena": "hd_annex", "Caretta caretta": "hd_annex",
+    "Acipenser sturio": "ospar", "Corallium rubrum": "hd_annex", "Posidonia oceanica": "barcelona_annex",
+    "Desmophyllum pertusum": "barcelona_annex", "Phymatolithon calcareum": "hd_annex", "Puffinus mauretanicus": "bd_annex_i",
+    "Arctica islandica": "ospar", "Anguilla anguilla": "helcom_category", "Squatina squatina": "other_lists"}
+# Habitats -> an MPA Europe product they must be mapped to.
+EXPECTED_HABITAT_PRODUCTS = [("HD1120", "seagrass"), ("OSPAR_11", "maerl"), ("OSPAR_08", "kelp"),
+                             ("OSPAR_15", "polychaete_reefs")]
+
+# ---- S3 spot check (MPA Europe outputs in the public obis-maps bucket) ---------------------------------------------
+S3_SPECIES_PREFIX = "s3://obis-maps/sdm/species/taxonid={taxonid}/"
+S3_HABITAT_PREFIX = "s3://obis-maps/sdm/habitat/model=mpaeu/"
+S3_MODEL_FOLDER = "model=mpaeu/"     # must appear in the species listing
+S3_SAMPLE_SIZE = 8                   # random has_mpaeu_sdm rows to check
+S3_SAMPLE_DIFF_KEY = 4               # plus up to this many rows whose mpaeu_taxonid differs from the AphiaID
+S3_SAMPLE_SEED = 42                  # fixed seed: the same sample on every run
+S3_LIST_TIMEOUT = 120                # seconds for one species listing
+S3_HABITAT_LIST_TIMEOUT = 300        # seconds for the recursive habitat listing
+
+# ---- WoRMS conservation-attribute cross-check ----------------------------------------------------------------------
+# (WoRMS attribute type id, our column, label in VALIDATION.md)
+WORMS_ATTRIBUTE_CHECKS = [(26, "hd_annex", "Habitats Directive Annex"), (27, "bd_annex_i", "Birds Directive Annex"),
+                          (25, "ospar", "OSPAR threatened/declining"), (131, "helcom_category", "HELCOM Red List Category")]
+MAX_ATTRIBUTE_REVIEW = 400           # look up at most this many tagged taxa that are missing from our CSV
+
+# ---- Report --------------------------------------------------------------------------------------------------------
+LOW_OBIS_RECORDS = 100               # VALIDATION.md counts species with an OBIS id but fewer records than this
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -52,18 +116,15 @@ def main():
             fails.append(name)
 
     # ---------------------------------------------------------------- 1. structure of both CSVs
-    sp_path = os.path.join(HERE, "eu_protected_marine_species.csv")
-    hb_path = os.path.join(HERE, "eu_protected_marine_habitats.csv")
+    sp_path = SPECIES_CSV
+    hb_path = HABITAT_CSV
     sp = pd.read_csv(sp_path, encoding="utf-8")
     hb = pd.read_csv(hb_path, encoding="utf-8")
     check("species CSV loads with pandas.read_csv", True, f"{sp.shape[0]} rows x {sp.shape[1]} columns")
     check("habitat CSV loads with pandas.read_csv", True, f"{hb.shape[0]} rows x {hb.shape[1]} columns")
 
-    req_sp = ["aphiaid", "scientific_name", "name_as_listed", "common_name_en", "kingdom", "phylum", "class", "order", "family",
-              "group", "hd_annex", "bd_annex_i", "ospar", "barcelona_annex", "helcom_category", "other_lists", "has_mpaeu_sdm",
-              "mpaeu_license", "sources", "notes"]
-    req_hb = ["habitat_id", "name", "framework", "code_original", "priority", "eunis_codes", "regions", "mpaeu_habitat_product",
-              "key_species_aphiaids", "key_species_gbif_keys", "key_species_obis_ids", "key_species_col_ids", "sources", "notes"]
+    req_sp = REQUIRED_SPECIES_COLUMNS
+    req_hb = REQUIRED_HABITAT_COLUMNS
     check("species CSV has all required columns in order", list(sp.columns[:len(req_sp)]) == req_sp,
           "extra column(s): " + ", ".join(sp.columns[len(req_sp):]))
     check("habitat CSV has all required columns in order", list(hb.columns) == req_hb)
@@ -71,7 +132,7 @@ def main():
     check("aphiaid has no missing values", sp["aphiaid"].notna().all())
     dup = sp["aphiaid"][sp["aphiaid"].duplicated()].tolist()
     check("aphiaid values are unique", not dup, f"duplicates: {dup}" if dup else f"{sp['aphiaid'].nunique()} unique")
-    for c in ("bd_annex_i", "ospar", "has_mpaeu_sdm"):
+    for c in BOOLEAN_SPECIES_COLUMNS:
         check(f"{c} is boolean", sp[c].dtype == bool, str(sp[c].dtype))
     check("priority (habitats) is boolean", hb["priority"].dtype == bool, str(hb["priority"].dtype))
 
@@ -80,9 +141,9 @@ def main():
             sp["helcom_category"].notna() | sp["other_lists"].notna())
     check("every species row has at least one list flag", bool(flag.all()),
           f"rows without a flag: {sp.loc[~flag, 'scientific_name'].tolist()}" if not flag.all() else "")
-    check("hd_annex values only II/IV/V", set(";".join(sp["hd_annex"].dropna()).split(";")) <= {"II", "IV", "V"})
-    check("barcelona_annex values only II/III", set(";".join(sp["barcelona_annex"].dropna()).split(";")) <= {"II", "III"})
-    check("helcom_category values only CR/EN/VU", set(sp["helcom_category"].dropna()) <= {"CR", "EN", "VU"})
+    check("hd_annex values only II/IV/V", set(";".join(sp["hd_annex"].dropna()).split(";")) <= HD_ANNEX_VALUES)
+    check("barcelona_annex values only II/III", set(";".join(sp["barcelona_annex"].dropna()).split(";")) <= BARCELONA_ANNEX_VALUES)
+    check("helcom_category values only CR/EN/VU", set(sp["helcom_category"].dropna()) <= HELCOM_CATEGORY_VALUES)
     dup_h = hb["habitat_id"][hb["habitat_id"].duplicated()].tolist()
     check("habitat_id values are unique", not dup_h, f"duplicates: {dup_h}" if dup_h else f"{hb['habitat_id'].nunique()} unique")
     prods = set(";".join(hb["mpaeu_habitat_product"].dropna()).split(";")) - {""}
@@ -92,13 +153,13 @@ def main():
 
     # ---------------------------------------------------------------- 2. GBIF / OBIS / COL columns
     # GBIF columns
-    for c in ("gbif_taxon_key", "gbif_scientific_name", "gbif_rank", "gbif_match_type", "gbif_confidence"):
+    for c in GBIF_COLUMNS:
         check(f"species CSV has column {c}", c in sp.columns)
     # Re-read with the nullable Int64 type: it raises if any non-empty key is not an integer.
     gk = pd.read_csv(sp_path, encoding="utf-8", dtype={"gbif_taxon_key": "Int64"})["gbif_taxon_key"]
     check("gbif_taxon_key: non-empty values are integers (read with dtype Int64)", True, f"{int(gk.notna().sum())} keys")
     check("gbif_match_type values in EXACT/FUZZY/HIGHERRANK/NONE",
-          set(sp["gbif_match_type"].dropna()) <= {"EXACT", "FUZZY", "HIGHERRANK", "NONE"}, str(sorted(set(sp["gbif_match_type"].dropna()))))
+          set(sp["gbif_match_type"].dropna()) <= GBIF_MATCH_TYPES,str(sorted(set(sp["gbif_match_type"].dropna()))))
     bad_rule = sp[sp["gbif_taxon_key"].notna() & ~(
         (sp["gbif_match_type"] == "EXACT") | ((sp["gbif_match_type"] == "FUZZY") & (sp["gbif_confidence"] >= B.GBIF_FUZZY_MIN_CONF)))]
     check(f"gbif_taxon_key filled only for EXACT or FUZZY>={B.GBIF_FUZZY_MIN_CONF} matches", bad_rule.empty,
@@ -113,18 +174,18 @@ def main():
     check("key_species_gbif_keys aligned 1:1 with key_species_aphiaids (integers or empty slots)", not align_bad, str(align_bad[:5]))
 
     # OBIS columns
-    obis_cols = ("obis_taxon_id", "obis_scientific_name", "obis_match_type", "obis_records", "obis_xcheck")
-    col_cols = ("col_id", "col_scientific_name", "col_rank", "col_match_type", "col_dataset", "col_source", "col_xcheck")
+    obis_cols = OBIS_COLUMNS
+    col_cols = COL_COLUMNS
     for c in obis_cols + col_cols:
         check(f"species CSV has column {c}", c in sp.columns)
     ok = pd.read_csv(sp_path, encoding="utf-8", dtype={"obis_taxon_id": "Int64", "obis_records": "Int64"})
     check("obis_taxon_id / obis_records: non-empty values are integers (dtype Int64)", True,
           f"{int(ok['obis_taxon_id'].notna().sum())} OBIS ids")
-    check("obis_match_type values in EXACT/SYNONYM/BY_ID/NONE", set(sp["obis_match_type"]) <= {"EXACT", "SYNONYM", "BY_ID", "NONE"},
+    check("obis_match_type values in EXACT/SYNONYM/BY_ID/NONE", set(sp["obis_match_type"]) <= OBIS_MATCH_TYPES,
           str(sorted(set(sp["obis_match_type"]))))
     check("obis_taxon_id empty exactly when obis_match_type is NONE",
           bool(((sp["obis_match_type"] == "NONE") == sp["obis_taxon_id"].isna()).all()))
-    check("obis_xcheck values in agrees/MISMATCH/no OBIS taxon", set(sp["obis_xcheck"]) <= {"agrees", "MISMATCH", "no OBIS taxon"})
+    check("obis_xcheck values in agrees/MISMATCH/no OBIS taxon", set(sp["obis_xcheck"]) <= OBIS_XCHECK_VALUES)
     # OBIS uses WoRMS ids, so recompute "agrees" (OBIS id == AphiaID) and compare it with what the build wrote.
     has_o = ok["obis_taxon_id"].notna()
     bad_x = sp[has_o & ((ok["obis_taxon_id"] == sp["aphiaid"]).fillna(False) != (sp["obis_xcheck"] == "agrees"))]
@@ -133,12 +194,12 @@ def main():
           bool((ok.loc[has_o, "obis_records"].notna() & (ok.loc[has_o, "obis_records"] >= 0)).all()))
     # COL columns
     check("col_match_type values are ChecklistBank match types",
-          set(sp["col_match_type"]) <= {"exact", "variant", "canonical", "ambiguous", "none", "unsupported", "higherrank"},
+          set(sp["col_match_type"]) <= COL_MATCH_TYPES,
           str(sorted(set(sp["col_match_type"]))))
     bad_c = sp[sp["col_id"].notna() & ~sp["col_match_type"].isin(B.COL_ACCEPT)]
     check("col_id filled only for exact/variant/canonical matches", bad_c.empty, ", ".join(bad_c["scientific_name"]))
     # COL releases the build actually used (alias, ChecklistBank key, version, DOI), saved by build_lists.py.
-    rel = json.load(open(os.path.join(HERE, "build_log.json"), encoding="utf-8")).get("col_releases", {})
+    rel = json.load(open(BUILD_LOG_JSON, encoding="utf-8")).get("col_releases", {})
     aliases = {v["alias"] for v in rel.values()}
     check("col_dataset is one of the COL releases recorded in build_log.json (and set iff col_id)",
           bool((sp["col_id"].notna() == sp["col_dataset"].notna()).all()) and set(sp["col_dataset"].dropna()) <= aliases,
@@ -146,8 +207,8 @@ def main():
     check("col_id values look like COL ids (alphanumeric, no spaces)",
           bool(sp["col_id"].dropna().astype(str).str.fullmatch(r"[0-9A-Za-z]+").all()))
     xv = set(sp["col_xcheck"])
-    check("col_xcheck values are known", all(v in ("no COL id", "no source record", "no cross-reference", "MISMATCH")
-                                             or v.startswith(("agrees", "no WoRMS ")) for v in xv), str(sorted(xv)))
+    check("col_xcheck values are known", all(v in COL_XCHECK_VALUES or v.startswith(COL_XCHECK_PREFIXES) for v in xv),
+          str(sorted(xv)))
     # habitat key-species alignment for OBIS/COL, and agreement with the species rows of the same AphiaID
     by_aid = sp.set_index("aphiaid")
     al_bad, agree_bad = [], []
@@ -167,9 +228,9 @@ def main():
                         agree_bad.append(f"{r.habitat_id}:{a_}:{colname}")
     check("key_species_obis_ids / key_species_col_ids aligned 1:1 with key_species_aphiaids", not al_bad, str(al_bad[:5]))
     check("habitat key-species OBIS/COL ids equal those of the same AphiaID in the species CSV", not agree_bad, str(agree_bad[:5]))
-    pp = sp[sp["scientific_name"] == "Phocoena phocoena"]
-    check("spot check: Phocoena phocoena -> OBIS 137117 (= AphiaID) and a COL id",
-          len(pp) == 1 and int(ok.loc[pp.index[0], "obis_taxon_id"]) == 137117 and bool(pp["col_id"].notna().all()),
+    pp = sp[sp["scientific_name"] == SPOT_OBIS_SPECIES]
+    check(f"spot check: {SPOT_OBIS_SPECIES} -> OBIS {SPOT_OBIS_ID} (= AphiaID) and a COL id",
+          len(pp) == 1 and int(ok.loc[pp.index[0], "obis_taxon_id"]) == SPOT_OBIS_ID and bool(pp["col_id"].notna().all()),
           f"COL {pp['col_id'].iloc[0] if len(pp) else '?'}")
 
     # ---------------------------------------------------------------- 3. MPA Europe consistency
@@ -190,69 +251,66 @@ def main():
     # (8 random rows + up to 4 rows with a different taxonid; fixed seed so the sample is the same on every run)
     s3_lines = []
     if not a.no_s3:
-        random.seed(42)
-        sample = random.sample(list(t["mpaeu_taxonid"].astype(int)), min(8, len(t))) + list(diff_key["mpaeu_taxonid"].astype(int))[:4]
+        random.seed(S3_SAMPLE_SEED)
+        sample = random.sample(list(t["mpaeu_taxonid"].astype(int)), min(S3_SAMPLE_SIZE, len(t))) \
+            + list(diff_key["mpaeu_taxonid"].astype(int))[:S3_SAMPLE_DIFF_KEY]
         okc = 0
         for tid in sample:
             try:
-                out = subprocess.run(["aws", "s3", "ls", "--no-sign-request", f"s3://obis-maps/sdm/species/taxonid={tid}/"],
-                                     capture_output=True, text=True, timeout=120).stdout
-                hit = "model=mpaeu/" in out
+                out = subprocess.run(["aws", "s3", "ls", "--no-sign-request", S3_SPECIES_PREFIX.format(taxonid=tid)],
+                                     capture_output=True, text=True, timeout=S3_LIST_TIMEOUT).stdout
+                hit = S3_MODEL_FOLDER in out
             except Exception as e:  # pragma: no cover
                 hit, out = False, repr(e)
             okc += hit
-            s3_lines.append(f"taxonid={tid}: {'found model=mpaeu/' if hit else 'NOT FOUND'}")
+            s3_lines.append(f"taxonid={tid}: {'found ' + S3_MODEL_FOLDER if hit else 'NOT FOUND'}")
         check("S3 spot check: sdm/species/taxonid=<mpaeu_taxonid>/model=mpaeu/ exists", okc == len(sample),
               f"{okc}/{len(sample)} prefixes found")
         try:
-            out = subprocess.run(["aws", "s3", "ls", "--no-sign-request", "--recursive", "s3://obis-maps/sdm/habitat/model=mpaeu/"],
-                                 capture_output=True, text=True, timeout=300).stdout
+            out = subprocess.run(["aws", "s3", "ls", "--no-sign-request", "--recursive", S3_HABITAT_PREFIX],
+                                 capture_output=True, text=True, timeout=S3_HABITAT_LIST_TIMEOUT).stdout
             found = {l.split("habitat=")[1].split("_model=")[0] for l in out.splitlines() if "habitat=" in l}
             check("S3: the 6 habitat product IDs exist under sdm/habitat/model=mpaeu/", found == PRODUCTS, f"found {sorted(found)}")
         except Exception as e:  # pragma: no cover
             check("S3: habitat product listing", False, repr(e))
 
     # ---------------------------------------------------------------- 4. spot checks of well-known listings
-    # species name -> a list column it must have set (one example per source list)
-    expect = {"Pinna nobilis": "hd_annex", "Phocoena phocoena": "hd_annex", "Caretta caretta": "hd_annex",
-              "Acipenser sturio": "ospar", "Corallium rubrum": "hd_annex", "Posidonia oceanica": "barcelona_annex",
-              "Desmophyllum pertusum": "barcelona_annex", "Phymatolithon calcareum": "hd_annex", "Puffinus mauretanicus": "bd_annex_i",
-              "Arctica islandica": "ospar", "Anguilla anguilla": "helcom_category", "Squatina squatina": "other_lists"}
+    expect = EXPECTED_SPECIES_FLAGS
     miss = []
     for n, col in expect.items():
         r = sp[sp["scientific_name"] == n]
         v = r[col].iloc[0] if len(r) else None
         if r.empty or v is None or (isinstance(v, float) and pd.isna(v)) or v is False:
             miss.append(f"{n} ({col})")
-    check("spot check: 12 well-known protected taxa present with the expected list flag", not miss, "missing: " + ", ".join(miss))
-    for hid, prod in [("HD1120", "seagrass"), ("OSPAR_11", "maerl"), ("OSPAR_08", "kelp"), ("OSPAR_15", "polychaete_reefs")]:
+    check(f"spot check: {len(expect)} well-known protected taxa present with the expected list flag", not miss,
+          "missing: " + ", ".join(miss))
+    for hid, prod in EXPECTED_HABITAT_PRODUCTS:
         r = hb[hb["habitat_id"] == hid]
         check(f"spot check: {hid} ({r['name'].iloc[0] if len(r) else '?'}) -> {prod}",
               len(r) == 1 and prod in str(r["mpaeu_habitat_product"].iloc[0]))
 
-    log = json.load(open(os.path.join(HERE, "build_log.json"), encoding="utf-8"))
+    log = json.load(open(BUILD_LOG_JSON, encoding="utf-8"))
 
     # ---------------------------------------------------------------- 5. WoRMS attribute cross-check
     # WoRMS' own 'Habitats Directive Annex' / 'Birds Directive Annex' / OSPAR / HELCOM tags. For each tag (WoRMS attribute
     # type id 26, 27, 25, 131): list every AphiaID WoRMS tags, then name the accepted marine taxa that are tagged but not
     # in our CSV. These are review candidates for VALIDATION.md, not check failures.
     xchk = []
-    for key, col, label in [(26, "hd_annex", "Habitats Directive Annex"), (27, "bd_annex_i", "Birds Directive Annex"),
-                            (25, "ospar", "OSPAR threatened/declining"), (131, "helcom_category", "HELCOM Red List Category")]:
+    for key, col, label in WORMS_ATTRIBUTE_CHECKS:
         ids, offset, err = set(), 1, ""
         try:
             while True:
                 page = B.worms(f"AphiaIDsByAttributeKeyID/{key}", {"offset": offset}) or []
                 ids |= {int(x["AphiaID"]) for x in page}
-                if len(page) < 50:
+                if len(page) < B.WORMS_PAGE_SIZE:
                     break
-                offset += 50
+                offset += B.WORMS_PAGE_SIZE
         except Exception as e:
             err = f" (listing incomplete: {e})"
         ours = set(sp.loc[sp[col].notna() & (sp[col] != False), "aphiaid"].astype(int))  # noqa: E712
         not_in_ours = sorted(ids - set(sp["aphiaid"]))
         names = []
-        for i in not_in_ours[:400]:
+        for i in not_in_ours[:MAX_ATTRIBUTE_REVIEW]:
             r = B.record(i)
             if r and B.is_marine(r) and r.get("status") == "accepted":
                 # Read the tag value (e.g. annex "II") from the taxon's attribute tree, which can be nested.
@@ -376,8 +434,8 @@ def main():
           f"empty for **{sum(1 for x in ol if x['id'] in ('', None))}**. Match types: "
           + ", ".join(f"{k} {v}" for k, v in sorted(omt.items())) + ".",
           f"Cross-check OBIS taxonID vs WoRMS accepted AphiaID: agrees **{oxc.get('agrees', 0)}**, MISMATCH **{oxc.get('MISMATCH', 0)}**, "
-          f"no OBIS taxon {oxc.get('no OBIS taxon', 0)}. Rows with an OBIS id and fewer than 100 OBIS records: "
-          f"{sum(1 for x in ol if x['records'] not in ('', None) and int(x['records']) < 100)}.",
+          f"no OBIS taxon {oxc.get('no OBIS taxon', 0)}. Rows with an OBIS id and fewer than {LOW_OBIS_RECORDS} OBIS records: "
+          f"{sum(1 for x in ol if x['records'] not in ('', None) and int(x['records']) < LOW_OBIS_RECORDS)}.",
           f"Habitat key species: {len(hko)} slots, {sum(1 for k in hko if k)} with an OBIS id, {sum(1 for k in hko if not k)} empty.", "",
           "### Species without an OBIS taxon", ""]
     L += [f"- {x['name']} (AphiaID {x['aphiaid']})" for x in ol if x["id"] in ("", None)] or ["- none"]
@@ -418,7 +476,7 @@ def main():
     if s3_lines:
         L += ["", "## S3 spot check detail", ""] + [f"- {x}" for x in s3_lines]
     L += ["", "## Build warnings", ""] + [f"- {w}" for w in log["warnings"]]
-    with open(os.path.join(HERE, "VALIDATION.md"), "w", encoding="utf-8") as fh:
+    with open(VALIDATION_MD, "w", encoding="utf-8") as fh:
         fh.write("\n".join(L) + "\n")
     # Also print the check table to the console.
     print(f"[validate] {len(res) - len(fails)}/{len(res)} checks pass; VALIDATION.md written")

@@ -6,6 +6,8 @@
 <title>Marine and Natura 2000 study extents — conversation summary</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
 <style>
 :root{--ink:#172b3a;--muted:#607384;--line:#dce5eb;--paper:#f5f8fa;--blue:#176b9b;--teal:#138477;--orange:#c46a27}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
@@ -27,6 +29,8 @@ code,.coords{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;backgrou
 .note{border-left:4px solid var(--orange);background:#fff8f1;padding:13px 16px;border-radius:0 9px 9px 0;margin:16px 0;color:#5d4939}
 .info{border-left:4px solid var(--teal);background:#eef8f6;padding:13px 16px;border-radius:0 9px 9px 0;margin:16px 0}
 .small{font-size:13px;color:var(--muted)}footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+.marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:#c46a2733}.marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background:#c46a27;color:white;font-weight:750}
+.marker-cluster span{font-weight:750}
 @media(max-width:760px){.grid{grid-template-columns:1fr}#map{height:430px}header{padding-top:30px;padding-bottom:30px}main{padding-left:14px;padding-right:14px}table{display:block;overflow-x:auto;white-space:normal}}
 </style>
 </head>
@@ -34,7 +38,7 @@ code,.coords{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;backgrou
 <header>
   <div class="eyebrow" style="color:#bfe4ef">BMD · Marine biodiversity · GIS / SDM</div>
   <h1>Marine study areas &amp; geographical extents</h1>
-  <p>A concise reference to the places and bounding boxes discussed in this conversation, with an interactive map showing the two coordinate extents and their corner points.</p>
+  <p>A concise reference to the places and bounding boxes discussed in this conversation, with an interactive map of Europe-wide Natura 2000 site points and site polygons.</p>
 </header>
 <main>
 <section>
@@ -53,14 +57,21 @@ code,.coords{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;backgrou
 
 <section>
   <div class="eyebrow">02 · Coordinate extents</div>
-  <h2>Interactive map and bounding-box corners</h2>
-  <p class="lead">The map overlays the two rectangular extents discussed. Select a corner marker to see its coordinate. These are bounding boxes, not the outlines of protected sites or habitat polygons.</p>
+  <h2>Natura 2000 site points and polygons</h2>
+  <p class="lead">The map keeps Extent A and B as separate overlays and shows Europe-wide Natura 2000 site points and site polygons as independent data layers.</p>
+  <div class="grid" aria-label="Natura 2000 dataset summary">
+    <article class="card"><span class="tag">2009 Europe-wide dataset</span><h3>24,589</h3><p><b>Natura 2000 sites</b><br><span class="small">Distinct <code>SITECODE</code> values</span><br><a href="https://services6.arcgis.com/IrCHt1arNMmYtNtb/arcgis/rest/services/European_protected_sites_2009/FeatureServer/0/query?where=SITECODE%20IS%20NOT%20NULL&amp;outFields=SITECODE%2CsiteName%2CcountryCode&amp;returnGeometry=false&amp;returnDistinctValues=true&amp;f=html" target="_blank" rel="noopener">Site records reference ↗</a></p></article>
+    <article class="card"><span class="tag">2009 Europe-wide dataset</span><h3>638</h3><p><b>Species codes</b><br><span class="small">Distinct non-null <code>speciesCode</code> values</span><br><a href="https://services6.arcgis.com/IrCHt1arNMmYtNtb/arcgis/rest/services/European_protected_sites_2009/FeatureServer/0/query?where=speciesCode%20IS%20NOT%20NULL&amp;outFields=speciesCode%2CspeciesName%2CSITECODE&amp;returnGeometry=false&amp;returnDistinctValues=true&amp;f=html" target="_blank" rel="noopener">Species records reference ↗</a></p></article>
+    <article class="card"><span class="tag">2009 Europe-wide dataset</span><h3>211</h3><p><b>Habitat codes</b><br><span class="small">Distinct non-null <code>habitatCode</code> values</span><br><a href="https://services6.arcgis.com/IrCHt1arNMmYtNtb/arcgis/rest/services/European_protected_sites_2009/FeatureServer/0/query?where=habitatCode%20IS%20NOT%20NULL&amp;outFields=habitatCode%2CdescriptionEn%2CSITECODE&amp;returnGeometry=false&amp;returnDistinctValues=true&amp;f=html" target="_blank" rel="noopener">Habitat records reference ↗</a></p></article>
+  </div>
   <div class="mapwrap">
-    <div class="maphead"><h3>Study extent comparison</h3><p>WGS84 coordinates (EPSG:4326); longitude is shown first in the extent strings.</p></div>
-    <div id="map" role="application" aria-label="Interactive map showing two bounding boxes and their corner points"></div>
+    <div class="maphead"><h3>Study extents and Natura 2000 layers</h3><p>Toggle Extent A, Extent B, site points, and site polygons independently. The Natura layer is a historical 2009 Europe-wide copy. <span id="site-status" class="small" aria-live="polite">Loading site points...</span></p></div>
+    <div id="map" role="application" aria-label="Interactive map showing Extent A, Extent B, Natura 2000 site points and site polygons"></div>
     <div class="legend">
-      <span class="key"><span class="swatch" style="border-color:#176b9b;background:#176b9b22"></span>Original broad extent: −41° to 47°E, 20°N to 89°N</span>
-      <span class="key"><span class="swatch" style="border-color:#138477;background:#13847722"></span>Approximate Natura 2000 extent discussed: −37° to 38.8°E, 25.6°N to 84.9°N</span>
+      <span class="key"><span class="swatch" style="border-color:#176b9b;background:#176b9b22"></span>Extent A · original broad extent</span>
+      <span class="key"><span class="swatch" style="border-color:#138477;background:#13847722"></span>Extent B · approximate Natura 2000 extent</span>
+      <span class="key"><span class="swatch" style="border-color:#c46a27;background:#c46a27;border-radius:50%;width:12px;height:12px"></span>Natura 2000 site points</span>
+      <span class="key"><span class="swatch" style="border-color:#4c78a8;background:#4c78a822"></span>Natura 2000 site polygons: different colors per site</span>
     </div>
   </div>
   <div class="grid">
@@ -111,33 +122,117 @@ code,.coords{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;backgrou
   <div class="info"><b>NWE means North-West Europe.</b> In the Interreg North-West Europe programme context, the programme area is a defined transnational cooperation area, not a synonym for the North Sea and not automatically the same as a marine modelling extent. Always use the project's own boundary layer.</div>
 </section>
 <footer>
-  <p><b>Map data:</b> © OpenStreetMap contributors. The map uses Leaflet and OpenStreetMap tiles and therefore requires an internet connection to display its basemap. If the map does not appear when opened locally, check the internet connection.</p>
+  <p><b>Map data:</b> © OpenStreetMap contributors; the Europe-wide Natura 2000 site layer is a 2009 historical copy hosted as a public ArcGIS Feature Service. It is not a current replacement for the latest EEA release. The map uses Leaflet and external map services, so an internet connection is required.</p>
   <p><b>Scope:</b> This page summarizes the discussion and preserves its assumptions and caveats. Place descriptions are orientation-level summaries; verify site designations, boundaries and dataset versions against authoritative sources before scientific analysis.</p>
 </footer>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://unpkg.com/esri-leaflet@3.0.14/dist/esri-leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
-const map = L.map('map', {scrollWheelZoom:true}).setView([55,0],3);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+const map = L.map('map', {scrollWheelZoom:true}).setView([53,10],4);
+const initialView=new URLSearchParams(location.search);
+const initialLatitude=Number(initialView.get('lat'));
+const initialLongitude=Number(initialView.get('lon'));
+const initialZoom=Number(initialView.get('zoom'));
+if(Number.isFinite(initialLatitude)&&Number.isFinite(initialLongitude)&&Number.isFinite(initialZoom)) {
+  map.setView([initialLatitude,initialLongitude],initialZoom);
+}
+const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
   maxZoom:18, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 }).addTo(map);
-const extents = [
- {name:'Original broad extent', color:'#176b9b', bounds:[[20,-41],[89,47]],
-  corners:[['SW',20,-41],['SE',20,47],['NE',89,47],['NW',89,-41]]},
- {name:'Approximate Natura 2000 extent (verify)', color:'#138477', bounds:[[25.6,-37],[84.9,38.8]],
-  corners:[['SW',25.6,-37],['SE',25.6,38.8],['NE',84.9,38.8],['NW',84.9,-37]]}
-];
-extents.forEach((e,idx)=>{
-  L.rectangle(e.bounds,{color:e.color,weight:2.5,fillColor:e.color,fillOpacity:.09,dashArray:idx===0?null:'7 5'})
-   .addTo(map).bindPopup(`<b>${e.name}</b><br>${e.bounds[0][1]}° to ${e.bounds[1][1]}° longitude<br>${e.bounds[0][0]}° to ${e.bounds[1][0]}° latitude`);
-  e.corners.forEach(([label,lat,lon])=>{
-    L.circleMarker([lat,lon],{radius:6,color:'#fff',weight:1.5,fillColor:e.color,fillOpacity:1})
-      .addTo(map).bindPopup(`<b>${e.name}</b><br>${label} corner<br>Longitude: ${lon}°<br>Latitude: ${lat}°`);
-  });
+const siteQueryUrl = 'https://services6.arcgis.com/IrCHt1arNMmYtNtb/arcgis/rest/services/European_protected_sites_2009/FeatureServer/0/query';
+const siteStatus = document.getElementById('site-status');
+const detailZoom=8;
+let activeSiteRequest;
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
+}
+function habitatColor(code) {
+  let hash=0;
+  for(const character of String(code||'Natura 2000')) hash=(hash*31+character.charCodeAt(0))>>>0;
+  return `hsl(${hash%360} 58% 48%)`;
+}
+function makePointFeature(properties) {
+  const longitude=Number(properties.longitude);
+  const latitude=Number(properties.latitude);
+  if(!Number.isFinite(longitude)||!Number.isFinite(latitude)) return null;
+  return {type:'Feature',properties,geometry:{type:'Point',coordinates:[longitude,latitude]}};
+}
+const pointSource=L.geoJSON(null,{
+  pointToLayer:(feature,latlng)=>L.circleMarker(latlng,{radius:4,color:'#fff',weight:1,fillColor:'#c46a27',fillOpacity:.95}),
+  onEachFeature:(feature,layer)=>{
+    const p=feature.properties||{};
+    const name=p.siteName||p.SITECODE||'Natura 2000 site';
+    layer.bindPopup(`<b>${escapeHtml(name)}</b><br>${escapeHtml(p.SITECODE||'')} · ${escapeHtml(p.countryCode||'')}`);
+  }
 });
-const allBounds=L.latLngBounds([[20,-41],[89,47]]);
-map.fitBounds(allBounds,{padding:[18,18]});
+const sitePoints=L.markerClusterGroup({disableClusteringAtZoom:detailZoom,chunkedLoading:true,chunkInterval:100,maxClusterRadius:45,showCoverageOnHover:false,spiderfyOnMaxZoom:true}).addTo(map);
+const sitePolygons=L.geoJSON(null,{
+  style:feature=>({color:habitatColor(feature.properties.SITECODE),weight:1,fillColor:habitatColor(feature.properties.SITECODE),fillOpacity:.36}),
+  onEachFeature:(feature,layer)=>{
+    const p=feature.properties||{};
+    layer.bindPopup(`<b>${escapeHtml(p.siteName||'Natura 2000 site')}</b><br>${escapeHtml(p.SITECODE||'')} · ${escapeHtml(p.countryCode||'')}<br>${escapeHtml(p.siteType||'')}`);
+  }
+});
+function createExtentLayer(name,color,bounds,corners,dashArray) {
+  const extentLayer=L.featureGroup();
+  L.rectangle(bounds,{color,weight:2.5,fillColor:color,fillOpacity:.09,dashArray}).addTo(extentLayer).bindPopup(`<b>${name}</b><br>${bounds[0][1]}° to ${bounds[1][1]}° longitude<br>${bounds[0][0]}° to ${bounds[1][0]}° latitude`);
+  corners.forEach(([label,latitude,longitude])=>L.circleMarker([latitude,longitude],{radius:6,color:'#fff',weight:1.5,fillColor:color,fillOpacity:1}).addTo(extentLayer).bindPopup(`<b>${name}</b><br>${label} corner<br>Longitude: ${longitude}°<br>Latitude: ${latitude}°`));
+  return extentLayer;
+}
+const extentA=createExtentLayer('Extent A · original broad extent','#176b9b',[[20,-41],[89,47]],[['SW',20,-41],['SE',20,47],['NE',89,47],['NW',89,-41]],null).addTo(map);
+const extentB=createExtentLayer('Extent B · approximate Natura 2000 extent (verify)','#138477',[[25.6,-37],[84.9,38.8]],[['SW',25.6,-37],['SE',25.6,38.8],['NE',84.9,38.8],['NW',84.9,-37]],'7 5').addTo(map);
+L.control.layers({'OpenStreetMap':osm},{'Natura 2000 site points · 2009 Europe-wide':sitePoints,'Natura 2000 site polygons · 2009 Europe-wide':sitePolygons,'Extent A · original broad extent':extentA,'Extent B · approximate Natura 2000 extent':extentB}).addTo(map);
+let siteRequestVersion=0;
+async function queryFeatures(params,controller) {
+  const features=[];
+  let resultOffset=0;
+  while(true) {
+    const response=await fetch(`${siteQueryUrl}?${new URLSearchParams({...params,resultOffset:String(resultOffset)})}`,{signal:controller.signal});
+    if(!response.ok) throw new Error(`Natura query returned HTTP ${response.status}`);
+    const data=await response.json();
+    if(data.error) throw new Error(data.error.message||'Natura query failed');
+    const batch=data.features||[];
+    features.push(...batch);
+    if(batch.length<1000||resultOffset>=30000) break;
+    resultOffset+=batch.length;
+  }
+  return [...new Map(features.map(feature=>[feature.properties.SITECODE||feature.properties.siteCode_1,feature])).values()];
+}
+async function updateSitePoints() {
+  if(activeSiteRequest) activeSiteRequest.abort();
+  activeSiteRequest=new AbortController();
+  const requestVersion=++siteRequestVersion;
+  const requestTimeout=setTimeout(()=>activeSiteRequest.abort(),60000);
+  const bounds=map.getBounds();
+  const detailed=map.getZoom()>=detailZoom;
+  const common={where:'1=1',geometry:[bounds.getWest(),bounds.getSouth(),bounds.getEast(),bounds.getNorth()].join(','),geometryType:'esriGeometryEnvelope',inSR:'4326',spatialRel:'esriSpatialRelIntersects',outFields:'SITECODE,siteName,countryCode,siteType,longitude,latitude',resultRecordCount:'1000',f:'geojson'};
+  try {
+    const pointRows=await queryFeatures({...common,returnGeometry:'false'},activeSiteRequest);
+    if(requestVersion!==siteRequestVersion) return;
+    const points=pointRows.map(feature=>makePointFeature(feature.properties)).filter(Boolean);
+    pointSource.clearLayers();
+    pointSource.addData({type:'FeatureCollection',features:points});
+    sitePoints.clearLayers();
+    sitePoints.addLayers(pointSource.getLayers());
+    sitePolygons.clearLayers();
+    if(detailed) {
+      const polygonRows=await queryFeatures({...common,returnGeometry:'true',outSR:'4326',geometryPrecision:'2',maxAllowableOffset:'0.01'},activeSiteRequest);
+      if(requestVersion!==siteRequestVersion) return;
+      sitePolygons.addData({type:'FeatureCollection',features:polygonRows});
+      if(!map.hasLayer(sitePolygons)) sitePolygons.addTo(map);
+    } else if(map.hasLayer(sitePolygons)) map.removeLayer(sitePolygons);
+    siteStatus.textContent=detailed?`${points.length.toLocaleString()} individual sites in view (2009 all-Europe dataset)`:`${points.length.toLocaleString()} all-Europe site markers clustered (2009 dataset); zoom to ${detailZoom}+ for polygons`;
+  } catch(error) {
+    if(requestVersion===siteRequestVersion) siteStatus.textContent='Natura 2000 all-Europe data unavailable; check the map data connection.';
+  } finally {
+    clearTimeout(requestTimeout);
+  }
+}
+map.on('moveend',updateSitePoints);
+map.whenReady(updateSitePoints);
 </script>
 </body>
 </html>

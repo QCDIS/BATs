@@ -54,6 +54,51 @@ WORMS = "https://www.marinespecies.org/rest/"           # WoRMS REST API base UR
 DEFAULT_MPAEU_CSV = os.path.join(HERE, "..", "BIO-MPA-mpaeu_maps-main", "species-details.csv")
 BUILD_DATE = "2026-11-30"                               # written to build_log.json; update when the sources are refreshed
 
+# ---- Output files (written next to this script) --------------------------------------------------------------------
+SPECIES_CSV = os.path.join(HERE, "eu_protected_marine_species.csv")
+HABITAT_CSV = os.path.join(HERE, "eu_protected_marine_habitats.csv")
+BUILD_LOG_JSON = os.path.join(HERE, "build_log.json")
+
+# ---- Input files under raw/ (official texts and transcriptions; see README.md "Sources") -------------------------
+HD_SPECIES_TSV = os.path.join(RAW, "hd_92-43-EEC_annexes_II_IV_V_transcribed.tsv")           # HD Annex II/IV/V
+HD_HABITATS_TSV = os.path.join(RAW, "hd_92-43-EEC_annex_I_marine_coastal_transcribed.tsv")   # HD Annex I (marine/coastal)
+BD_TSV = os.path.join(RAW, "bd_2009-147-EC_annex_I_transcribed.tsv")                         # Birds Directive Annex I
+OSPAR_TSV = os.path.join(RAW, "ospar_2008-06_list_transcribed.tsv")                          # OSPAR species + habitats
+BARC_SPECIES_TXT = os.path.join(RAW, "barcelona_decision_IG26-4_COP23_2023.txt")             # Barcelona Annex II/III
+BARC_AMENDMENT_TXT = os.path.join(RAW, "barcelona_decision_IG27-7.txt")                      # 2025 amendments
+BARC_HABITATS_TXT = os.path.join(RAW, "barcelona_decision_IG24-7_COP21_2019.txt")            # Barcelona habitat list
+EU1241_TSV = os.path.join(RAW, "eu_2019-1241_annex_I_prohibited_species_transcribed.tsv")    # Reg. 2019/1241 Annex I
+HELCOM_DIR = os.path.join(RAW, "helcom_rl2024")                                              # HELCOM Red List XLSX files
+EUNIS_CROSSWALK_CSV = os.path.join(RAW, "eunis", "crosswalk_Annex_I_to_EUNIS_M_2022.csv")    # from export_eunis_crosswalk.R
+EUNIS_CODES_CSV = os.path.join(RAW, "eunis", "eunis_marine_2022_codes.csv")                  # from export_eunis_crosswalk.R
+
+# ---- HTTP settings shared by the WoRMS, GBIF, OBIS and ChecklistBank clients --------------------------------------
+DEFAULT_DELAY = 0.3          # seconds before each uncached request (override: --delay / PROTECTED_LISTS_DELAY)
+MAX_ATTEMPTS = 6             # tries per request before the build stops with exit code 1
+HTTP_TIMEOUT = 120           # seconds to wait for one response
+HTTP_HEADERS = {"User-Agent": "eu-protected-marine-lists/1.0 (research build script)", "Accept": "application/json"}
+WORMS_NOT_FOUND_CODES = (204, 400, 404)   # WoRMS HTTP answers meaning "no such record" (cached as None, not an error)
+NOT_FOUND_CODES = (400, 404, 410)         # the same for GBIF, OBIS and ChecklistBank
+WORMS_PAGE_SIZE = 50         # WoRMS returns paged lists 50 records at a time
+WORMS_MATCH_BATCH = 50       # names per AphiaRecordsByMatchNames request (WoRMS maximum)
+
+# ---- Name matching -------------------------------------------------------------------------------------------------
+# A fuzzy WoRMS match ('near_2', 'near_3') is accepted only if genus and epithet are at least this similar (0-1)
+# to the listed name.
+FUZZY_GENUS_MIN_SIMILARITY = 0.85
+FUZZY_EPITHET_MIN_SIMILARITY = 0.8
+# Ranks below species. Listed taxa at these ranks are mapped to their species (species_of)...
+INFRA_RANKS_TO_SPECIES = ("subspecies", "variety", "forma", "natio", "form", "subvariety")
+# ...and these are the ones skipped when expanding a genus/family, or checked for a non-marine subspecies.
+INFRA_RANKS = ("subspecies", "variety", "forma")
+# Prefix of the WoRMS LSID; GBIF's copy of the WoRMS checklist stores AphiaIDs as "<prefix><AphiaID>".
+WORMS_LSID_PREFIX = "urn:lsid:marinespecies.org:taxname:"
+
+# ---- HELCOM Red List -----------------------------------------------------------------------------------------------
+HELCOM_THREATENED = ("CR", "EN", "VU")   # categories kept (critically endangered, endangered, vulnerable)
+# All Red List categories that can start a species row (used to count every assessed row)
+HELCOM_ALL_CATEGORIES = ("RE", "CR", "EN", "VU", "NT", "LC", "DD", "NA", "NE")
+
 # Short source labels (with version / date) written to the `sources` columns.
 SRC = {
     "HD": "HD 92/43/EEC Annex {annex} (EUR-Lex consolidated 01992L0043-20250714)",
@@ -96,7 +141,7 @@ LOG: dict = {"warnings": [], "unresolved": [], "non_marine_excluded": [], "fuzzy
 # --------------------------------------------------------------------------------------------- WoRMS client
 # Seconds to wait before each uncached API request (all four APIs). Retries wait longer: delay * (1, 3, 5, ...).
 # Set with --delay / PROTECTED_LISTS_DELAY.
-_DELAY = 0.3
+_DELAY = DEFAULT_DELAY
 
 
 def worms(path: str, params: dict | list | None = None):
@@ -113,18 +158,17 @@ def worms(path: str, params: dict | list | None = None):
         with open(fn, encoding="utf-8") as f:
             return json.load(f)["data"]
     data, last_err = None, None
-    for attempt in range(6):
+    for attempt in range(MAX_ATTEMPTS):
         time.sleep(_DELAY * (1 + 2 * attempt))
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "eu-protected-marine-lists/1.0 (research build script)",
-                                                       "Accept": "application/json"})
-            with urllib.request.urlopen(req, timeout=120) as r:
+            req = urllib.request.Request(url, headers=HTTP_HEADERS)
+            with urllib.request.urlopen(req, timeout=HTTP_TIMEOUT) as r:
                 body = r.read()
             data = json.loads(body) if body.strip() else None
             last_err = None
             break
         except urllib.error.HTTPError as e:
-            if e.code in (204, 400, 404):
+            if e.code in WORMS_NOT_FOUND_CODES:
                 data, last_err = None, None
                 break
             last_err = f"HTTP {e.code}"
@@ -150,8 +194,8 @@ def match_names(names: list[str]) -> dict[str, list]:
     marine_only=false so that non-marine taxa are found too and can be reported as excluded, not as unresolved."""
     out = {}
     uniq = sorted(set(n for n in names if n))
-    for i in range(0, len(uniq), 50):
-        chunk = uniq[i:i + 50]
+    for i in range(0, len(uniq), WORMS_MATCH_BATCH):
+        chunk = uniq[i:i + WORMS_MATCH_BATCH]
         res = worms("AphiaRecordsByMatchNames", [("scientificnames[]", n) for n in chunk] + [("marine_only", "false")])
         res = res or [[] for _ in chunk]
         for n, r in zip(chunk, res):
@@ -167,7 +211,7 @@ def is_marine(rec: dict) -> bool:
 def species_of(rec: dict) -> tuple[dict, str | None]:
     """Map an accepted infraspecific record to its parent species. Returns (species_record, note)."""
     rank = (rec.get("rank") or "").lower()
-    if rank in ("subspecies", "variety", "forma", "natio", "form", "subvariety"):
+    if rank in INFRA_RANKS_TO_SPECIES:
         parent = rec.get("parentNameUsageID")
         prec = record(parent) if parent else None
         if prec and (prec.get("rank") or "").lower() == "species":
@@ -196,11 +240,11 @@ def species_descendants(aphia_id: int) -> list[dict]:
                     continue
                 if (c.get("rank") or "").lower() == "species":
                     out.append(c)
-                elif (c.get("rank") or "").lower() not in ("subspecies", "variety", "forma"):
+                elif (c.get("rank") or "").lower() not in INFRA_RANKS:
                     stack.append(c["AphiaID"])
-            if len(ch) < 50:
+            if len(ch) < WORMS_PAGE_SIZE:   # a short page is the last one
                 break
-            offset += 50
+            offset += WORMS_PAGE_SIZE
     return out
 
 
@@ -235,9 +279,9 @@ def synonym_ids(aphia_id: int) -> set[int]:
     while True:   # WoRMS returns at most 50 records per page; offset is 1-based
         s = worms(f"AphiaSynonymsByAphiaID/{aphia_id}", {"offset": offset}) or []
         ids.update(int(x["AphiaID"]) for x in s if x.get("AphiaID"))
-        if len(s) < 50:
+        if len(s) < WORMS_PAGE_SIZE:
             break
-        offset += 50
+        offset += WORMS_PAGE_SIZE
     return ids
 
 
@@ -256,17 +300,16 @@ def gbif(path: str, params: dict | None = None):
         with open(fn, encoding="utf-8") as f:
             return json.load(f)["data"]
     data, last_err = None, None
-    for attempt in range(6):
+    for attempt in range(MAX_ATTEMPTS):
         time.sleep(_DELAY * (1 + 2 * attempt))
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "eu-protected-marine-lists/1.0 (research build script)",
-                                                       "Accept": "application/json"})
-            with urllib.request.urlopen(req, timeout=120) as r:
+            req = urllib.request.Request(url, headers=HTTP_HEADERS)
+            with urllib.request.urlopen(req, timeout=HTTP_TIMEOUT) as r:
                 body = r.read()
             data, last_err = (json.loads(body) if body.strip() else None), None
             break
         except urllib.error.HTTPError as e:
-            if e.code in (400, 404, 410):
+            if e.code in NOT_FOUND_CODES:
                 data, last_err = None, None
                 break
             last_err = f"HTTP {e.code}"
@@ -360,7 +403,7 @@ def gbif_for(aid: int) -> dict:
             notes.append(f"GBIF match needed {hints} hint (phylum differs between WoRMS and GBIF)")
     # cross-check: backbone key that GBIF's own copy of the WoRMS checklist links this AphiaID to
     xk = None
-    lst = gbif("v1/species", {"datasetKey": GBIF_WORMS_DATASET, "sourceId": f"urn:lsid:marinespecies.org:taxname:{aid}"}) or {}
+    lst = gbif("v1/species", {"datasetKey": GBIF_WORMS_DATASET, "sourceId": f"{WORMS_LSID_PREFIX}{aid}"}) or {}
     for r in lst.get("results") or []:
         if r.get("nubKey"):
             nk = r["nubKey"]
@@ -390,19 +433,18 @@ COL_ACCEPT = ("exact", "variant", "canonical")   # ChecklistBank match types tha
 COL_SOURCE_WORMS_XREF = {"ITIS": "tsn", "AlgaeBase": "algaebase", "FishBase": "fishbase"}
 
 
-def _cached_get(url: str, cache_dir: str, label: str, none_codes=(400, 404, 410)):
+def _cached_get(url: str, cache_dir: str, label: str, none_codes=NOT_FOUND_CODES):
     """GET a JSON endpoint with an on-disk cache (key = sha1(url)), shared polite delay and retries."""
     fn = os.path.join(cache_dir, hashlib.sha1(url.encode("utf-8")).hexdigest() + ".json")
     if os.path.exists(fn):
         with open(fn, encoding="utf-8") as f:
             return json.load(f)["data"]
     data, last_err = None, None
-    for attempt in range(6):
+    for attempt in range(MAX_ATTEMPTS):
         time.sleep(_DELAY * (1 + 2 * attempt))
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "eu-protected-marine-lists/1.0 (research build script)",
-                                                       "Accept": "application/json"})
-            with urllib.request.urlopen(req, timeout=120) as r:
+            req = urllib.request.Request(url, headers=HTTP_HEADERS)
+            with urllib.request.urlopen(req, timeout=HTTP_TIMEOUT) as r:
                 body = r.read()
             data, last_err = (json.loads(body) if body.strip() else None), None
             break
@@ -742,7 +784,7 @@ def L(source, field, value, entry, common="", note="", extra=None):
 def load_hd():
     """Habitats Directive Annexes II, IV and V (all species; non-marine ones are dropped later via WoRMS flags)."""
     out = []
-    for r in read_tsv(os.path.join(RAW, "hd_92-43-EEC_annexes_II_IV_V_transcribed.tsv")):
+    for r in read_tsv(HD_SPECIES_TSV):
         e = r["entry"]
         note = ""
         m = re.search(r"\((?:except|only|natural|anadromous|including)[^)]*\)", e)
@@ -759,13 +801,13 @@ def load_hd():
 def load_bd():
     """Birds Directive Annex I (all birds; only seabirds and other marine/brackish birds survive the WoRMS filter)."""
     return [L("BD", "bd_annex_i", True, r["entry"], extra={"src": SRC["BD"]})
-            for r in read_tsv(os.path.join(RAW, "bd_2009-147-EC_annex_I_transcribed.tsv"))]
+            for r in read_tsv(BD_TSV)]
 
 
 def load_ospar():
     """OSPAR List of Threatened and/or Declining Species and Habitats. Returns (species listings, habitat rows)."""
     out, habs = [], []
-    for r in read_tsv(os.path.join(RAW, "ospar_2008-06_list_transcribed.tsv")):
+    for r in read_tsv(OSPAR_TSV):
         if r["part"] == "species":
             note = f"OSPAR regions occurs: {r['regions_occurs']}; threatened/declining: {r['regions_threat_decline']}"
             if "population" in r["entry"] or "sub-species" in r["entry"]:
@@ -778,14 +820,36 @@ def load_ospar():
     return out, habs
 
 
+# ---- Barcelona Convention SPA/BD Protocol: settings used by load_barcelona() -------------------------------------
+# Group headings printed between the species in the annex text (they are not species names).
+BARC_SPECIES_GROUPS = {"Magnoliophyta", "Chlorophyta", "Heterokontophyta", "Rhodophyta", "Porifera", "Cnidaria", "Bryozoa",
+                       "Mollusca", "Crustacea", "Echinodermata", "Pisces", "Reptiles", "Aves", "Mammalia"}
+# Species added to Annex II by Decision IG.27/7 (COP24, Dec 2025), as (group, name as printed).
+BARC_IG277_ADD_TO_ANNEX_II = [
+    ("Pisces", "Centrophorus uyato (Rafinesque, 1810)"), ("Pisces", "Dalatias licha (Bonnaterre, 1788)"),
+    ("Pisces", "Echinorhinus brucus (Bonnaterre, 1788)"), ("Porifera", "Neophrissospongia spp."),
+    ("Porifera", "Foraminospongia balearica Díaz, Ramírez-Amaro & Ordines, 2021"),
+    ("Porifera", "Haliclona poecillastroides (Vacelet, 1969)"), ("Porifera", "Leiodermatium spp."),
+    ("Porifera", "Pheronema carpenteri (Thomson, 1869)"), ("Porifera", "Poecillastra compressa (Bowerbank, 1866)"),
+    ("Pisces", "Alopias vulpinus (Bonnaterre, 1788)"), ("Pisces", "Carcharhinus plumbeus (Nardo, 1827)"),
+    ("Pisces", "Centrophorus spp."), ("Pisces", "Prionace glauca (Linnaeus, 1758)")]
+# Species IG.27/7 moved from Annex III to Annex II: their old Annex III listing is dropped.
+BARC_IG277_REMOVE_FROM_ANNEX_III = {"Alopias vulpinus", "Carcharhinus plumbeus", "Prionace glauca", "Centrophorus granulosus"}
+# Reservations by Contracting Parties (name prefix -> note). The listing still counts; the reservation is noted on the row.
+BARC_RESERVATIONS = {
+    "Myliobatis aquila": "EU reservation on this Annex II listing (IG.26/4 footnote 1)",
+    "Carcharhinus plumbeus": "Tunisia reservation (IG.27/7)", "Prionace glauca": "Tunisia reservation (IG.27/7)",
+    "Centrophorus spp.": "Tunisia reservation (IG.27/7)", "Centrophorus uyato": "Tunisia reservation (IG.27/7)",
+}
+
+
 def load_barcelona():
     """Annex II/III from Decision IG.26/4 (COP23, 2023: full amended annexes) + amendments of Decision IG.27/7 (COP24, 2025)."""
-    txt = open(os.path.join(RAW, "barcelona_decision_IG26-4_COP23_2023.txt"), encoding="utf-8").read()
+    txt = open(BARC_SPECIES_TXT, encoding="utf-8").read()
     lines = [re.sub(r"\s+", " ", l).strip() for l in txt.splitlines()]
     # The text (extracted from the PDF) is a sequence of "Annex II:" / "Annex III:" headings, group headings
-    # (below) and one species per line; page headers/footers are skipped.
-    groups = {"Magnoliophyta", "Chlorophyta", "Heterokontophyta", "Rhodophyta", "Porifera", "Cnidaria", "Bryozoa",
-              "Mollusca", "Crustacea", "Echinodermata", "Pisces", "Reptiles", "Aves", "Mammalia"}
+    # (BARC_SPECIES_GROUPS) and one species per line; page headers/footers are skipped.
+    groups = BARC_SPECIES_GROUPS
     annex, group, entries = None, None, []
     start = next(i for i, l in enumerate(lines) if l == "Annex II:")
     for l in lines[start:]:
@@ -799,22 +863,15 @@ def load_barcelona():
             group = l; continue
         entries.append((annex, group, l))
     # IG.27/7 (COP24, December 2025) amendments, verified against the cached decision text below.
-    ig277 = open(os.path.join(RAW, "barcelona_decision_IG27-7.txt"), encoding="utf-8").read()
-    add_ii = [("Pisces", "Centrophorus uyato (Rafinesque, 1810)"), ("Pisces", "Dalatias licha (Bonnaterre, 1788)"),
-              ("Pisces", "Echinorhinus brucus (Bonnaterre, 1788)"), ("Porifera", "Neophrissospongia spp."),
-              ("Porifera", "Foraminospongia balearica Díaz, Ramírez-Amaro & Ordines, 2021"),
-              ("Porifera", "Haliclona poecillastroides (Vacelet, 1969)"), ("Porifera", "Leiodermatium spp."),
-              ("Porifera", "Pheronema carpenteri (Thomson, 1869)"), ("Porifera", "Poecillastra compressa (Bowerbank, 1866)"),
-              ("Pisces", "Alopias vulpinus (Bonnaterre, 1788)"), ("Pisces", "Carcharhinus plumbeus (Nardo, 1827)"),
-              ("Pisces", "Centrophorus spp."), ("Pisces", "Prionace glauca (Linnaeus, 1758)")]
+    ig277 = open(BARC_AMENDMENT_TXT, encoding="utf-8").read()
+    add_ii = BARC_IG277_ADD_TO_ANNEX_II
     # Safety check: every hard-coded addition must really appear in the cached decision text.
     flat = re.sub(r"\s+", " ", ig277)
     for _, n in add_ii:
         key = n.split(" (")[0].split(" spp")[0].split(" Díaz")[0]
         if key not in flat:
             raise SystemExit(f"IG.27/7 amendment check failed: '{key}' not found in decision text")
-    # Species IG.27/7 moved from Annex III to Annex II: drop their old Annex III listing.
-    remove_iii = {"Alopias vulpinus", "Carcharhinus plumbeus", "Prionace glauca", "Centrophorus granulosus"}
+    remove_iii = BARC_IG277_REMOVE_FROM_ANNEX_III
     out = []
     for annex, group, e in entries:
         base = parse_entry(e)["query"]
@@ -825,43 +882,44 @@ def load_barcelona():
     for group, e in add_ii:
         out.append(L("BARC", "barcelona_annex", "II", e, note="added to Barcelona Annex II by Decision IG.27/7 (COP24, Dec 2025)",
                      extra={"src": SRC["BARC"].format(annex="II")}))
-    # Reservations by Contracting Parties: the listing still counts, but the reservation is noted on the row.
-    reservations = {
-        "Myliobatis aquila": "EU reservation on this Annex II listing (IG.26/4 footnote 1)",
-        "Carcharhinus plumbeus": "Tunisia reservation (IG.27/7)", "Prionace glauca": "Tunisia reservation (IG.27/7)",
-        "Centrophorus spp.": "Tunisia reservation (IG.27/7)", "Centrophorus uyato": "Tunisia reservation (IG.27/7)",
-    }
     for d in out:
-        for k, v in reservations.items():
+        for k, v in BARC_RESERVATIONS.items():
             if d["entry"].lower().startswith(k.lower()):
                 d["note"] = (d["note"] + "; " if d["note"] else "") + v
     return out
 
 
+# HELCOM Red List II species files in HELCOM_DIR: annex number -> XLSX file (one per organism group).
+HELCOM_SPECIES_FILES = {"1": "Annex-1_Macrophyte-threat-categories-2024.xlsx",
+                        "2": "Annex-2_Fish-and-lamprey-threat-categories-2024.xlsx",
+                        "3": "Annex-3_Benthic-invertebrate-threat-categories-2024.xlsx",
+                        "4": "Annex-4_Seabird-threat-categories-2024.xlsx",
+                        "5": "Annex-5_Marine-mammal-threat-categories-2024.xlsx"}
+HELCOM_BIRD_SECTIONS = ("Breeding birds", "Wintering birds")   # section heading rows in the seabird file
+
+
 def load_helcom():
-    """HELCOM Red List II (2024) species, one XLSX per organism group. Only the threatened categories CR, EN and VU are
-    kept; all assessed rows are counted for VALIDATION.md. Column layout: 0 = category, 1 = criteria, 2 = scientific
-    name, 3 = common name; bird files also have 'Breeding birds' / 'Wintering birds' section rows."""
+    """HELCOM Red List II (2024) species, one XLSX per organism group. Only the threatened categories
+    (HELCOM_THREATENED: CR, EN, VU) are kept; all assessed rows are counted for VALIDATION.md. Column layout:
+    0 = category, 1 = criteria, 2 = scientific name, 3 = common name; the bird file also has section rows."""
     import openpyxl
-    files = {"1": "Annex-1_Macrophyte-threat-categories-2024.xlsx", "2": "Annex-2_Fish-and-lamprey-threat-categories-2024.xlsx",
-             "3": "Annex-3_Benthic-invertebrate-threat-categories-2024.xlsx", "4": "Annex-4_Seabird-threat-categories-2024.xlsx",
-             "5": "Annex-5_Marine-mammal-threat-categories-2024.xlsx"}
+    category_re = re.compile(r"^(" + "|".join(HELCOM_ALL_CATEGORIES) + r")\b")
     out, allrows = [], 0
-    for ann, fn in files.items():
-        ws = openpyxl.load_workbook(os.path.join(RAW, "helcom_rl2024", fn), read_only=True, data_only=True).worksheets[0]
+    for ann, fn in HELCOM_SPECIES_FILES.items():
+        ws = openpyxl.load_workbook(os.path.join(HELCOM_DIR, fn), read_only=True, data_only=True).worksheets[0]
         section = ""
         for row in ws.iter_rows(values_only=True):
             if not row or row[0] is None:
                 continue
             c0 = str(row[0]).replace("\xa0", " ").strip()
-            if c0 in ("Breeding birds", "Wintering birds"):
+            if c0 in HELCOM_BIRD_SECTIONS:
                 section = c0.lower(); continue
-            m = re.match(r"^(RE|CR|EN|VU|NT|LC|DD|NA|NE)\b", c0)
+            m = category_re.match(c0)
             if not m or len(row) < 3 or not row[2]:
                 continue
             allrows += 1
             cat = m.group(1)
-            if cat not in ("CR", "EN", "VU"):
+            if cat not in HELCOM_THREATENED:
                 continue
             name = str(row[2]).replace("\xa0", " ").strip()
             common = str(row[3]).replace("\xa0", " ").strip() if len(row) > 3 and row[3] else ""
@@ -882,7 +940,7 @@ def load_helcom():
 def load_eu1241():
     """Regulation (EU) 2019/1241 Annex I: species that may not be fished, kept or landed. Goes to `other_lists`."""
     out = []
-    for r in read_tsv(os.path.join(RAW, "eu_2019-1241_annex_I_prohibited_species_transcribed.tsv")):
+    for r in read_tsv(EU1241_TSV):
         out.append(L("EU1241", "other_lists", "EU 2019/1241 Annex I (prohibited)", r["entry"], common=r["common_name_en"],
                      note=f"Reg. 2019/1241 Annex I item ({r['item']}): {r['scope']}", extra={"src": SRC["EU1241"]}))
     return out
@@ -896,8 +954,8 @@ def _similar(a: str, b: str) -> float:
 
 
 def choose(cands: list, query: str | None = None) -> tuple[dict | None, str]:
-    """Best WoRMS candidate. Fuzzy 'near_2'/'near_3' matches are accepted only when the genus is >= 0.85 and the
-    epithet >= 0.8 similar to the query (rejects e.g. 'Sylvia sarda' -> 'Syllis sardai', 'Tetrax tetrax' -> 'Tetrao tetrix')."""
+    """Best WoRMS candidate. Fuzzy 'near_2'/'near_3' matches are accepted only when the genus is >=
+    FUZZY_GENUS_MIN_SIMILARITY and the epithet >= FUZZY_EPITHET_MIN_SIMILARITY similar to the query (rejects e.g. 'Sylvia sarda' -> 'Syllis sardai', 'Tetrax tetrax' -> 'Tetrao tetrix')."""
     if not cands:
         return None, ""
     # Ranking, most important first: exact match, exact-ish match, marine/brackish, accepted name.
@@ -908,7 +966,8 @@ def choose(cands: list, query: str | None = None) -> tuple[dict | None, str]:
         mt = best.get("match_type") or ""
         if query and mt.startswith("near_") and mt != "near_1":
             q, m = query.split(), (best.get("scientificname") or "").split()
-            if len(q) < 2 or len(m) < 2 or _similar(q[0], m[0]) < 0.85 or _similar(q[1], m[1]) < 0.8:
+            if len(q) < 2 or len(m) < 2 or _similar(q[0], m[0]) < FUZZY_GENUS_MIN_SIMILARITY \
+                    or _similar(q[1], m[1]) < FUZZY_EPITHET_MIN_SIMILARITY:
                 LOG["rejected_fuzzy"].append({"query": query, "candidate": best.get("scientificname"), "match_type": mt})
                 continue
         return best, mt
@@ -992,7 +1051,7 @@ def resolve_listings(listings: list[dict], mpa: dict) -> list[dict]:
         acc = acc or rec
         # A listed subspecies that WoRMS says is not marine (e.g. a freshwater population) is dropped, so that its
         # species is not credited with the listing.
-        infra = (acc.get("rank") or "").lower() in ("subspecies", "variety", "forma")
+        infra = (acc.get("rank") or "").lower() in INFRA_RANKS
         if infra and any(acc.get(k) is not None for k in ("isMarine", "isBrackish", "isFreshwater", "isTerrestrial")) \
                 and not is_marine(acc):
             LOG["non_marine_excluded"].append({"source": d["source"], "entry": d["entry"], "accepted": acc.get("scientificname"),
@@ -1228,12 +1287,12 @@ def load_eunis():
     """Read the CSVs written by export_eunis_crosswalk.R. Returns ({Annex I code: [EUNIS 2022 codes]},
     {EUNIS 2022 code: name})."""
     cw = defaultdict(list)
-    with open(os.path.join(RAW, "eunis", "crosswalk_Annex_I_to_EUNIS_M_2022.csv"), encoding="utf-8") as f:
+    with open(EUNIS_CROSSWALK_CSV, encoding="utf-8") as f:
         for r in csv.DictReader(f):
             if r["to"]:
                 cw[r["from"]].append(r["to"])
     codes = {}
-    with open(os.path.join(RAW, "eunis", "eunis_marine_2022_codes.csv"), encoding="utf-8") as f:
+    with open(EUNIS_CODES_CSV, encoding="utf-8") as f:
         for r in csv.DictReader(f):
             codes[r["code"]] = r["name"]
     return cw, codes
@@ -1298,27 +1357,30 @@ def resolve_key_taxa(names: list[str]) -> dict[str, int]:
     return out
 
 
+# Words in a (lower-cased) habitat name that link it to an MPA Europe habitat product. Checked in this order; a name can
+# match several products.
+PRODUCT_NAME_PATTERNS = [
+    ("seagrass", r"posidonia|cymodocea|zostera|eelgrass|marine angiosperm|seagrass"),
+    ("maerl", r"ma[eë]rl|rhodolith"),
+    ("kelp", r"laminariales|kelp"),
+    ("corals", r"lophelia|desmophyllum pertusum|madrepora|solenosmilia|coral gardens"),
+    ("polychaete_reefs", r"sabellaria"),
+    ("bivalves_beds", r"mytilus|modiolus|ostrea"),
+]
+# Habitat names starting with this are dead-shell deposits, never mapped to a living-habitat product.
+NO_PRODUCT_PREFIX = "thanatocoenosis"
+
+
 def product_rules(name: str) -> tuple[list[str], str]:
     """Map a habitat name to MPA Europe products by the structuring taxa each product is stacked from
     (seagrass: Posidonia/Cymodocea/Zostera; kelp: Laminariales; corals: D. pertusum/M. oculata/S. variabilis;
     bivalves_beds: Mytilus/Modiolus/Ostrea; maerl: Lithothamnion/Phymatolithon maerl; polychaete_reefs: Sabellaria).
+    The words looked for are in PRODUCT_NAME_PATTERNS.
     Returns (products, match_kind) with match_kind 'direct' (one product) or 'partial' (several)."""
     n = name.lower()
-    if n.startswith("thanatocoenosis"):
+    if n.startswith(NO_PRODUCT_PREFIX):
         return [], ""
-    p = []
-    if re.search(r"posidonia|cymodocea|zostera|eelgrass|marine angiosperm|seagrass", n):
-        p.append("seagrass")
-    if re.search(r"ma[eë]rl|rhodolith", n):
-        p.append("maerl")
-    if re.search(r"laminariales|kelp", n):
-        p.append("kelp")
-    if re.search(r"lophelia|desmophyllum pertusum|madrepora|solenosmilia|coral gardens", n):
-        p.append("corals")
-    if re.search(r"sabellaria", n):
-        p.append("polychaete_reefs")
-    if re.search(r"mytilus|modiolus|ostrea", n):
-        p.append("bivalves_beds")
+    p = [product for product, pattern in PRODUCT_NAME_PATTERNS if re.search(pattern, n)]
     return p, ("direct" if len(p) == 1 else ("partial" if p else ""))
 
 
@@ -1330,6 +1392,16 @@ KEY_OVERRIDES = {
     "Lophelia pertusa reefs": ["Desmophyllum pertusum"],
     "Haploops habitat": ["Haploops"],
 }
+
+# HD Annex I types whose product mapping cannot come from the name: code -> (products, match kind, note).
+HD_PRODUCT_OVERRIDES = {
+    "1170": (["corals", "bivalves_beds", "polychaete_reefs", "kelp"], "partial",
+             "interpretive mapping: 'Reefs' covers biogenic reefs (cold-water coral, mussel/oyster/horse-mussel, Sabellaria) and "
+             "rocky reefs with kelp; each product covers only part of 1170"),
+}
+# `regions` column for HD Annex I types limited to some regions; all other types get HD_DEFAULT_REGION.
+HD_REGIONS = {"1120": "Mediterranean", "1240": "Mediterranean", "1250": "Macaronesia", "1230": "Atlantic; Baltic"}
+HD_DEFAULT_REGION = "EU marine regions"
 
 
 def build_habitats(mpa_ids):
@@ -1363,15 +1435,11 @@ def build_habitats(mpa_ids):
                                  ("sources", " | ".join(sources)), ("notes", "; ".join(n for n in notes if n))]))
 
     # --- HD Annex I
-    hd = read_tsv(os.path.join(RAW, "hd_92-43-EEC_annex_I_marine_coastal_transcribed.tsv"))
-    hd_overrides = {
-        "1170": (["corals", "bivalves_beds", "polychaete_reefs", "kelp"], "partial",
-                 "interpretive mapping: 'Reefs' covers biogenic reefs (cold-water coral, mussel/oyster/horse-mussel, Sabellaria) and "
-                 "rocky reefs with kelp; each product covers only part of 1170"),
-    }
+    hd = read_tsv(HD_HABITATS_TSV)
+    hd_overrides = HD_PRODUCT_OVERRIDES
     # habitat-name taxa
     all_names = []
-    ospar_tsv = [r for r in read_tsv(os.path.join(RAW, "ospar_2008-06_list_transcribed.tsv")) if r["part"] == "habitat"]
+    ospar_tsv = [r for r in read_tsv(OSPAR_TSV) if r["part"] == "habitat"]
     barc = load_barcelona_habitats()
     helc = load_helcom_habitats()
     for n in [r["name"] for r in hd] + [r["entry"] for r in ospar_tsv] + [b[1] for b in barc] + [h["name"] for h in helc]:
@@ -1399,8 +1467,7 @@ def build_habitats(mpa_ids):
         if code in hd_overrides:
             prods, kind, extra = hd_overrides[code]
         ks, kn = keys_for(nm, prods, kind)
-        regions = "Mediterranean" if code in ("1120", "1240") else ("Macaronesia" if code == "1250" else
-                  ("Atlantic; Baltic" if code == "1230" else "EU marine regions"))
+        regions = HD_REGIONS.get(code, HD_DEFAULT_REGION)
         eun = top_codes(cw.get(code, []))
         notes = [f"section {r['section']}", extra, kn,
                  ("EUNIS 2022 crosswalk (top-level codes only; descendants implied)" if eun else "no EUNIS marine 2022 crosswalk in EEA data"),
@@ -1452,20 +1519,34 @@ def build_habitats(mpa_ids):
     return rows
 
 
+# ---- Barcelona Reference List of Marine Habitat Types: settings used by load_barcelona_habitats() -----------------
+# The list sits between these two lines of the decision text (the start marker keeps the typo of the original).
+BARC_HAB_START_MARKER = "pdated Reference List of Marine Habitat Types for the for the Selection"
+BARC_HAB_END_MARKER = "There are some geomorphologic"
+# Depth-zone headings printed between the habitats (not habitat names).
+BARC_HAB_ZONE_HEADINGS = ("LITTORAL", "INFRALITTORAL", "CIRCALITTORAL", "OFFSHORE CIRCALITTORAL", "UPPER BATHYAL",
+                          "LOWER BATHYAL", "ABYSSAL")
+# Words broken by the PDF text extraction: (broken text, fixed text), applied in this order.
+BARC_HAB_PDF_FIXES = [
+    ("Assoc iation", "Association"), ("Associa tion", "Association"), ("Scle ractinia", "Scleractinia"),
+    ("mead ow", "meadow"), ("Supralittora l", "Supralittoral"), ("Uppe r", "Upper"), ("F acies", "Facies"),
+    ("Crinoi dea", "Crinoidea"), ("Ax inella", "Axinella"), ("Pennat ulacea", "Pennatulacea"),
+    ("O ffshore", "Offshore"), ("Semi- dark", "Semi-dark"), ("Invertebrate- dominated", "Invertebrate-dominated"),
+    ("Circalittoralbiogenic", "Circalittoral biogenic"), ("Madraci spharensis", "Madracis pharensis")]
+
+
 def load_barcelona_habitats():
     """Parse the Barcelona Reference List of Marine Habitat Types (Decision IG.24/7) from the PDF text.
     Returns [(code, name)], e.g. ("MB1.51a", "Association with ..."). Most of the code repairs PDF-extraction damage:
     codes split across page breaks and words broken by stray spaces."""
-    txt = open(os.path.join(RAW, "barcelona_decision_IG24-7_COP21_2019.txt"), encoding="utf-8").read()
+    txt = open(BARC_HABITATS_TXT, encoding="utf-8").read()
     lines = txt.splitlines()
-    s = next(i for i, l in enumerate(lines) if "pdated Reference List of Marine Habitat Types for the for the Selection" in l)
-    e = next(i for i, l in enumerate(lines) if i > s and "There are some geomorphologic" in l)
+    s = next(i for i, l in enumerate(lines) if BARC_HAB_START_MARKER in l)
+    e = next(i for i, l in enumerate(lines) if i > s and BARC_HAB_END_MARKER in l)
     body = []
     for l in lines[s + 2:e]:
         t = l.strip()
-        if not t or t.startswith("UNEP/MED") or re.fullmatch(r"Page \d+", t) or t in ("LITTORAL", "INFRALITTORAL", "CIRCALITTORAL",
-                                                                                        "OFFSHORE CIRCALITTORAL", "UPPER BATHYAL",
-                                                                                        "LOWER BATHYAL", "ABYSSAL"):
+        if not t or t.startswith("UNEP/MED") or re.fullmatch(r"Page \d+", t) or t in BARC_HAB_ZONE_HEADINGS:
             continue
         body.append(t)
     # re-join page-break splits such as "M" + "A4.52a ..." and "MD" + "5.5 ...", "S" + "ee ..."
@@ -1491,32 +1572,32 @@ def load_barcelona_habitats():
         n = re.sub(r"\s+", " ", n)
         n = re.sub(r"(\w) (\w{1,3})\b(?=[a-z])", r"\1 \2", n)  # no-op guard
         # Words broken by the PDF text extraction, fixed one by one.
-        for a, b in [("Assoc iation", "Association"), ("Associa tion", "Association"), ("Scle ractinia", "Scleractinia"),
-                     ("mead ow", "meadow"), ("Supralittora l", "Supralittoral"), ("Uppe r", "Upper"), ("F acies", "Facies"),
-                     ("Crinoi dea", "Crinoidea"), ("Ax inella", "Axinella"), ("Pennat ulacea", "Pennatulacea"),
-                     ("O ffshore", "Offshore"), ("Semi- dark", "Semi-dark"), ("Invertebrate- dominated", "Invertebrate-dominated"),
-                     ("Circalittoralbiogenic", "Circalittoral biogenic"), ("Madraci spharensis", "Madracis pharensis")]:
+        for a, b in BARC_HAB_PDF_FIXES:
             n = n.replace(a, b)
         clean.append((c, n.strip()))
     LOG["counts"]["barcelona_reference_list_entries"] = len(clean)
     return clean
 
 
+# HELCOM Red List II habitat files in HELCOM_DIR: (label used in `sources`, XLSX file).
+HELCOM_HABITAT_FILES = [("Annex 1 benthic", "HUB_Annex-1.-Benthic-habitat-threat-categories.xlsx"),
+                        ("Annex 2 pelagic", "HUB_Annex-2.-Pelagic-habitat-threat-categories.xlsx"),
+                        ("Annex 3 biotope complexes", "HUB_Annex-3.-Biotope-complexes-threat-categories.xlsx")]
+
+
 def load_helcom_habitats():
-    """HELCOM Red List II (2024) habitats: benthic and pelagic HUB habitats and biotope complexes, CR/EN/VU only.
-    Columns: 0 = category, 1 = criteria, 2 = HUB code (or HD Annex I code for biotope complexes), 3 = name,
-    4 = 2013 category."""
+    """HELCOM Red List II (2024) habitats: benthic and pelagic HUB habitats and biotope complexes, CR/EN/VU only
+    (HELCOM_THREATENED). Columns: 0 = category, 1 = criteria, 2 = HUB code (or HD Annex I code for biotope complexes),
+    3 = name, 4 = 2013 category."""
     import openpyxl
-    files = [("Annex 1 benthic", "HUB_Annex-1.-Benthic-habitat-threat-categories.xlsx"),
-             ("Annex 2 pelagic", "HUB_Annex-2.-Pelagic-habitat-threat-categories.xlsx"),
-             ("Annex 3 biotope complexes", "HUB_Annex-3.-Biotope-complexes-threat-categories.xlsx")]
+    threatened_re = re.compile(r"^(" + "|".join(HELCOM_THREATENED) + r")\b")
     out = []
-    for ann, fn in files:
-        ws = openpyxl.load_workbook(os.path.join(RAW, "helcom_rl2024", fn), read_only=True, data_only=True).worksheets[0]
+    for ann, fn in HELCOM_HABITAT_FILES:
+        ws = openpyxl.load_workbook(os.path.join(HELCOM_DIR, fn), read_only=True, data_only=True).worksheets[0]
         for row in ws.iter_rows(values_only=True):
             if not row or not row[0]:
                 continue
-            m = re.match(r"^(CR|EN|VU)\b", str(row[0]).replace("\xa0", " ").strip())
+            m = threatened_re.match(str(row[0]).replace("\xa0", " ").strip())
             if not m or not row[2]:
                 continue
             out.append(dict(annex=ann, cat=m.group(1), crit=str(row[1] or "").strip(), code=str(row[2]).strip(),
@@ -1530,7 +1611,7 @@ def main():
     global _DELAY, COL_DATASET, COL_XR_DATASET
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--mpaeu-csv", default=os.environ.get("MPAEU_SPECIES_CSV", DEFAULT_MPAEU_CSV))
-    ap.add_argument("--delay", type=float, default=float(os.environ.get("PROTECTED_LISTS_DELAY", 0.3)),
+    ap.add_argument("--delay", type=float, default=float(os.environ.get("PROTECTED_LISTS_DELAY", DEFAULT_DELAY)),
                     help="seconds between uncached WoRMS/GBIF/OBIS/ChecklistBank requests (env PROTECTED_LISTS_DELAY)")
     ap.add_argument("--col-dataset", default=os.environ.get("COL_DATASET", COL_DATASET),
                     help="ChecklistBank dataset (alias or key) of the Catalogue of Life release (env COL_DATASET; default 3LR)")
@@ -1567,14 +1648,14 @@ def main():
     print(f"[build] {len(species)} marine species/taxa rows", flush=True)
 
     cols = list(species[0].keys())
-    with open(os.path.join(HERE, "eu_protected_marine_species.csv"), "w", encoding="utf-8", newline="") as f:
+    with open(SPECIES_CSV, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
         w.writerows(species)
 
     # Step 5: habitats.
     habitats = build_habitats(mpa_ids)
-    with open(os.path.join(HERE, "eu_protected_marine_habitats.csv"), "w", encoding="utf-8", newline="") as f:
+    with open(HABITAT_CSV, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(habitats[0].keys()))
         w.writeheader()
         w.writerows(habitats)
@@ -1585,7 +1666,7 @@ def main():
     LOG["counts"]["habitat_rows"] = len(habitats)
     LOG["build_date"] = BUILD_DATE
     LOG["col_releases"] = {k: v for k, v in _col_ds.items()}
-    with open(os.path.join(HERE, "build_log.json"), "w", encoding="utf-8") as f:
+    with open(BUILD_LOG_JSON, "w", encoding="utf-8") as f:
         json.dump(LOG, f, indent=1, ensure_ascii=False)
     print("[build] done", flush=True)
 

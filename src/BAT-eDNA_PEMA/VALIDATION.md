@@ -139,3 +139,72 @@ of custom databases: crest4 (from `sanity_check/custom_crest`) and RDP (from `sa
   16S data covers real error profiles but has no ground truth beyond PEMA's own amplicon file.
 - Not run: PEMA's RDP `midori_1/2` (needs > 20 GB of memory), Swarm with `differences` > 1, `dada2.pool`
   true/pseudo, a side-by-side run of the original Nextflow pipeline.
+
+---
+
+# Validation of edna_biodiversity.py (biodiversity analysis of the results)
+
+Date: 2026-12-01. Host: as above (Windows 11, Docker Desktop 28.5.1). Everything ran **inside Docker**, in containers
+named `bmd-bat-edna-pema`, with `bmd-bat-edna-pema:1.0.0` rebuilt with `edna_biodiversity.py`, matplotlib-base and
+pytest (3.29 GB; the tool layer above is unchanged). Inputs: the outputs of `run_validation.sh` in
+`validation_runs/` (2026-11-30) and a synthetic survey.
+
+**Result: 36/36 unit tests passed (offline, `--network none`), 9/9 runs exit 0, 5/5 error cases rejected with a clear
+message, 188/188 independent checks passed** (`biodiversity_runs/biodiversity_report.md`: "ALL CHECKS PASSED").
+
+Reproduce (Git Bash on Windows, or Linux; needs `validation_runs/` and `data/` of `run_validation.sh`):
+
+```bash
+./run_biodiversity_validation.sh --build      # unit tests + synthetic data + 9 runs + error cases + checks
+```
+
+`tests/validate_biodiversity.py` re-reads each run's input table and recomputes, with numpy and independently of the
+tool's functions: read totals; composition sums at all 8 ranks (counts = sample totals, relative abundances = 100 %);
+richness, Shannon, Simpson and Chao1; the Bray-Curtis and Jaccard matrices; that PCoA distances reproduce
+Bray-Curtis; the detection thresholds; that occurrences = detections with the right reads and the metadata's
+coordinates and dates; the PNGs; and detections against the ground truth of the mocks (no false positive allowed).
+
+## Runs
+
+| Run | Input | Options | Key results |
+|---|---|---|---|
+| `synthetic` | synthetic 12S survey: 17 ASVs (13 species, 1 genus-only, 1 family-only, 1 "No hits"), 6 samples at 3 North Sea sites, metadata | real EU protected list + MPA Europe species list | 13 species, 49 occurrences, all with coordinates and a WoRMS `scientificNameID`; protected detected: *Gadus morhua*, *Merlangius merlangus*, *Alosa fallax*, *Raja clavata*, *Anguilla anguilla*, *Phocoena phocoena*; 13 species with an MPA Europe SDM; Bray-Curtis PCoA 85.1 % + 14.1 %, samples grouped by ecosystem (sandbank / coastal / estuary) |
+| `synthetic_strict` | same | `--min-identity 97 --min-relative-abundance 0.1 --rarefy min` | rarefied to 3,263 reads; the 88 %-identity *Lophius* ASV and *Raja clavata* in S01 (3 reads = 0.08 %) left out: 12 species, 46 occurrences |
+| `synthetic_env` | same | environment variables only (`EDNA_BIO_*`), `diversity_level species` | same detections (49 occurrences); species richness 7-9 per sample |
+| `16S_swarm_rdp` | real 16S (PEMA test sample, 2 sub-samples), Swarm + RDP 16S + NCBI | `--detection-rank genus` | 269 ASVs, 9,323 reads; RDP ranks + confidences for all 269; reads assigned: phylum 79-81 %, genus 41-42 %; top phyla S1: Bacteroidetes 36.3 %, Proteobacteria 22.1 %, Cyanobacteria/Chloroplast 12.4 %; Shannon 4.88 / 4.90; Bray-Curtis S1-S2 0.113; 33 genera with NCBI taxids, 66 occurrences (no metadata: no coordinates, WARN) |
+| `16S_swarm_rdp_genus_rarefied` | same | `--diversity-level genus --rarefy min --min-confidence 0.9` | rarefied to 1,888 genus-assigned reads; 33 genera per sample, Shannon 2.47 / 2.45; 15 ASVs below confidence 0.9 left out: 26 genera |
+| `16S_vsearch_crest` | real 16S, VSEARCH OTUs + crest4 `silvamod138pr2` (VSEARCH search) | `--detection-rank genus` | 251 OTUs; ranks inferred from SILVA lineages (phylum 82 %, family 58 %, genus 25 % of the reads); richness 221 / 204, Chao1 252.5 / 261.8 (VSEARCH keeps singletons); best-hit identities from the VSEARCH `search.hits` |
+| `markers_12S_swarm_crest` | 12S fish mock, crest4 `mitofish` | made-up coordinates for A/B, both lists | 9 species, 18 occurrences with coordinates; none of these tropical/freshwater fish is on the EU lists or in the MPA Europe list (correct) |
+| `markers_12S_swarm_rdp` | 12S fish mock, RDP `12S_v200` | `--min-confidence 0.8` | 5 species; checked at genus level (see below) |
+| `COI_mock_swarm_crest` | COI mock of PEMA's `sanity_check` (marine invertebrates), crest4 custom database | coordinates, both lists | 12/12 species, 22 occurrences; 10 species have an MPA Europe SDM (e.g. *Naineris laevigata*, *Monocorophium insidiosum*, *Hediste diversicolor*) |
+
+Detections against the ground truth (no false positive in any run; recall = true (sample, species) pairs detected):
+COI mock 22/22, 12S crest4 18/22 (3 ASVs stop at genus, crest4's LCA), synthetic 49/50 (the missing pair is the
+1-read *Anguilla anguilla* in S05, below `min_reads` 2 by design), synthetic_strict 46/50 (*Lophius* removed by
+`--min-identity 97`, *Raja clavata* in S01 by `--min-relative-abundance 0.1`). 12S RDP is checked at genus level (9/22, no false genus): its
+independent `12S_v200` model names *Naso lopezi* for *Naso unicornis*.
+
+Rank inference on all 14 PEMA validation runs (extra sweep, same checker): the detected species per run equal the
+species resolution in the PEMA table above (16S crest4 2, 18S 4, 12S 9, COI 9, ITS 11, COI mock 12), and every
+crest4 run has no false positive against its truth. The one disagreement is the independent RDP `fungalits_unite`
+model's *Anguillospora longissima* for *Amniculicola parva* (already listed above), i.e. a classifier error, not a
+parsing error.
+
+## Error handling
+
+| Case | Exit | Message |
+|---|---|---|
+| input folder missing | 1 | `ERROR input: '/pema_runs/does_not_exist' not found.` |
+| `--rarefy lots` | 2 | `ERROR rarefy must be a positive integer, 'min' or none, not 'lots'.` |
+| `--detection-rank family` | 2 | `ERROR detection_rank must be species or genus, not 'family'.` |
+| latitude 123 in the metadata | 1 | `ERROR metadata: sample 'S01': coordinates (123.0, 2.0) out of range (...)` |
+| metadata without a sample column | 1 | `ERROR metadata '...': no sample ID column (one of sample, sample_id, ...)` |
+
+## Limitations
+
+- Ranks of crest4 lineages are inferred (no rank labels in crest4's output); checked on SILVA, MitoFish, MIDORI2,
+  UNITE and a custom COI database, not on every possible database (`--rank-labels` overrides it).
+- The coordinates of the mock samples A/B are made up (marked in `metadata_mock_AB.csv`); the real 16S data has no
+  metadata, so its occurrences have no coordinates.
+- Not tested: a run with hundreds of samples (all matrices are dense; fine for typical eDNA surveys), publishing the
+  Darwin Core files to OBIS/GBIF (format only).

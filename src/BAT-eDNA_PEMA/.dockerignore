@@ -4,3 +4,4 @@ validation_runs*/
 **/__pycache__/
 *.md
 run_validation.sh
+biodiversity_runs*/

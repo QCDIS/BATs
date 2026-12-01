@@ -42,7 +42,8 @@ docker build -t bmd-bat-edna-pema:1.0.0-dada2 --build-arg WITH_DADA2=true .
 ```
 
 The image (`mambaorg/micromamba` base, conda-forge + bioconda) contains Python 3.12 (PyYAML), fastp, VSEARCH,
-Swarm, cutadapt, crest4 + BLAST+, RDPClassifier (+ Java). Size: about 3.2 GB, of which BLAST+ ~0.6 GB,
+Swarm, cutadapt, crest4 + BLAST+, RDPClassifier (+ Java), and for `edna_biodiversity.py` matplotlib-base and pytest
+(own layer, +70 MB). Size: about 3.3 GB, of which BLAST+ ~0.6 GB,
 RDPClassifier with its built-in models ~0.55 GB and Java ~0.3 GB (crest4 needs BLAST+, RDPClassifier needs Java).
 
 ## Run
@@ -248,6 +249,145 @@ pema_edna.log           the commands run and the tools' messages                
 The main result is `<crest|rdp>_assignment/tax_assigned_table.tsv`: one row per ASV/OTU, its abundance in each
 sample, and its `Taxonomy` (`No hits` / `Unassigned` / empty when none).
 
+## Biodiversity analysis of the results: `edna_biodiversity.py`
+
+`edna_biodiversity.py` (same image, separate single-file tool, no network) turns a PEMA output folder into
+ecological results: what is in each sample, how diverse the samples are and how they differ, which species were
+detected where, and occurrence records that can feed species-distribution work (`../BAT-SDM_MPAEU`) or be published
+to OBIS/GBIF.
+
+```
+<outdir of pema_edna.py>  (or any table: ID, sample columns, Taxonomy)
+  -> taxonomy -> ranks domain ... species   RDP: its own rank labels + bootstrap confidence (rdp_assignments.txt);
+                                            crest4/other: inferred from the lineage (see "Ranks" below), crest4
+                                            best-hit identity (search.hits); NCBI taxids if pema_edna.py mapped them
+  -> composition       reads and relative abundance per sample at each rank
+  -> diversity         alpha: richness, Shannon, Simpson, inverse Simpson, Pielou, Chao1, Good's coverage
+                       beta: Bray-Curtis (proportions), Jaccard (presence) + PCoA; rarefaction curves;
+                       optional rarefaction to an even depth (--rarefy N|min) and diversity of a rank (--diversity-level)
+  -> detection         species x sample presence/absence with min reads / min % of the sample / min RDP confidence /
+                       min crest4 identity; per-species list
+  -> occurrences       Darwin Core records joined to the sample metadata (coordinates, date, depth, site, habitat),
+                       DNA-derived data extension, SDM presence points; WoRMS AphiaIDs, MPA Europe SDM availability and
+                       EU protection status from the local lists of the sibling BATs (optional)
+```
+
+### Run
+
+The image's entrypoint is `pema_edna.py`; select this tool with `--entrypoint edna_biodiversity.py`:
+
+```powershell
+docker run --rm --name bmd-bat-edna-pema -v ${PWD}:/data --entrypoint edna_biodiversity.py bmd-bat-edna-pema:1.0.0 `
+    --input results --outdir results/biodiversity --metadata samples.csv
+```
+
+With the EU protected species list and the MPA Europe species list of the sibling BATs (mounted read-only):
+
+```powershell
+docker run --rm --name bmd-bat-edna-pema -v ${PWD}:/data `
+    -v C:\DockerShare\BATs\src\BAT-eu_protected_marine_lists:/lists:ro -v C:\DockerShare\BATs\src\BAT-SDM_MPAEU\data:/sdm:ro `
+    --entrypoint edna_biodiversity.py bmd-bat-edna-pema:1.0.0 `
+    --input results --outdir results/biodiversity --metadata samples.csv `
+    --protected-list /lists/eu_protected_marine_species.csv --species-list /sdm/species-details.csv --rarefy min
+```
+
+- Precedence: defaults < `--config` (YAML/JSON, keys as below) < environment variables `EDNA_BIO_<NAME>` < CLI
+  options. Env-only runs work (`EDNA_BIO_INPUT=... EDNA_BIO_OUTDIR=...`, booleans `true/false/1/0/yes/no/on/off`).
+- `--print-config` prints the resolved parameters and exits. Without Docker: `python edna_biodiversity.py ...`
+  (Python >= 3.10, numpy; matplotlib for the plots, PyYAML for a YAML config).
+- Exit codes: 0 = success, 1 = error (input/metadata/list problem: `ERROR` line on stderr and in
+  `edna_biodiversity.log`), 2 = invalid option, 3 = finished but a consistency check in `summary.json` failed.
+
+### Parameters
+
+| Name | CLI flag | Env var | Type | Default | Description |
+|---|---|---|---|---|---|
+| input | `--input` | `EDNA_BIO_INPUT` | path | – (required) | PEMA outdir (uses `rdp_assignment/` or `crest_assignment/`, plus `parameters_used.json`, `run_summary.json`, `*_contingency_hash.tsv`, `*_representatives.fa`, `rdp_assignments.txt`/`search.hits`, `ncbi_taxonomy/` when present), an `*_assignment/` folder, or a table (ID, sample columns, `Taxonomy`) |
+| outdir | `--outdir` | `EDNA_BIO_OUTDIR` | path | `biodiversity` | Output folder |
+| classifier | `--classifier` | `EDNA_BIO_CLASSIFIER` | `auto`/`rdp`/`crest`/`generic` | `auto` | Which assignment when both exist (auto: the run's `classifier`); `generic` ignores RDP ranks |
+| metadata | `--metadata` | `EDNA_BIO_METADATA` | path | – | Sample metadata CSV/TSV (see below) |
+| protected_list | `--protected-list` | `EDNA_BIO_PROTECTED_LIST` | path | – | `../BAT-eu_protected_marine_lists/eu_protected_marine_species.csv`: flags protected species (HD, BD, OSPAR, Barcelona, HELCOM, ...) |
+| species_list | `--species-list` | `EDNA_BIO_SPECIES_LIST` | path | – | `../BAT-SDM_MPAEU/data/species-details.csv` (`AphiaID`, `species`): WoRMS AphiaIDs and the `--taxonid` of the MPA Europe SDM |
+| rank_labels | `--rank-labels` | `EDNA_BIO_RANK_LABELS` | comma list | – | Rank of each lineage level for fixed-rank databases, `-` to skip, e.g. `-,domain,phylum,class,order,family,genus,species`; overrides the inference |
+| diversity_level | `--diversity-level` | `EDNA_BIO_DIVERSITY_LEVEL` | `asv` or a rank | `asv` | Unit of alpha/beta diversity; for a rank, reads not assigned at it are left out |
+| rarefy | `--rarefy` | `EDNA_BIO_RAREFY` | int / `min` / none | none | Subsample every sample (without replacement) to this depth before diversity; samples with fewer reads are dropped |
+| seed | `--seed` | `EDNA_BIO_SEED` | int | `42` | Random seed of the rarefaction |
+| min_reads | `--min-reads` | `EDNA_BIO_MIN_READS` | int >= 1 | `2` | Detection: minimum reads of a species in a sample |
+| min_relative_abundance | `--min-relative-abundance` | `EDNA_BIO_MIN_RELATIVE_ABUNDANCE` | % (0-100) | `0` | Detection: minimum reads as % of all reads of the sample |
+| min_confidence | `--min-confidence` | `EDNA_BIO_MIN_CONFIDENCE` | 0-1 | `0` | Detection: minimum RDP bootstrap confidence at the detection rank (ASVs without one are not filtered; ranks below the run's `rdp.confidence` are never assigned) |
+| min_identity | `--min-identity` | `EDNA_BIO_MIN_IDENTITY` | % (0-100) | `0` | Detection: minimum identity of the crest4 best hit |
+| detection_rank | `--detection-rank` | `EDNA_BIO_DETECTION_RANK` | `species`/`genus` | `species` | Rank of the detections and occurrence records |
+| group_column | `--group-column` | `EDNA_BIO_GROUP_COLUMN` | metadata column | `ecosystem`, else `site` | Colours/markers of the plots |
+| plot_ranks | `--plot-ranks` | `EDNA_BIO_PLOT_RANKS` | comma list | `phylum,genus` | Ranks of the composition bar charts |
+| top_taxa | `--top-taxa` | `EDNA_BIO_TOP_TAXA` | 1-8 | `8` | Taxa with their own colour in the bar charts (rest: "Other") |
+| plots | `--plots` / `--no-plots` | `EDNA_BIO_PLOTS` | bool | `true` | Write the PNG plots |
+| marker_gene | `--marker-gene` | `EDNA_BIO_MARKER_GENE` | string | from `parameters_used.json` | `target_gene` of the occurrences |
+| dataset_name | `--dataset-name` | `EDNA_BIO_DATASET_NAME` | string | input folder name | `datasetName`, prefix of `occurrenceID` |
+| – | `--config`, `-c` | `EDNA_BIO_CONFIG` | path | – | YAML/JSON file with any of the keys above |
+
+**Sample metadata** (CSV, TSV or `;`-separated; column names case-insensitive): sample ID (`sample`, `sample_id`,
+`materialSampleID`, `eventID`, ...), `latitude`/`decimalLatitude`, `longitude`/`decimalLongitude` (decimal degrees,
+WGS84), `date`/`eventDate` (ISO 8601), `depth` (m; or `minimumDepthInMeters`/`maximumDepthInMeters`), `site`/
+`station`/`locality`, `ecosystem`/`habitat`, `coordinateUncertaintyInMeters`; other columns are kept (usable as
+`--group-column`). Samples missing from the metadata still get occurrence records, without coordinates (WARN).
+
+**Ranks.** RDP (`rdp_assignments.txt`) gives rank labels and confidences; they are used when its lineage matches the
+`Taxonomy` column. crest4 lineages (SILVA, PR2, MitoFish, MIDORI2, UNITE) carry no rank labels and mix ranks with
+clades (`Amorphea`, `FCB group`), so ranks are inferred: domain and kingdom by name; species = a binomial last level
+(not `sp.`/`uncultured`); genus = its first word, or the level after a family; phylum from a list of ~125 phyla or the
+suffixes `-ota`/`-mycota`/`-phyta`; family by `-idae`/`-aceae`; class and order = the first and last level between
+phylum and family (`-iformes`/`-ales` = order when there is only one). Checked on all 14 PEMA validation runs; for
+other databases check `asv_taxonomy_ranks.tsv` (column `rank_method`) or give `--rank-labels`.
+
+### Outputs (in `outdir`)
+
+| File | Content |
+|---|---|
+| `asv_taxonomy_ranks.tsv` | Per ASV/OTU: reads, name and (RDP) confidence at each rank, crest4 best-hit identity, NCBI taxid, how the ranks were found |
+| `composition/<rank>_counts.tsv`, `<rank>_relative_abundance.tsv` | Reads / % per sample of each taxon at domain ... species (+ `Unassigned`), with its lineage and number of ASVs |
+| `composition/assigned_share_by_rank.tsv` | % of the reads of each sample assigned at each rank |
+| `diversity/alpha_diversity.tsv` | Per sample: reads, richness, Chao1, Shannon (ln), Simpson (1-D), inverse Simpson, Pielou, singletons, doubletons, Good's coverage (+ the group column) |
+| `diversity/beta_braycurtis.tsv`, `beta_jaccard.tsv`, `pcoa_*.tsv` | Distance matrices and PCoA coordinates (eigenvalue % in `summary.json`) |
+| `diversity/rarefaction_curves.tsv`, `rarefied_table.tsv` | Expected richness vs reads (Hurlbert); the rarefied table (with `--rarefy`) |
+| `detection/<rank>_reads.tsv`, `<rank>_presence_absence.tsv` | Reads and 0/1 detection of each species (genus) per sample |
+| `detection/<rank>_detections.tsv` | Per detected taxon: lineage, ASVs, reads, samples, max %, mean confidence/identity, NCBI taxid, AphiaID, protection lists, MPA Europe taxonid |
+| `detection/protected_species_detected.tsv` | Detected species on the EU protected lists (with `--protected-list`) |
+| `occurrence/occurrences_dwc.csv` | Darwin Core occurrences, one per detected species and sample: `occurrenceID`, `eventID`, `materialSampleID`, `basisOfRecord` (MaterialSample), `occurrenceStatus`, `scientificName`, `scientificNameID` (WoRMS LSID), `taxonID` (NCBI), `taxonRank`, kingdom ... genus, `organismQuantity` (reads), `sampleSizeValue` (sample reads), `decimalLatitude`/`Longitude`, `geodeticDatum`, `eventDate`, depths, `locality`, `habitat`, `samplingProtocol`, `identificationRemarks`, ... |
+| `occurrence/dna_derived_data.csv` | GBIF/OBIS DNA-derived data extension: `DNA_sequence` (most abundant ASV), `target_gene`, `otu_class_appr`, `otu_seq_comp_appr`, `otu_db`, primers, ASV ids |
+| `occurrence/sdm_presence_points.csv` | Presence points with coordinates (name, AphiaID, MPA Europe taxonid, lon, lat, date, sample, reads) |
+| `plots/composition_<rank>.png`, `alpha_diversity.png`, `pcoa_braycurtis.png`, `pcoa_jaccard.png`, `rarefaction_curves.png` | Quick-look plots |
+| `summary.json` | Parameters, inputs, per-sample reads/alpha/top phyla/detections/metadata, assigned % per rank, beta matrices + PCoA %, detected taxa (AphiaID, protection, SDM taxonid), occurrence counts, warnings, consistency checks |
+| `summary.csv` | One row per sample: reads, ASVs, alpha metrics, species detected, coordinates, date, site |
+| `parameters_used.json`, `edna_biodiversity.log` | Resolved parameters; the log |
+
+Linking to the other BATs: `summary.json` → `detection.mpaeu_sdm_taxonids` lists the detected species that have an MPA
+Europe SDM; run `../BAT-SDM_MPAEU` with `--taxonid <id>` for each and overlay `sdm_presence_points.csv` on the
+habitat-suitability map. `protected_species_detected.tsv` gives the protected species found and their lists.
+
+### Caveats
+
+- Read counts are relative, not abundances: compare samples with relative abundance or after `--rarefy`.
+- PEMA removes ASVs with fewer than `min_oligotons` reads in all samples, so singletons are rare and Chao1 ≈
+  observed richness (a WARN says so). Rarefaction draws one random subsample (`--seed`).
+- A detection is a classifier result: check `mean_confidence`/`mean_best_hit_identity`, and use the thresholds. With
+  an independently trained classifier, species names can be wrong where its reference lacks the true species
+  (see the 12S RDP example in `VALIDATION.md`).
+- Names are matched to the protected/species lists by binomial (first two words), including the listed names and
+  synonyms of the protected list; no WoRMS lookup is made (offline).
+
+### Tests
+
+```powershell
+docker run --rm --name bmd-bat-edna-pema --network none -v ${PWD}:/app -w /app --entrypoint python `
+    bmd-bat-edna-pema:1.0.0 -m pytest -q -p no:cacheprovider tests/test_edna_biodiversity.py
+& "C:\Program Files\Git\bin\bash.exe" ./run_biodiversity_validation.sh   # needs validation_runs/ of run_validation.sh
+```
+
+`run_biodiversity_validation.sh [--build] [--pema-runs DIR] [--pema-data DIR] [OUT_DIR]` runs the unit tests offline,
+makes the synthetic survey (`tests/make_biodiversity_data.py` -> `data/biodiversity_synthetic/`), analyses it and
+five real PEMA validation runs, checks five error cases and runs the independent checker
+`tests/validate_biodiversity.py` -> `biodiversity_runs/biodiversity_report.md` (results: `VALIDATION.md`).
+
 ## Validation
 
 `run_validation.sh` (Git Bash on Windows, or Linux) runs the whole validation inside Docker, in containers named
@@ -298,6 +438,11 @@ attached, 2 x 250 bp reads, 0.3 % substitution errors, two samples of known comp
 | `tests/configs/*.yaml` | the parameters of each validation run (pema.yaml layout) |
 | `tests/validate_outputs.py` | independent checks of the outputs -> `validation_report.md` |
 | `validation_runs/` | `<run>/` outputs, `<run>.log`, `build.log`, `validate.log`, `validation_report.md`, `commands_and_results.txt` |
+| `edna_biodiversity.py` | composition, diversity, detections and occurrences from the results (single file; numpy, matplotlib) |
+| `run_biodiversity_validation.sh` | its in-Docker validation -> `biodiversity_runs/` |
+| `tests/test_edna_biodiversity.py` | its unit and end-to-end tests (pytest, offline) |
+| `tests/make_biodiversity_data.py` | synthetic North Sea survey + metadata + list extracts -> `data/biodiversity_synthetic/` |
+| `tests/validate_biodiversity.py` | independent checks of its outputs -> `biodiversity_report.md` |
 | `VALIDATION.md` | validation results |
 
 PEMA: Zafeiropoulos et al. (2020), GigaScience 9(3), giaa022. The helper scripts ported into `pema_edna.py`

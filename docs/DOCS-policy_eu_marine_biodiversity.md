@@ -548,3 +548,94 @@ All accessed 2026-12-02. Where EUR-Lex blocked automated access, the verified co
 68. CBD, GBF Target 3. https://www.cbd.int/gbf/targets/3 (2026-12-02)
 69. CBD, country profile: European Union. https://www.cbd.int/countries/profile?country=eur (2026-12-02)
 70. Carbon Brief, COP17 key outcomes (secondary). https://www.carbonbrief.org/cop17-key-outcomes-agreed-at-the-un-biodiversity-conference-in-yerevan (2026-12-02)
+
+## Abbreviations
+
+Abbreviations and acronyms used in this document, in alphabetical order.
+
+| Abbreviation | Meaning |
+|---|---|
+| BAT | Biodiversity Analysis Tool |
+| BD | Birds Directive 2009/147/EC; in “SPA/BD Protocol”, Biological Diversity |
+| BISE | Biodiversity Information System for Europe |
+| BMD | Biodiversity Meets Data (project) |
+| BSAP | Baltic Sea Action Plan (HELCOM) |
+| BSEP | Baltic Sea Environment Proceedings (HELCOM series) |
+| CBD | Convention on Biological Diversity |
+| CC BY | Creative Commons Attribution licence |
+| CDR | Central Data Repository (Eionet) |
+| CELEX | Document number used by EUR-Lex |
+| CFP | Common Fisheries Policy, Regulation (EU) No 1380/2013 |
+| CI | Common Indicator (Barcelona Convention IMAP) |
+| COG | Cloud-Optimised GeoTIFF |
+| COM | European Commission document (communication or proposal) |
+| COP | Conference of the Parties |
+| CSV | Comma-separated values (table file) |
+| D1C1, D1C4, … | MSFD descriptor and criterion code (e.g. D1C4: Descriptor 1, criterion 4) |
+| DCAT-AP | DCAT Application Profile for European data portals |
+| DG | Directorate-General of the European Commission |
+| DTO | Digital Twin of the Ocean |
+| EC | European Commission; in act numbers, European Community |
+| EcAp | Ecosystem Approach (Barcelona Convention) |
+| EDITO | European Digital Twin of the Ocean platform |
+| EEA | European Environment Agency |
+| EEC | European Economic Community |
+| Eionet | European Environment Information and Observation Network |
+| ELI | European Legislation Identifier |
+| EMFAF | European Maritime, Fisheries and Aquaculture Fund |
+| EMODnet | European Marine Observation and Data Network |
+| EP | European Parliament |
+| ESAS | European Seabirds at Sea database |
+| EU | European Union |
+| EUCRA | European Climate Risk Assessment |
+| EUNIS | European Nature Information System (habitat classification) |
+| FCS | Favourable conservation status |
+| FRA | Favourable reference area |
+| FRV | Favourable reference value |
+| GBF | Kunming-Montreal Global Biodiversity Framework |
+| GES | Good environmental status (MSFD) |
+| HD | Habitats Directive 92/43/EEC |
+| HELCOM | Baltic Marine Environment Protection Commission (Helsinki Commission) |
+| HOLAS | HELCOM holistic assessment |
+| HUB | HELCOM Underwater Biotope and habitat classification |
+| HVD | High-value datasets, Implementing Regulation (EU) 2023/138 |
+| IA | Intermediate Assessment (OSPAR) |
+| IG | Code of Barcelona Convention meeting decisions (e.g. Decision IG.27/6) |
+| IMAP | Integrated Monitoring and Assessment Programme (Barcelona Convention) |
+| INSPIRE | Infrastructure for Spatial Information in the European Community, Directive 2007/2/EC |
+| IROPI | Imperative reasons of overriding public interest |
+| JNCC | Joint Nature Conservation Committee (UK) |
+| JR | Joint recommendation (CFP) |
+| MAP | Mediterranean Action Plan (UNEP/MAP) |
+| MPA | Marine protected area |
+| MSFD | Marine Strategy Framework Directive 2008/56/EC |
+| MSP | Maritime spatial planning, Directive 2014/89/EU |
+| NBSAP | National biodiversity strategy and action plan |
+| NEAES | North-East Atlantic Environment Strategy (OSPAR) |
+| NIS | Non-indigenous species |
+| NRR | Nature Restoration Regulation (EU) 2024/1991 |
+| OBIS | Ocean Biodiversity Information System |
+| OECM | Other effective area-based conservation measure |
+| OEIL | Legislative Observatory of the European Parliament |
+| OJ | Official Journal of the European Union |
+| OSPAR | Convention for the Protection of the Marine Environment of the North-East Atlantic |
+| PoM | Programme of measures (MSFD) |
+| QSR | Quality Status Report (OSPAR; MED QSR: Mediterranean) |
+| RED III | Renewable Energy Directive as amended by Directive (EU) 2023/2413 |
+| RO-Crate | Research Object Crate (packaging and metadata standard) |
+| ROD | Reporting Obligations Database (EEA) |
+| RSC | Regional sea convention |
+| SAC | Special Area of Conservation (Habitats Directive) |
+| SAP | Strategic Action Plan (Bucharest Convention) |
+| SCI | Site of Community Importance (Habitats Directive) |
+| SDM | Species distribution model |
+| SEA | Strategic environmental assessment |
+| SPA | Special Protection Area (Birds Directive); in “SPA/BD Protocol”, Specially Protected Areas |
+| SSP | Shared Socioeconomic Pathway (climate scenario) |
+| ST | Prefix of Council of the EU document numbers |
+| STECF | Scientific, Technical and Economic Committee for Fisheries |
+| SWD | Commission staff working document |
+| T-PVS | Code of Bern Convention Standing Committee documents |
+| UNEP | United Nations Environment Programme |
+| VME | Vulnerable marine ecosystem |
+| WISE-Marine | Water Information System for Europe, marine part |

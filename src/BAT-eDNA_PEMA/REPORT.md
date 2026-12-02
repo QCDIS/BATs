@@ -150,7 +150,10 @@ the log, failed consistency check → exit 3.
     matrices symmetric and in [0, 1], richness ≤ units, equal rarefied depth, detection reads ≤ sample reads,
     occurrences = detections, total reads = `run_summary.json`. Flat `summary.csv` per sample.
 
-**Docker.** A second `micromamba install` layer adds `matplotlib-base=3.10` and `pytest=8.4` (+70 MB, 3.22 → 3.29 GB);
+**Docker.** A second `micromamba install` layer adds `matplotlib-base=3.10` and `pytest` (+70 MB, 3.22 → 3.29 GB).
+pytest is deliberately not pinned: crest4 4.4.6 requires `pytest >= 9.0.2`, and an earlier `pytest=8.4` pin made
+micromamba silently uninstall crest4 (every CREST run then failed with `No module named 'crest4'`). A build step now
+imports crest4, yaml, pandas, matplotlib and pytest and checks every tool is on the PATH, so such a build fails;
 the script is copied next to `pema_edna.py`, CRLF stripped (the repository checks out with `core.autocrlf=true`, which
 would break the shebang), symlinked as `/usr/local/bin/edna_biodiversity.py`; `MPLCONFIGDIR=/tmp/matplotlib` for the
 non-root user. `.dockerignore` and the root `.gitignore` exclude `biodiversity_runs*/` and

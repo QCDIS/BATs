@@ -25,12 +25,21 @@ RUN micromamba install -y -n base -c conda-forge -c bioconda --strict-channel-pr
     && rm -rf /opt/conda/pkgs /opt/conda/share/doc /opt/conda/share/man
 
 # edna_biodiversity.py: plots (matplotlib-base, no GUI backends) and tests (pytest); own layer so the tool layer
-# above stays cached
-RUN micromamba install -y -n base -c conda-forge --strict-channel-priority \
-        matplotlib-base=3.10 pytest=8.4 \
+# above stays cached. Do not pin pytest: crest4 needs pytest >= 9, and a conflicting pin makes micromamba silently
+# uninstall crest4 (this happened with pytest=8.4). Same channels as above so bioconda packages stay solvable.
+RUN micromamba install -y -n base -c conda-forge -c bioconda --strict-channel-priority \
+        matplotlib-base=3.10 pytest \
     && micromamba clean --all --yes \
     && find /opt/conda -name '__pycache__' -type d -prune -exec rm -rf {} + \
     && rm -rf /opt/conda/pkgs /opt/conda/share/doc /opt/conda/share/man
+
+# Fail the build if a later install removed any tool (micromamba can uninstall packages to satisfy a new pin).
+# MAMBA_DOCKERFILE_ACTIVATE=1: run this step inside the activated base environment (python, tools on the PATH)
+ARG MAMBA_DOCKERFILE_ACTIVATE=1
+RUN python -c "import crest4, yaml, pandas, matplotlib, pytest" \
+    && for t in fastp vsearch swarm cutadapt crest4 blastn rdp_classifier; do command -v "$t" >/dev/null \
+         || { echo "missing tool: $t" >&2; exit 1; }; done \
+    && if [ "${WITH_DADA2}" = "true" ]; then Rscript -e 'suppressMessages(library(dada2))'; fi
 
 USER root
 RUN mkdir -p /opt/pema /data /dbs/crest4 /dbs/rdp && chmod -R a+rwX /data /dbs

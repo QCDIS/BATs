@@ -1,0 +1,29 @@
+build exit=0
+bmd-bat-sdm-mpaeu:1.0.0 1.02GB
+47 passed, 2 skipped in 13.90s
+ospar_ii_current exit=0 (7 s) args: --aoi /aoi/regional_seas/ospar_region_ii_greater_north_sea.geojson
+msfd_ans_current exit=0 (9 s) args: --aoi /aoi/msfd/msfd_ans_greater_north_sea.geojson
+msfd_ans_ssp245 exit=0 (11 s) args: --aoi /aoi/msfd/msfd_ans_greater_north_sea.geojson --scenario ssp245 --decade dec50
+helcom_bornholm exit=0 (9 s) args: --aoi /aoi/regional_seas/helcom_sea007_bornholm_basin.geojson
+eez_irl_current exit=0 (8 s) args: --aoi /aoi/eez/eez_irl.geojson
+iho_norwegian_sea exit=0 (10 s) args: --aoi /aoi/iho_sea_areas/iho_norwegian_sea.geojson
+n2k_NL2008001 exit=0 (12 s) args: --aoi /aoi/natura2000/NL2008001.geojson
+n2k_NL2008001_ssp585 exit=0 (9 s) args: --aoi /aoi/natura2000/NL2008001.geojson --scenario ssp585 --decade dec100
+mpaeu_study_area exit=0 (9 s) args: --aoi /aoi/study_area/mpaeu_study_area.geojson
+n2k_FR5302015_ssp245 exit=0 (8 s) args: --aoi /aoi/natura2000/FR5302015.geojson --scenario ssp245 --decade dec50
+bad_aoi_missing exit=2 (2 s) args: --aoi /aoi/does_not_exist.geojson
+### independent validation
+validate exit=0
+PASS: 289
+ALL CHECKS PASSED
+### key statistics
+eez_irl_current        eez_irl.geojson                              cells   21840 mean  42.02 suitable      11101.8 km2 
+helcom_bornholm        helcom_sea007_bornholm_basin.geojson         cells     633 mean  32.00 suitable          0.0 km2 
+iho_norwegian_sea      iho_norwegian_sea.geojson                    cells  123504 mean  57.40 suitable     503140.4 km2 
+mpaeu_study_area       mpaeu_study_area.geojson                     cells  428208 mean  43.31 suitable    1109813.5 km2 
+msfd_ans_current       msfd_ans_greater_north_sea.geojson           cells   22462 mean  58.40 suitable     118272.8 km2 
+msfd_ans_ssp245        msfd_ans_greater_north_sea.geojson           cells   22462 mean  58.35 suitable     100542.9 km2 pct_change -14.990712920183205
+n2k_FR5302015_ssp245   FR5302015.geojson                            cells    2707 mean  19.77 suitable          0.0 km2 pct_change None
+n2k_NL2008001          NL2008001.geojson                            cells     271 mean  30.77 suitable          0.0 km2 
+n2k_NL2008001_ssp585   NL2008001.geojson                            cells     271 mean  29.11 suitable          0.0 km2 pct_change None
+ospar_ii_current       ospar_region_ii_greater_north_sea.geojson    cells   44049 mean  56.51 suitable     205232.0 km2 

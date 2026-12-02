@@ -87,6 +87,7 @@ tool.
 | `mpa_sdm_analysis.py` | The single-scenario tool (1,045 lines). Sections: constants; parameter parsing; AOI; URL building and HTTP checks; species list; raster helpers (GDAL env, cell areas, windowed read, AOI mask, scale); statistics; outputs (COG, PNG, flatten); `load_threshold`, `run`, `main` |
 | `mpa_sdm_ssp_analysis.py` | Multi-scenario runner (529 lines): calls `mpa_sdm_analysis.run()` for current + each SSP × period, writes `ssp_summary.csv/json` and `ssp_overview.png` |
 | `build_species_list.py` | Builds `data/mpaeu_sdm_species.csv` from the bucket listing, STAC items, the project's source species list and WoRMS (333 lines, standard library only) |
+| `build_aois.py`, `data/aoi/` | Builds the 468 bundled EU marine polygon AOIs (category sub-folders, `aois.csv`, source and licence notes in `data/aoi/README.md`); `run_aoi_validation.sh` validates them |
 | `data/species-details.csv` | Species list from `BIO-MPA-mpaeu_maps-main` (AphiaID, taxonomy, `possibleLicense`); used to check the AphiaID |
 | `data/mpaeu_sdm_species.csv` | 12,039 taxa with published outputs: names, taxonomy, methods, scenarios, EU-protected flag |
 | `Dockerfile`, `requirements.txt`, `.dockerignore`, `pytest.ini` | numpy 2.2.6, rasterio 1.4.3, pandas 2.2.3, pyarrow 20.0.0, matplotlib 3.10.3, shapely 2.1.1, pyproj 3.7.1, pyogrio 0.11.0, geopandas 1.1.0, pytest 8.4.1; image 1.01 GB |
@@ -192,6 +193,34 @@ overview chart's fonts, line widths and panel titles in the SSP runner, and the 
 `build_species_list.py`. Again 45 passed + 2 skipped offline and 47 passed with S3; `--help` shows the same defaults;
 `build()` of `build_species_list.py` was run once with stubbed network calls.
 
+### Step 11: Bundled EU marine AOIs (2026-12-02)
+
+Task: research openly licensed boundary datasets for the EU marine realm and bundle ready-to-use polygon AOIs, from
+single MPAs to the European scale, with a reproducible build script. Follow-up request: include all EU AOIs of each
+kind, in one sub-folder per category.
+
+1. **Research.** Sources checked for publisher, version, licence, redistribution and script access (notes in
+   `data/aoi/README.md`): EEA MSFD regions and subregions v2 (CC BY 4.0; EEA servers were down, the same data are
+   served by the EMODnet WFS `emodnet:reportingunits`); OSPAR ODIMS regions and maritime area (CC0); HELCOM MADS
+   sub-basins (free use citing HELCOM); EMODnet Barcelona/Bucharest convention areas (CC BY 4.0); ICES ecoregions
+   (CC BY 4.0); Marine Regions IHO v3 and EEZ v12 (CC BY 4.0); Natura 2000 end 2024 via EMODnet (CC BY 4.0, the same
+   service as `BAT-Policy/fetch_aois.py`); the MPA Europe study area, published in `iobis/mpaeu_studyarea` (MIT).
+   Not bundled: WDPA/Protected Planet (terms forbid redistribution) and GFCM GSAs (no licence found).
+2. **Select.** 468 AOIs: the study area; 13 MSFD; 26 regional-sea convention areas and subregions; 17 ICES ecoregions;
+   29 IHO sea areas; the EEZ of each coastal EU member state (+ Azores, Madeira, Canaries) and their union; and
+   every Natura 2000 site ≥ 50 % marine covering ≥ 10 cells of the 0.05° grid (356 of 504 candidates).
+3. **Build.** `build_aois.py` (settings block, CLI + `MPA_AOI_*` env, exit codes 0/1/2/3): download (cached) →
+   select → EPSG:4326 → `make_valid` → dissolve → simplify (0.01° / 0.005° / 0.002°) → drop sub-quarter-cell slivers
+   → round → one GeoJSON per AOI in `data/aoi/<category>/` with source, licence and attribution properties, plus
+   `aois.csv` (area km², grid cells, bbox, source, licence). About 50 minutes in the image, mostly dissolving the
+   large regions. Two bugs found while building were fixed (MSFD `id` field dropped by the GeoJSON reader; GeoServer
+   reading `id IN (…)` as a feature-id filter).
+4. **Verify.** Image 1.01 → 1.02 GB (+8.75 MB of AOIs); offline tests 47 passed + 2 skipped (new
+   `tests/test_bundled_aois.py`); 10 real S3 runs on bundled AOIs (OSPAR region, MSFD subregion current and SSP2-4.5,
+   HELCOM basin, Irish EEZ, IHO Norwegian Sea, study area, two Natura 2000 sites incl. future scenarios) exit 0 and a
+   missing file exits 2; `tests/validate_outputs.py`, extended to apply polygon AOIs, gives 289 PASS. Script:
+   `run_aoi_validation.sh`; outputs in `validation_runs_20261202_aoi/`; numbers in VALIDATION.md.
+
 ## 6. Results summary
 
 See [VALIDATION.md](./VALIDATION.md) for all numbers. In short, for *Sebastes norvegicus* (ensemble, P10 = 71):
@@ -207,8 +236,12 @@ See [VALIDATION.md](./VALIDATION.md) for all numbers. In short, for *Sebastes no
 ## 7. Open points and possible follow-ups
 
 - Read the `esm` models (ensemble of small models) so the 1,284 rare taxa without other models can be analysed.
-- Use the irregular study-area polygon for `europe` instead of the rectangular extent.
-- Run the polygon AOI and the `rf` / `xgboost` models against S3 (so far tested offline / by URL building only).
+- Use the irregular study-area polygon for `europe` instead of the rectangular extent. The polygon is now bundled
+  (`data/aoi/study_area/mpaeu_study_area.geojson`); `europe` still means the rectangle, to keep earlier results stable.
+- Run the `rf` / `xgboost` models against S3 (so far tested offline / by URL building only). Polygon AOIs were run
+  against S3 on 2026-12-02 (Step 11).
+- Bundled AOIs: add national MPAs outside Natura 2000 (EMODnet `marineprotectedareas`, CC BY 4.0) or the OSPAR MPA
+  network if needed; re-check the MSFD layer against the EEA download once the EEA services are back.
 - Read the current layer and mask once in the SSP runner instead of once per future run.
 - A smaller image without geopandas/pyarrow for bbox-only use.
 - Re-fitting models with new data or variables would need the upstream R pipeline on a compute cluster, not this BAT.

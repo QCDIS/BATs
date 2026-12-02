@@ -186,3 +186,63 @@ The ssp245 dec50 rows match the earlier validation runs exactly.
 - In the North Sea, suitable habitat for *S. norvegicus* almost disappears by 2100 under ssp460 and ssp585.
 - Over the whole European extent, losses are partly offset by gains elsewhere, and ssp126 even shows a net gain.
 - ssp460 is more severe than ssp585 for dec50 in the North Sea and for dec100 across Europe. That is what the published layers contain; the scenarios are not ordered monotonically.
+
+## Bundled AOI library (`data/aoi/`, 2026-12-02)
+
+**Build:** `build_aois.py` in the image (`docker run --rm --entrypoint python -v ${PWD}:/work -w /work bmd-bat-sdm-mpaeu:1.0.0 build_aois.py`), 14:19–15:05 UTC, exit 0.
+It wrote 468 AOIs in 7 category folders (8.8 MB) and `aois.csv`:
+
+| Folder | AOIs | Size |
+|---|---|---|
+| `study_area/` | 1 | 248 KB |
+| `msfd/` | 13 | 1.4 MB |
+| `regional_seas/` | 26 | 1.8 MB |
+| `ices_ecoregions/` | 17 | 1.2 MB |
+| `iho_sea_areas/` | 29 | 1.0 MB |
+| `eez/` | 26 | 1.2 MB |
+| `natura2000/` | 356 (of 504 candidates ≥ 50 % marine and ≥ 100 km²; 148 skipped with < 10 SDM grid cells; 10–3,415 cells, median 28) | 1.9 MB |
+
+Every file was read with the tool's own `resolve_aoi()`: all 468 are valid (Multi)Polygons in EPSG:4326 whose
+bounds match the index.
+
+**Image:** `docker build` exit 0; `bmd-bat-sdm-mpaeu:1.0.0` 1.01 GB → **1.02 GB** (`docker image inspect` size
+234,833,285 → 237,281,563 bytes; `/app/data/aoi` is 8.75 MB uncompressed).
+
+**Offline tests** (`--network none`): **47 passed, 2 skipped** (baseline 45 + 2; new `tests/test_bundled_aois.py`:
+index ↔ files, licence/attribution present, every AOI loads as a valid polygon with the indexed bbox).
+
+**Real runs** (S3, taxon 151324 *Sebastes norvegicus*, ensemble, mask `fit_region_max_depth`, P10 = 71;
+`data/aoi` mounted read-only at `/aoi`). Command: `bash run_aoi_validation.sh validation_runs_20261202_aoi`
+(the outputs in `validation_runs_20261202_aoi/` were produced with the same script before it was copied into the BAT
+folder; full log in `commands_and_results.txt`).
+
+| Run | `--aoi` | Exit | Cells | Valid area km² | Mean | Suitable km² | Change vs current |
+|---|---|---|---|---|---|---|---|
+| ospar_ii_current | `regional_seas/ospar_region_ii_greater_north_sea.geojson` | 0 | 44,049 | 747,633 | 56.51 | 205,232.0 | |
+| msfd_ans_current | `msfd/msfd_ans_greater_north_sea.geojson` | 0 | 22,462 | 385,166 | 58.40 | 118,272.8 | |
+| msfd_ans_ssp245 | same, `--scenario ssp245 --decade dec50` | 0 | 22,462 | 385,166 | 58.35 | 100,542.9 | gain 15,078.6, loss 32,808.5, −14.99 % |
+| helcom_bornholm | `regional_seas/helcom_sea007_bornholm_basin.geojson` | 0 | 633 | 11,258 | 32.00 | 0.0 | |
+| eez_irl_current | `eez/eez_irl.geojson` | 0 | 21,840 | 409,922 | 42.02 | 11,101.8 | |
+| iho_norwegian_sea | `iho_sea_areas/iho_norwegian_sea.geojson` | 0 | 123,504 | 1,398,769 | 57.40 | 503,140.4 | |
+| mpaeu_study_area | `study_area/mpaeu_study_area.geojson` | 0 | 428,208 | 5,558,289 | 43.31 | 1,109,813.5 | |
+| n2k_NL2008001 | `natura2000/NL2008001.geojson` (Doggersbank) | 0 | 271 | 4,809 | 30.77 | 0.0 | |
+| n2k_NL2008001_ssp585 | same, `--scenario ssp585 --decade dec100` | 0 | 271 | 4,809 | 29.11 | 0.0 | current 0 → `pct_change` None |
+| n2k_FR5302015_ssp245 | `natura2000/FR5302015.geojson` (Mers Celtiques – Talus du golfe de Gascogne) | 0 | 2,707 | 56,602 | 19.77 | 0.0 | current 0 → `pct_change` None |
+| bad_aoi_missing | `/aoi/does_not_exist.geojson` | **2** | | | | | `AOI file not found` |
+
+Each run took 7–12 s. The suitable area is 0 in the two Natura 2000 sites and the Bornholm Basin because the ensemble
+P10 threshold (71) is not reached there; their mean suitability is 20–32. The MSFD Greater North Sea polygon gives
+118,273 km² suitable, against 147,756 km² for the `-4,51,9,61` rectangle used elsewhere in this record (different areas).
+
+**Independent output checks** (`tests/validate_outputs.py`, now applying polygon AOIs from `VALIDATE_AOI_DIR=/aoi`):
+**289 PASS, 0 FAIL, "ALL CHECKS PASSED"** for the 10 runs. For every run the cell count, mean, median, geodesic suitable
+area (pyproj) and the pixel identity of `suitability_cog.tif` with the polygon-masked source window agree with the tool.
+
+Validator changes made for polygon AOIs: (1) the AOI polygon is read from the GeoJSON (without geopandas) and applied
+with the cell-centre rule; (2) output bounds may extend up to one cell beyond a polygon's bbox, because the tool snaps
+the read window outward to whole cells; (3) `pct_change` must be `None` when the current suitable area is 0. A first
+pass without (2) and (3) reported 21 FAILs, all from these two expectations, with every statistic matching.
+
+During the build, two issues were found and fixed in `build_aois.py`: the MSFD code field `id` was dropped by the
+GeoJSON reader (now parsed with `GeoDataFrame.from_features`), and GeoServer read `id IN (…)` as a feature-id filter
+(now `id = … OR …`).

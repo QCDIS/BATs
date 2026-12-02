@@ -304,6 +304,7 @@ Ids missing from the source list are resolved as AphiaIDs through the WoRMS REST
 | `data/aoi/`, `build_aois.py` | 468 bundled EU marine polygon AOIs in category sub-folders, their index `aois.csv` and source notes, and the script that builds them. See "Bundled AOIs" |
 | `tests/` | `test_unit.py`, `test_ssp_unit.py` and `test_bundled_aois.py` (offline), `test_integration_s3.py` (`MPA_RUN_INTEGRATION=1`), `validate_outputs.py` (independent checker; applies polygon AOIs found under `VALIDATE_AOI_DIR`, default `/app/data/aoi`) |
 | `run_validation.sh`, `VALIDATION.md`, `validation_runs/` | Validation script, its record, and its outputs |
+| `run_aoi_validation.sh`, `validation_runs_20261202_aoi/` | Validation of the bundled AOIs: image build, offline tests, real runs on 10 bundled AOIs and independent output checks (see VALIDATION.md, "Bundled AOI library") |
 
 ## Caveats
 

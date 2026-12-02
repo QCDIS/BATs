@@ -153,7 +153,7 @@ const osm = L.tileLayer('https://tile.openstreetmap.de/{z}/{x}/{y}.png',{
   detectRetina:false,
   crossOrigin:'anonymous',
   referrerPolicy:'no-referrer',
-  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · Tiles: OSM Germany / OSM France'
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors · Tiles: OSM Germany / OSM France'
 }).addTo(map);
 const statusElements={
   points:document.getElementById('points-status'),
@@ -232,8 +232,11 @@ function highlightFeature(layer) {
     if(layer.bringToFront) layer.bringToFront();
   }
 }
+// Site points get their own pane above the habitat polygons (overlayPane, z-index 400), so a site point inside
+// another site's polygon stays visible and clickable. Cluster icons and labels (markerPane, 600) stay on top.
+map.createPane('sitePoints').style.zIndex=450;
 const pointSource=L.geoJSON(null,{
-  pointToLayer:(feature,latlng)=>L.circleMarker(latlng,{radius:sitePointRadius(),color:'#fff',weight:1,fillColor:'#c46a27',fillOpacity:.95}),
+  pointToLayer:(feature,latlng)=>L.circleMarker(latlng,{pane:'sitePoints',radius:sitePointRadius(),color:'#fff',weight:1,fillColor:'#c46a27',fillOpacity:.95}),
   onEachFeature:(feature,layer)=>{
     const p=feature.properties||{};
     layer.bindPopup(`<b>${escapeHtml(p.siteName||p.N2KSiteCode||'Natura 2000 site')}</b><br>${escapeHtml(p.N2KSiteCode||'')} · ${escapeHtml(p.countryCode||'')}<br>${layer.getLatLng().lat.toFixed(5)}, ${layer.getLatLng().lng.toFixed(5)}`);
@@ -437,6 +440,14 @@ map.on('overlayadd overlayremove',event=>{
   if(event.layer===sitePoints) refreshLayerStatus('points');
   if(event.layer===habitatLayer) refreshLayerStatus('polygons');
 });
+// Open every link that leaves this page in a new tab, so the map view is kept. This also covers links that
+// Leaflet adds itself (attribution prefix) and any link in popups.
+document.addEventListener('click',event=>{
+  const link=event.target.closest&&event.target.closest('a[href]');
+  if(!link||link.origin===location.origin||link.getAttribute('href').startsWith('#')) return;
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+},true);
 map.on('moveend',updateSitePoints);
 map.whenReady(updateSitePoints);
 </script>

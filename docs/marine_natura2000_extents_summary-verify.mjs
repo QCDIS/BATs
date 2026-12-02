@@ -268,6 +268,24 @@ await page.locator('.mapwrap').scrollIntoViewIfNeeded();
 await page.locator('.mapwrap').screenshot({ path: shot('map_mobile.png') });
 await page.close();
 
+// ---------- 9b. links open in a new tab ----------
+page = await open();
+const attrLinks = page.locator('.leaflet-control-attribution a');
+const nAttr = await attrLinks.count();
+check('map credit links present (Leaflet, OpenStreetMap)', nAttr >= 2, `${nAttr} links`);
+for (let i = 0; i < nAttr; i++) {
+  const link = attrLinks.nth(i); const text = (await link.textContent()).trim();
+  const [tab] = await Promise.all([page.context().waitForEvent('page', { timeout: 15000 }).catch(() => null), link.click()]);
+  check(`credit link "${text}" opens in a new tab and keeps the map`, !!tab && page.url().startsWith(base), tab ? 'new tab' : 'no new tab');
+  if (tab) await tab.close();
+}
+const cardLink = page.locator('main a[href^="http"]').first();
+const [cardTab] = await Promise.all([page.context().waitForEvent('page', { timeout: 15000 }).catch(() => null), cardLink.click()]);
+check('dataset reference link opens in a new tab', !!cardTab && page.url().startsWith(base), cardTab ? 'new tab' : 'no new tab');
+if (cardTab) await cardTab.close();
+check('no JS errors (links)', page.errs.length === 0, page.errs.join(' | '));
+await page.close();
+
 // ---------- 10. offline/failure handling ----------
 const ctx = await browser.newContext();
 page = await ctx.newPage();
@@ -281,3 +299,4 @@ await ctx.close();
 await browser.close();
 const nFail = results.filter(r => !r.ok).length;
 console.log(`\n${results.length - nFail}/${results.length} passed`);
+process.exitCode = nFail ? 1 : 0;

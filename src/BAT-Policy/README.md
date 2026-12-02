@@ -23,6 +23,8 @@ run_sdm_batch.py   BAT-marine_habitat_      BAT-temporal_trends       BAT-eDNA_P
 
 **Everything it writes is supporting information, not an official assessment.** Every brief and table says so.
 
+The EU legal and policy framework these outputs can feed (Habitats/Birds Directives, MSFD, Nature Restoration Regulation, 30x30, CFP, regional seas, …), with a sourced findings table (status Dec 2026), is in [docs/POLICY.md](../../docs/POLICY.md) ([single-page HTML](../../docs/POLICY.html)).
+
 ## Quick start
 
 ```powershell
@@ -175,7 +177,6 @@ run on a cluster.
 
 | Path | Purpose |
 |---|---|
-| [`POLICY.md`](POLICY.md) | EU legal and policy framework (Habitats/Birds Directives, MSFD, Nature Restoration Regulation, 30x30, CFP, regional seas, …) mapped to the BAT outputs, with a sourced findings table (status Dec 2026) |
 | `PLAN-BATs_for_policy.md` | The plan this folder implements (all BAT outputs → policy uses, use cases, gaps, roadmap) |
 | `policy_aggregator.py` | The aggregator |
 | `fetch_aois.py`, `aoi/` | AOI library and its builder |

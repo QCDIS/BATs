@@ -88,6 +88,7 @@ summary and main communities. Rebuild it with `/graphify` in Claude Code.
 - [Marine SDM for NaaVRE plan](./docs/PLAN-Marine%20SDM%20for%20BMD%20in%20the%20NaaVRE-20261125.html): plan for running the marine SDM BAT in the NaaVRE.
 - [Marine study areas and Natura 2000 extents](./docs/marine_natura2000_extents_summary.html): interactive map of the study extents used by the BATs, with Natura 2000 site points and habitat polygons, a loading status for each layer, clustered site points, popups and feature highlighting.
 - [BAT outputs for policy makers](./src/BAT-Policy/PLAN-BATs_for_policy.md): plan for turning BAT outputs into indicators, maps and reporting templates for marine policy (MSFD, Habitats/Birds Directives, MPAs, MSP); implemented in [src/BAT-Policy](./src/BAT-Policy/README.md).
+- [EU marine policy framework for the BATs](./docs/POLICY.md) ([single-page HTML](./docs/POLICY.html)): sourced overview (status Dec 2026) of the EU laws, strategies, reporting obligations and regional sea conventions the BAT outputs can support, with a findings table, gaps and unverified items.
 - [GBIF vs. OBIS](./docs/GBIF-OBIS_WoRMS.md): how the two handle taxonomic names and identifiers (WoRMS).
 - The MPA Europe data paper (PDF) the SDM BAT is based on.
 

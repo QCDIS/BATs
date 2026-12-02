@@ -1,0 +1,1680 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EU marine policy for BATs</title>
+<meta name="description" content="EU legal and policy framework that the BMD marine Biodiversity Analysis Tools can support, with a sourced findings table (status December 2026).">
+<style>
+:root {
+  --bg: #fbfbf9; --surface: #ffffff; --surface-2: #f2f3ef; --text: #1d2125; --muted: #5b636b;
+  --border: #dde0da; --accent: #0b6e8a; --accent-soft: #e3f1f5; --flag-bg: #fff1d6; --flag-text: #8a5300;
+  --mark: #ffe58a; --shadow: 0 1px 2px rgba(0,0,0,.05);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171a; --surface: #1b1f23; --surface-2: #22272c; --text: #e6e8ea; --muted: #9aa3ab;
+    --border: #30363c; --accent: #5cc2de; --accent-soft: #163640; --flag-bg: #3d2e10; --flag-text: #f3c467;
+    --mark: #6b5a12; --shadow: none; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171a; --surface: #1b1f23; --surface-2: #22272c; --text: #e6e8ea; --muted: #9aa3ab;
+  --border: #30363c; --accent: #5cc2de; --accent-soft: #163640; --flag-bg: #3d2e10; --flag-text: #f3c467;
+  --mark: #6b5a12; --shadow: none; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+a { color: var(--accent); text-underline-offset: 2px; overflow-wrap: anywhere; }
+code { font: .88em ui-monospace, SFMono-Regular, Consolas, monospace; background: var(--surface-2);
+  padding: .1em .35em; border-radius: 4px; overflow-wrap: anywhere; }
+.layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 40px; max-width: 1440px;
+  margin: 0 auto; padding: 0 24px; }
+nav.toc { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 28px 0 40px; font-size: 14px; }
+nav.toc .label { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+nav.toc ul { list-style: none; margin: 0; padding: 0; }
+nav.toc ul ul { padding-left: 12px; border-left: 1px solid var(--border); margin: 2px 0 6px 4px; }
+nav.toc a { display: block; padding: 3px 8px; border-radius: 6px; color: var(--muted); text-decoration: none; line-height: 1.35; }
+nav.toc a:hover { color: var(--text); background: var(--surface-2); }
+nav.toc a.active { color: var(--accent); background: var(--accent-soft); }
+main { min-width: 0; padding: 28px 0 80px; }
+header.top { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 8px; }
+.eyebrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { font-size: 12px; padding: 2px 10px; border-radius: 999px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+button.theme { font: inherit; font-size: 13px; color: var(--text); background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+h1 { font-size: clamp(28px, 4vw, 38px); line-height: 1.15; margin: 14px 0 12px; letter-spacing: -.01em; }
+.lead { font-size: 17px; color: var(--text); max-width: 80ch; }
+.lead p { margin: 0; }
+h2 { font-size: 25px; margin: 56px 0 14px; padding-top: 8px; border-top: 1px solid var(--border); letter-spacing: -.005em; }
+h3 { font-size: 19px; margin: 36px 0 8px; }
+main > p, main > ul, main > ol { max-width: 82ch; }
+li { margin: 3px 0; }
+.flag { display: inline-block; font-size: 11.5px; font-weight: 600; line-height: 1.5; padding: 0 7px; border-radius: 999px;
+  background: var(--flag-bg); color: var(--flag-text); white-space: nowrap; }
+.tw { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); margin: 16px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.45; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+th { background: var(--surface-2); font-weight: 600; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover td { background: var(--surface-2); }
+#findings .tw { max-height: 78vh; }
+#findings th { position: sticky; top: 0; z-index: 1; }
+#findings td:first-child { color: var(--muted); font-variant-numeric: tabular-nums; }
+#findings td:nth-child(2) { font-weight: 600; min-width: 130px; }
+#findings td:nth-child(4) { min-width: 240px; }
+#findings td:nth-child(6) { min-width: 180px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0 4px; }
+.controls input[type=search], .controls select { font: inherit; font-size: 14px; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; }
+.controls input[type=search] { flex: 1 1 260px; min-width: 0; }
+.controls select { flex: 0 1 260px; min-width: 0; }
+.controls label { font-size: 14px; display: flex; gap: 6px; align-items: center; }
+.count { font-size: 13px; color: var(--muted); margin-left: auto; }
+mark { background: var(--mark); color: inherit; border-radius: 2px; }
+.note { font-size: 13px; color: var(--muted); }
+footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+details.mtoc { display: none; }
+@media (max-width: 960px) {
+  .layout { grid-template-columns: minmax(0, 1fr); padding: 0 16px; gap: 0; }
+  nav.toc { display: none; }
+  details.mtoc { display: block; margin: 16px 0 0; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+  details.mtoc summary { cursor: pointer; padding: 10px 14px; font-weight: 600; font-size: 14px; }
+  details.mtoc nav { padding: 0 8px 12px; font-size: 14px; }
+  details.mtoc ul { list-style: none; padding-left: 8px; margin: 0; }
+  details.mtoc a { display: block; padding: 3px 4px; text-decoration: none; }
+  .count { margin-left: 0; width: 100%; }
+}
+@media print {
+  nav.toc, details.mtoc, .controls, button.theme { display: none !important; }
+  .layout { display: block; }
+  #findings .tw { max-height: none; overflow: visible; }
+  body { background: #fff; color: #000; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Contents"><p class="label">Contents</p><div class="toc">
+<ul>
+<li><a href="#1-purpose-and-scope">1. Purpose and scope</a></li>
+<li><a href="#2-executive-summary-for-policy-makers">2. Executive summary for policy makers</a></li>
+<li><a href="#3-instruments-obligations-and-how-bat-outputs-help">3. Instruments, obligations and how BAT outputs help</a><ul>
+<li><a href="#31-habitats-directive-9243eec">3.1 Habitats Directive 92/43/EEC</a></li>
+<li><a href="#32-birds-directive-2009147ec">3.2 Birds Directive 2009/147/EC</a></li>
+<li><a href="#33-bern-convention-and-the-emerald-network">3.3 Bern Convention and the Emerald Network</a></li>
+<li><a href="#34-msfd-200856ec-decision-eu-2017848-and-the-msfd-review">3.4 MSFD 2008/56/EC, Decision (EU) 2017/848 and the MSFD review</a></li>
+<li><a href="#35-nature-restoration-regulation-eu-20241991">3.5 Nature Restoration Regulation (EU) 2024/1991</a></li>
+<li><a href="#36-eu-biodiversity-strategy-for-2030-com2020-380">3.6 EU Biodiversity Strategy for 2030, COM(2020) 380</a></li>
+<li><a href="#37-marine-action-plan-com2023-102-21-february-2023">3.7 Marine Action Plan, COM(2023) 102 (21 February 2023)</a></li>
+<li><a href="#38-european-ocean-pact-2025-ocean-act-oceaneye-and-the-digital-twin-of-the-ocean">3.8 European Ocean Pact (2025), Ocean Act, OceanEye and the Digital Twin of the Ocean</a></li>
+<li><a href="#39-msp-directive-201489eu-with-red-iii-acceleration-areas">3.9 MSP Directive 2014/89/EU, with RED III acceleration areas</a></li>
+<li><a href="#310-common-fisheries-policy-regulation-eu-no-13802013-art-11">3.10 Common Fisheries Policy, Regulation (EU) No 1380/2013, Art. 11</a></li>
+<li><a href="#311-technical-measures-regulation-eu-20191241-and-deep-sea-regulations-20162336-and-20221614">3.11 Technical measures Regulation (EU) 2019/1241 and deep-sea Regulations 2016/2336 and 2022/1614</a></li>
+<li><a href="#312-climate-adaptation-strategy-climate-law-eucra-and-the-2026-resilience-package">3.12 Climate Adaptation Strategy, Climate Law, EUCRA and the 2026 resilience package</a></li>
+<li><a href="#313-inspire-directive-20072ec-and-its-2025-revision-proposal">3.13 INSPIRE Directive 2007/2/EC and its 2025 revision proposal</a></li>
+<li><a href="#314-open-data-directive-eu-20191024-and-high-value-datasets-regulation-eu-2023138">3.14 Open Data Directive (EU) 2019/1024 and High-Value Datasets Regulation (EU) 2023/138</a></li>
+<li><a href="#315-reporting-regulation-eu-20191010-and-eea-reportnet">3.15 Reporting Regulation (EU) 2019/1010 and EEA Reportnet</a></li>
+<li><a href="#316-emodnet-copernicus-marine-and-the-eu-digital-twin-of-the-ocean">3.16 EMODnet, Copernicus Marine and the EU Digital Twin of the Ocean</a></li>
+<li><a href="#317-ospar">3.17 OSPAR</a></li>
+<li><a href="#318-helcom">3.18 HELCOM</a></li>
+<li><a href="#319-barcelona-convention-unepmap">3.19 Barcelona Convention (UNEP/MAP)</a></li>
+<li><a href="#320-black-sea-bucharest-convention-briefly">3.20 Black Sea (Bucharest Convention), briefly</a></li>
+<li><a href="#321-cbd-kunming-montreal-global-biodiversity-framework">3.21 CBD Kunming-Montreal Global Biodiversity Framework</a></li>
+</ul>
+</li>
+<li><a href="#4-findings-table">4. Findings table</a></li>
+<li><a href="#5-gaps-obligations-the-bats-cannot-support-yet">5. Gaps: obligations the BATs cannot support yet</a></li>
+<li><a href="#6-unverified-items">6. Unverified items</a></li>
+<li><a href="#7-references">7. References</a></li>
+</ul>
+</div>
+</nav>
+<main>
+<header class="top">
+  <div class="eyebrow">
+    <div class="pills"><span class="pill">BAT-Policy</span><span class="pill">Status: December 2026</span><span class="pill">Sources accessed 2026-12-02</span><span class="pill">Supporting information, not legal advice</span></div>
+    <button class="theme" type="button" id="themeBtn" aria-label="Switch colour theme">Theme</button>
+  </div>
+  <h1>Mapping BAT outputs onto EU marine policy</h1>
+  <div class="lead"><p>The marine Biodiversity Analysis Tools (BATs) give the most direct support to obligations that ask for <strong>where protected features are, how much of their habitat a site holds, and how that habitat may change under climate change</strong>. The strongest links are four. The Nature Restoration Regulation asks national plans to set favourable reference areas and re-establishment areas "taking into account … projected changes … due to climate change" (Art. 14(2)). The Habitats Directive Art. 17 asks for "future prospects". MSFD criteria D1C4/D1C5 are primary for Habitats Directive species. The EU and regional 30 % protection targets need network gap analysis. As of 2 December 2026 none of the core directives has been amended. The Ocean Act has not been proposed (now "early 2027"). Draft national restoration plans were due on 1 September 2026. The third MSFD cycle is under way, with the Art. 11 monitoring update due on 15 October 2026. The EU sea area under protection stands at <strong>13.8 %</strong> against a 30 % goal. The BATs cannot yet supply habitat condition, seabed loss and pressure, non-indigenous species, bycatch, Art. 17 population and reference values, or seabird at-sea evidence. Their outputs are supporting information, not official assessments.</p></div>
+  <details class="mtoc"><summary>Contents</summary><nav><div class="toc">
+<ul>
+<li><a href="#1-purpose-and-scope">1. Purpose and scope</a></li>
+<li><a href="#2-executive-summary-for-policy-makers">2. Executive summary for policy makers</a></li>
+<li><a href="#3-instruments-obligations-and-how-bat-outputs-help">3. Instruments, obligations and how BAT outputs help</a><ul>
+<li><a href="#31-habitats-directive-9243eec">3.1 Habitats Directive 92/43/EEC</a></li>
+<li><a href="#32-birds-directive-2009147ec">3.2 Birds Directive 2009/147/EC</a></li>
+<li><a href="#33-bern-convention-and-the-emerald-network">3.3 Bern Convention and the Emerald Network</a></li>
+<li><a href="#34-msfd-200856ec-decision-eu-2017848-and-the-msfd-review">3.4 MSFD 2008/56/EC, Decision (EU) 2017/848 and the MSFD review</a></li>
+<li><a href="#35-nature-restoration-regulation-eu-20241991">3.5 Nature Restoration Regulation (EU) 2024/1991</a></li>
+<li><a href="#36-eu-biodiversity-strategy-for-2030-com2020-380">3.6 EU Biodiversity Strategy for 2030, COM(2020) 380</a></li>
+<li><a href="#37-marine-action-plan-com2023-102-21-february-2023">3.7 Marine Action Plan, COM(2023) 102 (21 February 2023)</a></li>
+<li><a href="#38-european-ocean-pact-2025-ocean-act-oceaneye-and-the-digital-twin-of-the-ocean">3.8 European Ocean Pact (2025), Ocean Act, OceanEye and the Digital Twin of the Ocean</a></li>
+<li><a href="#39-msp-directive-201489eu-with-red-iii-acceleration-areas">3.9 MSP Directive 2014/89/EU, with RED III acceleration areas</a></li>
+<li><a href="#310-common-fisheries-policy-regulation-eu-no-13802013-art-11">3.10 Common Fisheries Policy, Regulation (EU) No 1380/2013, Art. 11</a></li>
+<li><a href="#311-technical-measures-regulation-eu-20191241-and-deep-sea-regulations-20162336-and-20221614">3.11 Technical measures Regulation (EU) 2019/1241 and deep-sea Regulations 2016/2336 and 2022/1614</a></li>
+<li><a href="#312-climate-adaptation-strategy-climate-law-eucra-and-the-2026-resilience-package">3.12 Climate Adaptation Strategy, Climate Law, EUCRA and the 2026 resilience package</a></li>
+<li><a href="#313-inspire-directive-20072ec-and-its-2025-revision-proposal">3.13 INSPIRE Directive 2007/2/EC and its 2025 revision proposal</a></li>
+<li><a href="#314-open-data-directive-eu-20191024-and-high-value-datasets-regulation-eu-2023138">3.14 Open Data Directive (EU) 2019/1024 and High-Value Datasets Regulation (EU) 2023/138</a></li>
+<li><a href="#315-reporting-regulation-eu-20191010-and-eea-reportnet">3.15 Reporting Regulation (EU) 2019/1010 and EEA Reportnet</a></li>
+<li><a href="#316-emodnet-copernicus-marine-and-the-eu-digital-twin-of-the-ocean">3.16 EMODnet, Copernicus Marine and the EU Digital Twin of the Ocean</a></li>
+<li><a href="#317-ospar">3.17 OSPAR</a></li>
+<li><a href="#318-helcom">3.18 HELCOM</a></li>
+<li><a href="#319-barcelona-convention-unepmap">3.19 Barcelona Convention (UNEP/MAP)</a></li>
+<li><a href="#320-black-sea-bucharest-convention-briefly">3.20 Black Sea (Bucharest Convention), briefly</a></li>
+<li><a href="#321-cbd-kunming-montreal-global-biodiversity-framework">3.21 CBD Kunming-Montreal Global Biodiversity Framework</a></li>
+</ul>
+</li>
+<li><a href="#4-findings-table">4. Findings table</a></li>
+<li><a href="#5-gaps-obligations-the-bats-cannot-support-yet">5. Gaps: obligations the BATs cannot support yet</a></li>
+<li><a href="#6-unverified-items">6. Unverified items</a></li>
+<li><a href="#7-references">7. References</a></li>
+</ul>
+</div>
+</nav></details>
+</header>
+<h2 id="1-purpose-and-scope">1. Purpose and scope</h2>
+<p>This document maps the outputs of the BMD marine BATs onto the EU legal acts, strategies, action plans and reporting obligations that concern marine biodiversity. It also covers the related regional sea conventions (OSPAR, HELCOM, Barcelona, Bucharest), the Bern Convention and the CBD Kunming-Montreal Global Biodiversity Framework (GBF). For each instrument it describes what the text says, by when, and which BAT outputs can help. It names the outputs as <code>src/BAT-Policy</code> writes them (README and PLAN-BATs_for_policy.md, sections 2, 3, 6 and 8). The pilot sites are NL2008001 Doggersbank and ESZZ16001 (Gulf of Lion canyon system), with comparison sites DE1003301 Doggerbank and NL2008002 Klaverbank.</p>
+<p><strong>Status: as of December 2026. Access date for every source: 2026-12-02.</strong> Everything the BATs and <code>policy_aggregator.py</code> produce is <strong>supporting information, not an official assessment</strong>. This document describes what the instruments say and how outputs can help. It is not legal advice, and it does not say what any authority has to do.</p>
+<p><strong>How sources were checked.</strong> The EUR-Lex web front end (eur-lex.europa.eu) blocked automated fetching: it returned a bot challenge (HTTP 202) or an empty body. Legal texts were therefore read in one of three ways:</p>
+<ul>
+<li>the official Journal text, through the EU Publications Office Cellar resolver (<code>http://publications.europa.eu/resource/celex/&lt;CELEX&gt;</code>): NRR, CFP, technical measures, INSPIRE, HVD, EMFAF, Space Programme, Climate Law, Biodiversity Strategy, Adaptation Strategy;</li>
+<li>legislation.gov.uk "as originally adopted" copies: MSFD articles, Decision 2017/848 Annex, MSP Directive Art. 15;</li>
+<li>the EUR-Lex page opened in a browser: Habitats and Birds Directives, consolidated.</li>
+</ul>
+<p>The Cellar and legislation.gov.uk copies are original OJ versions, not consolidated ones. The legislation.gov.uk annex of Decision 2017/848 shows UK-adapted wording in places, but its criteria and tables are the same. Several Eionet, EEA/BISE and Council of Europe pages were unreachable on the access date (TLS errors, HTTP 503 or 403). Items that rest only on search snippets or background knowledge are marked "<span class="flag">unverified</span>" in the findings table and listed in section 6. The findings table cites the URL that was actually checked. Where that is not EUR-Lex, the canonical EUR-Lex link is given in section 7.</p>
+<p><strong>URL check (2026-12-02).</strong> Every URL in this document was requested once. 61 answered HTTP 200 directly. The 15 EUR-Lex links (and the ELI link of Delegated Regulation 2025/2191) answer automated requests with a bot challenge, so each was opened in a browser; all load and show the act cited. The Council press release of 30 Sep 2026, the Council of Europe Emerald barometer page and the EP Legislative Train page on climate resilience refuse automated requests (HTTP 403) but load in a browser. Five URLs could not be opened on the access date and remain unverified: three Eionet CDR pages (<code>cdr.eionet.europa.eu</code>, TLS/connection failure), the BISE State of Nature page (HTTP 503, "Temporary disruption to European Environment Agency online services") and the WISE-Marine Art. 8 view (<code>water.europa.eu</code>, connection failure). Re-check these once the EEA services are back.</p>
+<h2 id="2-executive-summary-for-policy-makers">2. Executive summary for policy makers</h2>
+<p>Ten hooks matter most. Each one names the BAT outputs that serve it.</p>
+<p><strong>1. NRR Art. 14(2), climate projections in restoration plans.</strong> Regulation (EU) 2024/1991 asks Member States to set favourable reference areas and "areas most suitable for re-establishment" while taking projected climate change into account. For species, it asks for sufficient habitat quantity and quality (<a href="http://publications.europa.eu/resource/celex/32024R1991">NRR OJ text</a>). The SDM change under 5 SSPs × 2050/2100 (<code>species_indicators.csv</code>) and the refugia rasters (<code>refugia_*_cog.tif</code>) are the closest fit of any BAT output to any legal text. Draft plans were due <strong>1 September 2026</strong>. The Commission has 6 months to comment, and final plans follow about a year after submission (<a href="https://environment.ec.europa.eu/news/eu-countries-submit-draft-plans-restoring-nature-2026-09-01_en">Commission, 1 Sep 2026</a>). Revisions are due by <strong>30 June 2032</strong>.</p>
+<p><strong>2. Habitats Directive Art. 17, "future prospects".</strong> Art. 1(i) defines favourable status in forward-looking terms: a range "neither being reduced nor … likely to be reduced for the foreseeable future". <code>art17_support.csv</code> gives a future-prospects reading with a confidence label. The 2019–2024 reports were due in 2025. The State of Nature report was expected in "late 2026" but was not confirmed as published by 2 December 2026 (<a href="https://data.consilium.europa.eu/doc/document/ST-6341-2026-INIT/en/pdf">Council 6341/26</a>). The SSP horizons (2050, 2100) are much longer than the roughly 12-year future-prospects horizon <span class="flag">unverified</span>. They are best presented as climate-threat context.</p>
+<p><strong>3. MSFD third cycle.</strong> The Art. 8/9/10 updates were due 15 October 2024. The Art. 11 monitoring update was due <strong>15 October 2026</strong> <span class="flag">unverified</span>. The programmes of measures follow, with dates not confirmed. Under Decision 2017/848, D1C4 (distribution) and D1C5 (habitat for the species) are primary criteria for Habitats Directive Annex II/IV/V species (<a href="https://www.legislation.gov.uk/eudn/2017/848/annex">2017/848 Annex</a>). <code>msfd_broad_habitat_types.csv</code> gives the extent of the 22 benthic broad habitat types.</p>
+<p><strong>4. 30/10 protection targets.</strong> The Biodiversity Strategy aims to legally protect 30 % of EU seas and strictly protect 10 % by 2030. The EEA puts current marine protection at <strong>13.8 %</strong> (2024 data) and judges the target "unlikely" to be met (<a href="https://www.eea.europa.eu/en/analysis/indicators/marine-protected-areas-in-europes-seas">EEA</a>). <code>network_comparison.csv</code>, <code>richness_*_cog.tif</code> and the refugia rasters support gap analysis and the choice of strictly protected areas. The GBF Target 3, OSPAR, HELCOM and Barcelona 30 % targets work the same way.</p>
+<p><strong>5. CFP Art. 11 and the Dogger Bank.</strong> Delegated Regulation (EU) 2025/2191 (OJ 29.10.2025) bans mobile bottom-contacting gear in parts of the Dogger Bank to protect sandbank habitat 1110. It covers the pilot <strong>NL2008001</strong> and the comparison site DE1003301 (<a href="https://data.consilium.europa.eu/doc/document/ST-12186-2025-INIT/en/pdf">Council ST 12186/25</a>). Art. 11(3) asks the initiating Member State for "scientific evidence in support". Habitat maps, <code>protected_habitat_types.csv</code> and site briefs (<code>brief.html</code>) are this kind of evidence. <code>trends_protected_taxa.csv</code> and eDNA can help follow up the measures.</p>
+<p><strong>6. Marine Action Plan.</strong> Member States were asked to ban mobile bottom fishing in Natura 2000 MPAs that protect the seabed, to phase it out in all MPAs by 2030, and to adopt bycatch measures for named species by 2023/2024 (<a href="https://oceans-and-fisheries.ec.europa.eu/system/files/2023-02/COM-2023-102_en.pdf">COM(2023) 102</a>). No Commission progress report was found.</p>
+<p><strong>7. Ocean Pact and Ocean Act.</strong> The Ocean Pact (COM(2025) 281, 5 June 2025) announced an Ocean Act that would revise the MSP Directive. The Act is <strong>not yet proposed</strong>: the Commission now indicates early 2027 (<a href="https://www.europarl.europa.eu/legislative-train/theme-sustaining-our-quality-of-life-food-security-water-and-nature/file-ocean-act">EP Legislative Train</a>). OceanEye was presented on 3 June 2026, and the Digital Twin of the Ocean is to be operational by 2030. The Argo workflow, RO-Crate and COG outputs align technically with this direction.</p>
+<p><strong>8. MSP revisions.</strong> 20 of 22 coastal Member States have adopted plans. The Commission finds that the ecosystem-based approach in most plans is "largely narrative" (<a href="https://www.cdep.ro/afaceri_europene/CE/2026/COM_2026_174_1_EN_ACT_part1_v4.pdf">COM(2026) 174</a>). Protected-species richness and refugia layers can make it spatial.</p>
+<p><strong>9. Regional conventions.</strong></p>
+<ul>
+<li>OSPAR's network covered 12.0 % of its maritime area at the end of 2025. Its Intermediate Assessment 2029 builds in climate change for the first time.</li>
+<li>HELCOM's Red List II (2025) replaces the 2013 lists. The protected list should be updated to it.</li>
+<li>Barcelona COP24 (December 2025) changed the SPA/BD Protocol Annex II/III. Its habitat Reference List is EUNIS-based, so it matches <code>protected_habitat_types.csv</code> directly.</li>
+</ul>
+<p><strong>10. Data rules cut both ways.</strong> The High-Value Datasets Regulation (2023/138) asks for environmental datasets, including Habitats Directive Art. 17 and MSFD data, to be released under CC BY 4.0 or more open terms (<a href="http://publications.europa.eu/resource/celex/32023R0138">HVD OJ text</a>). Layers derived from the MPA Europe SDMs carry a CC BY-NC licence. They cannot become official high-value datasets without a licence change. The licence lineage recorded in the RO-Crate makes this visible.</p>
+<h2 id="3-instruments-obligations-and-how-bat-outputs-help">3. Instruments, obligations and how BAT outputs help</h2>
+<h3 id="31-habitats-directive-9243eec">3.1 Habitats Directive 92/43/EEC</h3>
+<p><strong>Legal basis and articles.</strong> The latest consolidated text is dated 01.07.2013. No amendment since then was found (<a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01992L0043-20130701">HD consolidated</a>). The marine-relevant articles are:</p>
+<ul>
+<li>Art. 1(e) and 1(i): favourable conservation status. A species' range must be "neither being reduced nor … likely to be reduced for the foreseeable future", and there must be, and "will probably continue to be", a sufficiently large habitat.</li>
+<li>Art. 4: site proposal on the Annex III criteria, adapted "in the light of the results of the surveillance". SACs to be designated within six years of SCI adoption.</li>
+<li>Art. 6: conservation measures (6(1)), avoiding deterioration (6(2)), appropriate assessment (6(3)) and derogation (6(4)).</li>
+<li>Art. 11: surveillance across the whole territory.</li>
+<li>Art. 12(4): a system to monitor incidental capture and killing of Annex IV(a) species.</li>
+<li>Art. 17: a report every six years, plus a Commission composite report "not later than two years after receipt".</li>
+</ul>
+<p>Annex I marine types are 1110–1180 and 8330; 1120* Posidonia beds and 1150* coastal lagoons are priority types. Annex IV(a) lists all cetaceans and all marine turtles. Annex II lists harbour porpoise, bottlenose dolphin, three seals, monk seal*, loggerhead* and green turtle*, sturgeon*, <em>Alosa</em> spp. and sea lamprey.</p>
+<p><strong>Obligations and status.</strong> The 2019–2024 Art. 17 reports ("2025 reporting") were due in 2025. The Commission says so, and a CDR snippet gives the date as 31 July 2025 <span class="flag">unverified</span>. The Commission told the Council in February 2026 that the EEA's next State of Nature report was "due in late 2026" (<a href="https://data.consilium.europa.eu/doc/document/ST-6341-2026-INIT/en/pdf">Council 6341/26</a>). BISE said 2027 <span class="flag">unverified</span>. Publication by 2 December 2026 could not be confirmed. Under Art. 17(2) the composite report falls due about July 2027 at the latest.</p>
+<p>Species are assessed on Range, Population, Habitat for the species and Future prospects. Habitats are assessed on Range, Area, Structure and functions and Future prospects. Future prospects come from a matrix of future trends, which weigh threats against measures, and current status. Range may be calculated "using a modelling tool … from modelled distribution" (<a href="https://data.jncc.gov.uk/data/0305fb6a-9c51-4a9f-a099-f954b1ad3f98/habitats-regulations-reporting-2019-2024-approach.pdf">JNCC 2026</a>).</p>
+<p>The directive has not been amended. A stress test of both nature directives runs through 2026, with a final report due at the end of 2026; publication was not confirmed. Its scope includes Art. 6, monitoring and reporting, and annex updates (<a href="https://green-forum.ec.europa.eu/nature-and-biodiversity/stress-test-birds-and-habitats-directives_en">Green Forum</a>). The Omnibus VIII regulation on speeding up environmental assessments streamlines Art. 6(3) assessment without amending the directive. The Council agreed its mandate on 30 September 2026 (<a href="https://www.consilium.europa.eu/en/press/press-releases/2026/09/30/simplification-council-agrees-negotiating-stance-to-fast-track-environmental-assessments/">Council</a>).</p>
+<p><strong>How BAT outputs help.</strong></p>
+<ul>
+<li><code>eu_protected_marine_species.csv</code> and <code>eu_protected_marine_habitats.csv</code> give the Annex II/IV/V and Annex I checklist for any area.</li>
+<li><code>species_indicators.csv</code> and <code>art17_support.csv</code> provide, per taxon:</li>
+<li>modelled habitat for the species now;</li>
+<li>the share of regional suitable habitat inside the site, which is evidence for Art. 4/Annex III site importance and the Art. 17(2) "contribution of Natura 2000";</li>
+<li>projected change per SSP and period;</li>
+<li>a future-prospects reading (poor, inadequate, uncertain, good or slight decline) with a high/medium/low confidence label.</li>
+<li><code>protected_habitat_types.csv</code> lists 1110, 1120*, 1170 and 1180 as EUSeaMap-based candidates. 1120* is a priority type, which brings in the stricter Art. 6(4) second subparagraph.</li>
+<li><code>richness_*_cog.tif</code> and <code>refugia_*_cog.tif</code> give spatial context for Art. 6(3) screening.</li>
+<li><code>edna_protected_detections.csv</code>, the Darwin Core occurrences and <code>trends_protected_taxa.csv</code> add presence evidence for Art. 11 surveillance.</li>
+</ul>
+<p><strong>Limits.</strong> The SSP periods (2030–2050 and 2080–2100) run well past the roughly 12-year future-prospects horizon of the 2013–2018 guidelines; the 2019–2024 horizon is unverified. The model readings fit best as evidence of climate "threats" feeding the future-trend judgement, not as the conclusion itself. The BATs give no population size, no Favourable Reference Values, no structure-and-functions condition and no bycatch monitoring. The habitat types 1130, 1140, 1150, 1160 and 8330 cannot be inferred from EUNIS.</p>
+<h3 id="32-birds-directive-2009147ec">3.2 Birds Directive 2009/147/EC</h3>
+<p><strong>Legal basis and articles.</strong> Art. 4(1)–(2) asks Member States to classify the most suitable territories as SPAs "in the geographical sea and land area". This covers Annex I species and regularly occurring migratory species, including moulting, wintering and staging areas. Art. 4(3) requires SPAs to form "a coherent whole". Art. 12(1), as amended by Regulation (EU) 2019/1010, sets a six-yearly report "in the same year as" the Habitats Directive Art. 17 report, in an aligned format (<a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009L0147-20190626">BD consolidated</a>; <a href="http://publications.europa.eu/resource/celex/32019R1010">2019/1010</a>).</p>
+<p><strong>Status.</strong> The 2019–2024 Art. 12 reports were due in 2025 (<a href="https://data.consilium.europa.eu/doc/document/ST-6341-2026-INIT/en/pdf">Council 6341/26</a>). The directive is unamended, and the same stress test covers it.</p>
+<p><strong>How BAT outputs help, and limits.</strong> The protected species list carries Birds Directive Annex I seabirds. SDM outputs and <code>trends_protected_taxa.csv</code> can add context where seabird taxa are modelled or recorded. The BATs hold no seabird at-sea survey or tracking data, so they cannot support SPA identification or Art. 12 population trends in a meaningful way. See section 5.</p>
+<h3 id="33-bern-convention-and-the-emerald-network">3.3 Bern Convention and the Emerald Network</h3>
+<p><strong>Framework.</strong> Resolution No. 8 (2012) sets six-yearly reporting on conservation status. For 2019–2024 the Bern Convention adopted the EU Art. 17 approach. JNCC confirms this and notes that birds were not included in the 2019–2024 Resolution 8 round (<a href="https://data.jncc.gov.uk/data/0305fb6a-9c51-4a9f-a099-f954b1ad3f98/habitats-regulations-reporting-2019-2024-approach.pdf">JNCC 2026</a>). Three further points rest only on snippets <span class="flag">unverified</span>:</p>
+<ul>
+<li>the 2019–2024 format is T-PVS/PA(2024)14;</li>
+<li>a 2023 working group proposed that marine features be reported voluntarily;</li>
+<li>the Emerald barometer draws on EU Parties' Art. 12/17 data.</li>
+</ul>
+<p><strong>How BAT outputs help.</strong> EU Member States in practice meet these duties through Natura 2000 and Art. 17. For non-EU Parties such as the UK and Norway, <code>art17_support.csv</code> uses the same parameter logic. The protected list does not include Bern Appendices, which is a known gap.</p>
+<h3 id="34-msfd-200856ec-decision-eu-2017848-and-the-msfd-review">3.4 MSFD 2008/56/EC, Decision (EU) 2017/848 and the MSFD review</h3>
+<p><strong>Legal basis and articles.</strong></p>
+<ul>
+<li>Art. 17 sets a six-yearly update of the assessment (Art. 8), the GES determination (Art. 9), targets (Art. 10), monitoring (Art. 11) and programmes of measures (Art. 13) (<a href="https://www.legislation.gov.uk/eudr/2008/56/article/17">Art. 17</a>).</li>
+<li>Art. 13(4) asks programmes of measures to include spatial protection measures that build "coherent and representative networks" of MPAs, including SACs, SPAs and regional-convention MPAs (<a href="https://www.legislation.gov.uk/eudr/2008/56/article/13">Art. 13</a>).</li>
+<li>Decision 2017/848 sets the criteria:</li>
+<li>D1C4 (distributional range) and D1C5 (habitat for the species) are primary for Habitats Directive Annex II/IV/V species;</li>
+<li>D1C1 (bycatch) and D1C2 (abundance) are primary;</li>
+<li>D2C1 (new non-indigenous species per 6-year period) is primary;</li>
+<li>D6C1–D6C5 cover seabed loss and disturbance, with D6C4/D6C5 assessed per benthic broad habitat type;</li>
+<li>Table 2 lists 22 benthic broad habitat types keyed to EUNIS codes MA–MG (<a href="https://www.legislation.gov.uk/eudn/2017/848/annex">2017/848 Annex</a>).</li>
+<li>In June 2023 EU Marine Directors endorsed seabed thresholds: no more than 2 % of seabed irreversibly lost and no more than 25 % adversely affected (<a href="https://environment.ec.europa.eu/news/eu-green-week-first-ever-eu-wide-criteria-seabed-protection-2023-06-08_en">Commission</a>).</li>
+</ul>
+<p><strong>Deadlines and status.</strong> The third cycle is labelled 2024–2030, and the Art. 8/9/10 updates were due 15 October 2024 (<a href="https://environment.ec.europa.eu/topics/marine-and-coastal-environment/implementation-marine-strategy-framework-directive_en">DG ENV</a>). No Commission Art. 12 assessment of the 2024 reports was found. The Art. 11 monitoring update was due 15 October 2026 through Reportnet 3, and guidance GD21 was adopted on 24 April 2026 (both unverified, snippets). A third-cycle programme of measures around 2027, reported by 31 March 2028, is an inference only. The evaluation SWD(2025) 50 (6 March 2025) found GES not reached by 2020 and pointed to "data issues" (<a href="https://environment.ec.europa.eu/news/commission-evaluates-sea-protection-and-bathing-water-quality-laws-2025-03-06_en">Commission</a>). A revision consultation ran from 16 December 2025 to 9 March 2026, to be coordinated with the Ocean Act (<a href="https://environment.ec.europa.eu/news/commission-launches-consultation-marine-protection-rules-2025-12-16_en">Commission</a>). No legislative proposal was found by 2 December 2026, so the Directive and Decision 2017/848 stand unchanged.</p>
+<p><strong>How BAT outputs help.</strong></p>
+<ul>
+<li><code>msfd_broad_habitat_types.csv</code> and <code>msfd_support.csv</code> give broad habitat type extent and heterogeneity, derived from the EUNIS zone and substrate. This is the "natural extent" denominator that the D6C4/D6C5 percentages need.</li>
+<li><code>species_indicators.csv</code> serves D1C4/D1C5 for Habitats Directive species. The SSP projections help separate climate-driven range shifts from pressure effects.</li>
+<li>eDNA detections, Darwin Core occurrences and alpha/beta diversity fit the Art. 11 monitoring update.</li>
+<li><code>trends_protected_taxa.csv</code> is at most a proxy for D1C2, because occurrence reporting rates are not abundance.</li>
+<li><code>network_comparison.csv</code> and <code>brief.html</code> support the Art. 13(4) MPA-network element.</li>
+</ul>
+<p><strong>Limits.</strong> The BATs measure no loss or pressure (D6C1–D6C5), do not flag non-indigenous species (D2), and have no bycatch data (D1C1). Reference regions are rectangles, not official MSFD sub-region polygons.</p>
+<h3 id="35-nature-restoration-regulation-eu-20241991">3.5 Nature Restoration Regulation (EU) 2024/1991</h3>
+<p><strong>Legal basis and articles.</strong> The Regulation entered into force on 18 August 2024 (<a href="http://publications.europa.eu/resource/celex/32024R1991">NRR OJ text</a>).</p>
+<p>Art. 5 covers marine ecosystems:</p>
+<ul>
+<li>5(1): restoration measures on at least 30 % / 60 % / 90 % of the area of Annex II groups 1–6 that is not in good condition, by 2030 / 2040 / 2050. Group 7 (soft sediments down to 1,000 m) has its own targets.</li>
+<li>5(2): re-establishment towards the favourable reference area (30 % / 60 % / 100 %).</li>
+<li>5(5): restoring the habitats of Annex III species, Habitats Directive Annex II/IV/V marine species and Birds Directive birds.</li>
+<li>5(6): choosing the "most suitable areas" from Art. 17, Art. 12 and MSFD reporting.</li>
+<li>5(7): making unknown condition known, for at least 50 % of groups 1–6 by 2030 and all of them by 2040.</li>
+<li>5(8): ecological coherence and connectivity.</li>
+</ul>
+<p>Annex II uses the EUNIS marine typology as revised in 2022, cross-walked to Habitats Directive Annex I types. Annex III lists 22 entries, mainly elasmobranchs and salmonids.</p>
+<p>The planning articles set out what a plan contains:</p>
+<ul>
+<li>Art. 14(2): habitat area and maps, area not in good condition, favourable reference area "taking into account … projected changes to environmental conditions due to climate change", and the areas most suitable for re-establishment "in view of ongoing and projected changes … due to climate change".</li>
+<li>Art. 15(3)(a): "indicative maps of potential areas to be restored".</li>
+<li>Art. 20: monitoring at least every 6 years. Art. 20(8) asks for INSPIRE-compliant public data. Art. 20(9) names GIS, Copernicus, "artificial intelligence, advanced data analysis".</li>
+<li>Art. 21: reporting, including "geographically referenced maps".</li>
+</ul>
+<p><strong>Deadlines and status.</strong></p>
+<ul>
+<li>Draft plans (Art. 16): 1 September 2026. Counts of submissions conflict between secondary sources: 7 submitted vs 20 missing <span class="flag">unverified</span>.</li>
+<li>Commission observations: within 6 months, so around 1 March 2027.</li>
+<li>Final plans: within one year of submission (<a href="https://environment.ec.europa.eu/news/eu-countries-submit-draft-plans-restoring-nature-2026-09-01_en">Commission</a>).</li>
+<li>Plan format: Implementing Regulation (EU) 2025/912, submitted via Reportnet 3 (<a href="http://publications.europa.eu/resource/celex/32025R0912">2025/912</a>).</li>
+<li>Reports: area under restoration by 30 June 2028 and then every 3 years; a full report with maps by 30 June 2031.</li>
+<li>Plan revisions: by 30 June 2032 and 2042, taking climate projections into account.</li>
+<li>Commission evaluation: by 31 December 2033 (Art. 26).</li>
+</ul>
+<p><strong>How BAT outputs help.</strong></p>
+<ul>
+<li>The SDM SSP change in <code>species_indicators.csv</code> and <code>refugia_*_cog.tif</code> answer Art. 14(2)'s climate-projection inputs for species habitats and re-establishment areas.</li>
+<li><code>richness_*_cog.tif</code> and the share of regional habitat support the "most suitable areas" choice under Art. 5(6).</li>
+<li><code>protected_habitat_types.csv</code> and the EUNIS class maps link to Annex II groups. The EUNIS codes overlap, for example MB252 <em>Posidonia</em>, which corresponds to 1120.</li>
+<li>The heterogeneity ratio and terrain speak to connectivity and coherence under Art. 5(8).</li>
+<li>eDNA and trend outputs feed Art. 20 monitoring.</li>
+<li>The COG maps match the Art. 15(3)(a) and Art. 21(2) map requirements.</li>
+</ul>
+<p><strong>Limits.</strong> The BATs do not assess habitat condition, so they cannot fill the Art. 5(7) "unknown condition" gap. The six MPA Europe habitat products (seagrass, kelp, maerl, corals, bivalve beds, polychaete reefs), which correspond closely to Annex II groups 1–5, are not read yet. The protected list has no NRR Annex III column.</p>
+<h3 id="36-eu-biodiversity-strategy-for-2030-com2020-380">3.6 EU Biodiversity Strategy for 2030, COM(2020) 380</h3>
+<p><strong>Commitments.</strong> The strategy commits to legally protect at least 30 % of EU sea and strictly protect at least a third of that (10 %). All protected areas are to be effectively managed with "clear conservation objectives and measures" and monitoring. Strict protection is aimed at areas of "very high biodiversity value or potential" that "are the most vulnerable to climate change". Member States were to show significant progress by the end of 2023, and the Commission was to assess progress by 2024 (<a href="http://publications.europa.eu/resource/cellar/a3c806a6-9ab3-11ea-9d2d-01aa75ed71a1.0001.03/DOC_1">COM(2020) 380</a>). Under target 4, protected habitats and species are to show no deterioration, and at least 30 % of those not in favourable status are to reach it or show a positive trend by 2030 (<a href="https://data.consilium.europa.eu/doc/document/ST-6341-2026-INIT/en/pdf">Council 6341/26</a>).</p>
+<p><strong>Status.</strong> EU marine protected-area coverage is 13.8 % (2024 data), and the 30 % target is "unlikely" to be met (<a href="https://www.eea.europa.eu/en/analysis/indicators/marine-protected-areas-in-europes-seas">EEA</a>). No 2024 assessment and no mid-term review were found. The criteria guidance SWD(2022) 23 could not be verified.</p>
+<p><strong>How BAT outputs help.</strong> <code>network_comparison.csv</code> and the dashboard show which areas add unique protected taxa or habitat types. Richness and refugia rasters point to candidate areas of high value that are climate-stable, which fits the strict-protection criteria. <code>brief.html</code> supports the "effectively manage … clear conservation objectives" commitment. <code>art17_support.csv</code> and <code>trends_protected_taxa.csv</code> give context for target 4.</p>
+<h3 id="37-marine-action-plan-com2023-102-21-february-2023">3.7 Marine Action Plan, COM(2023) 102 (21 February 2023)</h3>
+<p><strong>Actions.</strong></p>
+<ul>
+<li>By the end of March 2024, Member States were to adopt measures or joint recommendations banning mobile bottom fishing in Natura 2000 MPAs that protect the seabed and marine species.</li>
+<li>They were to outline the phase-out in all MPAs by 2030, with a detailed plan for at least 20 % of their waters, and publish roadmaps.</li>
+<li>Bycatch measures were due for harbour porpoise (Baltic Proper, Black Sea, Iberian Atlantic) and common dolphin (Bay of Biscay) by the end of 2023.</li>
+<li>Bycatch measures for angel sharks, common skate, guitarfish, sturgeons, marine turtles, Balearic shearwater, monk seal and others were due by the end of 2024.</li>
+<li>Member States should set D6 seabed thresholds under Decision 2017/848.</li>
+<li>By 2030, strict protection of important spawning and nursery areas (<a href="https://oceans-and-fisheries.ec.europa.eu/system/files/2023-02/COM-2023-102_en.pdf">COM(2023) 102</a>).</li>
+</ul>
+<p><strong>Status.</strong> No Commission report on the roadmaps was found.</p>
+<p><strong>How BAT outputs help.</strong> <code>species_indicators.csv</code> covers named bycatch species where they are modelled. Seabed broad habitat and protected habitat tables support the bottom-fishing plans. The BATs hold no fishing-effort data.</p>
+<h3 id="38-european-ocean-pact-2025-ocean-act-oceaneye-and-the-digital-twin-of-the-ocean">3.8 European Ocean Pact (2025), Ocean Act, OceanEye and the Digital Twin of the Ocean</h3>
+<p><strong>What it is.</strong> The Ocean Pact, COM(2025) 281 (5 June 2025), is a non-legislative Communication whose first priority is "protecting and restoring ocean health". It announces an Ocean Act "by 2027" built on a revised MSP Directive, an ocean observation initiative, an operational Digital Twin of the Ocean by 2030, and blue carbon reserves (<a href="https://oceans-and-fisheries.ec.europa.eu/european-ocean-pact_en">Ocean Pact</a>).</p>
+<p><strong>Milestones in 2026.</strong></p>
+<ul>
+<li>Ocean Act consultation: 23 April to 16 July 2026.</li>
+<li>OceanEye presented: 3 June 2026.</li>
+<li>CFP evaluation: 30 April 2026.</li>
+<li>Vision 2040 for fisheries and aquaculture: 20 October 2026.</li>
+</ul>
+<p>As of 20 November 2026 the Ocean Act was still "Announced", with no proposal. The Commission now intends early 2027 (<a href="https://www.europarl.europa.eu/legislative-train/theme-sustaining-our-quality-of-life-food-security-water-and-nature/file-ocean-act">EP train</a>).</p>
+<p><strong>How BAT outputs help.</strong> The Argo workflow, RO-Crate, COG rasters and Darwin Core records fit a cloud data lake model. EMODnet and Copernicus Marine together form the EDITO data lake (<a href="https://emodnet.ec.europa.eu/en/partnership/emodnet-european-digital-twin-ocean-edito">EMODnet</a>). EDITO's technical requirements were not checked.</p>
+<h3 id="39-msp-directive-201489eu-with-red-iii-acceleration-areas">3.9 MSP Directive 2014/89/EU, with RED III acceleration areas</h3>
+<p><strong>Obligations.</strong> Member States were to transpose by 18 September 2016 and adopt plans by 31 March 2021 (<a href="https://www.legislation.gov.uk/eudr/2014/89/article/15">Art. 15</a>). The second implementation report, COM(2026) 174 (29 April 2026), found three things:</p>
+<ul>
+<li>20 of 22 coastal Member States have plans; Greece and Croatia have not yet covered all their waters.</li>
+<li>The ecosystem-based approach is "largely narrative" outside a few plans.</li>
+<li>Data and monitoring are fragmented. A review is forthcoming, and the Ocean Act will build on the MSP revision (<a href="https://www.cdep.ro/afaceri_europene/CE/2026/COM_2026_174_1_EN_ACT_part1_v4.pdf">COM(2026) 174</a>).</li>
+</ul>
+<p><strong>Renewables acceleration areas (partly <span class="flag">unverified</span>).</strong> Council Recommendation (EU) 2024/1343 calls MSP "a key tool" for identifying renewables acceleration areas under RED III Arts 15b/15c. The Art. 15c text, its 21 February 2026 deadline and the exclusion of Natura 2000 areas were not verified.</p>
+<p><strong>How BAT outputs help.</strong> Richness, refugia, heterogeneity hotspot and terrain rasters, together with site briefs, can serve as environmental-sensitivity layers for plan revisions, SEA and acceleration-area screening.</p>
+<h3 id="310-common-fisheries-policy-regulation-eu-no-13802013-art-11">3.10 Common Fisheries Policy, Regulation (EU) No 1380/2013, Art. 11</h3>
+<p><strong>Legal basis.</strong> Art. 2(3) sets the ecosystem-based approach. Art. 11(1) allows national measures for own-flag vessels where needed for MSFD Art. 13(4), Birds Directive Art. 4 or Habitats Directive Art. 6. Where other Member States have a direct management interest, Art. 11(2)–(3) provides for Commission delegated acts on a joint recommendation. The initiating state supplies a "rationale, scientific evidence in support". Other states have six months to submit a joint recommendation, and the Commission three months to adopt. Art. 18(5) asks for joint recommendations "based on the best available scientific advice" (<a href="http://publications.europa.eu/resource/celex/32013R1380">CFP</a>).</p>
+<p><strong>Pilot relevance.</strong></p>
+<ul>
+<li>Delegated Regulation (EU) 2023/340 protects 1110, 1170 and harbour porpoise in German sites, including <strong>DE1003301 Doggerbank</strong>. It also covers Dutch sites including <strong>Klaverbank (NL2008002)</strong> (<a href="http://publications.europa.eu/resource/celex/32023R0340">2023/340</a>).</li>
+<li>Delegated Regulation (EU) 2025/2191 (OJ 29.10.2025) covers <strong>DE1003301 and NL2008001</strong> for 1110 sandbanks and Kattegat sites for harbour porpoise. The process ran from discussions in 2008 to a joint recommendation in 2019, an updated one in 2023, a positive STECF assessment in 2024 and the act in 2025. The conservation status of 1110 was "still assessed as unfavourable" (<a href="https://data.consilium.europa.eu/doc/document/ST-12186-2025-INIT/en/pdf">Council ST 12186/25</a>; <a href="https://www.boe.es/doue/2025/2191/L00001-00008.pdf">BOE OJ mirror</a>).</li>
+<li>The CFP evaluation (30 April 2026) found "slow progress". No proposal to revise the CFP was found.</li>
+</ul>
+<p><strong>How BAT outputs help.</strong> For a new joint recommendation, Doggersbank-style briefs, <code>protected_habitat_types.csv</code>, terrain and SDM maps for harbour porpoise are the kind of supporting evidence Art. 11(3) describes. After a measure is adopted, <code>trends_protected_taxa.csv</code> and eDNA can show whether conditions change. A 2026 Kattegat draft act exists but is unverified.</p>
+<h3 id="311-technical-measures-regulation-eu-20191241-and-deep-sea-regulations-20162336-and-20221614">3.11 Technical measures Regulation (EU) 2019/1241 and deep-sea Regulations 2016/2336 and 2022/1614</h3>
+<p><strong>Regulation 2019/1241</strong> (<a href="http://publications.europa.eu/resource/celex/32019R1241">OJ text</a>):</p>
+<ul>
+<li>Art. 10 prohibits catching Habitats Directive Annex IV fish and Annex I (2019/1241) species.</li>
+<li>Art. 11 prohibits catching Habitats Directive Annex II/IV marine mammals and reptiles and Birds Directive seabirds.</li>
+<li>Art. 12 bans listed gears in sensitive-habitat areas and allows VME closures via CFP Art. 11.</li>
+<li>Art. 15 and Annex XIII allow regional bycatch measures through joint recommendations, including mandatory acoustic deterrents in listed areas.</li>
+<li>Art. 31 sets a Commission report every three years (2020, 2023, 2026). The 2026 report was not found.</li>
+</ul>
+<p><strong>Regulation 2016/2336</strong> applies VME encounter rules below 400 m (<a href="http://publications.europa.eu/resource/celex/32016R2336">OJ text</a>). <strong>Implementing Regulation 2022/1614</strong> closes 87 VME areas at 400–800 m to bottom gears (<a href="http://publications.europa.eu/resource/celex/32022R1614">OJ text</a>).</p>
+<p><strong>How BAT outputs help.</strong> The protected species list carries a 2019/1241 column, so SDMs and eDNA can show where prohibited species have suitable habitat or were detected. Terrain and EUNIS maps can be compared with the VME polygons in the Gulf of Lion canyon pilot style. All of this is context only: there is no fishing-effort or bycatch data.</p>
+<h3 id="312-climate-adaptation-strategy-climate-law-eucra-and-the-2026-resilience-package">3.12 Climate Adaptation Strategy, Climate Law, EUCRA and the 2026 resilience package</h3>
+<p><strong>What the instruments say.</strong></p>
+<ul>
+<li>COM(2021) 82 makes nature-based solutions cross-cutting. It names protecting and restoring "coastal and marine ecosystems" as no-regret options and closes ocean knowledge gaps through Copernicus and EMODnet (<a href="http://publications.europa.eu/resource/celex/52021DC0082">COM(2021) 82</a>).</li>
+<li>Climate Law Art. 5(4) asks for national adaptation strategies "based on robust climate change and vulnerability analyses" that promote ecosystem-based adaptation (<a href="http://publications.europa.eu/resource/celex/32021R1119">2021/1119</a>).</li>
+<li>EUCRA (11 March 2024) identified 36 major risks (<a href="https://www.eea.europa.eu/en/analysis/publications/european-climate-risk-assessment">EEA</a>).</li>
+<li>On 27 October 2026 the Commission presented a resilience package with a proposed European Climate Resilience Law, COM(2026) 720. Its marine content was not verified (<a href="https://www.europarl.europa.eu/legislative-train/theme-a-new-plan-for-europe-s-sustainable-prosperity-and-competitiveness/file-european-framework-for-climate-resilience-(1)">EP train</a>).</li>
+</ul>
+<p><strong>How BAT outputs help.</strong> SSP-based habitat change and refugia are exactly the kind of vulnerability analysis these texts describe.</p>
+<h3 id="313-inspire-directive-20072ec-and-its-2025-revision-proposal">3.13 INSPIRE Directive 2007/2/EC and its 2025 revision proposal</h3>
+<p><strong>Relevant themes.</strong> I.9 Protected sites, III.15 Oceanographic geographical features, III.16 Sea regions, III.17 Bio-geographical regions, III.18 Habitats and biotopes, and III.19 Species distribution (<a href="http://publications.europa.eu/resource/celex/32007L0002">INSPIRE</a>).</p>
+<p><strong>Revision.</strong> Procedure 2025/0393(COD) (10 December 2025, Omnibus VIII) would remove the implementing-rule empowerments, including interoperability, and move data access to data.europa.eu. It was not adopted as far as found (<a href="https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1878164">OEIL</a>).</p>
+<p><strong>How BAT outputs help.</strong> The COG rasters and CSV tables map onto these themes. Publishing them with DCAT-AP metadata would fit the proposed direction (an inference). NRR Art. 20(8) also refers to INSPIRE.</p>
+<h3 id="314-open-data-directive-eu-20191024-and-high-value-datasets-regulation-eu-2023138">3.14 Open Data Directive (EU) 2019/1024 and High-Value Datasets Regulation (EU) 2023/138</h3>
+<p><strong>Scope.</strong> Regulation 2023/138 applies from 9 June 2024 (computed date). Its environment category covers the INSPIRE themes above. It also covers data under Habitats Directive Arts 4, 6, 16 and 17, Birds Directive Arts 4, 9 and 12, and MSFD Arts 6–11, 13, 14, 17–19, 26 and 27. These are to be released under CC0, CC BY 4.0 or "equivalent or less restrictive" licences (<a href="http://publications.europa.eu/resource/celex/32023R0138">HVD</a>). The Digital Omnibus (COM(2025) 837) would fold the Open Data Directive into the Data Act <span class="flag">unverified</span>.</p>
+<p><strong>Licence conflict.</strong> The MPA Europe SDMs are CC BY-NC 4.0. They are not themselves high-value datasets, but any official layer derived from them conflicts with the HVD licence condition. The RO-Crate keeps the licence lineage explicit.</p>
+<h3 id="315-reporting-regulation-eu-20191010-and-eea-reportnet">3.15 Reporting Regulation (EU) 2019/1010 and EEA Reportnet</h3>
+<p>Regulation 2019/1010 aligned Birds Directive Art. 12 with the Art. 17 six-year cycle and changed INSPIRE reporting: an annual summary by 31 March and an annual EEA overview (<a href="http://publications.europa.eu/resource/celex/32019R1010">2019/1010</a>). Art. 17, MSFD and NRR plan submissions run through Reportnet 3. The EEA's obligations database (ROD) was unreachable, so obligation IDs are unverified. The BATs do not yet write Reportnet schemas. Their CSV tables are a step toward them.</p>
+<h3 id="316-emodnet-copernicus-marine-and-the-eu-digital-twin-of-the-ocean">3.16 EMODnet, Copernicus Marine and the EU Digital Twin of the Ocean</h3>
+<p><strong>Legal basis.</strong> EMFAF Regulation 2021/1139 Art. 32 funds marine knowledge for "monitoring and site designation and management requirements" under the nature directives and for MSP. Art. 52 supports EMODnet (<a href="http://publications.europa.eu/resource/celex/32021R1139">EMFAF</a>). Copernicus marine monitoring is part of Space Programme Regulation 2021/696 (<a href="http://publications.europa.eu/resource/celex/32021R0696">OJ text</a>). EMODnet is the in-situ component of the Digital Twin of the Ocean.</p>
+<p><strong>How BAT outputs help.</strong> The BATs already read EMODnet bathymetry and EUSeaMap, OBIS and MPA Europe data. Their Darwin Core eDNA output can flow back to OBIS and EMODnet Biology.</p>
+<h3 id="317-ospar">3.17 OSPAR</h3>
+<p><strong>Framework.</strong></p>
+<ul>
+<li>NEAES 2030 was adopted in 2021 and amended at Vigo on 26 June 2025. Objective S5.04 is recovery of species and benthic and pelagic habitats.</li>
+<li>The policy objective is an MPA and OECM network covering at least 30 % of the maritime area by 2030 (<a href="https://www.ospar.org/convention/strategy">NEAES</a>).</li>
+</ul>
+<p><strong>Status.</strong></p>
+<ul>
+<li>At the end of 2025 the network had 625 MPAs covering 12.0 %. The Greater North Sea was at 22.0 %. The network "cannot yet be considered ecologically coherent" (<a href="https://oap.ospar.org/en/versions/3771-en-1-0-0-mpa-status-2025/">MPA status 2025</a>).</li>
+<li>The Threatened and/or Declining list is Agreement 2008-06, revised in 2021. New status assessments (cod, <em>Sabellaria spinulosa</em>, Azorean limpet, maerl) were approved on 25 June 2026.</li>
+<li>RAP-Benthic covers shelf and slope down to 800 m.</li>
+<li>The Intermediate Assessment 2029 integrates climate change "across all assessments for the first time" (<a href="https://www.ospar.org/news/osparcommission2026">OSPAR 2026</a>).</li>
+<li>Vigo extended the maritime area to Macaronesia.</li>
+</ul>
+<p><strong>How BAT outputs help.</strong> The protected list includes OSPAR species, and the SDMs cover 41 of the 42 OSPAR species. SSP projections suit the IA 2029 climate integration. <code>network_comparison.csv</code> speaks to coherence. OSPAR habitats have no EUNIS codes in the list, so they cannot yet be matched to habitat maps.</p>
+<h3 id="318-helcom">3.18 HELCOM</h3>
+<p><strong>Framework.</strong> The updated BSAP (2021) sets actions "by 2030 at the latest". These include an MPA network covering at least 30 % of the Baltic, one third of it strictly protected (<a href="https://helcom.fi/baltic-sea-action-plan/">BSAP</a>). Coverage was about 16.5 % in 2023 (<a href="https://stateofthebalticsea.helcom.fi/wp-content/uploads/2023/11/Protection-and-restoration-chapter.pdf">HELCOM 2023</a>). Action B7 asks that the MPA network protect red-listed species and biotopes by 2030.</p>
+<p><strong>Red List II and HOLAS.</strong> Red List II (BSEP 205/206, 2025) has 95 threatened species, up from 69 in 2013, and 15 threatened biotopes and habitats, down from 25. Part of the change reflects a new data-driven method (<a href="https://helcom.fi/wp-content/uploads/2025/06/Red-List-II-species-2025.pdf">Red List II species</a>). HOLAS 4 covers 2022–2027 and reports in 2029 (<a href="https://helcom.fi/baltic-sea-trends/holistic-assessments/">HOLAS</a>).</p>
+<p><strong>How BAT outputs help.</strong> Trends and eDNA from 2022–2027 can feed HOLAS 4. Briefs can report B7-style coverage. Two things are needed first: updating the HELCOM columns of the protected list to Red List II, and a crosswalk from HELCOM HUB to EUNIS.</p>
+<h3 id="319-barcelona-convention-unepmap">3.19 Barcelona Convention (UNEP/MAP)</h3>
+<p><strong>Framework.</strong></p>
+<ul>
+<li>The EU is party to the SPA/BD Protocol (Council Decision 1999/800/EC). Annex amendments bind the Union, and the Council text links them to the MSFD (<a href="https://data.consilium.europa.eu/doc/document/ST-14612-2025-INIT/en/pdf">Council ST 14612/25</a>).</li>
+<li>COP24 (Cairo, 2–5 December 2025) considered adding 3 cartilaginous fishes and 6 sponges to Annex II and moving 4 elasmobranchs from Annex III to Annex II. The final text was not seen.</li>
+<li>Decision IG.27/6 adopted the EcAp Roadmap 2026–2035 and an upgraded IMAP.</li>
+<li>The Cairo Declaration commits to 30 % protection by 2030. COP25 will be in Croatia in 2027 (<a href="https://www.unep.org/unepmap/news/news/cop24-reaffirms-mediterranean-commitment-environmental-protection-and-sustainable">UNEP/MAP</a>).</li>
+<li>The 2019 habitat Reference List (IG.24/7) uses the revised EUNIS codes (<a href="https://www.rac-spa.org/sites/default/files/doc_cop/cop21/decision_24_7_eng.pdf">IG.24/7</a>).</li>
+<li>MED QSR 2023 covers 2018–2023 (<a href="https://wedocs.unep.org/20.500.11822/46733">WeDocs</a>).</li>
+</ul>
+<p><strong>How BAT outputs help.</strong> For the ESZZ16001 pilot, <code>protected_habitat_types.csv</code> matches Barcelona entries at EUNIS level 3 as candidates and deeper entries as possible sub-types. SDMs can serve as proxies for IMAP CI3 (species distribution) and habitat extent for CI1 (unverified CI wording). The Barcelona columns of the protected list may predate the COP24 changes.</p>
+<h3 id="320-black-sea-bucharest-convention-briefly">3.20 Black Sea (Bucharest Convention), briefly</h3>
+<p>The Bucharest Convention (in force 1994) is implemented through the Strategic Action Plan, amended in 2009, and a Biodiversity Protocol adopted in 2002 (<a href="https://www.unep.org/en/bucharest-convention">UNEP</a>). The EU is not a Contracting Party <span class="flag">unverified</span> ( observer). Bulgaria and Romania apply the MSFD there. The BATs can be run for Black Sea areas, but the protected list has no Black Sea convention column.</p>
+<h3 id="321-cbd-kunming-montreal-global-biodiversity-framework">3.21 CBD Kunming-Montreal Global Biodiversity Framework</h3>
+<p><strong>Targets and EU position.</strong> Target 3 aims to conserve at least 30 % of coastal and marine areas by 2030 through protected areas and OECMs, prioritising areas important for biodiversity (<a href="https://www.cbd.int/gbf/targets/3">CBD</a>). The EU uploaded national targets for all GBF targets in July 2024 and treats the Biodiversity Strategy as its NBSAP (<a href="https://www.cbd.int/countries/profile?country=eur">CBD EU profile</a>).</p>
+<p><strong>Status.</strong> 7th national reports were due 28 February 2026 <span class="flag">unverified</span>. COP17 in Yerevan (19–31 October 2026) found the world behind on 22 of 23 targets. COP18 will be in 2028 (<a href="https://www.carbonbrief.org/cop17-key-outcomes-agreed-at-the-un-biodiversity-conference-in-yerevan">Carbon Brief</a>).</p>
+<p><strong>How BAT outputs help.</strong> Indirectly, through EU reporting: Art. 17, MSFD and NRR Art. 21 feed the EU's national reports. Network and richness outputs relate to Target 3, NRR-oriented outputs to Target 2 and species outputs to Target 4. The wording of Targets 2 and 4 was not verified.</p>
+<h2 id="4-findings-table">4. Findings table</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Instrument</th>
+<th>Article / provision</th>
+<th>Finding (obligation or action)</th>
+<th>Deadline / status</th>
+<th>Relevant BAT output(s)</th>
+<th>Source URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Habitats Directive</td>
+<td>Art. 1(i)</td>
+<td>Species FCS: range not "likely to be reduced for the foreseeable future"; sufficient habitat will "probably continue"</td>
+<td>In force; unamended (consolidated 2013)</td>
+<td><code>species_indicators.csv</code>, <code>art17_support.csv</code> (SSP change)</td>
+<td><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01992L0043-20130701" title="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01992L0043-20130701">eur-lex.europa.eu</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Habitats Directive</td>
+<td>Art. 1(e)</td>
+<td>Habitat FCS: range and area stable or increasing; structure and functions likely to continue</td>
+<td>In force</td>
+<td><code>protected_habitat_types.csv</code>, <code>msfd_broad_habitat_types.csv</code></td>
+<td><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01992L0043-20130701" title="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01992L0043-20130701">eur-lex.europa.eu</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Habitats Directive</td>
+<td>Art. 4(1), Annex III</td>
+<td>Site lists on Annex III criteria; adapted in light of Art. 11 surveillance</td>
+<td>Ongoing</td>
+<td>Share of regional suitable habitat, <code>network_comparison.csv</code></td>
+<td><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01992L0043-20130701" title="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01992L0043-20130701">eur-lex.europa.eu</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Habitats Directive</td>
+<td>Art. 4(4)</td>
+<td>Designate SCIs as SACs within 6 years at most</td>
+<td>Ongoing</td>
+<td><code>brief.html</code></td>
+<td><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01992L0043-20130701" title="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01992L0043-20130701">eur-lex.europa.eu</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Habitats Directive</td>
+<td>Art. 6(1)–(2)</td>
+<td>Conservation measures for SACs; avoid deterioration and disturbance</td>
+<td>Ongoing</td>
+<td><code>brief.html</code>, <code>trends_protected_taxa.csv</code></td>
+<td><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01992L0043-20130701" title="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01992L0043-20130701">eur-lex.europa.eu</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Habitats Directive</td>
+<td>Art. 6(3)–(4)</td>
+<td>Appropriate assessment; IROPI and compensation; stricter rules for priority types (e.g. 1120*)</td>
+<td>Ongoing</td>
+<td><code>richness_*_cog.tif</code>, <code>protected_habitat_types.csv</code></td>
+<td><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01992L0043-20130701" title="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01992L0043-20130701">eur-lex.europa.eu</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Habitats Directive</td>
+<td>Art. 11</td>
+<td>Surveillance of conservation status across the whole territory</td>
+<td>Continuous</td>
+<td><code>edna_protected_detections.csv</code>, Darwin Core, <code>trends_protected_taxa.csv</code></td>
+<td><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01992L0043-20130701" title="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01992L0043-20130701">eur-lex.europa.eu</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Habitats Directive</td>
+<td>Art. 12(4)</td>
+<td>Monitor incidental capture and killing of Annex IV(a) species (cetaceans, turtles)</td>
+<td>Continuous</td>
+<td>SDM context only (no bycatch data)</td>
+<td><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01992L0043-20130701" title="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01992L0043-20130701">eur-lex.europa.eu</a></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Habitats Directive</td>
+<td>Art. 17(1)</td>
+<td>Six-yearly report on measures, conservation status and surveillance</td>
+<td>2019–2024 due 31 Jul 2025 <span class="flag">unverified</span> ( "due in 2025" confirmed)</td>
+<td><code>art17_support.csv</code></td>
+<td><a href="https://data.consilium.europa.eu/doc/document/ST-6341-2026-INIT/en/pdf" title="https://data.consilium.europa.eu/doc/document/ST-6341-2026-INIT/en/pdf">data.consilium.europa.eu</a></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Habitats Directive</td>
+<td>Art. 17 format</td>
+<td>Parameters: range, population, habitat for species, future prospects; matrix of threats vs measures</td>
+<td>2019–2024 guidelines June 2023 <span class="flag">unverified</span></td>
+<td><code>art17_support.csv</code> (future prospects, confidence)</td>
+<td><a href="https://data.jncc.gov.uk/data/0305fb6a-9c51-4a9f-a099-f954b1ad3f98/habitats-regulations-reporting-2019-2024-approach.pdf" title="https://data.jncc.gov.uk/data/0305fb6a-9c51-4a9f-a099-f954b1ad3f98/habitats-regulations-reporting-2019-2024-approach.pdf">data.jncc.gov.uk</a></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Habitats Directive</td>
+<td>Art. 17 format</td>
+<td>Range may be calculated from modelled distribution</td>
+<td>2019–2024 cycle</td>
+<td><code>species_indicators.csv</code> (suitable area)</td>
+<td><a href="https://data.jncc.gov.uk/data/0305fb6a-9c51-4a9f-a099-f954b1ad3f98/habitats-regulations-reporting-2019-2024-approach.pdf" title="https://data.jncc.gov.uk/data/0305fb6a-9c51-4a9f-a099-f954b1ad3f98/habitats-regulations-reporting-2019-2024-approach.pdf">data.jncc.gov.uk</a></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Habitats Directive</td>
+<td>Art. 17 future prospects</td>
+<td>Horizon about 12 years, shorter than SSP 2050/2100</td>
+<td><span class="flag">unverified</span></td>
+<td>SSP change as climate-threat context</td>
+<td><a href="https://cdr.eionet.europa.eu/help/habitats_art17/Reporting2025/Final%20Guidelines%20Art.%2017_2019-2024.pdf/" title="https://cdr.eionet.europa.eu/help/habitats_art17/Reporting2025/Final%20Guidelines%20Art.%2017_2019-2024.pdf/">cdr.eionet.europa.eu</a></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Habitats Directive</td>
+<td>Art. 17(2)</td>
+<td>Commission composite report within 2 years of receipt; State of Nature due late 2026</td>
+<td>Not confirmed published by 2 Dec 2026; BISE says 2027 <span class="flag">unverified</span></td>
+<td><code>network_comparison.csv</code> (Natura 2000 contribution)</td>
+<td><a href="https://data.consilium.europa.eu/doc/document/ST-6341-2026-INIT/en/pdf" title="https://data.consilium.europa.eu/doc/document/ST-6341-2026-INIT/en/pdf">data.consilium.europa.eu</a></td>
+</tr>
+<tr>
+<td>14</td>
+<td>Habitats Directive</td>
+<td>Annex I</td>
+<td>Marine types 1110–1180, 8330; 1120*, 1150* priority</td>
+<td>In force</td>
+<td><code>protected_habitat_types.csv</code> (1110/1120/1170/1180 candidates)</td>
+<td><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01992L0043-20130701" title="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01992L0043-20130701">eur-lex.europa.eu</a></td>
+</tr>
+<tr>
+<td>15</td>
+<td>Habitats Directive</td>
+<td>Annexes II, IV, V</td>
+<td>Marine species incl. all cetaceans and turtles (IV), seals, sturgeon, maerl (V)</td>
+<td>In force</td>
+<td><code>eu_protected_marine_species.csv</code>, <code>assessability_gaps.csv</code></td>
+<td><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01992L0043-20130701" title="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01992L0043-20130701">eur-lex.europa.eu</a></td>
+</tr>
+<tr>
+<td>16</td>
+<td>Habitats + Birds Directives</td>
+<td>Stress test</td>
+<td>Fitness-check update: Art. 6, monitoring and reporting, annex updates</td>
+<td>Final report end 2026; not confirmed published</td>
+<td>RO-Crate, <code>assessability_gaps.csv</code></td>
+<td><a href="https://green-forum.ec.europa.eu/nature-and-biodiversity/stress-test-birds-and-habitats-directives_en" title="https://green-forum.ec.europa.eu/nature-and-biodiversity/stress-test-birds-and-habitats-directives_en">green-forum.ec.europa.eu</a></td>
+</tr>
+<tr>
+<td>17</td>
+<td>Habitats + Birds Directives</td>
+<td>Omnibus VIII (RSEA)</td>
+<td>Streamlines Art. 6(3) assessments; does not amend the directives</td>
+<td>Council mandate 30 Sep 2026; awaits EP</td>
+<td>Site briefs for faster screening</td>
+<td><a href="https://www.consilium.europa.eu/en/press/press-releases/2026/09/30/simplification-council-agrees-negotiating-stance-to-fast-track-environmental-assessments/" title="https://www.consilium.europa.eu/en/press/press-releases/2026/09/30/simplification-council-agrees-negotiating-stance-to-fast-track-environmental-assessments/">consilium.europa.eu</a></td>
+</tr>
+<tr>
+<td>18</td>
+<td>Birds Directive</td>
+<td>Art. 4(1)–(2)</td>
+<td>Classify most suitable territories as SPAs "in the geographical sea and land area"</td>
+<td>Ongoing</td>
+<td>Protected list (BD Annex I); no at-sea seabird data</td>
+<td><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009L0147-20190626" title="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009L0147-20190626">eur-lex.europa.eu</a></td>
+</tr>
+<tr>
+<td>19</td>
+<td>Birds Directive</td>
+<td>Art. 4(3)–(4)</td>
+<td>SPAs to form a coherent whole; avoid deterioration (HD Art. 6(2)–(4) via Art. 7)</td>
+<td>Ongoing</td>
+<td><code>network_comparison.csv</code> (limited)</td>
+<td><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009L0147-20190626" title="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009L0147-20190626">eur-lex.europa.eu</a></td>
+</tr>
+<tr>
+<td>20</td>
+<td>Birds Directive</td>
+<td>Art. 12(1)</td>
+<td>Six-yearly report in same year as HD Art. 17; aligned format</td>
+<td>2019–2024 due 2025</td>
+<td><code>trends_protected_taxa.csv</code> (birds, limited)</td>
+<td><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009L0147-20190626" title="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009L0147-20190626">eur-lex.europa.eu</a></td>
+</tr>
+<tr>
+<td>21</td>
+<td>Bern Convention</td>
+<td>Resolution No. 8 (2012)</td>
+<td>Six-yearly reporting; 2019–2024 uses EU Art. 17 approach; birds excluded</td>
+<td>2019–2024 round</td>
+<td><code>art17_support.csv</code> (non-EU Parties)</td>
+<td><a href="https://data.jncc.gov.uk/data/0305fb6a-9c51-4a9f-a099-f954b1ad3f98/habitats-regulations-reporting-2019-2024-approach.pdf" title="https://data.jncc.gov.uk/data/0305fb6a-9c51-4a9f-a099-f954b1ad3f98/habitats-regulations-reporting-2019-2024-approach.pdf">data.jncc.gov.uk</a></td>
+</tr>
+<tr>
+<td>22</td>
+<td>Bern Convention</td>
+<td>T-PVS/PA(2024)14; PA(2023)06</td>
+<td>2019–2024 format; marine features reportable voluntarily</td>
+<td><span class="flag">unverified</span></td>
+<td><code>art17_support.csv</code></td>
+<td><a href="https://rm.coe.int/pa06e-2023-report-4th-meeting-ad-hoc-working-group-on-reporting/1680ad54a4" title="https://rm.coe.int/pa06e-2023-report-4th-meeting-ad-hoc-working-group-on-reporting/1680ad54a4">rm.coe.int</a></td>
+</tr>
+<tr>
+<td>23</td>
+<td>Bern Convention</td>
+<td>Emerald Network</td>
+<td>Barometer uses EU Parties' Art. 12/17 data</td>
+<td>Online; page checked in a browser 2026-12-02</td>
+<td>Indirect via Art. 17</td>
+<td><a href="https://www.coe.int/en/web/bern-convention/-/launch-of-emerald-network-barometer-and-national-summary-dashboards-of-the-first-reporting-under-resolution-no-8-2012-" title="https://www.coe.int/en/web/bern-convention/-/launch-of-emerald-network-barometer-and-national-summary-dashboards-of-the-first-reporting-under-resolution-no-8-2012-">coe.int</a></td>
+</tr>
+<tr>
+<td>24</td>
+<td>MSFD</td>
+<td>Art. 17(2)</td>
+<td>Six-yearly review of Art. 8, 9, 10, 11, 13 elements</td>
+<td>Third cycle "2024–2030"</td>
+<td>All tables</td>
+<td><a href="https://www.legislation.gov.uk/eudr/2008/56/article/17" title="https://www.legislation.gov.uk/eudr/2008/56/article/17">legislation.gov.uk</a></td>
+</tr>
+<tr>
+<td>25</td>
+<td>MSFD</td>
+<td>Arts 8, 9, 10</td>
+<td>Updated assessment, GES and targets</td>
+<td>Due 15 Oct 2024; no Commission Art. 12 assessment found</td>
+<td><code>msfd_broad_habitat_types.csv</code>, <code>species_indicators.csv</code></td>
+<td><a href="https://environment.ec.europa.eu/topics/marine-and-coastal-environment/implementation-marine-strategy-framework-directive_en" title="https://environment.ec.europa.eu/topics/marine-and-coastal-environment/implementation-marine-strategy-framework-directive_en">environment.ec.europa.eu</a></td>
+</tr>
+<tr>
+<td>26</td>
+<td>MSFD</td>
+<td>Art. 11</td>
+<td>Updated monitoring programmes via Reportnet 3; GD21 guidance 24 Apr 2026</td>
+<td>Due 15 Oct 2026 <span class="flag">unverified</span></td>
+<td>eDNA Darwin Core, alpha/beta diversity, <code>trends_protected_taxa.csv</code></td>
+<td><a href="https://cdr.eionet.europa.eu/help/msfd/2024/Documents/Webinar_MSFD_Reporting_Arts_11and7_05-03-2026_FINAL.pdf" title="https://cdr.eionet.europa.eu/help/msfd/2024/Documents/Webinar_MSFD_Reporting_Arts_11and7_05-03-2026_FINAL.pdf">cdr.eionet.europa.eu</a></td>
+</tr>
+<tr>
+<td>27</td>
+<td>MSFD</td>
+<td>Art. 13(1)–(3)</td>
+<td>Programmes of measures; cost-effective; impact assessment</td>
+<td>Third-cycle date ~2027/Mar 2028 <span class="flag">unverified</span></td>
+<td><code>brief.html</code></td>
+<td><a href="https://www.legislation.gov.uk/eudr/2008/56/article/13" title="https://www.legislation.gov.uk/eudr/2008/56/article/13">legislation.gov.uk</a></td>
+</tr>
+<tr>
+<td>28</td>
+<td>MSFD</td>
+<td>Art. 13(4)</td>
+<td>Spatial protection measures; coherent, representative MPA networks</td>
+<td>Part of each PoM</td>
+<td><code>network_comparison.csv</code>, <code>richness_*_cog.tif</code></td>
+<td><a href="https://www.legislation.gov.uk/eudr/2008/56/article/13" title="https://www.legislation.gov.uk/eudr/2008/56/article/13">legislation.gov.uk</a></td>
+</tr>
+<tr>
+<td>29</td>
+<td>MSFD</td>
+<td>Art. 20(1)</td>
+<td>Commission evaluation report by 2019, then every six years</td>
+<td>Second-cycle PoM assessment COM(2025) 3, 4 Feb 2025</td>
+<td>—</td>
+<td><a href="https://www.legislation.gov.uk/eudr/2008/56/article/20" title="https://www.legislation.gov.uk/eudr/2008/56/article/20">legislation.gov.uk</a></td>
+</tr>
+<tr>
+<td>30</td>
+<td>MSFD</td>
+<td>Art. 6</td>
+<td>Use Regional Sea Convention structures for coordination</td>
+<td>In force (text <span class="flag">unverified</span>)</td>
+<td>RSC columns in protected list</td>
+<td><a href="https://eur-lex.europa.eu/eli/dir/2008/56/oj" title="https://eur-lex.europa.eu/eli/dir/2008/56/oj">eur-lex.europa.eu</a></td>
+</tr>
+<tr>
+<td>31</td>
+<td>Decision 2017/848</td>
+<td>D1C4</td>
+<td>Distributional range in line with conditions; primary for HD II/IV/V species</td>
+<td>Applies to third cycle</td>
+<td><code>species_indicators.csv</code></td>
+<td><a href="https://www.legislation.gov.uk/eudn/2017/848/annex" title="https://www.legislation.gov.uk/eudn/2017/848/annex">legislation.gov.uk</a></td>
+</tr>
+<tr>
+<td>32</td>
+<td>Decision 2017/848</td>
+<td>D1C5</td>
+<td>Habitat for the species: extent and condition; primary for HD species</td>
+<td>Applies</td>
+<td><code>summary.json</code> suitable area, <code>art17_support.csv</code></td>
+<td><a href="https://www.legislation.gov.uk/eudn/2017/848/annex" title="https://www.legislation.gov.uk/eudn/2017/848/annex">legislation.gov.uk</a></td>
+</tr>
+<tr>
+<td>33</td>
+<td>Decision 2017/848</td>
+<td>D1C2</td>
+<td>Population abundance not adversely affected (primary)</td>
+<td>Applies</td>
+<td><code>trends_protected_taxa.csv</code> (proxy only)</td>
+<td><a href="https://www.legislation.gov.uk/eudn/2017/848/annex" title="https://www.legislation.gov.uk/eudn/2017/848/annex">legislation.gov.uk</a></td>
+</tr>
+<tr>
+<td>34</td>
+<td>Decision 2017/848</td>
+<td>D1C1</td>
+<td>Bycatch mortality below threatening levels</td>
+<td>Applies</td>
+<td>None (gap)</td>
+<td><a href="https://www.legislation.gov.uk/eudn/2017/848/annex" title="https://www.legislation.gov.uk/eudn/2017/848/annex">legislation.gov.uk</a></td>
+</tr>
+<tr>
+<td>35</td>
+<td>Decision 2017/848</td>
+<td>D2C1–D2C3</td>
+<td>New NIS per 6-year period minimised</td>
+<td>Applies</td>
+<td><code>edna_protected_detections.csv</code> (no NIS flag; gap)</td>
+<td><a href="https://www.legislation.gov.uk/eudn/2017/848/annex" title="https://www.legislation.gov.uk/eudn/2017/848/annex">legislation.gov.uk</a></td>
+</tr>
+<tr>
+<td>36</td>
+<td>Decision 2017/848</td>
+<td>D6C1–D6C5</td>
+<td>Seabed loss and adverse effects per broad habitat type</td>
+<td>Applies</td>
+<td><code>msfd_broad_habitat_types.csv</code> (extent only)</td>
+<td><a href="https://www.legislation.gov.uk/eudn/2017/848/annex" title="https://www.legislation.gov.uk/eudn/2017/848/annex">legislation.gov.uk</a></td>
+</tr>
+<tr>
+<td>37</td>
+<td>Decision 2017/848</td>
+<td>Table 2</td>
+<td>22 benthic broad habitat types keyed to EUNIS MA–MG</td>
+<td>Applies</td>
+<td><code>msfd_broad_habitat_types.csv</code>, <code>msfd_support.csv</code></td>
+<td><a href="https://www.legislation.gov.uk/eudn/2017/848/annex" title="https://www.legislation.gov.uk/eudn/2017/848/annex">legislation.gov.uk</a></td>
+</tr>
+<tr>
+<td>38</td>
+<td>Decision 2017/848</td>
+<td>Table 1</td>
+<td>Species groups (birds, mammals, turtles, fish, cephalopods)</td>
+<td>Applies</td>
+<td><code>species_indicators.csv</code></td>
+<td><a href="https://www.legislation.gov.uk/eudn/2017/848/annex" title="https://www.legislation.gov.uk/eudn/2017/848/annex">legislation.gov.uk</a></td>
+</tr>
+<tr>
+<td>39</td>
+<td>MSFD / 2017/848</td>
+<td>Seabed thresholds</td>
+<td>≤2 % lost, ≤25 % adversely affected; endorsed by Marine Directors</td>
+<td>June 2023; for updated assessments and PoMs</td>
+<td><code>msfd_support.csv</code> (natural-extent baseline)</td>
+<td><a href="https://environment.ec.europa.eu/news/eu-green-week-first-ever-eu-wide-criteria-seabed-protection-2023-06-08_en" title="https://environment.ec.europa.eu/news/eu-green-week-first-ever-eu-wide-criteria-seabed-protection-2023-06-08_en">environment.ec.europa.eu</a></td>
+</tr>
+<tr>
+<td>40</td>
+<td>MSFD</td>
+<td>Commission notice C/2024/2078</td>
+<td>Clarifies use of threshold values</td>
+<td>Published 2024 (content <span class="flag">unverified</span>)</td>
+<td><code>msfd_support.csv</code></td>
+<td><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_202402078" title="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_202402078">eur-lex.europa.eu</a></td>
+</tr>
+<tr>
+<td>41</td>
+<td>MSFD</td>
+<td>Evaluation SWD(2025) 50</td>
+<td>GES not reached by 2020; data issues; scope for simplification</td>
+<td>Published 6 Mar 2025</td>
+<td>RO-Crate, Argo workflow</td>
+<td><a href="https://environment.ec.europa.eu/news/commission-evaluates-sea-protection-and-bathing-water-quality-laws-2025-03-06_en" title="https://environment.ec.europa.eu/news/commission-evaluates-sea-protection-and-bathing-water-quality-laws-2025-03-06_en">environment.ec.europa.eu</a></td>
+</tr>
+<tr>
+<td>42</td>
+<td>MSFD</td>
+<td>Revision</td>
+<td>Consultation on revision; coordinated with Ocean Act</td>
+<td>16 Dec 2025–9 Mar 2026; no proposal found</td>
+<td>—</td>
+<td><a href="https://environment.ec.europa.eu/news/commission-launches-consultation-marine-protection-rules-2025-12-16_en" title="https://environment.ec.europa.eu/news/commission-launches-consultation-marine-protection-rules-2025-12-16_en">environment.ec.europa.eu</a></td>
+</tr>
+<tr>
+<td>43</td>
+<td>MSFD</td>
+<td>WISE-Marine</td>
+<td>2024 Art. 8 national descriptor views</td>
+<td>Online <span class="flag">unverified</span></td>
+<td>Tables per broad habitat type and criterion</td>
+<td><a href="https://water.europa.eu/marine/assessment-module/national-descriptors-assessments/de/bal/d6/art8-2024/@@view-report-data-2024" title="https://water.europa.eu/marine/assessment-module/national-descriptors-assessments/de/bal/d6/art8-2024/@@view-report-data-2024">water.europa.eu</a></td>
+</tr>
+<tr>
+<td>44</td>
+<td>NRR 2024/1991</td>
+<td>Art. 28</td>
+<td>Entry into force</td>
+<td>18 Aug 2024</td>
+<td>—</td>
+<td><a href="http://publications.europa.eu/resource/celex/32024R1991" title="http://publications.europa.eu/resource/celex/32024R1991">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>45</td>
+<td>NRR 2024/1991</td>
+<td>Art. 5(1)</td>
+<td>Restore ≥30/60/90 % of groups 1–6 not in good condition</td>
+<td>2030 / 2040 / 2050</td>
+<td><code>protected_habitat_types.csv</code> (partial)</td>
+<td><a href="http://publications.europa.eu/resource/celex/32024R1991" title="http://publications.europa.eu/resource/celex/32024R1991">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>46</td>
+<td>NRR 2024/1991</td>
+<td>Art. 5(2)–(3)</td>
+<td>Re-establish towards favourable reference area (30/60/100 %)</td>
+<td>2030 / 2040 / 2050</td>
+<td><code>refugia_*_cog.tif</code>, SDM change</td>
+<td><a href="http://publications.europa.eu/resource/celex/32024R1991" title="http://publications.europa.eu/resource/celex/32024R1991">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>47</td>
+<td>NRR 2024/1991</td>
+<td>Art. 5(5)</td>
+<td>Restore habitats of Annex III, HD II/IV/V and BD marine species</td>
+<td>Ongoing to 2050</td>
+<td><code>species_indicators.csv</code>, <code>richness_*_cog.tif</code></td>
+<td><a href="http://publications.europa.eu/resource/celex/32024R1991" title="http://publications.europa.eu/resource/celex/32024R1991">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>48</td>
+<td>NRR 2024/1991</td>
+<td>Art. 5(6)</td>
+<td>"Most suitable areas" from Art. 17, Art. 12 and MSFD reporting</td>
+<td>In plans</td>
+<td>Share of regional habitat, <code>art17_support.csv</code></td>
+<td><a href="http://publications.europa.eu/resource/celex/32024R1991" title="http://publications.europa.eu/resource/celex/32024R1991">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>49</td>
+<td>NRR 2024/1991</td>
+<td>Art. 5(7)</td>
+<td>Make condition known: ≥50 % groups 1–6 by 2030; all by 2040; group 7 by 2040/2050</td>
+<td>2030 / 2040 / 2050</td>
+<td>None for condition (gap); eDNA partial</td>
+<td><a href="http://publications.europa.eu/resource/celex/32024R1991" title="http://publications.europa.eu/resource/celex/32024R1991">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>50</td>
+<td>NRR 2024/1991</td>
+<td>Art. 5(8)</td>
+<td>Consider ecological coherence and connectivity</td>
+<td>In plans</td>
+<td>Heterogeneity ratio, terrain</td>
+<td><a href="http://publications.europa.eu/resource/celex/32024R1991" title="http://publications.europa.eu/resource/celex/32024R1991">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>51</td>
+<td>NRR 2024/1991</td>
+<td>Art. 14(2)</td>
+<td>Set FRA and re-establishment areas "taking into account … projected changes … due to climate change"</td>
+<td>For draft plans (1 Sep 2026)</td>
+<td>SDM 5 SSPs × 2050/2100, <code>refugia_*_cog.tif</code></td>
+<td><a href="http://publications.europa.eu/resource/celex/32024R1991" title="http://publications.europa.eu/resource/celex/32024R1991">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>52</td>
+<td>NRR 2024/1991</td>
+<td>Art. 15(3)(a)</td>
+<td>Indicative maps of potential areas to be restored</td>
+<td>In plans</td>
+<td>COG rasters, <code>map_*.png</code></td>
+<td><a href="http://publications.europa.eu/resource/celex/32024R1991" title="http://publications.europa.eu/resource/celex/32024R1991">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>53</td>
+<td>NRR 2024/1991</td>
+<td>Arts 16–17</td>
+<td>Draft plans; Commission observations within 6 months; final plans</td>
+<td>Drafts 1 Sep 2026; final ~2027</td>
+<td><code>brief.html</code>, all tables</td>
+<td><a href="https://environment.ec.europa.eu/news/eu-countries-submit-draft-plans-restoring-nature-2026-09-01_en" title="https://environment.ec.europa.eu/news/eu-countries-submit-draft-plans-restoring-nature-2026-09-01_en">environment.ec.europa.eu</a></td>
+</tr>
+<tr>
+<td>54</td>
+<td>NRR 2024/1991</td>
+<td>Impl. Reg. 2025/912</td>
+<td>Uniform plan format; Reportnet 3; "report once"</td>
+<td>Adopted 19 May 2025</td>
+<td>CSV tables (format mapping needed)</td>
+<td><a href="http://publications.europa.eu/resource/celex/32025R0912" title="http://publications.europa.eu/resource/celex/32025R0912">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>55</td>
+<td>NRR 2024/1991</td>
+<td>Art. 18</td>
+<td>Marine measures needing CFP action go via joint recommendations</td>
+<td>In plans</td>
+<td>Site briefs as evidence</td>
+<td><a href="http://publications.europa.eu/resource/celex/32024R1991" title="http://publications.europa.eu/resource/celex/32024R1991">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>56</td>
+<td>NRR 2024/1991</td>
+<td>Art. 19</td>
+<td>Plan review accounting for climate projections</td>
+<td>By 30 Jun 2032, 30 Jun 2042</td>
+<td>SDM SSP change</td>
+<td><a href="http://publications.europa.eu/resource/celex/32024R1991" title="http://publications.europa.eu/resource/celex/32024R1991">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>57</td>
+<td>NRR 2024/1991</td>
+<td>Art. 20</td>
+<td>Monitor area and condition every 6 years; INSPIRE public data; GIS, Copernicus, AI</td>
+<td>From 18 Aug 2024</td>
+<td>eDNA, trends, COGs</td>
+<td><a href="http://publications.europa.eu/resource/celex/32024R1991" title="http://publications.europa.eu/resource/celex/32024R1991">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>58</td>
+<td>NRR 2024/1991</td>
+<td>Art. 21</td>
+<td>Report area under restoration; progress with geo-referenced maps</td>
+<td>30 Jun 2028 (then 3-yearly); 30 Jun 2031</td>
+<td>COG rasters</td>
+<td><a href="http://publications.europa.eu/resource/celex/32024R1991" title="http://publications.europa.eu/resource/celex/32024R1991">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>59</td>
+<td>NRR 2024/1991</td>
+<td>Art. 26</td>
+<td>Commission evaluation, possibly with updated targets</td>
+<td>By 31 Dec 2033</td>
+<td>—</td>
+<td><a href="http://publications.europa.eu/resource/celex/32024R1991" title="http://publications.europa.eu/resource/celex/32024R1991">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>60</td>
+<td>NRR 2024/1991</td>
+<td>Annexes II, III</td>
+<td>Seven habitat groups in EUNIS 2022; 22 Annex III species</td>
+<td>In force</td>
+<td><code>eu_protected_marine_habitats.csv</code> (no NRR Annex III column)</td>
+<td><a href="http://publications.europa.eu/resource/celex/32024R1991" title="http://publications.europa.eu/resource/celex/32024R1991">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>61</td>
+<td>Biodiversity Strategy 2030</td>
+<td>COM(2020) 380</td>
+<td>Legally protect ≥30 % of EU sea; strictly protect ≥10 %</td>
+<td>2030</td>
+<td><code>network_comparison.csv</code>, <code>richness_*_cog.tif</code>, <code>refugia_*_cog.tif</code></td>
+<td><a href="http://publications.europa.eu/resource/cellar/a3c806a6-9ab3-11ea-9d2d-01aa75ed71a1.0001.03/DOC_1" title="http://publications.europa.eu/resource/cellar/a3c806a6-9ab3-11ea-9d2d-01aa75ed71a1.0001.03/DOC_1">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>62</td>
+<td>Biodiversity Strategy 2030</td>
+<td>COM(2020) 380</td>
+<td>Effectively manage all PAs with clear objectives and monitoring</td>
+<td>2030</td>
+<td><code>brief.html</code></td>
+<td><a href="http://publications.europa.eu/resource/cellar/a3c806a6-9ab3-11ea-9d2d-01aa75ed71a1.0001.03/DOC_1" title="http://publications.europa.eu/resource/cellar/a3c806a6-9ab3-11ea-9d2d-01aa75ed71a1.0001.03/DOC_1">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>63</td>
+<td>Biodiversity Strategy 2030</td>
+<td>COM(2020) 380</td>
+<td>Show significant progress by end 2023; Commission assessment by 2024</td>
+<td>No assessment found</td>
+<td>—</td>
+<td><a href="http://publications.europa.eu/resource/cellar/a3c806a6-9ab3-11ea-9d2d-01aa75ed71a1.0001.03/DOC_1" title="http://publications.europa.eu/resource/cellar/a3c806a6-9ab3-11ea-9d2d-01aa75ed71a1.0001.03/DOC_1">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>64</td>
+<td>Biodiversity Strategy 2030</td>
+<td>EEA indicator</td>
+<td>EU marine PA coverage 13.8 % (2024 data); target "unlikely"</td>
+<td>Page dated 24 Nov 2026</td>
+<td>Context in <code>brief.html</code></td>
+<td><a href="https://www.eea.europa.eu/en/analysis/indicators/marine-protected-areas-in-europes-seas" title="https://www.eea.europa.eu/en/analysis/indicators/marine-protected-areas-in-europes-seas">eea.europa.eu</a></td>
+</tr>
+<tr>
+<td>65</td>
+<td>Biodiversity Strategy 2030</td>
+<td>Target 4</td>
+<td>No deterioration; ≥30 % of non-FCS reach FCS or positive trend</td>
+<td>2030</td>
+<td><code>art17_support.csv</code>, <code>trends_protected_taxa.csv</code></td>
+<td><a href="https://data.consilium.europa.eu/doc/document/ST-6341-2026-INIT/en/pdf" title="https://data.consilium.europa.eu/doc/document/ST-6341-2026-INIT/en/pdf">data.consilium.europa.eu</a></td>
+</tr>
+<tr>
+<td>66</td>
+<td>Marine Action Plan</td>
+<td>COM(2023) 102</td>
+<td>Ban mobile bottom fishing in seabed N2000 MPAs; phase out in all MPAs</td>
+<td>Measures/roadmaps end Mar 2024; phase-out 2030; no progress report found</td>
+<td><code>msfd_broad_habitat_types.csv</code>, <code>protected_habitat_types.csv</code></td>
+<td><a href="https://oceans-and-fisheries.ec.europa.eu/system/files/2023-02/COM-2023-102_en.pdf" title="https://oceans-and-fisheries.ec.europa.eu/system/files/2023-02/COM-2023-102_en.pdf">oceans-and-fisheries.ec.europa.eu</a></td>
+</tr>
+<tr>
+<td>67</td>
+<td>Marine Action Plan</td>
+<td>COM(2023) 102</td>
+<td>Bycatch measures for named sensitive species</td>
+<td>End 2023 / end 2024 / 2030</td>
+<td><code>species_indicators.csv</code> (named species)</td>
+<td><a href="https://oceans-and-fisheries.ec.europa.eu/system/files/2023-02/COM-2023-102_en.pdf" title="https://oceans-and-fisheries.ec.europa.eu/system/files/2023-02/COM-2023-102_en.pdf">oceans-and-fisheries.ec.europa.eu</a></td>
+</tr>
+<tr>
+<td>68</td>
+<td>Marine Action Plan</td>
+<td>COM(2023) 102</td>
+<td>Set D6 seabed thresholds; strictly protect spawning and nursery areas</td>
+<td>Thresholds "without delay"; areas by 2030</td>
+<td><code>msfd_support.csv</code></td>
+<td><a href="https://oceans-and-fisheries.ec.europa.eu/system/files/2023-02/COM-2023-102_en.pdf" title="https://oceans-and-fisheries.ec.europa.eu/system/files/2023-02/COM-2023-102_en.pdf">oceans-and-fisheries.ec.europa.eu</a></td>
+</tr>
+<tr>
+<td>69</td>
+<td>European Ocean Pact</td>
+<td>COM(2025) 281</td>
+<td>Six priorities; protect and restore ocean health; blue carbon reserves</td>
+<td>Adopted 5 Jun 2025</td>
+<td><code>refugia_*_cog.tif</code>, briefs</td>
+<td><a href="https://oceans-and-fisheries.ec.europa.eu/european-ocean-pact_en" title="https://oceans-and-fisheries.ec.europa.eu/european-ocean-pact_en">oceans-and-fisheries.ec.europa.eu</a></td>
+</tr>
+<tr>
+<td>70</td>
+<td>European Ocean Act</td>
+<td>Announced</td>
+<td>Revise MSP Directive; single ocean act; synergies with MSFD</td>
+<td>Not proposed; "early 2027"</td>
+<td>All spatial layers</td>
+<td><a href="https://www.europarl.europa.eu/legislative-train/theme-sustaining-our-quality-of-life-food-security-water-and-nature/file-ocean-act" title="https://www.europarl.europa.eu/legislative-train/theme-sustaining-our-quality-of-life-food-security-water-and-nature/file-ocean-act">europarl.europa.eu</a></td>
+</tr>
+<tr>
+<td>71</td>
+<td>Ocean Pact</td>
+<td>OceanEye, DTO</td>
+<td>Ocean observation initiative; DTO operational</td>
+<td>OceanEye 3 Jun 2026; DTO by 2030</td>
+<td>Argo workflow, RO-Crate, COGs</td>
+<td><a href="https://oceans-and-fisheries.ec.europa.eu/european-ocean-pact_en" title="https://oceans-and-fisheries.ec.europa.eu/european-ocean-pact_en">oceans-and-fisheries.ec.europa.eu</a></td>
+</tr>
+<tr>
+<td>72</td>
+<td>MSP Directive</td>
+<td>Art. 15</td>
+<td>Plans adopted at the latest</td>
+<td>31 Mar 2021; 20 of 22 adopted</td>
+<td>Spatial layers for revisions</td>
+<td><a href="https://www.legislation.gov.uk/eudr/2014/89/article/15" title="https://www.legislation.gov.uk/eudr/2014/89/article/15">legislation.gov.uk</a></td>
+</tr>
+<tr>
+<td>73</td>
+<td>MSP Directive</td>
+<td>Art. 5(1), Art. 14(2) report</td>
+<td>Ecosystem-based approach "largely narrative"; review forthcoming</td>
+<td>COM(2026) 174, 29 Apr 2026</td>
+<td><code>richness_*_cog.tif</code>, <code>refugia_*_cog.tif</code>, heterogeneity</td>
+<td><a href="https://www.cdep.ro/afaceri_europene/CE/2026/COM_2026_174_1_EN_ACT_part1_v4.pdf" title="https://www.cdep.ro/afaceri_europene/CE/2026/COM_2026_174_1_EN_ACT_part1_v4.pdf">cdep.ro</a></td>
+</tr>
+<tr>
+<td>74</td>
+<td>RED III / MSP</td>
+<td>Arts 15b/15c; Reco 2024/1343</td>
+<td>Renewables acceleration areas; MSP as key tool</td>
+<td>Designation by 21 Feb 2026 <span class="flag">unverified</span></td>
+<td>Sensitivity layers, briefs</td>
+<td><a href="https://eur-lex.europa.eu/eli/reco/2024/1343/oj/eng" title="https://eur-lex.europa.eu/eli/reco/2024/1343/oj/eng">eur-lex.europa.eu</a></td>
+</tr>
+<tr>
+<td>75</td>
+<td>CFP 1380/2013</td>
+<td>Art. 2(3)</td>
+<td>Ecosystem-based approach; minimise fishing impacts</td>
+<td>In force</td>
+<td>Context</td>
+<td><a href="http://publications.europa.eu/resource/celex/32013R1380" title="http://publications.europa.eu/resource/celex/32013R1380">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>76</td>
+<td>CFP 1380/2013</td>
+<td>Art. 11(1)–(3)</td>
+<td>Measures for HD Art. 6, BD Art. 4, MSFD 13(4); "scientific evidence in support"</td>
+<td>JR within 6 months; adoption within 3 months</td>
+<td><code>brief.html</code>, <code>protected_habitat_types.csv</code>, SDM maps</td>
+<td><a href="http://publications.europa.eu/resource/celex/32013R1380" title="http://publications.europa.eu/resource/celex/32013R1380">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>77</td>
+<td>CFP 1380/2013</td>
+<td>Art. 18</td>
+<td>Regionalisation; joint recommendations on best available science</td>
+<td>In force</td>
+<td>Site briefs</td>
+<td><a href="http://publications.europa.eu/resource/celex/32013R1380" title="http://publications.europa.eu/resource/celex/32013R1380">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>78</td>
+<td>CFP</td>
+<td>Del. Reg. 2023/340</td>
+<td>Gear measures in German sites incl. DE1003301; Dutch sites incl. Klaverbank</td>
+<td>OJ 16 Feb 2023</td>
+<td>Comparison briefs DE1003301, NL2008002</td>
+<td><a href="http://publications.europa.eu/resource/celex/32023R0340" title="http://publications.europa.eu/resource/celex/32023R0340">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>79</td>
+<td>CFP</td>
+<td>Del. Reg. 2025/2191</td>
+<td>Bottom-gear ban for 1110 at Dogger Bank (DE1003301, NL2008001); Kattegat porpoise</td>
+<td>OJ 29 Oct 2025</td>
+<td>Pilot NL2008001 brief, trends, eDNA</td>
+<td><a href="https://data.consilium.europa.eu/doc/document/ST-12186-2025-INIT/en/pdf" title="https://data.consilium.europa.eu/doc/document/ST-12186-2025-INIT/en/pdf">data.consilium.europa.eu</a></td>
+</tr>
+<tr>
+<td>80</td>
+<td>Technical measures 2019/1241</td>
+<td>Arts 10–11</td>
+<td>Prohibited species; mammals, reptiles, seabirds not to be caught</td>
+<td>In force</td>
+<td>Protected list (2019/1241 column), SDM</td>
+<td><a href="http://publications.europa.eu/resource/celex/32019R1241" title="http://publications.europa.eu/resource/celex/32019R1241">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>81</td>
+<td>Technical measures 2019/1241</td>
+<td>Art. 15, Annex XIII</td>
+<td>Regional bycatch measures via joint recommendations; acoustic deterrents</td>
+<td>In force</td>
+<td>SDM of cetaceans (context)</td>
+<td><a href="http://publications.europa.eu/resource/celex/32019R1241" title="http://publications.europa.eu/resource/celex/32019R1241">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>82</td>
+<td>Technical measures 2019/1241</td>
+<td>Art. 31</td>
+<td>Commission report every 3 years</td>
+<td>2026 report not found</td>
+<td>Trends (context)</td>
+<td><a href="http://publications.europa.eu/resource/celex/32019R1241" title="http://publications.europa.eu/resource/celex/32019R1241">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>83</td>
+<td>Deep-sea 2016/2336, 2022/1614</td>
+<td>Art. 9; Annex</td>
+<td>VME encounter rules below 400 m; 87 VME areas closed (400–800 m)</td>
+<td>In force since 2022</td>
+<td><code>terrain_cog.tif</code>, EUNIS classes</td>
+<td><a href="http://publications.europa.eu/resource/celex/32022R1614" title="http://publications.europa.eu/resource/celex/32022R1614">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>84</td>
+<td>Climate Adaptation Strategy</td>
+<td>COM(2021) 82</td>
+<td>Nature-based solutions; restore coastal and marine ecosystems; Copernicus and EMODnet knowledge</td>
+<td>Adopted 24 Feb 2021</td>
+<td><code>refugia_*_cog.tif</code></td>
+<td><a href="http://publications.europa.eu/resource/celex/52021DC0082" title="http://publications.europa.eu/resource/celex/52021DC0082">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>85</td>
+<td>European Climate Law 2021/1119</td>
+<td>Art. 5(4)</td>
+<td>National adaptation plans on "robust climate change and vulnerability analyses"</td>
+<td>In force</td>
+<td>SDM SSP change</td>
+<td><a href="http://publications.europa.eu/resource/celex/32021R1119" title="http://publications.europa.eu/resource/celex/32021R1119">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>86</td>
+<td>EUCRA / resilience package</td>
+<td>COM(2026) 720</td>
+<td>36 climate risks (2024); proposed Climate Resilience Law</td>
+<td>Presented 27 Oct 2026; marine content unverified</td>
+<td>SDM SSP change</td>
+<td><a href="https://www.europarl.europa.eu/legislative-train/theme-a-new-plan-for-europe-s-sustainable-prosperity-and-competitiveness/file-european-framework-for-climate-resilience-(1)" title="https://www.europarl.europa.eu/legislative-train/theme-a-new-plan-for-europe-s-sustainable-prosperity-and-competitiveness/file-european-framework-for-climate-resilience-(1)">europarl.europa.eu</a></td>
+</tr>
+<tr>
+<td>87</td>
+<td>INSPIRE 2007/2/EC</td>
+<td>Annexes I, III</td>
+<td>Themes: protected sites, sea regions, habitats and biotopes, species distribution</td>
+<td>In force</td>
+<td>COGs, CSV tables</td>
+<td><a href="http://publications.europa.eu/resource/celex/32007L0002" title="http://publications.europa.eu/resource/celex/32007L0002">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>88</td>
+<td>INSPIRE</td>
+<td>2025/0393(COD)</td>
+<td>Remove interoperability rules; access via data.europa.eu</td>
+<td>Proposed 10 Dec 2025; not adopted</td>
+<td>Metadata, RO-Crate</td>
+<td><a href="https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1878164" title="https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1878164">oeil.europarl.europa.eu</a></td>
+</tr>
+<tr>
+<td>89</td>
+<td>HVD Reg. 2023/138</td>
+<td>Art. 4(3), Annex</td>
+<td>HD Art. 17, MSFD and INSPIRE biodiversity data open under CC BY 4.0 or less restrictive</td>
+<td>Applies from 9 Jun 2024</td>
+<td>Licence lineage (CC BY-NC conflict)</td>
+<td><a href="http://publications.europa.eu/resource/celex/32023R0138" title="http://publications.europa.eu/resource/celex/32023R0138">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>90</td>
+<td>Reporting Reg. 2019/1010</td>
+<td>BD Art. 12; INSPIRE Arts 21, 23</td>
+<td>Six-yearly bird report aligned with Art. 17; annual INSPIRE summaries</td>
+<td>In force</td>
+<td>Reportnet-ready tables (future)</td>
+<td><a href="http://publications.europa.eu/resource/celex/32019R1010" title="http://publications.europa.eu/resource/celex/32019R1010">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>91</td>
+<td>EMFAF 2021/1139</td>
+<td>Arts 32, 52</td>
+<td>Marine knowledge for nature-directive monitoring and MSP; support EMODnet</td>
+<td>2021–2027</td>
+<td>Darwin Core to EMODnet Biology</td>
+<td><a href="http://publications.europa.eu/resource/celex/32021R1139" title="http://publications.europa.eu/resource/celex/32021R1139">publications.europa.eu</a></td>
+</tr>
+<tr>
+<td>92</td>
+<td>EMODnet / DTO</td>
+<td>EDITO</td>
+<td>EMODnet in-situ + Copernicus Marine data lake for the DTO</td>
+<td>Ongoing</td>
+<td>Argo + RO-Crate, COGs</td>
+<td><a href="https://emodnet.ec.europa.eu/en/partnership/emodnet-european-digital-twin-ocean-edito" title="https://emodnet.ec.europa.eu/en/partnership/emodnet-european-digital-twin-ocean-edito">emodnet.ec.europa.eu</a></td>
+</tr>
+<tr>
+<td>93</td>
+<td>OSPAR</td>
+<td>NEAES 2030, S5.04</td>
+<td>Recovery of species and benthic and pelagic habitats; ≥30 % MPA+OECM</td>
+<td>2030; amended 26 Jun 2025</td>
+<td><code>species_indicators.csv</code>, <code>network_comparison.csv</code></td>
+<td><a href="https://www.ospar.org/convention/strategy" title="https://www.ospar.org/convention/strategy">ospar.org</a></td>
+</tr>
+<tr>
+<td>94</td>
+<td>OSPAR</td>
+<td>MPA status 2025</td>
+<td>12.0 % covered; network not ecologically coherent</td>
+<td>End 2025</td>
+<td><code>network_comparison.csv</code></td>
+<td><a href="https://oap.ospar.org/en/versions/3771-en-1-0-0-mpa-status-2025/" title="https://oap.ospar.org/en/versions/3771-en-1-0-0-mpa-status-2025/">oap.ospar.org</a></td>
+</tr>
+<tr>
+<td>95</td>
+<td>OSPAR</td>
+<td>Agreement 2008-06</td>
+<td>T&amp;D list (rev. 2021); new status assessments approved</td>
+<td>25 Jun 2026</td>
+<td>OSPAR columns of protected list</td>
+<td><a href="https://www.ospar.org/news/osparcommission2026" title="https://www.ospar.org/news/osparcommission2026">ospar.org</a></td>
+</tr>
+<tr>
+<td>96</td>
+<td>OSPAR</td>
+<td>IA 2029; RAP-Benthic</td>
+<td>Climate integrated in all assessments; benthic recovery to 800 m</td>
+<td>IA 2029</td>
+<td>SDM SSP change, terrain</td>
+<td><a href="https://www.ospar.org/news/osparcommission2026" title="https://www.ospar.org/news/osparcommission2026">ospar.org</a></td>
+</tr>
+<tr>
+<td>97</td>
+<td>HELCOM</td>
+<td>BSAP 2021</td>
+<td>≥30 % MPA, one third strict; B7 protect red-listed features</td>
+<td>By 2030; ~16.5 % in 2023</td>
+<td><code>network_comparison.csv</code></td>
+<td><a href="https://stateofthebalticsea.helcom.fi/wp-content/uploads/2023/11/Protection-and-restoration-chapter.pdf" title="https://stateofthebalticsea.helcom.fi/wp-content/uploads/2023/11/Protection-and-restoration-chapter.pdf">stateofthebalticsea.helcom.fi</a></td>
+</tr>
+<tr>
+<td>98</td>
+<td>HELCOM</td>
+<td>Red List II (BSEP 205/206)</td>
+<td>95 threatened species; 15 threatened biotopes</td>
+<td>Published 2025</td>
+<td>Protected list update needed</td>
+<td><a href="https://helcom.fi/wp-content/uploads/2025/06/Red-List-II-species-2025.pdf" title="https://helcom.fi/wp-content/uploads/2025/06/Red-List-II-species-2025.pdf">helcom.fi</a></td>
+</tr>
+<tr>
+<td>99</td>
+<td>HELCOM</td>
+<td>HOLAS 4</td>
+<td>Holistic assessment 2022–2027</td>
+<td>Results 2029</td>
+<td><code>trends_protected_taxa.csv</code>, eDNA</td>
+<td><a href="https://helcom.fi/baltic-sea-trends/holistic-assessments/" title="https://helcom.fi/baltic-sea-trends/holistic-assessments/">helcom.fi</a></td>
+</tr>
+<tr>
+<td>100</td>
+<td>Barcelona Convention</td>
+<td>SPA/BD Annexes II/III</td>
+<td>COP24 amendments: 3 fishes + 6 sponges added; 4 uplisted</td>
+<td>COP24 2–5 Dec 2025; final text unverified</td>
+<td>Barcelona columns of protected list</td>
+<td><a href="https://data.consilium.europa.eu/doc/document/ST-14612-2025-INIT/en/pdf" title="https://data.consilium.europa.eu/doc/document/ST-14612-2025-INIT/en/pdf">data.consilium.europa.eu</a></td>
+</tr>
+<tr>
+<td>101</td>
+<td>Barcelona Convention</td>
+<td>Decision IG.24/7</td>
+<td>Reference List of habitat types on revised EUNIS</td>
+<td>Adopted Dec 2019</td>
+<td><code>protected_habitat_types.csv</code> (ESZZ16001)</td>
+<td><a href="https://www.rac-spa.org/sites/default/files/doc_cop/cop21/decision_24_7_eng.pdf" title="https://www.rac-spa.org/sites/default/files/doc_cop/cop21/decision_24_7_eng.pdf">rac-spa.org</a></td>
+</tr>
+<tr>
+<td>102</td>
+<td>Barcelona Convention</td>
+<td>IG.27/6; Cairo Declaration</td>
+<td>EcAp Roadmap 2026–2035, upgraded IMAP; 30 % protection by 2030</td>
+<td>Adopted Dec 2025; COP25 2027</td>
+<td>SDM (CI3 proxy), habitat extent (CI1)</td>
+<td><a href="https://www.unep.org/unepmap/news/news/cop24-reaffirms-mediterranean-commitment-environmental-protection-and-sustainable" title="https://www.unep.org/unepmap/news/news/cop24-reaffirms-mediterranean-commitment-environmental-protection-and-sustainable">unep.org</a></td>
+</tr>
+<tr>
+<td>103</td>
+<td>Black Sea</td>
+<td>Bucharest Convention</td>
+<td>SAP (amended 2009); Biodiversity Protocol 2002; EU not a party</td>
+<td>In force 1994 (EU status <span class="flag">unverified</span>)</td>
+<td>BATs runnable; no list column</td>
+<td><a href="https://www.unep.org/en/bucharest-convention" title="https://www.unep.org/en/bucharest-convention">unep.org</a></td>
+</tr>
+<tr>
+<td>104</td>
+<td>CBD GBF</td>
+<td>Target 3</td>
+<td>≥30 % of coastal and marine areas conserved via PAs and OECMs</td>
+<td>2030</td>
+<td><code>network_comparison.csv</code>, richness</td>
+<td><a href="https://www.cbd.int/gbf/targets/3" title="https://www.cbd.int/gbf/targets/3">cbd.int</a></td>
+</tr>
+<tr>
+<td>105</td>
+<td>CBD GBF</td>
+<td>EU national targets, NBSAP</td>
+<td>EU targets uploaded; Biodiversity Strategy as NBSAP</td>
+<td>Jul 2024</td>
+<td>Indirect via EU reporting</td>
+<td><a href="https://www.cbd.int/countries/profile?country=eur" title="https://www.cbd.int/countries/profile?country=eur">cbd.int</a></td>
+</tr>
+<tr>
+<td>106</td>
+<td>CBD GBF</td>
+<td>COP17 global review; 7th national report</td>
+<td>Off track on 22 of 23 targets; reports due 28 Feb 2026</td>
+<td>COP17 Oct 2026; COP18 2028; report date unverified</td>
+<td>Indirect</td>
+<td><a href="https://www.carbonbrief.org/cop17-key-outcomes-agreed-at-the-un-biodiversity-conference-in-yerevan" title="https://www.carbonbrief.org/cop17-key-outcomes-agreed-at-the-un-biodiversity-conference-in-yerevan">carbonbrief.org</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-gaps-obligations-the-bats-cannot-support-yet">5. Gaps: obligations the BATs cannot support yet</h2>
+<p>These are candidate future work items. They come from the instrument texts above and from PLAN-BATs_for_policy.md section 8.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Gap</th>
+<th>Instruments affected</th>
+<th>Candidate work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Habitat <strong>condition</strong> and the "unknown condition" share</td>
+<td>NRR Art. 5(1), 5(7), 20; HD Art. 17 structure and functions</td>
+<td>Condition indicators from typical species, pressure layers or monitoring data</td>
+</tr>
+<tr>
+<td>Seabed <strong>loss and physical disturbance</strong> (D6C1–D6C5)</td>
+<td>MSFD; Marine Action Plan thresholds (2 % / 25 %)</td>
+<td>Overlay EMODnet Human Activities and fishing-effort layers on <code>msfd_broad_habitat_types.csv</code></td>
+</tr>
+<tr>
+<td><strong>Non-indigenous species</strong> (D2)</td>
+<td>MSFD D2C1–D2C3</td>
+<td>Flag NIS in eDNA and trend outputs against a NIS list</td>
+</tr>
+<tr>
+<td><strong>Bycatch</strong> monitoring</td>
+<td>HD Art. 12(4); MSFD D1C1; 2019/1241 Annex XIII; Marine Action Plan</td>
+<td>Out of scope without fishing-effort and observer data; SDM overlap with gear areas only as context</td>
+</tr>
+<tr>
+<td>Art. 17 <strong>range, population and FRVs</strong>; future-prospects horizon</td>
+<td>HD Art. 17; Bern Res. 8</td>
+<td>Report a ~12-year-compatible horizon (e.g. 2030–2050 only) and keep 2100 as context; FRVs need national input</td>
+</tr>
+<tr>
+<td><strong>Birds and SPAs</strong>: no seabird at-sea data</td>
+<td>BD Art. 4, 12; NRR Art. 5(5)</td>
+<td>Add ESAS or tracking-based seabird distributions</td>
+</tr>
+<tr>
+<td><strong>OSPAR/HELCOM habitat crosswalks</strong> to EUNIS</td>
+<td>OSPAR T&amp;D, RAP-Benthic; HELCOM B7, Red List II (HUB)</td>
+<td>Build OSPAR→EUNIS and HELCOM HUB→EUNIS crosswalks</td>
+</tr>
+<tr>
+<td><strong>HELCOM Red List II</strong> not yet in the protected list</td>
+<td>HELCOM BSAP B7, B22/B23</td>
+<td>Rebuild the list with BSEP 205/206 (bundled-data-sync)</td>
+</tr>
+<tr>
+<td><strong>Barcelona COP24</strong> annex changes</td>
+<td>SPA/BD Protocol</td>
+<td>Update Annex II/III columns once the adopted text is available</td>
+</tr>
+<tr>
+<td><strong>NRR Annex III</strong> and <strong>Bern Appendices</strong> missing from the list</td>
+<td>NRR Art. 5(5); Bern</td>
+<td>Add instrument columns</td>
+</tr>
+<tr>
+<td><strong>MPA Europe habitat products</strong> (seagrass, kelp, maerl, corals, bivalve beds, polychaete reefs) not read</td>
+<td>NRR Annex II groups 1–5; HD 1120, 1170</td>
+<td>Read the six products into habitat outputs</td>
+</tr>
+<tr>
+<td>Reference regions are rectangles, not <strong>official MSFD sub-region polygons</strong></td>
+<td>MSFD reporting units; share of regional habitat</td>
+<td>Use official marine reporting units</td>
+</tr>
+<tr>
+<td><strong>CC BY-NC</strong> SDM licence vs <strong>HVD</strong> CC BY 4.0</td>
+<td>HVD 2023/138; official Art. 17/MSFD datasets</td>
+<td>Seek licence clarification; keep lineage in RO-Crate</td>
+</tr>
+<tr>
+<td>No <strong>Reportnet 3 / NRR 2025/912</strong> output formats</td>
+<td>Art. 17, MSFD, NRR reporting</td>
+<td>Map tables to Reportnet schemas</td>
+</tr>
+<tr>
+<td><strong>EUSeaMap confidence</strong> not used; no future habitat layers</td>
+<td>All habitat-based uses</td>
+<td>Add EMODnet confidence layers; add climate scenarios to habitat diversity</td>
+</tr>
+<tr>
+<td>73 protected taxa have no SDM; ESM-only models unreadable</td>
+<td>All species-based uses</td>
+<td>Shown in <code>assessability_gaps.csv</code>; extend readers</td>
+</tr>
+<tr>
+<td>No real eDNA survey at a pilot site (synthetic demo)</td>
+<td>MSFD Art. 11; HD Art. 11</td>
+<td>Run a real survey at NL2008001 or ESZZ16001</td>
+</tr>
+<tr>
+<td>Argo workflow not yet run on the BMD cluster</td>
+<td>DTO/EDITO uptake</td>
+<td>Deploy and test</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-unverified-items">6. Unverified items</h2>
+<p>These items rest on search snippets, background knowledge or pages that could not be opened on 2026-12-02. They are flagged as unverified or appear in "Gaps" in the research notes.</p>
+<ol>
+<li>The Art. 17 and Art. 12 2019–2024 delivery date of 31 July 2025 (CDR snippet). Only "due in 2025" is confirmed.</li>
+<li>The Art. 17 2019–2024 guidelines (June 2023): their future-prospects horizon (about 12 years is assumed from the 2013–2018 guidance), their climate-projection text and the FRV operators.</li>
+<li>State of Nature 2019–2024 publication: "late 2026" (Commission) vs 2027 (BISE). Not confirmed published.</li>
+<li>Whether the stress-test final report was published by 2 December 2026. The European Parliament position on the RSEA.</li>
+<li>Bern Convention items: format T-PVS/PA(2024)14, voluntary marine reporting (PA(2023)06), and the Appendix contents.</li>
+<li>The MSFD Art. 11 deadline of 15 October 2026 and GD21 guidance (Eionet snippets). The third-cycle programme-of-measures date. The text of MSFD Arts 3, 6, 8–12, 19 and 23.</li>
+<li>The contents of Commission notice C/2024/2078. Directive 2017/845. The EU-original wording of D6C4/D6C5 and the formal record of the 2 %/25 % assessment scale.</li>
+<li>WISE-Marine 2024 Art. 8 views. EEA Marine Messages and State of Europe's Seas.</li>
+<li>NRR draft-plan submission counts (7 submitted vs 20 missing). The Art. 21(3) reporting implementing act. The EEA NRR reference portal.</li>
+<li>SWD(2022) 23 protected-area criteria. The 2024 Biodiversity Strategy assessment or mid-term review. The EU strictly protected marine share.</li>
+<li>Follow-up to the Marine Action Plan roadmaps. The <em>npj Ocean Sustainability</em> (2026) paper on CFP Art. 11.</li>
+<li>The OceanEye document number. The launch of the Ocean Pact dashboard. Whether the MSFD revision is part of the Ocean Act.</li>
+<li>RED III Art. 15c text, the 21 February 2026 designation deadline and the Natura 2000 exclusion. The text of MSP Arts 5, 6, 8, 10 and 14.</li>
+<li>The 2026 Kattegat (Nordvästra Skåne) delegated act. The entry-into-force date of 2025/2191. SWD(2026) 120/121 and Vision 2040 COM(2026) 701 contents.</li>
+<li>Consolidated amendments of 2019/1241 and 2022/1614. The 2026 Art. 31 technical-measures report.</li>
+<li>The text and marine provisions of COM(2026) 720. EUCRA marine risk ratings.</li>
+<li>Adoption of the INSPIRE revision 2025/0393(COD) and repeal of Reg. 1089/2010. The Digital Omnibus COM(2025) 837 and its treatment of high-value datasets.</li>
+<li>ROD obligation IDs and deadlines. The Reportnet 3 platform pages.</li>
+<li>OSPAR: the QSR 2023 date, the T&amp;D list revision content, the MPCA database launch, whether the Macaronesia amendment is in force, and the Texel-Faial criteria.</li>
+<li>HELCOM: the BSAP adoption date (20 October 2021), current MPA coverage beyond 2023, and the HUB version.</li>
+<li>Barcelona: the adopted COP24 species names and entry into force, IMAP CI wording (IG.22/7), and Mediterranean MPA coverage of 8.33 % (2020).</li>
+<li>Bucharest: the Biodiversity Protocol's entry into force and EU observer status.</li>
+<li>CBD: the 7th national report deadline (28 February 2026) and EU submission, the text of Targets 2 and 4, and the COP17 decision texts.</li>
+</ol>
+<h2 id="7-references">7. References</h2>
+<p>All accessed 2026-12-02. Where EUR-Lex blocked automated access, the verified copy is listed first and the canonical EUR-Lex link follows.</p>
+<ol>
+<li>Council Directive 92/43/EEC (Habitats Directive), consolidated 01.07.2013. <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01992L0043-20130701" title="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01992L0043-20130701">https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01992L0043-20130701</a> (read in browser, 2026-12-02)</li>
+<li>Directive 2009/147/EC (Birds Directive), consolidated 26.06.2019. <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009L0147-20190626" title="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009L0147-20190626">https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009L0147-20190626</a> (read in browser, 2026-12-02)</li>
+<li>Council doc. 6341/26 (SWD(2026) 66, EU 7th national report to the CBD), 13 Feb 2026. <a href="https://data.consilium.europa.eu/doc/document/ST-6341-2026-INIT/en/pdf" title="https://data.consilium.europa.eu/doc/document/ST-6341-2026-INIT/en/pdf">https://data.consilium.europa.eu/doc/document/ST-6341-2026-INIT/en/pdf</a> (2026-12-02)</li>
+<li>JNCC et al., Habitats Regulations reporting 2019–2024 approach, Jan 2026. <a href="https://data.jncc.gov.uk/data/0305fb6a-9c51-4a9f-a099-f954b1ad3f98/habitats-regulations-reporting-2019-2024-approach.pdf" title="https://data.jncc.gov.uk/data/0305fb6a-9c51-4a9f-a099-f954b1ad3f98/habitats-regulations-reporting-2019-2024-approach.pdf">https://data.jncc.gov.uk/data/0305fb6a-9c51-4a9f-a099-f954b1ad3f98/habitats-regulations-reporting-2019-2024-approach.pdf</a> (2026-12-02)</li>
+<li>Eionet CDR, Art. 17 help page <span class="flag">unverified</span>. <a href="https://cdr.eionet.europa.eu/help/habitats_art17/index_html" title="https://cdr.eionet.europa.eu/help/habitats_art17/index_html">https://cdr.eionet.europa.eu/help/habitats_art17/index_html</a> (2026-12-02)</li>
+<li>Eionet CDR, Final Guidelines Art. 17 2019–2024 <span class="flag">unverified</span>. <a href="https://cdr.eionet.europa.eu/help/habitats_art17/Reporting2025/Final%20Guidelines%20Art.%2017_2019-2024.pdf/" title="https://cdr.eionet.europa.eu/help/habitats_art17/Reporting2025/Final%20Guidelines%20Art.%2017_2019-2024.pdf/">https://cdr.eionet.europa.eu/help/habitats_art17/Reporting2025/Final%20Guidelines%20Art.%2017_2019-2024.pdf/</a> (2026-12-02)</li>
+<li>BISE, State of Nature <span class="flag">unverified</span> ( HTTP 503). <a href="https://biodiversity.europa.eu/europes-biodiversity/state-of-nature" title="https://biodiversity.europa.eu/europes-biodiversity/state-of-nature">https://biodiversity.europa.eu/europes-biodiversity/state-of-nature</a> (2026-12-02)</li>
+<li>European Commission, Stress test of the Birds and Habitats Directives. <a href="https://green-forum.ec.europa.eu/nature-and-biodiversity/stress-test-birds-and-habitats-directives_en" title="https://green-forum.ec.europa.eu/nature-and-biodiversity/stress-test-birds-and-habitats-directives_en">https://green-forum.ec.europa.eu/nature-and-biodiversity/stress-test-birds-and-habitats-directives_en</a> (2026-12-02)</li>
+<li>Council of the EU, press release 30 Sep 2026 (RSEA mandate). <a href="https://www.consilium.europa.eu/en/press/press-releases/2026/09/30/simplification-council-agrees-negotiating-stance-to-fast-track-environmental-assessments/" title="https://www.consilium.europa.eu/en/press/press-releases/2026/09/30/simplification-council-agrees-negotiating-stance-to-fast-track-environmental-assessments/">https://www.consilium.europa.eu/en/press/press-releases/2026/09/30/simplification-council-agrees-negotiating-stance-to-fast-track-environmental-assessments/</a> (2026-12-02)</li>
+<li>Council of Europe, Emerald Network barometer news. <a href="https://www.coe.int/en/web/bern-convention/-/launch-of-emerald-network-barometer-and-national-summary-dashboards-of-the-first-reporting-under-resolution-no-8-2012-" title="https://www.coe.int/en/web/bern-convention/-/launch-of-emerald-network-barometer-and-national-summary-dashboards-of-the-first-reporting-under-resolution-no-8-2012-">https://www.coe.int/en/web/bern-convention/-/launch-of-emerald-network-barometer-and-national-summary-dashboards-of-the-first-reporting-under-resolution-no-8-2012-</a> (2026-12-02)</li>
+<li>Council of Europe, T-PVS/PA(2024)14 reporting format <span class="flag">unverified</span>. <a href="https://rm.coe.int/pa14e-2024-reporting-format-final-version-final-version-2769-0143-4122/1680b1f579" title="https://rm.coe.int/pa14e-2024-reporting-format-final-version-final-version-2769-0143-4122/1680b1f579">https://rm.coe.int/pa14e-2024-reporting-format-final-version-final-version-2769-0143-4122/1680b1f579</a> (2026-12-02)</li>
+<li>Council of Europe, T-PVS/PA(2023)06 <span class="flag">unverified</span>. <a href="https://rm.coe.int/pa06e-2023-report-4th-meeting-ad-hoc-working-group-on-reporting/1680ad54a4" title="https://rm.coe.int/pa06e-2023-report-4th-meeting-ad-hoc-working-group-on-reporting/1680ad54a4">https://rm.coe.int/pa06e-2023-report-4th-meeting-ad-hoc-working-group-on-reporting/1680ad54a4</a> (2026-12-02)</li>
+<li>Directive 2008/56/EC (MSFD), Arts 5, 13, 17, 20 (legislation.gov.uk, as adopted). <a href="https://www.legislation.gov.uk/eudr/2008/56/article/17" title="https://www.legislation.gov.uk/eudr/2008/56/article/17">https://www.legislation.gov.uk/eudr/2008/56/article/17</a> ; <a href="https://www.legislation.gov.uk/eudr/2008/56/article/13" title="https://www.legislation.gov.uk/eudr/2008/56/article/13">https://www.legislation.gov.uk/eudr/2008/56/article/13</a> ; <a href="https://www.legislation.gov.uk/eudr/2008/56/article/5" title="https://www.legislation.gov.uk/eudr/2008/56/article/5">https://www.legislation.gov.uk/eudr/2008/56/article/5</a> ; <a href="https://www.legislation.gov.uk/eudr/2008/56/article/20" title="https://www.legislation.gov.uk/eudr/2008/56/article/20">https://www.legislation.gov.uk/eudr/2008/56/article/20</a> ; canonical <a href="https://eur-lex.europa.eu/eli/dir/2008/56/oj" title="https://eur-lex.europa.eu/eli/dir/2008/56/oj">https://eur-lex.europa.eu/eli/dir/2008/56/oj</a> (2026-12-02)</li>
+<li>Commission Decision (EU) 2017/848, Annex (legislation.gov.uk). <a href="https://www.legislation.gov.uk/eudn/2017/848/annex" title="https://www.legislation.gov.uk/eudn/2017/848/annex">https://www.legislation.gov.uk/eudn/2017/848/annex</a> ; canonical <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017D0848" title="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017D0848">https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017D0848</a> (2026-12-02)</li>
+<li>European Commission, Implementation of the MSFD. <a href="https://environment.ec.europa.eu/topics/marine-and-coastal-environment/implementation-marine-strategy-framework-directive_en" title="https://environment.ec.europa.eu/topics/marine-and-coastal-environment/implementation-marine-strategy-framework-directive_en">https://environment.ec.europa.eu/topics/marine-and-coastal-environment/implementation-marine-strategy-framework-directive_en</a> (2026-12-02)</li>
+<li>Eionet, MSFD Art. 11 and 7 reporting webinar, 5 Mar 2026 <span class="flag">unverified</span>. <a href="https://cdr.eionet.europa.eu/help/msfd/2024/Documents/Webinar_MSFD_Reporting_Arts_11and7_05-03-2026_FINAL.pdf" title="https://cdr.eionet.europa.eu/help/msfd/2024/Documents/Webinar_MSFD_Reporting_Arts_11and7_05-03-2026_FINAL.pdf">https://cdr.eionet.europa.eu/help/msfd/2024/Documents/Webinar_MSFD_Reporting_Arts_11and7_05-03-2026_FINAL.pdf</a> (2026-12-02)</li>
+<li>European Commission, seabed thresholds news, 8 Jun 2023. <a href="https://environment.ec.europa.eu/news/eu-green-week-first-ever-eu-wide-criteria-seabed-protection-2023-06-08_en" title="https://environment.ec.europa.eu/news/eu-green-week-first-ever-eu-wide-criteria-seabed-protection-2023-06-08_en">https://environment.ec.europa.eu/news/eu-green-week-first-ever-eu-wide-criteria-seabed-protection-2023-06-08_en</a> (2026-12-02)</li>
+<li>Commission notice C/2024/2078 on threshold values (link only). <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_202402078" title="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_202402078">https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_202402078</a> (2026-12-02)</li>
+<li>European Commission, MSFD evaluation news, 6 Mar 2025. <a href="https://environment.ec.europa.eu/news/commission-evaluates-sea-protection-and-bathing-water-quality-laws-2025-03-06_en" title="https://environment.ec.europa.eu/news/commission-evaluates-sea-protection-and-bathing-water-quality-laws-2025-03-06_en">https://environment.ec.europa.eu/news/commission-evaluates-sea-protection-and-bathing-water-quality-laws-2025-03-06_en</a> (2026-12-02)</li>
+<li>European Commission, MSFD revision consultation news, 16 Dec 2025. <a href="https://environment.ec.europa.eu/news/commission-launches-consultation-marine-protection-rules-2025-12-16_en" title="https://environment.ec.europa.eu/news/commission-launches-consultation-marine-protection-rules-2025-12-16_en">https://environment.ec.europa.eu/news/commission-launches-consultation-marine-protection-rules-2025-12-16_en</a> (2026-12-02)</li>
+<li>WISE-Marine, Art. 8 2024 assessment view <span class="flag">unverified</span>. <a href="https://water.europa.eu/marine/assessment-module/national-descriptors-assessments/de/bal/d6/art8-2024/@@view-report-data-2024" title="https://water.europa.eu/marine/assessment-module/national-descriptors-assessments/de/bal/d6/art8-2024/@@view-report-data-2024">https://water.europa.eu/marine/assessment-module/national-descriptors-assessments/de/bal/d6/art8-2024/@@view-report-data-2024</a> (2026-12-02)</li>
+<li>Regulation (EU) 2024/1991 (Nature Restoration), OJ text via Publications Office. <a href="http://publications.europa.eu/resource/celex/32024R1991" title="http://publications.europa.eu/resource/celex/32024R1991">http://publications.europa.eu/resource/celex/32024R1991</a> ; canonical <a href="https://eur-lex.europa.eu/eli/reg/2024/1991/oj/eng" title="https://eur-lex.europa.eu/eli/reg/2024/1991/oj/eng">https://eur-lex.europa.eu/eli/reg/2024/1991/oj/eng</a> (2026-12-02)</li>
+<li>Implementing Regulation (EU) 2025/912 (NRR plan format). <a href="http://publications.europa.eu/resource/celex/32025R0912" title="http://publications.europa.eu/resource/celex/32025R0912">http://publications.europa.eu/resource/celex/32025R0912</a> ; canonical <a href="https://eur-lex.europa.eu/eli/reg_impl/2025/912/oj/eng" title="https://eur-lex.europa.eu/eli/reg_impl/2025/912/oj/eng">https://eur-lex.europa.eu/eli/reg_impl/2025/912/oj/eng</a> (2026-12-02)</li>
+<li>European Commission, NRR plan format news, 20 May 2025. <a href="https://environment.ec.europa.eu/news/commission-adopts-user-friendly-planning-tool-support-member-states-implementing-nature-restoration-2025-05-20_en" title="https://environment.ec.europa.eu/news/commission-adopts-user-friendly-planning-tool-support-member-states-implementing-nature-restoration-2025-05-20_en">https://environment.ec.europa.eu/news/commission-adopts-user-friendly-planning-tool-support-member-states-implementing-nature-restoration-2025-05-20_en</a> (2026-12-02)</li>
+<li>European Commission, draft restoration plans news, 1 Sep 2026. <a href="https://environment.ec.europa.eu/news/eu-countries-submit-draft-plans-restoring-nature-2026-09-01_en" title="https://environment.ec.europa.eu/news/eu-countries-submit-draft-plans-restoring-nature-2026-09-01_en">https://environment.ec.europa.eu/news/eu-countries-submit-draft-plans-restoring-nature-2026-09-01_en</a> (2026-12-02)</li>
+<li>European Commission, Nature Restoration Regulation page. <a href="https://environment.ec.europa.eu/topics/nature-and-biodiversity/nature-restoration-regulation_en" title="https://environment.ec.europa.eu/topics/nature-and-biodiversity/nature-restoration-regulation_en">https://environment.ec.europa.eu/topics/nature-and-biodiversity/nature-restoration-regulation_en</a> (2026-12-02)</li>
+<li>COM(2020) 380, EU Biodiversity Strategy for 2030. <a href="http://publications.europa.eu/resource/cellar/a3c806a6-9ab3-11ea-9d2d-01aa75ed71a1.0001.03/DOC_1" title="http://publications.europa.eu/resource/cellar/a3c806a6-9ab3-11ea-9d2d-01aa75ed71a1.0001.03/DOC_1">http://publications.europa.eu/resource/cellar/a3c806a6-9ab3-11ea-9d2d-01aa75ed71a1.0001.03/DOC_1</a> ; canonical <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52020DC0380" title="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52020DC0380">https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52020DC0380</a> (2026-12-02)</li>
+<li>European Commission, Biodiversity Strategy 2030 page. <a href="https://environment.ec.europa.eu/strategy/biodiversity-strategy-2030_en" title="https://environment.ec.europa.eu/strategy/biodiversity-strategy-2030_en">https://environment.ec.europa.eu/strategy/biodiversity-strategy-2030_en</a> (2026-12-02)</li>
+<li>EEA, Marine protected areas in Europe's seas (indicator). <a href="https://www.eea.europa.eu/en/analysis/indicators/marine-protected-areas-in-europes-seas" title="https://www.eea.europa.eu/en/analysis/indicators/marine-protected-areas-in-europes-seas">https://www.eea.europa.eu/en/analysis/indicators/marine-protected-areas-in-europes-seas</a> (2026-12-02)</li>
+<li>COM(2023) 102, EU Action Plan: protecting and restoring marine ecosystems. <a href="https://oceans-and-fisheries.ec.europa.eu/system/files/2023-02/COM-2023-102_en.pdf" title="https://oceans-and-fisheries.ec.europa.eu/system/files/2023-02/COM-2023-102_en.pdf">https://oceans-and-fisheries.ec.europa.eu/system/files/2023-02/COM-2023-102_en.pdf</a> (2026-12-02)</li>
+<li>European Commission, European Ocean Pact page. <a href="https://oceans-and-fisheries.ec.europa.eu/european-ocean-pact_en" title="https://oceans-and-fisheries.ec.europa.eu/european-ocean-pact_en">https://oceans-and-fisheries.ec.europa.eu/european-ocean-pact_en</a> (2026-12-02)</li>
+<li>European Parliament Legislative Train, European Ocean Act (updated 20 Nov 2026). <a href="https://www.europarl.europa.eu/legislative-train/theme-sustaining-our-quality-of-life-food-security-water-and-nature/file-ocean-act" title="https://www.europarl.europa.eu/legislative-train/theme-sustaining-our-quality-of-life-food-security-water-and-nature/file-ocean-act">https://www.europarl.europa.eu/legislative-train/theme-sustaining-our-quality-of-life-food-security-water-and-nature/file-ocean-act</a> (2026-12-02)</li>
+<li>Directive 2014/89/EU (MSP), Art. 15 (legislation.gov.uk). <a href="https://www.legislation.gov.uk/eudr/2014/89/article/15" title="https://www.legislation.gov.uk/eudr/2014/89/article/15">https://www.legislation.gov.uk/eudr/2014/89/article/15</a> ; canonical <a href="https://eur-lex.europa.eu/eli/dir/2014/89/oj" title="https://eur-lex.europa.eu/eli/dir/2014/89/oj">https://eur-lex.europa.eu/eli/dir/2014/89/oj</a> (2026-12-02)</li>
+<li>COM(2026) 174, Second MSP implementation report, 29 Apr 2026. <a href="https://www.cdep.ro/afaceri_europene/CE/2026/COM_2026_174_1_EN_ACT_part1_v4.pdf" title="https://www.cdep.ro/afaceri_europene/CE/2026/COM_2026_174_1_EN_ACT_part1_v4.pdf">https://www.cdep.ro/afaceri_europene/CE/2026/COM_2026_174_1_EN_ACT_part1_v4.pdf</a> (2026-12-02)</li>
+<li>Council Recommendation (EU) 2024/1343 <span class="flag">unverified</span> ( fetch empty). <a href="https://eur-lex.europa.eu/eli/reco/2024/1343/oj/eng" title="https://eur-lex.europa.eu/eli/reco/2024/1343/oj/eng">https://eur-lex.europa.eu/eli/reco/2024/1343/oj/eng</a> (2026-12-02)</li>
+<li>Regulation (EU) No 1380/2013 (CFP). <a href="http://publications.europa.eu/resource/celex/32013R1380" title="http://publications.europa.eu/resource/celex/32013R1380">http://publications.europa.eu/resource/celex/32013R1380</a> ; canonical <a href="https://eur-lex.europa.eu/eli/reg/2013/1380/oj/eng" title="https://eur-lex.europa.eu/eli/reg/2013/1380/oj/eng">https://eur-lex.europa.eu/eli/reg/2013/1380/oj/eng</a> (2026-12-02)</li>
+<li>Delegated Regulation (EU) 2023/340. <a href="http://publications.europa.eu/resource/celex/32023R0340" title="http://publications.europa.eu/resource/celex/32023R0340">http://publications.europa.eu/resource/celex/32023R0340</a> ; canonical <a href="https://eur-lex.europa.eu/eli/reg_del/2023/340/oj/eng" title="https://eur-lex.europa.eu/eli/reg_del/2023/340/oj/eng">https://eur-lex.europa.eu/eli/reg_del/2023/340/oj/eng</a> (2026-12-02)</li>
+<li>Council doc. ST 12186/25 (draft C(2025) 4706, Dogger Bank and Kattegat). <a href="https://data.consilium.europa.eu/doc/document/ST-12186-2025-INIT/en/pdf" title="https://data.consilium.europa.eu/doc/document/ST-12186-2025-INIT/en/pdf">https://data.consilium.europa.eu/doc/document/ST-12186-2025-INIT/en/pdf</a> (2026-12-02)</li>
+<li>Delegated Regulation (EU) 2025/2191, OJ mirror (BOE). <a href="https://www.boe.es/doue/2025/2191/L00001-00008.pdf" title="https://www.boe.es/doue/2025/2191/L00001-00008.pdf">https://www.boe.es/doue/2025/2191/L00001-00008.pdf</a> ; ELI <a href="http://data.europa.eu/eli/reg_del/2025/2191/oj" title="http://data.europa.eu/eli/reg_del/2025/2191/oj">http://data.europa.eu/eli/reg_del/2025/2191/oj</a> (2026-12-02)</li>
+<li>Regulation (EU) 2019/1241 (technical measures). <a href="http://publications.europa.eu/resource/celex/32019R1241" title="http://publications.europa.eu/resource/celex/32019R1241">http://publications.europa.eu/resource/celex/32019R1241</a> (2026-12-02)</li>
+<li>Regulation (EU) 2016/2336 (deep-sea). <a href="http://publications.europa.eu/resource/celex/32016R2336" title="http://publications.europa.eu/resource/celex/32016R2336">http://publications.europa.eu/resource/celex/32016R2336</a> (2026-12-02)</li>
+<li>Implementing Regulation (EU) 2022/1614 (VME areas). <a href="http://publications.europa.eu/resource/celex/32022R1614" title="http://publications.europa.eu/resource/celex/32022R1614">http://publications.europa.eu/resource/celex/32022R1614</a> ; canonical <a href="https://eur-lex.europa.eu/eli/reg_impl/2022/1614/oj/eng" title="https://eur-lex.europa.eu/eli/reg_impl/2022/1614/oj/eng">https://eur-lex.europa.eu/eli/reg_impl/2022/1614/oj/eng</a> (2026-12-02)</li>
+<li>COM(2021) 82, EU Adaptation Strategy. <a href="http://publications.europa.eu/resource/celex/52021DC0082" title="http://publications.europa.eu/resource/celex/52021DC0082">http://publications.europa.eu/resource/celex/52021DC0082</a> (2026-12-02)</li>
+<li>Regulation (EU) 2021/1119 (European Climate Law). <a href="http://publications.europa.eu/resource/celex/32021R1119" title="http://publications.europa.eu/resource/celex/32021R1119">http://publications.europa.eu/resource/celex/32021R1119</a> (2026-12-02)</li>
+<li>EEA, European Climate Risk Assessment (EUCRA). <a href="https://www.eea.europa.eu/en/analysis/publications/european-climate-risk-assessment" title="https://www.eea.europa.eu/en/analysis/publications/european-climate-risk-assessment">https://www.eea.europa.eu/en/analysis/publications/european-climate-risk-assessment</a> (2026-12-02)</li>
+<li>European Parliament Legislative Train, European framework for climate resilience. <a href="https://www.europarl.europa.eu/legislative-train/theme-a-new-plan-for-europe-s-sustainable-prosperity-and-competitiveness/file-european-framework-for-climate-resilience-(1)" title="https://www.europarl.europa.eu/legislative-train/theme-a-new-plan-for-europe-s-sustainable-prosperity-and-competitiveness/file-european-framework-for-climate-resilience-(1)">https://www.europarl.europa.eu/legislative-train/theme-a-new-plan-for-europe-s-sustainable-prosperity-and-competitiveness/file-european-framework-for-climate-resilience-(1)</a> (2026-12-02)</li>
+<li>Directive 2007/2/EC (INSPIRE). <a href="http://publications.europa.eu/resource/celex/32007L0002" title="http://publications.europa.eu/resource/celex/32007L0002">http://publications.europa.eu/resource/celex/32007L0002</a> (2026-12-02)</li>
+<li>European Parliament OEIL, 2025/0393(COD) summary. <a href="https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1878164" title="https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1878164">https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1878164</a> (2026-12-02)</li>
+<li>Implementing Regulation (EU) 2023/138 (High-value datasets). <a href="http://publications.europa.eu/resource/celex/32023R0138" title="http://publications.europa.eu/resource/celex/32023R0138">http://publications.europa.eu/resource/celex/32023R0138</a> ; canonical <a href="https://eur-lex.europa.eu/eli/reg_impl/2023/138/oj/eng" title="https://eur-lex.europa.eu/eli/reg_impl/2023/138/oj/eng">https://eur-lex.europa.eu/eli/reg_impl/2023/138/oj/eng</a> (2026-12-02)</li>
+<li>Regulation (EU) 2019/1010 (alignment of reporting). <a href="http://publications.europa.eu/resource/celex/32019R1010" title="http://publications.europa.eu/resource/celex/32019R1010">http://publications.europa.eu/resource/celex/32019R1010</a> (2026-12-02)</li>
+<li>Regulation (EU) 2021/1139 (EMFAF). <a href="http://publications.europa.eu/resource/celex/32021R1139" title="http://publications.europa.eu/resource/celex/32021R1139">http://publications.europa.eu/resource/celex/32021R1139</a> (2026-12-02)</li>
+<li>Regulation (EU) 2021/696 (Space Programme). <a href="http://publications.europa.eu/resource/celex/32021R0696" title="http://publications.europa.eu/resource/celex/32021R0696">http://publications.europa.eu/resource/celex/32021R0696</a> (2026-12-02)</li>
+<li>EMODnet, EMODnet and the European Digital Twin Ocean (EDITO). <a href="https://emodnet.ec.europa.eu/en/partnership/emodnet-european-digital-twin-ocean-edito" title="https://emodnet.ec.europa.eu/en/partnership/emodnet-european-digital-twin-ocean-edito">https://emodnet.ec.europa.eu/en/partnership/emodnet-european-digital-twin-ocean-edito</a> (2026-12-02)</li>
+<li>OSPAR, NEAES 2030. <a href="https://www.ospar.org/convention/strategy" title="https://www.ospar.org/convention/strategy">https://www.ospar.org/convention/strategy</a> (2026-12-02)</li>
+<li>OSPAR, MPA status 2025. <a href="https://oap.ospar.org/en/versions/3771-en-1-0-0-mpa-status-2025/" title="https://oap.ospar.org/en/versions/3771-en-1-0-0-mpa-status-2025/">https://oap.ospar.org/en/versions/3771-en-1-0-0-mpa-status-2025/</a> (2026-12-02)</li>
+<li>OSPAR, Commission 2026 press release, 25 Jun 2026. <a href="https://www.ospar.org/news/osparcommission2026" title="https://www.ospar.org/news/osparcommission2026">https://www.ospar.org/news/osparcommission2026</a> (2026-12-02)</li>
+<li>OSPAR, Acquis (agreements). <a href="https://www.ospar.org/convention/agreements" title="https://www.ospar.org/convention/agreements">https://www.ospar.org/convention/agreements</a> (2026-12-02)</li>
+<li>HELCOM, Baltic Sea Action Plan. <a href="https://helcom.fi/baltic-sea-action-plan/" title="https://helcom.fi/baltic-sea-action-plan/">https://helcom.fi/baltic-sea-action-plan/</a> (2026-12-02)</li>
+<li>HELCOM, State of the Baltic Sea 2023, protection and restoration chapter. <a href="https://stateofthebalticsea.helcom.fi/wp-content/uploads/2023/11/Protection-and-restoration-chapter.pdf" title="https://stateofthebalticsea.helcom.fi/wp-content/uploads/2023/11/Protection-and-restoration-chapter.pdf">https://stateofthebalticsea.helcom.fi/wp-content/uploads/2023/11/Protection-and-restoration-chapter.pdf</a> (2026-12-02)</li>
+<li>HELCOM, Red List II species (BSEP 205). <a href="https://helcom.fi/wp-content/uploads/2025/06/Red-List-II-species-2025.pdf" title="https://helcom.fi/wp-content/uploads/2025/06/Red-List-II-species-2025.pdf">https://helcom.fi/wp-content/uploads/2025/06/Red-List-II-species-2025.pdf</a> (2026-12-02)</li>
+<li>HELCOM, Red List II habitats and biotopes (BSEP 206). <a href="https://helcom.fi/wp-content/uploads/2025/06/Red-List-II-habitats-and-biotopes-2025.pdf" title="https://helcom.fi/wp-content/uploads/2025/06/Red-List-II-habitats-and-biotopes-2025.pdf">https://helcom.fi/wp-content/uploads/2025/06/Red-List-II-habitats-and-biotopes-2025.pdf</a> (2026-12-02)</li>
+<li>HELCOM, Holistic assessments. <a href="https://helcom.fi/baltic-sea-trends/holistic-assessments/" title="https://helcom.fi/baltic-sea-trends/holistic-assessments/">https://helcom.fi/baltic-sea-trends/holistic-assessments/</a> (2026-12-02)</li>
+<li>Council doc. ST 14612/25 (COM(2025) 656, EU position for Barcelona COP24). <a href="https://data.consilium.europa.eu/doc/document/ST-14612-2025-INIT/en/pdf" title="https://data.consilium.europa.eu/doc/document/ST-14612-2025-INIT/en/pdf">https://data.consilium.europa.eu/doc/document/ST-14612-2025-INIT/en/pdf</a> (2026-12-02)</li>
+<li>UNEP/MAP, COP24 news, 8 Dec 2025. <a href="https://www.unep.org/unepmap/news/news/cop24-reaffirms-mediterranean-commitment-environmental-protection-and-sustainable" title="https://www.unep.org/unepmap/news/news/cop24-reaffirms-mediterranean-commitment-environmental-protection-and-sustainable">https://www.unep.org/unepmap/news/news/cop24-reaffirms-mediterranean-commitment-environmental-protection-and-sustainable</a> (2026-12-02)</li>
+<li>UNEP/MAP, Decision IG.24/7 (Reference List of habitats). <a href="https://www.rac-spa.org/sites/default/files/doc_cop/cop21/decision_24_7_eng.pdf" title="https://www.rac-spa.org/sites/default/files/doc_cop/cop21/decision_24_7_eng.pdf">https://www.rac-spa.org/sites/default/files/doc_cop/cop21/decision_24_7_eng.pdf</a> (2026-12-02)</li>
+<li>UNEP, 2023 Mediterranean Quality Status Report. <a href="https://wedocs.unep.org/20.500.11822/46733" title="https://wedocs.unep.org/20.500.11822/46733">https://wedocs.unep.org/20.500.11822/46733</a> (2026-12-02)</li>
+<li>UNEP, Bucharest Convention. <a href="https://www.unep.org/en/bucharest-convention" title="https://www.unep.org/en/bucharest-convention">https://www.unep.org/en/bucharest-convention</a> (2026-12-02)</li>
+<li>CBD, GBF Target 3. <a href="https://www.cbd.int/gbf/targets/3" title="https://www.cbd.int/gbf/targets/3">https://www.cbd.int/gbf/targets/3</a> (2026-12-02)</li>
+<li>CBD, country profile: European Union. <a href="https://www.cbd.int/countries/profile?country=eur" title="https://www.cbd.int/countries/profile?country=eur">https://www.cbd.int/countries/profile?country=eur</a> (2026-12-02)</li>
+<li>Carbon Brief, COP17 key outcomes (secondary). <a href="https://www.carbonbrief.org/cop17-key-outcomes-agreed-at-the-un-biodiversity-conference-in-yerevan" title="https://www.carbonbrief.org/cop17-key-outcomes-agreed-at-the-un-biodiversity-conference-in-yerevan">https://www.carbonbrief.org/cop17-key-outcomes-agreed-at-the-un-biodiversity-conference-in-yerevan</a> (2026-12-02)</li>
+</ol>
+<footer>Generated from <a href="POLICY.md">docs/POLICY.md</a>; the outputs it refers to are described in <a href="../src/BAT-Policy/README.md">src/BAT-Policy</a>. Edit the Markdown, then regenerate this page. Everything the BATs produce is supporting information, not an official assessment.</footer>
+</main>
+</div>
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('themeBtn');
+  function stored() { try { return localStorage.getItem('policy-theme'); } catch (e) { return null; } }
+  function apply(t) { if (t) root.setAttribute('data-theme', t); else root.removeAttribute('data-theme'); }
+  apply(stored());
+  btn.addEventListener('click', function () {
+    var dark = root.getAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark'
+      : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = dark ? 'light' : 'dark'; apply(next);
+    try { localStorage.setItem('policy-theme', next); } catch (e) {}
+  });
+
+  // Findings table: search, instrument filter, unverified toggle.
+  var h = document.getElementById('4-findings-table');
+  var wrap = h && h.nextElementSibling;
+  while (wrap && !(wrap.classList && wrap.classList.contains('tw'))) wrap = wrap.nextElementSibling;
+  if (wrap) {
+    var sec = document.createElement('div'); sec.id = 'findings';
+    wrap.parentNode.insertBefore(sec, wrap);
+    var rows = Array.prototype.slice.call(wrap.querySelectorAll('tbody tr'));
+    var insts = [];
+    rows.forEach(function (r) {
+      r.dataset.text = r.textContent.toLowerCase();
+      r.cells[1].dataset.orig = r.cells[1].innerHTML; r.cells[3].dataset.orig = r.cells[3].innerHTML;
+      var i = r.cells[1].textContent.trim(); if (insts.indexOf(i) < 0) insts.push(i);
+    });
+    var c = document.createElement('div'); c.className = 'controls';
+    c.innerHTML = '<input type="search" id="q" placeholder="Search findings, articles, outputs…" aria-label="Search findings">' +
+      '<select id="inst" aria-label="Filter by instrument"><option value="">All instruments</option>' +
+      insts.map(function (i) { return '<option>' + i.replace(/</g, '&lt;') + '</option>'; }).join('') + '</select>' +
+      '<label><input type="checkbox" id="unv"> Unverified only</label><span class="count" id="cnt"></span>';
+    sec.appendChild(c); sec.appendChild(wrap);
+    var q = c.querySelector('#q'), inst = c.querySelector('#inst'), unv = c.querySelector('#unv'), cnt = c.querySelector('#cnt');
+    function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+    function hl(cell, term) {
+      cell.innerHTML = cell.dataset.orig;
+      if (!term) return;
+      var re = new RegExp('(' + esc(term) + ')', 'gi');
+      var walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT), nodes = [], n;
+      while ((n = walker.nextNode())) nodes.push(n);
+      nodes.forEach(function (t) {
+        if (!re.test(t.nodeValue)) return; re.lastIndex = 0;
+        var span = document.createElement('span');
+        span.innerHTML = t.nodeValue.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(re, '<mark>$1</mark>');
+        t.parentNode.replaceChild(span, t);
+      });
+    }
+    function run() {
+      var term = q.value.trim().toLowerCase(), iv = inst.value, shown = 0;
+      rows.forEach(function (r) {
+        var ok = (!term || r.dataset.text.indexOf(term) >= 0) && (!iv || r.cells[1].textContent.trim() === iv) &&
+          (!unv.checked || r.dataset.text.indexOf('unverified') >= 0);
+        r.hidden = !ok; if (ok) shown++;
+        hl(r.cells[1], term); hl(r.cells[3], term);
+      });
+      cnt.textContent = shown + ' of ' + rows.length + ' findings';
+    }
+    q.addEventListener('input', run); inst.addEventListener('change', run); unv.addEventListener('change', run); run();
+  }
+
+  // Highlight the current section in the sidebar.
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
+  var map = {}; links.forEach(function (a) { map[decodeURIComponent(a.hash.slice(1))] = a; });
+  var heads = Array.prototype.slice.call(document.querySelectorAll('main h2[id], main h3[id]'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting && map[e.target.id]) {
+          links.forEach(function (l) { l.classList.remove('active'); }); map[e.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '0px 0px -75% 0px' });
+    heads.forEach(function (hd) { io.observe(hd); });
+  }
+})();
+</script>
+</body>
+</html>

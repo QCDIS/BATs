@@ -83,6 +83,9 @@ EUNIS_ZONE = {"A": "Littoral", "B": "Infralittoral", "C": "Circalittoral", "D": 
               "E": "Upper bathyal", "F": "Lower bathyal", "G": "Abyssal"}
 EUNIS_SUBSTRATE = {"1": "rock and biogenic reef", "2": "rock and biogenic reef", "3": "coarse sediment",
                    "4": "mixed sediment", "5": "sand", "6": "mud"}
+EUNIS_DEEP_ZONES = "EFG"        # bathyal and abyssal: broad habitat types only split rock from sediment
+EUNIS_ROCK_SUBSTRATES = "12"    # rock (1) and biogenic (2) substrate digits
+GEOGRAPHIC_CRS = "EPSG:4326"    # lon/lat of AOI polygons and SDM grids
 
 # Plain-language caveats (plan section 6.4). brief() shows the ones that apply to the data used for an area.
 CAVEATS = {
@@ -159,6 +162,48 @@ EDNA_SPECIES_TSV = os.path.join("detection", "species_detections.tsv")
 EDNA_POINTS_CSV = os.path.join("occurrence", "sdm_presence_points.csv")
 TRENDS_SPECIES_CSV = "species_trends.csv"
 TRENDS_CSV = "trends.csv"
+HABITAT_DIVERSITY_MAP = "diversity_{scheme}_cog.tif"   # BAT-marine_habitat_diversity, per class scheme
+DEFAULT_PRIMARY_SCHEME = "combined"           # used when the habitat summary does not name its primary scheme
+# Default input locations, relative to this script: the sibling BATs in the repository, else the copies in data/
+LISTS_BAT_DIR = os.path.join("..", "BAT-eu_protected_marine_lists")
+SDM_BAT_DATA_DIR = os.path.join("..", "BAT-SDM_MPAEU", "data")
+BUNDLED_DATA_DIR = "data"
+PROTECTED_SPECIES_CSV = "eu_protected_marine_species.csv"
+PROTECTED_HABITATS_CSV = "eu_protected_marine_habitats.csv"
+SDM_SPECIES_CSV = "mpaeu_sdm_species.csv"
+DEFAULT_AOI_DIR = "aoi"                                        # POL_AOI_DIR
+DEFAULT_SDM_RUNS = os.path.join("pilot_runs", "sdm")           # POL_SDM_RUNS
+DEFAULT_HABITAT_RUNS = os.path.join("pilot_runs", "habitat")   # POL_HABITAT_RUNS
+DEFAULT_OUTPUT_DIR = "output"                                  # POL_OUTPUT_DIR
+DEFAULT_LOG_LEVEL = "INFO"                                     # POL_LOG_LEVEL
+
+# ----------------------------------------------------------------------------------------- output files
+# Per area, in <output-dir>/<aoi_id>/ (see README.md for their columns)
+OUT_INDICATORS_JSON = "indicators.json"
+OUT_INDICATORS_CSV = "indicators.csv"
+OUT_SPECIES_CSV = "species_indicators.csv"
+OUT_ART17_CSV = "art17_support.csv"
+OUT_MSFD_CSV = "msfd_support.csv"
+OUT_HABITAT_TYPES_CSV = "habitat_types.csv"
+OUT_PROTECTED_HABITATS_CSV = "protected_habitat_types.csv"
+OUT_BROAD_HABITATS_CSV = "msfd_broad_habitat_types.csv"
+OUT_EDNA_DETECTIONS_CSV = "edna_protected_detections.csv"
+OUT_EDNA_SAMPLES_CSV = "edna_samples.csv"
+OUT_TRENDS_CSV = "trends_protected_taxa.csv"
+OUT_GAPS_CSV = "assessability_gaps.csv"
+OUT_BRIEF_HTML = "brief.html"
+OUT_RICHNESS_TIF = "richness_{tag}_cog.tif"            # tag = current or <ssp>_<decade>
+OUT_REFUGIA_TIF = "refugia_{tag}_cog.tif"
+OUT_MAP_RICHNESS = "map_richness_current.png"
+OUT_MAP_RICHNESS_CHANGE = "map_richness_change_{tag}.png"
+OUT_MAP_REFUGIA = "map_refugia_{tag}.png"
+OUT_MAP_HABITATS = "map_protected_habitats.png"
+OUT_MAP_HETEROGENEITY = "map_heterogeneity.png"
+OUT_MAP_EDNA = "map_edna_samples.png"
+# Network level, in <output-dir>/
+OUT_NETWORK_CSV = "network_comparison.csv"
+OUT_DASHBOARD_HTML = "index.html"
+OUT_MANIFEST_JSON = "run_manifest.json"
 
 # Raster codes. binary_cog.tif: 1 suitable, 0 not suitable, 255 no data (outside the species' mask);
 # change_cog.tif: 0 unsuitable in both, 1 loss, 2 stable, 3 gain, 255 no data.
@@ -344,8 +389,8 @@ def msfd_bht(code: str) -> str:
     if len(code) < 3 or code[0] != "M" or code[1] not in EUNIS_ZONE or not code[2].isdigit():
         return ""
     zone, sub = EUNIS_ZONE[code[1]], code[2]
-    if code[1] in "EFG":    # bathyal and abyssal broad habitat types only distinguish rock from sediment
-        return f"{zone} {'rock and biogenic reef' if sub in '12' else 'sediment'}"
+    if code[1] in EUNIS_DEEP_ZONES:    # bathyal and abyssal broad habitat types only distinguish rock from sediment
+        return f"{zone} {'rock and biogenic reef' if sub in EUNIS_ROCK_SUBSTRATES else 'sediment'}"
     if sub not in EUNIS_SUBSTRATE:
         return ""
     return f"{zone} {EUNIS_SUBSTRATE[sub]}"
@@ -633,7 +678,7 @@ def stack_sdm_rasters(runs: dict, outdir: str, scen_tags: list[str]) -> dict:
             continue
         acc = np.where(valid, acc, OUTPUT_NODATA)     # no taxon modelled here
         name = "richness_" + tag
-        write_cog(os.path.join(outdir, f"{name}_cog.tif"), acc, prof, OUTPUT_NODATA, "int16")
+        write_cog(os.path.join(outdir, OUT_RICHNESS_TIF.format(tag=tag)), acc, prof, OUTPUT_NODATA, "int16")
         out[name] = (acc, prof, trans, crs0, n)
         if tag != "current":
             ref = None
@@ -651,7 +696,7 @@ def stack_sdm_rasters(runs: dict, outdir: str, scen_tags: list[str]) -> dict:
                     ref += (arr == CHANGE_STABLE)   # habitat suitable now and still suitable under this scenario
             if ref is not None:
                 ref = np.where(valid, ref, OUTPUT_NODATA)
-                write_cog(os.path.join(outdir, f"refugia_{tag}_cog.tif"), ref, prof, OUTPUT_NODATA, "int16")
+                write_cog(os.path.join(outdir, OUT_REFUGIA_TIF.format(tag=tag)), ref, prof, OUTPUT_NODATA, "int16")
                 out["refugia_" + tag] = (ref, prof, trans, crs0, n)
     return out
 
@@ -996,7 +1041,7 @@ def project_rings(rings, crs):
         return []
     out = []
     for r in rings:
-        xs, ys = rtransform("EPSG:4326", crs, list(r[:, 0]), list(r[:, 1]))
+        xs, ys = rtransform(GEOGRAPHIC_CRS, crs, list(r[:, 0]), list(r[:, 1]))
         out.append(np.column_stack([xs, ys]))
     return out
 
@@ -1064,7 +1109,7 @@ def report_aoi(ctx: Context, aid: str, edna: dict, trends: dict, key_scen: list[
                   + [f"pct_change_{s}_{d}" for d in DECADES for s in SSPS]
                   + [f"pct_change_{m}_{d}" for d in DECADES for m in ("min", "max")]
                   + ["future_prospects", "confidence", "confidence_reason"])
-        write_csv(os.path.join(outdir, "species_indicators.csv"), sp, fields)
+        write_csv(os.path.join(outdir, OUT_SPECIES_CSV), sp, fields)
         # Indicators are computed over the taxa with suitable habitat in the area today ("present").
         present = [r for r in sp if r["present_now"]]
         ind["sdm_taxa_assessed"] = len(sp)
@@ -1104,7 +1149,7 @@ def report_aoi(ctx: Context, aid: str, edna: dict, trends: dict, key_scen: list[
             vmax = max(int(arr.max()), 1)
             pngs["richness_current"] = map_png(arr, tr, f"Protected taxa with suitable habitat now (of {n})", rings,
                                                cmap=CMAP_RICHNESS, vmin=0, vmax=vmax, label="number of taxa",
-                                               path=os.path.join(outdir, "map_richness_current.png"))
+                                               path=os.path.join(outdir, OUT_MAP_RICHNESS))
             for t in scen:
                 if f"richness_{t}" in stacks:
                     fut = stacks[f"richness_{t}"][0]
@@ -1114,7 +1159,7 @@ def report_aoi(ctx: Context, aid: str, edna: dict, trends: dict, key_scen: list[
                     ssp, dec = t.split("_")
                     pngs[f"richness_change_{t}"] = _diff_png(
                         diff, tr, f"Change in protected taxa, {SSP_LABEL[ssp]} {DECADES[dec]}", rings, lim,
-                        os.path.join(outdir, f"map_richness_change_{t}.png"))
+                        os.path.join(outdir, OUT_MAP_RICHNESS_CHANGE.format(tag=t)))
                     valid = (arr >= 0) & (fut >= 0)
                     cell_km2 = _cell_area_km2(tr, arr.shape)   # exact WGS84 area of each 0.05 deg cell
                     ind[f"area_km2_richness_declines_{t}"] = float(cell_km2[valid & (fut < arr)].sum())
@@ -1125,7 +1170,7 @@ def report_aoi(ctx: Context, aid: str, edna: dict, trends: dict, key_scen: list[
                                                            f"{SSP_LABEL[t.split('_')[0]]} {DECADES[t.split('_')[1]]}",
                                                    rings, cmap=CMAP_REFUGIA, vmin=0, vmax=max(int(rf.max()), 1),
                                                    label="number of taxa",
-                                                   path=os.path.join(outdir, f"map_refugia_{t}.png"))
+                                                   path=os.path.join(outdir, OUT_MAP_REFUGIA.format(tag=t)))
     else:
         warnings.append("no SDM runs for this area")
 
@@ -1146,7 +1191,7 @@ def report_aoi(ctx: Context, aid: str, edna: dict, trends: dict, key_scen: list[
             "confidence": r["confidence"],
             "status_of_information": "modelled supporting information (MPA Europe SDM); not an assessment",
         })
-    write_csv(os.path.join(outdir, "art17_support.csv"), art17,
+    write_csv(os.path.join(outdir, OUT_ART17_CSV), art17,
               ["instrument", "scientific_name", "aphiaid", "group", "habitat_for_species_km2_in_area",
                "share_of_regional_habitat_pct", "projected_change_2050_pct_range", "projected_change_2100_pct_range",
                "future_prospects_indicator", "confidence", "status_of_information"])
@@ -1162,14 +1207,14 @@ def report_aoi(ctx: Context, aid: str, edna: dict, trends: dict, key_scen: list[
         eun_raw = ((hsum.get("diversity") or {}).get("eunis") or {}).get("classes", [])
         for c, raw in zip(classes, eun_raw):
             c["code"] = raw["code"]
-        write_csv(os.path.join(outdir, "habitat_types.csv"), classes,
+        write_csv(os.path.join(outdir, OUT_HABITAT_TYPES_CSV), classes,
                   ["eunis_code", "label", "area_km2", "proportion", "msfd_broad_habitat_type",
                    "protected_habitat_ids", "protected_frameworks", "hd_annex_i", "possible_subtypes",
                    "not_inferable_hd"])
-        write_csv(os.path.join(outdir, "protected_habitat_types.csv"), prot_hab,
+        write_csv(os.path.join(outdir, OUT_PROTECTED_HABITATS_CSV), prot_hab,
                   ["habitat_id", "framework", "code_original", "name", "priority", "match", "area_km2", "pct_of_aoi",
                    "eunis_classes"])
-        write_csv(os.path.join(outdir, "msfd_broad_habitat_types.csv"), bht,
+        write_csv(os.path.join(outdir, OUT_BROAD_HABITATS_CSV), bht,
                   ["msfd_broad_habitat_type", "area_km2", "pct_of_aoi"])
         het = heterogeneity(hsum)
         # Only candidates are counted as "listed habitat types present"; possible sub-types and types not inferable
@@ -1208,8 +1253,9 @@ def report_aoi(ctx: Context, aid: str, edna: dict, trends: dict, key_scen: list[
                 if ctx_codes:
                     ind["eunis_representativity_pct"] = 100.0 * len(site_codes & ctx_codes) / len(ctx_codes)
                     ind["eunis_classes_in_context_not_in_site"] = sorted(ctx_codes - site_codes)
-        hdiv = os.path.join(hdir, f"diversity_{(hsum.get('parameters') or {}).get('primary_scheme', 'combined')}_cog.tif")
-        pngs["habitats"] = habitat_map(ctx, hdir, classes, rings, os.path.join(outdir, "map_protected_habitats.png"))
+        scheme = (hsum.get("parameters") or {}).get("primary_scheme", DEFAULT_PRIMARY_SCHEME)
+        hdiv = os.path.join(hdir, HABITAT_DIVERSITY_MAP.format(scheme=scheme))
+        pngs["habitats"] = habitat_map(ctx, hdir, classes, rings, os.path.join(outdir, OUT_MAP_HABITATS))
         if os.path.exists(hdiv):
             rio = _rio()
             with rio.open(hdiv) as ds:
@@ -1219,7 +1265,7 @@ def report_aoi(ctx: Context, aid: str, edna: dict, trends: dict, key_scen: list[
             sh = np.where(sh == nd, OUTPUT_NODATA, sh) if nd is not None else sh
             pngs["heterogeneity"] = map_png(sh, trh, "Habitat heterogeneity hotspots (moving-window Shannon)", rings,
                                             cmap=CMAP_HETEROGENEITY, vmin=0, label="Shannon H'",
-                                            path=os.path.join(outdir, "map_heterogeneity.png"),
+                                            path=os.path.join(outdir, OUT_MAP_HETEROGENEITY),
                                             crs_is_geographic=False, extra_rings_proj=project_rings(rings, crs))
     else:
         warnings.append("no habitat diversity run for this area")
@@ -1234,18 +1280,18 @@ def report_aoi(ctx: Context, aid: str, edna: dict, trends: dict, key_scen: list[
             msfd.append({"msfd_criterion": "habitat heterogeneity (supporting)", "item": f"{scheme} classes",
                          "value": v["effective_number"], "unit": "effective number of classes (exp H')",
                          "share_pct": None, "source": "BAT-marine_habitat_diversity"})
-    write_csv(os.path.join(outdir, "msfd_support.csv"), msfd,
+    write_csv(os.path.join(outdir, OUT_MSFD_CSV), msfd,
               ["msfd_criterion", "item", "value", "unit", "share_pct", "source"])
 
     # ---- eDNA
     ed = edna.get(aid) or {}
     det = ed.get("detections", [])
     if ed:
-        write_csv(os.path.join(outdir, "edna_protected_detections.csv"), det,
+        write_csv(os.path.join(outdir, OUT_EDNA_DETECTIONS_CSV), det,
                   ["aphiaid", "scientific_name", "group", "instruments", "detected_as", "rank", "samples",
                    "samples_inside_area", "reads", "mean_identity_pct", "confidence", "modelled_suitable_at_samples",
                    "source"])
-        write_csv(os.path.join(outdir, "edna_samples.csv"), ed["samples"],
+        write_csv(os.path.join(outdir, OUT_EDNA_SAMPLES_CSV), ed["samples"],
                   ["sample", "latitude", "longitude", "date", "site", "reads", "inside_area"])
         ind["edna_samples"] = len(ed["samples"])
         ind["edna_samples_inside_area"] = sum(1 for s in ed["samples"] if s["inside_area"])
@@ -1254,7 +1300,7 @@ def report_aoi(ctx: Context, aid: str, edna: dict, trends: dict, key_scen: list[
         ind["edna_detections_outside_modelled_habitat"] = sum(
             1 for d in det if d["modelled_suitable_at_samples"].startswith(("NO", "partly")))
         if ed["samples"]:
-            pngs["edna"] = edna_map(ed, det, rings, os.path.join(outdir, "map_edna_samples.png"))
+            pngs["edna"] = edna_map(ed, det, rings, os.path.join(outdir, OUT_MAP_EDNA))
 
     # ---- temporal trends
     tr = trends.get(aid)
@@ -1262,19 +1308,19 @@ def report_aoi(ctx: Context, aid: str, edna: dict, trends: dict, key_scen: list[
         ind["trends_headline"] = trend_headline(tr["summary"])
         ind["trends_protected_taxa"] = len(tr["protected"])
         if tr["protected"]:
-            write_csv(os.path.join(outdir, "trends_protected_taxa.csv"), tr["protected"])
+            write_csv(os.path.join(outdir, OUT_TRENDS_CSV), tr["protected"])
 
     # ---- assessability gaps: protected taxa this route cannot assess here (need other evidence)
     gaps = assessability_gaps(ctx, runs)
-    write_csv(os.path.join(outdir, "assessability_gaps.csv"), gaps,
+    write_csv(os.path.join(outdir, OUT_GAPS_CSV), gaps,
               ["aphiaid", "scientific_name", "group", "instruments", "reason"])
     ind["protected_taxa_not_assessable_by_sdm"] = len(gaps)
     ind["warnings"] = warnings
 
-    with open(os.path.join(outdir, "indicators.json"), "w", encoding="utf-8") as fh:
+    with open(os.path.join(outdir, OUT_INDICATORS_JSON), "w", encoding="utf-8") as fh:
         json.dump(jsonable(ind), fh, indent=2, ensure_ascii=False)
     flat = flatten(ind)
-    write_csv(os.path.join(outdir, "indicators.csv"), [{"indicator": k, "value": v} for k, v in flat.items()],
+    write_csv(os.path.join(outdir, OUT_INDICATORS_CSV), [{"indicator": k, "value": v} for k, v in flat.items()],
               ["indicator", "value"])
     brief(ctx, aid, ind, sp, prot_hab, bht, det, tr, pngs, scen, outdir)
     return ind
@@ -1578,7 +1624,7 @@ assessability_gaps.csv and GeoTIFF layers (richness_*, refugia_*) for GIS.</p>
 <p>{'<br>'.join(html.escape(x) for x in LICENCE_LINES)}</p>
 <p>Generated by BAT-Policy policy_aggregator.py {VERSION}. Supporting information only.</p></footer>
 </div></body></html>"""
-    with open(os.path.join(outdir, "brief.html"), "w", encoding="utf-8") as fh:
+    with open(os.path.join(outdir, OUT_BRIEF_HTML), "w", encoding="utf-8") as fh:
         fh.write(page)
 
 
@@ -1591,9 +1637,9 @@ def network_outputs(ctx: Context, inds: dict) -> list[dict]:
     rows = []
     sets = {}
     for aid, ind in inds.items():
-        p = os.path.join(ctx.a.output_dir, aid, "species_indicators.csv")
+        p = os.path.join(ctx.a.output_dir, aid, OUT_SPECIES_CSV)
         taxa = {r["aphiaid"] for r in read_csv(p) if truthy(r["present_now"])} if os.path.exists(p) else set()
-        hp = os.path.join(ctx.a.output_dir, aid, "protected_habitat_types.csv")
+        hp = os.path.join(ctx.a.output_dir, aid, OUT_PROTECTED_HABITATS_CSV)
         habs = {r["habitat_id"] for r in read_csv(hp) if r.get("match") == "candidate"} if os.path.exists(hp) else set()
         sets[aid] = (taxa, habs)
     for aid, ind in inds.items():
@@ -1645,7 +1691,7 @@ def dashboard(ctx: Context, inds: dict, net: list[dict]) -> None:
 <p class="muted">Unique = present in this area and in none of the other areas listed. network_comparison.csv has the
 same table.</p></section>
 <footer><p>{'<br>'.join(html.escape(x) for x in LICENCE_LINES)}</p></footer></div></body></html>"""
-    with open(os.path.join(ctx.a.output_dir, "index.html"), "w", encoding="utf-8") as fh:
+    with open(os.path.join(ctx.a.output_dir, OUT_DASHBOARD_HTML), "w", encoding="utf-8") as fh:
         fh.write(page)
 
 
@@ -1665,28 +1711,28 @@ def build_parser():
     """CLI options; each default comes from a POL_* environment variable, else a path next to this script."""
     here = os.path.dirname(os.path.abspath(__file__))
     # the lists next to this BAT in the repository, else the copies bundled in data/
-    lists = os.path.join(here, "..", "BAT-eu_protected_marine_lists")
+    lists = os.path.join(here, LISTS_BAT_DIR)
     if not os.path.isdir(lists):
-        lists = os.path.join(here, "data")
+        lists = os.path.join(here, BUNDLED_DATA_DIR)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--aoi-dir", default=env("POL_AOI_DIR", os.path.join(here, "aoi")))
+    ap.add_argument("--aoi-dir", default=env("POL_AOI_DIR", os.path.join(here, DEFAULT_AOI_DIR)))
     ap.add_argument("--aois", default=env("POL_AOIS", ""),
                     help="comma list of aoi_id to report on; default: every pilot/compare area in aois.csv")
-    ap.add_argument("--species-csv", default=env("POL_SPECIES_CSV", os.path.join(lists, "eu_protected_marine_species.csv")))
+    ap.add_argument("--species-csv", default=env("POL_SPECIES_CSV", os.path.join(lists, PROTECTED_SPECIES_CSV)))
     ap.add_argument("--habitats-csv", default=env("POL_HABITATS_CSV",
-                                                  os.path.join(lists, "eu_protected_marine_habitats.csv")))
-    sdm_list = os.path.join(here, "..", "BAT-SDM_MPAEU", "data", "mpaeu_sdm_species.csv")
+                                                  os.path.join(lists, PROTECTED_HABITATS_CSV)))
+    sdm_list = os.path.join(here, SDM_BAT_DATA_DIR, SDM_SPECIES_CSV)
     if not os.path.exists(sdm_list):
-        sdm_list = os.path.join(here, "data", "mpaeu_sdm_species.csv")
+        sdm_list = os.path.join(here, BUNDLED_DATA_DIR, SDM_SPECIES_CSV)
     ap.add_argument("--sdm-species-csv", default=env("POL_SDM_SPECIES_CSV", sdm_list))
-    ap.add_argument("--sdm-runs", default=env("POL_SDM_RUNS", os.path.join(here, "pilot_runs", "sdm")))
-    ap.add_argument("--habitat-runs", default=env("POL_HABITAT_RUNS", os.path.join(here, "pilot_runs", "habitat")))
+    ap.add_argument("--sdm-runs", default=env("POL_SDM_RUNS", os.path.join(here, DEFAULT_SDM_RUNS)))
+    ap.add_argument("--habitat-runs", default=env("POL_HABITAT_RUNS", os.path.join(here, DEFAULT_HABITAT_RUNS)))
     ap.add_argument("--edna", default=env("POL_EDNA", ""), help="AOI_ID=FOLDER,... edna_biodiversity.py outputs")
     ap.add_argument("--trends", default=env("POL_TRENDS", ""), help="AOI_ID=FOLDER,... temporal_trends outputs")
     ap.add_argument("--key-scenarios", default=env("POL_KEY_SCENARIOS", DEFAULT_KEY_SCENARIOS),
                     help="scenarios shown as maps in the brief")
-    ap.add_argument("--output-dir", default=env("POL_OUTPUT_DIR", os.path.join(here, "output")))
-    ap.add_argument("--log-level", default=env("POL_LOG_LEVEL", "INFO"))
+    ap.add_argument("--output-dir", default=env("POL_OUTPUT_DIR", os.path.join(here, DEFAULT_OUTPUT_DIR)))
+    ap.add_argument("--log-level", default=env("POL_LOG_LEVEL", DEFAULT_LOG_LEVEL))
     return ap
 
 
@@ -1725,13 +1771,13 @@ def main(argv=None) -> int:
             LOG.info("reporting %s", aid)
             inds[aid] = report_aoi(ctx, aid, edna, trends, key_scen)
         net = network_outputs(ctx, inds)
-        write_csv(os.path.join(a.output_dir, "network_comparison.csv"), net)
+        write_csv(os.path.join(a.output_dir, OUT_NETWORK_CSV), net)
         dashboard(ctx, inds, net)
         # run_manifest.json records version, parameters and runtime, so a brief can be traced to how it was made
         manifest = {"tool": {"name": "policy_aggregator", "version": VERSION, "run_utc": t0.isoformat(timespec="seconds")},
                     "parameters": {k: v for k, v in vars(a).items()}, "aois": aois,
                     "runtime_s": round((datetime.now(timezone.utc) - t0).total_seconds(), 2)}
-        with open(os.path.join(a.output_dir, "run_manifest.json"), "w", encoding="utf-8") as fh:
+        with open(os.path.join(a.output_dir, OUT_MANIFEST_JSON), "w", encoding="utf-8") as fh:
             json.dump(manifest, fh, indent=2)
         LOG.info("done: %d areas in %.1f s -> %s", len(aois), manifest["runtime_s"], a.output_dir)
         return 0

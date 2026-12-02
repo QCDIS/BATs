@@ -116,6 +116,16 @@ BIOORACLE_RES_DEG = 0.05        # Bio-ORACLE cell size in degrees (fallback when
 BIOORACLE_MAX_LON = 179.975     # outermost Bio-ORACLE cell centres; requests are clamped to these
 BIOORACLE_MAX_LAT = 89.975
 DATA_LICENCE = "CC-BY 4.0"      # licence of all three default data sources (written to summary.json)
+# Names of the data sources as written to summary.json ("sources")
+BATHY_SOURCE_LABEL = "EMODnet Bathymetry DTM"
+HABITATS_SOURCE_LABEL = "EMODnet Seabed Habitats EUSeaMap 2025"
+BIOORACLE_SOURCE_LABEL = "Bio-ORACLE v3"
+LOCAL_SOURCE_LABEL = "local file"     # any input read from a local file or folder instead of a service
+# ERDDAP griddap request details
+ERDDAP_STRIDE = 1               # take every grid cell (no subsampling)
+ERDDAP_COORD_DECIMALS = 4       # decimals of the lon/lat bounds in the query
+ERDDAP_QUERY_SAFE = "():,"      # characters left unescaped in the query (ERDDAP syntax)
+ERDDAP_CSV_HEADER_ROWS = 2      # rows before the data in ERDDAP .csv output (column names + units)
 # Bio-ORACLE v3 short name -> (dataset id, variable); "depthmax" = values at the seafloor
 BIOORACLE = {
     "thetao": ("thetao_baseline_2000_2019_depthmax", "thetao_mean"),   # temperature, degC
@@ -206,6 +216,9 @@ KMEANS_TOL = 1e-8                # k-means stops when no centre moves more than 
 KMEANS_FIT_MAX = 200_000         # k-means centres are fitted on at most this many randomly sampled cells
 KMEANS_CHUNK = 100_000           # cells assigned to their nearest centre per chunk (limits memory use)
 KMEANS_LABEL_FEATURES = 4        # number of centre values shown in a k-means class label
+POLYGON_SORT_AREA_DECIMALS = 1   # EUSeaMap polygons are drawn largest first; areas (m2) rounded to this
+                                 # many decimals so tiny float differences do not change the order
+SHARE_EPS = 1e-12                # guard against division by zero when computing a share of the AOI
 # Diversity: Shannon entropy uses the natural logarithm (values in nats), as is usual in ecology.
 # Evenness (H'/ln S) does not depend on the base; the effective number of classes is base ** H'.
 SHANNON_LOG_BASE = math.e
@@ -236,12 +249,15 @@ QUICKLOOK_PNG = "quicklook.png"
 SOURCES_DIR = "sources"                    # --save-sources: raw inputs go here
 BATHY_SOURCE_FILE = "bathymetry.tif"       # raw (or mosaicked) bathymetry in SOURCES_DIR
 HABITATS_SOURCE_FILE = "habitats.geojson"  # raw EUSeaMap polygons in SOURCES_DIR
+ENV_LAYER_FILE = "{}.tif"                  # {} = variable; Bio-ORACLE layer in SOURCES_DIR, and the file
+                                           # name expected in a local --env folder
 COG_BLOCK = 256                  # internal tile size (pixels) of the output GeoTIFFs
 COG_COMPRESS = "DEFLATE"         # lossless compression of the output GeoTIFFs
 STATS_PERCENTILES = [10, 50, 90]   # percentiles in the summary statistics (reported as p10, median, p90)
 JSON_DECIMALS = 6                # decimals of most numbers in summary.json
 AREA_DECIMALS = 3                # decimals of areas (km2) in summary.json / classes.csv
 FRACTION_DECIMALS = 4            # decimals of fractions in summary.json
+LOG_COORD_DECIMALS = 4           # decimals of AOI coordinates in log messages
 # Quick-look figure
 QL_DPI = 110                     # resolution of quicklook.png
 QL_PANEL_SIZE_IN = (5.2, 5.4)    # width, height of one panel in inches
@@ -792,7 +808,7 @@ def fetch_bathymetry(args, grid: Grid, sources: dict, src_dir):
             raise NotFoundError("no EMODnet bathymetry tile intersects the AOI")
         if skipped:
             LOG.info("skipped %d tile(s) outside the coverage", skipped)
-        sources["bathymetry"] = {"source": "EMODnet Bathymetry DTM", "coverage": args.bathy_coverage, "url": urls[0],
+        sources["bathymetry"] = {"source": BATHY_SOURCE_LABEL, "coverage": args.bathy_coverage, "url": urls[0],
                                  "tiles": len(urls), "tiles_skipped_outside_coverage": skipped,
                                  "scale_factor": scale, "licence": DATA_LICENCE}
         if len(urls) > 1:
@@ -824,7 +840,7 @@ def fetch_bathymetry(args, grid: Grid, sources: dict, src_dir):
     p = Path(args.bathymetry)
     if not p.exists():
         raise NotFoundError(f"bathymetry file not found: {p}")
-    sources["bathymetry"] = {"source": "local file", "path": str(p)}
+    sources["bathymetry"] = {"source": LOCAL_SOURCE_LABEL, "path": str(p)}
     return read_raster(str(p))
 
 
@@ -915,7 +931,7 @@ def fetch_habitats(args, grid: Grid, sources: dict, src_dir, warnings: list):
         fc = {"type": "FeatureCollection", "features": feats}
         if src_dir:
             (src_dir / HABITATS_SOURCE_FILE).write_text(json.dumps(fc), encoding="utf-8")
-        sources["habitats"] = {"source": "EMODnet Seabed Habitats EUSeaMap 2025", "layer": layer,
+        sources["habitats"] = {"source": HABITATS_SOURCE_LABEL, "layer": layer,
                                "url": url, "features": len(feats), "number_matched": matched, "pages": pages,
                                "licence": DATA_LICENCE}
     else:
@@ -927,7 +943,7 @@ def fetch_habitats(args, grid: Grid, sources: dict, src_dir, warnings: list):
         except ValueError as exc:
             raise InputError(f"habitats file is not valid GeoJSON: {exc}") from None
         feats = fc.get("features", [])
-        sources["habitats"] = {"source": "local file", "path": str(p)}
+        sources["habitats"] = {"source": LOCAL_SOURCE_LABEL, "path": str(p)}
     if not feats:
         warnings.append("no EUSeaMap habitat polygons in the AOI; substrate/biozone/eunis schemes skipped")
         LOG.warning(warnings[-1])
@@ -950,7 +966,7 @@ def fetch_habitats(args, grid: Grid, sources: dict, src_dir, warnings: list):
         out.append((stransform(tf, g), f.get("properties") or {}, str(f.get("id", ""))))
     # The generalised EUSeaMap polygons overlap slightly and rasterize() lets later shapes win, so the
     # result would depend on the (unstable) WFS feature order: draw large polygons first, then by id.
-    out.sort(key=lambda t: (-round(t[0].area, 1), t[2]))
+    out.sort(key=lambda t: (-round(t[0].area, POLYGON_SORT_AREA_DECIMALS), t[2]))
     return [(g, p) for g, p, _ in out]
 
 
@@ -1028,11 +1044,13 @@ def fetch_env(args, grid: Grid, sources: dict, src_dir, warnings: list):
             ds, var = BIOORACLE[v]
             # ERDDAP griddap query: variable[time][latitude][longitude], each as (start):stride:(stop).
             # "(last)" = the latest time step = the 2010-2019 decade of the baseline.
-            sel = (f"{var}[{ERDDAP_TIME}][({miny:.4f}):1:({maxy:.4f})][({minx:.4f}):1:({maxx:.4f})]")
-            url = f"{args.erddap_url}/{ds}.csv?{urllib.parse.quote(sel, safe='():,')}"
+            nd, st = ERDDAP_COORD_DECIMALS, ERDDAP_STRIDE
+            sel = (f"{var}[{ERDDAP_TIME}][({miny:.{nd}f}):{st}:({maxy:.{nd}f})]"
+                   f"[({minx:.{nd}f}):{st}:({maxx:.{nd}f})]")
+            url = f"{args.erddap_url}/{ds}.csv?{urllib.parse.quote(sel, safe=ERDDAP_QUERY_SAFE)}"
             LOG.info("fetching Bio-ORACLE %s: %s", v, url)
             text = http_get(url, args.timeout).decode("utf-8")
-            rows = list(csv.reader(io.StringIO(text)))[2:]  # header + units
+            rows = list(csv.reader(io.StringIO(text)))[ERDDAP_CSV_HEADER_ROWS:]
             if not rows:
                 raise NotFoundError(f"Bio-ORACLE returned no data for {v}")
             lat = np.array([float(r[1]) for r in rows])
@@ -1052,8 +1070,8 @@ def fetch_env(args, grid: Grid, sources: dict, src_dir, warnings: list):
                 LOG.warning(warnings[-1])
                 continue
             if src_dir:
-                write_geotiff(src_dir / f"{v}.tif", a, tr, WGS84, desc=v)
-            sources["environment"][v] = {"source": "Bio-ORACLE v3", "dataset": ds, "variable": var,
+                write_geotiff(src_dir / ENV_LAYER_FILE.format(v), a, tr, WGS84, desc=v)
+            sources["environment"][v] = {"source": BIOORACLE_SOURCE_LABEL, "dataset": ds, "variable": var,
                                          "url": url, "licence": DATA_LICENCE}
             out[v] = warp_to_grid(fill_nearest(a), tr, _crs(WGS84), grid, "bilinear")
         return out
@@ -1062,12 +1080,12 @@ def fetch_env(args, grid: Grid, sources: dict, src_dir, warnings: list):
         raise NotFoundError(f"environment folder not found: {d}")
     sources["environment"] = {}
     for v in args.env_list:
-        p = d / f"{v}.tif"
+        p = d / ENV_LAYER_FILE.format(v)
         if not p.exists():
             raise NotFoundError(f"environment layer not found: {p}")
         a, tr, crs = read_raster(str(p))
         out[v] = warp_to_grid(fill_nearest(a), tr, crs, grid, "bilinear")
-        sources["environment"][v] = {"source": "local file", "path": str(p)}
+        sources["environment"][v] = {"source": LOCAL_SOURCE_LABEL, "path": str(p)}
     return out
 
 
@@ -1514,7 +1532,8 @@ def run(args) -> dict:
     aoi = resolve_aoi(args.aoi)
     pad_m = max(args.bpi_broad_m[1], args.bpi_fine_m[1]) + args.window * args.resolution
     grid = make_grid(aoi, args.crs, args.resolution, pad_m, args.max_cells)
-    LOG.info("AOI %s %s -> grid %s %dx%d (%d pad) at %g m", aoi.label, tuple(round(x, 4) for x in aoi.bounds),
+    LOG.info("AOI %s %s -> grid %s %dx%d (%d pad) at %g m", aoi.label,
+             tuple(round(x, LOG_COORD_DECIMALS) for x in aoi.bounds),
              grid.crs.to_string(), grid.width, grid.height, grid.pad, grid.res)
 
     # ---- bathymetry -------------------------------------------------------
@@ -1612,7 +1631,8 @@ def run(args) -> dict:
                 if unc.any():
                     warnings.append(f"{s}: {unc.sum()} valid sea cells without an EUSeaMap value (no polygon or "
                                     f"placeholder such as 'Na'/'Seabed') "
-                                    f"({100 * unc.mean() / max(valid.mean(), 1e-12):.1f}% of AOI); left unclassified")
+                                    f"({100 * unc.mean() / max(valid.mean(), SHARE_EPS):.1f}% of AOI); "
+                                    f"left unclassified")
     else:
         for s in ("substrate", "biozone", "eunis"):
             if s in args.scheme_list:
@@ -1788,7 +1808,7 @@ def run(args) -> dict:
                  "height": int(vin.shape[0]), "bounds": list(ib), "cell_area_km2": cell_km2,
                  "bathymetry_resampling": method, "bathymetry_source_res_m": _r(sres, 1)},
         "area": {"aoi_cells": int(grid.inner(in_aoi).sum()), "sea_cells": int(vin.sum()),
-                 "sea_area_km2": _r(vin.sum() * cell_km2, 3),
+                 "sea_area_km2": _r(vin.sum() * cell_km2, AREA_DECIMALS),
                  "land_or_nodata_fraction": _r(1 - vin.sum() / max(int(grid.inner(in_aoi).sum()), 1), 4)},
         "terrain": {k: {m: _r(x) if isinstance(x, float) else x for m, x in stats(grid.inner(v), vin).items()}
                     for k, v in terr.items() if not k.endswith("_z")},

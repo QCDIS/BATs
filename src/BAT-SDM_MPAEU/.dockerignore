@@ -4,3 +4,4 @@ scenario_runs*/
 **/__pycache__
 .pytest_cache
 *.pyc
+.aoi_cache/

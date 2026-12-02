@@ -73,7 +73,7 @@ code,.coords{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;backgrou
       <span class="key"><span class="swatch" style="border-color:#176b9b;background:#176b9b22"></span>Extent A</span>
       <span class="key"><span class="swatch" style="border-color:#138477;background:#13847722"></span>Extent B</span>
       <span class="key"><span class="swatch" style="border-color:#c46a27;background:#c46a27;border-radius:50%;width:12px;height:12px"></span>N2K Sites <span id="points-status" class="layer-status loading">Loading…</span></span>
-      <span class="key"><span class="swatch" style="border-color:#4c78a8;background:#4c78a822"></span>N2K Habitats <span id="polygons-status" class="layer-status hidden">Loading…</span></span>
+      <span class="key"><span class="swatch" style="border-color:#4c78a8;background:#4c78a822"></span>N2K Habitats <span id="polygons-status" class="layer-status loading">Loading…</span></span>
       <span id="map-zoom-status" class="zoom-level" aria-label="Current map zoom level">Map zoom z0</span>
     </div>
   </div>
@@ -82,7 +82,7 @@ code,.coords{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;backgrou
       <span class="tag">Extent A · originally supplied</span>
       <h3><code>-41:47,20:89</code></h3>
       <p><b>Longitude:</b> 41°W to 47°E<br><b>Latitude:</b> 20°N to 89°N</p>
-      <p class="small">Interpretation assumes the format is longitude-min:longitude-max, latitude-min:latitude-max.</p>
+      <p class="small">Interpretation assumes the format is longitude-min:longitude-max, latitude-min:latitude-max. On the map, the northern edge is drawn at about 85.05°N, the limit of the Web Mercator projection; the true extent reaches 89°N.</p>
     </article>
     <article class="card">
       <span class="tag">Extent B · previous approximate answer</span>
@@ -155,14 +155,24 @@ const statusElements={
   polygons:document.getElementById('polygons-status')
 };
 const mapZoomStatus=document.getElementById('map-zoom-status');
-const siteStatus = document.getElementById('site-status');
 const detailZoom=8;
 let mapZoom=map.getZoom();
 let activeSiteRequest;
-function setLayerStatus(key,state,message) {
+// Remember the latest load state per layer, so it can be shown again when a hidden layer is switched back on.
+const layerStates={points:{state:'loading',message:'Loading…'},polygons:{state:'loading',message:'Loading…'}};
+function isLayerVisible(key) {
+  return map.hasLayer(key==='points'?sitePoints:habitatLayer);
+}
+function refreshLayerStatus(key) {
   const element=statusElements[key];
-  element.className=`layer-status ${state}`;
-  element.textContent=message;
+  const {state,message}=layerStates[key];
+  const visible=isLayerVisible(key);
+  element.className=`layer-status ${visible?state:'hidden'}`;
+  element.textContent=visible?message:'Hidden';
+}
+function setLayerStatus(key,state,message) {
+  layerStates[key]={state,message};
+  refreshLayerStatus(key);
 }
 let failedBasemapTiles=0;
 osm.on('loading',()=>{failedBasemapTiles=0;});
@@ -192,30 +202,6 @@ function normalizeN2KFeature(feature) {
   const properties={...feature.properties,N2KSiteCode:feature.properties.SITECODE};
   if(feature.properties.habitatCode!=null) properties.N2KHabitatCode=feature.properties.habitatCode;
   return {...feature,properties};
-}
-function geometryCentroid(geometry) {
-  if(!geometry) return null;
-  const polygons=geometry.type==='Polygon'?[geometry.coordinates]:geometry.type==='MultiPolygon'?geometry.coordinates:[];
-  let areaSum=0,weightedLongitude=0,weightedLatitude=0;
-  polygons.forEach(polygon=>{
-    const ring=polygon[0]||[];
-    if(ring.length<3) return;
-    let twiceArea=0,centroidLongitude=0,centroidLatitude=0;
-    for(let index=0;index<ring.length-1;index++) {
-      const [x1,y1]=ring[index];
-      const [x2,y2]=ring[index+1];
-      const cross=x1*y2-x2*y1;
-      twiceArea+=cross;
-      centroidLongitude+=(x1+x2)*cross;
-      centroidLatitude+=(y1+y2)*cross;
-    }
-    if(Math.abs(twiceArea)<1e-12) return;
-    const area=Math.abs(twiceArea)/2;
-    weightedLongitude+=area*(centroidLongitude/(3*twiceArea));
-    weightedLatitude+=area*(centroidLatitude/(3*twiceArea));
-    areaSum+=area;
-  });
-  return areaSum?[weightedLongitude/areaSum,weightedLatitude/areaSum]:null;
 }
 let selectedFeature=null;
 let restoreSelectedFeature=null;
@@ -278,34 +264,64 @@ const habitatClusters=L.markerClusterGroup({disableClusteringAtZoom:detailZoom,c
   return L.divIcon({html:`<div><span>${cluster.getChildCount()}</span></div>`,className:'marker-cluster habitat-cluster',iconSize:L.point(40,40)});
 }});
 const habitatLayer=L.featureGroup([habitatClusters]).addTo(map);
+// Web Mercator cannot show latitudes beyond about ±85.05°; anything further north is drawn at the map's top edge.
+const mercatorMaxLatitude=L.Projection.SphericalMercator.MAX_LATITUDE;
+const mercatorNote=latitude=>Math.abs(latitude)>mercatorMaxLatitude?`<br><i>Drawn at the map limit of ${mercatorMaxLatitude.toFixed(2)}°; Web Mercator cannot show ${latitude}°.</i>`:'';
 function createExtentLayer(name,color,bounds,corners,dashArray) {
   const extentLayer=L.featureGroup();
-  L.rectangle(bounds,{color,weight:2.5,fillColor:color,fillOpacity:.09,dashArray}).addTo(extentLayer).bindPopup(`<b>${name}</b><br>${bounds[0][1]}° to ${bounds[1][1]}° longitude<br>${bounds[0][0]}° to ${bounds[1][0]}° latitude`);
-  corners.forEach(([label,latitude,longitude])=>L.circleMarker([latitude,longitude],{radius:6,color:'#fff',weight:1.5,fillColor:color,fillOpacity:1}).addTo(extentLayer).bindPopup(`<b>${name}</b><br>${label} corner<br>Longitude: ${longitude}°<br>Latitude: ${latitude}°`));
+  L.rectangle(bounds,{color,weight:2.5,fillColor:color,fillOpacity:.09,dashArray}).addTo(extentLayer).bindPopup(`<b>${name}</b><br>${bounds[0][1]}° to ${bounds[1][1]}° longitude<br>${bounds[0][0]}° to ${bounds[1][0]}° latitude${mercatorNote(bounds[1][0])}`);
+  corners.forEach(([label,latitude,longitude])=>L.circleMarker([latitude,longitude],{radius:6,color:'#fff',weight:1.5,fillColor:color,fillOpacity:1}).addTo(extentLayer).bindPopup(`<b>${name}</b><br>${label} corner<br>Longitude: ${longitude}°<br>Latitude: ${latitude}°${mercatorNote(latitude)}`));
   return extentLayer;
 }
 const extentA=createExtentLayer('Extent A · original broad extent','#176b9b',[[20,-41],[89,47]],[['SW',20,-41],['SE',20,47],['NE',89,47],['NW',89,-41]],null).addTo(map);
 const extentB=createExtentLayer('Extent B · approximate Natura 2000 extent (verify)','#138477',[[25.6,-37],[84.9,38.8]],[['SW',25.6,-37],['SE',25.6,38.8],['NE',84.9,38.8],['NW',84.9,-37]],'7 5').addTo(map);
 L.control.layers({'OpenStreetMap':osm},{'N2K Sites · 2009 Europe-wide':sitePoints,'N2K Habitats · 2009 Europe-wide':habitatLayer,'Extent A · original broad extent':extentA,'Extent B · approximate Natura 2000 extent':extentB}).addTo(map);
 let siteRequestVersion=0;
-async function queryFeatures(params,controller,keyFunction) {
-  const countParams={...params,returnCountOnly:'true',resultOffset:undefined,resultRecordCount:undefined};
-  Object.keys(countParams).forEach(key=>countParams[key]===undefined&&delete countParams[key]);
-  const countResponse=await fetch(`${siteQueryUrl}?${new URLSearchParams(countParams)}`,{signal:controller.signal});
-  if(!countResponse.ok) throw new Error(`Natura count returned HTTP ${countResponse.status}`);
-  const countData=await countResponse.json();
-  if(countData.error) throw new Error(countData.error.message||'Natura count failed');
+const requestTimeoutMs=90000;
+const requestRetries=1;
+const pageSize=1000;
+const parallelPages=4;
+async function fetchNaturaJson(params,controller,label) {
+  // Each request gets its own timeout, so large (Europe-wide) queries with many pages are not cut off by one shared budget.
+  const timeoutController=new AbortController();
+  const timer=setTimeout(()=>timeoutController.abort(),requestTimeoutMs);
+  const abortOnCancel=()=>timeoutController.abort();
+  controller.signal.addEventListener('abort',abortOnCancel,{once:true});
+  try {
+    const response=await fetch(`${siteQueryUrl}?${new URLSearchParams(params)}`,{signal:timeoutController.signal});
+    if(!response.ok) throw new Error(`Natura ${label} returned HTTP ${response.status}`);
+    const data=await response.json();
+    if(data.error) throw new Error(data.error.message||`Natura ${label} failed`);
+    return data;
+  } finally {
+    clearTimeout(timer);
+    controller.signal.removeEventListener('abort',abortOnCancel);
+  }
+}
+async function fetchNaturaJsonWithRetry(params,controller,label) {
+  for(let attempt=1;;attempt++) {
+    try {
+      return await fetchNaturaJson(params,controller,label);
+    } catch(error) {
+      if(controller.signal.aborted||attempt>requestRetries) throw error;
+    }
+  }
+}
+async function queryFeatures(params,controller,keyFunction,onProgress=()=>{}) {
+  const countParams={...params,returnCountOnly:'true'};
+  delete countParams.resultOffset;
+  delete countParams.resultRecordCount;
+  const countData=await fetchNaturaJsonWithRetry(countParams,controller,'count');
   const total=Math.min(Number(countData.count ?? countData.properties?.count)||0,50000);
   if(!total) return [];
-  const pageSize=1000;
   const offsets=Array.from({length:Math.ceil(total/pageSize)},(_,index)=>index*pageSize);
   const features=[];
-  for(let start=0;start<offsets.length;start+=4) {
-    const pages=await Promise.all(offsets.slice(start,start+4).map(async resultOffset=>{
-      const response=await fetch(`${siteQueryUrl}?${new URLSearchParams({...params,resultOffset:String(resultOffset),resultRecordCount:String(pageSize)})}`,{signal:controller.signal});
-      if(!response.ok) throw new Error(`Natura query returned HTTP ${response.status}`);
-      const data=await response.json();
-      if(data.error) throw new Error(data.error.message||'Natura query failed');
+  let pagesDone=0;
+  if(offsets.length>1) onProgress(0,offsets.length);
+  for(let start=0;start<offsets.length;start+=parallelPages) {
+    const pages=await Promise.all(offsets.slice(start,start+parallelPages).map(async resultOffset=>{
+      const data=await fetchNaturaJsonWithRetry({...params,resultOffset:String(resultOffset),resultRecordCount:String(pageSize)},controller,'query');
+      if(offsets.length>1) onProgress(++pagesDone,offsets.length);
       return (data.features||[]).map(normalizeN2KFeature);
     }));
     pages.forEach(page=>features.push(...page));
@@ -316,16 +332,18 @@ async function updateSitePoints() {
   if(activeSiteRequest) activeSiteRequest.abort();
   activeSiteRequest=new AbortController();
   const requestVersion=++siteRequestVersion;
-  const requestTimeout=setTimeout(()=>activeSiteRequest.abort(),60000);
   const bounds=map.getBounds();
   mapZoom=map.getZoom();
   const detailed=mapZoom>=detailZoom;
   mapZoomStatus.textContent=`Map zoom z${mapZoom}`;
   setLayerStatus('points','loading','Loading…');
-  setLayerStatus('polygons','loading','Loading...');
+  setLayerStatus('polygons','loading','Loading…');
+  const progress=key=>(done,total)=>{
+    if(requestVersion===siteRequestVersion) setLayerStatus(key,'loading',`Loading… ${done}/${total}`);
+  };
   const common={where:'1=1',geometry:[bounds.getWest(),bounds.getSouth(),bounds.getEast(),bounds.getNorth()].join(','),geometryType:'esriGeometryEnvelope',inSR:'4326',spatialRel:'esriSpatialRelIntersects',outFields:'SITECODE,siteName,countryCode,siteType,longitude,latitude',resultRecordCount:'1000',f:'geojson'};
   try {
-    const pointRows=await queryFeatures({...common,returnGeometry:'false',returnDistinctValues:'true'},activeSiteRequest,feature=>feature.properties.N2KSiteCode);
+    const pointRows=await queryFeatures({...common,returnGeometry:'false',returnDistinctValues:'true'},activeSiteRequest,feature=>feature.properties.N2KSiteCode,progress('points'));
     if(requestVersion!==siteRequestVersion) return;
     const points=pointRows.map(feature=>makePointFeature(feature.properties)).filter(Boolean);
     pointSource.clearLayers();
@@ -342,14 +360,14 @@ async function updateSitePoints() {
     habitatClusters.clearLayers();
     polygonPointSource.clearLayers();
     if(detailed) {
-      const habitatPolygons=await queryFeatures({...common,where:'habitatCode IS NOT NULL',outFields:'SITECODE,siteName,countryCode,siteType,habitatCode,descriptionEn',returnGeometry:'true',outSR:'4326',geometryPrecision:'3',maxAllowableOffset:'0.02'},activeSiteRequest,feature=>`${feature.properties.N2KSiteCode}|${feature.properties.N2KHabitatCode}`);
+      const habitatPolygons=await queryFeatures({...common,where:'habitatCode IS NOT NULL',outFields:'SITECODE,siteName,countryCode,siteType,habitatCode,descriptionEn',returnGeometry:'true',outSR:'4326',geometryPrecision:'3',maxAllowableOffset:'0.02'},activeSiteRequest,feature=>`${feature.properties.N2KSiteCode}|${feature.properties.N2KHabitatCode}`,progress('polygons'));
       if(requestVersion!==siteRequestVersion) return;
       sitePolygons.addData({type:'FeatureCollection',features:habitatPolygons});
       if(habitatLayer.hasLayer(habitatClusters)) habitatLayer.removeLayer(habitatClusters);
       if(!habitatLayer.hasLayer(sitePolygons)) habitatLayer.addLayer(sitePolygons);
       setLayerStatus('polygons','ready',`${habitatPolygons.length.toLocaleString()} ready`);
     } else {
-      const habitatRows=await queryFeatures({...common,where:'habitatCode IS NOT NULL',outFields:'SITECODE,siteName,countryCode,siteType,longitude,latitude,habitatCode,descriptionEn',returnGeometry:'false',returnDistinctValues:'true'},activeSiteRequest,feature=>`${feature.properties.N2KSiteCode}|${feature.properties.N2KHabitatCode}`);
+      const habitatRows=await queryFeatures({...common,where:'habitatCode IS NOT NULL',outFields:'SITECODE,siteName,countryCode,siteType,longitude,latitude,habitatCode,descriptionEn',returnGeometry:'false',returnDistinctValues:'true'},activeSiteRequest,feature=>`${feature.properties.N2KSiteCode}|${feature.properties.N2KHabitatCode}`,progress('polygons'));
       if(requestVersion!==siteRequestVersion) return;
       const habitatPoints=habitatRows.map(feature=>makePointFeature(feature.properties)).filter(Boolean);
       polygonPointSource.addData({type:'FeatureCollection',features:habitatPoints});
@@ -360,10 +378,12 @@ async function updateSitePoints() {
     }
   } catch(error) {
     if(requestVersion===siteRequestVersion) setLayerStatus('polygons','error','Failed');
-  } finally {
-    clearTimeout(requestTimeout);
   }
 }
+map.on('overlayadd overlayremove',event=>{
+  if(event.layer===sitePoints) refreshLayerStatus('points');
+  if(event.layer===habitatLayer) refreshLayerStatus('polygons');
+});
 map.on('moveend',updateSitePoints);
 map.whenReady(updateSitePoints);
 </script>

@@ -1,11 +1,11 @@
-"""Render docs/POLICY.md (English) and docs/POLICY.zh.md (Simplified Chinese) into one
-self-contained page docs/POLICY.html with an English / Chinese / bilingual switch.
+"""Render docs/DOCS-policy_eu_marine_biodiversity.md (English) and docs/DOCS-policy_eu_marine_biodiversity.zh.md (Simplified Chinese) into one
+self-contained page docs/DOCS-policy_eu_marine_biodiversity.html with an English / Chinese / bilingual switch.
 
 The two Markdown files must correspond line by line (same headings, list items, table rows and cells).
 Usage (from the repository root; needs markdown and beautifulsoup4):
-    python docs/build_policy_html.py
-    python docs/build_policy_html.py docs/POLICY.md docs/POLICY.zh.md docs/POLICY.html
-After editing POLICY.md, make the same line change in POLICY.zh.md, then rebuild. The script stops with
+    python docs/DOCS-policy_eu_marine_biodiversity_html-build.py
+    python docs/DOCS-policy_eu_marine_biodiversity_html-build.py docs/DOCS-policy_eu_marine_biodiversity.md docs/DOCS-policy_eu_marine_biodiversity.zh.md docs/DOCS-policy_eu_marine_biodiversity.html
+After editing DOCS-policy_eu_marine_biodiversity.md, make the same line change in DOCS-policy_eu_marine_biodiversity.zh.md, then rebuild. The script stops with
 an error naming the block if the two files no longer correspond.
 """
 import copy
@@ -19,7 +19,7 @@ import markdown
 from bs4 import BeautifulSoup, NavigableString, Tag
 
 HERE = Path(__file__).resolve().parent
-args = sys.argv[1:4] or [HERE / "POLICY.md", HERE / "POLICY.zh.md", HERE / "POLICY.html"]
+args = sys.argv[1:4] or [HERE / "DOCS-policy_eu_marine_biodiversity.md", HERE / "DOCS-policy_eu_marine_biodiversity.zh.md", HERE / "DOCS-policy_eu_marine_biodiversity.html"]
 en_path, zh_path, dst = (Path(p) for p in args)
 
 URL_RE = re.compile(r"(?<![(<`\"=])(https?://[^\s|<>`\u0080-￿]+)")
@@ -313,8 +313,8 @@ details.mtoc {{ display: none; }}
   <details class="mtoc"><summary>{bi("Contents", "目录")}</summary><nav>{toc_html}</nav></details>
 </header>
 {body_html}
-<footer>{bi('Generated from <a href="POLICY.md">docs/POLICY.md</a> (English) and <a href="POLICY.zh.md">docs/POLICY.zh.md</a> (Simplified Chinese); the outputs it refers to are described in <a href="../src/BAT-Policy/README.md">src/BAT-Policy</a>. Everything the BATs produce is supporting information, not an official assessment. The English text is the reference version.',
-  '由 <a href="POLICY.md">docs/POLICY.md</a>（英文）和 <a href="POLICY.zh.md">docs/POLICY.zh.md</a>（简体中文）生成；文中提到的输出见 <a href="../src/BAT-Policy/README.md">src/BAT-Policy</a>。BAT 的所有输出均为辅助信息，而非官方评估。中文为译文，以英文版本为准。', block=True)}</footer>
+<footer>{bi('Generated from <a href="DOCS-policy_eu_marine_biodiversity.md">docs/DOCS-policy_eu_marine_biodiversity.md</a> (English) and <a href="DOCS-policy_eu_marine_biodiversity.zh.md">docs/DOCS-policy_eu_marine_biodiversity.zh.md</a> (Simplified Chinese); the outputs it refers to are described in <a href="../src/BAT-Policy/README.md">src/BAT-Policy</a>. Everything the BATs produce is supporting information, not an official assessment. The English text is the reference version.',
+  '由 <a href="DOCS-policy_eu_marine_biodiversity.md">docs/DOCS-policy_eu_marine_biodiversity.md</a>（英文）和 <a href="DOCS-policy_eu_marine_biodiversity.zh.md">docs/DOCS-policy_eu_marine_biodiversity.zh.md</a>（简体中文）生成；文中提到的输出见 <a href="../src/BAT-Policy/README.md">src/BAT-Policy</a>。BAT 的所有输出均为辅助信息，而非官方评估。中文为译文，以英文版本为准。', block=True)}</footer>
 </main>
 </div>
 <script>
@@ -429,5 +429,7 @@ details.mtoc {{ display: none; }}
 </body>
 </html>
 """
+# Every link except in-page anchors (contents, section links) opens in a new tab.
+page = re.sub(r'<a href="(?!#)', '<a target="_blank" rel="noopener noreferrer" href="', page)
 dst.write_text(page, encoding="utf-8")
 print("wrote", dst, len(page), "bytes;", len(en_blocks), "blocks paired")

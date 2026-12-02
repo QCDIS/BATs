@@ -23,7 +23,7 @@ run_sdm_batch.py   BAT-marine_habitat_      BAT-temporal_trends       BAT-eDNA_P
 
 **Everything it writes is supporting information, not an official assessment.** Every brief and table says so.
 
-The EU legal and policy framework these outputs can feed (Habitats/Birds Directives, MSFD, Nature Restoration Regulation, 30x30, CFP, regional seas, …), with a sourced findings table (status Dec 2026), is in [docs/POLICY.md](../../docs/POLICY.md) ([single-page HTML](../../docs/POLICY.html)).
+The EU legal and policy framework these outputs can feed (Habitats/Birds Directives, MSFD, Nature Restoration Regulation, 30x30, CFP, regional seas, …), with a sourced findings table (status Dec 2026), is in [docs/DOCS-policy_eu_marine_biodiversity.md](../../docs/DOCS-policy_eu_marine_biodiversity.md) ([single-page HTML](../../docs/DOCS-policy_eu_marine_biodiversity.html)).
 
 ## Quick start
 

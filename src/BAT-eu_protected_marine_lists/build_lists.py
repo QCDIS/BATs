@@ -93,6 +93,12 @@ INFRA_RANKS_TO_SPECIES = ("subspecies", "variety", "forma", "natio", "form", "su
 INFRA_RANKS = ("subspecies", "variety", "forma")
 # Prefix of the WoRMS LSID; GBIF's copy of the WoRMS checklist stores AphiaIDs as "<prefix><AphiaID>".
 WORMS_LSID_PREFIX = "urn:lsid:marinespecies.org:taxname:"
+VERNACULAR_LANGUAGE = "eng"   # WoRMS language code of the common name used when a source list gives none
+
+# ---- Text extracted from the Barcelona decision PDFs ---------------------------------------------------------------
+PDF_PAGE_HEADER_PREFIX = "UNEP/MED"                 # running header on every page (skipped)
+PDF_PAGE_NUMBER = re.compile(r"Page \d+")           # page number lines (skipped)
+BARC_ANNEX_HEADINGS = {"Annex II:": "II", "Annex III:": "III"}   # heading line -> annex the following species are in
 
 # ---- HELCOM Red List -----------------------------------------------------------------------------------------------
 HELCOM_THREATENED = ("CR", "EN", "VU")   # categories kept (critically endangered, endangered, vulnerable)
@@ -268,7 +274,7 @@ def in_european_waters(aphia_id: int) -> bool:
 def english_vernacular(aphia_id: int) -> str:
     """First English common name WoRMS has for the taxon ('' if none). Used when no source listing gives one."""
     v = worms(f"AphiaVernacularsByAphiaID/{aphia_id}") or []
-    eng = [x["vernacular"] for x in v if x.get("language_code") == "eng" and x.get("vernacular")]
+    eng = [x["vernacular"] for x in v if x.get("language_code") == VERNACULAR_LANGUAGE and x.get("vernacular")]
     return eng[0].strip() if eng else ""
 
 
@@ -429,6 +435,7 @@ COL_CACHE = os.path.join(RAW, "col_cache")
 COL_DATASET = "3LR"        # alias of the latest Catalogue of Life release (resolved once to a numeric key and cached)
 COL_XR_DATASET = "3LXR"    # latest COL eXtended Release, queried only when the base release has no usable match
 COL_ACCEPT = ("exact", "variant", "canonical")   # ChecklistBank match types that count as the same name
+COL_ACCEPTED_STATUSES = ("accepted", "provisionally accepted")   # other statuses are synonyms -> use their parent
 # COL source datasets whose ids are known to WoRMS as external ids (AphiaExternalIDByAphiaID?type=...)
 COL_SOURCE_WORMS_XREF = {"ITIS": "tsn", "AlgaeBase": "algaebase", "FishBase": "fishbase"}
 
@@ -560,7 +567,7 @@ def col_decision(m: dict | None) -> tuple[str, str | None, str | None]:
     if mt not in COL_ACCEPT or not u.get("id"):
         return mt, u.get("id"), None
     st = (u.get("status") or "").lower()
-    if st in ("accepted", "provisionally accepted"):
+    if st in COL_ACCEPTED_STATUSES:
         return mt, u["id"], u["id"]
     return mt, u["id"], u.get("parentId")   # synonyms: parentId is the accepted name usage
 
@@ -668,6 +675,9 @@ AUTHOR_PAREN = re.compile(r"\((?:[^()]*\d{4}[^()]*)\)")            # "(Linnaeus,
 QUALIFIER = re.compile(r"\((?:o|V|\+)\)")                             # HD symbols
 SUBGENUS = re.compile(r"^([A-Z][a-z]+) \(([A-Z][a-z]+)\) ")          # "Hydromantes (Speleomantes) ambrosii"
 BINOMIAL = re.compile(r"\b([A-Z][a-z]+) ([a-z][a-z-]{2,})\b")        # "Genus epithet"
+INFRA_MARKERS = ("ssp.", "subsp.")                                   # "Genus epithet subsp. x"
+# Lower-case words after "Genus epithet" that belong to an author string or remark, not a subspecies epithet.
+NOT_INFRA_EPITHETS = ("ex", "et", "in", "sp", "spp", "and")
 
 
 def parse_entry(entry: str) -> dict:
@@ -704,10 +714,10 @@ def parse_entry(entry: str) -> dict:
     rest = toks[2:]
     # A third word is a subspecies epithet if it is written "ssp. x" / "subsp. x", or is a plain lower-case word
     # (not a connector of an author string such as "ex", "et", "in").
-    if rest and rest[0].lower().startswith(("ssp.", "subsp.")):
+    if rest and rest[0].lower().startswith(INFRA_MARKERS):
         r0 = rest[0].split(".", 1)[1]
         infra = (r0 or (rest[1] if len(rest) > 1 else "")).lower() or None
-    elif rest and re.fullmatch(r"[a-z][a-z-]+", rest[0]) and rest[0] not in ("ex", "et", "in", "sp", "spp", "and"):
+    elif rest and re.fullmatch(r"[a-z][a-z-]+", rest[0]) and rest[0] not in NOT_INFRA_EPITHETS:
         infra = rest[0]
     q = f"{genus} {epithet}" + (f" {infra}" if infra else "")
     if infra:
@@ -723,6 +733,8 @@ def parse_entry(entry: str) -> dict:
 #   exclude  species the legal text explicitly leaves out (e.g. "all species not mentioned in Annex IV")
 #   note     explanation copied to the `notes` column of every resulting row
 # A listing that looks like a higher taxon but is missing here stops the build (see resolve_listings).
+# "Looks like a higher taxon" = a one-word name, or one of these words in the entry:
+HIGHER_TAXON_WORDS = re.compile(r"\bspp\.|sp\. plur\.|All species|genus\b")
 HIGHER = {
     # Habitats Directive
     "CETACEA All species": dict(taxon="Cetacea", expand=True, exclude=[], note="HD Annex IV lists 'CETACEA: All species'"),
@@ -851,14 +863,13 @@ def load_barcelona():
     # (BARC_SPECIES_GROUPS) and one species per line; page headers/footers are skipped.
     groups = BARC_SPECIES_GROUPS
     annex, group, entries = None, None, []
-    start = next(i for i, l in enumerate(lines) if l == "Annex II:")
+    first_heading = next(iter(BARC_ANNEX_HEADINGS))   # the species list starts at the first annex heading
+    start = next(i for i, l in enumerate(lines) if l == first_heading)
     for l in lines[start:]:
-        if not l or l.startswith("UNEP/MED") or re.fullmatch(r"Page \d+", l) or l.startswith("List of "):
+        if not l or l.startswith(PDF_PAGE_HEADER_PREFIX) or PDF_PAGE_NUMBER.fullmatch(l) or l.startswith("List of "):
             continue
-        if l == "Annex II:":
-            annex = "II"; continue
-        if l == "Annex III:":
-            annex = "III"; continue
+        if l in BARC_ANNEX_HEADINGS:
+            annex = BARC_ANNEX_HEADINGS[l]; continue
         if l in groups:
             group = l; continue
         entries.append((annex, group, l))
@@ -1002,7 +1013,7 @@ def resolve_listings(listings: list[dict], mpa: dict) -> list[dict]:
     for d in listings:
         e = d["entry"]
         key = e.strip()
-        if key in HIGHER or re.search(r"\bspp\.|sp\. plur\.|All species|genus\b", e) or len(parse_entry(e)["query"].split()) == 1:
+        if key in HIGHER or HIGHER_TAXON_WORDS.search(e) or len(parse_entry(e)["query"].split()) == 1:
             h = HIGHER.get(key)
             if h is None:
                 raise SystemExit(f"Unhandled higher-taxon entry (add it to HIGHER): {e!r}")
@@ -1114,24 +1125,35 @@ def resolve_higher(d, matches, mpa):
 
 
 # --------------------------------------------------------------------------------------------- species table
+# WoRMS classification -> `group` column (checked in the order of group_of below).
+MAMMAL_CLASS = "Mammalia"
+BIRD_CLASS = "Aves"
+REPTILE_CLASSES = ("Reptilia", "Testudines")
+TURTLE_ORDER = "Testudines"            # turtles: WoRMS sometimes gives the order without a reptile class
+FISH_CLASSES = ("Actinopteri", "Actinopterygii", "Elasmobranchii", "Holocephali", "Petromyzonti", "Myxini", "Teleostei",
+                "Chondrichthyes", "Cephalaspidomorphi", "Sarcopterygii")
+ANIMAL_KINGDOM = "Animalia"            # any other animal -> invertebrate
+PLANT_KINGDOM, VASCULAR_PLANT_PHYLUM = "Plantae", "Tracheophyta"   # seagrasses and other flowering plants -> plant
+ALGAE_KINGDOMS = ("Plantae", "Chromista", "Bacteria", "Protozoa")   # other plants (algae), brown algae, cyanobacteria
+
+
 def group_of(rec):
     """Broad organism group for the `group` column (mammal, bird, reptile, fish, invertebrate, plant, algae), from the
     WoRMS classification."""
     k, p, c = rec.get("kingdom") or "", rec.get("phylum") or "", rec.get("class") or ""
-    if c == "Mammalia":
+    if c == MAMMAL_CLASS:
         return "mammal"
-    if c == "Aves":
+    if c == BIRD_CLASS:
         return "bird"
-    if c in ("Reptilia", "Testudines") or rec.get("order") == "Testudines":
+    if c in REPTILE_CLASSES or rec.get("order") == TURTLE_ORDER:
         return "reptile"
-    if c in ("Actinopteri", "Actinopterygii", "Elasmobranchii", "Holocephali", "Petromyzonti", "Myxini", "Teleostei",
-             "Chondrichthyes", "Cephalaspidomorphi", "Sarcopterygii"):
+    if c in FISH_CLASSES:
         return "fish"
-    if k == "Animalia":
+    if k == ANIMAL_KINGDOM:
         return "invertebrate"
-    if k == "Plantae" and p == "Tracheophyta":
+    if k == PLANT_KINGDOM and p == VASCULAR_PLANT_PHYLUM:
         return "plant"
-    if k in ("Plantae", "Chromista", "Bacteria", "Protozoa"):
+    if k in ALGAE_KINGDOMS:
         return "algae"
     return ""
 
@@ -1546,7 +1568,7 @@ def load_barcelona_habitats():
     body = []
     for l in lines[s + 2:e]:
         t = l.strip()
-        if not t or t.startswith("UNEP/MED") or re.fullmatch(r"Page \d+", t) or t in BARC_HAB_ZONE_HEADINGS:
+        if not t or t.startswith(PDF_PAGE_HEADER_PREFIX) or PDF_PAGE_NUMBER.fullmatch(t) or t in BARC_HAB_ZONE_HEADINGS:
             continue
         body.append(t)
     # re-join page-break splits such as "M" + "A4.52a ..." and "MD" + "5.5 ...", "S" + "ee ..."

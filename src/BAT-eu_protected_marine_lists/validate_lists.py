@@ -68,6 +68,7 @@ OBIS_XCHECK_VALUES = {"agrees", "MISMATCH", "no OBIS taxon"}
 COL_MATCH_TYPES = {"exact", "variant", "canonical", "ambiguous", "none", "unsupported", "higherrank"}
 COL_XCHECK_VALUES = ("no COL id", "no source record", "no cross-reference", "MISMATCH")
 COL_XCHECK_PREFIXES = ("agrees", "no WoRMS ")              # e.g. "agrees (WoRMS AphiaID)", "no WoRMS tsn id"
+COL_ID_PATTERN = r"[0-9A-Za-z]+"                           # a COL id is letters and digits only, e.g. "4QHKG"
 
 # ---- Spot checks ---------------------------------------------------------------------------------------------------
 # A species whose OBIS id must equal its AphiaID, and must have a COL id.
@@ -205,7 +206,7 @@ def main():
           bool((sp["col_id"].notna() == sp["col_dataset"].notna()).all()) and set(sp["col_dataset"].dropna()) <= aliases,
           f"releases: {sorted(aliases)}")
     check("col_id values look like COL ids (alphanumeric, no spaces)",
-          bool(sp["col_id"].dropna().astype(str).str.fullmatch(r"[0-9A-Za-z]+").all()))
+          bool(sp["col_id"].dropna().astype(str).str.fullmatch(COL_ID_PATTERN).all()))
     xv = set(sp["col_xcheck"])
     check("col_xcheck values are known", all(v in COL_XCHECK_VALUES or v.startswith(COL_XCHECK_PREFIXES) for v in xv),
           str(sorted(xv)))

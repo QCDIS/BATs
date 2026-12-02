@@ -51,6 +51,7 @@ DATA_DIR = HERE / "data"
 # Remote sources
 # --------------------------------------------------------------------------
 # Public MPA Europe bucket (anonymous HTTPS) and the key prefixes used in it
+# https://obis-maps.s3.us-east-1.amazonaws.com/index.html#sdm/
 BUCKET = "https://obis-maps.s3.amazonaws.com"
 SPECIES_PREFIX = "sdm/species/"
 STAC_ITEM = "sdm/stac/species-catalog/species-mpaeu/species-mpaeu-collection/taxonid={id}/taxonid={id}.json"

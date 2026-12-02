@@ -153,6 +153,19 @@ SUMMARY_TOP_SPECIES = 10            # winners / losers listed in summary.json
 CSV_FLOAT_FORMAT = "%.10g"          # CSV outputs keep 10 significant digits
 JSON_DECIMALS = 6                   # summary.json floats are rounded to 6 decimals
 
+# ---- A9. Output file names (all written into --output-dir) ----------------
+RECORDS_CSV = "records.csv"                 # filtered records (records modes, --write-records)
+BIN_METRICS_CSV = "bin_metrics.csv"         # diversity / effort metrics per group and time bin
+TRENDS_CSV = "trends.csv"                   # trend test per group and metric
+SPECIES_TRENDS_CSV = "species_trends.csv"   # winner / loser / stable status per species
+SPECIES_BY_BIN_CSV = "species_by_bin.csv"   # records and reporting rate per species and bin
+TURNOVER_CSV = "turnover.csv"               # compositional change between bins
+SPECIES_CHANGES_CSV = "species_changes.csv" # species gained / lost / persistent, first vs last bin
+SUMMARY_JSON = "summary.json"               # headline results, machine readable
+SUMMARY_CSV = "summary.csv"                 # the same as one flat CSV row
+TIMESERIES_PNG = "timeseries.png"           # quick-look plot of the metrics over time
+SPECIES_TRENDS_PNG = "species_trends.png"   # quick-look plot of winners and losers
+
 # ---- B1. HTTP and API paging (technical) --------------------------------
 USER_AGENT = f"bmd-bat-temporal-trends/{__version__} (+https://github.com/)"
 HTTP_RETRIES = 4                    # attempts per request (back-off 1, 2, 4, 8 s)
@@ -170,11 +183,30 @@ AOI_SIMPLIFY_MAX_TOL = 1.0          # beyond this the polygon's bounding box is 
 EVENT_PARENT_LEVELS = 3             # child events inherit date/position from up to 3 parent levels
 EVENT_COORD_DECIMALS = 4            # coordinates rounded this far when building a missing eventID
 TREND_SIG_DIGITS = 9                # values rounded to 9 significant digits before trend tests
+NEVER_ENOUGH_BINS = 10 ** 9         # min_n that no series reaches: forces 'insufficient data'
+API_ERROR_MAX_CHARS = 300           # characters of an API error body shown in the error message
+# occurrenceStatus values that mark an absence record (dropped)
+ABSENT_STATUS_VALUES = ["absent", "0", "false"]
+# OBIS 'absence' flag values that mark an absence record (dropped)
+ABSENCE_FLAG_VALUES = ["true", "1"]
+# taxonRank values accepted as species level ('nan'/'none'/'' = rank not given)
+SPECIES_LEVEL_RANKS = ["species", "subspecies", "variety", "form", "forma", "nan", "none", ""]
+# records equal in all these columns count as duplicates (--dedupe)
+DEDUPE_COLUMNS = ["species", "event_date", "lat", "lon", "dataset", "abundance"]
 
 # ---- B3. Plots (technical) -----------------------------------------------
 PLOT_TOP_GROUPS = 6                 # timeseries.png shows the largest groups plus ALL
 PLOT_TOP_SPECIES = 12               # species_trends.png shows up to this many winners and losers
 PLOT_DPI = 110
+# panels of timeseries.png: (column of bin_metrics.csv, panel title)
+TIMESERIES_PANELS = [("n_records", "Species-level records"), ("n_species", "Observed species"),
+                     ("richness_rarefied", "Rarefied richness"), ("shannon", "Shannon H'")]
+TIMESERIES_FIGSIZE = (11, 7.5)      # inches
+# species_trends.png height grows with the number of bars: base + per_bar x bars
+SPECIES_FIG_WIDTH, SPECIES_FIG_BASE_H, SPECIES_FIG_PER_BAR_H = 9, 1.6, 0.32
+# colours: a fixed categorical order (colour follows the group, not its rank)
+SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6"]  # dataviz palette
+INK, MUTED, GRID = "#2b2b29", "#6b6a64", "#e4e3de"   # text, secondary text, axes and grid lines
 
 # process exit codes (same convention as the other BATs; Argo/NaaVRE read them)
 EXIT_OK, EXIT_ERROR, EXIT_INPUT, EXIT_NOTFOUND = 0, 1, 2, 3
@@ -499,7 +531,7 @@ def http_json(url, params=None, retries=HTTP_RETRIES, timeout=HTTP_TIMEOUT_S):
             return json.loads(buf.decode("utf-8"))
         except urllib.error.HTTPError as exc:
             if exc.code in (400, 404):
-                body = exc.read().decode("utf-8", "replace")[:300]
+                body = exc.read().decode("utf-8", "replace")[:API_ERROR_MAX_CHARS]
                 if exc.code == 404:
                     raise NotFoundError(f"{url} -> 404") from exc
                 raise InputError(f"API rejected the query ({exc.code}): {body}") from exc
@@ -577,10 +609,10 @@ def normalise_records(df: pd.DataFrame, source: str) -> tuple[pd.DataFrame, dict
     status = _col(df, "occurrenceStatus")
     keep = pd.Series(True, index=df.index)
     if status is not None:
-        keep &= ~status.astype(str).str.lower().isin(["absent", "0", "false"])
+        keep &= ~status.astype(str).str.lower().isin(ABSENT_STATUS_VALUES)
     absence = _col(df, "absence")
     if absence is not None:
-        keep &= ~absence.astype(str).str.lower().isin(["true", "1"])
+        keep &= ~absence.astype(str).str.lower().isin(ABSENCE_FLAG_VALUES)
     drops["absence_records"] = int((~keep).sum())
 
     # 2) species name: prefer a 'species' column; otherwise take scientificName,
@@ -593,7 +625,7 @@ def normalise_records(df: pd.DataFrame, source: str) -> tuple[pd.DataFrame, dict
         cand = sci.map(binomial)
         if rank is not None:
             r = rank.astype(str).str.lower()
-            cand = cand.where(r.isin(["species", "subspecies", "variety", "form", "forma", "nan", "none", ""]))
+            cand = cand.where(r.isin(SPECIES_LEVEL_RANKS))
         name = name.where(name.notna() & (name.astype(str).str.strip() != ""), cand)
     out["species"] = name.map(lambda v: binomial(v) if isinstance(v, str) else None)
     # 3) taxon identifiers: WoRMS AphiaID (OBIS's speciesid is the accepted species id)
@@ -675,7 +707,7 @@ def filter_records(rec, args, drops) -> pd.DataFrame:
     # the same observation is often published twice (e.g. via two networks)
     if args.dedupe:
         n = len(rec)
-        rec = rec.drop_duplicates(subset=["species", "event_date", "lat", "lon", "dataset", "abundance"])
+        rec = rec.drop_duplicates(subset=DEDUPE_COLUMNS)
         drops["duplicates"] = int(n - len(rec))
     rec = rec.copy()
     rec["year"] = rec["year"].astype(int)
@@ -1339,7 +1371,7 @@ def analyse(counts, effort, bins, args, prot) -> dict:
         for sp, rr in rate.iterrows():
             pres = int((mat.loc[sp] > 0).sum())
             t = trend_test(mids, rr.to_numpy(), args.alpha, args.min_bins_trend) if pres >= args.min_bins_species \
-                else trend_test(mids, rr.to_numpy(), args.alpha, 10 ** 9)
+                else trend_test(mids, rr.to_numpy(), args.alpha, NEVER_ENOUGH_BINS)
             status = SPECIES_STATUS.get(t["trend"], "insufficient data")
             sp_rows.append(dict(group=g, species=sp, aphiaid=info.at[sp, "aphiaid"], gbif_key=info.at[sp, "gbif_key"],
                                 protection=info.at[sp, "protection"], n_records=int(mat.loc[sp].sum()),
@@ -1385,9 +1417,7 @@ def analyse(counts, effort, bins, args, prot) -> dict:
 # --------------------------------------------------------------------------
 # Plots
 # --------------------------------------------------------------------------
-# Colours: a fixed categorical order (colour follows the group, not its rank)
-SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6"]  # dataviz palette, fixed order
-INK, MUTED, GRID = "#2b2b29", "#6b6a64", "#e4e3de"
+# Colours, sizes and panels: see SETTINGS, part B3, at the top of the file.
 
 
 def _style(ax):
@@ -1410,9 +1440,8 @@ def plot_timeseries(res, path, title):
     bm = res["bin_metrics"]
     top = (bm[bm["group"] != ALL].groupby("group")["n_records"].sum().sort_values(ascending=False).index[:PLOT_TOP_GROUPS].tolist())
     shown = top + [ALL] if ALL not in top else top
-    metrics = [("n_records", "Species-level records"), ("n_species", "Observed species"),
-               ("richness_rarefied", "Rarefied richness"), ("shannon", "Shannon H'")]
-    fig, axes = plt.subplots(2, 2, figsize=(11, 7.5), constrained_layout=True)
+    metrics = TIMESERIES_PANELS
+    fig, axes = plt.subplots(2, 2, figsize=TIMESERIES_FIGSIZE, constrained_layout=True)
     for ax, (m, lab) in zip(axes.flat, metrics):
         _style(ax)
         for i, g in enumerate(shown):
@@ -1440,7 +1469,7 @@ def plot_species(res, path, title, n=PLOT_TOP_SPECIES):
     st = res["species_trends"]
     st = st[(st["group"] == ALL) & st["status"].isin(["winner", "loser"])].copy()
     n_bars = int(min(len(st), 2 * n)) if len(st) else 1
-    fig, ax = plt.subplots(figsize=(9, 1.6 + 0.32 * n_bars), constrained_layout=True)
+    fig, ax = plt.subplots(figsize=(SPECIES_FIG_WIDTH, SPECIES_FIG_BASE_H + SPECIES_FIG_PER_BAR_H * n_bars), constrained_layout=True)
     _style(ax)
     ax.grid(axis="y", visible=False)
     ax.grid(axis="x", color=GRID, linewidth=0.6)
@@ -1580,13 +1609,13 @@ def run(args) -> dict:
                 r2 = r2[r2["protection"] != ""]
         if args.group_list:
             r2 = r2[r2[args.group_rank].isin(args.group_list)] if args.group_rank != "none" else r2
-        save(r2, "records.csv")
-    save(bm, "bin_metrics.csv")
-    save(trends, "trends.csv")
-    save(st, "species_trends.csv")
-    save(res["species_bins"], "species_by_bin.csv")
-    save(res["turnover"], "turnover.csv")
-    save(res["species_changes"], "species_changes.csv")
+        save(r2, RECORDS_CSV)
+    save(bm, BIN_METRICS_CSV)
+    save(trends, TRENDS_CSV)
+    save(st, SPECIES_TRENDS_CSV)
+    save(res["species_bins"], SPECIES_BY_BIN_CSV)
+    save(res["turnover"], TURNOVER_CSV)
+    save(res["species_changes"], SPECIES_CHANGES_CSV)
 
     # ---- 5. headline results for summary.json (mostly from the ALL group)
     all_bm = bm[bm["group"] == ALL]
@@ -1642,20 +1671,20 @@ def run(args) -> dict:
     if args.png:
         lab = f"{args.taxon or 'all taxa'} | {args.aoi_obj.label} | {args.start_year}-{args.end_year}"
         try:
-            plot_timeseries(res, out_dir / "timeseries.png", f"Diversity per {args.bin_years}-year bin: {lab}")
-            plot_species(res, out_dir / "species_trends.png", f"Winners and losers (all groups): {lab}")
-            files["timeseries_png"] = "timeseries.png"
-            files["species_trends_png"] = "species_trends.png"
+            plot_timeseries(res, out_dir / TIMESERIES_PNG, f"Diversity per {args.bin_years}-year bin: {lab}")
+            plot_species(res, out_dir / SPECIES_TRENDS_PNG, f"Winners and losers (all groups): {lab}")
+            files["timeseries_png"] = TIMESERIES_PNG
+            files["species_trends_png"] = SPECIES_TRENDS_PNG
         except Exception as exc:  # plots must not fail the analysis
             LOG.warning("plotting failed: %s", exc)
-    files["summary_json"] = "summary.json"
-    files["summary_csv"] = "summary.csv"
+    files["summary_json"] = SUMMARY_JSON
+    files["summary_csv"] = SUMMARY_CSV
     result["runtime_s"] = round(time.time() - t0, 2)
     result = _clean(result)
-    with open(out_dir / "summary.json", "w", encoding="utf-8") as fh:
+    with open(out_dir / SUMMARY_JSON, "w", encoding="utf-8") as fh:
         json.dump(result, fh, indent=2, default=str)
     flat = flatten({k: v for k, v in result.items() if k not in ("outputs", "sources", "significant_group_trends")})
-    with open(out_dir / "summary.csv", "w", newline="", encoding="utf-8") as fh:
+    with open(out_dir / SUMMARY_CSV, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(flat))
         w.writeheader()
         w.writerow(flat)

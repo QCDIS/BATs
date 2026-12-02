@@ -1,9 +1,9 @@
 import { chromium } from 'playwright';
-// Usage (needs `npm i playwright` and Google Chrome): node marine_natura2000_extents_summary-verify.mjs [outDir]
+// Usage (needs `npm i playwright` and Google Chrome): node DOCS-marine_natura2000_extents_summary-verify.mjs [outDir]
 // Requires internet access (Leaflet CDN, OSM tiles, ArcGIS Natura 2000 service).
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
-const base = new URL('./marine_natura2000_extents_summary.html', import.meta.url).href;
+const base = new URL('./DOCS-marine_natura2000_extents_summary.html', import.meta.url).href;
 const outDir = process.argv[2] || '.';
 mkdirSync(outDir, { recursive: true });
 const shot = name => path.join(outDir, name);

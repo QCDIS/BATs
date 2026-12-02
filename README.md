@@ -46,7 +46,7 @@ BATs/
 │   └── Example-BMD-bat-workflow-manifests-main/  # BMD example: Argo workflow manifests + RO-Crate metadata
 ├── .claude/                                  # Claude Code skills for working on the BATs (README.md lists them; see below)
 ├── graphify-out/                             # graphify knowledge graph of the repository (graph.html, GRAPH_REPORT.md)
-├── docs/                                     # code scan reports, NaaVRE plan, GBIF vs OBIS notes, MPA Europe paper
+├── docs/                                     # policy framework, Natura 2000 map, plans, scan reports, background PDFs
 ├── archive/                                  # zipped upstream repos (not in Git) and two prototype scripts
 ├── AGENTS.md                                 # guidance for coding agents: conventions, validation, shared data
 ├── BMD-Slack.md                              # list of freshwater and marine BATs (WP5 channel, 2026-10-30)
@@ -83,14 +83,22 @@ summary and main communities. Rebuild it with `/graphify` in Claude Code.
 
 ## Docs
 
-- [MPA Europe SDM scan report](./docs/BIO-MPA_mpaeu_scan_report.html): review of the MPA Europe SDM code.
-- [Freshwater SDM scan report](./docs/BMD-freshwater_sdm_IAS_scan_report.html): review of the freshwater SDM example.
+- [MPA Europe SDM scan report](./docs/Project-MPAEU/BIO-MPA_mpaeu_scan_report.html): review of the MPA Europe SDM code.
+- [Freshwater SDM scan report](./docs/Project-BMD/BMD-freshwater_sdm_IAS_scan_report.html): review of the freshwater SDM example.
 - [Marine SDM for NaaVRE plan](./docs/PLAN-Marine%20SDM%20for%20BMD%20in%20the%20NaaVRE-20261125.html): plan for running the marine SDM BAT in the NaaVRE.
-- [Marine study areas and Natura 2000 extents](./docs/marine_natura2000_extents_summary.html): interactive map of the study extents used by the BATs, with Natura 2000 site points and habitat polygons, a loading status for each layer, clustered site points, popups and feature highlighting.
+- [Marine study areas and Natura 2000 extents](./docs/marine_natura2000_extents_summary.html): interactive map of the study extents used by the BATs, with Natura 2000 site points and habitat polygons, a loading status for each layer, clustered site points, popups and feature highlighting. [marine_natura2000_extents_summary-verify.mjs](./docs/marine_natura2000_extents_summary-verify.mjs) is a Playwright script that checks the map against the live services (zoom transitions, layer loading).
 - [BAT outputs for policy makers](./src/BAT-Policy/PLAN-BATs_for_policy.md): plan for turning BAT outputs into indicators, maps and reporting templates for marine policy (MSFD, Habitats/Birds Directives, MPAs, MSP); implemented in [src/BAT-Policy](./src/BAT-Policy/README.md).
 - [EU marine policy framework for the BATs](./docs/POLICY.md) ([single-page HTML](./docs/POLICY.html)): sourced overview (status Dec 2026) of the EU laws, strategies, reporting obligations and regional sea conventions the BAT outputs can support, with a findings table, gaps and unverified items.
 - [GBIF vs. OBIS](./docs/GBIF-OBIS_WoRMS.md): how the two handle taxonomic names and identifiers (WoRMS).
-- The MPA Europe data paper (PDF) the SDM BAT is based on.
+
+Background documents (PDFs), grouped by source:
+
+- [Project-BMD/](./docs/Project-BMD/): BMD co-design activity report (Spain 2026) and the freshwater SDM scan report.
+- [Project-MPAEU/](./docs/Project-MPAEU/): the MPA Europe data paper the SDM BAT is based on, and the MPA Europe SDM scan report.
+- [Project-MarcoBolo/](./docs/Project-MarcoBolo/): MARCO-BOLO deliverable D5.1.
+- [Project-eDNAqua/](./docs/Project-eDNAqua/): eDNAqua-Plan deliverables on European aquatic eDNA monitoring workflows.
+- [Organization-LWE_VLIZ/](./docs/Organization-LWE_VLIZ/) and [Organization-Naturalis/](./docs/Organization-Naturalis/): SDM papers from LWE/VLIZ and Naturalis.
+- [References/](./docs/References/): SDM method papers (Maxent, open marine SDM frameworks, Natura 2000 habitat modelling).
 
 ## Validation results and test data
 

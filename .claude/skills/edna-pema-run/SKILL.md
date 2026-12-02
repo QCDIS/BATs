@@ -44,7 +44,7 @@ docker run --rm --name bmd-bat-edna-pema -v ${PWD}:/data -v ${HOME}/pema_dbs:/db
 The same image provides this second tool; select it with `--entrypoint edna_biodiversity.py`. It needs no network.
 
 ```powershell
-docker run --rm --name bmd-bat-edna-pema -v ${PWD}:/data -v C:\DockerShare\BATs\src\BAT-eu_protected_marine_lists:/lists:ro -v C:\DockerShare\BATs\src\BAT-SDM_MPAEU\data:/sdm:ro --entrypoint edna_biodiversity.py bmd-bat-edna-pema:1.0.0 --input results --outdir results/biodiversity --metadata samples.csv --protected-list /lists/eu_protected_marine_species.csv --species-list /sdm/species-details.csv --rarefy min
+docker run --rm --name bmd-bat-edna-pema -v ${PWD}:/data -v C:\DockerShare\BATs\src\BAT-LIST-Species_Habitats:/lists:ro -v C:\DockerShare\BATs\src\BAT-SDM_MPAEU\data:/sdm:ro --entrypoint edna_biodiversity.py bmd-bat-edna-pema:1.0.0 --input results --outdir results/biodiversity --metadata samples.csv --protected-list /lists/eu_protected_marine_species.csv --species-list /sdm/species-details.csv --rarefy min
 ```
 
 - Parameters: `--config`, `EDNA_BIO_*` env vars, then CLI. `--print-config` shows the resolved values.

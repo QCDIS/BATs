@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 import policy_aggregator as pa  # noqa: E402
 
 # the real protected lists: next to this BAT in the repository, or mounted (POL_TEST_LISTS) in the container
-LISTS = os.environ.get("POL_TEST_LISTS") or os.path.join(os.path.dirname(HERE), "..", "BAT-eu_protected_marine_lists")
+LISTS = os.environ.get("POL_TEST_LISTS") or os.path.join(os.path.dirname(HERE), "..", "BAT-LIST-Species_Habitats")
 
 
 # ------------------------------------------------------------------------------------------------- pure functions

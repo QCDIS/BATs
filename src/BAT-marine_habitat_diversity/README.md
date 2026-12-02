@@ -37,7 +37,7 @@ For one AOI (bbox or GeoJSON polygon), the tool:
 | `combined` | `biozone \| substrate \| landform` (falls back to `depth_zone \| landform` without EUSeaMap) | Cross-product of the above; only combinations present in the AOI get a code |
 | `kmeans` | `K1` … `Kk`, ordered by mean depth | k-means++ / Lloyd (numpy, seeded) on standardised `--kmeans-features` (default depth, slope, VRM, broad BPI and all environmental layers) |
 
-The EUNIS habitat codes match those in [BAT-eu_protected_marine_lists](../BAT-eu_protected_marine_lists/README.md)
+The EUNIS habitat codes match those in [BAT-LIST-Species_Habitats](../BAT-LIST-Species_Habitats/README.md)
 (`eu_protected_marine_habitats.csv`, EUNIS 2022 column), so a habitat class map can be cross-checked against the
 protected habitat list.
 

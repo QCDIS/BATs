@@ -9,7 +9,7 @@
 #   --pema-runs DIR  outputs of ./run_validation.sh to analyse (default validation_runs; needs 16S_swarm_rdp,
 #                    16S_vsearch_crest, markers_12S_swarm_crest, markers_12S_swarm_rdp, COI_mock_swarm_crest)
 #   --pema-data DIR  the test datasets of run_validation.sh, for the mocks' truth.tsv (default data)
-# No network needed: the reference lists are read from ../BAT-eu_protected_marine_lists and ../BAT-SDM_MPAEU.
+# No network needed: the reference lists are read from ../BAT-LIST-Species_Habitats and ../BAT-SDM_MPAEU.
 set -u
 cd "$(dirname "$0")"
 IMG=bmd-bat-edna-pema:1.0.0
@@ -31,7 +31,7 @@ rm -rf "$OUT" && mkdir -p "$OUT" data
 [[ -d "$PEMA_RUNS" ]] || { echo "--pema-runs: '$PEMA_RUNS' not found (run ./run_validation.sh first)"; exit 1; }
 MOUNTS=(-v "$HERE/tests:/tests:ro" -v "$HERE/data:/data" -v "$HERE/$OUT:/runs"
         -v "$(winpath "$PEMA_RUNS"):/pema_runs:ro" -v "$(winpath "$PEMA_DATA"):/pema_data:ro"
-        -v "$(winpath ../BAT-eu_protected_marine_lists):/lists:ro" -v "$(winpath ../BAT-SDM_MPAEU/data):/sdm:ro")
+        -v "$(winpath ../BAT-LIST-Species_Habitats):/lists:ro" -v "$(winpath ../BAT-SDM_MPAEU/data):/sdm:ro")
 DOCKER=(docker run --rm --name $NAME "${USER_OPT[@]}" "${MOUNTS[@]}")
 PY=("${DOCKER[@]}" --entrypoint /usr/local/bin/_entrypoint.sh $IMG python)
 PROT=/lists/eu_protected_marine_species.csv
@@ -50,7 +50,7 @@ docker image ls bmd-bat-edna-pema:1.0.0 --format '{{.Repository}}:{{.Tag}} {{.Si
 
 echo "### unit tests (offline: --network none)"
 docker run --rm --name $NAME --network none "${USER_OPT[@]}" -v "$HERE:/app:ro" -v "$(winpath ..):/src:ro" \
-  -e EDNA_BIO_TEST_PROTECTED_LIST=/src/BAT-eu_protected_marine_lists/eu_protected_marine_species.csv \
+  -e EDNA_BIO_TEST_PROTECTED_LIST=/src/BAT-LIST-Species_Habitats/eu_protected_marine_species.csv \
   -e EDNA_BIO_TEST_SPECIES_LIST=/src/BAT-SDM_MPAEU/data/species-details.csv -e PYTHONDONTWRITEBYTECODE=1 \
   -w /app --entrypoint /usr/local/bin/_entrypoint.sh $IMG python -m pytest -q -p no:cacheprovider \
   tests/test_edna_biodiversity.py > $OUT/pytest.log 2>&1

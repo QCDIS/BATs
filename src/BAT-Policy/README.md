@@ -45,7 +45,7 @@ docker run --rm --name bmd-bat-policy -v "${PWD}/src:/src:ro" -v "${PWD}/src/BAT
 ```
 
 The image bundles copies of the protected lists and the MPA Europe SDM species list in `/app/data` (from
-`BAT-eu_protected_marine_lists` and `BAT-SDM_MPAEU/data`; refresh `data/` when those change). Outside Docker:
+`BAT-LIST-Species_Habitats` and `BAT-SDM_MPAEU/data`; refresh `data/` when those change). Outside Docker:
 `pip install -r requirements.txt`, then `python policy_aggregator.py ...`. Next to the other BAT folders it uses
 their lists directly.
 

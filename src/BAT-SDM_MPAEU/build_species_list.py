@@ -89,7 +89,7 @@ LOG_FORMAT = "%(asctime)s %(levelname)s %(message)s"
 # --------------------------------------------------------------------------
 DEFAULT_OUTPUT = DATA_DIR / "mpaeu_sdm_species.csv"
 DEFAULT_BAT_SPECIES_CSV = DATA_DIR / "species-details.csv"
-DEFAULT_PROTECTED_CSV = HERE.parent / "BAT-eu_protected_marine_lists" / "eu_protected_marine_species.csv"
+DEFAULT_PROTECTED_CSV = HERE.parent / "BAT-LIST-Species_Habitats" / "eu_protected_marine_species.csv"
 DEFAULT_CACHE_DIR = os.path.join(tempfile.gettempdir(), "mpaeu_sdm_species_cache")
 STAC_CACHE_FILE = "stac_items.jsonl"   # inside --cache-dir
 WORMS_CACHE_FILE = "worms.json"        # inside --cache-dir

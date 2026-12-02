@@ -12,7 +12,7 @@ The existing BATs are the templates. Read the closest one before writing anythin
 - `src/BAT-SDM_MPAEU/` — a BAT that reads a single cloud dataset (S3 COGs, anonymous HTTPS), using a slim Python image. It also shows a **companion runner** (`mpa_sdm_ssp_analysis.py` calls `run()` of the main tool) and a **catalogue builder** (`build_species_list.py`).
 - `src/BAT-Policy/` — an **integration layer**: it reads the other BATs' outputs, joins them on AphiaID/EUNIS, and has a multi-step Argo workflow. Use it as the model when a new BAT should feed the policy briefs.
 - `src/BAT-eDNA_PEMA/` — bioinformatics BAT wrapping CLI tools in a micromamba image, YAML config.
-- `src/BAT-eu_protected_marine_lists/` — data-product BAT (build + validate scripts, cached API responses, CSV outputs, no Docker).
+- `src/BAT-LIST-Species_Habitats/` — data-product BAT (build + validate scripts, cached API responses, CSV outputs, no Docker).
 
 Status (see root `README.md` and `BMD-Slack.md`): all four planned marine BATs are built (SDM, temporal trends, habitat diversity, eDNA), plus BAT-Policy. Only the **5th marine BAT is still open**. The 2026-12-01 WP5 note asks for outputs aimed at policy makers. Ask the user what the new BAT is before scaffolding.
 
@@ -35,7 +35,7 @@ Integration rules for a new BAT:
 8. **`run_validation.sh`** (Git Bash): `set -u`, `cd "$(dirname "$0")"`, `HERE="$(pwd -W 2>/dev/null || pwd)"`, `export MSYS_NO_PATHCONV=1`, output folder argument (default `validation_runs`, wiped first), build → pytest online/offline → real runs → error cases → `validate_outputs.py`, all `tee`d into `$OUT/commands_and_results.txt`.
 9. **`VALIDATION.md`**: date, host, image + size, test inputs, result line, then actual numbers. Only record results that were really run.
 10. **README.md** sections: what it does, data sources (endpoints, with the date they were verified, plus licence), parameter table (Name | CLI flag | Env var | Type | Default | Allowed | Description), exit codes, outputs table, build and run (PowerShell blocks: online, offline, env-only), tests, files, caveats, data licences and citation, references (full citations with DOIs for the methods and the data).
-11. **REPORT.md**: the task, plan, design decisions and the implementation steps actually carried out, as in `BAT-marine_habitat_diversity/REPORT.md` and `BAT-eu_protected_marine_lists/REPORT.md`.
+11. **REPORT.md**: the task, plan, design decisions and the implementation steps actually carried out, as in `BAT-marine_habitat_diversity/REPORT.md` and `BAT-LIST-Species_Habitats/REPORT.md`.
 12. **Online data**: per-request timeout and retries, `--timeout` parameter, and endpoint/layer URLs as parameters. A missing optional source gives a `warnings` entry, not a crash. Offer a local-file alternative for every remote input. Record the source URLs and licences in `summary.json`.
 13. Add `.dockerignore` (exclude `validation_runs*/`, `scenario_runs*/`, `data/dbs/`, caches).
     - **Validation outputs, test data and API caches are committed to Git** (root README, "Validation results and test data"), so reviewers can check `VALIDATION.md` against the files.

@@ -273,7 +273,7 @@ Request: list every species in the EU Habitats Directive, the EU Birds Directive
 ## 5. Reproduce
 
 ```powershell
-cd C:\DockerShare\BATs\src\BAT-eu_protected_marine_lists
+cd C:\DockerShare\BATs\src\BAT-LIST-Species_Habitats
 ```
 ```powershell
 python build_lists.py

@@ -27,7 +27,7 @@ For an area, a period and optionally a set of taxa, the tool:
    **winner / loser / stable** from Mann-Kendall + Sen's slope on its **reporting rate** (records of the
    species ÷ all records of its group in that bin, an effort-standardised occurrence frequency).
 7. Optionally **flags or keeps only EU-protected species** using the list from
-   [BAT-eu_protected_marine_lists](../BAT-eu_protected_marine_lists/README.md) (Habitats and Birds Directives,
+   [BAT-LIST-Species_Habitats](../BAT-LIST-Species_Habitats/README.md) (Habitats and Birds Directives,
    OSPAR, Barcelona Convention, HELCOM Red List), bundled in `data/`.
 8. Writes tidy CSVs, `summary.json`, `summary.csv` and two quick-look PNGs.
 
@@ -170,7 +170,7 @@ and Jaccard / Bray-Curtis with `scipy.spatial.distance`. Results are in [VALIDAT
 | File | Purpose |
 |---|---|
 | `temporal_trends_analysis.py` | The tool |
-| `data/eu_protected_marine_species.csv` | Copy of `src/BAT-eu_protected_marine_lists/eu_protected_marine_species.csv` (406 species, with WoRMS, GBIF, OBIS and Catalogue of Life ids; copied 2026-12-01); copy it again after rebuilding that list |
+| `data/eu_protected_marine_species.csv` | Copy of `src/BAT-LIST-Species_Habitats/eu_protected_marine_species.csv` (406 species, with WoRMS, GBIF, OBIS and Catalogue of Life ids; copied 2026-12-01); copy it again after rebuilding that list |
 | `Dockerfile`, `requirements.txt`, `.dockerignore` | Image `bmd-bat-temporal-trends:1.0.0` (python:3.12-slim-bookworm, pinned packages) |
 | `tests/test_unit.py`, `tests/conftest.py` | Offline unit tests and the synthetic community |
 | `tests/make_test_data.py` | Writes the synthetic Darwin Core CSV and event-core DwC-A used by `run_validation.sh` |
@@ -204,7 +204,7 @@ and Jaccard / Bray-Curtis with `scipy.spatial.distance`. Results are in [VALIDAT
 - GBIF (Global Biodiversity Information Facility), https://www.gbif.org — CC0, CC-BY or CC-BY-NC per dataset.
 - The `dataset` column in `records.csv` holds the OBIS dataset id / GBIF dataset key: cite the datasets you use
   (for GBIF, create a derived dataset with a DOI from the dataset keys).
-- EU protected species list: see [BAT-eu_protected_marine_lists](../BAT-eu_protected_marine_lists/README.md).
+- EU protected species list: see [BAT-LIST-Species_Habitats](../BAT-LIST-Species_Habitats/README.md).
 - The tool itself is under the repository's Apache 2.0 licence.
 
 ## Citation
@@ -279,7 +279,7 @@ below, and this repository.
 - WoRMS Editorial Board. World Register of Marine Species. https://www.marinespecies.org
 - EU protected species: Council Directive 92/43/EEC (Habitats Directive); Directive 2009/147/EC (Birds Directive);
   OSPAR Agreement 2008-06; Barcelona Convention SPA/BD Protocol Annex II; HELCOM Red List (2024) — see
-  [BAT-eu_protected_marine_lists](../BAT-eu_protected_marine_lists/README.md).
+  [BAT-LIST-Species_Habitats](../BAT-LIST-Species_Habitats/README.md).
 
 **Software**
 

@@ -44,7 +44,7 @@ The plan has three parts:
 
 Appendix A lists **every output file** of every BAT with its exact content. This section groups them by policy use.
 
-### 3.1 BAT-eu_protected_marine_lists (which features matter)
+### 3.1 BAT-LIST-Species_Habitats (which features matter)
 
 | Output | Scale / content | Policy use | Confidence and limits |
 |---|---|---|---|
@@ -93,7 +93,7 @@ Appendix A lists **every output file** of every BAT with its exact content. This
 
 ```
                  ┌───────────────────────────────┐
- AOI (MPA,       │ 1. eu_protected_marine_lists:  │  species & habitat
+ AOI (MPA,       │ 1. LIST-Species_Habitats:     │  species & habitat
  EEZ, MSFD  ───► │    filter by instrument        │──► checklist (AphiaIDs, EUNIS codes)
  sub-region)     └───────────────────────────────┘
         │        ┌───────────────────────────────┐

@@ -1,6 +1,6 @@
 ---
 name: bat-validate
-description: Build and validate a BAT in Docker and update its VALIDATION.md from the real results. Use when the user asks to validate, re-run validation, test, or check a BAT (BAT-SDM_MPAEU, BAT-eDNA_PEMA incl. edna_biodiversity.py, BAT-marine_habitat_diversity, BAT-temporal_trends, BAT-Policy, BAT-eu_protected_marine_lists) after a change.
+description: Build and validate a BAT in Docker and update its VALIDATION.md from the real results. Use when the user asks to validate, re-run validation, test, or check a BAT (BAT-SDM_MPAEU, BAT-eDNA_PEMA incl. edna_biodiversity.py, BAT-marine_habitat_diversity, BAT-temporal_trends, BAT-Policy, BAT-LIST-Species_Habitats) after a change.
 ---
 
 # Validate a BAT
@@ -18,7 +18,7 @@ Each BAT has a `VALIDATION.md` that records what was actually run. Never edit nu
 | `src/BAT-eDNA_PEMA` (`edna_biodiversity.py`) | `bash run_biodiversity_validation.sh [--build] [OUT_DIR]` | the image; `validation_runs/` of `run_validation.sh` (PEMA results to analyse) | minutes |
 | `src/BAT-temporal_trends` | `bash run_validation.sh [OUT_DIR]` | Docker, internet (OBIS, GBIF APIs; GBIF paging is slow) | tens of minutes |
 | `src/BAT-Policy` | `bash run_pilot.sh [OUT_DIR]` (pilot of 4 Natura 2000 sites; reuses `pilot_runs/`), then `tests/validate_outputs.py` | the SDM, habitat, trends and eDNA images built; internet | ~1 h first time (9,660 SDM runs), minutes on reruns |
-| `src/BAT-eu_protected_marine_lists` | `python -m pytest -q tests` then `python validate_lists.py` (rewrites `VALIDATION.md`; `--no-s3` skips the S3 spot check) | pandas, pytest; AWS CLI for the S3 spot check | short |
+| `src/BAT-LIST-Species_Habitats` | `python -m pytest -q tests` then `python validate_lists.py` (rewrites `VALIDATION.md`; `--no-s3` skips the S3 spot check) | pandas, pytest; AWS CLI for the S3 spot check | short |
 
 Use a new timestamped folder (`validation_runs_$(date -u +%Y%m%dT%H%M%SZ)`) unless the user wants `validation_runs/` replaced, because the scripts **wipe** the target folder first.
 

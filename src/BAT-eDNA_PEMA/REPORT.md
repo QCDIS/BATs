@@ -22,7 +22,7 @@ script in this BAT folder** (not inside `pema_edna.py`):
 4. **Species-distribution support**: optional sample metadata (ID, latitude, longitude, date, depth, site/ecosystem);
    Darwin Core–style occurrence records (scientificName, decimalLatitude/Longitude, eventDate, sample ID,
    organismQuantity, taxon IDs) usable by `../BAT-SDM_MPAEU` or for GBIF/OBIS publishing; optional flags for species on
-   the EU protected marine lists (`../BAT-eu_protected_marine_lists`), offline.
+   the EU protected marine lists (`../BAT-LIST-Species_Habitats`), offline.
 5. **Outputs**: TSV/CSV tables, `summary.json`, plots (composition bar chart, alpha diversity, PCoA).
 
 Constraints:
@@ -82,7 +82,7 @@ Lineage styles met: RDP (`Bacteria; Cyanobacteria/Chloroplast; Chloroplast; ...`
 (`root; Eukaryota; Annelida; Polychaeta; Orbiniidae; Orbiniidae; Naineris; Naineris_laevigata`).
 
 Sibling data, both read offline:
-- `../BAT-eu_protected_marine_lists/eu_protected_marine_species.csv` (406 species): `aphiaid`, `scientific_name`,
+- `../BAT-LIST-Species_Habitats/eu_protected_marine_species.csv` (406 species): `aphiaid`, `scientific_name`,
   `name_as_listed`, `hd_annex`, `bd_annex_i`, `ospar`, `barcelona_annex`, `helcom_category`, `other_lists`,
   `has_mpaeu_sdm`, `mpaeu_taxonid`, `gbif_scientific_name`.
 - `../BAT-SDM_MPAEU/data/species-details.csv` (12,039 rows): `AphiaID`, `species`, ... = the species that have an

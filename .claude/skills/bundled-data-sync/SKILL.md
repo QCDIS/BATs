@@ -9,9 +9,9 @@ The BATs share lists by **copying** them into each folder, so Docker images stay
 
 | Source (edit/rebuild here) | Built by | Copies |
 |---|---|---|
-| `src/BAT-eu_protected_marine_lists/eu_protected_marine_species.csv` | `build_lists.py` | `src/BAT-temporal_trends/data/`, `src/BAT-Policy/data/` |
-| `src/BAT-eu_protected_marine_lists/eu_protected_marine_habitats.csv` | `build_lists.py` | `src/BAT-Policy/data/` |
-| `src/BAT-SDM_MPAEU/data/mpaeu_sdm_species.csv` | `build_species_list.py` (≈7 min, STAC cache) | `src/BAT-Policy/data/`, `src/BAT-eu_protected_marine_lists/mpaeu_s3_sdm_species.csv` |
+| `src/BAT-LIST-Species_Habitats/eu_protected_marine_species.csv` | `build_lists.py` | `src/BAT-temporal_trends/data/`, `src/BAT-Policy/data/` |
+| `src/BAT-LIST-Species_Habitats/eu_protected_marine_habitats.csv` | `build_lists.py` | `src/BAT-Policy/data/` |
+| `src/BAT-SDM_MPAEU/data/mpaeu_sdm_species.csv` | `build_species_list.py` (≈7 min, STAC cache) | `src/BAT-Policy/data/`, `src/BAT-LIST-Species_Habitats/mpaeu_s3_sdm_species.csv` |
 | `src/BAT-SDM_MPAEU/data/species-details.csv` | copied from `src/BIO-MPA-mpaeu_maps-main/` | used by `build_lists.py` via `--mpaeu-csv` |
 
 The `eu_protected` column of `mpaeu_sdm_species.csv` is derived from the protected species list. After a protected-list rebuild, re-run `build_species_list.py` before copying.
@@ -20,7 +20,7 @@ The `eu_protected` column of `mpaeu_sdm_species.csv` is derived from the protect
 
 ```bash
 cd /c/DockerShare/BATs/src
-L=BAT-eu_protected_marine_lists; S=BAT-SDM_MPAEU/data
+L=BAT-LIST-Species_Habitats; S=BAT-SDM_MPAEU/data
 for p in "$L/eu_protected_marine_species.csv BAT-temporal_trends/data/eu_protected_marine_species.csv" \
          "$L/eu_protected_marine_species.csv BAT-Policy/data/eu_protected_marine_species.csv" \
          "$L/eu_protected_marine_habitats.csv BAT-Policy/data/eu_protected_marine_habitats.csv" \

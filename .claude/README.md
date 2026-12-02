@@ -19,7 +19,7 @@ The skills point to each BAT's `README.md`, `REPORT.md` and `VALIDATION.md` rath
 | [edna-pema-run](skills/edna-pema-run/SKILL.md) | `src/BAT-eDNA_PEMA` | Turn amplicon reads (16S/18S, COI, ITS, 12S) into an ASV/OTU table with `pema_edna.py`. Then get composition, diversity, protected-species detections and Darwin Core occurrences with `edna_biodiversity.py`. |
 | [habitat-diversity-run](skills/habitat-diversity-run/SKILL.md) | `src/BAT-marine_habitat_diversity` | Map seabed morphology, EUSeaMap habitats and seafloor conditions for an area. Compute habitat richness, Shannon and Simpson diversity. Compare areas. |
 | [temporal-trends-run](skills/temporal-trends-run/SKILL.md) | `src/BAT-temporal_trends` | Analyse change over time from OBIS, GBIF or Darwin Core data: richness corrected for sampling effort, trend tests, turnover, and species winners and losers. |
-| [protected-lists](skills/protected-lists/SKILL.md) | `src/BAT-eu_protected_marine_lists` | Query the EU protected marine species and habitat lists, with WoRMS, GBIF, OBIS and Catalogue of Life ids. Rebuild or extend them. |
+| [protected-lists](skills/protected-lists/SKILL.md) | `src/BAT-LIST-Species_Habitats` | Query the EU protected marine species and habitat lists, with WoRMS, GBIF, OBIS and Catalogue of Life ids. Rebuild or extend them. |
 | [policy-brief](skills/policy-brief/SKILL.md) | `src/BAT-Policy` | Combine the BAT outputs for Natura 2000 sites into area briefs, indicators, Art. 17 and MSFD support tables and GIS layers. Add a site to the pilot. |
 
 ### Maintaining the BATs

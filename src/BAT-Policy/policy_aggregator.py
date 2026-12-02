@@ -7,7 +7,7 @@ it reads what the BATs already wrote and joins it on WoRMS AphiaID (species) and
 Inputs (all optional except the AOI library and the protected lists):
 
 * ``aoi/aois.csv`` + GeoJSON files (from ``fetch_aois.py``): the areas to report on, each with a reference region.
-* BAT-eu_protected_marine_lists: ``eu_protected_marine_species.csv``, ``eu_protected_marine_habitats.csv``.
+* BAT-LIST-Species_Habitats: ``eu_protected_marine_species.csv``, ``eu_protected_marine_habitats.csv``.
 * BAT-SDM_MPAEU: ``mpaeu_sdm_species.csv`` (fit points, models) and batch runs laid out as
   ``<sdm_runs>/<aoi_id>/<taxonid>/<scenario>[_<decade>]/summary.json`` (+ ``binary_cog.tif``, ``change_cog.tif``),
   as written by ``run_sdm_batch.py``.
@@ -101,7 +101,7 @@ CAVEATS = {
             "taxon does not prove it is absent.",
     "trends": "Trends come from opportunistic occurrence records (OBIS/GBIF). Changes in sampling effort can look "
               "like changes in biodiversity.",
-    "legal": "Protected status is taken from the official lists as transcribed in BAT-eu_protected_marine_lists. "
+    "legal": "Protected status is taken from the official lists as transcribed in BAT-LIST-Species_Habitats. "
              "Populations and subspecies are credited to the species: read the list notes before any legal use.",
     "role": "All numbers are supporting information for assessments and plans. They are not an official assessment.",
 }
@@ -165,7 +165,7 @@ TRENDS_CSV = "trends.csv"
 HABITAT_DIVERSITY_MAP = "diversity_{scheme}_cog.tif"   # BAT-marine_habitat_diversity, per class scheme
 DEFAULT_PRIMARY_SCHEME = "combined"           # used when the habitat summary does not name its primary scheme
 # Default input locations, relative to this script: the sibling BATs in the repository, else the copies in data/
-LISTS_BAT_DIR = os.path.join("..", "BAT-eu_protected_marine_lists")
+LISTS_BAT_DIR = os.path.join("..", "BAT-LIST-Species_Habitats")
 SDM_BAT_DATA_DIR = os.path.join("..", "BAT-SDM_MPAEU", "data")
 BUNDLED_DATA_DIR = "data"
 PROTECTED_SPECIES_CSV = "eu_protected_marine_species.csv"

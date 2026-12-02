@@ -168,7 +168,7 @@ OPTIONS = [
                                   "auto | rdp | crest | generic"),
     ("metadata", "path", None, "sample metadata CSV/TSV: sample ID, latitude, longitude, date, depth, site, "
                                "ecosystem (+ any other columns)"),
-    ("protected_list", "path", None, "EU protected marine species list (BAT-eu_protected_marine_lists/"
+    ("protected_list", "path", None, "EU protected marine species list (BAT-LIST-Species_Habitats/"
                                      "eu_protected_marine_species.csv) to flag protected species"),
     ("species_list", "path", None, "species list with AphiaIDs, e.g. BAT-SDM_MPAEU/data/species-details.csv "
                                    "(AphiaID, species): WoRMS IDs and MPA Europe SDM availability"),
@@ -1159,7 +1159,7 @@ def load_protected_list(path):
     hl = {h.lower(): h for h in header}
     if "aphiaid" not in hl or "scientific_name" not in hl:
         raise BioError(f"protected_list '{path}': needs aphiaid and scientific_name columns "
-                       "(eu_protected_marine_species.csv of BAT-eu_protected_marine_lists).")
+                       "(eu_protected_marine_species.csv of BAT-LIST-Species_Habitats).")
     out = {}
 
     def g(r, col):

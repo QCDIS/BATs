@@ -63,7 +63,7 @@ Later additions from the user during the work:
   `rasterio.shutil.copy(driver="COG")`, `summary.json` / `summary.csv` and the `run_validation.sh` layout.
 - No upstream code under `src/BIO-*` / `src/Example-*` covers habitat diversity, so the methods come from the
   literature (README "References").
-- `BAT-eu_protected_marine_lists` maps protected habitats to EUNIS 2022; the `eunis` scheme here outputs the same
+- `BAT-LIST-Species_Habitats` maps protected habitats to EUNIS 2022; the `eunis` scheme here outputs the same
   EUNIS 2019/2022 marine codes (e.g. `MC12`), so both can be joined. No code was shared (that BAT is a CSV product).
 - The shared notes folder for the session group was empty.
 

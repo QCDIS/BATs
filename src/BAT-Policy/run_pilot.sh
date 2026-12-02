@@ -39,7 +39,7 @@ if $REFRESH || [[ ! -f aoi/aois.csv ]]; then python fetch_aois.py --out aoi; ech
 echo "### 3. SDM batch (resumable)"
 s=$(date +%s)
 docker run --rm --name bmd-bat-policy-sdm-batch "${USER_OPT[@]}" --entrypoint python \
-  -v "$HERE:/policy" -v "$SRC/BAT-eu_protected_marine_lists:/lists:ro" -v "$SRC/BAT-SDM_MPAEU/data:/sdmdata:ro" \
+  -v "$HERE:/policy" -v "$SRC/BAT-LIST-Species_Habitats:/lists:ro" -v "$SRC/BAT-SDM_MPAEU/data:/sdmdata:ro" \
   -v "$HERE/pilot_runs/sdm:/output" bmd-bat-sdm-mpaeu:1.0.0 /policy/run_sdm_batch.py \
   --plan NL2008001:full,ESZZ16001:full,DE1003301:compare,NL2008002:compare,REF_NORTHSEA:current,REF_GULFOFLION:current \
   --workers 20 > pilot_runs/sdm_batch_rerun.log 2>&1
@@ -68,7 +68,7 @@ done
 echo "### 6. eDNA (synthetic 12S North Sea survey of the eDNA BAT; coordinates assumed)"
 if [[ -f pilot_runs/edna/north_sea_synthetic/summary.json ]]; then echo "north_sea_synthetic exists"; else
   M=(-v "$SRC/BAT-eDNA_PEMA/tests:/tests:ro" -v "$HERE/pilot_runs/edna:/runs" \
-     -v "$SRC/BAT-eu_protected_marine_lists:/lists:ro" -v "$SRC/BAT-SDM_MPAEU/data:/sdm:ro")
+     -v "$SRC/BAT-LIST-Species_Habitats:/lists:ro" -v "$SRC/BAT-SDM_MPAEU/data:/sdm:ro")
   docker run --rm --name bmd-bat-edna-pema "${USER_OPT[@]}" "${M[@]}" --entrypoint /usr/local/bin/_entrypoint.sh \
     bmd-bat-edna-pema:1.0.0 python /tests/make_biodiversity_data.py --out /runs/synthetic_input > pilot_runs/edna/make_data.log 2>&1
   echo "synthetic data exit=$?"
@@ -81,14 +81,14 @@ fi
 
 echo "### 7. unit tests (offline)"
 docker run --rm --name bmd-bat-policy --network none "${USER_OPT[@]}" -v "$HERE:/app:ro" \
-  -v "$SRC/BAT-eu_protected_marine_lists:/lists:ro" -e POL_TEST_LISTS=/lists -e PYTHONDONTWRITEBYTECODE=1 -w /app \
+  -v "$SRC/BAT-LIST-Species_Habitats:/lists:ro" -e POL_TEST_LISTS=/lists -e PYTHONDONTWRITEBYTECODE=1 -w /app \
   --entrypoint python bmd-bat-policy:1.0.0 -m pytest -q -W ignore::DeprecationWarning > "$OUT/pytest.log" 2>&1
 echo "pytest exit=$?  $(tail -1 "$OUT/pytest.log")"
 
 AGG=(docker run --rm --name bmd-bat-policy "${USER_OPT[@]}" -v "$SRC:/src:ro" -v "$HERE:/policy:ro"
      -v "$HERE/$OUT:/output" bmd-bat-policy:1.0.0 --aoi-dir /policy/aoi
-     --species-csv /src/BAT-eu_protected_marine_lists/eu_protected_marine_species.csv
-     --habitats-csv /src/BAT-eu_protected_marine_lists/eu_protected_marine_habitats.csv
+     --species-csv /src/BAT-LIST-Species_Habitats/eu_protected_marine_species.csv
+     --habitats-csv /src/BAT-LIST-Species_Habitats/eu_protected_marine_habitats.csv
      --sdm-species-csv /src/BAT-SDM_MPAEU/data/mpaeu_sdm_species.csv
      --sdm-runs /policy/pilot_runs/sdm --habitat-runs /policy/pilot_runs/habitat)
 EDNA="NL2008001=/policy/pilot_runs/edna/north_sea_synthetic"

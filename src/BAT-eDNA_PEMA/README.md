@@ -285,7 +285,7 @@ With the EU protected species list and the MPA Europe species list of the siblin
 
 ```powershell
 docker run --rm --name bmd-bat-edna-pema -v ${PWD}:/data `
-    -v C:\DockerShare\BATs\src\BAT-eu_protected_marine_lists:/lists:ro -v C:\DockerShare\BATs\src\BAT-SDM_MPAEU\data:/sdm:ro `
+    -v C:\DockerShare\BATs\src\BAT-LIST-Species_Habitats:/lists:ro -v C:\DockerShare\BATs\src\BAT-SDM_MPAEU\data:/sdm:ro `
     --entrypoint edna_biodiversity.py bmd-bat-edna-pema:1.0.0 `
     --input results --outdir results/biodiversity --metadata samples.csv `
     --protected-list /lists/eu_protected_marine_species.csv --species-list /sdm/species-details.csv --rarefy min
@@ -306,7 +306,7 @@ docker run --rm --name bmd-bat-edna-pema -v ${PWD}:/data `
 | outdir | `--outdir` | `EDNA_BIO_OUTDIR` | path | `biodiversity` | Output folder |
 | classifier | `--classifier` | `EDNA_BIO_CLASSIFIER` | `auto`/`rdp`/`crest`/`generic` | `auto` | Which assignment when both exist (auto: the run's `classifier`); `generic` ignores RDP ranks |
 | metadata | `--metadata` | `EDNA_BIO_METADATA` | path | – | Sample metadata CSV/TSV (see below) |
-| protected_list | `--protected-list` | `EDNA_BIO_PROTECTED_LIST` | path | – | `../BAT-eu_protected_marine_lists/eu_protected_marine_species.csv`: flags protected species (HD, BD, OSPAR, Barcelona, HELCOM, ...) |
+| protected_list | `--protected-list` | `EDNA_BIO_PROTECTED_LIST` | path | – | `../BAT-LIST-Species_Habitats/eu_protected_marine_species.csv`: flags protected species (HD, BD, OSPAR, Barcelona, HELCOM, ...) |
 | species_list | `--species-list` | `EDNA_BIO_SPECIES_LIST` | path | – | `../BAT-SDM_MPAEU/data/species-details.csv` (`AphiaID`, `species`): WoRMS AphiaIDs and the `--taxonid` of the MPA Europe SDM |
 | rank_labels | `--rank-labels` | `EDNA_BIO_RANK_LABELS` | comma list | – | Rank of each lineage level for fixed-rank databases, `-` to skip, e.g. `-,domain,phylum,class,order,family,genus,species`; overrides the inference |
 | diversity_level | `--diversity-level` | `EDNA_BIO_DIVERSITY_LEVEL` | `asv` or a rank | `asv` | Unit of alpha/beta diversity; for a rank, reads not assigned at it are left out |
@@ -419,7 +419,7 @@ Inputs, standards and data used:
 | DNA-derived data extension, `organismQuantity` as reads | Andersson, A.F. et al. (2020). *Publishing DNA-derived data through biodiversity data platforms*. GBIF Secretariat, Copenhagen. <https://doi.org/10.35035/doc-vf1a-nr22> |
 | eDNA records in OBIS | OBIS manual, "DNA derived data": <https://manual.obis.org/dna_data.html> |
 | `scientificNameID` (WoRMS LSIDs) | WoRMS Editorial Board. *World Register of Marine Species*. <https://www.marinespecies.org>, doi:10.14284/170 (AphiaIDs taken offline from the two lists below). |
-| Protection status | `../BAT-eu_protected_marine_lists` (`eu_protected_marine_species.csv`; sources listed in its `README.md`). |
+| Protection status | `../BAT-LIST-Species_Habitats` (`eu_protected_marine_species.csv`; sources listed in its `README.md`). |
 | MPA Europe SDM availability (`mpaeu_taxonid`) | `../BAT-SDM_MPAEU` (`data/species-details.csv`; data source and licence in its `README.md`). |
 | Numerical and plotting libraries | Harris, C.R. et al. (2020). Array programming with NumPy. *Nature* 585: 357–362. Hunter, J.D. (2007). Matplotlib: a 2D graphics environment. *Computing in Science & Engineering* 9: 90–95. |
 

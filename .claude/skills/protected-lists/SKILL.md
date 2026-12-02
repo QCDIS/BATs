@@ -1,11 +1,11 @@
 ---
 name: protected-lists
-description: Query, rebuild or extend the EU protected marine species and habitat lists in src/BAT-eu_protected_marine_lists (Habitats/Birds Directives, OSPAR, Barcelona, HELCOM; WoRMS AphiaIDs, GBIF keys, OBIS taxon ids, Catalogue of Life ids, EUNIS 2022). Use when the user asks which species/habitats are protected, wants a subset for SDM runs, needs taxon ids for another system (GBIF, OBIS, COL), adds a new source list, or needs to rebuild after a WoRMS/GBIF/OBIS/COL update.
+description: Query, rebuild or extend the EU protected marine species and habitat lists in src/BAT-LIST-Species_Habitats (Habitats/Birds Directives, OSPAR, Barcelona, HELCOM; WoRMS AphiaIDs, GBIF keys, OBIS taxon ids, Catalogue of Life ids, EUNIS 2022). Use when the user asks which species/habitats are protected, wants a subset for SDM runs, needs taxon ids for another system (GBIF, OBIS, COL), adds a new source list, or needs to rebuild after a WoRMS/GBIF/OBIS/COL update.
 ---
 
 # EU protected marine lists
 
-Reference: `src/BAT-eu_protected_marine_lists/README.md` (column definitions, sources, method, coverage), `REPORT.md` (task, design decisions, build steps), `VALIDATION.md` (unresolved names, fuzzy matches, exclusions, OBIS/COL cross-checks). Background on name handling: `docs/GBIF-OBIS_WoRMS.md`.
+Reference: `src/BAT-LIST-Species_Habitats/README.md` (column definitions, sources, method, coverage), `REPORT.md` (task, design decisions, build steps), `VALIDATION.md` (unresolved names, fuzzy matches, exclusions, OBIS/COL cross-checks). Background on name handling: `docs/GBIF-OBIS_WoRMS.md`.
 
 ## Query
 
@@ -32,7 +32,7 @@ Habitats have no OBIS/COL ids of their own; only their key species do.
 ## Rebuild / validate
 
 ```powershell
-cd C:\DockerShare\BATs\src\BAT-eu_protected_marine_lists
+cd C:\DockerShare\BATs\src\BAT-LIST-Species_Habitats
 python -m pytest -q tests        # offline unit tests of the OBIS/COL matching (12 tests, no network)
 python build_lists.py            # options: --mpaeu-csv, --delay (PROTECTED_LISTS_DELAY), --col-dataset (COL_DATASET, default 3LR), --col-xr-dataset (COL_XR_DATASET, default 3LXR)
 python validate_lists.py         # rewrites VALIDATION.md; --no-s3 skips the AWS S3 spot check

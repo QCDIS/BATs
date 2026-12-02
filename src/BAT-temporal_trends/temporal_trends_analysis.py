@@ -20,7 +20,7 @@ together:
   reporting rate (records of the species / all records of its group in the
   bin, i.e. an effort-standardised occurrence frequency),
 * optionally flags or keeps only EU-protected species (list from
-  src/BAT-eu_protected_marine_lists, bundled in data/).
+  src/BAT-LIST-Species_Habitats, bundled in data/).
 
 Writes tidy CSVs, summary.json, summary.csv and quick-look PNGs.
 

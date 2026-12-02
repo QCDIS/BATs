@@ -22,7 +22,7 @@ Requirements given with the task:
 - Data from OBIS, GBIF, EMODnet Biology or Darwin Core occurrence / sampling-event datasets supplied by the user.
 - Filter by area, period and taxonomic group; time-binned metrics per group; trend tests; compositional turnover;
   species gained / lost and winners / losers; account for sampling effort; tidy CSVs, `summary.json` and plots.
-- Optionally restrict trends to protected species using `src/BAT-eu_protected_marine_lists`.
+- Optionally restrict trends to protected species using `src/BAT-LIST-Species_Habitats`.
 - Build and validate in Docker and record real results; commit on the session branch (no push, no PR).
 
 ## 2. Plan
@@ -75,7 +75,7 @@ Requirements given with the task:
   consecutive bins and first vs last bin.
 - **Species:** gained / lost / persistent between the first and last usable bin; winner / loser / stable from
   Mann-Kendall + Sen's slope on the reporting rate (species in ≥ `--min-bins-species` bins).
-- **Protected species:** the list from `BAT-eu_protected_marine_lists` is copied into `data/` (the Docker build
+- **Protected species:** the list from `BAT-LIST-Species_Habitats` is copied into `data/` (the Docker build
   context cannot reach a sibling folder). Matching order: AphiaID (including `mpaeu_taxonid`), GBIF key, binomial.
   Every species gets a `protection` label (e.g. `HD IV; OSPAR`); `--protected-only` keeps only listed species.
 

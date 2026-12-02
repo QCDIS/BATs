@@ -2,7 +2,7 @@
 """Batch-run BAT-SDM_MPAEU over the EU protected species list for a set of AOIs.
 
 Why: a policy question is about *all* protected species in an area, not one. This script turns the protected list
-(BAT-eu_protected_marine_lists) into thousands of single-species SDM runs, one per (taxon, AOI, scenario), whose
+(BAT-LIST-Species_Habitats) into thousands of single-species SDM runs, one per (taxon, AOI, scenario), whose
 outputs policy_aggregator.py then combines.
 
 How: it runs *inside* the SDM image (bmd-bat-sdm-mpaeu:1.0.0), which already has the tool and its dependencies; this
@@ -12,7 +12,7 @@ with summary.json and binary_cog.tif is skipped) and writes two manifests: `runs
 runtime) and `not_modelled.csv` (selected taxa that have no model the SDM BAT can read).
 
     docker run --rm --name bmd-bat-policy-sdm-batch --entrypoint python \
-      -v <BAT-Policy>:/policy -v <BAT-eu_protected_marine_lists>:/lists:ro \
+      -v <BAT-Policy>:/policy -v <BAT-LIST-Species_Habitats>:/lists:ro \
       -v <BAT-SDM_MPAEU>/data:/sdmdata:ro -v <out>:/output \
       bmd-bat-sdm-mpaeu:1.0.0 /policy/run_sdm_batch.py \
       --plan NL2008001:full,REF_NORTHSEA:current --workers 12

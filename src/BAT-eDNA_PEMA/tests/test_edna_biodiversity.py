@@ -5,7 +5,7 @@ Unit and end-to-end tests of edna_biodiversity.py (offline, synthetic data; run 
         bmd-bat-edna-pema:1.0.0 -m pytest -q tests/test_edna_biodiversity.py
 
 The real reference lists are used when the sibling BAT folders are mounted (EDNA_BIO_TEST_PROTECTED_LIST /
-EDNA_BIO_TEST_SPECIES_LIST, or ../BAT-eu_protected_marine_lists and ../BAT-SDM_MPAEU next to this BAT).
+EDNA_BIO_TEST_SPECIES_LIST, or ../BAT-LIST-Species_Habitats and ../BAT-SDM_MPAEU next to this BAT).
 """
 import csv
 import json
@@ -317,7 +317,7 @@ def _real_list(env, rel):
 
 
 def test_real_reference_lists(data, tmp_path):
-    prot = _real_list("EDNA_BIO_TEST_PROTECTED_LIST", "BAT-eu_protected_marine_lists/eu_protected_marine_species.csv")
+    prot = _real_list("EDNA_BIO_TEST_PROTECTED_LIST", "BAT-LIST-Species_Habitats/eu_protected_marine_species.csv")
     spl = _real_list("EDNA_BIO_TEST_SPECIES_LIST", "BAT-SDM_MPAEU/data/species-details.csv")
     if not prot or not spl:
         pytest.skip("real reference lists not mounted")

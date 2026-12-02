@@ -9,11 +9,11 @@ src/*/policy_output/
 src/*/data/
 
 # ---------- API response caches and unpacked packages ----------
-src/BAT-eu_protected_marine_lists/raw/*_cache/
-src/BAT-eu_protected_marine_lists/raw/worms_attr/
-src/BAT-eu_protected_marine_lists/raw/eunis/
+src/BAT-LIST-Species_Habitats/raw/*_cache/
+src/BAT-LIST-Species_Habitats/raw/worms_attr/
+src/BAT-LIST-Species_Habitats/raw/eunis/
 # The raw legal texts are graphed from their .txt copies; the PDFs duplicate them
-src/BAT-eu_protected_marine_lists/raw/*.pdf
+src/BAT-LIST-Species_Habitats/raw/*.pdf
 
 # ---------- Vendored / minified web assets ----------
 **/libs/

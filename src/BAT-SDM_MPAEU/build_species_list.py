@@ -77,6 +77,11 @@ DEFAULT_WORKERS = 16          # parallel STAC item downloads
 PROGRESS_EVERY = 1000         # log progress every N STAC items
 WORMS_BATCH_SIZE = 50         # AphiaIDs per WoRMS request (API limit)
 WORMS_PAUSE_S = 0.5           # pause between WoRMS requests, to be polite
+HTTP_NO_CONTENT = 204         # WoRMS answers 204 when none of the ids exist
+HTTP_NOT_FOUND_CODES = (403, 404)   # S3 answers 403 for a missing key when listing is denied
+S3_LIST_API_VERSION = "2"     # ListObjectsV2
+DEFAULT_LOG_LEVEL = "INFO"
+LOG_FORMAT = "%(asctime)s %(levelname)s %(message)s"
 
 # --------------------------------------------------------------------------
 # Files
@@ -99,6 +104,10 @@ DECADES = ("dec50", "dec100")
 # canonical order of the 11 published layers: current, ssp126_dec50, ..., ssp585_dec100
 SCEN_ORDER = ["current"] + [f"{s}_{d}" for s in FUTURE_SCENARIOS for d in DECADES]
 UNKNOWN_SCENARIO_RANK = 99    # sorts scenario tokens not in SCEN_ORDER last
+# values of the source species list that mean "no valid AphiaID"
+MISSING_VALUES = ("NA", None)
+# name_source column: where the name and taxonomy of a row came from
+NAME_FROM_SPLIST, NAME_FROM_WORMS, NAME_FROM_STAC, NAME_UNRESOLVED = "splist", "worms", "stac", "unresolved"
 # STAC method token -> BAT --model name
 METHOD_NAMES = {"rf_classification_ds": "rf"}
 TAXO = ["kingdom", "phylum", "class", "order", "family", "genus"]
@@ -112,9 +121,9 @@ def get(url: str, retries: int = HTTP_RETRIES, timeout: int = HTTP_TIMEOUT_S) ->
     for attempt in range(retries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
-                return None if r.status == 204 else r.read()
+                return None if r.status == HTTP_NO_CONTENT else r.read()
         except urllib.error.HTTPError as e:
-            if e.code in (403, 404):
+            if e.code in HTTP_NOT_FOUND_CODES:
                 return None
             if attempt == retries - 1:
                 raise
@@ -129,7 +138,7 @@ def s3_list(prefix: str, delimiter: str | None = None):
     """Yield (keys, common_prefixes) pages of an anonymous ListObjectsV2."""
     token = None
     while True:
-        q = {"list-type": "2", "prefix": prefix}
+        q = {"list-type": S3_LIST_API_VERSION, "prefix": prefix}
         if delimiter:
             q["delimiter"] = delimiter
         if token:
@@ -265,23 +274,23 @@ def build(args) -> int:
                         "status": sp.get("status", ""), "valid_AphiaID": sp.get("valid_AphiaID", ""),
                         "valid_name": sp.get("valid_name", ""), "rank": "Species",
                         **{t: sp.get(t, "") for t in TAXO}})
-            row["name_source"] = "splist"
+            row["name_source"] = NAME_FROM_SPLIST
         elif w:
             row.update({"scientificName": w.get("scientificname") or "", "authority": w.get("authority") or "",
                         "status": w.get("status") or "", "valid_AphiaID": w.get("valid_AphiaID") or "",
                         "valid_name": w.get("valid_name") or "", "rank": w.get("rank") or "",
                         **{t: w.get(t) or "" for t in TAXO}})
-            row["name_source"] = "worms"
+            row["name_source"] = NAME_FROM_WORMS
         if s.get("scientificName"):
             if not row["scientificName"]:
-                row["name_source"] = "stac"
+                row["name_source"] = NAME_FROM_STAC
             row["scientificName"] = s["scientificName"]  # name as published with the model
         if s.get("stac"):
             row.update({"group": s["group"], "methods": ";".join(s["methods"]),
                         "has_ensemble": "ensemble" in s["methods"], "n_scenarios": len(s["scenarios"]),
                         "scenarios": "all" if s["scenarios"] == SCEN_ORDER else ";".join(s["scenarios"]), "fit_n_points": s["fit_n_points"] or "",
                         "hab_depth": s["hab_depth"]})
-        if row["valid_AphiaID"] in ("NA", None):
+        if row["valid_AphiaID"] in MISSING_VALUES:
             row["valid_AphiaID"] = ""
         row["in_bat_species_csv"] = i in bat_ids
         row["eu_protected"] = i in prot_ids
@@ -297,7 +306,8 @@ def build(args) -> int:
     named = sum(1 for r in rows if r["scientificName"])
     by_src = {}
     for r in rows:
-        by_src[r["name_source"] or "unresolved"] = by_src.get(r["name_source"] or "unresolved", 0) + 1
+        src = r["name_source"] or NAME_UNRESOLVED
+        by_src[src] = by_src.get(src, 0) + 1
     LOG.info("wrote %s: %d rows, %d named, %d unresolved; name/taxonomy source %s; "
              "no STAC metadata %d; ensemble %d; in BAT CSV %d; EU protected %d; source list %s",
              out, len(rows), named, len(rows) - named, by_src,
@@ -315,9 +325,9 @@ def main(argv=None) -> int:
     ap.add_argument("--protected-csv", default=str(DEFAULT_PROTECTED_CSV))
     ap.add_argument("--workers", type=int, default=DEFAULT_WORKERS, help="parallel STAC item downloads")
     ap.add_argument("--refresh", action="store_true", help="ignore cached STAC items / WoRMS records")
-    ap.add_argument("--log-level", default="INFO")
+    ap.add_argument("--log-level", default=DEFAULT_LOG_LEVEL)
     args = ap.parse_args(argv)
-    logging.basicConfig(level=args.log_level.upper(), format="%(asctime)s %(levelname)s %(message)s")
+    logging.basicConfig(level=args.log_level.upper(), format=LOG_FORMAT)
     if args.refresh:
         wf = Path(args.cache_dir) / WORMS_CACHE_FILE
         if wf.exists():

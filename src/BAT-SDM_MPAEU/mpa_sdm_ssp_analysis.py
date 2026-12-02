@@ -69,7 +69,7 @@ LOG = logging.getLogger("mpa_sdm_ssp")
 # --------------------------------------------------------------------------
 # Future scenarios published by MPA Europe: ssp126, ssp245, ssp370, ssp460, ssp585
 # (taken from the core tool so both scripts always agree).
-FUTURE_SCENARIOS = [s for s in sdm.SCENARIOS if s != "current"]
+FUTURE_SCENARIOS = [s for s in sdm.SCENARIOS if s != sdm.CURRENT]
 # CLI code -> (scenario name, SSP narrative), see README "SSP scenarios".
 # Only used for labels in the summary table and chart, not for file names.
 SCENARIO_INFO = {
@@ -110,6 +110,28 @@ CHART_PANEL_SIZE = (5.2, 4.6)  # inches (width, height) per panel
 CHART_BAR_GROUP_WIDTH = 0.8    # total width of the bars of one SSP
 CHART_TITLE_SPACE = 0.93       # top of the plot area, leaves room for title/legend
 CHART_DPI = 130
+# font sizes (points)
+CHART_FONT_TITLE = 11          # figure title
+CHART_FONT_PANEL = 10          # panel titles
+CHART_FONT_LABEL = 9           # scenario names on x, legend
+CHART_FONT_SMALL = 8           # y tick labels, "current" annotation
+# line widths (points)
+CHART_BAR_EDGE = 2             # gap between neighbouring bars (edge in the background colour)
+CHART_CURRENT_LINE = 1.2       # dashed line for the current value
+CHART_THIN_LINE = 0.8          # zero line and grid
+# panel titles per summary column (a panel is drawn only when its column has values)
+PANEL_TITLES = {
+    "suitable_area_km2": "Suitable area (km²)",
+    "pct_change": "Change in suitable area vs current (%)",
+    "mean": "Mean habitat suitability (0-100)",
+}
+
+# --------------------------------------------------------------------------
+# Run status (column "status" of ssp_summary.csv)
+# --------------------------------------------------------------------------
+STATUS_OK = "ok"                  # the run finished
+STATUS_NOT_FOUND = "not_found"    # scenario / model not published for this species
+STATUS_ERROR = "error"            # any other failure (network, GDAL, ...)
 
 # --------------------------------------------------------------------------
 # Parameters
@@ -254,7 +276,7 @@ def plan_runs(args) -> list:
     ..._scen=ssp245_dec50_cog.tif. `current` has no period (decade None).
     """
     # current first, so its row heads the summary table
-    runs = [("current", "current", None)] if args.include_current else []
+    runs = [(sdm.CURRENT, sdm.CURRENT, None)] if args.include_current else []
     # every selected scenario x every selected period
     for scen in args.scenario_list:
         for dec in args.decade_list:
@@ -282,7 +304,7 @@ def summary_row(name, scenario, decade, status, error, result, out_dir) -> dict:
     row = dict.fromkeys(SUMMARY_FIELDS)
     # columns known without running anything
     row.update(run=name, status=status, error=error, scenario=scenario, scenario_name=sname,
-               narrative=narrative, decade=decade or "", period=PERIODS[decade or "current"],
+               narrative=narrative, decade=decade or "", period=PERIODS[decade or sdm.CURRENT],
                output_dir=name)
     if result:
         # copy from the run's summary.json content: "statistics" is the
@@ -316,7 +338,7 @@ def run_all(args) -> tuple[list, dict | None]:
     rows, first = [], None
     for i, (name, scen, dec) in enumerate(runs, start=1):
         LOG.info("=== run %d/%d: %s", i, len(runs), name)
-        status, error, result = "ok", None, None
+        status, error, result = STATUS_OK, None, None
         try:
             # the actual analysis; writes COGs, summary.json/csv and PNG
             # into <output_dir>/<name>/ and returns the summary dict
@@ -327,14 +349,14 @@ def run_all(args) -> tuple[list, dict | None]:
             raise
         except sdm.NotFoundError as e:
             # typical case: this scenario / model is not published for the species
-            status, error = "not_found", str(e)
+            status, error = STATUS_NOT_FOUND, str(e)
             LOG.error("%s: not found: %s", name, e)
         except Exception as e:  # noqa: BLE001
             # anything else (network, GDAL, ...): keep the message, go on
-            status, error = "error", f"{type(e).__name__}: {e}"
+            status, error = STATUS_ERROR, f"{type(e).__name__}: {e}"
             LOG.exception("%s failed: %s", name, e)
         rows.append(summary_row(name, scen, dec, status, error, result, out / name))
-        if status != "ok" and not args.continue_on_error:
+        if status != STATUS_OK and not args.continue_on_error:
             LOG.error("stopping after first failure (--continue-on-error false)")
             break
     return rows, first
@@ -365,7 +387,7 @@ def write_summaries(args, rows, first, out_dir, runtime_s) -> dict:
         "scenarios": {k: {"name": v[0], "narrative": v[1]} for k, v in SCENARIO_INFO.items()},
         "periods": PERIODS,
         "n_runs": len(rows),
-        "n_ok": sum(r["status"] == "ok" for r in rows),
+        "n_ok": sum(r["status"] == STATUS_OK for r in rows),
         "runs": rows,
         "outputs": {"summary_csv": SSP_SUMMARY_CSV, "summary_json": SSP_SUMMARY_JSON},
         "runtime_s": round(runtime_s, 2),
@@ -380,7 +402,7 @@ def overview_png(path, rows, title) -> bool:
     dec50 / dec100 as grouped bars, current as a dashed reference line.
     Returns False (and writes nothing) if no run succeeded.
     """
-    ok = [r for r in rows if r["status"] == "ok"]
+    ok = [r for r in rows if r["status"] == STATUS_OK]
     if not ok:
         return False
     # imported here so the rest of the script works without a display / matplotlib
@@ -394,7 +416,7 @@ def overview_png(path, rows, title) -> bool:
     colours = PERIOD_COLOURS
     # look-up of successful runs by (scenario, decade); current has decade None
     by = {(r["scenario"], r["decade"] or None): r for r in ok}
-    cur = by.get(("current", None))
+    cur = by.get((sdm.CURRENT, None))
     # only the scenarios / periods that have at least one successful run
     scens = [s for s in FUTURE_SCENARIOS if any(k[0] == s for k in by)]
     decs = [d for d in sdm.DECADES if any(k[1] == d for k in by)]
@@ -407,10 +429,10 @@ def overview_png(path, rows, title) -> bool:
     # Each metric gets its own panel and y-axis, never two scales on one axis.
     panels = []
     if has("suitable_area_km2"):
-        panels.append(("suitable_area_km2", "Suitable area (km²)", True))
+        panels.append(("suitable_area_km2", PANEL_TITLES["suitable_area_km2"], True))
     if has("pct_change"):
-        panels.append(("pct_change", "Change in suitable area vs current (%)", False))
-    panels.append(("mean", "Mean habitat suitability (0-100)", True))
+        panels.append(("pct_change", PANEL_TITLES["pct_change"], False))
+    panels.append(("mean", PANEL_TITLES["mean"], True))
 
     pw, ph = CHART_PANEL_SIZE
     fig, axes = plt.subplots(1, len(panels), figsize=(pw * len(panels), ph), facecolor=surface)
@@ -428,33 +450,33 @@ def overview_png(path, rows, title) -> bool:
                     xs.append(i + (j - (len(decs) - 1) / 2) * width)
                     ys.append(r[key])
             # a 2 px edge in the background colour separates neighbouring bars
-            ax.bar(xs, ys, width=width, color=colours.get(dec, ink2), edgecolor=surface, linewidth=2,
+            ax.bar(xs, ys, width=width, color=colours.get(dec, ink2), edgecolor=surface, linewidth=CHART_BAR_EDGE,
                    label=f"{dec} ({PERIODS[dec]})", zorder=3)
         # current as a dashed line, labelled at the right end
         if show_current and cur is not None and cur[key] is not None:
-            ax.axhline(cur[key], color=ink2, linestyle="--", linewidth=1.2, zorder=4)
+            ax.axhline(cur[key], color=ink2, linestyle="--", linewidth=CHART_CURRENT_LINE, zorder=4)
             ax.annotate(f"current ({PERIODS['current']})", xy=(1, cur[key]), xycoords=("axes fraction", "data"),
                         xytext=(-2, 3), textcoords="offset points", ha="right", va="bottom",
-                        fontsize=8, color=ink2)
+                        fontsize=CHART_FONT_SMALL, color=ink2)
         if key == "pct_change":
             # zero line = no change; bars below it are losses
-            ax.axhline(0, color=ink2, linewidth=0.8, zorder=4)
+            ax.axhline(0, color=ink2, linewidth=CHART_THIN_LINE, zorder=4)
         # thousands separators (150,000 km²) and quiet axes / grid
         ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _p: f"{v:,.0f}"))
         ax.set_xticks(range(len(scens)))
-        ax.set_xticklabels([SCENARIO_INFO[s][0] for s in scens], fontsize=9, color=ink)
-        ax.set_title(label, fontsize=10, color=ink, loc="left")
-        ax.grid(axis="y", color=grid, linewidth=0.8, zorder=0)
-        ax.tick_params(colors=ink2, labelsize=8, length=0)
+        ax.set_xticklabels([SCENARIO_INFO[s][0] for s in scens], fontsize=CHART_FONT_LABEL, color=ink)
+        ax.set_title(label, fontsize=CHART_FONT_PANEL, color=ink, loc="left")
+        ax.grid(axis="y", color=grid, linewidth=CHART_THIN_LINE, zorder=0)
+        ax.tick_params(colors=ink2, labelsize=CHART_FONT_SMALL, length=0)
         for side in ("top", "right", "left"):
             ax.spines[side].set_visible(False)
         ax.spines["bottom"].set_color(ink2)
     # one shared legend (the periods) at the top right, title at the top left
     handles, labels = axes[0].get_legend_handles_labels()
     if handles:  # no future bars when only `current` succeeded
-        fig.legend(handles, labels, loc="upper right", ncol=len(labels), frameon=False, fontsize=9,
+        fig.legend(handles, labels, loc="upper right", ncol=len(labels), frameon=False, fontsize=CHART_FONT_LABEL,
                    labelcolor=ink)
-    fig.suptitle(title, x=0.01, ha="left", fontsize=11, color=ink)
+    fig.suptitle(title, x=0.01, ha="left", fontsize=CHART_FONT_TITLE, color=ink)
     fig.tight_layout(rect=(0, 0, 1, CHART_TITLE_SPACE))
     fig.savefig(path, dpi=CHART_DPI, facecolor=surface)
     plt.close(fig)
@@ -500,9 +522,9 @@ def exit_code(summary) -> int:
     # one failed run is enough for a non-zero exit, so a workflow engine
     # (e.g. Argo) notices it; the combined outputs are written either way
     statuses = {r["status"] for r in summary["runs"]}
-    if statuses <= {"ok"}:
+    if statuses <= {STATUS_OK}:
         return sdm.EXIT_OK
-    if "error" in statuses:
+    if STATUS_ERROR in statuses:
         return sdm.EXIT_ERROR
     return sdm.EXIT_NOTFOUND
 

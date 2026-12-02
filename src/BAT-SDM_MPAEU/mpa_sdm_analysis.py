@@ -77,7 +77,8 @@ MODELS = {
     "xgboost": ("xgboost", "xgboost"),
 }
 # "current" = 2000-2020 baseline; sspXXX = CMIP6 scenarios (Bio-ORACLE v3.0 layers).
-SCENARIOS = ["current", "ssp126", "ssp245", "ssp370", "ssp460", "ssp585"]
+CURRENT = "current"                    # scenario token of the present-day baseline
+SCENARIOS = [CURRENT, "ssp126", "ssp245", "ssp370", "ssp460", "ssp585"]
 # dec50 = mean of 2030-2050, dec100 = mean of 2080-2100 (only used for SSP scenarios).
 DECADES = ["dec50", "dec100"]
 # Band names (band descriptions) of the published *_what=mask_cog.tif file;
@@ -101,9 +102,35 @@ SPECIES_CSV_DEFAULT = str(Path(__file__).resolve().parent / "data" / "species-de
 EXIT_OK, EXIT_ERROR, EXIT_INPUT, EXIT_NOTFOUND = 0, 1, 2, 3
 
 # --------------------------------------------------------------------------
+# Parameter defaults (used when neither a CLI flag nor an MPA_* env var is set;
+# see PARAMS below and the README "Input parameters" table)
+# --------------------------------------------------------------------------
+DEFAULT_MODEL = "ensemble"
+DEFAULT_SCENARIO = CURRENT
+DEFAULT_DECADE = "dec50"
+DEFAULT_AOI = "europe"
+DEFAULT_MASK = "fit_region_max_depth"  # same default as the MPA Europe map platform
+DEFAULT_THRESHOLD = "p10"
+DEFAULT_BINARY = True
+DEFAULT_COMPARE_CURRENT = True
+DEFAULT_PNG = True
+DEFAULT_OUTPUT_DIR = "./output"        # the Docker image sets MPA_OUTPUT_DIR=/output
+DEFAULT_LOG_LEVEL = "INFO"
+LOG_LEVELS = ["DEBUG", "INFO", "WARNING", "ERROR"]
+# spellings accepted for boolean flags / env vars (str2bool); '' counts as false
+TRUE_STRINGS = ("1", "true", "yes", "y", "on")
+FALSE_STRINGS = ("0", "false", "no", "n", "off", "")
+# --species-csv value that skips the AphiaID check
+SKIP_SPECIES_CSV = "none"
+
+# --------------------------------------------------------------------------
 # Area of interest
 # --------------------------------------------------------------------------
-GLOBAL_BBOX = (-180.0, -90.0, 180.0, 90.0)
+RASTER_EPSG = 4326                     # CRS of the published grids and of every AOI
+LON_RANGE = (-180.0, 180.0)            # valid longitudes (degrees)
+LAT_RANGE = (-90.0, 90.0)              # valid latitudes (degrees)
+GLOBAL_BBOX = (LON_RANGE[0], LAT_RANGE[0], LON_RANGE[1], LAT_RANGE[1])
+AOI_POLYGON_TYPES = ("Polygon", "MultiPolygon")
 # --aoi values that mean the default MPA Europe study area
 EUROPE_AOI_ALIASES = ("europe", "default", "")
 # polygon file types accepted by --aoi
@@ -135,6 +162,9 @@ HTTP_HEAD_RETRIES = 3       # attempts of the existence check
 HTTP_HEAD_TIMEOUT_S = 30
 HTTP_GET_TIMEOUT_S = 60     # download of small files (thresholds.parquet)
 RETRY_BACKOFF_S = 2         # wait 2, 4, ... s between attempts
+# HTTP answers meaning "file does not exist": S3 returns 403 instead of 404
+# for a missing key when listing the bucket is not allowed
+HTTP_NOT_FOUND_CODES = (403, 404)
 # GDAL options for fast anonymous reads of COGs over HTTPS; only set when the
 # user has not set them already (see configure_gdal_env)
 GDAL_ENV_DEFAULTS = {
@@ -189,9 +219,9 @@ def str2bool(v) -> bool:
     if isinstance(v, bool):
         return v
     s = str(v).strip().lower()
-    if s in ("1", "true", "yes", "y", "on"):
+    if s in TRUE_STRINGS:
         return True
-    if s in ("0", "false", "no", "n", "off", ""):
+    if s in FALSE_STRINGS:
         return False
     raise argparse.ArgumentTypeError(f"not a boolean: {v!r}")
 
@@ -201,27 +231,27 @@ def str2bool(v) -> bool:
 # (dest, flag, env, type, default, help, choices)
 PARAMS = [
     ("taxonid", "--taxonid", "MPA_TAXONID", int, None, "WoRMS AphiaID of the species (required)", None),
-    ("model", "--model", "MPA_MODEL", str, "ensemble", "SDM algorithm", list(MODELS)),
-    ("scenario", "--scenario", "MPA_SCENARIO", str, "current", "Climate scenario", SCENARIOS),
-    ("decade", "--decade", "MPA_DECADE", str, "dec50", "Future period (ignored for current)", DECADES),
-    ("aoi", "--aoi", "MPA_AOI", str, "europe",
+    ("model", "--model", "MPA_MODEL", str, DEFAULT_MODEL, "SDM algorithm", list(MODELS)),
+    ("scenario", "--scenario", "MPA_SCENARIO", str, DEFAULT_SCENARIO, "Climate scenario", SCENARIOS),
+    ("decade", "--decade", "MPA_DECADE", str, DEFAULT_DECADE, "Future period (ignored for current)", DECADES),
+    ("aoi", "--aoi", "MPA_AOI", str, DEFAULT_AOI,
      "Area of interest: 'europe' (study area), 'global', bbox 'minx,miny,maxx,maxy' (EPSG:4326) "
      "or path to a GeoJSON/GPKG polygon file", None),
-    ("mask", "--mask", "MPA_MASK", str, "fit_region_max_depth", "Published mask band to apply", MASKS),
-    ("threshold", "--threshold", "MPA_THRESHOLD", str, "p10",
+    ("mask", "--mask", "MPA_MASK", str, DEFAULT_MASK, "Published mask band to apply", MASKS),
+    ("threshold", "--threshold", "MPA_THRESHOLD", str, DEFAULT_THRESHOLD,
      "Threshold: p10 | mtp | max_spec_sens | none | numeric on the 0-100 suitability scale", None),
-    ("binary", "--binary", "MPA_BINARY", str2bool, True, "Write binary suitable/unsuitable COG", None),
-    ("compare_current", "--compare-current", "MPA_COMPARE_CURRENT", str2bool, True,
+    ("binary", "--binary", "MPA_BINARY", str2bool, DEFAULT_BINARY, "Write binary suitable/unsuitable COG", None),
+    ("compare_current", "--compare-current", "MPA_COMPARE_CURRENT", str2bool, DEFAULT_COMPARE_CURRENT,
      "For future scenarios, compare against current (gain/loss/stable)", None),
-    ("png", "--png", "MPA_PNG", str2bool, True, "Write quick-look PNG", None),
-    ("output_dir", "--output-dir", "MPA_OUTPUT_DIR", str, "./output", "Output directory", None),
+    ("png", "--png", "MPA_PNG", str2bool, DEFAULT_PNG, "Write quick-look PNG", None),
+    ("output_dir", "--output-dir", "MPA_OUTPUT_DIR", str, DEFAULT_OUTPUT_DIR, "Output directory", None),
     ("species_csv", "--species-csv", "MPA_SPECIES_CSV", str, SPECIES_CSV_DEFAULT,
      "species-details.csv used to validate the AphiaID ('' to skip)", None),
     ("base_url", "--base-url", "MPA_BASE_URL", str, DEFAULT_BASE_URL,
      "Base URL (or local directory) of the species tree", None),
     ("model_acro", "--model-acro", "MPA_MODEL_ACRO", str, MODEL_ACRO, "Model realisation acronym", None),
-    ("log_level", "--log-level", "MPA_LOG_LEVEL", str, "INFO", "Logging level",
-     ["DEBUG", "INFO", "WARNING", "ERROR"]),
+    ("log_level", "--log-level", "MPA_LOG_LEVEL", str, DEFAULT_LOG_LEVEL, "Logging level",
+     LOG_LEVELS),
 ]
 
 
@@ -319,7 +349,9 @@ def parse_bbox(text: str):
         raise InputError(f"bbox values must be numbers, got {text!r}")
     if not (minx < maxx and miny < maxy):
         raise InputError(f"bbox must satisfy minx<maxx and miny<maxy, got {text!r}")
-    if not (-180 <= minx <= 180 and -180 <= maxx <= 180 and -90 <= miny <= 90 and -90 <= maxy <= 90):
+    lon0, lon1 = LON_RANGE
+    lat0, lat1 = LAT_RANGE
+    if not (lon0 <= minx <= lon1 and lon0 <= maxx <= lon1 and lat0 <= miny <= lat1 and lat0 <= maxy <= lat1):
         raise InputError(f"bbox must be in EPSG:4326 degrees, got {text!r}")
     return (minx, miny, maxx, maxy)
 
@@ -377,13 +409,13 @@ def _aoi_from_file(path: str) -> AOI:
     if gdf.empty:
         raise InputError(f"AOI file {path} has no features")
     if gdf.crs is None:
-        LOG.warning("AOI file has no CRS; assuming EPSG:4326")
-        gdf = gdf.set_crs(4326)
-    gdf = gdf.to_crs(4326)
+        LOG.warning("AOI file has no CRS; assuming EPSG:%s", RASTER_EPSG)
+        gdf = gdf.set_crs(RASTER_EPSG)
+    gdf = gdf.to_crs(RASTER_EPSG)
     # merge all features into one (Multi)Polygon; union_all() is the newer
     # geopandas name, unary_union the older one
     geom = gdf.geometry.union_all() if hasattr(gdf.geometry, "union_all") else gdf.geometry.unary_union
-    if geom.is_empty or geom.geom_type not in ("Polygon", "MultiPolygon"):
+    if geom.is_empty or geom.geom_type not in AOI_POLYGON_TYPES:
         raise InputError(f"AOI file {path} must contain polygon geometries (got {geom.geom_type})")
     return AOI("polygon", tuple(geom.bounds), geometry=mapping(geom), label=os.path.basename(path))
 
@@ -409,8 +441,8 @@ def scenario_token(scenario: str, decade: str) -> str:
     scenario and period, e.g. 'ssp245_dec50'. Raises InputError for an
     unknown decade.
     """
-    if scenario == "current":
-        return "current"
+    if scenario == CURRENT:
+        return CURRENT
     if decade not in DECADES:
         raise InputError(f"decade must be one of {DECADES} for future scenarios, got {decade!r}")
     return f"{scenario}_{decade}"
@@ -437,7 +469,7 @@ def build_urls(base_url, taxonid, model, scenario, decade, acro=MODEL_ACRO) -> d
     pred = f"{root}/predictions/{pre}_method={method}_scen={{scen}}_cog.tif"
     return {
         "prediction": pred.format(scen=scenario_token(scenario, decade)),
-        "current": pred.format(scen="current"),
+        "current": pred.format(scen=CURRENT),
         "mask": f"{root}/predictions/{pre}_what=mask_cog.tif",
         "thresholds": f"{root}/metrics/{pre}_what=thresholds.parquet",
         "log": f"{root}/{pre}_what=log.json",
@@ -465,7 +497,7 @@ def resource_exists(url: str, retries: int = HTTP_HEAD_RETRIES) -> bool:
             with urllib.request.urlopen(req, timeout=HTTP_HEAD_TIMEOUT_S) as r:
                 return 200 <= r.status < 300
         except urllib.error.HTTPError as e:
-            if e.code in (403, 404):  # S3 returns 403 for missing keys when listing is denied
+            if e.code in HTTP_NOT_FOUND_CODES:
                 return False
             if attempt == retries - 1:
                 raise
@@ -494,7 +526,7 @@ def lookup_species(csv_path: str, taxonid: int) -> dict | None:
     The check runs before any download, so an AphiaID without a published
     model fails fast with exit code 3. '' or 'none' skips the check.
     """
-    if not csv_path or str(csv_path).lower() == "none":
+    if not csv_path or str(csv_path).lower() == SKIP_SPECIES_CSV:
         return None
     if not os.path.exists(csv_path):
         LOG.warning("species CSV %s not found; skipping AphiaID check", csv_path)
@@ -547,8 +579,8 @@ def cell_area_km2(transform, height: int) -> np.ndarray:
     dlon = math.radians(abs(transform.a))
     top = transform.f + np.arange(height) * transform.e
     bottom = top + transform.e
-    q_top = _authalic_q(np.radians(np.clip(top, -90, 90)))
-    q_bot = _authalic_q(np.radians(np.clip(bottom, -90, 90)))
+    q_top = _authalic_q(np.radians(np.clip(top, *LAT_RANGE)))
+    q_bot = _authalic_q(np.radians(np.clip(bottom, *LAT_RANGE)))
     area = b * b * dlon / 2 * np.abs(q_top - q_bot)
     return area.reshape(-1, 1)
 
@@ -570,8 +602,8 @@ def read_window(path, bounds, band=1, band_name=None):
     from rasterio.windows import from_bounds
 
     with rasterio.open(path) as src:
-        if src.crs is None or src.crs.to_epsg() != 4326:
-            raise InputError(f"unexpected CRS {src.crs} for {path} (expected EPSG:4326)")
+        if src.crs is None or src.crs.to_epsg() != RASTER_EPSG:
+            raise InputError(f"unexpected CRS {src.crs} for {path} (expected EPSG:{RASTER_EPSG})")
         if band_name is not None:
             if band_name not in src.descriptions:
                 raise NotFoundError(f"band {band_name!r} not found in {path}; available: {src.descriptions}")
@@ -856,7 +888,7 @@ def run(args) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     t0 = time.time()
-    future = args.scenario != "current"
+    future = args.scenario != CURRENT
     decade = args.decade if future else None
     urls = build_urls(args.base_url, args.taxonid, args.model, args.scenario, args.decade, args.model_acro)
     aoi = resolve_aoi(args.aoi)
@@ -938,7 +970,7 @@ def run(args) -> dict:
         "sources": {k: v for k, v in urls.items() if k in ("prediction", "mask", "thresholds")
                     or (k == "current" and future and args.compare_current)},
         "grid": {
-            "crs": "EPSG:4326", "resolution_deg": [abs(transform.a), abs(transform.e)],
+            "crs": f"EPSG:{RASTER_EPSG}", "resolution_deg": [abs(transform.a), abs(transform.e)],
             "width": pred.shape[1], "height": pred.shape[0],
             "bounds": [transform.c, transform.f + pred.shape[0] * transform.e,
                        transform.c + pred.shape[1] * transform.a, transform.f],

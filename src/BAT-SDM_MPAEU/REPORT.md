@@ -185,6 +185,13 @@ change codes, GDAL settings, output file names, COG tiling and compression, and 
 the core tool's constants. Behaviour unchanged: **45 passed + 2 skipped offline, 47 passed with S3** (2026-12-01).
 `build_species_list.py` is not in the image; it was checked locally (compiles, `--help`, STAC scenario parsing).
 
+A second pass (2026-12-02) moved the remaining values into the settings blocks: the parameter defaults used by
+`PARAMS` (`DEFAULT_MODEL`, `DEFAULT_MASK`, `DEFAULT_THRESHOLD`, …), the `current` token, boolean spellings, the
+raster CRS (`RASTER_EPSG`) and longitude/latitude ranges, the HTTP "not found" codes, the run-status strings and the
+overview chart's fonts, line widths and panel titles in the SSP runner, and the name-source labels in
+`build_species_list.py`. Again 45 passed + 2 skipped offline and 47 passed with S3; `--help` shows the same defaults;
+`build()` of `build_species_list.py` was run once with stubbed network calls.
+
 ## 6. Results summary
 
 See [VALIDATION.md](./VALIDATION.md) for all numbers. In short, for *Sebastes norvegicus* (ensemble, P10 = 71):

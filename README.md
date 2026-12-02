@@ -44,10 +44,11 @@ BATs/
 │   ├── Example-BMD-SDMExample/               # BMD example: annotated SDM workflow in R
 │   ├── Example-BMD-freshwater_sdm_IAS/       # BMD example: freshwater SDM workflow (Docker Compose)
 │   └── Example-BMD-bat-workflow-manifests-main/  # BMD example: Argo workflow manifests + RO-Crate metadata
-├── .claude/skills/                           # Claude Code skills for working on the BATs (see below)
+├── .claude/                                  # Claude Code skills for working on the BATs (README.md lists them; see below)
 ├── graphify-out/                             # graphify knowledge graph of the repository (graph.html, GRAPH_REPORT.md)
 ├── docs/                                     # code scan reports, NaaVRE plan, GBIF vs OBIS notes, MPA Europe paper
 ├── archive/                                  # zipped upstream repos (not in Git) and two prototype scripts
+├── AGENTS.md                                 # guidance for coding agents: conventions, validation, shared data
 ├── BMD-Slack.md                              # list of freshwater and marine BATs (WP5 channel, 2026-10-30)
 └── LICENSE                                   # Apache 2.0
 ```
@@ -57,7 +58,9 @@ Folder prefixes: `BAT-` = tools built here, `BIO-` = third-party upstream code k
 
 ## Claude Code skills
 
-Project skills in [.claude/skills/](./.claude/skills/) load automatically when Claude Code runs in this repository:
+Project skills in [.claude/skills/](./.claude/skills/) (also listed in [.claude/README.md](./.claude/README.md)) load
+automatically when Claude Code runs in this repository. Coding agents should also read [AGENTS.md](./AGENTS.md)
+for the repository's conventions, validation workflow and shared-data rules:
 
 | Skill | Use it to |
 |---|---|
@@ -83,7 +86,7 @@ summary and main communities. Rebuild it with `/graphify` in Claude Code.
 - [MPA Europe SDM scan report](./docs/BIO-MPA_mpaeu_scan_report.html): review of the MPA Europe SDM code.
 - [Freshwater SDM scan report](./docs/BMD-freshwater_sdm_IAS_scan_report.html): review of the freshwater SDM example.
 - [Marine SDM for NaaVRE plan](./docs/PLAN-Marine%20SDM%20for%20BMD%20in%20the%20NaaVRE-20261125.html): plan for running the marine SDM BAT in the NaaVRE.
-- [Marine study areas and Natura 2000 extents](./docs/marine_natura2000_extents_summary.html): interactive map of the study extents used by the BATs, with Natura 2000 site points and habitat polygons, and a loading status for each layer.
+- [Marine study areas and Natura 2000 extents](./docs/marine_natura2000_extents_summary.html): interactive map of the study extents used by the BATs, with Natura 2000 site points and habitat polygons, a loading status for each layer, clustered site points, popups and feature highlighting.
 - [BAT outputs for policy makers](./src/BAT-Policy/PLAN-BATs_for_policy.md): plan for turning BAT outputs into indicators, maps and reporting templates for marine policy (MSFD, Habitats/Birds Directives, MPAs, MSP); implemented in [src/BAT-Policy](./src/BAT-Policy/README.md).
 - [GBIF vs. OBIS](./docs/GBIF-OBIS_WoRMS.md): how the two handle taxonomic names and identifiers (WoRMS).
 - The MPA Europe data paper (PDF) the SDM BAT is based on.
@@ -95,7 +98,7 @@ against the actual files:
 
 | Folder | Content | Size |
 |---|---|---|
-| `src/BAT-eDNA_PEMA/validation_runs/`, `validation_runs_rerun_20261130-1151/`, `validation_runs_rerun_20261130-1631/` | Three full validation runs of every test configuration | ~385 MB each |
+| `src/BAT-eDNA_PEMA/validation_runs/`, `validation_runs_rerun_20261130-1151/`, `validation_runs_rerun_20261130-1631/`, `validation_runs_rerun_20261202-0935/` | Four full validation runs of every test configuration; the 2026-12-02 run checks the images after the crest4 fix (14/14 runs, 182/182 checks, result tables identical to `validation_runs/`) | ~385 MB each |
 | `src/BAT-SDM_MPAEU/validation_runs/`, `validation_runs_20261130T115116Z/` | SDM validation runs | ~2 MB each |
 | `src/BAT-SDM_MPAEU/scenario_runs_20261130_all_ssp/` | Europe and North Sea runs for every SSP and period, with `all_scenarios_summary.csv` | ~10 MB |
 | `src/BAT-marine_habitat_diversity/validation_runs/` | Habitat diversity validation runs | ~8 MB |

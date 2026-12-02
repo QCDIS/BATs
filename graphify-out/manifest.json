@@ -12,10 +12,10 @@
     "semantic_hash": "e3fc8498fefb2ab6c612faae25495947"
   },
   "src/BAT-SDM_MPAEU/mpa_sdm_analysis.py": {
-    "mtime": 1796131592.9920762,
-    "seen": 1796155066.9543166,
-    "ast_hash": "e53cf71fcd9d075f807f7f26aa093073",
-    "semantic_hash": "e53cf71fcd9d075f807f7f26aa093073"
+    "mtime": 1796198787.8803248,
+    "seen": 1796243715.6079395,
+    "ast_hash": "0cc57411c1633e40f0ae95c77111ac37",
+    "semantic_hash": "0cc57411c1633e40f0ae95c77111ac37"
   },
   "src/BAT-SDM_MPAEU/run_all_scenarios.sh": {
     "mtime": 1796050301.0098348,
@@ -48,16 +48,16 @@
     "semantic_hash": "de3feb1e4ff4aa28b8f812745c62216d"
   },
   "src/BAT-SDM_MPAEU/tests/validate_outputs.py": {
-    "mtime": 1796050301.0119152,
-    "seen": 1796052205.798677,
-    "ast_hash": "ae40a33bebde7eb1aebaf8a37c5bb32e",
-    "semantic_hash": "ae40a33bebde7eb1aebaf8a37c5bb32e"
+    "mtime": 1796221126.2543864,
+    "seen": 1796243715.6079395,
+    "ast_hash": "79102345eaa4dd564e70d4fb03442822",
+    "semantic_hash": "79102345eaa4dd564e70d4fb03442822"
   },
   "src/BAT-eDNA_PEMA/pema_edna.py": {
-    "mtime": 1796132662.6060414,
-    "seen": 1796155066.9543166,
-    "ast_hash": "cf296a6af1a7ecc2c77631cc20df0f2a",
-    "semantic_hash": "cf296a6af1a7ecc2c77631cc20df0f2a"
+    "mtime": 1796198873.7729106,
+    "seen": 1796243715.6079395,
+    "ast_hash": "8a228e3c568d21603d4034ca4411a969",
+    "semantic_hash": "8a228e3c568d21603d4034ca4411a969"
   },
   "src/BAT-eDNA_PEMA/run_validation.sh": {
     "mtime": 1796050301.0164177,
@@ -76,30 +76,6 @@
     "seen": 1796052205.798677,
     "ast_hash": "e9f9da529557b32397f46fb8831864f6",
     "semantic_hash": "e9f9da529557b32397f46fb8831864f6"
-  },
-  "src/BAT-eu_protected_marine_lists/build_lists.py": {
-    "mtime": 1796132662.7266104,
-    "seen": 1796155066.9543166,
-    "ast_hash": "e4105260b6041f3191d8c13252d6f51b",
-    "semantic_hash": "e4105260b6041f3191d8c13252d6f51b"
-  },
-  "src/BAT-eu_protected_marine_lists/build_log.json": {
-    "mtime": 1796107174.9721987,
-    "seen": 1796155066.9543166,
-    "ast_hash": "9f0298ee0c88b83d891f80e450b237ce",
-    "semantic_hash": "9f0298ee0c88b83d891f80e450b237ce"
-  },
-  "src/BAT-eu_protected_marine_lists/export_eunis_crosswalk.R": {
-    "mtime": 1796132662.7281141,
-    "seen": 1796155066.9543166,
-    "ast_hash": "1729815f66048c9160e43024dc65e979",
-    "semantic_hash": "1729815f66048c9160e43024dc65e979"
-  },
-  "src/BAT-eu_protected_marine_lists/validate_lists.py": {
-    "mtime": 1796132662.7291236,
-    "seen": 1796155066.9543166,
-    "ast_hash": "14f446cfafdb9220a3d61d6d021d0b4a",
-    "semantic_hash": "14f446cfafdb9220a3d61d6d021d0b4a"
   },
   "src/BIO-MPA-mpaeu_map_platform-main/build.R": {
     "mtime": 1796050301.076422,
@@ -1002,28 +978,10 @@
     "semantic_hash": "6b9491241700b50c1fa77aaff60c408a"
   },
   "README.md": {
-    "mtime": 1796154842.3169081,
-    "seen": 1796155066.9543166,
-    "ast_hash": "323ada560f58e174a6d1c3985e7ff483",
-    "semantic_hash": "323ada560f58e174a6d1c3985e7ff483"
-  },
-  "docs/BIO-MPA_mpaeu_scan_report.html": {
-    "mtime": 1796050300.9899094,
-    "seen": 1796052205.7992146,
-    "ast_hash": "c707c6caaa8122530d03e4045977fb8e",
-    "semantic_hash": "c707c6caaa8122530d03e4045977fb8e"
-  },
-  "docs/BMD-freshwater_sdm_IAS_scan_report.html": {
-    "mtime": 1796050300.9909184,
-    "seen": 1796052205.7992146,
-    "ast_hash": "a89cb7dd3689849b08c89f0a200571d2",
-    "semantic_hash": "a89cb7dd3689849b08c89f0a200571d2"
-  },
-  "docs/GBIF-OBIS_WoRMS.md": {
-    "mtime": 1796050300.9909184,
-    "seen": 1796052205.7992146,
-    "ast_hash": "898a8971005c615755acb385cadefd62",
-    "semantic_hash": "898a8971005c615755acb385cadefd62"
+    "mtime": 1796221501.2631116,
+    "seen": 1796243715.6084495,
+    "ast_hash": "b76402b4291b2aceff4822bf20a4c688",
+    "semantic_hash": "b76402b4291b2aceff4822bf20a4c688"
   },
   "docs/PLAN-Marine SDM for BMD in the NaaVRE-20261125.html": {
     "mtime": 1796050301.0000014,
@@ -1032,10 +990,10 @@
     "semantic_hash": "c37d7d3acb8f103c935a6c08d1ff7937"
   },
   "src/BAT-SDM_MPAEU/README.md": {
-    "mtime": 1796132662.6744092,
-    "seen": 1796155066.9543166,
-    "ast_hash": "2e912946958acd2afae6efcd34313433",
-    "semantic_hash": "2e912946958acd2afae6efcd34313433"
+    "mtime": 1796243416.8808827,
+    "seen": 1796243715.6084495,
+    "ast_hash": "09558cfcb09b3a3f48bec92a4e214873",
+    "semantic_hash": "09558cfcb09b3a3f48bec92a4e214873"
   },
   "src/BAT-SDM_MPAEU/VALIDATION.md": {
     "mtime": 1796050301.0019999,
@@ -1050,16 +1008,16 @@
     "semantic_hash": "4d369e478b1e04b49f53000d1db6b674"
   },
   "src/BAT-eDNA_PEMA/README.md": {
-    "mtime": 1796132662.6026695,
-    "seen": 1796155066.9543166,
-    "ast_hash": "21c7a44fe7c7cca5595ed6dbac7605ea",
-    "semantic_hash": "21c7a44fe7c7cca5595ed6dbac7605ea"
+    "mtime": 1796221502.5814753,
+    "seen": 1796243715.6084495,
+    "ast_hash": "8b25c68c36dbe34ab0bc8eb8ea8a8ede",
+    "semantic_hash": "8b25c68c36dbe34ab0bc8eb8ea8a8ede"
   },
   "src/BAT-eDNA_PEMA/VALIDATION.md": {
-    "mtime": 1796132662.6036663,
-    "seen": 1796155066.9543166,
-    "ast_hash": "de3bf8f9f12977e3ea2aab43bc5755f3",
-    "semantic_hash": "de3bf8f9f12977e3ea2aab43bc5755f3"
+    "mtime": 1796201320.2195642,
+    "seen": 1796243715.6084495,
+    "ast_hash": "19645454416ad4cb1384f3bc3ab9c486",
+    "semantic_hash": "19645454416ad4cb1384f3bc3ab9c486"
   },
   "src/BAT-eDNA_PEMA/tests/configs/16S_dada2_rdp.yaml": {
     "mtime": 1796050301.0174234,
@@ -1138,72 +1096,6 @@
     "seen": 1796052205.7992146,
     "ast_hash": "3c795e805322ed929f9a5f6f9e3d5cde",
     "semantic_hash": "3c795e805322ed929f9a5f6f9e3d5cde"
-  },
-  "src/BAT-eu_protected_marine_lists/README.md": {
-    "mtime": 1796107352.6609533,
-    "seen": 1796155066.9543166,
-    "ast_hash": "21e1fe264af093d54affb548b32178b9",
-    "semantic_hash": "21e1fe264af093d54affb548b32178b9"
-  },
-  "src/BAT-eu_protected_marine_lists/VALIDATION.md": {
-    "mtime": 1796107305.9234824,
-    "seen": 1796155066.9543166,
-    "ast_hash": "43510287295e75829a59c4f8b7a368d6",
-    "semantic_hash": "43510287295e75829a59c4f8b7a368d6"
-  },
-  "src/BAT-eu_protected_marine_lists/raw/_superseded_ospar_2008-06_2014text.txt": {
-    "mtime": 1796047923.1018207,
-    "seen": 1796052205.7992146,
-    "ast_hash": "96e4178c42da48652dc53267b18158dc",
-    "semantic_hash": "96e4178c42da48652dc53267b18158dc"
-  },
-  "src/BAT-eu_protected_marine_lists/raw/barcelona_decision_IG24-7_COP21_2019.txt": {
-    "mtime": 1796048351.9020648,
-    "seen": 1796052205.7992146,
-    "ast_hash": "99b4eb59ec0d804b645ea14fc12844ab",
-    "semantic_hash": "99b4eb59ec0d804b645ea14fc12844ab"
-  },
-  "src/BAT-eu_protected_marine_lists/raw/barcelona_decision_IG26-4_COP23_2023.txt": {
-    "mtime": 1796048024.4839444,
-    "seen": 1796052205.7992146,
-    "ast_hash": "19317788f2cff9e3c5b88c25b83b91cd",
-    "semantic_hash": "19317788f2cff9e3c5b88c25b83b91cd"
-  },
-  "src/BAT-eu_protected_marine_lists/raw/barcelona_decision_IG27-7.txt": {
-    "mtime": 1796048009.0918674,
-    "seen": 1796052205.7992146,
-    "ast_hash": "7125bab347fa233755baf372e7113dbe",
-    "semantic_hash": "7125bab347fa233755baf372e7113dbe"
-  },
-  "src/BAT-eu_protected_marine_lists/raw/barcelona_habitats_reference_list_2019_en.txt": {
-    "mtime": 1796048333.205268,
-    "seen": 1796052205.7992146,
-    "ast_hash": "4327d73539763668623a6a9c6bac766c",
-    "semantic_hash": "4327d73539763668623a6a9c6bac766c"
-  },
-  "src/BAT-eu_protected_marine_lists/raw/barcelona_spabd_protocol_publication942.txt": {
-    "mtime": 1796048024.1601028,
-    "seen": 1796052205.7992146,
-    "ast_hash": "03f0b8a6b00f8dab54f039437803e367",
-    "semantic_hash": "03f0b8a6b00f8dab54f039437803e367"
-  },
-  "src/BAT-eu_protected_marine_lists/raw/helcom_red_list_II_habitats_biotopes_2025.txt": {
-    "mtime": 1796048216.8470266,
-    "seen": 1796052205.7992146,
-    "ast_hash": "c31ec08384345ab56188c2bc02ab8027",
-    "semantic_hash": "c31ec08384345ab56188c2bc02ab8027"
-  },
-  "src/BAT-eu_protected_marine_lists/raw/helcom_red_list_II_species_2025.txt": {
-    "mtime": 1796048110.1739511,
-    "seen": 1796052205.7992146,
-    "ast_hash": "5ecaeb3230d17a7e89bd6f6e4aaaeb54",
-    "semantic_hash": "5ecaeb3230d17a7e89bd6f6e4aaaeb54"
-  },
-  "src/BAT-eu_protected_marine_lists/raw/ospar_agreement_2008-06_list_current.txt": {
-    "mtime": 1796047937.1820338,
-    "seen": 1796052205.7992146,
-    "ast_hash": "5630ce5418cb3e63fed235e3be4541b3",
-    "semantic_hash": "5630ce5418cb3e63fed235e3be4541b3"
   },
   "src/BIO-MPA-mpaeu_map_platform-main/.github/workflows/deploy.yml": {
     "mtime": 1796050301.024513,
@@ -1685,12 +1577,6 @@
     "ast_hash": "12fa6993f5c5c55bdc826dc6559e1314",
     "semantic_hash": "12fa6993f5c5c55bdc826dc6559e1314"
   },
-  "docs/Mapping marine species distributions to inform the design of protected areas in Europe-s41597-026-08549-6_reference.pdf": {
-    "mtime": 1796050300.9989874,
-    "seen": 1796052205.7992146,
-    "ast_hash": "536cfd4e463fba36b1e7cd7b2f2d39aa",
-    "semantic_hash": "536cfd4e463fba36b1e7cd7b2f2d39aa"
-  },
   "src/BIO-MPA-mpaeu_map_platform-main/readme_files/status_14jun24.png": {
     "mtime": 1796050301.1259625,
     "seen": 1796052205.7992146,
@@ -1734,34 +1620,34 @@
     "semantic_hash": "2125f9f9738b30603c21579444d428a7"
   },
   "src/BAT-Policy/fetch_aois.py": {
-    "mtime": 1796155222.4959602,
-    "seen": 1796155492.7774405,
-    "ast_hash": "f78c0c37f1c7a932d2d7bc5edc0980a9",
-    "semantic_hash": "f78c0c37f1c7a932d2d7bc5edc0980a9"
+    "mtime": 1796155870.4282243,
+    "seen": 1796243715.6079395,
+    "ast_hash": "cfa53c2500e088f9f670f953d44c71b9",
+    "semantic_hash": "cfa53c2500e088f9f670f953d44c71b9"
   },
   "src/BAT-Policy/policy_aggregator.py": {
-    "mtime": 1796155222.4980931,
-    "seen": 1796155492.7774405,
-    "ast_hash": "80ab00c7c0b49a15771f2683d88c94a2",
-    "semantic_hash": "80ab00c7c0b49a15771f2683d88c94a2"
+    "mtime": 1796221502.0506155,
+    "seen": 1796243715.6079395,
+    "ast_hash": "f7c9f0b860c629d4d2459d4cdbeb8946",
+    "semantic_hash": "f7c9f0b860c629d4d2459d4cdbeb8946"
   },
   "src/BAT-Policy/run_pilot.sh": {
-    "mtime": 1796138229.7416534,
-    "seen": 1796155066.9543166,
-    "ast_hash": "2130eceff13cfc7065c03b31c749bec2",
-    "semantic_hash": "2130eceff13cfc7065c03b31c749bec2"
+    "mtime": 1796221502.1528978,
+    "seen": 1796243715.6079395,
+    "ast_hash": "e538cd143e63005f679e80fb506fd376",
+    "semantic_hash": "e538cd143e63005f679e80fb506fd376"
   },
   "src/BAT-Policy/run_sdm_batch.py": {
-    "mtime": 1796155222.4994705,
-    "seen": 1796155492.7774405,
-    "ast_hash": "986d274750d73f96e1522eb007fefbee",
-    "semantic_hash": "986d274750d73f96e1522eb007fefbee"
+    "mtime": 1796221502.3047514,
+    "seen": 1796243715.6079395,
+    "ast_hash": "0aa3415cac60ce30fa2a426ab03911a0",
+    "semantic_hash": "0aa3415cac60ce30fa2a426ab03911a0"
   },
   "src/BAT-Policy/tests/test_unit.py": {
-    "mtime": 1796138229.7426534,
-    "seen": 1796155066.9543166,
-    "ast_hash": "23645087d2e759e4e6f9bae34071bac2",
-    "semantic_hash": "23645087d2e759e4e6f9bae34071bac2"
+    "mtime": 1796221502.3717139,
+    "seen": 1796243715.6079395,
+    "ast_hash": "af8bc131277b9aee048535493cf8635c",
+    "semantic_hash": "af8bc131277b9aee048535493cf8635c"
   },
   "src/BAT-Policy/tests/validate_outputs.py": {
     "mtime": 1796138229.7426534,
@@ -1770,16 +1656,16 @@
     "semantic_hash": "d7be9d8f26c321f7eeb488896b7fa46f"
   },
   "src/BAT-SDM_MPAEU/build_species_list.py": {
-    "mtime": 1796118831.2487397,
-    "seen": 1796155066.9543166,
-    "ast_hash": "cdfa4c12d58acf71dea8b99e63ad7050",
-    "semantic_hash": "cdfa4c12d58acf71dea8b99e63ad7050"
+    "mtime": 1796221502.508013,
+    "seen": 1796243715.6079395,
+    "ast_hash": "72d25c8914d8e0cdbacd124b35f5c5fa",
+    "semantic_hash": "72d25c8914d8e0cdbacd124b35f5c5fa"
   },
   "src/BAT-SDM_MPAEU/mpa_sdm_ssp_analysis.py": {
-    "mtime": 1796132662.7775755,
-    "seen": 1796155066.9543166,
-    "ast_hash": "267c2bb5a55751eb0db81aeeb3599538",
-    "semantic_hash": "267c2bb5a55751eb0db81aeeb3599538"
+    "mtime": 1796198810.997172,
+    "seen": 1796243715.6079395,
+    "ast_hash": "7a04c53e253d6c3662857d2c56279119",
+    "semantic_hash": "7a04c53e253d6c3662857d2c56279119"
   },
   "src/BAT-SDM_MPAEU/tests/test_ssp_unit.py": {
     "mtime": 1796132662.675913,
@@ -1788,16 +1674,16 @@
     "semantic_hash": "baf2e93201526cc8c24b3f065396b53f"
   },
   "src/BAT-eDNA_PEMA/edna_biodiversity.py": {
-    "mtime": 1796132662.6050434,
-    "seen": 1796155066.9543166,
-    "ast_hash": "dead21ff8ecf2299e4aa115e32a38755",
-    "semantic_hash": "dead21ff8ecf2299e4aa115e32a38755"
+    "mtime": 1796221502.7934196,
+    "seen": 1796243715.6079395,
+    "ast_hash": "706da277bcfa004c0b155c414d852c9d",
+    "semantic_hash": "706da277bcfa004c0b155c414d852c9d"
   },
   "src/BAT-eDNA_PEMA/run_biodiversity_validation.sh": {
-    "mtime": 1796132662.6060414,
-    "seen": 1796155066.9543166,
-    "ast_hash": "6810b1954758167bd4f1c5b330a3d27c",
-    "semantic_hash": "6810b1954758167bd4f1c5b330a3d27c"
+    "mtime": 1796221502.9152012,
+    "seen": 1796243715.6079395,
+    "ast_hash": "599fad232773a96462fc992854e70ddd",
+    "semantic_hash": "599fad232773a96462fc992854e70ddd"
   },
   "src/BAT-eDNA_PEMA/tests/make_biodiversity_data.py": {
     "mtime": 1796132662.6070395,
@@ -1806,10 +1692,10 @@
     "semantic_hash": "0e5c7d37125ad4ae5ccb1b7fa19f7547"
   },
   "src/BAT-eDNA_PEMA/tests/test_edna_biodiversity.py": {
-    "mtime": 1796132662.6070395,
-    "seen": 1796155066.9543166,
-    "ast_hash": "f156760100d9f36d2aec58b2e699b47c",
-    "semantic_hash": "f156760100d9f36d2aec58b2e699b47c"
+    "mtime": 1796221502.9949508,
+    "seen": 1796243715.6079395,
+    "ast_hash": "aa598725bf202812d03699540e4e21d1",
+    "semantic_hash": "aa598725bf202812d03699540e4e21d1"
   },
   "src/BAT-eDNA_PEMA/tests/validate_biodiversity.py": {
     "mtime": 1796132662.6080403,
@@ -1817,17 +1703,11 @@
     "ast_hash": "c3d4960a8c842ee284c432f1153da6e6",
     "semantic_hash": "c3d4960a8c842ee284c432f1153da6e6"
   },
-  "src/BAT-eu_protected_marine_lists/tests/test_unit.py": {
-    "mtime": 1796106364.0424435,
-    "seen": 1796155066.9543166,
-    "ast_hash": "ca99851f47b11fb828f38dd5acdc5782",
-    "semantic_hash": "ca99851f47b11fb828f38dd5acdc5782"
-  },
   "src/BAT-marine_habitat_diversity/habitat_diversity_analysis.py": {
-    "mtime": 1796132062.3737159,
-    "seen": 1796155066.9543166,
-    "ast_hash": "88aa370776cfa2d58148e2bc9e2508a8",
-    "semantic_hash": "88aa370776cfa2d58148e2bc9e2508a8"
+    "mtime": 1796198915.2741044,
+    "seen": 1796243715.6079395,
+    "ast_hash": "1bbb66ebf4fce8e9d3c9f45dcbc23a1a",
+    "semantic_hash": "1bbb66ebf4fce8e9d3c9f45dcbc23a1a"
   },
   "src/BAT-marine_habitat_diversity/run_validation.sh": {
     "mtime": 1796121031.2474968,
@@ -1866,10 +1746,10 @@
     "semantic_hash": "02c15be60478b2f52e9306ac3033ea86"
   },
   "src/BAT-temporal_trends/temporal_trends_analysis.py": {
-    "mtime": 1796132215.5598905,
-    "seen": 1796155066.9543166,
-    "ast_hash": "27fda84668d19886c232157b6a3e4a86",
-    "semantic_hash": "27fda84668d19886c232157b6a3e4a86"
+    "mtime": 1796221503.3921583,
+    "seen": 1796243715.6084495,
+    "ast_hash": "a5de330a64110a424a0bf0ceec674d20",
+    "semantic_hash": "a5de330a64110a424a0bf0ceec674d20"
   },
   "src/BAT-temporal_trends/tests/conftest.py": {
     "mtime": 1796131973.6129665,
@@ -1920,58 +1800,52 @@
     "semantic_hash": "11e36601061bbea833e1c9d0e56ff6b9"
   },
   ".claude/skills/bat-validate/SKILL.md": {
-    "mtime": 1796155223.2711601,
-    "seen": 1796155492.7789614,
-    "ast_hash": "9d10bb4eae7fe8ef5684d0c68e9abfa2",
-    "semantic_hash": "9d10bb4eae7fe8ef5684d0c68e9abfa2"
+    "mtime": 1796221499.254308,
+    "seen": 1796243715.6084495,
+    "ast_hash": "ab6da16d85b042b2c1495cd35f2cb9d4",
+    "semantic_hash": "ab6da16d85b042b2c1495cd35f2cb9d4"
   },
   ".claude/skills/edna-pema-run/SKILL.md": {
-    "mtime": 1796154777.371553,
-    "seen": 1796155066.9543166,
-    "ast_hash": "c8496b76790cca7ac15fe72c0f5f7afb",
-    "semantic_hash": "c8496b76790cca7ac15fe72c0f5f7afb"
+    "mtime": 1796221499.8104472,
+    "seen": 1796243715.6084495,
+    "ast_hash": "9e1c11b43a50bb2cc5cc1bf8747931c7",
+    "semantic_hash": "9e1c11b43a50bb2cc5cc1bf8747931c7"
   },
   ".claude/skills/habitat-diversity-run/SKILL.md": {
-    "mtime": 1796155223.2741592,
-    "seen": 1796155492.7789614,
-    "ast_hash": "b4da0fbf67c0017c1f79c13e5efb3fdc",
-    "semantic_hash": "b4da0fbf67c0017c1f79c13e5efb3fdc"
+    "mtime": 1796221500.2311642,
+    "seen": 1796243715.6084495,
+    "ast_hash": "6bf41599e27cd90b29d259ab1c10e9a3",
+    "semantic_hash": "6bf41599e27cd90b29d259ab1c10e9a3"
   },
   ".claude/skills/new-bat/SKILL.md": {
-    "mtime": 1796155223.2751598,
-    "seen": 1796155492.7789614,
-    "ast_hash": "bbfd26a74fa56e4cd3cdcd5b2116a1a6",
-    "semantic_hash": "bbfd26a74fa56e4cd3cdcd5b2116a1a6"
+    "mtime": 1796221500.570573,
+    "seen": 1796243715.6084495,
+    "ast_hash": "43ef629d4b58f778a6b189c033fa68f2",
+    "semantic_hash": "43ef629d4b58f778a6b189c033fa68f2"
   },
   ".claude/skills/protected-lists/SKILL.md": {
-    "mtime": 1796155223.2786722,
-    "seen": 1796155492.7789614,
-    "ast_hash": "e6eebd52eb8d30db466f235fe65bcb95",
-    "semantic_hash": "e6eebd52eb8d30db466f235fe65bcb95"
+    "mtime": 1796221500.7287824,
+    "seen": 1796243715.6084495,
+    "ast_hash": "2627c0232ed504effde848c1ceffc724",
+    "semantic_hash": "2627c0232ed504effde848c1ceffc724"
   },
   ".claude/skills/sdm-mpaeu-run/SKILL.md": {
-    "mtime": 1796154778.6143508,
-    "seen": 1796155066.9543166,
-    "ast_hash": "3894a6c9d4be2478c52e53c5a07da3ce",
-    "semantic_hash": "3894a6c9d4be2478c52e53c5a07da3ce"
-  },
-  "docs/marine_natura2000_extents_summary.html": {
-    "mtime": 1796133941.159638,
-    "seen": 1796155066.9543166,
-    "ast_hash": "5e518c0009796d9c67933ae46128e697",
-    "semantic_hash": "5e518c0009796d9c67933ae46128e697"
+    "mtime": 1796221500.8566139,
+    "seen": 1796243715.6084495,
+    "ast_hash": "adbb78ea27e83d7ef92bcaded88551e5",
+    "semantic_hash": "adbb78ea27e83d7ef92bcaded88551e5"
   },
   "src/BAT-Policy/PLAN-BATs_for_policy.md": {
-    "mtime": 1796138224.615944,
-    "seen": 1796155066.9543166,
-    "ast_hash": "fc394b526e78d4d141584b18a3fa87ce",
-    "semantic_hash": "fc394b526e78d4d141584b18a3fa87ce"
+    "mtime": 1796221503.4754198,
+    "seen": 1796243715.6084495,
+    "ast_hash": "03c6251a99a060eba9f071419c5f8198",
+    "semantic_hash": "03c6251a99a060eba9f071419c5f8198"
   },
   "src/BAT-Policy/README.md": {
-    "mtime": 1796155222.4937453,
-    "seen": 1796155492.7789614,
-    "ast_hash": "d8eae7494fbf07ba77082f2a21f5c591",
-    "semantic_hash": "d8eae7494fbf07ba77082f2a21f5c591"
+    "mtime": 1796221501.933764,
+    "seen": 1796243715.6084495,
+    "ast_hash": "3c3e9e5ef8f14e56e24bb47ef24fb892",
+    "semantic_hash": "3c3e9e5ef8f14e56e24bb47ef24fb892"
   },
   "src/BAT-Policy/VALIDATION.md": {
     "mtime": 1796138224.6169503,
@@ -1986,28 +1860,22 @@
     "semantic_hash": "217d3e8d323765e4490c62ed96e83434"
   },
   "src/BAT-eDNA_PEMA/REPORT.md": {
-    "mtime": 1796132662.6036663,
-    "seen": 1796155066.9543166,
-    "ast_hash": "71f7193a861cf5855f5fb8d8b07df706",
-    "semantic_hash": "71f7193a861cf5855f5fb8d8b07df706"
-  },
-  "src/BAT-eu_protected_marine_lists/REPORT.md": {
-    "mtime": 1796107395.3921852,
-    "seen": 1796155066.9543166,
-    "ast_hash": "7fc211eb0630dbfcd87cd185b81fa496",
-    "semantic_hash": "7fc211eb0630dbfcd87cd185b81fa496"
+    "mtime": 1796221502.6992364,
+    "seen": 1796243715.6084495,
+    "ast_hash": "82607ad3d1ae66e848facb18054ecde2",
+    "semantic_hash": "82607ad3d1ae66e848facb18054ecde2"
   },
   "src/BAT-marine_habitat_diversity/README.md": {
-    "mtime": 1796131399.6459804,
-    "seen": 1796155066.9543166,
-    "ast_hash": "a44855ceacd9ea3b59aa21a01fbd457a",
-    "semantic_hash": "a44855ceacd9ea3b59aa21a01fbd457a"
+    "mtime": 1796221503.0691988,
+    "seen": 1796243715.6084495,
+    "ast_hash": "4fa7a69e9a459a5aed0db169a4ddfb90",
+    "semantic_hash": "4fa7a69e9a459a5aed0db169a4ddfb90"
   },
   "src/BAT-marine_habitat_diversity/REPORT.md": {
-    "mtime": 1796131393.421948,
-    "seen": 1796155066.9543166,
-    "ast_hash": "1f4c3677a4721f411d8816ff55fcf084",
-    "semantic_hash": "1f4c3677a4721f411d8816ff55fcf084"
+    "mtime": 1796221503.1502435,
+    "seen": 1796243715.6084495,
+    "ast_hash": "dc953fbbbc655c0d1dbbe4bc97cd9bd3",
+    "semantic_hash": "dc953fbbbc655c0d1dbbe4bc97cd9bd3"
   },
   "src/BAT-marine_habitat_diversity/VALIDATION.md": {
     "mtime": 1796131358.2503972,
@@ -2022,16 +1890,16 @@
     "semantic_hash": "bcdf7fad6f92c3f3b76753c84a6975f5"
   },
   "src/BAT-temporal_trends/README.md": {
-    "mtime": 1796131973.604402,
-    "seen": 1796155066.9543166,
-    "ast_hash": "377995c39d94e519d166cb897c64a5aa",
-    "semantic_hash": "377995c39d94e519d166cb897c64a5aa"
+    "mtime": 1796221503.231515,
+    "seen": 1796243715.6084495,
+    "ast_hash": "ea647d868d4e4b3d329d66c7134c1024",
+    "semantic_hash": "ea647d868d4e4b3d329d66c7134c1024"
   },
   "src/BAT-temporal_trends/REPORT.md": {
-    "mtime": 1796131973.605441,
-    "seen": 1796155066.9543166,
-    "ast_hash": "52e6e5190c244f410bd16cca3dda39f9",
-    "semantic_hash": "52e6e5190c244f410bd16cca3dda39f9"
+    "mtime": 1796221503.312109,
+    "seen": 1796243715.6084495,
+    "ast_hash": "71be0305ac1250da2b64aa8ec8303ea2",
+    "semantic_hash": "71be0305ac1250da2b64aa8ec8303ea2"
   },
   "src/BAT-temporal_trends/VALIDATION.md": {
     "mtime": 1796131973.606512,
@@ -2070,10 +1938,10 @@
     "semantic_hash": "1b2ef12d0612d63f0ede9ad60454e49f"
   },
   ".claude/skills/bundled-data-sync/SKILL.md": {
-    "mtime": 1796155223.2721586,
-    "seen": 1796155492.7789614,
-    "ast_hash": "cd2dbc13275c0cef4e512cf8893fbbca",
-    "semantic_hash": "cd2dbc13275c0cef4e512cf8893fbbca"
+    "mtime": 1796221499.4647925,
+    "seen": 1796243715.6084495,
+    "ast_hash": "dd376b5ef0ed1ed06d785d3f379cd88b",
+    "semantic_hash": "dd376b5ef0ed1ed06d785d3f379cd88b"
   },
   ".claude/skills/policy-brief/SKILL.md": {
     "mtime": 1796155223.2766654,
@@ -2092,5 +1960,299 @@
     "seen": 1796155492.7789614,
     "ast_hash": "bea654cb2acb5980ed1c2400dc269efb",
     "semantic_hash": "bea654cb2acb5980ed1c2400dc269efb"
+  },
+  "docs/DOCS-marine_natura2000_extents_summary-verify.mjs": {
+    "mtime": 1796217925.4452665,
+    "seen": 1796243715.6079395,
+    "ast_hash": "98f04f168766c39014fee3f15dc97069",
+    "semantic_hash": "98f04f168766c39014fee3f15dc97069"
+  },
+  "docs/DOCS-policy_eu_marine_biodiversity_html-build.py": {
+    "mtime": 1796218316.8427708,
+    "seen": 1796243715.6079395,
+    "ast_hash": "ccc9eeb599f1b72e997f7e7890f698a1",
+    "semantic_hash": "ccc9eeb599f1b72e997f7e7890f698a1"
+  },
+  "src/BAT-LIST-Species_Habitats/build_eu_directives.py": {
+    "mtime": 1796219403.6628923,
+    "seen": 1796243715.6079395,
+    "ast_hash": "4bf538fd80a35512bd69129c5fd4c64a",
+    "semantic_hash": "4bf538fd80a35512bd69129c5fd4c64a"
+  },
+  "src/BAT-LIST-Species_Habitats/build_lists.py": {
+    "mtime": 1796198780.8268297,
+    "seen": 1796243715.6079395,
+    "ast_hash": "247ea395b403e84b6f8a438f85cc5cc5",
+    "semantic_hash": "247ea395b403e84b6f8a438f85cc5cc5"
+  },
+  "src/BAT-LIST-Species_Habitats/build_log.json": {
+    "mtime": 1796221527.2663572,
+    "seen": 1796243715.6079395,
+    "ast_hash": "9f0298ee0c88b83d891f80e450b237ce",
+    "semantic_hash": "9f0298ee0c88b83d891f80e450b237ce"
+  },
+  "src/BAT-LIST-Species_Habitats/export_eunis_crosswalk.R": {
+    "mtime": 1796155887.8752892,
+    "seen": 1796243715.6079395,
+    "ast_hash": "c4418e6472b6c92e830becc257abcbc5",
+    "semantic_hash": "c4418e6472b6c92e830becc257abcbc5"
+  },
+  "src/BAT-LIST-Species_Habitats/tests/test_eu_directives.py": {
+    "mtime": 1796219412.0349069,
+    "seen": 1796243715.6079395,
+    "ast_hash": "bb7c5cc0598553f2d43ed8985f78f070",
+    "semantic_hash": "bb7c5cc0598553f2d43ed8985f78f070"
+  },
+  "src/BAT-LIST-Species_Habitats/tests/test_unit.py": {
+    "mtime": 1796106364.0424435,
+    "seen": 1796243715.6079395,
+    "ast_hash": "ca99851f47b11fb828f38dd5acdc5782",
+    "semantic_hash": "ca99851f47b11fb828f38dd5acdc5782"
+  },
+  "src/BAT-LIST-Species_Habitats/validate_lists.py": {
+    "mtime": 1796198792.7124217,
+    "seen": 1796243715.6079395,
+    "ast_hash": "132cf893c20b2cc0cf25b1f87b1e81e2",
+    "semantic_hash": "132cf893c20b2cc0cf25b1f87b1e81e2"
+  },
+  "src/BAT-SDM_MPAEU/build_aois.py": {
+    "mtime": 1796221143.894473,
+    "seen": 1796243715.6079395,
+    "ast_hash": "203d0c395aaa74c6117b82cf250dd9c5",
+    "semantic_hash": "203d0c395aaa74c6117b82cf250dd9c5"
+  },
+  "src/BAT-SDM_MPAEU/tests/test_bundled_aois.py": {
+    "mtime": 1796220929.8696816,
+    "seen": 1796243715.6079395,
+    "ast_hash": "60caf1bfc5d1a50e397f8f01b22d445d",
+    "semantic_hash": "60caf1bfc5d1a50e397f8f01b22d445d"
+  },
+  ".claude/README.md": {
+    "mtime": 1796221498.9988394,
+    "seen": 1796243715.6084495,
+    "ast_hash": "c73be8d8daae38a0500d17b4ca979cfe",
+    "semantic_hash": "c73be8d8daae38a0500d17b4ca979cfe"
+  },
+  "AGENTS.md": {
+    "mtime": 1796164136.0543826,
+    "seen": 1796243715.6084495,
+    "ast_hash": "e1c09755b7dd50d6e4d3063fab4afa54",
+    "semantic_hash": "e1c09755b7dd50d6e4d3063fab4afa54"
+  },
+  "docs/DOCS-GBIF-OBIS_WoRMS.md": {
+    "mtime": 1796050300.9909184,
+    "seen": 1796243715.6084495,
+    "ast_hash": "898a8971005c615755acb385cadefd62",
+    "semantic_hash": "898a8971005c615755acb385cadefd62"
+  },
+  "docs/DOCS-marine_natura2000_extents_summary.html": {
+    "mtime": 1796216546.7516859,
+    "seen": 1796243715.6084495,
+    "ast_hash": "60277c7330c8d94eefe8a1cd1f5cb8a4",
+    "semantic_hash": "60277c7330c8d94eefe8a1cd1f5cb8a4"
+  },
+  "docs/DOCS-policy_eu_marine_biodiversity.md": {
+    "mtime": 1796234582.8759854,
+    "seen": 1796243715.6084495,
+    "ast_hash": "fb422791786a55ad12c87a16732384dc",
+    "semantic_hash": "fb422791786a55ad12c87a16732384dc"
+  },
+  "docs/Project-BMD/BMD-freshwater_sdm_IAS_scan_report.html": {
+    "mtime": 1796050300.9909184,
+    "seen": 1796243715.6084495,
+    "ast_hash": "a89cb7dd3689849b08c89f0a200571d2",
+    "semantic_hash": "a89cb7dd3689849b08c89f0a200571d2"
+  },
+  "docs/Project-MPAEU/BIO-MPA_mpaeu_scan_report.html": {
+    "mtime": 1796050300.9899094,
+    "seen": 1796243715.6084495,
+    "ast_hash": "c707c6caaa8122530d03e4045977fb8e",
+    "semantic_hash": "c707c6caaa8122530d03e4045977fb8e"
+  },
+  "docs/Project-eDNAqua/README.md": {
+    "mtime": 1795607853.786,
+    "seen": 1796243715.6084495,
+    "ast_hash": "fcf1ee62f478eb9d63d46684691b8fa6",
+    "semantic_hash": "fcf1ee62f478eb9d63d46684691b8fa6"
+  },
+  "src/BAT-LIST-Species_Habitats/README.md": {
+    "mtime": 1796219511.178588,
+    "seen": 1796243715.6084495,
+    "ast_hash": "2c140cfe44b1ebcb3e6090c875a3d762",
+    "semantic_hash": "2c140cfe44b1ebcb3e6090c875a3d762"
+  },
+  "src/BAT-LIST-Species_Habitats/REPORT.md": {
+    "mtime": 1796221501.4962783,
+    "seen": 1796243715.6084495,
+    "ast_hash": "063cf6e1be303c5f21eeb4a594b9e891",
+    "semantic_hash": "063cf6e1be303c5f21eeb4a594b9e891"
+  },
+  "src/BAT-LIST-Species_Habitats/VALIDATION.md": {
+    "mtime": 1796198845.628858,
+    "seen": 1796243715.6084495,
+    "ast_hash": "d0e82df7d4842e815ade5bdb06f4d228",
+    "semantic_hash": "d0e82df7d4842e815ade5bdb06f4d228"
+  },
+  "src/BAT-LIST-Species_Habitats/raw/_superseded_ospar_2008-06_2014text.txt": {
+    "mtime": 1796047923.1018207,
+    "seen": 1796243715.6084495,
+    "ast_hash": "96e4178c42da48652dc53267b18158dc",
+    "semantic_hash": "96e4178c42da48652dc53267b18158dc"
+  },
+  "src/BAT-LIST-Species_Habitats/raw/barcelona_decision_IG24-7_COP21_2019.txt": {
+    "mtime": 1796048351.9020648,
+    "seen": 1796243715.6084495,
+    "ast_hash": "99b4eb59ec0d804b645ea14fc12844ab",
+    "semantic_hash": "99b4eb59ec0d804b645ea14fc12844ab"
+  },
+  "src/BAT-LIST-Species_Habitats/raw/barcelona_decision_IG26-4_COP23_2023.txt": {
+    "mtime": 1796048024.4839444,
+    "seen": 1796243715.6084495,
+    "ast_hash": "19317788f2cff9e3c5b88c25b83b91cd",
+    "semantic_hash": "19317788f2cff9e3c5b88c25b83b91cd"
+  },
+  "src/BAT-LIST-Species_Habitats/raw/barcelona_decision_IG27-7.txt": {
+    "mtime": 1796048009.0918674,
+    "seen": 1796243715.6084495,
+    "ast_hash": "7125bab347fa233755baf372e7113dbe",
+    "semantic_hash": "7125bab347fa233755baf372e7113dbe"
+  },
+  "src/BAT-LIST-Species_Habitats/raw/barcelona_habitats_reference_list_2019_en.txt": {
+    "mtime": 1796048333.205268,
+    "seen": 1796243715.6084495,
+    "ast_hash": "4327d73539763668623a6a9c6bac766c",
+    "semantic_hash": "4327d73539763668623a6a9c6bac766c"
+  },
+  "src/BAT-LIST-Species_Habitats/raw/barcelona_spabd_protocol_publication942.txt": {
+    "mtime": 1796048024.1601028,
+    "seen": 1796243715.6084495,
+    "ast_hash": "03f0b8a6b00f8dab54f039437803e367",
+    "semantic_hash": "03f0b8a6b00f8dab54f039437803e367"
+  },
+  "src/BAT-LIST-Species_Habitats/raw/bd_2009-147-EC_consolidated_2019-06-26_eurlex.txt": {
+    "mtime": 1796217608.5208933,
+    "seen": 1796243715.6084495,
+    "ast_hash": "32996e87206fef55a8c4bb2e7ca05751",
+    "semantic_hash": "32996e87206fef55a8c4bb2e7ca05751"
+  },
+  "src/BAT-LIST-Species_Habitats/raw/hd_92-43-EEC_consolidated_2025-07-14_eurlex.txt": {
+    "mtime": 1796217608.5193794,
+    "seen": 1796243715.6084495,
+    "ast_hash": "f5e05214e8de673029ea183dadbadd9f",
+    "semantic_hash": "f5e05214e8de673029ea183dadbadd9f"
+  },
+  "src/BAT-LIST-Species_Habitats/raw/helcom_red_list_II_habitats_biotopes_2025.txt": {
+    "mtime": 1796048216.8470266,
+    "seen": 1796243715.6084495,
+    "ast_hash": "c31ec08384345ab56188c2bc02ab8027",
+    "semantic_hash": "c31ec08384345ab56188c2bc02ab8027"
+  },
+  "src/BAT-LIST-Species_Habitats/raw/helcom_red_list_II_species_2025.txt": {
+    "mtime": 1796048110.1739511,
+    "seen": 1796243715.6084495,
+    "ast_hash": "5ecaeb3230d17a7e89bd6f6e4aaaeb54",
+    "semantic_hash": "5ecaeb3230d17a7e89bd6f6e4aaaeb54"
+  },
+  "src/BAT-LIST-Species_Habitats/raw/ospar_agreement_2008-06_list_current.txt": {
+    "mtime": 1796047937.1820338,
+    "seen": 1796243715.6084495,
+    "ast_hash": "5630ce5418cb3e63fed235e3be4541b3",
+    "semantic_hash": "5630ce5418cb3e63fed235e3be4541b3"
+  },
+  "src/BAT-SDM_MPAEU/REPORT.md": {
+    "mtime": 1796243404.9854436,
+    "seen": 1796243715.6084495,
+    "ast_hash": "93098364a937263bba6161ff7595762b",
+    "semantic_hash": "93098364a937263bba6161ff7595762b"
+  },
+  "docs/Organization-LWE_VLIZ/2021-LWE-VLIZ-Using species distribution models only may underestimate climate change impacts on future marine biodiversity.pdf": {
+    "mtime": 1789116443.134,
+    "seen": 1796243715.6084495,
+    "ast_hash": "05aaf53a89a9ef29cdbf3309fae34572",
+    "semantic_hash": "05aaf53a89a9ef29cdbf3309fae34572"
+  },
+  "docs/Organization-Naturalis/Naturalis-Raes_Aguirre_2018_ch21 A Modeling Framework to\u00a0Estimate and\u00a0Project Species Distributions  in\u00a0Space and\u00a0Time.pdf": {
+    "mtime": 1764231672.966,
+    "seen": 1796243715.6084495,
+    "ast_hash": "7d6a75129829a1bda1e1a52fd405bf99",
+    "semantic_hash": "7d6a75129829a1bda1e1a52fd405bf99"
+  },
+  "docs/Project-BMD/BMD Co-Design Activity Report 005, Spain 2026, T.Wooldridge.docx.pdf": {
+    "mtime": 1796204796.9653966,
+    "seen": 1796243715.6084495,
+    "ast_hash": "f56b0b9f19e2e4b884e8a7ed82940e54",
+    "semantic_hash": "f56b0b9f19e2e4b884e8a7ed82940e54"
+  },
+  "docs/Project-MPAEU/Mapping marine species distributions to inform the design of protected areas in Europe-s41597-026-08549-6_reference.pdf": {
+    "mtime": 1796050300.9989874,
+    "seen": 1796243715.6084495,
+    "ast_hash": "536cfd4e463fba36b1e7cd7b2f2d39aa",
+    "semantic_hash": "536cfd4e463fba36b1e7cd7b2f2d39aa"
+  },
+  "docs/Project-MarcoBolo/MBO_D5.1_Nov-2025.pdf": {
+    "mtime": 1781783420.917,
+    "seen": 1796243715.6084495,
+    "ast_hash": "4e5b87329e053ff0386c75cd73b06f5c",
+    "semantic_hash": "4e5b87329e053ff0386c75cd73b06f5c"
+  },
+  "docs/Project-eDNAqua/WP2_D2.3 Workflows in European aquatic eDNA monitoring_final.pdf": {
+    "mtime": 1782739337.672,
+    "seen": 1796243715.6084495,
+    "ast_hash": "9bded7ac386ea0d8666b4190f0d5afd3",
+    "semantic_hash": "9bded7ac386ea0d8666b4190f0d5afd3"
+  },
+  "docs/Project-eDNAqua/eDNAqua_D4.2.docx-2.pdf": {
+    "mtime": 1795607760.574,
+    "seen": 1796243715.6084495,
+    "ast_hash": "d7c8702689bdbe082942c03f46823417",
+    "semantic_hash": "d7c8702689bdbe082942c03f46823417"
+  },
+  "docs/References/02-SDM_20080328-Modeling of species distributions with Maxent new extensions and a comprehensive evaluation.pdf": {
+    "mtime": 1782906202.093,
+    "seen": 1796243715.6084495,
+    "ast_hash": "ac43adb775670116423be9828a2b17af",
+    "semantic_hash": "ac43adb775670116423be9828a2b17af"
+  },
+  "docs/References/02-SDM_20210125-Maxent_tutorial_2021.pdf": {
+    "mtime": 1782905976.597,
+    "seen": 1796243715.6084495,
+    "ast_hash": "6c6cb6765600084e9406714df012d415",
+    "semantic_hash": "6c6cb6765600084e9406714df012d415"
+  },
+  "docs/References/2009-Modelling the spatial distribution of Natura 2000 habitats across Europe.pdf": {
+    "mtime": 1788959867.595,
+    "seen": 1796243715.6084495,
+    "ast_hash": "a3ba1d5e368a7b70577447a941ff7e8e",
+    "semantic_hash": "a3ba1d5e368a7b70577447a941ff7e8e"
+  },
+  "docs/References/2020-An open-source framework to model present and future marine species distributions at local scale.pdf": {
+    "mtime": 1788770439.106,
+    "seen": 1796243715.6084495,
+    "ast_hash": "3ac51b0baa1707a1884e5a6551452d74",
+    "semantic_hash": "3ac51b0baa1707a1884e5a6551452d74"
+  },
+  "docs/References/2024-An open science automatic workflow for multi-model species distribution estimation.pdf": {
+    "mtime": 1789116784.715,
+    "seen": 1796243715.6084495,
+    "ast_hash": "07e6d9037f20274f5f65e2c3b658c97c",
+    "semantic_hash": "07e6d9037f20274f5f65e2c3b658c97c"
+  },
+  "docs/References/2026-Modelling habitat suitability and estimating protected areas coverage for Falco cherrug across its wintering habitats.pdf": {
+    "mtime": 1789115789.788,
+    "seen": 1796243715.6084495,
+    "ast_hash": "8e8ad92a00beac031abdf8fa2a9d615a",
+    "semantic_hash": "8e8ad92a00beac031abdf8fa2a9d615a"
+  },
+  "docs/BMD-BAT-Dashboard-v1_IRP2.png": {
+    "mtime": 1796224113.8974037,
+    "seen": 1796243715.6084495,
+    "ast_hash": "59fbcb0e142e1c1b6cbc2747abf76682",
+    "semantic_hash": "59fbcb0e142e1c1b6cbc2747abf76682"
+  },
+  "docs/BMD-BAT-Dashboard-v2_D5.2.png": {
+    "mtime": 1796224499.76229,
+    "seen": 1796243715.6084495,
+    "ast_hash": "8a4733b942a94a06f5934bc52321288b",
+    "semantic_hash": "8a4733b942a94a06f5934bc52321288b"
   }
 }

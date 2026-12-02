@@ -27,6 +27,10 @@ src/BIO-MPA-mpaeu_map_platform-main/index.html
 src/BIO-MPA-mpaeu_maps-main/index.html
 src/Example-BMD-SDMExample/sdm_example.html
 src/Example-BMD-SDMExample/sdm_example_files/
+# The EU marine policy report is graphed from its English .md; the .html is built
+# from it and the .zh.md is a translation
+docs/DOCS-policy_eu_marine_biodiversity.html
+docs/DOCS-policy_eu_marine_biodiversity.zh.md
 
 # ---------- Logos, icons and Jekyll scaffolding ----------
 src/BIO-MPA-mpaeu_maps-main/logos/

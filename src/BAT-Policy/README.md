@@ -175,6 +175,7 @@ run on a cluster.
 
 | Path | Purpose |
 |---|---|
+| [`POLICY.md`](POLICY.md) | EU legal and policy framework (Habitats/Birds Directives, MSFD, Nature Restoration Regulation, 30x30, CFP, regional seas, …) mapped to the BAT outputs, with a sourced findings table (status Dec 2026) |
 | `PLAN-BATs_for_policy.md` | The plan this folder implements (all BAT outputs → policy uses, use cases, gaps, roadmap) |
 | `policy_aggregator.py` | The aggregator |
 | `fetch_aois.py`, `aoi/` | AOI library and its builder |

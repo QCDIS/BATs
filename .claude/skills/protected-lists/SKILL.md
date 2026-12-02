@@ -11,6 +11,7 @@ Reference: `src/BAT-eu_protected_marine_lists/README.md` (column definitions, so
 
 Read the CSVs with pandas, and pass `dtype={"obis_taxon_id": "Int64", "gbif_taxon_key": "Int64", "mpaeu_taxonid": "Int64"}` so ids are not turned into floats.
 
+- `eu_directives.csv` (1,445 taxa, **all groups, not only marine**): every name listed in HD Annexes II/IV/V, BD Annexes I/II/III and Reg. 2019/1241 Annex I, one row per name as listed (not merged on AphiaID). Annex flags are in `hd_annex_*`, `bd_annex_*` and `eu_2019_1241_annex_i`. Ids are matched by name, with synonyms resolved: `worms_accepted_aphiaid`, `obis_taxon_id`, `gbif_accepted_key`, `col_accepted_id` and `eunis_species_id`. Rebuild with `python build_eu_directives.py` (`--parse-only` = no network); method and coverage are in the README section "`eu_directives.csv`".
 - `eu_protected_marine_species.csv` (406 taxa, one row per accepted AphiaID):
   - listing columns: `hd_annex`, `bd_annex_i`, `ospar`, `barcelona_annex`, `helcom_category`, `other_lists`;
   - ids: `aphiaid` (authoritative), `mpaeu_taxonid` + `has_mpaeu_sdm` + `mpaeu_license`, `gbif_taxon_key` (+ match type/confidence), `obis_taxon_id` (+ `obis_records`, `obis_xcheck`), `col_id` (+ `col_dataset`, `col_source`, `col_xcheck`).

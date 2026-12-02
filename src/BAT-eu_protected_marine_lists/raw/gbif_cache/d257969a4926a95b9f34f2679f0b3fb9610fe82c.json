@@ -1,0 +1,1 @@
+{"url": "https://api.gbif.org/v1/species/match?name=Leucobryum+glaucum&strict=true&verbose=false&kingdom=Fungi&rank=SPECIES", "data": {"note": "No match because of too little confidence", "matchType": "NONE", "synonym": false}}

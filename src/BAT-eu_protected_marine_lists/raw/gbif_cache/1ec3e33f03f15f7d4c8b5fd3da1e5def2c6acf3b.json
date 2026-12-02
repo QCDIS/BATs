@@ -1,0 +1,1 @@
+{"url": "https://api.gbif.org/v1/species/match?name=Scrophularia+berminii&strict=true&verbose=false&kingdom=Plantae&rank=SPECIES&authorship=Hoffmanns+%26+Link", "data": {"matchType": "NONE", "synonym": false}}

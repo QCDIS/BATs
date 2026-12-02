@@ -1,0 +1,1 @@
+{"url": "https://api.gbif.org/v1/species/match?name=Teucrium+salviastrum+subsp.+salviastrum&strict=true&verbose=false&kingdom=Plantae&rank=SUBSPECIES&authorship=Schreber", "data": {"matchType": "NONE", "synonym": false}}

@@ -6,9 +6,12 @@ This folder holds two CSV files of the **marine** species and habitats protected
 |---|---|
 | `eu_protected_marine_species.csv` | 406 marine/brackish taxa (one row per WoRMS accepted AphiaID, all sources merged), with GBIF Backbone keys, OBIS taxon ids and Catalogue of Life ids |
 | `eu_protected_marine_habitats.csv` | 314 protected/threatened marine habitat types (HD Annex I, OSPAR, Barcelona, HELCOM) |
+| `eu_directives.csv` | **All** 1,445 taxa (every group, not only marine) listed in the Habitats Directive Annexes II/IV/V, the Birds Directive Annexes I/II/III and Reg. (EU) 2019/1241 Annex I, with the listed names mapped to WoRMS, OBIS, GBIF, Catalogue of Life and EUNIS. See [below](#eu_directivescsv-all-species-of-the-eu-nature-directives) |
 | `build_lists.py` | Regenerates both CSVs from `raw/` (with cached WoRMS responses) |
+| `build_eu_directives.py` | Regenerates `eu_directives.csv` from the EUR-Lex texts in `raw/` (reuses the API clients and caches of `build_lists.py`) |
 | `validate_lists.py` | Runs the checks and rewrites `VALIDATION.md` |
 | `tests/test_unit.py` | Offline unit tests of the OBIS/COL matching rules (`python -m pytest -q tests`) |
+| `tests/test_eu_directives.py` | Offline tests of the legal-text parsing and name cleaning of `build_eu_directives.py` |
 | `export_eunis_crosswalk.R` | Exports the EUNIS 2022 ↔ Annex I crosswalk from the CRAN package (already run, output in `raw/eunis/`) |
 | `VALIDATION.md` | The checks and their actual results, the unresolved names, the exclusions and the cross-checks |
 | `build_log.json` | Machine-readable build log: unresolved names, fuzzy matches, expansions, exclusions |
@@ -242,6 +245,91 @@ For licensing, all 333 linked SDMs are `CC-BY-NC` in `species-details.csv`. Keep
 hb = pd.read_csv("eu_protected_marine_habitats.csv")
 products = sorted({p for v in hb["mpaeu_habitat_product"].dropna() for p in v.split(";")})
 ```
+
+## `eu_directives.csv`: all species of the EU nature directives
+
+`build_eu_directives.py` lists **every** taxon in the EU nature directives, terrestrial and freshwater as well as marine, and maps the names to five registries. Unlike `eu_protected_marine_species.csv`, it keeps the names as the acts print them. It does not filter to marine taxa, and it does not merge rows on a WoRMS AphiaID.
+
+```powershell
+python build_eu_directives.py               # offline when raw/*_cache already holds the answers
+```
+```powershell
+python build_eu_directives.py --parse-only  # parse the legal texts only and print the listings (no network)
+```
+
+Options: `--out` / `EU_DIRECTIVES_CSV` (default `eu_directives.csv`) and `--delay` / `PROTECTED_LISTS_DELAY`. The exit codes are the same as for `build_lists.py`.
+
+**Sources** (in `raw/`):
+
+| Act | Annexes | File |
+|---|---|---|
+| Habitats Directive 92/43/EEC, consolidated 2025-07-14 | II, IV, V (animals and plants) | `hd_92-43-EEC_consolidated_2025-07-14_eurlex.txt` (full EUR-Lex page text, saved 2026-12-02) |
+| Birds Directive 2009/147/EC, consolidated 2019-06-26 | I, II (parts A/B), III (parts A/B) | `bd_2009-147-EC_consolidated_2019-06-26_eurlex.txt` (idem) |
+| Regulation (EU) 2019/1241, consolidated 2026-01-01 | Annex I, prohibited species | `eu_2019-1241_annex_I_prohibited_species_transcribed.tsv` (shared with `build_lists.py`) |
+
+The Habitats and Birds Directives are the only EU directives with species annexes; the MSFD and the WFD list none. Reg. 2019/1241 is included as the EU fisheries act that protects named species. The EU Wildlife Trade Regulation (CITES annexes) and the Invasive Alien Species Union list are **not** included.
+
+**Rules applied when reading the annexes**
+
+- The Annex II symbols are read as the preamble defines them: `*` = priority species, `(o)` = Annex II only, `(V)` = also in Annex V.
+- Annex IV(b) says it contains all Annex II(b) plants. Annex II(b) plants without `(o)`/`(V)` are therefore flagged Annex IV.
+- Higher taxa stay **one row at their own rank** and are not expanded to species: CETACEA, MICROCHIROPTERA, Gliridae, Phocidae/Acipenseridae "not in Annex IV", *Alosa*/*Barbus*/*Coregonus*/*Zingel*/*Eudontomyzon*/*Phoxinellus*/*Sphagnum*/*Lycopodium* spp., *Cladonia* subg. *Cladina*, Rhinobatidae and *Palinurus*.
+- Subspecies are looked up as subspecies and are **not** given the ids of their species.
+
+**How names are mapped.** Each registry is queried with the listed name. If that fails, the old names printed in parentheses are tried. Synonyms are then resolved to that registry's accepted name.
+
+| Registry | Method |
+|---|---|
+| WoRMS | `AphiaRecordsByMatchNames` (marine_only=false). A non-exact match must agree with the act on kingdom and on the number of name parts, with genus ≥ 0.9 and epithets ≥ 0.8 similar. |
+| OBIS | `/v3/taxon/{accepted AphiaID}` plus the record count. No AphiaID means no OBIS id. |
+| GBIF | Backbone `/v1/species/match` (strict, kingdom hint). Homonyms are retried with the authorship printed in the act, then the v2 match API is tried. FUZZY matches are accepted at ≥ 90. |
+| COL | ChecklistBank `match/nameusage` on COL26.11 (homonyms retried with the printed authorship), then COL26.11 XR. |
+| EUNIS | Offline lookup of the canonical name in the EUNIS species checklist (`raw/eunis_species/`, EEA DwC-A of 2010). Links go to `https://eunis.eea.europa.eu/species/{id}`. |
+
+**Columns:**
+
+| Group | Columns |
+|---|---|
+| Listing | `scientific_name`, `authorship_as_printed`, `rank_listed`, `names_as_printed`, `group_as_printed`, `kingdom` |
+| Habitats Directive | `hd_annex_ii`, `hd_annex_iv`, `hd_annex_v`, `hd_priority`, `hd_symbol`, `hd_macaronesia` |
+| Birds Directive | `bd_annex_i`, `bd_annex_ii` (`IIA`/`IIB`), `bd_annex_iii` (`IIIA`/`IIIB`) |
+| Reg. 2019/1241 and summary | `eu_2019_1241_annex_i` (item, common name, area), `acts` |
+| WoRMS | `worms_aphiaid` (matched record), `worms_scientific_name`, `worms_status`, `worms_match_type`, `worms_accepted_aphiaid`, `worms_accepted_name`, `worms_rank`, `worms_environment` (marine;brackish;freshwater;terrestrial) |
+| OBIS | `obis_taxon_id`, `obis_scientific_name`, `obis_records` |
+| GBIF | `gbif_usage_key`, `gbif_scientific_name`, `gbif_match_type`, `gbif_confidence`, `gbif_status`, `gbif_accepted_key`, `gbif_accepted_name`, `gbif_kingdom` … `gbif_family` |
+| COL | `col_id`, `col_scientific_name`, `col_match_type`, `col_status`, `col_accepted_id`, `col_accepted_name`, `col_dataset` |
+| EUNIS | `eunis_species_id`, `eunis_scientific_name`, `eunis_valid_name`, `eunis_url` |
+| Remarks | `listing_qualifiers` (population restrictions printed in the act), `notes` (alternative names used, non-exact matches marked "(check)", XR-only COL ids) |
+
+Use the `*_accepted_*` columns to join with other data; the matched record can be a synonym.
+
+**Coverage** (build of 2026-12-02): 1,445 taxa from 1,694 listings.
+
+- By act:
+  - Habitats Directive: 1,147 taxa (Annex II 903, Annex IV 931, Annex V 85; 257 priority).
+  - Birds Directive: 271 taxa (Annex I 193, Annex II 83, Annex III 28).
+  - Reg. 2019/1241: 34 taxa.
+- By rank: 1,318 species, 111 subspecies, 16 higher taxa.
+
+| Registry | Animals (767) | Plants (677) | Fungi (1) | All |
+|---|---|---|---|---|
+| WoRMS accepted AphiaID | 408 | 107 | 1 | 516 |
+| OBIS taxon id | 408 | 106 | 1 | 515 |
+| GBIF accepted key | 761 | 673 | 1 | 1,435 |
+| COL accepted id | 757 | 657 | 0 | 1,414 (60 from XR) |
+| EUNIS species id | 750 | 675 | 0 | 1,425 |
+
+WoRMS and OBIS cover mainly marine, brackish and freshwater taxa, so most terrestrial plants and insects have no id there; this is expected. 162 taxa are marine or brackish according to WoRMS.
+
+GBIF matches: 1,377 EXACT, 42 FUZZY and 16 VARIANT. These are mostly spelling variants in the acts, e.g. *Vipera seoanni* → *seoanei* and *Telescopus falax* → *fallax*, and are flagged "(check)" in `notes`.
+
+Names without a GBIF key: *Catopta thrips*, *Proterebia afra dalmata*, *Rhynchosinapis erucastrum* subsp. *cintrana*, Microchiroptera, *Stellio stellio*, *Coluber caspius*, *Erebia sudetica*, *Scrophularia berminii* and two plant autonyms.
+
+**Limitations**
+
+- The EUNIS checklist is the 2010 export: names described or renamed since then have no EUNIS id.
+- The rows are the taxa as listed, not current taxonomy. One accepted taxon can appear in several rows: an old name plus a subspecies, or a name listed in two acts under different spellings. Group on `gbif_accepted_key` or `worms_accepted_aphiaid` if you need one row per accepted taxon.
+- The population qualifiers ("except the Finnish populations", "only in fresh water") are kept as text in `listing_qualifiers`. They decide where a listing applies legally; read them before using the annex flags.
 
 ## Known limitations and flags
 

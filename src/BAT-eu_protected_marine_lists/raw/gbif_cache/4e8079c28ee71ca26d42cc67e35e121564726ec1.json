@@ -1,0 +1,1 @@
+{"url": "https://api.gbif.org/v1/species/match?name=Scrophularia+grandiflora+subsp.+grandiflora&strict=true&verbose=false&kingdom=Plantae&rank=SUBSPECIES&authorship=DC.", "data": {"matchType": "NONE", "synonym": false}}

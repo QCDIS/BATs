@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
 <style>
-:root{--ink:#172b3a;--muted:#607384;--line:#dce5eb;--paper:#f5f8fa;--blue:#176b9b;--teal:#138477;--orange:#c46a27}
+:root{--ink:#172b3a;--muted:#607384;--line:#dce5eb;--paper:#f5f8fa;--blue:#176b9b;--teal:#138477;--orange:#c46a27;--study:#8e44ad}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
 header{background:linear-gradient(120deg,#123b56,#176b82);color:white;padding:42px max(22px,calc((100% - 1120px)/2))}
 header h1{font-size:clamp(26px,4vw,40px);line-height:1.15;margin:0 0 12px}header p{max-width:780px;margin:0;color:#e3f0f5}
@@ -33,6 +33,8 @@ code,.coords{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;backgrou
 .small{font-size:13px;color:var(--muted)}footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
 .marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:#c46a2733}.marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background:#c46a27;color:white;font-weight:750}
 .habitat-cluster{background:#4c78a833}.habitat-cluster div{background:#4c78a8;color:white}
+.study-label{background:none;border:0}.study-label span{display:inline-block;transform:translate(-50%,-50%);white-space:nowrap;background:#ffffffe6;border:1.5px solid var(--study);border-radius:12px;padding:2px 8px;font:700 12px/1.3 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#5b2377;box-shadow:0 1px 4px #0002;cursor:pointer}.study-label.align-left span{transform:translate(6px,-50%)}.study-label.align-right span{transform:translate(calc(-100% - 6px),-50%)}
+.show-on-map{margin-top:8px;font:600 12px/1.2 inherit;color:#5b2377;background:#f4ecf8;border:1px solid #dcc6e8;border-radius:16px;padding:5px 11px;cursor:pointer}.show-on-map:hover,.show-on-map:focus-visible{background:#e9d9f2}
 @media(max-width:760px){.grid{grid-template-columns:1fr}#map{height:430px}header{padding-top:30px;padding-bottom:30px}main{padding-left:14px;padding-right:14px}table{display:block;overflow-x:auto;white-space:normal}}
 </style>
 </head>
@@ -48,12 +50,12 @@ code,.coords{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;backgrou
   <h2>What the named areas refer to</h2>
   <p class="lead">The list mixes specific marine locations, a broad sea, a continental-scale modelling domain and one likely technical dataset label. They should not be treated as equivalent spatial units.</p>
   <div class="grid">
-    <article class="card"><span class="tag">Local marine area</span><h3>Iroise Sea</h3><p>Off western Brittany, France, in the Atlantic. Includes coastal and offshore habitats; associated with the Iroise Marine Natural Park.</p></article>
-    <article class="card"><span class="tag">Offshore feature / protected area</span><h3>Dogger Bank</h3><p>A shallow sandbank in the central North Sea, between the UK and continental northwestern Europe. Important for benthic habitats, fish and seabirds.</p></article>
-    <article class="card"><span class="tag">Regional sea</span><h3>North Sea</h3><p>A large marine region between Great Britain and mainland northwestern Europe. It is not a single protected site.</p></article>
-    <article class="card"><span class="tag">Broad modelling domain</span><h3>Europe extent</h3><p>A project- or dataset-defined spatial domain. Its exact boundary must be taken from the relevant configuration or study specification.</p></article>
-    <article class="card"><span class="tag">Technical label — verify</span><h3>Offline Iroise</h3><p>Probably an offline/local copy or execution variant of the Iroise study area, rather than a separate geographical region. Confirm against the software or dataset that uses this label.</p></article>
-    <article class="card"><span class="tag">Local marine area</span><h3>Cap de Creus</h3><p>On the northeastern Catalan coast of Spain, in the Mediterranean. Known for rocky seabeds, reefs and seagrass habitats; associated with Cap de Creus Natural Park.</p></article>
+    <article class="card"><span class="tag">Local marine area</span><h3>Iroise Sea</h3><p>Off western Brittany, France, in the Atlantic. Includes coastal and offshore habitats; associated with the Iroise Marine Natural Park.</p><button type="button" class="show-on-map" data-area="iroise">Show on map</button></article>
+    <article class="card"><span class="tag">Offshore feature / protected area</span><h3>Dogger Bank</h3><p>A shallow sandbank in the central North Sea, between the UK and continental northwestern Europe. Important for benthic habitats, fish and seabirds.</p><button type="button" class="show-on-map" data-area="dogger">Show on map</button></article>
+    <article class="card"><span class="tag">Regional sea</span><h3>North Sea</h3><p>A large marine region between Great Britain and mainland northwestern Europe. It is not a single protected site.</p><button type="button" class="show-on-map" data-area="northsea">Show on map</button></article>
+    <article class="card"><span class="tag">Broad modelling domain</span><h3>Europe extent</h3><p>A project- or dataset-defined spatial domain. Its exact boundary must be taken from the relevant configuration or study specification.</p><button type="button" class="show-on-map" data-area="extentA">Show Extent A on map</button></article>
+    <article class="card"><span class="tag">Technical label — verify</span><h3>Offline Iroise</h3><p>Probably an offline/local copy or execution variant of the Iroise study area, rather than a separate geographical region. Confirm against the software or dataset that uses this label. In this repository it matches the bundled Iroise sample of the habitat diversity BAT, whose AOI is the Iroise layer on the map.</p><button type="button" class="show-on-map" data-area="iroise">Show on map</button></article>
+    <article class="card"><span class="tag">Local marine area</span><h3>Cap de Creus</h3><p>On the northeastern Catalan coast of Spain, in the Mediterranean. Known for rocky seabeds, reefs and seagrass habitats; associated with Cap de Creus Natural Park.</p><button type="button" class="show-on-map" data-area="capdecreus">Show on map</button></article>
   </div>
 </section>
 
@@ -67,11 +69,12 @@ code,.coords{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;backgrou
     <article class="card"><span class="tag">2009 Europe-wide dataset</span><h3>211</h3><p><b>Habitat codes</b><br><span class="small">Distinct non-null <code>N2KHabitatCode</code> values</span><br><a href="https://services6.arcgis.com/IrCHt1arNMmYtNtb/arcgis/rest/services/European_protected_sites_2009/FeatureServer/0/query?where=habitatCode%20IS%20NOT%20NULL&amp;outFields=habitatCode%2CdescriptionEn%2CSITECODE&amp;returnGeometry=false&amp;returnDistinctValues=true&amp;f=html" target="_blank" rel="noopener">Habitat records reference ↗</a></p></article>
   </div>
   <div class="mapwrap">
-    <div class="maphead"><h3>Study extents and Natura 2000 layers</h3><p>Toggle Extent A, Extent B, site points, and site polygons independently. The Natura layer is a historical 2009 Europe-wide copy.</p></div>
+    <div class="maphead"><h3>Study extents and Natura 2000 layers</h3><p>Toggle Extent A, Extent B, the study areas, site points, and site polygons independently. The Natura layer is a historical 2009 Europe-wide copy.</p><p>Study areas use the geometries the BATs in this repository run on: the habitat diversity BAT's Iroise AOI, the Natura 2000 site polygons of Dogger Bank and the Cap de Creus canyon system, and the BAT-Policy North Sea reference box. Click a purple label for its source.</p></div>
     <div id="map" role="application" aria-label="Interactive map showing Extent A, Extent B, Natura 2000 sites and site–habitat associations"></div>
     <div class="legend" aria-label="Map layer legend and loading status" aria-live="polite">
       <span class="key"><span class="swatch" style="border-color:#176b9b;background:#176b9b22"></span>Extent A</span>
       <span class="key"><span class="swatch" style="border-color:#138477;background:#13847722"></span>Extent B</span>
+      <span class="key"><span class="swatch" style="border-color:#8e44ad;background:#8e44ad22;border-style:dashed"></span>Study areas</span>
       <span class="key"><span class="swatch" style="border-color:#c46a27;background:#c46a27;border-radius:50%;width:12px;height:12px"></span>N2K Sites <span id="points-status" class="layer-status loading">Loading…</span></span>
       <span class="key"><span class="swatch" style="border-color:#4c78a8;background:#4c78a822"></span>N2K Habitats <span id="polygons-status" class="layer-status loading">Loading…</span></span>
       <span id="map-zoom-status" class="zoom-level" aria-label="Current map zoom level">Map zoom z0</span>
@@ -125,7 +128,7 @@ code,.coords{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;backgrou
   <div class="info"><b>NWE means North-West Europe.</b> In the Interreg North-West Europe programme context, the programme area is a defined transnational cooperation area, not a synonym for the North Sea and not automatically the same as a marine modelling extent. Always use the project's own boundary layer.</div>
 </section>
 <footer>
-  <p><b>Map data:</b> © OpenStreetMap contributors; the Europe-wide Natura 2000 site layer is a 2009 historical copy hosted as a public ArcGIS Feature Service. It is not a current replacement for the latest EEA release. The map uses Leaflet and external map services, so an internet connection is required.</p>
+  <p><b>Map data:</b> © OpenStreetMap contributors; the Europe-wide Natura 2000 site layer is a 2009 historical copy hosted as a public ArcGIS Feature Service. It is not a current replacement for the latest EEA release. The study-area polygons for Dogger Bank (NL2008001, DE1003301) and the Cap de Creus canyon system (ESZZ16001) are EEA Natura 2000 boundaries from the EMODnet Human Activities WFS (retrieved 2026-12-01, as used by BAT-Policy); the Iroise and North Sea rectangles are the AOIs defined by the habitat diversity BAT and BAT-Policy. The map uses Leaflet and external map services, so an internet connection is required.</p>
   <p><b>Scope:</b> This page summarizes the discussion and preserves its assumptions and caveats. Place descriptions are orientation-level summaries; verify site designations, boundaries and dataset versions against authoritative sources before scientific analysis.</p>
 </footer>
 </main>
@@ -133,6 +136,8 @@ code,.coords{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;backgrou
  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
+// Natura 2000 boundaries of the study-area sites (EMODnet Human Activities WFS, retrieved 2026-12-01; copied from src/BAT-Policy/aoi, rounded to 4 decimals).
+const studyAreaSiteGeometries={"NL2008001":{"type":"MultiPolygon","coordinates":[[[[2.7633,54.3789],[2.8985,54.6204],[2.957,54.7704],[3.0834,55.0806],[3.2112,55.3819],[3.2522,55.4809],[3.6358,55.6451],[4.2601,55.3652],[2.7633,54.3789]]]]},"DE1003301":{"type":"MultiPolygon","coordinates":[[[[4.6999,55.4398],[4.2608,55.3651],[4.2586,55.3661],[4.2464,55.3717],[4.2341,55.3773],[4.2219,55.3828],[4.2096,55.3884],[4.1974,55.394],[4.1851,55.3995],[4.1729,55.4051],[4.1606,55.4107],[4.1484,55.4162],[4.1361,55.4218],[4.1238,55.4274],[4.1115,55.4329],[4.0993,55.4385],[4.087,55.444],[4.0747,55.4496],[4.0624,55.4552],[4.0501,55.4607],[4.0378,55.4663],[4.0255,55.4718],[4.0132,55.4774],[4.0009,55.4829],[3.9886,55.4885],[3.9763,55.494],[3.964,55.4996],[3.9517,55.5051],[3.9394,55.5107],[3.927,55.5162],[3.9147,55.5217],[3.9024,55.5273],[3.89,55.5328],[3.8777,55.5384],[3.8654,55.5439],[3.853,55.5494],[3.8407,55.555],[3.8283,55.5605],[3.816,55.566],[3.8036,55.5715],[3.7912,55.5771],[3.7789,55.5826],[3.7665,55.5881],[3.7541,55.5937],[3.7418,55.5992],[3.7294,55.6047],[3.717,55.6102],[3.7046,55.6157],[3.6922,55.6213],[3.6798,55.6268],[3.6674,55.6323],[3.655,55.6378],[3.6426,55.6433],[3.6376,55.6456],[4.0192,55.8101],[4.0204,55.8099],[4.0356,55.8074],[4.0508,55.8049],[4.0661,55.8024],[4.0813,55.7999],[4.0965,55.7973],[4.1117,55.7948],[4.1269,55.7923],[4.1422,55.7898],[4.1574,55.7872],[4.1726,55.7847],[4.1878,55.7822],[4.203,55.7797],[4.2182,55.7771],[4.2334,55.7746],[4.2486,55.772],[4.2583,55.765],[4.268,55.7579],[4.2777,55.7508],[4.2874,55.7438],[4.2971,55.7367],[4.3068,55.7296],[4.3164,55.7225],[4.3261,55.7155],[4.3358,55.7084],[4.3455,55.7013],[4.3551,55.6942],[4.3648,55.6872],[4.3745,55.6801],[4.3841,55.673],[4.3938,55.6659],[4.4034,55.6589],[4.4131,55.6518],[4.4227,55.6447],[4.4324,55.6376],[4.442,55.6305],[4.4516,55.6234],[4.4613,55.6164],[4.4709,55.6093],[4.4805,55.6022],[4.4901,55.5951],[4.4998,55.588],[4.5094,55.5809],[4.519,55.5738],[4.5286,55.5667],[4.5382,55.5597],[4.5478,55.5526],[4.5574,55.5455],[4.567,55.5384],[4.5766,55.5313],[4.5862,55.5242],[4.5957,55.5171],[4.6053,55.51],[4.6149,55.5029],[4.6245,55.4958],[4.634,55.4887],[4.6436,55.4816],[4.6532,55.4745],[4.6627,55.4674],[4.6723,55.4603],[4.6818,55.4532],[4.6914,55.4461],[4.6999,55.4398]]]]},"ESZZ16001":{"type":"MultiPolygon","coordinates":[[[[3.5961,42.234],[3.3958,42.2349],[3.2961,42.2352],[3.267,42.2353],[3.2669,42.2353],[3.267,42.2354],[3.267,42.2354],[3.2791,42.2472],[3.2793,42.2474],[3.2802,42.2482],[3.286,42.2538],[3.3245,42.3048],[3.3246,42.3049],[3.3246,42.3049],[3.3305,42.3126],[3.3309,42.3142],[3.3309,42.3142],[3.3321,42.3184],[3.3321,42.3185],[3.3324,42.3196],[3.3324,42.3196],[3.3325,42.3197],[3.3326,42.32],[3.3325,42.32],[3.3325,42.32],[3.3325,42.32],[3.3325,42.32],[3.3325,42.32],[3.3325,42.32],[3.3325,42.32],[3.3324,42.3201],[3.3319,42.3204],[3.3319,42.3204],[3.3251,42.3248],[3.3251,42.3248],[3.3246,42.3252],[3.3244,42.3253],[3.3231,42.3261],[3.3229,42.3262],[3.3228,42.3263],[3.3228,42.3263],[3.3183,42.3282],[3.3183,42.3282],[3.3183,42.3282],[3.3108,42.3315],[3.3107,42.3315],[3.304,42.3344],[3.304,42.3344],[3.304,42.3345],[3.283,42.3436],[3.2828,42.3437],[3.2808,42.3446],[3.2807,42.3446],[3.2577,42.3546],[3.2577,42.3546],[3.2572,42.3548],[3.2571,42.3549],[3.257,42.3549],[3.2569,42.3549],[3.2067,42.3632],[3.2066,42.3632],[3.2055,42.3634],[3.2049,42.3635],[3.2047,42.3636],[3.2047,42.3636],[3.2047,42.3637],[3.2047,42.3637],[3.2046,42.3637],[3.2046,42.3637],[3.2046,42.3638],[3.2046,42.3638],[3.2046,42.3639],[3.2045,42.3639],[3.2045,42.3639],[3.2045,42.364],[3.2045,42.364],[3.2045,42.3641],[3.2045,42.3641],[3.2045,42.3641],[3.2045,42.3641],[3.2044,42.3642],[3.2044,42.3642],[3.2044,42.3643],[3.2044,42.3643],[3.2044,42.3643],[3.2044,42.3643],[3.2044,42.3644],[3.2044,42.3644],[3.2043,42.3645],[3.2043,42.3645],[3.2043,42.3645],[3.2043,42.3645],[3.2043,42.3646],[3.2043,42.3646],[3.2043,42.3646],[3.2042,42.3647],[3.1781,42.4272],[3.1758,42.4327],[3.1758,42.4327],[3.1749,42.4349],[3.1748,42.4349],[3.1749,42.4349],[3.1749,42.4349],[3.1749,42.4349],[3.1749,42.4349],[3.1749,42.4349],[3.175,42.4349],[3.175,42.4349],[3.175,42.4349],[3.175,42.4349],[3.175,42.4349],[3.175,42.4349],[3.175,42.4349],[3.175,42.4349],[3.175,42.4349],[3.175,42.4349],[3.175,42.4349],[3.175,42.4349],[3.175,42.4349],[3.175,42.4349],[3.175,42.4349],[3.175,42.435],[3.175,42.435],[3.175,42.435],[3.175,42.435],[3.175,42.435],[3.175,42.435],[3.175,42.435],[3.175,42.435],[3.175,42.435],[3.175,42.435],[3.175,42.435],[3.175,42.435],[3.175,42.435],[3.175,42.435],[3.175,42.435],[3.1749,42.435],[3.1749,42.435],[3.1749,42.435],[3.1749,42.435],[3.1749,42.435],[3.1749,42.435],[3.1748,42.435],[3.1748,42.435],[3.1748,42.435],[3.1748,42.435],[3.1748,42.435],[3.1748,42.435],[3.1747,42.435],[3.1747,42.435],[3.1747,42.435],[3.1747,42.435],[3.1747,42.435],[3.1747,42.435],[3.1747,42.435],[3.1747,42.4351],[3.1747,42.4351],[3.1747,42.4351],[3.1747,42.4351],[3.1747,42.4351],[3.1747,42.4352],[3.1747,42.4352],[3.1747,42.4352],[3.1747,42.4352],[3.1747,42.4352],[3.1747,42.4352],[3.1747,42.4353],[3.1746,42.4353],[3.1746,42.4353],[3.1746,42.4353],[3.1746,42.4354],[3.1746,42.4354],[3.1746,42.4354],[3.1749,42.4355],[3.1752,42.4355],[3.3954,42.5147],[3.4313,42.5275],[3.4785,42.5442],[3.5357,42.5858],[3.5998,42.6215],[3.5961,42.234]],[[3.1752,42.435],[3.1753,42.435],[3.1753,42.435],[3.1753,42.435],[3.1753,42.435],[3.1753,42.435],[3.1753,42.435],[3.1753,42.435],[3.1753,42.435],[3.1753,42.435],[3.1753,42.4351],[3.1753,42.4351],[3.1753,42.4351],[3.1753,42.4351],[3.1753,42.4351],[3.1752,42.4351],[3.1752,42.4351],[3.1752,42.4352],[3.1751,42.4352],[3.1751,42.4352],[3.1751,42.4351],[3.1751,42.4351],[3.1751,42.4351],[3.1751,42.4351],[3.1751,42.4351],[3.1751,42.4351],[3.1751,42.435],[3.1751,42.435],[3.1752,42.435],[3.1752,42.435],[3.1752,42.435],[3.1752,42.435],[3.1752,42.435],[3.1752,42.435],[3.1752,42.435],[3.1752,42.435]]]]}};
 const extentBBounds=[[25.6,-37],[84.9,38.8]];
 const map = L.map('map', {scrollWheelZoom:true}).setView([52.3676,4.9041],10);
 const initialView=new URLSearchParams(location.search);
@@ -275,7 +280,55 @@ function createExtentLayer(name,color,bounds,corners,dashArray) {
 }
 const extentA=createExtentLayer('Extent A · original broad extent','#176b9b',[[20,-41],[89,47]],[['SW',20,-41],['SE',20,47],['NE',89,47],['NW',89,-41]],null).addTo(map);
 const extentB=createExtentLayer('Extent B · approximate Natura 2000 extent (verify)','#138477',[[25.6,-37],[84.9,38.8]],[['SW',25.6,-37],['SE',25.6,38.8],['NE',84.9,38.8],['NW',84.9,-37]],'7 5').addTo(map);
-L.control.layers({'OpenStreetMap':osm},{'N2K Sites · 2009 Europe-wide':sitePoints,'N2K Habitats · 2009 Europe-wide':habitatLayer,'Extent A · original broad extent':extentA,'Extent B · approximate Natura 2000 extent':extentB}).addTo(map);
+// Labels sit beside small shapes (labelAlign left/right of labelAt) so they do not hide them.
+// ---- Study areas: geometries the BATs in this repository run on (see the footer for sources) ----
+const studyAreaColor='#8e44ad';
+const studyAreaPane=map.createPane('studyAreas');
+studyAreaPane.style.zIndex=350; // below the Natura 2000 overlays (400), so site features stay on top and clickable
+const studyAreaStyle={pane:'studyAreas',color:studyAreaColor,weight:2.5,dashArray:'6 4',fillColor:studyAreaColor,fillOpacity:.1,interactive:false};
+const bboxRectangle=([west,south,east,north])=>[[south,west],[north,east]];
+const studyAreas=[
+  {key:'iroise',name:'Iroise Sea',labelAt:[48.4,-5.25],labelAlign:'right',
+   shapes:[{bbox:[-5.25,48.30,-4.95,48.50]}],
+   popup:'Habitat diversity BAT AOI <code>-5.25,48.30,-4.95,48.50</code> (Ouessant, Iroise Sea). Same area as the bundled offline Iroise sample.'},
+  {key:'dogger',name:'Dogger Bank',labelAt:[55.45,4.75],labelAlign:'left',
+   shapes:[{site:'NL2008001'},{site:'DE1003301'}],
+   popup:'Natura 2000 sites NL2008001 Doggersbank (NL) and DE1003301 Doggerbank (DE): the BAT-Policy pilot and comparison sites. The UK part of the bank is not included.'},
+  {key:'northsea',name:'North Sea',labelAt:[57.8,2.0],labelAlign:'center',
+   shapes:[{bbox:[-4,51,9,61]}],
+   popup:'BAT-Policy reference region REF_NORTHSEA <code>-4,51,9,61</code>: an approximate rectangle for the MSFD Greater North Sea sub-region, also used by the SDM BAT validation.'},
+  {key:'capdecreus',name:'Cap de Creus',labelAt:[42.43,3.62],labelAlign:'left',
+   shapes:[{site:'ESZZ16001'}],
+   popup:'Natura 2000 site ESZZ16001, the western Gulf of Lion submarine canyon system, which includes the Cap de Creus canyon (BAT-Policy pilot B). It is offshore of, not the same as, the Cap de Creus Natural Park.'},
+];
+const studyAreaLayers={};
+studyAreas.forEach(area=>{
+  const group=L.featureGroup();
+  area.shapes.forEach(shape=>{
+    if(shape.bbox) L.rectangle(bboxRectangle(shape.bbox),studyAreaStyle).addTo(group);
+    else L.geoJSON(studyAreaSiteGeometries[shape.site],{style:()=>studyAreaStyle,pane:'studyAreas',interactive:false}).addTo(group);
+  });
+  const label=L.marker(area.labelAt,{icon:L.divIcon({className:`study-label align-${area.labelAlign}`,html:`<span>${escapeHtml(area.name)}</span>`,iconSize:null}),keyboard:true,title:`${area.name} study area`,riseOnHover:true});
+  label.bindPopup(`<b>Study area · ${escapeHtml(area.name)}</b><br>${area.popup}`);
+  label.addTo(group);
+  area.layer=group;
+  studyAreaLayers[`Study area · ${area.name}`]=group.addTo(map);
+});
+function studyAreaBounds(area) {
+  const bounds=L.latLngBounds([]);
+  area.layer.eachLayer(layer=>{if(layer.getBounds) bounds.extend(layer.getBounds());});
+  return bounds;
+}
+const showOnMapTargets={extentA:{layer:extentA,bounds:()=>extentA.getBounds()}};
+studyAreas.forEach(area=>{showOnMapTargets[area.key]={layer:area.layer,bounds:()=>studyAreaBounds(area)};});
+document.querySelectorAll('.show-on-map').forEach(button=>button.addEventListener('click',()=>{
+  const target=showOnMapTargets[button.dataset.area];
+  if(!target) return;
+  if(!map.hasLayer(target.layer)) map.addLayer(target.layer);
+  document.getElementById('map').scrollIntoView({behavior:'smooth',block:'center'});
+  map.fitBounds(target.bounds(),{padding:[30,30],maxZoom:10});
+}));
+L.control.layers({'OpenStreetMap':osm},{'N2K Sites · 2009 Europe-wide':sitePoints,'N2K Habitats · 2009 Europe-wide':habitatLayer,'Extent A · original broad extent':extentA,'Extent B · approximate Natura 2000 extent':extentB,...studyAreaLayers}).addTo(map);
 let siteRequestVersion=0;
 const requestTimeoutMs=90000;
 const requestRetries=1;

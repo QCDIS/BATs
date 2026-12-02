@@ -100,8 +100,8 @@ await setView(page, 52.4, 4.9, 10);
 // ---------- 4. layer control toggles ----------
 await page.hover('.leaflet-control-layers');
 const labels = page.locator('.leaflet-control-layers-overlays label');
-check('layer control lists 4 overlays', (await labels.count()) === 4);
-for (let i = 0; i < 4; i++) {
+check('layer control lists 8 overlays (4 Natura/extent + 4 study areas)', (await labels.count()) === 8, `${await labels.count()}`);
+for (let i = 0; i < 8; i++) {
   const lbl = labels.nth(i); const name = (await lbl.textContent()).trim();
   const before = await page.locator('.leaflet-interactive').count();
   await lbl.locator('input').uncheck();
@@ -149,7 +149,7 @@ check('selecting polygon highlights it and restores previous point', poly.hl && 
 // real mouse click on an extent rectangle edge corner marker
 await setView(page, 50, 0, 3);
 await page.evaluate(() => { map.closePopup(); });
-const box = await page.locator('#map').boundingBox();
+let box = await page.locator('#map').boundingBox();
 const sw = await page.evaluate(() => { const p = map.latLngToContainerPoint([25.6, -37]); return [p.x, p.y]; });
 await page.mouse.click(box.x + sw[0], box.y + sw[1]);
 const extPopup = await page.locator('.leaflet-popup-content').textContent().catch(() => '');
@@ -160,8 +160,69 @@ const southNote = await page.evaluate(() => { let txt = ''; extentA.eachLayer(l 
 check('Extent A SW corner popup has no map-limit note', southNote.includes('SW corner') && !southNote.includes('map limit'), southNote);
 await page.locator('.mapwrap').screenshot({ path: shot('map_z3_extents.png') });
 
+// ---------- 5b. study areas ----------
+await page.evaluate(() => { map.closePopup(); });
+const study = await page.evaluate(() => {
+  const names = [...document.querySelectorAll('.leaflet-control-layers-overlays label')].map(l => l.textContent.trim()).filter(n => n.startsWith('Study area'));
+  const on = studyAreas.map(a => map.hasLayer(a.layer));
+  const paths = [...document.querySelectorAll('.leaflet-studyAreas-pane path')];
+  const b = Object.fromEntries(studyAreas.map(a => { const x = studyAreaBounds(a); return [a.key, [x.getWest(), x.getSouth(), x.getEast(), x.getNorth()].map(v => +v.toFixed(4))]; }));
+  return { names, on, nPaths: paths.length, interactivePaths: paths.filter(p => p.classList.contains('leaflet-interactive')).length, b,
+    paneZ: getComputedStyle(document.querySelector('.leaflet-studyAreas-pane')).zIndex };
+});
+check('4 study-area overlays in layer control', study.names.length === 4, study.names.join(', '));
+check('study areas visible by default', study.on.every(Boolean), JSON.stringify(study.on));
+check('study-area shapes drawn below Natura overlays and not clickable', study.paneZ === '350' && study.nPaths >= 1 && study.interactivePaths === 0, `z-index ${study.paneZ}, ${study.interactivePaths}/${study.nPaths} interactive`);
+const near = (a, b) => a.every((v, i) => Math.abs(v - b[i]) < 0.01);
+check('Iroise bounds = habitat diversity BAT AOI', near(study.b.iroise, [-5.25, 48.30, -4.95, 48.50]), JSON.stringify(study.b.iroise));
+check('North Sea bounds = REF_NORTHSEA', near(study.b.northsea, [-4, 51, 9, 61]), JSON.stringify(study.b.northsea));
+check('Dogger Bank bounds = NL2008001 ∪ DE1003301 envelopes from aois.csv', near(study.b.dogger, [2.7633, 54.3789, 4.6999, 55.8101]), JSON.stringify(study.b.dogger));
+check('Cap de Creus bounds = ESZZ16001 envelope from aois.csv', near(study.b.capdecreus, [3.1746, 42.2340, 3.5998, 42.6215]), JSON.stringify(study.b.capdecreus));
+// N2K features under the North Sea box (default Amsterdam view) still receive real clicks
+await setView(page, 52.4, 4.9, 10);
+const hit = await page.evaluate(() => {
+  const l = sitePoints.getLayers().find(x => map.getBounds().pad(-0.1).contains(x.getLatLng()));
+  if (!l) return null; const p = map.latLngToContainerPoint(l.getLatLng()); return { x: p.x, y: p.y, code: l.feature.properties.N2KSiteCode };
+});
+if (hit) {
+  const box0 = await page.locator('#map').boundingBox();
+  await page.mouse.click(box0.x + hit.x, box0.y + hit.y);
+  const txt = await page.locator('.leaflet-popup-content').last().textContent().catch(() => '');
+  check('site inside the North Sea study box still opens its popup on a real click', txt.includes(hit.code), txt.slice(0, 80));
+} else check('site inside the North Sea study box still opens its popup on a real click', false, 'no site point in view');
+await page.evaluate(() => { map.closePopup(); });
+// "Show on map" buttons
+for (const [key, expectName] of [['dogger', 'Dogger Bank'], ['capdecreus', 'Cap de Creus'], ['iroise', 'Iroise Sea'], ['northsea', 'North Sea']]) {
+  if (key === 'dogger') await page.evaluate(() => { map.removeLayer(studyAreas.find(a => a.key === 'dogger').layer); });
+  await page.locator(`.show-on-map[data-area="${key}"]`).first().click();
+  await page.waitForTimeout(800);
+  const r = await page.evaluate(k => { const a = studyAreas.find(x => x.key === k); return { on: map.hasLayer(a.layer), inView: map.getBounds().contains(studyAreaBounds(a)), z: map.getZoom(),
+    mapVisible: (() => { const rc = document.getElementById('map').getBoundingClientRect(); return rc.top < innerHeight && rc.bottom > 0; })() }; }, key);
+  check(`"Show on map" for ${expectName} fits its area and scrolls to the map`, r.on && r.inView && r.mapVisible, `z${r.z}, in view ${r.inView}, layer on ${r.on}`);
+  if (key === 'capdecreus') {
+    await settle(page);
+    const lb = page.locator('.study-label', { hasText: 'Cap de Creus' });
+    await lb.click();
+    const pop = await page.locator('.leaflet-popup-content').last().textContent().catch(() => '');
+    check('real click on Cap de Creus label opens its source popup', /Study area · Cap de Creus.*ESZZ16001/.test(pop), pop.slice(0, 90));
+    await page.locator(`.show-on-map[data-area="${key}"]`).first().screenshot({ path: shot('show_on_map_button.png') }).catch(() => {});
+    await page.locator('.mapwrap').screenshot({ path: shot('map_capdecreus.png') });
+    await page.evaluate(() => { map.closePopup(); });
+  }
+  if (key === 'dogger') await page.locator('.mapwrap').screenshot({ path: shot('map_dogger.png') });
+}
+await settle(page);
+await page.locator('.show-on-map[data-area="extentA"]').click();
+await page.waitForTimeout(800);
+const zA = await page.evaluate(() => map.getZoom());
+check('"Show Extent A on map" zooms out to the Europe extent', zA <= 3, `z${zA}`);
+await settle(page);
+await page.locator('.mapwrap').screenshot({ path: shot('map_study_areas_europe.png') });
+
 // ---------- 6. wheel zoom (real interaction) ----------
 await setView(page, 52.4, 4.9, 6);
+await page.locator('#map').scrollIntoViewIfNeeded();
+box = await page.locator('#map').boundingBox();
 await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
 for (let i = 0; i < 2; i++) { await page.mouse.wheel(0, -300); await page.waitForTimeout(400); }
 await page.waitForTimeout(400); await settle(page);

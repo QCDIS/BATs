@@ -225,6 +225,34 @@ FASTQ_LINES_PER_READ = 4
 TOOL_STDERR_TAIL_LINES = 25             # last lines of a failed tool's stderr shown in the error
 MAX_LISTED_PROBLEMS = 20                # items listed in an error message (problems, missing sequences, ...)
 
+# Exit codes of main()
+EXIT_OK, EXIT_ERROR, EXIT_CHECKS = 0, 1, 3      # 2 = bad command-line option (argparse)
+
+# ---------------------------------------------------------------------------------------------
+# OUTPUT FILE NAMES in <outdir> (PEMA's layout; edna_biodiversity.py reads the same names)
+# ---------------------------------------------------------------------------------------------
+LOG_FILE = "pema_edna.log"
+PARAMS_FILE = "parameters_used.json"                  # the resolved parameters
+RUN_SUMMARY_FILE = "run_summary.json"                 # counts per step + consistency checks
+ALL_SAMPLES_HASH_FASTA = "hash_all_samples.fa"        # every distinct sequence, named by its SHA1 hash
+AMPLICON_TABLE_FILE = "amplicon_contingency_table.tsv"
+# the ASV (Swarm, DADA2) or OTU (VSEARCH) table: with the seed hash, without it, and the representative sequences
+ASV_HASH_TABLE_FILE, ASV_TABLE_FILE, ASV_REPRESENTATIVES_FILE = (
+    "asvs_contingency_hash.tsv", "asvs_contingency_table.tsv", "asvs_representatives.fa")
+OTU_HASH_TABLE_FILE, OTU_TABLE_FILE, OTU_REPRESENTATIVES_FILE = (
+    "otus_contingency_hash.tsv", "otus_contingency_table.tsv", "otus_representatives.fa")
+# taxonomy assignment: one folder per classifier, each with TAX_TABLE_FILE (the main result)
+ASSIGNMENT_DIRS = {"crest": "crest_assignment", "rdp": "rdp_assignment"}
+TAX_TABLE_FILE = "tax_assigned_table.tsv"             # ASV/OTU, reads per sample, Taxonomy
+CREST_ASSIGNMENTS_FILE = "assignments.txt"            # crest4's own output
+RDP_ASSIGNMENTS_FILE = "rdp_assignments.txt"          # RDPClassifier's own output (ranks + bootstrap confidences)
+RDP_PROPERTIES_FILE = "rRNAClassifier.properties"     # marks a folder as a trained RDPClassifier database
+# NCBI Taxonomy mapping (ncbi_taxonomy.get_ncbi_taxonomy)
+NCBI_DIR = "ncbi_taxonomy"
+NCBI_TAX_TABLE_FILE = "tax_assigned_with_ncbi.tsv"
+NCBI_TAXONOMIES_FILE, NCBI_NOT_FOUND_FILE, NCBI_AMBIGUOUS_FILE = (
+    "taxonomies.json", "not_found.tsv", "ambiguous_candidates.tsv")
+
 
 class PemaError(Exception):
     """A problem with the parameters or the input: reported without a traceback."""
@@ -560,7 +588,7 @@ def resolve_rdp(p, warnings):
     r["needs_training"] = r["needs_download"] = False
     ddir = r.get("databases_dir")
     db_path = Path(ddir) / db if (ddir and "/" not in db) else Path(db)
-    trained = (db_path / "rRNAClassifier.properties").is_file()
+    trained = (db_path / RDP_PROPERTIES_FILE).is_file()
 
     if r["train"].get("taxonomy") or r["train"].get("sequences"):
         if not ddir or "/" in db:
@@ -882,12 +910,12 @@ def dereplicate_and_hash(merged, out):
             totals[h] += n
     # sort -t "_" -k2,2nr -k1.2,1d : decreasing total abundance, then hash
     order = sorted(totals, key=lambda h: (-totals[h], h))
-    with open(out / "hash_all_samples.fa", "w") as f:
+    with open(out / ALL_SAMPLES_HASH_FASTA, "w") as f:
         for h in order:
             f.write(f">{h}_{totals[h]}\n{sequences[h]}\n")
     samples = list(per_sample)
     rows = [[h, *[per_sample[s].get(h, 0) for s in samples], totals[h]] for h in order]
-    write_tsv(out / "amplicon_contingency_table.tsv", ["amplicon", *samples, "total"], rows)
+    write_tsv(out / AMPLICON_TABLE_FILE, ["amplicon", *samples, "total"], rows)
     log(f"{len(order)} unique amplicons in {len(samples)} samples, {sum(totals.values())} reads")
     return {"samples": samples, "per_sample": per_sample, "totals": totals, "sequences": sequences, "order": order}
 
@@ -916,7 +944,7 @@ def run_swarm(amp, p, out):
     sdir.mkdir(parents=True, exist_ok=True)
     stats, swarms, seeds = sdir / "asvs.stats", sdir / "asvs.swarms", sdir / "asvs_representatives_hash.fa"
     run(["swarm", "--threads", p["threads"], "--statistics-file", stats, "--seeds", seeds,
-         *params_to_cli_args(p["swarm"])], stdin_path=out / "hash_all_samples.fa", stdout_path=swarms)
+         *params_to_cli_args(p["swarm"])], stdin_path=out / ALL_SAMPLES_HASH_FASTA, stdout_path=swarms)
 
     # oligotons = ASVs with very few reads in all samples together, mostly sequencing errors: keep only the seeds
     # of clusters with >= min_oligotons reads (column 2 of the stats file), then filter the other files to them
@@ -952,10 +980,10 @@ def run_swarm(amp, p, out):
             counts = [sum(amp["per_sample"][s].get(h, 0) for h in ids) for s in samples]
             asv_rows.append([f"ASV_{n}", seed, *counts])
             seed_order.append(seed)
-    write_tsv(out / "asvs_contingency_hash.tsv", ["ASV", "Seed", *samples], asv_rows)
-    write_tsv(out / "asvs_contingency_table.tsv", ["ASV", *samples], [[r[0], *r[2:]] for r in asv_rows])
+    write_tsv(out / ASV_HASH_TABLE_FILE, ["ASV", "Seed", *samples], asv_rows)
+    write_tsv(out / ASV_TABLE_FILE, ["ASV", *samples], [[r[0], *r[2:]] for r in asv_rows])
     seqs = {header.split("_")[0].split(";")[0]: seq for header, seq in fasta_iter(seeds)}
-    with open(out / "asvs_representatives.fa", "w") as o:
+    with open(out / ASV_REPRESENTATIVES_FILE, "w") as o:
         for seed in seed_order:
             o.write(f">{seed}\n{seqs.get(seed) or amp['sequences'][seed]}\n")
     stats_total = 0
@@ -965,8 +993,8 @@ def run_swarm(amp, p, out):
             if len(cols) >= 2:
                 stats_total += int(cols[1])
     log(f"{len(asv_rows)} ASVs, {sum(sum(r[2:]) for r in asv_rows)} reads")
-    return {"hash_table": out / "asvs_contingency_hash.tsv", "table": out / "asvs_contingency_table.tsv",
-            "representatives": out / "asvs_representatives.fa", "id_col": "ASV",
+    return {"hash_table": out / ASV_HASH_TABLE_FILE, "table": out / ASV_TABLE_FILE,
+            "representatives": out / ASV_REPRESENTATIVES_FILE, "id_col": "ASV",
             "expected_total": stats_total}
 
 
@@ -1012,7 +1040,7 @@ def run_vsearch_otus(amp, p, out):
     vdir = out / "vsearch"
     vdir.mkdir(parents=True, exist_ok=True)
     allf = vdir / "all_samples.fasta"
-    with open(out / "hash_all_samples.fa") as f, open(allf, "w") as o:
+    with open(out / ALL_SAMPLES_HASH_FASTA) as f, open(allf, "w") as o:
         for line in f:
             o.write(line.replace("_", ";size=", 1) if line.startswith(">") else line)
     run(["vsearch", "--derep_fulllength", allf, "--minuniquesize", max(vs["min_oligotons"], 1), "--sizein",
@@ -1058,15 +1086,15 @@ def run_vsearch_otus(amp, p, out):
         raise PemaError(f"{len(missing)} OTU centroids are missing from {vdir / 'otus.fasta'}")
     seeds = sorted(otu_counts, key=lambda c: -sum(otu_counts[c]))      # stable: decreasing total abundance
     rows = [[f"OTU_{i}", c, *otu_counts[c]] for i, c in enumerate(seeds, start=1)]
-    write_tsv(out / "otus_contingency_hash.tsv", ["OTU", "Seed", *samples], rows)
-    write_tsv(out / "otus_contingency_table.tsv", ["OTU", *samples], [[r[0], *r[2:]] for r in rows])
-    with open(out / "otus_representatives.fa", "w") as o:
+    write_tsv(out / OTU_HASH_TABLE_FILE, ["OTU", "Seed", *samples], rows)
+    write_tsv(out / OTU_TABLE_FILE, ["OTU", *samples], [[r[0], *r[2:]] for r in rows])
+    with open(out / OTU_REPRESENTATIVES_FILE, "w") as o:
         for c in seeds:
             o.write(f">{c}\n{centroids[c]}\n")
     expected = sum(int(h.split(";size=")[1].split(";")[0]) for h, _ in fasta_iter(vdir / "nonchimeras.fasta"))
     log(f"{len(rows)} OTUs, {sum(sum(r[2:]) for r in rows)} reads")
-    return {"hash_table": out / "otus_contingency_hash.tsv", "table": out / "otus_contingency_table.tsv",
-            "representatives": out / "otus_representatives.fa", "id_col": "OTU", "expected_total": expected}
+    return {"hash_table": out / OTU_HASH_TABLE_FILE, "table": out / OTU_TABLE_FILE,
+            "representatives": out / OTU_REPRESENTATIVES_FILE, "id_col": "OTU", "expected_total": expected}
 
 
 # ---------------------------------------------------------------------------------------------
@@ -1163,14 +1191,14 @@ def run_dada2(filtered, p, out, work):
         h = hashlib.sha1(seq.encode()).hexdigest()
         hash_rows.append([f"ASV_{n}", h, *counts])
         reps.append((h, seq))
-    write_tsv(out / "asvs_contingency_hash.tsv", ["ASV", "Seed", *samples], hash_rows)
-    write_tsv(out / "asvs_contingency_table.tsv", ["ASV", *samples], [[r[0], *r[2:]] for r in hash_rows])
-    with open(out / "asvs_representatives.fa", "w") as o:
+    write_tsv(out / ASV_HASH_TABLE_FILE, ["ASV", "Seed", *samples], hash_rows)
+    write_tsv(out / ASV_TABLE_FILE, ["ASV", *samples], [[r[0], *r[2:]] for r in hash_rows])
+    with open(out / ASV_REPRESENTATIVES_FILE, "w") as o:
         for h, s in reps:
             o.write(f">{h}\n{s}\n")
     log(f"{len(hash_rows)} ASVs")
-    return {"hash_table": out / "asvs_contingency_hash.tsv", "table": out / "asvs_contingency_table.tsv",
-            "representatives": out / "asvs_representatives.fa", "id_col": "ASV",
+    return {"hash_table": out / ASV_HASH_TABLE_FILE, "table": out / ASV_TABLE_FILE,
+            "representatives": out / ASV_REPRESENTATIVES_FILE, "id_col": "ASV",
             "expected_total": sum(sum(r[2:]) for r in hash_rows), "samples": samples}
 
 
@@ -1376,7 +1404,7 @@ def run_crest(clusters, p, out):
         download_crest_db(c)
 
     step(f"Taxonomy assignment (crest4, {c['database']}, {c['search_algo']})")
-    cdir = out / "crest_assignment"
+    cdir = out / ASSIGNMENT_DIRS["crest"]
     if cdir.exists():
         shutil.rmtree(cdir)
     cfg = {"fasta": str(clusters["representatives"]), "search_algo": c["search_algo"], "threads": c["threads"],
@@ -1384,12 +1412,12 @@ def run_crest(clusters, p, out):
            "score_drop": c["score_drop"], "min_smlrty": c["min_smlrty"]}
     run([sys.executable, "-c", CREST_RUNNER, json.dumps(cfg)], env=env)
     taxonomy = {}
-    with open(cdir / "assignments.txt") as f:
+    with open(cdir / CREST_ASSIGNMENTS_FILE) as f:
         for line in f:
             cols = line.rstrip("\n").split("\t")
             if len(cols) >= 2 and cols[0]:
                 taxonomy[cols[0]] = cols[1]
-    return build_tax_table(clusters, taxonomy, cdir / "tax_assigned_table.tsv", missing="")
+    return build_tax_table(clusters, taxonomy, cdir / TAX_TABLE_FILE, missing="")
 
 
 def build_tax_table(clusters, taxonomy_by_seed, dest, missing):
@@ -1535,7 +1563,7 @@ def run_rdp(clusters, p, out, work):
         heap = max(int(memory_mb(r["train"]["memory"]) * JAVA_HEAP_FRACTION), JAVA_MIN_HEAP_MB)
         db_path.parent.mkdir(parents=True, exist_ok=True)
         run(["rdp_classifier", f"-Xmx{heap}m", "train", "-o", db_path, "-s", seqs, "-t", tax])
-        (db_path / "rRNAClassifier.properties").write_text(RDP_PROPERTIES)
+        (db_path / RDP_PROPERTIES_FILE).write_text(RDP_PROPERTIES)
     if r["needs_download"]:
         step(f"Download the RDPClassifier database {r['database']}")
         ddir = Path(r["databases_dir"])
@@ -1546,26 +1574,26 @@ def run_rdp(clusters, p, out, work):
             archive = Path(tmp) / "db.tar.gz"
             download(url, archive)
             safe_extract(archive, Path(tmp) / "extracted")
-            props = sorted((Path(tmp) / "extracted").rglob("rRNAClassifier.properties"))
+            props = sorted((Path(tmp) / "extracted").rglob(RDP_PROPERTIES_FILE))
             if not props:
                 raise PemaError(f"{url} has no rRNAClassifier.properties: not an RDPClassifier database.")
             shutil.move(str(props[0].parent), db_path)
 
     label = f"built-in model '{r['builtin_gene']}'" if r["builtin_gene"] else str(db_path)
     step(f"Taxonomy assignment (RDPClassifier, {label})")
-    rdir = out / "rdp_assignment"
+    rdir = out / ASSIGNMENT_DIRS["rdp"]
     rdir.mkdir(parents=True, exist_ok=True)
     heap = max(int(memory_mb(r["memory"]) * JAVA_HEAP_FRACTION), JAVA_MIN_HEAP_MB)
-    db_args = ["-g", r["builtin_gene"]] if r["builtin_gene"] else ["-t", db_path / "rRNAClassifier.properties"]
-    run(["rdp_classifier", f"-Xmx{heap}m", "classify", *db_args, "-o", rdir / "rdp_assignments.txt",
+    db_args = ["-g", r["builtin_gene"]] if r["builtin_gene"] else ["-t", db_path / RDP_PROPERTIES_FILE]
+    run(["rdp_classifier", f"-Xmx{heap}m", "classify", *db_args, "-o", rdir / RDP_ASSIGNMENTS_FILE,
          clusters["representatives"]])
     taxonomy = {}
-    with open(rdir / "rdp_assignments.txt") as f:
+    with open(rdir / RDP_ASSIGNMENTS_FILE) as f:
         for line in f:
             fields = line.rstrip("\n").split("\t")
             if len(fields) >= 5:
                 taxonomy[fields[0]] = rdp_taxonomy(fields[2:], r["confidence"])
-    return build_tax_table(clusters, taxonomy, rdir / "tax_assigned_table.tsv", missing="Unassigned")
+    return build_tax_table(clusters, taxonomy, rdir / TAX_TABLE_FILE, missing="Unassigned")
 
 
 # ---------------------------------------------------------------------------------------------
@@ -1660,7 +1688,7 @@ def run_ncbi(tax_table, p, out):
     """
     step("NCBI Taxonomy mapping (NCBI Datasets API)")
     nc = p["ncbi_taxonomy"]
-    ndir = out / "ncbi_taxonomy"
+    ndir = out / NCBI_DIR
     ndir.mkdir(parents=True, exist_ok=True)
     header, rows = read_tsv(tax_table)
     ti = header.index("Taxonomy")
@@ -1675,13 +1703,13 @@ def run_ncbi(tax_table, p, out):
     with ThreadPoolExecutor(max_workers=nc["max_parallel"]) as pool:
         results = dict(zip(taxa, pool.map(lambda t: ncbi_lookup(t, nc), taxa)))
     merged = {t: rep for t, (rep, _, _) in results.items() if rep}
-    with open(ndir / "taxonomies.json", "w") as o:
+    with open(ndir / NCBI_TAXONOMIES_FILE, "w") as o:
         json.dump(merged, o, indent=2)
-    with open(ndir / "not_found.tsv", "w") as o:
+    with open(ndir / NCBI_NOT_FOUND_FILE, "w") as o:
         for t, (rep, err, cands) in results.items():
             if not rep and not cands:
                 o.write(err.replace("\n", " ") + "\n")
-    with open(ndir / "ambiguous_candidates.tsv", "w") as o:
+    with open(ndir / NCBI_AMBIGUOUS_FILE, "w") as o:
         for t, (_, _, cands) in results.items():
             for c in cands:
                 o.write(f"{t}\t{json.dumps(c)}\n")
@@ -1698,11 +1726,11 @@ def run_ncbi(tax_table, p, out):
             best = max(cands, key=lambda c: _similarity(existing, _classification(c)[0]))
             names, ids, taxid = _classification(best)
         out_rows.append(r + [lt, names, ids, "" if taxid is None else taxid])
-    write_tsv(ndir / "tax_assigned_with_ncbi.tsv", header + ["last_taxon", "ncbi_taxonomy", "ncbi_taxonomy_ids",
+    write_tsv(ndir / NCBI_TAX_TABLE_FILE, header + ["last_taxon", "ncbi_taxonomy", "ncbi_taxonomy_ids",
                                                              "ncbi_taxid"], out_rows)
     log(f"{len(merged)} taxa found, {sum(1 for v in results.values() if v[2])} ambiguous, "
         f"{sum(1 for v in results.values() if not v[0] and not v[2])} not found")
-    return ndir / "tax_assigned_with_ncbi.tsv"
+    return ndir / NCBI_TAX_TABLE_FILE
 
 
 # ---------------------------------------------------------------------------------------------
@@ -1753,7 +1781,7 @@ def summarize(p, samples, merged_counts, amp, clusters, tax_table, out, started)
         ("checks", checks),
         ("all_checks_passed", all(checks.values())),
     ])
-    with open(out / "run_summary.json", "w") as o:
+    with open(out / RUN_SUMMARY_FILE, "w") as o:
         json.dump(summary, o, indent=2)
     return summary
 
@@ -1840,15 +1868,15 @@ def main(argv=None):
         params, warnings = resolve_params(build_config(args))
         if args.print_config:
             print(json.dumps(params, indent=2, default=str))
-            return 0
+            return EXIT_OK
         out = Path(params["outdir"])
         out.mkdir(parents=True, exist_ok=True)
-        LOG_HANDLE = open(out / "pema_edna.log", "w")
+        LOG_HANDLE = open(out / LOG_FILE, "w")
         log(f"pema_edna {__version__} (PEMA {PEMA_VERSION} workflow): {params['marker_gene']}, "
             f"{params['clustering_algo']}, {params['classifier']}, outdir {out}")
         for w in warnings:
             log(w, "WARN")
-        with open(out / "parameters_used.json", "w") as o:
+        with open(out / PARAMS_FILE, "w") as o:
             json.dump(params, o, indent=2, default=str)
         work = Path(tempfile.mkdtemp(prefix="work_", dir=out))
 
@@ -1889,10 +1917,10 @@ def main(argv=None):
             f"{summary['clusters_with_taxonomy']} with a taxonomy -> {out / summary['tax_assigned_table']}")
         for name, ok in summary["checks"].items():
             log(f"check {name}: {'OK' if ok else 'FAILED'}", "INFO" if ok else "WARN")
-        return 0 if summary["all_checks_passed"] else 3
+        return EXIT_OK if summary["all_checks_passed"] else EXIT_CHECKS
     except PemaError as e:
         log(str(e), "ERROR")
-        return 1
+        return EXIT_ERROR
     finally:
         if LOG_HANDLE:
             LOG_HANDLE.close()

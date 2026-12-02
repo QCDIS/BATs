@@ -105,6 +105,47 @@ UPRIGHT_LABELS_MAX_COMPOSITION = 6     # more samples than this: x labels of the
 UPRIGHT_LABELS_MAX_ALPHA = 4           # ... and of the alpha diversity chart
 LABEL_ROTATION = 60                    # degrees
 PCOA_LABELS_MAX_SAMPLES = 30           # samples are named on the PCoA plot up to this many
+TITLE_FONT_SIZE, PANEL_TITLE_FONT_SIZE, SMALL_FONT_SIZE, ANNOTATION_FONT_SIZE = 10, 9, 8, 7.5
+FIGSIZE_PCOA = (5.6, 4.6)              # inches; the composition and alpha charts grow with the number of samples
+FIGSIZE_RAREFACTION = (6.4, 4.2)
+
+# Rounding and list lengths in the outputs and messages
+DETECTION_PERCENT_DECIMALS = 4         # max_relative_abundance in <rank>_detections.tsv
+CONFIDENCE_DECIMALS = 3                # mean_confidence in <rank>_detections.tsv
+LOG_MAX_SAMPLES = 10                   # samples named in the log line about the input table
+ERROR_MAX_SAMPLES = 5                  # samples named in a metadata error
+ERROR_MAX_COLUMNS = 8                  # header columns shown when the Taxonomy column is missing
+
+# ---------------------------------------------------------------------------------------------
+# FILE NAMES
+# ---------------------------------------------------------------------------------------------
+# Input: pema_edna.py's output layout (the same names as in pema_edna.py)
+PEMA_ASSIGNMENT_DIRS = {"rdp": "rdp_assignment", "crest": "crest_assignment"}
+PEMA_TAX_TABLE_FILE = "tax_assigned_table.tsv"           # ASV/OTU, reads per sample, Taxonomy
+PEMA_PARAMS_FILE = "parameters_used.json"
+PEMA_RUN_SUMMARY_FILE = "run_summary.json"
+PEMA_HASH_TABLE_FILES = ("asvs_contingency_hash.tsv", "otus_contingency_hash.tsv")     # ASV/OTU -> seed hash
+PEMA_REPRESENTATIVES_FILES = ("asvs_representatives.fa", "otus_representatives.fa")
+PEMA_RDP_ASSIGNMENTS_FILE = "rdp_assignments.txt"        # RDP ranks + bootstrap confidences
+PEMA_CREST_HITS_FILE = "search.hits"                     # crest4's BLAST/VSEARCH hits
+PEMA_NCBI_DIR, PEMA_NCBI_TAX_TABLE_FILE = "ncbi_taxonomy", "tax_assigned_with_ncbi.tsv"
+
+# Output folders and files in <outdir> (per-rank files are named <rank>_*.tsv, e.g. phylum_counts.tsv)
+LOG_FILE = "edna_biodiversity.log"
+PARAMS_FILE = "parameters_used.json"
+SUMMARY_JSON_FILE, SUMMARY_CSV_FILE = "summary.json", "summary.csv"
+ASV_RANKS_FILE = "asv_taxonomy_ranks.tsv"                # each ASV's name at every rank
+COMPOSITION_DIR, DIVERSITY_DIR, DETECTION_DIR, OCCURRENCE_DIR, PLOTS_DIR = (
+    "composition", "diversity", "detection", "occurrence", "plots")
+ASSIGNED_SHARE_FILE = "assigned_share_by_rank.tsv"
+RAREFIED_TABLE_FILE = "rarefied_table.tsv"
+ALPHA_FILE = "alpha_diversity.tsv"
+RAREFACTION_CURVES_FILE = "rarefaction_curves.tsv"
+PROTECTED_DETECTED_FILE = "protected_species_detected.tsv"
+OCCURRENCES_FILE = "occurrences_dwc.csv"                 # Darwin Core occurrence records
+DNA_DERIVED_FILE = "dna_derived_data.csv"                # GBIF/OBIS DNA-derived data extension
+SDM_POINTS_FILE = "sdm_presence_points.csv"              # presence points for BAT-SDM_MPAEU
+ALPHA_PLOT_FILE, RAREFACTION_PLOT_FILE = "alpha_diversity.png", "rarefaction_curves.png"
 
 
 class BioError(Exception):
@@ -439,24 +480,24 @@ def locate_inputs(p):
     found = OrderedDict(table=None, run_dir=None, classifier=None)
     if src.is_file():
         found["table"] = src
-        if src.parent.name in ("rdp_assignment", "crest_assignment"):
+        if src.parent.name in PEMA_ASSIGNMENT_DIRS.values():
             found["run_dir"] = src.parent.parent
             found["classifier"] = src.parent.name.split("_")[0]
-        elif src.parent.name == "ncbi_taxonomy":
+        elif src.parent.name == PEMA_NCBI_DIR:
             found["run_dir"] = src.parent.parent
     elif src.is_dir():
-        if src.name in ("rdp_assignment", "crest_assignment") and (src / "tax_assigned_table.tsv").is_file():
-            found["table"], found["run_dir"] = src / "tax_assigned_table.tsv", src.parent
+        if src.name in PEMA_ASSIGNMENT_DIRS.values() and (src / PEMA_TAX_TABLE_FILE).is_file():
+            found["table"], found["run_dir"] = src / PEMA_TAX_TABLE_FILE, src.parent
             found["classifier"] = src.name.split("_")[0]
         else:
-            avail = [c for c in ("rdp", "crest") if (src / f"{c}_assignment" / "tax_assigned_table.tsv").is_file()]
+            avail = [c for c in ("rdp", "crest") if (src / PEMA_ASSIGNMENT_DIRS[c] / PEMA_TAX_TABLE_FILE).is_file()]
             if not avail:
-                if (src / "tax_assigned_table.tsv").is_file():
-                    found["table"] = src / "tax_assigned_table.tsv"
+                if (src / PEMA_TAX_TABLE_FILE).is_file():
+                    found["table"] = src / PEMA_TAX_TABLE_FILE
                 else:
                     raise BioError(f"input: no rdp_assignment/ or crest_assignment/tax_assigned_table.tsv in '{src}'.")
             else:
-                params = load_json(src / "parameters_used.json") or {}
+                params = load_json(src / PEMA_PARAMS_FILE) or {}
                 if p["classifier"] in avail:
                     c = p["classifier"]
                 elif p["classifier"] in ("rdp", "crest"):
@@ -468,7 +509,7 @@ def locate_inputs(p):
                     if len(avail) > 1:
                         log(f"Both rdp and crest assignments in {src}; using {c} (set --classifier).", "WARN")
                 found["table"], found["run_dir"], found["classifier"] = \
-                    src / f"{c}_assignment" / "tax_assigned_table.tsv", src, c
+                    src / PEMA_ASSIGNMENT_DIRS[c] / PEMA_TAX_TABLE_FILE, src, c
     else:
         raise BioError(f"input: '{src}' not found.")
     if p["classifier"] in ("rdp", "crest", "generic"):
@@ -476,17 +517,17 @@ def locate_inputs(p):
     found["classifier"] = found["classifier"] or "generic"
 
     run = found["run_dir"]
-    for key, rel in (("params", "parameters_used.json"), ("run_summary", "run_summary.json")):
+    for key, rel in (("params", PEMA_PARAMS_FILE), ("run_summary", PEMA_RUN_SUMMARY_FILE)):
         found[key] = load_json(run / rel) if run and (run / rel).is_file() else None
-    found["hash_table"] = next((run / f for f in ("asvs_contingency_hash.tsv", "otus_contingency_hash.tsv")
+    found["hash_table"] = next((run / f for f in PEMA_HASH_TABLE_FILES
                                 if run and (run / f).is_file()), None)
-    found["representatives"] = next((run / f for f in ("asvs_representatives.fa", "otus_representatives.fa")
+    found["representatives"] = next((run / f for f in PEMA_REPRESENTATIVES_FILES
                                      if run and (run / f).is_file()), None)
-    found["rdp_assignments"] = run / "rdp_assignment" / "rdp_assignments.txt" \
-        if run and (run / "rdp_assignment" / "rdp_assignments.txt").is_file() else None
-    found["crest_hits"] = run / "crest_assignment" / "search.hits" \
-        if run and (run / "crest_assignment" / "search.hits").is_file() else None
-    ncbi = run / "ncbi_taxonomy" / "tax_assigned_with_ncbi.tsv" if run else None
+    found["rdp_assignments"] = run / PEMA_ASSIGNMENT_DIRS["rdp"] / PEMA_RDP_ASSIGNMENTS_FILE \
+        if run and (run / PEMA_ASSIGNMENT_DIRS["rdp"] / PEMA_RDP_ASSIGNMENTS_FILE).is_file() else None
+    found["crest_hits"] = run / PEMA_ASSIGNMENT_DIRS["crest"] / PEMA_CREST_HITS_FILE \
+        if run and (run / PEMA_ASSIGNMENT_DIRS["crest"] / PEMA_CREST_HITS_FILE).is_file() else None
+    ncbi = run / PEMA_NCBI_DIR / PEMA_NCBI_TAX_TABLE_FILE if run else None
     found["ncbi_table"] = ncbi if ncbi and ncbi.is_file() else None
     return found
 
@@ -500,7 +541,7 @@ def read_abundance_table(path):
     header = [h.strip() for h in rows[0]]
     tcol = next((i for i, h in enumerate(header) if h.lower() == "taxonomy"), None)
     if tcol is None:
-        raise BioError(f"'{path}': no Taxonomy column (header: {', '.join(header[:8])}...).")
+        raise BioError(f"'{path}': no Taxonomy column (header: {', '.join(header[:ERROR_MAX_COLUMNS])}...).")
     samples = header[1:tcol]
     if not samples:
         raise BioError(f"'{path}': no sample columns between '{header[0]}' and 'Taxonomy'.")
@@ -846,9 +887,9 @@ def composition(table, parsed, out):
             rows_r.append([k, a["lineage"], a["n"], round(100.0 * sum(a["counts"]) / max(sum(totals), 1), DECIMALS)]
                           + [round(x, DECIMALS) for x in rel])
             a["relative"] = rel
-        write_tsv(out / "composition" / f"{rank}_counts.tsv", ["taxon", "lineage", "n_asvs", "total_reads"]
+        write_tsv(out / COMPOSITION_DIR / f"{rank}_counts.tsv", ["taxon", "lineage", "n_asvs", "total_reads"]
                   + samples, rows_c)
-        write_tsv(out / "composition" / f"{rank}_relative_abundance.tsv",
+        write_tsv(out / COMPOSITION_DIR / f"{rank}_relative_abundance.tsv",
                   ["taxon", "lineage", "n_asvs", "total_percent"] + samples, rows_r)
         for j in range(len(samples)):
             if sum(agg[k]["counts"][j] for k in agg) != totals[j]:
@@ -858,7 +899,7 @@ def composition(table, parsed, out):
             (s, round(100.0 * (totals[j] - un[j]) / totals[j], 2) if totals[j] else None)
             for j, s in enumerate(samples))
         result[rank] = agg
-    write_tsv(out / "composition" / "assigned_share_by_rank.tsv", ["rank"] + samples,
+    write_tsv(out / COMPOSITION_DIR / ASSIGNED_SHARE_FILE, ["rank"] + samples,
               [[r] + list(assigned_share[r].values()) for r in RANKS])
     return result, assigned_share, totals, checks_ok
 
@@ -1028,7 +1069,7 @@ def diversity(table, parsed, comp, p, out, metadata):
         used = kept
         info.update(rarefied=True, rarefaction_depth=depth, samples_dropped_by_rarefaction=dropped, seed=p["seed"])
         log(f"rarefied {len(kept)} samples to {depth} reads (seed {p['seed']})")
-        write_tsv(out / "diversity" / "rarefied_table.tsv", ["unit"] + kept,
+        write_tsv(out / DIVERSITY_DIR / RAREFIED_TABLE_FILE, ["unit"] + kept,
                   [[u] + [cols[s][i] for s in kept] for i, u in enumerate(units) if any(cols[s][i] for s in kept)])
 
     # alpha
@@ -1043,19 +1084,19 @@ def diversity(table, parsed, comp, p, out, metadata):
         if gcol:
             row.append(metadata["by_sample"].get(s, {}).get(gcol, ""))
         rows.append(row)
-    write_tsv(out / "diversity" / "alpha_diversity.tsv", header, rows)
+    write_tsv(out / DIVERSITY_DIR / ALPHA_FILE, header, rows)
 
     # beta + PCoA
     beta = OrderedDict()
     for name, fn in (("braycurtis", bray_curtis), ("jaccard", jaccard)):
         mat = [[0.0 if a == b else fn(cols[a], cols[b]) for b in used] for a in used]
-        write_tsv(out / "diversity" / f"beta_{name}.tsv", ["sample"] + used,
+        write_tsv(out / DIVERSITY_DIR / f"beta_{name}.tsv", ["sample"] + used,
                   [[a] + [round(x, DECIMALS) for x in mat[i]] for i, a in enumerate(used)])
         entry = OrderedDict(matrix=mat, pcoa=None)
         if len(used) >= 2:
             coords, expl, neg = pcoa(mat)
             k = len(expl)
-            write_tsv(out / "diversity" / f"pcoa_{name}.tsv", ["sample"] + [f"PC{i + 1}" for i in range(k)],
+            write_tsv(out / DIVERSITY_DIR / f"pcoa_{name}.tsv", ["sample"] + [f"PC{i + 1}" for i in range(k)],
                       [[s] + [round(x, DECIMALS) for x in coords[i]] for i, s in enumerate(used)])
             entry["pcoa"] = OrderedDict(coordinates=coords, explained_percent=[round(x, 2) for x in expl],
                                         negative_eigenvalue_sum=round(neg, DECIMALS))
@@ -1072,7 +1113,7 @@ def diversity(table, parsed, comp, p, out, metadata):
                         for k in range(1, RAREFACTION_CURVE_POINTS + 1)} | {n})
         curves[s] = expected_richness(col, steps)
         curve_rows += [[s, d, round(e, CURVE_DECIMALS)] for d, e in curves[s]]
-    write_tsv(out / "diversity" / "rarefaction_curves.tsv", ["sample", "reads", "expected_richness"], curve_rows)
+    write_tsv(out / DIVERSITY_DIR / RAREFACTION_CURVES_FILE, ["sample", "reads", "expected_richness"], curve_rows)
     return OrderedDict(info=info, samples=used, alpha=alpha, beta=beta, curves=curves)
 
 
@@ -1239,7 +1280,7 @@ def load_metadata(path, samples, p):
     if extra:
         log(f"metadata: {len(extra)} sample(s) not in the table (ignored): {', '.join(extra)}", "WARN")
     if len(missing) == len(samples):
-        raise BioError(f"metadata '{path}': none of the table's samples ({', '.join(samples[:5])}...) "
+        raise BioError(f"metadata '{path}': none of the table's samples ({', '.join(samples[:ERROR_MAX_SAMPLES])}...) "
                        f"is in its '{cols['sample']}' column.")
     group = p["group_column"]
     if group:
@@ -1336,10 +1377,10 @@ def detections(table, parsed, totals, p, refs, out):
         t["has_mpaeu_sdm"] = bool(t["mpaeu_taxonid"]) if (species_list is not None or protected is not None) else None
 
     rk = RANKS[:RANKS.index(rank)]
-    write_tsv(out / "detection" / f"{rank}_reads.tsv", [rank] + rk + ["n_asvs", "total_reads"] + samples,
+    write_tsv(out / DETECTION_DIR / f"{rank}_reads.tsv", [rank] + rk + ["n_asvs", "total_reads"] + samples,
               [[n] + [taxa[n]["ranks"].get(r, "") for r in rk] + [len(taxa[n]["asvs"]), t_sum(taxa[n])]
                + taxa[n]["counts"] for n in order])
-    write_tsv(out / "detection" / f"{rank}_presence_absence.tsv", [rank, "n_samples_detected"] + samples,
+    write_tsv(out / DETECTION_DIR / f"{rank}_presence_absence.tsv", [rank, "n_samples_detected"] + samples,
               [[n, taxa[n]["n_detected"]] + [int(x) for x in taxa[n]["detected"]] for n in order])
     det_header = ["scientificName", "taxonRank"] + rk + [
         "n_asvs", "total_reads", "n_samples_detected", "samples_detected", "max_relative_abundance_percent",
@@ -1355,21 +1396,21 @@ def detections(table, parsed, totals, p, refs, out):
         det_rows.append([n, rank] + [t["ranks"].get(r, "") for r in rk] + [
             len(t["asvs"]), t_sum(t), t["n_detected"],
             ",".join(s for s, d in zip(samples, t["detected"]) if d),
-            round(max(rel[j] for j in range(ns) if t["detected"][j]), 4),
-            round(sum(t["confs"]) / len(t["confs"]), 3) if t["confs"] else "",
+            round(max(rel[j] for j in range(ns) if t["detected"][j]), DETECTION_PERCENT_DECIMALS),
+            round(sum(t["confs"]) / len(t["confs"]), CONFIDENCE_DECIMALS) if t["confs"] else "",
             round(sum(t["idents"]) / len(t["idents"]), 2) if t["idents"] else "",
             ";".join(sorted(t["taxids"])), t["aphia_id"], t["accepted_name"],
             "" if protected is None else bool(t["protected"]),
             (t["protected"] or {}).get("lists", ""), t["mpaeu_taxonid"],
             "" if t["has_mpaeu_sdm"] is None else t["has_mpaeu_sdm"]])
-    write_tsv(out / "detection" / f"{rank}_detections.tsv", det_header, det_rows)
+    write_tsv(out / DETECTION_DIR / f"{rank}_detections.tsv", det_header, det_rows)
     prot_rows = []
     if protected is not None:
         prot_rows = [[n, taxa[n]["protected"]["scientific_name"], taxa[n]["protected"]["aphia_id"],
                       taxa[n]["protected"]["group"], taxa[n]["protected"]["lists"], taxa[n]["n_detected"],
                       ",".join(s for s, d in zip(samples, taxa[n]["detected"]) if d), t_sum(taxa[n])]
                      for n in detected_names if taxa[n]["protected"]]
-        write_tsv(out / "detection" / "protected_species_detected.tsv",
+        write_tsv(out / DETECTION_DIR / PROTECTED_DETECTED_FILE,
                   ["detected_name", "listed_scientific_name", "aphia_id", "group", "lists", "n_samples_detected",
                    "samples_detected", "total_reads"], prot_rows)
     return OrderedDict(taxa=taxa, order=order, detected=detected_names, excluded_asvs=excluded,
@@ -1455,9 +1496,9 @@ def occurrences(table, det, totals, found, p, metadata, out):
             if m.get("_lat") is not None:
                 sdm_rows.append([name, t["aphia_id"], t["mpaeu_taxonid"], m["_lon"], m["_lat"], m.get("_date", ""),
                                  s, t["counts"][j]])
-    write_tsv(out / "occurrence" / "occurrences_dwc.csv", DWC_FIELDS, rows, delimiter=",")
-    write_tsv(out / "occurrence" / "dna_derived_data.csv", DNA_FIELDS, dna_rows, delimiter=",")
-    write_tsv(out / "occurrence" / "sdm_presence_points.csv",
+    write_tsv(out / OCCURRENCE_DIR / OCCURRENCES_FILE, DWC_FIELDS, rows, delimiter=",")
+    write_tsv(out / OCCURRENCE_DIR / DNA_DERIVED_FILE, DNA_FIELDS, dna_rows, delimiter=",")
+    write_tsv(out / OCCURRENCE_DIR / SDM_POINTS_FILE,
               ["scientificName", "aphia_id", "mpaeu_taxonid", "decimalLongitude", "decimalLatitude", "eventDate",
                "sampleID", "reads"], sdm_rows, delimiter=",")
     with_coords = sum(1 for r in rows if r[DWC_FIELDS.index("decimalLatitude")] is not None)
@@ -1525,10 +1566,10 @@ def plot_composition(comp, rank, samples, totals, p, path):
     ax.set_ylim(0, 100)
     ax.set_ylabel("Relative abundance (% of reads)")
     ax.grid(axis="x", visible=False)
-    ax.set_title(f"Community composition by {rank} (top {len(top)})", loc="left", fontsize=10)
+    ax.set_title(f"Community composition by {rank} (top {len(top)})", loc="left", fontsize=TITLE_FONT_SIZE)
     handles, labels = ax.get_legend_handles_labels()
     ax.legend(handles[::-1], [l if len(l) < LEGEND_LABEL_MAX_CHARS else l[:LEGEND_LABEL_MAX_CHARS - 3] + "..." for l in labels[::-1]],
-              loc="center left", bbox_to_anchor=(1.01, 0.5), fontsize=8)
+              loc="center left", bbox_to_anchor=(1.01, 0.5), fontsize=SMALL_FONT_SIZE)
     fig.tight_layout()
     fig.savefig(path)
     plt.close(fig)
@@ -1553,20 +1594,20 @@ def plot_alpha(div, metadata, path):
         for xi, s, v in zip(x, samples, vals):
             ax.scatter([xi], [v], s=48, color=style[s][0], marker=style[s][1], edgecolor="white", linewidth=1.5,
                        zorder=3)
-        ax.set_title(title, loc="left", fontsize=9)
+        ax.set_title(title, loc="left", fontsize=PANEL_TITLE_FONT_SIZE)
         ax.set_xticks(x)
         ax.set_xticklabels(samples, rotation=0 if len(samples) <= UPRIGHT_LABELS_MAX_ALPHA else LABEL_ROTATION,
-                           ha="center" if len(samples) <= UPRIGHT_LABELS_MAX_ALPHA else "right", fontsize=8)
+                           ha="center" if len(samples) <= UPRIGHT_LABELS_MAX_ALPHA else "right", fontsize=SMALL_FONT_SIZE)
         ax.set_ylim(bottom=0)
         ax.set_xlim(-0.6, len(samples) - 0.4)
         ax.grid(axis="x", visible=False)
     unit ="ASVs/OTUs" if div["info"]["level"] == "asv" else div["info"]["level"]
     rare = f", rarefied to {div['info']['rarefaction_depth']:,} reads" if div["info"]["rarefied"] else ""
-    fig.suptitle(f"Alpha diversity ({unit}{rare})", x=0.01, ha="left", fontsize=10)
+    fig.suptitle(f"Alpha diversity ({unit}{rare})", x=0.01, ha="left", fontsize=TITLE_FONT_SIZE)
     if legend:
         handles = [plt.Line2D([], [], marker=m, color=c, linestyle="", markersize=7) for g, c, m in legend]
-        fig.legend(handles, [g for g, _, _ in legend], loc="upper right", ncol=min(len(legend), 4), fontsize=8,
-                   title=metadata["group_column"], title_fontsize=8)
+        fig.legend(handles, [g for g, _, _ in legend], loc="upper right", ncol=min(len(legend), 4), fontsize=SMALL_FONT_SIZE,
+                   title=metadata["group_column"], title_fontsize=SMALL_FONT_SIZE)
     fig.tight_layout(rect=(0, 0, 1, 0.92))
     fig.savefig(path)
     plt.close(fig)
@@ -1582,7 +1623,7 @@ def plot_pcoa(div, name, title, metadata, path):
     coords = pc["coordinates"]
     expl = pc["explained_percent"]
     style, legend = group_colors(samples, metadata)
-    fig, ax = plt.subplots(figsize=(5.6, 4.6))
+    fig, ax = plt.subplots(figsize=FIGSIZE_PCOA)
     xs = [c[0] if len(c) > 0 else 0.0 for c in coords]
     ys = [c[1] if len(c) > 1 else 0.0 for c in coords]
     for s, xv, yv in zip(samples, xs, ys):
@@ -1590,15 +1631,15 @@ def plot_pcoa(div, name, title, metadata, path):
                    zorder=3)
     if len(samples) <= PCOA_LABELS_MAX_SAMPLES:
         for s, xv, yv in zip(samples, xs, ys):
-            ax.annotate(s, (xv, yv), textcoords="offset points", xytext=(6, 5), fontsize=7.5, color=MUTED)
+            ax.annotate(s, (xv, yv), textcoords="offset points", xytext=(6, 5), fontsize=ANNOTATION_FONT_SIZE, color=MUTED)
     ax.axhline(0, color=AXIS_ZERO_COLOR, linewidth=0.8, zorder=1)
     ax.axvline(0, color=AXIS_ZERO_COLOR, linewidth=0.8, zorder=1)
     ax.set_xlabel(f"PCoA 1 ({expl[0]:.1f} %)" if expl else "PCoA 1")
     ax.set_ylabel(f"PCoA 2 ({expl[1]:.1f} %)" if len(expl) > 1 else "PCoA 2 (no variance: 2 samples)")
-    ax.set_title(f"{title} PCoA ({len(samples)} samples)", loc="left", fontsize=10)
+    ax.set_title(f"{title} PCoA ({len(samples)} samples)", loc="left", fontsize=TITLE_FONT_SIZE)
     if legend:
         handles = [plt.Line2D([], [], marker=m, color=c, linestyle="", markersize=7) for g, c, m in legend]
-        ax.legend(handles, [g for g, _, _ in legend], title=metadata["group_column"], fontsize=8, title_fontsize=8,
+        ax.legend(handles, [g for g, _, _ in legend], title=metadata["group_column"], fontsize=SMALL_FONT_SIZE, title_fontsize=SMALL_FONT_SIZE,
                   loc="best")
     fig.tight_layout()
     fig.savefig(path)
@@ -1611,25 +1652,25 @@ def plot_rarefaction(div, path):
     """
     plt = plt_setup()
     curves = div["curves"]
-    fig, ax = plt.subplots(figsize=(6.4, 4.2))
+    fig, ax = plt.subplots(figsize=FIGSIZE_RAREFACTION)
     many = len(curves) > len(PALETTE)
     for i, (s, pts) in enumerate(curves.items()):
         color = MANY_CURVES_COLOR if many else PALETTE[i]
         ax.plot([0] + [d for d, _ in pts], [0] + [e for _, e in pts], color=color, linewidth=2 if not many else 1.2,
                 label=None if many else s)
         if pts:
-            ax.annotate(s, pts[-1], textcoords="offset points", xytext=(4, 0), fontsize=7.5, color=MUTED,
+            ax.annotate(s, pts[-1], textcoords="offset points", xytext=(4, 0), fontsize=ANNOTATION_FONT_SIZE, color=MUTED,
                         va="center")
     if div["info"]["rarefied"]:
         ax.axvline(div["info"]["rarefaction_depth"], color=MUTED, linestyle="--", linewidth=1)
     ax.set_xlabel("Reads sampled")
     unit = "ASVs/OTUs" if div["info"]["level"] == "asv" else f"{div['info']['level']} taxa"
     ax.set_ylabel(f"Expected {unit}")
-    ax.set_title("Rarefaction curves (Hurlbert)", loc="left", fontsize=10)
+    ax.set_title("Rarefaction curves (Hurlbert)", loc="left", fontsize=TITLE_FONT_SIZE)
     ax.set_xlim(left=0)
     ax.set_ylim(bottom=0)
     if not many:
-        ax.legend(fontsize=8, loc="lower right")
+        ax.legend(fontsize=SMALL_FONT_SIZE, loc="lower right")
     fig.tight_layout()
     fig.savefig(path)
     plt.close(fig)
@@ -1642,7 +1683,7 @@ def make_plots(comp, div, samples, totals, p, metadata, out):
     except ImportError:
         log("matplotlib not installed: no plots (pip install matplotlib)", "WARN")
         return []
-    pdir = out / "plots"
+    pdir = out / PLOTS_DIR
     pdir.mkdir(parents=True, exist_ok=True)
     made = []
     for rank in p["plot_ranks"].split(","):
@@ -1651,7 +1692,7 @@ def make_plots(comp, div, samples, totals, p, metadata, out):
             plot_composition(comp, rank, samples, totals, p, f)
             made.append(f)
     if div["alpha"]:
-        f = pdir / "alpha_diversity.png"
+        f = pdir / ALPHA_PLOT_FILE
         plot_alpha(div, metadata, f)
         made.append(f)
     for name, title in (("braycurtis", "Bray-Curtis"), ("jaccard", "Jaccard")):
@@ -1661,7 +1702,7 @@ def make_plots(comp, div, samples, totals, p, metadata, out):
             plot_pcoa(div, name, title, metadata, f)
             made.append(f)
     if div["curves"]:
-        f = pdir / "rarefaction_curves.png"
+        f = pdir / RAREFACTION_PLOT_FILE
         plot_rarefaction(div, f)
         made.append(f)
     return made
@@ -1690,7 +1731,7 @@ def run(p, started):
     table = read_abundance_table(found["table"])
     samples = table["samples"]
     log(f"{found['table']}: {len(table['ids'])} {table['id_label']}s x {len(samples)} samples "
-        f"({', '.join(samples[:10])}{'...' if len(samples) > 10 else ''}), classifier {found['classifier']}")
+        f"({', '.join(samples[:LOG_MAX_SAMPLES])}{'...' if len(samples) > LOG_MAX_SAMPLES else ''}), classifier {found['classifier']}")
     parsed = parse_taxonomy(table, found, p)
 
     metadata = load_metadata(p["metadata"], samples, p) if p["metadata"] else None
@@ -1707,7 +1748,7 @@ def run(p, started):
                         + [tx["confidence"].get(r, "") for r in RANKS]
                         + [round(tx["identity"], 2) if tx["identity"] is not None else "", tx["ncbi_taxid"],
                            tx["method"], table["taxonomy"][i]])
-    write_tsv(out / "asv_taxonomy_ranks.tsv", ["id", "seed", "total_reads"] + RANKS
+    write_tsv(out / ASV_RANKS_FILE, ["id", "seed", "total_reads"] + RANKS
               + [f"{r}_confidence" for r in RANKS] + ["best_hit_identity", "ncbi_taxid", "rank_method",
                                                       "Taxonomy"], asv_rows)
 
@@ -1739,7 +1780,7 @@ def run(p, started):
     step("Occurrences")
     occ = occurrences(table, det, totals, found, p, metadata, out)
     log(f"{occ['records']} occurrence records ({occ['with_coordinates']} with coordinates) -> "
-        f"{out / 'occurrence' / 'occurrences_dwc.csv'}")
+        f"{out / OCCURRENCE_DIR / OCCURRENCES_FILE}")
 
     plots = []
     if p["plots"]:
@@ -1830,7 +1871,7 @@ def run(p, started):
         ("checks", checks),
         ("all_checks_passed", all(checks.values())),
     ])
-    with open(out / "summary.json", "w", encoding="utf-8") as f:
+    with open(out / SUMMARY_JSON_FILE, "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2, default=str)
     # flat per-sample summary
     alpha_keys = ["richness", "chao1", "shannon", "simpson", "inverse_simpson", "pielou_evenness", "goods_coverage"]
@@ -1841,7 +1882,7 @@ def run(p, started):
         rows.append([s, totals[j], sum(1 for c in table["counts"] if c[j] > 0)] + [a.get(k) for k in alpha_keys]
                     + [sum(1 for n in det["detected"] if det["taxa"][n]["detected"][j]),
                        m.get("_lat"), m.get("_lon"), m.get("_date", ""), m.get("_site", ""), m.get("_ecosystem", "")])
-    write_tsv(out / "summary.csv", ["sample", "reads", "asvs"] + alpha_keys
+    write_tsv(out / SUMMARY_CSV_FILE, ["sample", "reads", "asvs"] + alpha_keys
               + [f"{rank}_detected", "latitude", "longitude", "date", "site", "ecosystem"], rows, delimiter=",")
     return summary
 
@@ -1867,9 +1908,9 @@ def main(argv=None, environ=None):
             return EXIT_OK
         out = Path(p["outdir"])
         out.mkdir(parents=True, exist_ok=True)
-        LOG_HANDLE = open(out / "edna_biodiversity.log", "w", encoding="utf-8")
+        LOG_HANDLE = open(out / LOG_FILE, "w", encoding="utf-8")
         log(f"edna_biodiversity {__version__}: input {p['input']}, outdir {out}")
-        with open(out / "parameters_used.json", "w") as f:
+        with open(out / PARAMS_FILE, "w") as f:
             json.dump(p, f, indent=2)
         summary = run(p, started)
         step("Done")

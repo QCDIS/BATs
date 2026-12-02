@@ -11,6 +11,7 @@ Exit code 0 only if every check passes.
 """
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -57,6 +58,17 @@ def independent(summary):
         with rasterio.open("/vsicurl/" + src_urls["mask"]) as ms:
             b = ms.descriptions.index(p["mask"]) + 1
             valid &= ms.read(b, window=win) == 1
+    if p.get("aoi_kind") == "polygon" and str(p["aoi"]).lower().endswith((".geojson", ".json")):
+        # polygon AOI: parse the GeoJSON directly (not via the tool / geopandas) and keep cells whose centre is
+        # inside any of its polygons
+        from rasterio.features import geometry_mask
+        # summary.json stores only the file name: look for it in VALIDATE_AOI_DIR (default: the bundled library)
+        aoi_dir = Path(os.environ.get("VALIDATE_AOI_DIR", "/app/data/aoi"))
+        hits = [Path(p["aoi"])] if Path(p["aoi"]).exists() else sorted(aoi_dir.rglob(Path(p["aoi"]).name))
+        check(bool(hits), f"polygon AOI file {p['aoi']} found under {aoi_dir}")
+        gj = json.loads(hits[0].read_text(encoding="utf-8"))
+        geoms = [f["geometry"] for f in gj.get("features", [gj])]
+        valid &= geometry_mask(geoms, out_shape=v.shape, transform=tr, invert=True)
     area = np.broadcast_to(geod_row_areas(tr, v.shape[0]), v.shape)
     thr = summary["threshold"]["value"]
     return {"n": int(valid.sum()), "mean": float(v[valid].mean()),
@@ -80,7 +92,9 @@ def validate(run_dir):
             res = abs(r.transform.a)
             b = r.bounds
             check(r.crs.to_epsg() == 4326, f"{f}: CRS EPSG:4326")
-            tol = 1e-3 * res  # grid origin noise
+            # grid origin noise; a polygon's bbox is not on the grid and the tool snaps the window outward to
+            # whole cells, so its outputs may extend up to one cell beyond the polygon's bounds
+            tol = res if s["parameters"].get("aoi_kind") == "polygon" else 1e-3 * res
             inside = (b.left >= minx - tol and b.right <= maxx + tol and
                       b.bottom >= miny - tol and b.top <= maxy + tol)
             check(inside, f"{f}: bounds {tuple(round(x, 5) for x in b)} inside AOI {(minx, miny, maxx, maxy)}")
@@ -97,6 +111,9 @@ def validate(run_dir):
     if future:
         c = s["change"]
         for k in ("gain_area_km2", "loss_area_km2", "stable_area_km2", "pct_change"):
+            if k == "pct_change" and c["current_suitable_area_km2"] == 0:
+                check(c[k] is None, "pct_change is None when the current suitable area is 0")
+                continue
             check(c[k] is not None and not math.isnan(c[k]), f"change {k} = {c[k]} not NaN")
         g, l, st_ = c["gain_area_km2"], c["loss_area_km2"], c["stable_area_km2"]
         check(math.isclose(g + st_, c["future_suitable_area_km2"], rel_tol=1e-9),
@@ -112,7 +129,7 @@ def validate(run_dir):
     check(ind["n"] == st["n_cells"], f"independent n_cells {ind['n']} == {st['n_cells']}")
     check(math.isclose(ind["mean"], st["mean"], rel_tol=1e-9), f"independent mean {ind['mean']:.4f} == {st['mean']:.4f}")
     check(ind["median"] == st["median"], f"independent median {ind['median']} == {st['median']}")
-    rel = abs(ind["suit_area"] - st["suitable_area_km2"]) / st["suitable_area_km2"]
+    rel = abs(ind["suit_area"] - st["suitable_area_km2"]) / max(st["suitable_area_km2"], 1e-9)
     check(rel < 1e-6, f"independent suitable area (pyproj Geod polygons) {ind['suit_area']:.3f} km2 vs tool "
                       f"(closed-form ellipsoid) {st['suitable_area_km2']:.3f} km2, rel diff {rel:.2e} < 1e-6")
     # the written COG equals the masked source

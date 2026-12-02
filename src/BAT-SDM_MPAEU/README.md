@@ -11,7 +11,8 @@ For one species (AphiaID), algorithm, scenario and decade, the tool:
 1. Reads **only the window it needs** of the cloud-optimised GeoTIFF over anonymous HTTPS
    (`/vsicurl/https://obis-maps.s3.amazonaws.com/...`).
 2. Optionally applies one of the published **mask** bands and a published **threshold** (P10 / MTP / MaxSSS, or a number you give).
-3. Clips to an **area of interest**: the European study area (default), a bbox, or a GeoJSON/GPKG polygon.
+3. Clips to an **area of interest**: the European study area (default), a bbox, a GeoJSON/GPKG polygon, or one of the
+   468 **bundled EU marine AOIs** (see [Bundled AOIs](#bundled-aois-dataaoi)).
 4. Computes the **mean, median and SD** of habitat suitability and the **area above the threshold** in km².
    Cell areas are exact cell areas on the WGS84 ellipsoid.
 5. For future scenarios, fetches the **current** layer and computes the **gain / loss / stable area and % change**.
@@ -46,7 +47,7 @@ Boolean environment values accept `true/false/1/0/yes/no/on/off`.
 | model | `--model` | `MPA_MODEL` | str | `ensemble` | `ensemble`, `maxent`, `rf`, `xgboost` | SDM algorithm (`rf` → file token `rf_classification_ds`) |
 | scenario | `--scenario` | `MPA_SCENARIO` | str | `current` | `current`, `ssp126`, `ssp245`, `ssp370`, `ssp460`, `ssp585` | Climate scenario |
 | decade | `--decade` | `MPA_DECADE` | str | `dec50` | `dec50` (2030–2050), `dec100` (2080–2100) | Future period; ignored for `current`. See [SSP scenarios](#ssp-scenarios) |
-| aoi | `--aoi` | `MPA_AOI` | str | `europe` | `europe`, `global`, bbox `minx,miny,maxx,maxy` (EPSG:4326 degrees), path to `.geojson`/`.json`/`.gpkg`/`.shp` | Area of interest. `europe` = study-area extent `-41,20,47,89` (from `mpaeu_sdm/codes/prepare_envdata.R`). Polygon files are reprojected to EPSG:4326 and cells are kept when their centre falls inside |
+| aoi | `--aoi` | `MPA_AOI` | str | `europe` | `europe`, `global`, bbox `minx,miny,maxx,maxy` (EPSG:4326 degrees), path to `.geojson`/`.json`/`.gpkg`/`.shp` | Area of interest. `europe` = study-area extent `-41,20,47,89` (from `mpaeu_sdm/codes/prepare_envdata.R`). Polygon files are reprojected to EPSG:4326 and cells are kept when their centre falls inside. Ready-made polygons: `/app/data/aoi/<category>/<aoi_id>.geojson` (see [Bundled AOIs](#bundled-aois-dataaoi)) |
 | mask | `--mask` | `MPA_MASK` | str | `fit_region_max_depth` | `none`, `native_ecoregions`, `fit_ecoregions`, `fit_region`, `fit_region_max_depth`, `convex_hull`, `minbounding_circle`, `buffer100m` | Published mask band; only cells with mask = 1 are kept (the default matches the map platform) |
 | threshold | `--threshold` | `MPA_THRESHOLD` | str | `p10` | `p10`, `mtp`, `max_spec_sens`, `none`, or a number 0–100 | Suitability threshold for the binary map, the suitable area and the change. `none` disables area/binary/change |
 | binary | `--binary` | `MPA_BINARY` | bool | `true` | true/false | Write `binary_cog.tif` |
@@ -205,6 +206,11 @@ docker run --rm --name bmd-bat-sdm-mpaeu -e MPA_TAXONID=151324 -e MPA_SCENARIO=s
 docker run --rm --name bmd-bat-sdm-mpaeu -v ${PWD}\aoi:/aoi:ro -v ${PWD}\output:/output bmd-bat-sdm-mpaeu:1.0.0 --taxonid 151324 --aoi /aoi/my_area.geojson
 ```
 
+```powershell
+# bundled AOI (already in the image): MSFD Greater North Sea subregion
+docker run --rm --name bmd-bat-sdm-mpaeu -v ${PWD}\output:/output bmd-bat-sdm-mpaeu:1.0.0 --taxonid 151324 --aoi /app/data/aoi/msfd/msfd_ans_greater_north_sea.geojson
+```
+
 The container is named after the image (`--name bmd-bat-sdm-mpaeu`), and `--rm` removes it when the run ends.
 Docker allows only one container per name at a time. To run several analyses in parallel, give each one a suffix, e.g. `--name bmd-bat-sdm-mpaeu-151324-ssp245`.
 
@@ -231,6 +237,41 @@ docker run --rm --name bmd-bat-sdm-mpaeu --entrypoint python -w /app -e MPA_RUN_
 `run_validation.sh [OUT_DIR]` (Git Bash; default `OUT_DIR` = `validation_runs`, which is wiped first) runs the complete validation recorded in [VALIDATION.md](VALIDATION.md).
 It covers the build, both pytest modes, the real runs, the error cases and the independent output checks (`tests/validate_outputs.py`).
 
+## Bundled AOIs (`data/aoi/`)
+
+`data/aoi/` holds 468 ready-to-use polygon AOIs for the EU marine realm, one GeoJSON per AOI (EPSG:4326, one
+dissolved, valid feature with its source, licence and attribution as properties), in one sub-folder per category, plus
+the index [`data/aoi/aois.csv`](data/aoi/aois.csv). Full source and licence notes:
+[`data/aoi/README.md`](data/aoi/README.md).
+
+| Folder | AOIs | Source (licence) |
+|---|---|---|
+| `study_area/` | `mpaeu_study_area`: the irregular MPA Europe study area (the polygon behind the `europe` rectangle) | OBIS / MPA Europe, iobis/mpaeu_studyarea v3 (MIT) |
+| `msfd/` | 13: all MSFD regions together, the 4 regions and the 8 subregions (`msfd_ans_greater_north_sea`, `msfd_mwe_western_mediterranean_sea`, …) | EEA MSFD regions and subregions v2 2022, via EMODnet (CC BY 4.0) |
+| `regional_seas/` | 26: OSPAR maritime area and Regions I–V, HELCOM marine area and 17 sub-basins, Barcelona and Bucharest Convention areas | OSPAR ODIMS (CC0), HELCOM MADS (free use citing HELCOM), EMODnet/CETMAR (CC BY 4.0) |
+| `ices_ecoregions/` | 17: all ICES ecoregions | ICES Spatial Facility (CC BY 4.0) |
+| `iho_sea_areas/` | 29: IHO sea areas around Europe | Flanders Marine Institute, Marine Regions IHO v3 (CC BY 4.0) |
+| `eez/` | 26: EEZ of each coastal EU member state (+ Azores, Madeira, Canaries) and their union | Flanders Marine Institute, Marine Regions EEZ v12 (CC BY 4.0) |
+| `natura2000/` | 356: every Natura 2000 site ≥ 50 % marine covering ≥ 10 SDM grid cells (`<sitecode>.geojson`, e.g. `NL2008001`) | EEA / DG ENV Natura 2000 end 2024, via EMODnet (CC BY 4.0) |
+
+`aois.csv` gives for each AOI its name, type, scale, file, geodesic area, the number of 0.05° grid cells whose centre
+is inside, bbox, source, version, licence and attribution text. Cite the source given there when you publish results
+for an AOI. WDPA/Protected Planet polygons are not bundled because their terms forbid redistribution.
+
+The library is rebuilt by `build_aois.py` (settings block at the top: sources, AOI tables, simplification tolerances
+0.01° / 0.005° / 0.002° for regions / EEZs / sites, Natura 2000 thresholds). It downloads from the WFS / ArcGIS REST
+services and files listed above, selects, repairs (`make_valid`), dissolves, simplifies, drops slivers smaller than a
+quarter cell and checks each AOI against the 0.05° grid. It needs geopandas, so run it in the image (about one hour,
+mostly dissolving the large regions; downloads are cached in `.aoi_cache/`):
+
+```powershell
+docker run --rm --entrypoint python -v ${PWD}:/work -w /work bmd-bat-sdm-mpaeu:1.0.0 build_aois.py
+```
+
+Options: `--only ID,ID`, `--no-natura2000`, `--refresh`, `--list`, `--out`, `--cache-dir`, `--timeout` (env
+`MPA_AOI_*`). Exit codes 0 ok, 1 download/other error, 2 invalid input, 3 selection matched nothing.
+The AOIs add about 9 MB to the image (1.01 → 1.02 GB).
+
 ## Species with published models
 
 `data/mpaeu_sdm_species.csv` lists every taxon that has outputs under `s3://obis-maps/sdm/species/`. It has 12,039 rows (built 2026-12-01), the same AphiaIDs as `species-details.csv`. Columns:
@@ -239,7 +280,7 @@ It covers the build, both pytest modes, the real runs, the error cases and the i
 - `scientificName`, `authority`, `status`, `valid_AphiaID`, `valid_name`, `rank`, `kingdom` … `genus`: from the project's source list `sdm/source/model=mpaeu/data/all_splist_*.csv`. The name is the one published with the model in its STAC item. 428 taxa are not `accepted` in WoRMS, so check `valid_AphiaID` before joining with other sources.
 - `group`, `methods`, `has_ensemble`, `n_scenarios`, `scenarios`, `fit_n_points`, `hab_depth`: from the taxon's STAC item (`sdm/stac/species-catalog/species-mpaeu/species-mpaeu-collection/taxonid={ID}/taxonid={ID}.json`). `methods` uses the `--model` names (`rf` = `rf_classification_ds`). `scenarios` is `all` when all 11 scenario layers exist; at the time of the build every taxon had all 11.
 - `in_bat_species_csv`: the AphiaID is in `species-details.csv`, so the tool accepts it.
-- `eu_protected`: the id matches `aphiaid` or `mpaeu_taxonid` in `../BAT-eu_protected_marine_lists/eu_protected_marine_species.csv`. 333 taxa match.
+- `eu_protected`: the id matches `aphiaid` or `mpaeu_taxonid` in `../BAT-LIST-Species_Habitats/eu_protected_marine_species.csv`. 333 taxa match.
 
 **Not every taxon has an ensemble.** Only 9,392 of the 12,039 taxa have one, so the default `--model ensemble` fails for the other 2,647. Pick a model from `methods`. For 1,284 rare taxa the only model is `esm` (ensemble of small models), which this tool does not read.
 
@@ -260,13 +301,15 @@ Ids missing from the source list are resolved as AphiaIDs through the WoRMS REST
 | `data/species-details.csv` | Species list copied from `BIO-MPA-mpaeu_maps-main` (AphiaID, taxonomy, `possibleLicense`) |
 | `data/mpaeu_sdm_species.csv`, `build_species_list.py` | Every taxon that has outputs in the bucket, with its name and taxonomy, the methods and scenarios it has, and whether it is EU-protected. See "Species with published models" |
 | `Dockerfile`, `requirements.txt` | `python:3.12-slim-bookworm`, pinned rasterio/numpy/pandas/pyarrow/matplotlib/geopandas; non-root user; `ENTRYPOINT` = the script |
-| `tests/` | `test_unit.py` and `test_ssp_unit.py` (offline), `test_integration_s3.py` (`MPA_RUN_INTEGRATION=1`), `validate_outputs.py` (independent checker) |
+| `data/aoi/`, `build_aois.py` | 468 bundled EU marine polygon AOIs in category sub-folders, their index `aois.csv` and source notes, and the script that builds them. See "Bundled AOIs" |
+| `tests/` | `test_unit.py`, `test_ssp_unit.py` and `test_bundled_aois.py` (offline), `test_integration_s3.py` (`MPA_RUN_INTEGRATION=1`), `validate_outputs.py` (independent checker; applies polygon AOIs found under `VALIDATE_AOI_DIR`, default `/app/data/aoi`) |
 | `run_validation.sh`, `VALIDATION.md`, `validation_runs/` | Validation script, its record, and its outputs |
 
 ## Caveats
 
 - `europe` is the rectangular study-area extent, not the irregular study-area polygon.
-  For the exact polygon, pass it as a GeoJSON/GPKG file.
+  For the exact polygon, use `--aoi /app/data/aoi/study_area/mpaeu_study_area.geojson`.
+- The bundled AOIs are simplified for the 0.05° grid and are not legal boundaries (see `data/aoi/README.md`).
 - Statistics are computed on the 0–100 integer values as published. The rounding to integers by the publishers limits the precision to 1 unit.
 - The threshold value comes from the species' `thresholds.parquet` for the selected algorithm.
   For the ensemble, P10 can be high (0.71 for *Sebastes norvegicus*).

@@ -1,0 +1,81 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-02T14:17:13+00:00"
+  },
+  "parameters": {
+    "taxonid": 151324,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "current",
+    "decade": null,
+    "aoi": "ospar_region_ii_greater_north_sea.geojson",
+    "aoi_kind": "polygon",
+    "aoi_bounds": [
+      -5.0004,
+      48.627,
+      12.9496,
+      62.0
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Sebastes norvegicus",
+    "family": "Sebastidae",
+    "class": "Teleostei",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=151324/model=mpaeu/predictions/taxonid=151324_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=151324/model=mpaeu/predictions/taxonid=151324_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=151324/model=mpaeu/metrics/taxonid=151324_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.050000001695656514,
+      0.049999999152053956
+    ],
+    "width": 360,
+    "height": 268,
+    "bounds": [
+      -5.050000171261303,
+      48.59999917579644,
+      12.950000439175042,
+      61.9999989485469
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.71",
+    "value": 71.0
+  },
+  "statistics": {
+    "n_cells": 44049,
+    "valid_area_km2": 747632.7782128466,
+    "mean": 56.505459828826986,
+    "median": 58.0,
+    "sd": 18.887582884925322,
+    "min": 13.0,
+    "max": 91.0,
+    "area_weighted_mean": 55.42865774366155,
+    "suitable_cells": 13019,
+    "suitable_area_km2": 205231.98703542413,
+    "suitable_fraction": 0.2745090812176721
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "quicklook": "quicklook.png",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "runtime_s": 4.98
+}

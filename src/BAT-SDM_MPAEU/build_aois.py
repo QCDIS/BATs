@@ -3,7 +3,7 @@
 
 Every file it writes can be passed straight to the SDM tool::
 
-    python mpa_sdm_analysis.py --taxonid 151324 --aoi data/aoi/msfd_ans_greater_north_sea.geojson
+    python mpa_sdm_analysis.py --taxonid 151324 --aoi data/aoi/msfd/msfd_ans_greater_north_sea.geojson
 
 The library covers every scale of the EU marine realm (see ``AOIS`` and ``natura2000_rows()``):
 
@@ -12,7 +12,7 @@ The library covers every scale of the EU marine realm (see ``AOIS`` and ``natura
 * ICES ecoregions and IHO sea areas around Europe;
 * the EEZ of every coastal EU member state (and the EU total);
 * every Natura 2000 site that is at least ``NATURA2000_MIN_MARINE_PCT`` % marine and covers at least
-  ``NATURA2000_MIN_GRID_CELLS`` cells of the 0.05 degree SDM grid (``data/aoi/natura2000/``).
+  ``NATURA2000_MIN_GRID_CELLS`` cells of the 0.05 degree SDM grid.
 
 For each AOI the script
 
@@ -22,7 +22,7 @@ For each AOI the script
 4. dissolves them into one (Multi)Polygon;
 5. simplifies with a tolerance suited to the 0.05 degree SDM grid (``SIMPLIFY_TOLERANCE_DEG``), drops slivers smaller
    than ``MIN_PART_CELLS`` grid cells and rounds the coordinates, so the files stay small;
-6. writes ``<aoi_id>.geojson`` (one feature, with source, licence and attribution in its properties) and counts the
+6. writes ``<category>/<aoi_id>.geojson`` (``CATEGORY_SUBDIRS``; one feature, with source, licence and attribution in its properties) and counts the
    SDM grid cells whose centre is inside it (the rule ``mpa_sdm_analysis.py`` uses).
 
 Finally it writes the index ``aois.csv`` (``INDEX_COLUMNS``). Sources, licences and the reasons for the selection are
@@ -89,6 +89,16 @@ NATURA2000_MIN_MARINE_PCT = 50
 NATURA2000_MIN_AREA_HA = 10000
 NATURA2000_MIN_GRID_CELLS = 10
 NATURA2000_SUBDIR = "natura2000"
+# One sub-folder of --out per AOI category (keyed by the AOI type); the index file paths include it.
+CATEGORY_SUBDIRS = {
+    "study_area": "study_area",
+    "msfd_region": "msfd", "msfd_subregion": "msfd",
+    "convention_area": "regional_seas", "convention_subregion": "regional_seas",
+    "ices_ecoregion": "ices_ecoregions",
+    "iho_sea_area": "iho_sea_areas",
+    "eez": "eez",
+    "natura2000": NATURA2000_SUBDIR,
+}
 
 INDEX_CSV = "aois.csv"
 INDEX_COLUMNS = ["aoi_id", "name", "type", "scale", "file", "area_km2", "grid_cells", "bbox",
@@ -391,11 +401,17 @@ def wfs_url(endpoint: str, typename: str, cql: str | None = None, props: str | N
 
 
 def read_geojson(path: Path):
+    """GeoDataFrame (EPSG:4326) of a GeoJSON file.
+
+    Parsed with from_features rather than read_file: GDAL would take a property named 'id' (the MSFD code in the
+    EMODnet layer) as the feature id and drop it from the columns."""
     import geopandas as gpd
-    gdf = gpd.read_file(path)
-    if gdf.crs is None:          # GeoJSON is EPSG:4326 by definition
-        gdf = gdf.set_crs(TARGET_EPSG)
-    return gdf
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
+    feats = data.get("features") or []
+    if not feats:
+        return gpd.GeoDataFrame({"geometry": []}, geometry="geometry", crs=TARGET_EPSG)
+    return gpd.GeoDataFrame.from_features(feats, crs=TARGET_EPSG)   # GeoJSON is EPSG:4326 lon/lat
 
 
 def load_features(src_key: str, values, typename: str | None, cache: Path, timeout: int, refresh: bool):
@@ -411,7 +427,8 @@ def load_features(src_key: str, values, typename: str | None, cache: Path, timeo
             urls = [wfs_url(src["endpoint"], tn)]
         else:
             vals = list(values)
-            urls = [wfs_url(src["endpoint"], tn, f"{field} IN ({','.join(cql_quote(v) for v in vals[i:i + WFS_BATCH])})")
+            # "a = x OR a = y" rather than "a IN (x, y)": GeoServer reads "id IN (...)" as a feature-id filter
+            urls = [wfs_url(src["endpoint"], tn, " OR ".join(f"{field} = {cql_quote(v)}" for v in vals[i:i + WFS_BATCH]))
                     for i in range(0, len(vals), WFS_BATCH)]
         parts = [read_geojson(cached(u, cache, src_key, ".geojson", timeout, refresh)) for u in urls]
         gdf = gpd.GeoDataFrame(pd.concat(parts, ignore_index=True), crs=parts[0].crs)
@@ -455,7 +472,7 @@ def natura2000_rows(cache: Path, timeout: int, refresh: bool) -> list[dict]:
     for r in recs:
         code = r["sitecode"].strip()
         rows.append(dict(aoi_id=code, name=f"{r['sitename'].strip()} ({r['ms']})", type="natura2000", scale="site",
-                         source="natura2000", values=[code], optional=True, subdir=NATURA2000_SUBDIR,
+                         source="natura2000", values=[code], optional=True,
                          min_cells=NATURA2000_MIN_GRID_CELLS,
                          note=f"Natura 2000 {kind.get(r['sitetype'], r['sitetype'])}; {r['mar_perc']} % marine; "
                               f"official area {float(r['area_ha']) / 100:.0f} km2; release {r['release_da']}"))
@@ -571,8 +588,7 @@ def build_one(aoi: dict, gdf, url: str, out: Path, today: str) -> dict | None:
             return None
         raise NotFoundError(f"{aoi['aoi_id']}: {n_cells} SDM grid cells (< {min_cells})")
     area = geodesic_area_km2(geom)
-    sub = aoi.get("subdir", "")
-    fname = f"{sub}/{aoi['aoi_id']}.geojson" if sub else f"{aoi['aoi_id']}.geojson"
+    fname = f"{CATEGORY_SUBDIRS[aoi['type']]}/{aoi['aoi_id']}.geojson"
     source_id = "; ".join(map(str, values)) if values is not None else (aoi.get("typename") or "all features")
     props = {"aoi_id": aoi["aoi_id"], "name": aoi["name"], "type": aoi["type"], "scale": aoi["scale"],
              "source": src["title"], "source_id": source_id, "source_url": src["landing"], "version": src["version"],
@@ -687,7 +703,7 @@ def main(argv=None) -> int:
             rows = [new.get(i) or old.get(i) for i in ids if (new.get(i) or old.get(i))]
         else:
             # full rebuild: remove the GeoJSON files of a previous build first, so no stale AOI is left behind
-            for p in list(out.glob("*.geojson")) + list((out / NATURA2000_SUBDIR).glob("*.geojson")):
+            for p in out.rglob("*.geojson"):
                 p.unlink()
             rows = build_all(aois, out, cache, args.timeout, args.refresh, today)
         with open(out / INDEX_CSV, "w", newline="", encoding="utf-8") as fh:

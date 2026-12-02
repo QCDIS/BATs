@@ -7,7 +7,7 @@ description: Run the MPA Europe marine SDM BAT (src/BAT-SDM_MPAEU) - mpa_sdm_ana
 
 Full reference: `src/BAT-SDM_MPAEU/README.md` (parameter table, outputs, caveats). Key facts:
 
-- Input is a **WoRMS AphiaID** that exists in `src/BAT-SDM_MPAEU/data/species-details.csv` (12,039 species). For protected species, use `mpaeu_taxonid` from `src/BAT-eu_protected_marine_lists/eu_protected_marine_species.csv`; it differs from `aphiaid` for 7 taxa.
+- Input is a **WoRMS AphiaID** that exists in `src/BAT-SDM_MPAEU/data/species-details.csv` (12,039 species). For protected species, use `mpaeu_taxonid` from `src/BAT-LIST-Species_Habitats/eu_protected_marine_species.csv`; it differs from `aphiaid` for 7 taxa.
 - **Before a run, look the taxon up in `data/mpaeu_sdm_species.csv`**: columns `methods`, `has_ensemble`, `fit_n_points`, `eu_protected`, and `valid_AphiaID` (428 names are not accepted in WoRMS).
   - Only 9,392 taxa have an ensemble. For the other 2,647, the default `--model ensemble` fails with exit 3, so pass a model from `methods`.
   - 1,284 rare taxa are ESM-only, which the tool cannot read. Say so rather than retrying.
@@ -22,7 +22,21 @@ Full reference: `src/BAT-SDM_MPAEU/README.md` (parameter table, outputs, caveats
 docker run --rm --name bmd-bat-sdm-mpaeu -v ${PWD}\output:/output bmd-bat-sdm-mpaeu:1.0.0 --taxonid 151324 --scenario ssp245 --decade dec50 --aoi=-4,51,9,61
 ```
 
-Polygon AOI: mount it read-only (`-v ${PWD}\aoi:/aoi:ro`, `--aoi /aoi/x.geojson`). Bboxes starting with `-` need `--aoi=...`. Without Docker: `python mpa_sdm_analysis.py ... --output-dir out` after `pip install -r requirements.txt`.
+Polygon AOI: mount it read-only (`-v ${PWD}\aoi:/aoi:ro`, `--aoi /aoi/x.geojson`).
+
+**Bundled EU marine AOIs** (468, already in the image at `/app/data/aoi/<category>/<aoi_id>.geojson`; index with names, areas, licences and attribution: `src/BAT-SDM_MPAEU/data/aoi/aois.csv`, notes: `data/aoi/README.md`). Look the area up in `aois.csv` before drawing a bbox:
+
+- `study_area/mpaeu_study_area`: the irregular MPA Europe study area (use instead of the `europe` rectangle when the exact area matters);
+- `msfd/`: MSFD regions and subregions, e.g. `msfd_ans_greater_north_sea`, `msfd_mwe_western_mediterranean_sea`, `msfd_bal_baltic_sea`;
+- `regional_seas/`: OSPAR area and Regions I–V, HELCOM area and 17 sub-basins, Barcelona and Bucharest Convention areas;
+- `ices_ecoregions/`, `iho_sea_areas/`, `eez/` (`eez_<iso3>`, e.g. `eez_irl`, `eez_prt_azores`, and `eu_eez_europe`);
+- `natura2000/<sitecode>`: every Natura 2000 site ≥ 50 % marine covering ≥ 10 grid cells (smaller sites: `src/BAT-Policy/fetch_aois.py --site CODE`).
+
+```powershell
+docker run --rm --name bmd-bat-sdm-mpaeu -v ${PWD}\output:/output bmd-bat-sdm-mpaeu:1.0.0 --taxonid 151324 --aoi /app/data/aoi/natura2000/NL2008001.geojson
+```
+
+When reporting, cite the AOI's source from its `attribution` column. Rebuild the library with `build_aois.py` (see README "Bundled AOIs"). Bboxes starting with `-` need `--aoi=...`. Without Docker: `python mpa_sdm_analysis.py ... --output-dir out` after `pip install -r requirements.txt`.
 
 ## All scenarios for one species: `mpa_sdm_ssp_analysis.py`
 
@@ -45,10 +59,10 @@ Exit codes: 3 if any layer was not found, but the combined files are still writt
 - One output folder per run, e.g. `out/<taxonid>_<scenario>_<decade|now>`.
 - Parallel Docker runs need unique `--name` suffixes.
 - Over the protected list, prefer **`src/BAT-Policy/run_sdm_batch.py`**. It runs inside the SDM image with a thread pool and picks the ensemble, or else a single algorithm. It lists ESM-only taxa in `not_modelled.csv`, resumes finished runs, and writes `runs.csv`. Choose the scenarios with `--plan AOI:current|compare|full` and filter the lists with `--instruments`. See the `policy-brief` skill.
-- A hand-written loop works too: filter `has_mpaeu_sdm == True` and loop over `mpaeu_taxonid` (example in `src/BAT-eu_protected_marine_lists/README.md`).
+- A hand-written loop works too: filter `has_mpaeu_sdm == True` and loop over `mpaeu_taxonid` (example in `src/BAT-LIST-Species_Habitats/README.md`).
 - Afterwards, combine the `summary.csv` files into one table (as `run_all_scenarios.sh` does with `all_scenarios_summary.csv`) and list non-zero exits separately.
 - Habitats: the tool handles species only. Habitat products are separate rasters under `s3://obis-maps/sdm/habitat/model=mpaeu/` — see the README of the lists BAT.
 
 ## Reporting results
 
-From `summary.json`: `statistics` (mean/median/sd suitability 0–100, `suitable_area_km2`, `suitable_fraction`), `threshold` (label and value), and for future scenarios `change` (`gain/loss/stable_area_km2`, `net_change_km2`, `pct_change`). State the model, mask, threshold, AOI and the scenario period in years (e.g. "SSP2-4.5, 2030–2050"). Always state the data licence from `species.licence` (CC BY-NC 4.0 for the dataset as a whole) and cite the dataset (Principe et al. 2025, doi:10.5281/zenodo.23018410). Remind that `europe` is a rectangle, not the study-area polygon.
+From `summary.json`: `statistics` (mean/median/sd suitability 0–100, `suitable_area_km2`, `suitable_fraction`), `threshold` (label and value), and for future scenarios `change` (`gain/loss/stable_area_km2`, `net_change_km2`, `pct_change`). State the model, mask, threshold, AOI and the scenario period in years (e.g. "SSP2-4.5, 2030–2050"). Always state the data licence from `species.licence` (CC BY-NC 4.0 for the dataset as a whole) and cite the dataset (Principe et al. 2025, doi:10.5281/zenodo.23018410). Remind that `europe` is a rectangle, not the study-area polygon (`/app/data/aoi/study_area/mpaeu_study_area.geojson`).

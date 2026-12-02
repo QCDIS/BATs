@@ -23,6 +23,8 @@ Everything is written to `validation_runs/`: `<run>/` (all PEMA outputs), `<run>
 |---|---|---|---|---|
 | `validation_runs/` | 2026-11-30 | 14/14 exit 0 | 5/5 | 182/182 passed |
 | `validation_runs_rerun_20261130-1151/` (`./run_validation.sh validation_runs_rerun_20261130-1151`) | 2026-11-30 | 14/14 exit 0 | 5/5 | 182/182 passed |
+| `validation_runs_rerun_20261130-1631/` | 2026-11-30 | 14/14 exit 0 | 5/5 | 182/182 passed |
+| `validation_runs_rerun_20261202-0935/` (after the crest4 image fix) | 2026-12-02 | 14/14 exit 0 | 5/5 | 182/182 passed |
 
 Reproducibility between the two runs: 37 of the 38 result tables (`hash_all_samples.fa`, ASV/OTU tables,
 `tax_assigned_table.tsv` of every run, DADA2 included) are byte-identical. The one difference is in
@@ -31,6 +33,17 @@ Reproducibility between the two runs: 37 of the 38 result tables (`hash_all_samp
 In the rerun, `16S_vsearch_crest` took 7,862 s instead of 111 s: the database and its index were not rebuilt (same
 `silvamod138pr2.udb`); the time went into crest4's VSEARCH search against the 3.3 GB index read from the Windows bind
 mount, most likely disk/memory contention on the host. The results were identical.
+In `validation_runs_rerun_20261130-1631`, DADA2's R step in `16S_dada2_rdp` took 11,417 s instead of ~320 s, again with
+identical results (602 ASVs, 32,101 reads), most likely the same host contention.
+
+**2026-12-02, crest4 missing from the image.** Adding `matplotlib-base` and `pytest=8.4` for edna_biodiversity.py in a
+second `micromamba install` layer made micromamba uninstall crest4 (crest4 4.4.6 requires `pytest >= 9.0.2`), so the
+`1.0.0` image rebuilt on 2026-12-01 failed every CREST run (`No module named 'crest4'`; the 7 `*_crest` runs exit 1).
+The Dockerfile no longer pins pytest (9.2.0 now) and fails the build if crest4, any tool, or DADA2 (dada2 image) is
+missing. After rebuilding both images (`1.0.0` 3.32 GB, `1.0.0-dada2` 5.37 GB) `validation_runs_rerun_20261202-0935`
+passes 182/182, and its 63 result tables (`hash_all_samples.fa`, ASV/OTU tables and representatives,
+`tax_assigned_table.tsv` of every run) are byte-identical to `validation_runs/`. `tests/test_edna_biodiversity.py` in
+the rebuilt image: 35 passed, 1 skipped.
 
 ## Tool versions in the image
 

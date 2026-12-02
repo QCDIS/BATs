@@ -1,0 +1,151 @@
+{
+  "tag": "Cutadapt report",
+  "schema_version": [0, 3],
+  "cutadapt_version": "5.2",
+  "python_version": "3.12.16",
+  "command_line_arguments": [
+    "-g",
+    "GGWACWGGWTGAACWGTWTAYCCYCC",
+    "-a",
+    "TGRTTYTTYGGNCAYCCNGARGTNTA",
+    "-G",
+    "TANACYTCNGGRTGNCCRAARAAYCA",
+    "-A",
+    "GGRGGRTAWACWGTTCAWCCWGTWCC",
+    "-n",
+    "2",
+    "--cores",
+    "4",
+    "--discard-untrimmed",
+    "--overlap",
+    "10",
+    "--json",
+    "/runs/markers_COI_swarm_crest/cutadapt/A.cutadapt.json",
+    "-o",
+    "/runs/markers_COI_swarm_crest/work_8ws7rhyq/A_1.trimmed.fastq.gz",
+    "-p",
+    "/runs/markers_COI_swarm_crest/work_8ws7rhyq/A_2.trimmed.fastq.gz",
+    "/data/markers/COI/A_R1.fastq.gz",
+    "/data/markers/COI/A_R2.fastq.gz"
+  ],
+  "cores": 4,
+  "input": {
+    "path1": "/data/markers/COI/A_R1.fastq.gz",
+    "path2": "/data/markers/COI/A_R2.fastq.gz",
+    "paired": true
+  },
+  "read_counts": {
+    "input": 9960,
+    "filtered": {
+      "too_short": null,
+      "too_long": null,
+      "too_many_n": null,
+      "too_many_expected_errors": null,
+      "casava_filtered": null,
+      "discard_trimmed": null,
+      "discard_untrimmed": 1
+    },
+    "output": 9959,
+    "reverse_complemented": null,
+    "read1_with_adapter": 9960,
+    "read2_with_adapter": 9959
+  },
+  "basepair_counts": {
+    "input": 4980000,
+    "input_read1": 2490000,
+    "input_read2": 2490000,
+    "quality_trimmed": null,
+    "quality_trimmed_read1": null,
+    "quality_trimmed_read2": null,
+    "poly_a_trimmed": null,
+    "poly_a_trimmed_read1": null,
+    "poly_a_trimmed_read2": null,
+    "output": 4461603,
+    "output_read1": 2230786,
+    "output_read2": 2230817
+  },
+  "adapters_read1": [
+    {
+      "name": "1",
+      "total_matches": 9963,
+      "on_reverse_complement": null,
+      "linked": false,
+      "five_prime_end": {
+        "type": "regular_five_prime",
+        "sequence": "GGWACWGGWTGAACWGTWTAYCCYCC",
+        "error_rate": 0.1,
+        "indels": true,
+        "error_lengths": [9, 19, 26],
+        "matches": 9963,
+        "adjacent_bases": null,
+        "dominant_adjacent_base": null,
+        "trimmed_lengths": [
+          {"len": 10, "expect": 0.0, "counts": [0, 3]},
+          {"len": 26, "expect": 0.0, "counts": [9335, 603, 22]}
+        ]
+      },
+      "three_prime_end": null
+    },
+    {
+      "name": "2",
+      "total_matches": 0,
+      "on_reverse_complement": null,
+      "linked": false,
+      "five_prime_end": null,
+      "three_prime_end": {
+        "type": "regular_three_prime",
+        "sequence": "TGRTTYTTYGGNCAYCCNGARGTNTA",
+        "error_rate": 0.1,
+        "indels": true,
+        "error_lengths": [9, 19, 23],
+        "matches": 0,
+        "adjacent_bases": null,
+        "dominant_adjacent_base": null,
+        "trimmed_lengths": []
+      }
+    }
+  ],
+  "adapters_read2": [
+    {
+      "name": "3",
+      "total_matches": 9959,
+      "on_reverse_complement": null,
+      "linked": false,
+      "five_prime_end": {
+        "type": "regular_five_prime",
+        "sequence": "TANACYTCNGGRTGNCCRAARAAYCA",
+        "error_rate": 0.1,
+        "indels": true,
+        "error_lengths": [9, 19, 23],
+        "matches": 9959,
+        "adjacent_bases": null,
+        "dominant_adjacent_base": null,
+        "trimmed_lengths": [
+          {"len": 25, "expect": 0.0, "counts": [0, 1]},
+          {"len": 26, "expect": 0.0, "counts": [9345, 602, 11]}
+        ]
+      },
+      "three_prime_end": null
+    },
+    {
+      "name": "4",
+      "total_matches": 0,
+      "on_reverse_complement": null,
+      "linked": false,
+      "five_prime_end": null,
+      "three_prime_end": {
+        "type": "regular_three_prime",
+        "sequence": "GGRGGRTAWACWGTTCAWCCWGTWCC",
+        "error_rate": 0.1,
+        "indels": true,
+        "error_lengths": [9, 19, 26],
+        "matches": 0,
+        "adjacent_bases": null,
+        "dominant_adjacent_base": null,
+        "trimmed_lengths": []
+      }
+    }
+  ],
+  "poly_a_trimmed_read1": null,
+  "poly_a_trimmed_read2": null
+}

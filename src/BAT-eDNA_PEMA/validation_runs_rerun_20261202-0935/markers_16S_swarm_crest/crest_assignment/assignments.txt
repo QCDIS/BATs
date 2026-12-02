@@ -1,0 +1,12 @@
+222826eb19dc9ce007e63952a0254c5252b7f63f	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Alphaproteobacteria; Sphingomonadales; Sphingomonadaceae
+4248b1bfa1501aa3fa74c26cdd1c09ba63047fca	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Actinobacteriota; Actinobacteria; Corynebacteriales; Nocardiaceae; Williamsia
+542f7c556fa532e8e93a46bbcb57788c0986d58b	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Gammaproteobacteria; Enterobacterales; Aeromonadaceae; Aeromonas; Aeromonas caviae
+d78d5fa079beb5e2ab470983a57106225906b065	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Flavobacteriales; Flavobacteriaceae
+981ff24ae8ba43354a5b59c02da758b722363a70	root; Main genome; Bacteria; Bacteria (superkingdom); FCB group; Bacteroidota; Bacteroidia; Flavobacteriales; Weeksellaceae
+c24528333b9a32a4ab72919a44bea6f04e921930	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Actinobacteriota; Actinobacteria; Micrococcales; Micrococcaceae; Glutamicibacter
+8fe7795a5261050d7968d3ace2f71cd012e7db6d	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Gammaproteobacteria; Enterobacterales; Alteromonadaceae; Glaciecola
+7b97acaba316809260a9edea3406fb88a73240af	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Firmicutes; Bacilli; Bacillales3; Bacillaceae6
+f3c49ae6193479587437145c33be4f0d7fd2996c	root; Main genome; Bacteria; Bacteria (superkingdom); Proteobacteria superphylum; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae
+685b51c0ea4f3894ff9ccb52bf87580de2d1f304	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Actinobacteriota; Actinobacteria; Streptomycetales; Streptomycetaceae; Streptomyces; Streptomyces phaeochromogenes
+5afd8ef4f9c00934b48da3faebf0ba5c21f8a4e8	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Actinobacteriota; Actinobacteria; Glycomycetales; Glycomycetaceae
+cba1b03ccd0d1dea9c6d633f79ac0daaa78b22ed	root; Main genome; Bacteria; Bacteria (superkingdom); Terrabacteria; Actinobacteriota; Actinobacteria; Streptosporangiales; Thermomonosporaceae; Thermostaphylospora

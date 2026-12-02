@@ -1,0 +1,37 @@
+{
+  "pema_edna_version": "1.0.0",
+  "pema_pipeline_version": "3.0.0",
+  "finished": "2026-12-02T08:42:27",
+  "runtime_seconds": 11.4,
+  "marker_gene": "ITS",
+  "clustering_algo": "vsearch",
+  "classifier": "rdp",
+  "samples": {
+    "A": {
+      "merged_or_filtered_reads": 9960,
+      "unique_amplicons": 3886,
+      "reads_in_clusters": 7206
+    },
+    "B": {
+      "merged_or_filtered_reads": 9860,
+      "unique_amplicons": 3947,
+      "reads_in_clusters": 6969
+    }
+  },
+  "unique_amplicons": 7383,
+  "clusters": 12,
+  "reads_in_clusters": 14175,
+  "clusters_with_taxonomy": 12,
+  "reads_with_taxonomy": 14175,
+  "tax_assigned_table": "rdp_assignment/tax_assigned_table.tsv",
+  "checks": {
+    "clusters_not_empty": true,
+    "representatives_match_clusters": true,
+    "taxonomy_rows_match_clusters": true,
+    "taxonomy_counts_match_clusters": true,
+    "cluster_total_matches_clustering_output": true,
+    "amplicon_table_matches_merged_reads": true,
+    "cluster_counts_not_above_merged_reads": true
+  },
+  "all_checks_passed": true
+}

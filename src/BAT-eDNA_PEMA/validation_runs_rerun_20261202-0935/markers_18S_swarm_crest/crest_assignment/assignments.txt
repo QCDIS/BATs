@@ -1,0 +1,12 @@
+ef66f5c30ccabc1d5b7da71cf868e67a4a9de07a	root; Main genome; Eukaryota; Amorphea; Metazoa; Platyhelminthes; Rhabditophora; Rhabdocoela; Trigonostomidae; Proxenetes
+00cb4dea162b2344ba9f95cb1bfd9770e03bd896	root; Main genome; Eukaryota; Amorphea; Metazoa; Annelida; Polychaeta; Terebellida; Ampharetidae; Neosabellides; Neosabellides lizae
+ed038c1d83935eca2453c708dc92d10b064cbb9c	root; Main genome; Eukaryota; Amorphea; Metazoa; Arthropoda; Ellipura; Collembola
+83cfffb2e6a0789aa56495f860bd3d83f1b4fa67	root; Main genome; Eukaryota; Amorphea; Metazoa; Annelida; Polychaeta; Phyllodocida; Nereididae; Namalycastis; Namalycastis jaya
+395bed16c46e29f6936e6a00476ee8859551a528	root; Main genome; Eukaryota; Amorphea; Metazoa; Annelida; Polychaeta; Phyllodocida; Syllidae; Syllis; Syllis crassicirrata
+b7a596acc1846db068ecd09ec351e0f1e841fe58	root; Main genome; Eukaryota; Amorphea; Metazoa; Annelida; Polychaeta
+e255d1244c789226c071e09ec8ed5372a62cd514	root; Main genome; Eukaryota; Amorphea; Metazoa; Annelida; Polychaeta; Opheliidae order incertae sedis; Opheliidae
+5ea47bceca946d980ff348bfcbb4d3267080e28a	root; Main genome; Eukaryota; Amorphea; Metazoa; Mollusca; Bivalvia; Veneroida; Lasaeidae; Salpocola
+6a373687c45f80fb78d6b0451ff805652332eccd	root; Main genome; Eukaryota; Amorphea; Metazoa; Annelida; Oligochaeta; Haplotaxida; Eudrilidae; Polytoreutus; Polytoreutus finni
+03f817567d3d8de5cd667b569946e6664d015cc8	root; Main genome; Eukaryota; Amorphea; Metazoa; Arthropoda; Ostracoda; Podocopida; Thaerocytheridae
+799c9d6bcc3ca2b9138587d00afd034655bbb000	root; Main genome; Eukaryota; Amorphea; Metazoa; Porifera; Demospongiae; Poecilosclerida
+e4366a4d35228b1df22a7879ce651093a38265b5	root; Main genome; Eukaryota; Amorphea; Metazoa; Arthropoda; Diplopoda; Sphaerotheriida; Sphaerotheriidae

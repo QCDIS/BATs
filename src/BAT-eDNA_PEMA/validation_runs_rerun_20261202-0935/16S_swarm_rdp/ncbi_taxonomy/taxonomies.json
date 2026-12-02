@@ -1,0 +1,5323 @@
+{
+  "Actibacter": {
+    "taxonomy": {
+      "tax_id": 449462,
+      "rank": "GENUS",
+      "current_scientific_name": {
+        "name": "Actibacter",
+        "authority": "Kim et al. 2008 emend. Hyun et al. 2015"
+      },
+      "group_name": "CFB group bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Bacteroidota",
+          "id": 976
+        },
+        "class": {
+          "name": "Flavobacteriia",
+          "id": 117743
+        },
+        "order": {
+          "name": "Flavobacteriales",
+          "id": 200644
+        },
+        "family": {
+          "name": "Flavobacteriaceae",
+          "id": 49546
+        },
+        "genus": {
+          "name": "Actibacter",
+          "id": 449462
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1783270,
+        68336,
+        976,
+        117743,
+        200644,
+        49546
+      ],
+      "children": [
+        527667,
+        2642357,
+        449463,
+        1295005
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Actibacter"
+    ]
+  },
+  "Alphaproteobacteria": {
+    "taxonomy": {
+      "tax_id": 28211,
+      "rank": "CLASS",
+      "current_scientific_name": {
+        "name": "Alphaproteobacteria",
+        "authority": "Garrity et al. 2006"
+      },
+      "curator_common_name": "a-proteobacteria",
+      "group_name": "a-proteobacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Pseudomonadota",
+          "id": 1224
+        },
+        "class": {
+          "name": "Alphaproteobacteria",
+          "id": 28211
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1224
+      ],
+      "children": [
+        47925,
+        33807,
+        82117,
+        3120447,
+        204457,
+        510684,
+        766,
+        1544799,
+        204441,
+        204455,
+        3120440,
+        3462472,
+        3119832,
+        255473,
+        3120434,
+        2493627,
+        1921567,
+        2800059,
+        362534,
+        343329,
+        2066484,
+        2800060,
+        356,
+        1921002,
+        3108222,
+        3016346,
+        3120419,
+        2066490,
+        3120417,
+        3120414,
+        204458,
+        54526,
+        3842923,
+        3120400,
+        3120395
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 110888
+        },
+        {
+          "type": "COUNT_TYPE_GENE",
+          "count": 921390
+        },
+        {
+          "type": "COUNT_TYPE_tRNA",
+          "count": 11264
+        },
+        {
+          "type": "COUNT_TYPE_rRNA",
+          "count": 1580
+        },
+        {
+          "type": "COUNT_TYPE_PROTEIN_CODING",
+          "count": 887742
+        },
+        {
+          "type": "COUNT_TYPE_miscRNA",
+          "count": 219
+        },
+        {
+          "type": "COUNT_TYPE_ncRNA",
+          "count": 777
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Alphaproteobacteria"
+    ]
+  },
+  "Anaerolineaceae": {
+    "taxonomy": {
+      "tax_id": 292628,
+      "rank": "FAMILY",
+      "current_scientific_name": {
+        "name": "Anaerolineaceae",
+        "authority": "Yamada et al. 2006"
+      },
+      "group_name": "GNS bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Bacillati",
+          "id": 1783272
+        },
+        "phylum": {
+          "name": "Chloroflexota",
+          "id": 200795
+        },
+        "class": {
+          "name": "Anaerolineae",
+          "id": 292625
+        },
+        "order": {
+          "name": "Anaerolineales",
+          "id": 292629
+        },
+        "family": {
+          "name": "Anaerolineaceae",
+          "id": 292628
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        1783272,
+        200795,
+        292625,
+        292629
+      ],
+      "children": [
+        310066,
+        1324991,
+        1649507,
+        1077886,
+        1649478,
+        1434028,
+        475961,
+        475965,
+        475966,
+        1769713,
+        3129009,
+        2819029,
+        2019482,
+        475960,
+        233189
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 1849
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Anaerolineaceae"
+    ]
+  },
+  "Archaea": {
+    "taxonomy": {
+      "tax_id": 2157,
+      "rank": "DOMAIN",
+      "current_scientific_name": {
+        "name": "Archaea",
+        "authority": "Woese et al. 2024"
+      },
+      "group_name": "archaea",
+      "classification": {
+        "domain": {
+          "name": "Archaea",
+          "id": 2157
+        }
+      },
+      "parents": [
+        1,
+        131567
+      ],
+      "children": [
+        48510,
+        93506,
+        29294,
+        1783275,
+        1935183,
+        1783276,
+        3366610
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 62147
+        },
+        {
+          "type": "COUNT_TYPE_GENE",
+          "count": 2138528
+        },
+        {
+          "type": "COUNT_TYPE_tRNA",
+          "count": 34662
+        },
+        {
+          "type": "COUNT_TYPE_rRNA",
+          "count": 4077
+        },
+        {
+          "type": "COUNT_TYPE_PROTEIN_CODING",
+          "count": 2052243
+        },
+        {
+          "type": "COUNT_TYPE_ncRNA",
+          "count": 1513
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Archaea"
+    ]
+  },
+  "Bacillariophyta": {
+    "taxonomy": {
+      "tax_id": 2836,
+      "rank": "PHYLUM",
+      "current_scientific_name": {
+        "name": "Bacillariophyta"
+      },
+      "curator_common_name": "diatoms",
+      "group_name": "diatoms",
+      "classification": {
+        "phylum": {
+          "name": "Bacillariophyta",
+          "id": 2836
+        },
+        "domain": {
+          "name": "Eukaryota",
+          "id": 2759
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2759,
+        2698737,
+        33634,
+        2696291
+      ],
+      "children": [
+        33858,
+        1445877,
+        2770864,
+        589449,
+        3720084,
+        3720083,
+        3720081,
+        3720082,
+        33853,
+        33836,
+        3720080,
+        3720079,
+        33849
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 193
+        },
+        {
+          "type": "COUNT_TYPE_GENE",
+          "count": 42325
+        },
+        {
+          "type": "COUNT_TYPE_tRNA",
+          "count": 4210
+        },
+        {
+          "type": "COUNT_TYPE_rRNA",
+          "count": 676
+        },
+        {
+          "type": "COUNT_TYPE_PROTEIN_CODING",
+          "count": 37217
+        },
+        {
+          "type": "COUNT_TYPE_miscRNA",
+          "count": 58
+        },
+        {
+          "type": "COUNT_TYPE_ncRNA",
+          "count": 36
+        },
+        {
+          "type": "COUNT_TYPE_OTHER",
+          "count": 1
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 1,
+          "name": "Standard"
+        },
+        "mitochondrial": {
+          "id": 1,
+          "name": "Standard"
+        },
+        "plastid": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Bacillariophyta"
+    ]
+  },
+  "Bacteroidales": {
+    "taxonomy": {
+      "tax_id": 171549,
+      "rank": "ORDER",
+      "current_scientific_name": {
+        "name": "Bacteroidales",
+        "authority": "Krieg 2012 emend. Pikuta et al. 2017"
+      },
+      "group_name": "CFB group bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Bacteroidota",
+          "id": 976
+        },
+        "class": {
+          "name": "Bacteroidia",
+          "id": 200643
+        },
+        "order": {
+          "name": "Bacteroidales",
+          "id": 171549
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1783270,
+        68336,
+        976,
+        200643
+      ],
+      "children": [
+        189693,
+        185291,
+        333046,
+        2038695,
+        2760872,
+        2005525,
+        1970190,
+        171550,
+        3694346,
+        171552,
+        171551,
+        2005523,
+        1853231,
+        2005473,
+        1840213,
+        2005520,
+        3120682,
+        2005519,
+        1903335,
+        815,
+        3086983
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 105779
+        },
+        {
+          "type": "COUNT_TYPE_GENE",
+          "count": 373122
+        },
+        {
+          "type": "COUNT_TYPE_tRNA",
+          "count": 6945
+        },
+        {
+          "type": "COUNT_TYPE_rRNA",
+          "count": 1307
+        },
+        {
+          "type": "COUNT_TYPE_PROTEIN_CODING",
+          "count": 356826
+        },
+        {
+          "type": "COUNT_TYPE_miscRNA",
+          "count": 123
+        },
+        {
+          "type": "COUNT_TYPE_ncRNA",
+          "count": 155
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Bacteroidales"
+    ]
+  },
+  "Blastocatellaceae": {
+    "taxonomy": {
+      "tax_id": 1748772,
+      "rank": "FAMILY",
+      "current_scientific_name": {
+        "name": "Blastocatellaceae",
+        "authority": "Pascual et al. 2016 emend. Huber et al. 2017"
+      },
+      "group_name": "bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Acidobacteriota",
+          "id": 57723
+        },
+        "class": {
+          "name": "Blastocatellia",
+          "id": 1562566
+        },
+        "order": {
+          "name": "Blastocatellales",
+          "id": 1748771
+        },
+        "family": {
+          "name": "Blastocatellaceae",
+          "id": 1748772
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        57723,
+        1562566,
+        1748771
+      ],
+      "children": [
+        2016284,
+        2016283,
+        1748764,
+        1748767,
+        1281902,
+        1562564
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 73
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Blastocatellaceae"
+    ]
+  },
+  "Candidatus Cloacamonas": {
+    "taxonomy": {
+      "tax_id": 456826,
+      "rank": "GENUS",
+      "current_scientific_name": {
+        "name": "Cloacimonas (SeqCode)",
+        "authority": "Chuvochina et al. 2023",
+        "notes": [
+          {
+            "name": "Effective Name",
+            "note": "This is an effectively published name.",
+            "note_classifier": "effective_name"
+          }
+        ]
+      },
+      "group_name": "bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Candidatus Cloacimonadota",
+          "id": 456828
+        },
+        "class": {
+          "name": "Cloacimonadia (SeqCode)",
+          "id": 3039863
+        },
+        "order": {
+          "name": "Cloacimonadales (SeqCode)",
+          "id": 3039864
+        },
+        "family": {
+          "name": "Cloacimonadaceae (SeqCode)",
+          "id": 3039865
+        },
+        "genus": {
+          "name": "Cloacimonas (SeqCode)",
+          "id": 456826
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1783270,
+        456828,
+        3039863,
+        3039864,
+        3039865
+      ],
+      "children": [
+        548261,
+        2626862,
+        456827
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 123
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Candidatus Cloacamonas"
+    ]
+  },
+  "Carboxylicivirga": {
+    "taxonomy": {
+      "tax_id": 1628153,
+      "rank": "GENUS",
+      "current_scientific_name": {
+        "name": "Carboxylicivirga",
+        "authority": "Yang et al. 2014 emend. Wang et al. 2015"
+      },
+      "group_name": "CFB group bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Bacteroidota",
+          "id": 976
+        },
+        "class": {
+          "name": "Bacteroidia",
+          "id": 200643
+        },
+        "order": {
+          "name": "Marinilabiliales",
+          "id": 1970189
+        },
+        "family": {
+          "name": "Marinilabiliaceae",
+          "id": 558415
+        },
+        "genus": {
+          "name": "Carboxylicivirga",
+          "id": 1628153
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1783270,
+        68336,
+        976,
+        200643,
+        1970189,
+        558415
+      ],
+      "children": [
+        1628155,
+        2627049,
+        1416875,
+        2006564,
+        1166478,
+        2800988,
+        3134029,
+        2816963,
+        1628157,
+        3417571,
+        1740245,
+        3417572,
+        3417570
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 31
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Carboxylicivirga"
+    ]
+  },
+  "Chromatiaceae": {
+    "taxonomy": {
+      "tax_id": 1046,
+      "rank": "FAMILY",
+      "current_scientific_name": {
+        "name": "Chromatiaceae",
+        "authority": "Bavendamm 1924 (Approved Lists 1980) emend. Sisinthy et al. 2017"
+      },
+      "group_name": "g-proteobacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Pseudomonadota",
+          "id": 1224
+        },
+        "class": {
+          "name": "Gammaproteobacteria",
+          "id": 1236
+        },
+        "order": {
+          "name": "Chromatiales",
+          "id": 135613
+        },
+        "family": {
+          "name": "Chromatiaceae",
+          "id": 1046
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1224,
+        1236,
+        135613
+      ],
+      "children": [
+        84713,
+        82569,
+        212111,
+        61593,
+        57488,
+        453580,
+        212110,
+        82559,
+        85079,
+        156885,
+        53392,
+        13724,
+        85078,
+        1056,
+        127457,
+        156972,
+        85073,
+        67575,
+        48728,
+        1330022,
+        1830330,
+        1227,
+        85076,
+        53452,
+        1064513,
+        85077,
+        2018671,
+        85074,
+        1047,
+        1907535,
+        2993513,
+        1980513,
+        2796146,
+        2828366,
+        336830,
+        85072
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 710
+        },
+        {
+          "type": "COUNT_TYPE_GENE",
+          "count": 3927
+        },
+        {
+          "type": "COUNT_TYPE_tRNA",
+          "count": 65
+        },
+        {
+          "type": "COUNT_TYPE_rRNA",
+          "count": 7
+        },
+        {
+          "type": "COUNT_TYPE_PROTEIN_CODING",
+          "count": 3838
+        },
+        {
+          "type": "COUNT_TYPE_miscRNA",
+          "count": 1
+        },
+        {
+          "type": "COUNT_TYPE_ncRNA",
+          "count": 3
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Chromatiaceae"
+    ]
+  },
+  "Chromatiales": {
+    "taxonomy": {
+      "tax_id": 135613,
+      "rank": "ORDER",
+      "current_scientific_name": {
+        "name": "Chromatiales",
+        "authority": "Imhoff 2005"
+      },
+      "group_name": "g-proteobacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Pseudomonadota",
+          "id": 1224
+        },
+        "class": {
+          "name": "Gammaproteobacteria",
+          "id": 1236
+        },
+        "order": {
+          "name": "Chromatiales",
+          "id": 135613
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1224,
+        1236
+      ],
+      "children": [
+        293323,
+        2576752,
+        451214,
+        1676141,
+        2034509,
+        1096778,
+        2035710,
+        3067276,
+        3103149,
+        255526,
+        2921738,
+        449719,
+        72276,
+        1046,
+        3023553,
+        2877848
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 4077
+        },
+        {
+          "type": "COUNT_TYPE_GENE",
+          "count": 7661
+        },
+        {
+          "type": "COUNT_TYPE_tRNA",
+          "count": 201
+        },
+        {
+          "type": "COUNT_TYPE_rRNA",
+          "count": 12
+        },
+        {
+          "type": "COUNT_TYPE_PROTEIN_CODING",
+          "count": 7398
+        },
+        {
+          "type": "COUNT_TYPE_miscRNA",
+          "count": 2
+        },
+        {
+          "type": "COUNT_TYPE_ncRNA",
+          "count": 6
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Chromatiales"
+    ]
+  },
+  "Cyanobacteria": {
+    "taxonomy": {
+      "tax_id": 1117,
+      "rank": "PHYLUM",
+      "current_scientific_name": {
+        "name": "Cyanobacteriota",
+        "authority": "Oren et al. 2022"
+      },
+      "curator_common_name": "cyanobacteria",
+      "group_name": "cyanobacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Bacillati",
+          "id": 1783272
+        },
+        "phylum": {
+          "name": "Cyanobacteriota",
+          "id": 1117
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        1783272,
+        1798711
+      ],
+      "children": [
+        48504,
+        1983111,
+        34079,
+        3028117
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 14314
+        },
+        {
+          "type": "COUNT_TYPE_GENE",
+          "count": 77521
+        },
+        {
+          "type": "COUNT_TYPE_tRNA",
+          "count": 782
+        },
+        {
+          "type": "COUNT_TYPE_rRNA",
+          "count": 111
+        },
+        {
+          "type": "COUNT_TYPE_PROTEIN_CODING",
+          "count": 73691
+        },
+        {
+          "type": "COUNT_TYPE_miscRNA",
+          "count": 14
+        },
+        {
+          "type": "COUNT_TYPE_ncRNA",
+          "count": 50
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Cyanobacteria"
+    ]
+  },
+  "Cytophagales": {
+    "taxonomy": {
+      "tax_id": 768507,
+      "rank": "ORDER",
+      "current_scientific_name": {
+        "name": "Cytophagales",
+        "authority": "Leadbetter 1974"
+      },
+      "group_name": "CFB group bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Bacteroidota",
+          "id": 976
+        },
+        "class": {
+          "name": "Cytophagia",
+          "id": 768503
+        },
+        "order": {
+          "name": "Cytophagales",
+          "id": 768507
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1783270,
+        68336,
+        976,
+        768503
+      ],
+      "children": [
+        1751870,
+        1124781,
+        1853233,
+        2762317,
+        3153706,
+        2896860,
+        3098096,
+        2762306,
+        3078917,
+        2762302,
+        2071613,
+        1853234,
+        3568802,
+        1522129,
+        1937962,
+        2762301,
+        2858885,
+        3141702,
+        1853232,
+        2762286,
+        2762284,
+        3141701,
+        200667,
+        89373,
+        563798,
+        3141700,
+        2762276,
+        1522127,
+        1937968,
+        1501348
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 5986
+        },
+        {
+          "type": "COUNT_TYPE_GENE",
+          "count": 14784
+        },
+        {
+          "type": "COUNT_TYPE_tRNA",
+          "count": 162
+        },
+        {
+          "type": "COUNT_TYPE_rRNA",
+          "count": 32
+        },
+        {
+          "type": "COUNT_TYPE_PROTEIN_CODING",
+          "count": 14541
+        },
+        {
+          "type": "COUNT_TYPE_miscRNA",
+          "count": 4
+        },
+        {
+          "type": "COUNT_TYPE_ncRNA",
+          "count": 6
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Cytophagales"
+    ]
+  },
+  "Desulfopila": {
+    "taxonomy": {
+      "tax_id": 429014,
+      "rank": "GENUS",
+      "current_scientific_name": {
+        "name": "Desulfopila",
+        "authority": "Suzuki et al. 2007"
+      },
+      "group_name": "bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Thermodesulfobacteriota",
+          "id": 200940
+        },
+        "class": {
+          "name": "Desulfobulbia",
+          "id": 3031451
+        },
+        "order": {
+          "name": "Desulfobulbales",
+          "id": 3024411
+        },
+        "family": {
+          "name": "Desulfocapsaceae",
+          "id": 2886822
+        },
+        "genus": {
+          "name": "Desulfopila",
+          "id": 429014
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        200940,
+        3031451,
+        3024411,
+        2886822
+      ],
+      "children": [
+        715032,
+        2622240,
+        468528,
+        231440
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 37
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Desulfopila"
+    ]
+  },
+  "Desulfuromonadaceae": {
+    "taxonomy": {
+      "tax_id": 213421,
+      "rank": "FAMILY",
+      "current_scientific_name": {
+        "name": "Desulfuromonadaceae"
+      },
+      "group_name": "bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Thermodesulfobacteriota",
+          "id": 200940
+        },
+        "class": {
+          "name": "Desulfuromonadia",
+          "id": 3031651
+        },
+        "order": {
+          "name": "Desulfuromonadales",
+          "id": 69541
+        },
+        "family": {
+          "name": "Desulfuromonadaceae",
+          "id": 213421
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        200940,
+        3031651,
+        69541
+      ],
+      "children": [
+        293397,
+        1801894,
+        18,
+        3714906,
+        890
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 206
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "secondary_tax_ids": [
+        213423
+      ],
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Desulfuromonadaceae"
+    ]
+  },
+  "Eudoraea": {
+    "taxonomy": {
+      "tax_id": 446680,
+      "rank": "GENUS",
+      "current_scientific_name": {
+        "name": "Eudoraea",
+        "authority": "Alain et al. 2008"
+      },
+      "group_name": "CFB group bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Bacteroidota",
+          "id": 976
+        },
+        "class": {
+          "name": "Flavobacteriia",
+          "id": 117743
+        },
+        "order": {
+          "name": "Flavobacteriales",
+          "id": 200644
+        },
+        "family": {
+          "name": "Flavobacteriaceae",
+          "id": 49546
+        },
+        "genus": {
+          "name": "Eudoraea",
+          "id": 446680
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1783270,
+        68336,
+        976,
+        117743,
+        200644,
+        49546
+      ],
+      "children": [
+        1035613,
+        2646790,
+        1481905,
+        3417568,
+        446681
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 76
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Eudoraea"
+    ]
+  },
+  "Euryarchaeota": {
+    "taxonomy": {
+      "tax_id": 28890,
+      "rank": "PHYLUM",
+      "current_scientific_name": {
+        "name": "Methanobacteriota",
+        "authority": "Garrity and Holt 2023"
+      },
+      "curator_common_name": "euryarchaeotes",
+      "group_name": "euryarchaeotes",
+      "classification": {
+        "kingdom": {
+          "name": "Methanobacteriati",
+          "id": 3366610
+        },
+        "phylum": {
+          "name": "Methanobacteriota",
+          "id": 28890
+        },
+        "domain": {
+          "name": "Archaea",
+          "id": 2157
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2157,
+        3366610
+      ],
+      "children": [
+        68359,
+        115531,
+        33867,
+        183968,
+        1980645,
+        2290931,
+        171536,
+        2283794,
+        2545688,
+        124423,
+        183980
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 10556
+        },
+        {
+          "type": "COUNT_TYPE_GENE",
+          "count": 1671161
+        },
+        {
+          "type": "COUNT_TYPE_tRNA",
+          "count": 25619
+        },
+        {
+          "type": "COUNT_TYPE_rRNA",
+          "count": 3430
+        },
+        {
+          "type": "COUNT_TYPE_PROTEIN_CODING",
+          "count": 1608444
+        },
+        {
+          "type": "COUNT_TYPE_ncRNA",
+          "count": 1168
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Euryarchaeota"
+    ]
+  },
+  "Filomicrobium": {
+    "taxonomy": {
+      "tax_id": 119044,
+      "rank": "GENUS",
+      "current_scientific_name": {
+        "name": "Filomicrobium",
+        "authority": "Schlesner 1988"
+      },
+      "group_name": "a-proteobacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Pseudomonadota",
+          "id": 1224
+        },
+        "class": {
+          "name": "Alphaproteobacteria",
+          "id": 28211
+        },
+        "order": {
+          "name": "Hyphomicrobiales",
+          "id": 356
+        },
+        "family": {
+          "name": "Hyphomicrobiaceae",
+          "id": 45401
+        },
+        "genus": {
+          "name": "Filomicrobium",
+          "id": 119044
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1224,
+        28211,
+        356,
+        45401
+      ],
+      "children": [
+        293327,
+        2644387,
+        418854,
+        66850,
+        1608628
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 35
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Filomicrobium"
+    ]
+  },
+  "Flavobacteriaceae": {
+    "taxonomy": {
+      "tax_id": 49546,
+      "rank": "FAMILY",
+      "current_scientific_name": {
+        "name": "Flavobacteriaceae",
+        "authority": "Reichenbach et al. 1992 emend. Bernardet et al. 2002"
+      },
+      "group_name": "CFB group bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Bacteroidota",
+          "id": 976
+        },
+        "class": {
+          "name": "Flavobacteriia",
+          "id": 117743
+        },
+        "order": {
+          "name": "Flavobacteriales",
+          "id": 200644
+        },
+        "family": {
+          "name": "Flavobacteriaceae",
+          "id": 49546
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1783270,
+        68336,
+        976,
+        117743,
+        200644
+      ],
+      "children": [
+        117745,
+        61432,
+        3056956,
+        417127,
+        112040,
+        561555,
+        561554,
+        288018,
+        1868329,
+        475599,
+        2834400,
+        286104,
+        1518147,
+        1935184,
+        2700084,
+        2665910,
+        237444,
+        3400333,
+        104267,
+        393005,
+        1867031,
+        1649498,
+        399942,
+        291178,
+        291181,
+        499058,
+        1775471,
+        1884867,
+        1819672,
+        2834260,
+        1235438,
+        1434045,
+        1204360,
+        1649495,
+        426594,
+        389486,
+        379072,
+        2029851,
+        561367,
+        143222,
+        252306,
+        1649489,
+        2987594,
+        1649485,
+        2831916,
+        49277,
+        83612,
+        633413,
+        2048117,
+        3400368,
+        1524959,
+        2861660,
+        1434034,
+        2950401,
+        1434033,
+        2918917,
+        2918913,
+        52959,
+        1810932,
+        237372,
+        2918790,
+        2850403,
+        2822394,
+        2797878,
+        3710465,
+        2735474,
+        3697566,
+        3085669,
+        379732,
+        336276,
+        1916646,
+        414369,
+        2045416,
+        363408,
+        1749071,
+        3400367,
+        1664348,
+        76831,
+        762641,
+        3160925,
+        232115,
+        2917833,
+        444051,
+        1197472,
+        3434680,
+        3094135,
+        387658,
+        1403697,
+        1914030,
+        933116,
+        1862153,
+        527198,
+        252356,
+        1211036,
+        449810,
+        358023,
+        2893085,
+        488548,
+        1569266,
+        472054,
+        3065300,
+        283735,
+        291183,
+        574892,
+        221065,
+        453850,
+        762551,
+        1499144,
+        1165076,
+        475597,
+        1775694,
+        1080193,
+        1649460,
+        1541817,
+        1707752,
+        2972975,
+        2907512,
+        109244,
+        3389910,
+        379070,
+        244698,
+        1649451,
+        49279,
+        2041439,
+        1400057,
+        379068,
+        311207,
+        426598,
+        1655196,
+        225842,
+        263574,
+        237,
+        1209327,
+        3457331,
+        369400,
+        1606872,
+        1644102,
+        444459,
+        1903848,
+        1287916,
+        446680,
+        326319,
+        2027867,
+        2039220,
+        574891,
+        3568316,
+        414365,
+        216431,
+        343334,
+        1511643,
+        499063,
+        1763531,
+        3400366,
+        2740719,
+        414360,
+        414363,
+        1534975,
+        2292739,
+        292691,
+        2049301,
+        3088878,
+        104264,
+        1016,
+        2304046,
+        3082815,
+        2953858,
+        3457289,
+        2953859,
+        493405,
+        3381686,
+        3076754,
+        2953860,
+        216387,
+        283785,
+        2774168,
+        3160927,
+        1433990,
+        1176327,
+        1704230,
+        414367,
+        1433989,
+        2706948,
+        1737068,
+        3453496,
+        2715929,
+        1742980,
+        3160926,
+        1853701,
+        499061,
+        2665494,
+        178469,
+        290174,
+        1502303,
+        2034843,
+        442727,
+        2058174,
+        2715289,
+        2907139,
+        3710453,
+        3400365,
+        111500,
+        78328,
+        3697567,
+        3722675,
+        1704274,
+        261827,
+        2913017,
+        1820275,
+        2109352,
+        1386924,
+        153265,
+        2893197,
+        449462,
+        2967089
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 24472
+        },
+        {
+          "type": "COUNT_TYPE_GENE",
+          "count": 125323
+        },
+        {
+          "type": "COUNT_TYPE_tRNA",
+          "count": 2034
+        },
+        {
+          "type": "COUNT_TYPE_rRNA",
+          "count": 410
+        },
+        {
+          "type": "COUNT_TYPE_PROTEIN_CODING",
+          "count": 121908
+        },
+        {
+          "type": "COUNT_TYPE_miscRNA",
+          "count": 39
+        },
+        {
+          "type": "COUNT_TYPE_ncRNA",
+          "count": 106
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "secondary_tax_ids": [
+        117746
+      ],
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Flavobacteriaceae"
+    ]
+  },
+  "Flavobacteriales": {
+    "taxonomy": {
+      "tax_id": 200644,
+      "rank": "ORDER",
+      "current_scientific_name": {
+        "name": "Flavobacteriales",
+        "authority": "Bernardet 2011",
+        "notes": [
+          {
+            "name": "Effective Name",
+            "note": "This is an effectively published name.",
+            "note_classifier": "effective_name"
+          }
+        ]
+      },
+      "group_name": "CFB group bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Bacteroidota",
+          "id": 976
+        },
+        "class": {
+          "name": "Flavobacteriia",
+          "id": 117743
+        },
+        "order": {
+          "name": "Flavobacteriales",
+          "id": 200644
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1783270,
+        68336,
+        976,
+        117743
+      ],
+      "children": [
+        213321,
+        403978,
+        313602,
+        2762318,
+        2772534,
+        1333713,
+        3228945,
+        2772535,
+        3024550,
+        2975259,
+        3024551,
+        2772533,
+        1755828,
+        3591552,
+        49546,
+        246874,
+        1853230,
+        39782
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 41667
+        },
+        {
+          "type": "COUNT_TYPE_GENE",
+          "count": 194492
+        },
+        {
+          "type": "COUNT_TYPE_tRNA",
+          "count": 3360
+        },
+        {
+          "type": "COUNT_TYPE_rRNA",
+          "count": 656
+        },
+        {
+          "type": "COUNT_TYPE_PROTEIN_CODING",
+          "count": 189113
+        },
+        {
+          "type": "COUNT_TYPE_miscRNA",
+          "count": 59
+        },
+        {
+          "type": "COUNT_TYPE_ncRNA",
+          "count": 144
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Flavobacteriales"
+    ]
+  },
+  "Fulvivirga": {
+    "taxonomy": {
+      "tax_id": 396811,
+      "rank": "GENUS",
+      "current_scientific_name": {
+        "name": "Fulvivirga",
+        "authority": "Nedashkovskaya et al. 2007"
+      },
+      "group_name": "CFB group bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Bacteroidota",
+          "id": 976
+        },
+        "class": {
+          "name": "Cytophagia",
+          "id": 768503
+        },
+        "order": {
+          "name": "Cytophagales",
+          "id": 768507
+        },
+        "family": {
+          "name": "Fulvivirgaceae",
+          "id": 2762286
+        },
+        "genus": {
+          "name": "Fulvivirga",
+          "id": 396811
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1783270,
+        68336,
+        976,
+        768503,
+        768507,
+        2762286
+      ],
+      "children": [
+        1071674,
+        2685541,
+        2904245,
+        2803949,
+        2879465,
+        2904247,
+        2494733,
+        1819566,
+        2810512,
+        2904246,
+        396812,
+        881893,
+        2529383
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 51
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Fulvivirga"
+    ]
+  },
+  "Gammaproteobacteria": {
+    "taxonomy": {
+      "tax_id": 1236,
+      "rank": "CLASS",
+      "current_scientific_name": {
+        "name": "Gammaproteobacteria",
+        "authority": "Garrity et al. 2005 emend. Williams and Kelly 2013"
+      },
+      "curator_common_name": "g-proteobacteria",
+      "group_name": "g-proteobacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Pseudomonadota",
+          "id": 1224
+        },
+        "class": {
+          "name": "Gammaproteobacteria",
+          "id": 1236
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1224
+      ],
+      "children": [
+        50423,
+        33811,
+        118884,
+        3104269,
+        135623,
+        72273,
+        3120454,
+        3085113,
+        3085111,
+        3084968,
+        3085109,
+        3399797,
+        3060226,
+        742030,
+        72274,
+        135625,
+        1240482,
+        135619,
+        3120431,
+        3120430,
+        1775403,
+        3151663,
+        2887326,
+        3104746,
+        135618,
+        135614,
+        118969,
+        2887327,
+        3399795,
+        1934945,
+        3120423,
+        3120421,
+        3120420,
+        91347,
+        3120415,
+        3712284,
+        3120413,
+        3120409,
+        135613,
+        1706369,
+        135615,
+        2806486,
+        3033969,
+        2978121,
+        3842924,
+        3023555,
+        3023561,
+        3377298,
+        3084974,
+        2975284,
+        3345221,
+        1617890,
+        135622,
+        135624,
+        1692040
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 1704916
+        },
+        {
+          "type": "COUNT_TYPE_GENE",
+          "count": 2906774
+        },
+        {
+          "type": "COUNT_TYPE_tRNA",
+          "count": 52484
+        },
+        {
+          "type": "COUNT_TYPE_rRNA",
+          "count": 12114
+        },
+        {
+          "type": "COUNT_TYPE_PROTEIN_CODING",
+          "count": 2786716
+        },
+        {
+          "type": "COUNT_TYPE_miscRNA",
+          "count": 675
+        },
+        {
+          "type": "COUNT_TYPE_ncRNA",
+          "count": 4208
+        },
+        {
+          "type": "COUNT_TYPE_OTHER",
+          "count": 10
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Gammaproteobacteria"
+    ]
+  },
+  "Halieaceae": {
+    "taxonomy": {
+      "tax_id": 1706372,
+      "rank": "FAMILY",
+      "current_scientific_name": {
+        "name": "Halieaceae",
+        "authority": "Spring et al. 2015"
+      },
+      "group_name": "g-proteobacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Pseudomonadota",
+          "id": 1224
+        },
+        "class": {
+          "name": "Gammaproteobacteria",
+          "id": 1236
+        },
+        "order": {
+          "name": "Cellvibrionales",
+          "id": 1706369
+        },
+        "family": {
+          "name": "Halieaceae",
+          "id": 1706372
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1224,
+        1236,
+        1706369
+      ],
+      "children": [
+        744997,
+        1706379,
+        2919372,
+        2893100,
+        2875235,
+        1341120,
+        3384036,
+        1857932,
+        1763473,
+        3229490,
+        1341118,
+        2678529,
+        1217416,
+        475794,
+        393661,
+        1132027,
+        3040948,
+        3040949,
+        2847769
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 3467
+        },
+        {
+          "type": "COUNT_TYPE_GENE",
+          "count": 3985
+        },
+        {
+          "type": "COUNT_TYPE_tRNA",
+          "count": 41
+        },
+        {
+          "type": "COUNT_TYPE_rRNA",
+          "count": 7
+        },
+        {
+          "type": "COUNT_TYPE_PROTEIN_CODING",
+          "count": 3891
+        },
+        {
+          "type": "COUNT_TYPE_miscRNA",
+          "count": 1
+        },
+        {
+          "type": "COUNT_TYPE_ncRNA",
+          "count": 3
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "secondary_tax_ids": [
+        744996
+      ],
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Halieaceae"
+    ]
+  },
+  "Hyphomicrobiaceae": {
+    "taxonomy": {
+      "tax_id": 45401,
+      "rank": "FAMILY",
+      "current_scientific_name": {
+        "name": "Hyphomicrobiaceae",
+        "authority": "Babudieri 1950"
+      },
+      "group_name": "a-proteobacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Pseudomonadota",
+          "id": 1224
+        },
+        "class": {
+          "name": "Alphaproteobacteria",
+          "id": 28211
+        },
+        "order": {
+          "name": "Hyphomicrobiales",
+          "id": 356
+        },
+        "family": {
+          "name": "Hyphomicrobiaceae",
+          "id": 45401
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1224,
+        28211,
+        356
+      ],
+      "children": [
+        218021,
+        196771,
+        204477,
+        1123949,
+        1068,
+        320785,
+        47494,
+        2821490,
+        1485594,
+        1484898,
+        81,
+        119044,
+        204474,
+        3240093
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 1382
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Hyphomicrobiaceae"
+    ]
+  },
+  "Hyunsoonleella": {
+    "taxonomy": {
+      "tax_id": 1080193,
+      "rank": "GENUS",
+      "current_scientific_name": {
+        "name": "Hyunsoonleella",
+        "authority": "Yoon et al. 2010 emend. Shi et al. 2017"
+      },
+      "group_name": "CFB group bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Bacteroidota",
+          "id": 976
+        },
+        "class": {
+          "name": "Flavobacteriia",
+          "id": 117743
+        },
+        "order": {
+          "name": "Flavobacteriales",
+          "id": 200644
+        },
+        "family": {
+          "name": "Flavobacteriaceae",
+          "id": 49546
+        },
+        "genus": {
+          "name": "Hyunsoonleella",
+          "id": 1080193
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1783270,
+        68336,
+        976,
+        117743,
+        200644,
+        49546
+      ],
+      "children": [
+        1689969,
+        2618754,
+        2799948,
+        1619158,
+        1737062,
+        1080224,
+        419940,
+        2527939,
+        2762758,
+        912802
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 15
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Hyunsoonleella"
+    ]
+  },
+  "Ignavibacteriaceae": {
+    "taxonomy": {
+      "tax_id": 795749,
+      "rank": "FAMILY",
+      "current_scientific_name": {
+        "name": "Ignavibacteriaceae",
+        "authority": "Iino et al. 2010"
+      },
+      "group_name": "bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Ignavibacteriota",
+          "id": 1134404
+        },
+        "class": {
+          "name": "Ignavibacteria",
+          "id": 795747
+        },
+        "order": {
+          "name": "Ignavibacteriales",
+          "id": 795748
+        },
+        "family": {
+          "name": "Ignavibacteriaceae",
+          "id": 795749
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1783270,
+        68336,
+        1134404,
+        795747,
+        795748
+      ],
+      "children": [
+        1162696,
+        1325044,
+        795750
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 665
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Ignavibacteriaceae"
+    ]
+  },
+  "Ilumatobacter": {
+    "taxonomy": {
+      "tax_id": 682522,
+      "rank": "GENUS",
+      "current_scientific_name": {
+        "name": "Ilumatobacter",
+        "authority": "Matsumoto et al. 2009"
+      },
+      "group_name": "actinobacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Bacillati",
+          "id": 1783272
+        },
+        "phylum": {
+          "name": "Actinomycetota",
+          "id": 201174
+        },
+        "class": {
+          "name": "Acidimicrobiia",
+          "id": 84992
+        },
+        "order": {
+          "name": "Acidimicrobiales",
+          "id": 84993
+        },
+        "family": {
+          "name": "Ilumatobacteraceae",
+          "id": 2448023
+        },
+        "genus": {
+          "name": "Ilumatobacter",
+          "id": 682522
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        1783272,
+        201174,
+        84992,
+        84993,
+        2448023
+      ],
+      "children": [
+        879967,
+        2629258,
+        467093,
+        467091,
+        467094,
+        3350163,
+        3350164
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 367
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Ilumatobacter"
+    ]
+  },
+  "Lewinellaceae": {
+    "taxonomy": {
+      "tax_id": 1937960,
+      "rank": "FAMILY",
+      "current_scientific_name": {
+        "name": "Lewinellaceae",
+        "authority": "Hahnke et al. 2017"
+      },
+      "group_name": "CFB group bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Bacteroidota",
+          "id": 976
+        },
+        "class": {
+          "name": "Saprospiria",
+          "id": 1937959
+        },
+        "order": {
+          "name": "Saprospirales",
+          "id": 1936988
+        },
+        "family": {
+          "name": "Lewinellaceae",
+          "id": 1937960
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1783270,
+        68336,
+        976,
+        1937959,
+        1936988
+      ],
+      "children": [
+        2036868,
+        2993541,
+        70994,
+        2762562
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 152
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Lewinellaceae"
+    ]
+  },
+  "Litorilinea": {
+    "taxonomy": {
+      "tax_id": 1215913,
+      "rank": "GENUS",
+      "current_scientific_name": {
+        "name": "Litorilinea",
+        "authority": "Kale et al. 2013"
+      },
+      "group_name": "GNS bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Bacillati",
+          "id": 1783272
+        },
+        "phylum": {
+          "name": "Chloroflexota",
+          "id": 200795
+        },
+        "class": {
+          "name": "Caldilineae",
+          "id": 475962
+        },
+        "order": {
+          "name": "Caldilineales",
+          "id": 475963
+        },
+        "family": {
+          "name": "Caldilineaceae",
+          "id": 475964
+        },
+        "genus": {
+          "name": "Litorilinea",
+          "id": 1215913
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        1783272,
+        200795,
+        475962,
+        475963,
+        475964
+      ],
+      "children": [
+        1552960,
+        2838786,
+        1204385
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 25
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Litorilinea"
+    ]
+  },
+  "Lutimonas": {
+    "taxonomy": {
+      "tax_id": 449810,
+      "rank": "GENUS",
+      "current_scientific_name": {
+        "name": "Lutimonas",
+        "authority": "Yang et al. 2007 emend. Kim et al. 2014"
+      },
+      "group_name": "CFB group bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Bacteroidota",
+          "id": 976
+        },
+        "class": {
+          "name": "Flavobacteriia",
+          "id": 117743
+        },
+        "order": {
+          "name": "Flavobacteriales",
+          "id": 200644
+        },
+        "family": {
+          "name": "Flavobacteriaceae",
+          "id": 49546
+        },
+        "genus": {
+          "name": "Lutimonas",
+          "id": 449810
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1783270,
+        68336,
+        976,
+        117743,
+        200644,
+        49546
+      ],
+      "children": [
+        1667044,
+        2623862,
+        3060215,
+        414288,
+        483016,
+        1446477
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 77
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "secondary_tax_ids": [
+        483015
+      ],
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Lutimonas"
+    ]
+  },
+  "Maribellus": {
+    "taxonomy": {
+      "tax_id": 2678352,
+      "rank": "GENUS",
+      "current_scientific_name": {
+        "name": "Maribellus",
+        "authority": "Zhou et al. 2019"
+      },
+      "group_name": "CFB group bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Bacteroidota",
+          "id": 976
+        },
+        "class": {
+          "name": "Bacteroidia",
+          "id": 200643
+        },
+        "order": {
+          "name": "Marinilabiliales",
+          "id": 1970189
+        },
+        "family": {
+          "name": "Prolixibacteraceae",
+          "id": 1471398
+        },
+        "genus": {
+          "name": "Maribellus",
+          "id": 2678352
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1783270,
+        68336,
+        976,
+        200643,
+        1970189,
+        1471398
+      ],
+      "children": [
+        2678355,
+        2678353,
+        2696285,
+        2870838,
+        3133146,
+        2305463,
+        2681766
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 25
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Maribellus"
+    ]
+  },
+  "Marinilabiliaceae": {
+    "taxonomy": {
+      "tax_id": 558415,
+      "rank": "FAMILY",
+      "current_scientific_name": {
+        "name": "Marinilabiliaceae",
+        "authority": "Ludwig et al. 2012"
+      },
+      "group_name": "CFB group bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Bacteroidota",
+          "id": 976
+        },
+        "class": {
+          "name": "Bacteroidia",
+          "id": 200643
+        },
+        "order": {
+          "name": "Marinilabiliales",
+          "id": 1970189
+        },
+        "family": {
+          "name": "Marinilabiliaceae",
+          "id": 558415
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1783270,
+        68336,
+        976,
+        200643,
+        1970189
+      ],
+      "children": [
+        860783,
+        682525,
+        3129724,
+        1434049,
+        1618113,
+        3061289,
+        1434024,
+        59738,
+        1434020,
+        1849718,
+        1236988,
+        1628153,
+        2762384,
+        177399,
+        1193324,
+        286729
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 254
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Marinilabiliaceae"
+    ]
+  },
+  "Methyloceanibacter": {
+    "taxonomy": {
+      "tax_id": 1484898,
+      "rank": "GENUS",
+      "current_scientific_name": {
+        "name": "Methyloceanibacter",
+        "authority": "Takeuchi et al. 2014"
+      },
+      "group_name": "a-proteobacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Pseudomonadota",
+          "id": 1224
+        },
+        "class": {
+          "name": "Alphaproteobacteria",
+          "id": 28211
+        },
+        "order": {
+          "name": "Hyphomicrobiales",
+          "id": 356
+        },
+        "family": {
+          "name": "Hyphomicrobiaceae",
+          "id": 45401
+        },
+        "genus": {
+          "name": "Methyloceanibacter",
+          "id": 1484898
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1224,
+        28211,
+        356,
+        45401
+      ],
+      "children": [
+        1652141,
+        2617503,
+        1774969,
+        1774970,
+        1774968,
+        1774971,
+        1384459
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 283
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Methyloceanibacter"
+    ]
+  },
+  "Myxococcales": {
+    "taxonomy": {
+      "tax_id": 29,
+      "rank": "ORDER",
+      "current_scientific_name": {
+        "name": "Myxococcales",
+        "authority": "Tchan et al. 1948"
+      },
+      "curator_common_name": "fruiting gliding bacteria",
+      "group_name": "bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Myxococcota",
+          "id": 2818505
+        },
+        "class": {
+          "name": "Myxococcia",
+          "id": 32015
+        },
+        "order": {
+          "name": "Myxococcales",
+          "id": 29
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        2818505,
+        32015
+      ],
+      "children": [
+        65121,
+        213495,
+        83463,
+        80812,
+        224462,
+        80811
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 2105
+        },
+        {
+          "type": "COUNT_TYPE_GENE",
+          "count": 15846
+        },
+        {
+          "type": "COUNT_TYPE_tRNA",
+          "count": 127
+        },
+        {
+          "type": "COUNT_TYPE_rRNA",
+          "count": 21
+        },
+        {
+          "type": "COUNT_TYPE_PROTEIN_CODING",
+          "count": 15542
+        },
+        {
+          "type": "COUNT_TYPE_miscRNA",
+          "count": 2
+        },
+        {
+          "type": "COUNT_TYPE_ncRNA",
+          "count": 6
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "secondary_tax_ids": [
+        30
+      ],
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Myxococcales"
+    ]
+  },
+  "Parahaliea": {
+    "taxonomy": {
+      "tax_id": 1857932,
+      "rank": "GENUS",
+      "current_scientific_name": {
+        "name": "Parahaliea",
+        "authority": "Lin et al. 2015"
+      },
+      "group_name": "g-proteobacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Pseudomonadota",
+          "id": 1224
+        },
+        "class": {
+          "name": "Gammaproteobacteria",
+          "id": 1236
+        },
+        "order": {
+          "name": "Cellvibrionales",
+          "id": 1706369
+        },
+        "family": {
+          "name": "Halieaceae",
+          "id": 1706372
+        },
+        "genus": {
+          "name": "Parahaliea",
+          "id": 1857932
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1224,
+        1236,
+        1706369,
+        1706372
+      ],
+      "children": [
+        1857946,
+        2643678,
+        651086,
+        2716870,
+        1852021
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 9
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Parahaliea"
+    ]
+  },
+  "Pelolinea": {
+    "taxonomy": {
+      "tax_id": 1649478,
+      "rank": "GENUS",
+      "current_scientific_name": {
+        "name": "Pelolinea",
+        "authority": "Imachi et al. 2014"
+      },
+      "group_name": "GNS bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Bacillati",
+          "id": 1783272
+        },
+        "phylum": {
+          "name": "Chloroflexota",
+          "id": 200795
+        },
+        "class": {
+          "name": "Anaerolineae",
+          "id": 292625
+        },
+        "order": {
+          "name": "Anaerolineales",
+          "id": 292629
+        },
+        "family": {
+          "name": "Anaerolineaceae",
+          "id": 292628
+        },
+        "genus": {
+          "name": "Pelolinea",
+          "id": 1649478
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        1783272,
+        200795,
+        292625,
+        292629,
+        292628
+      ],
+      "children": [
+        1756221,
+        2621943,
+        913107
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 51
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Pelolinea"
+    ]
+  },
+  "Phycisphaeraceae": {
+    "taxonomy": {
+      "tax_id": 666507,
+      "rank": "FAMILY",
+      "current_scientific_name": {
+        "name": "Phycisphaeraceae",
+        "authority": "Fukunaga et al. 2010"
+      },
+      "group_name": "planctomycetes",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Planctomycetota",
+          "id": 203682
+        },
+        "class": {
+          "name": "Phycisphaerae",
+          "id": 666505
+        },
+        "order": {
+          "name": "Phycisphaerales",
+          "id": 666506
+        },
+        "family": {
+          "name": "Phycisphaeraceae",
+          "id": 666507
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1783257,
+        203682,
+        666505,
+        666506
+      ],
+      "children": [
+        904979,
+        1385974,
+        2803301,
+        666508,
+        3418670,
+        2913022,
+        1472699
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 676
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Phycisphaeraceae"
+    ]
+  },
+  "Phycisphaerae": {
+    "taxonomy": {
+      "tax_id": 666505,
+      "rank": "CLASS",
+      "current_scientific_name": {
+        "name": "Phycisphaerae",
+        "authority": "Fukunaga et al. 2010"
+      },
+      "group_name": "planctomycetes",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Planctomycetota",
+          "id": 203682
+        },
+        "class": {
+          "name": "Phycisphaerae",
+          "id": 666505
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1783257,
+        203682
+      ],
+      "children": [
+        904962,
+        1546154,
+        1771349,
+        2483366,
+        666506
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 5347
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Phycisphaerae"
+    ]
+  },
+  "Pirellulaceae": {
+    "taxonomy": {
+      "tax_id": 2691357,
+      "rank": "FAMILY",
+      "current_scientific_name": {
+        "name": "Pirellulaceae",
+        "authority": "Dedysh et al. 2020"
+      },
+      "group_name": "planctomycetes",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Planctomycetota",
+          "id": 203682
+        },
+        "class": {
+          "name": "Planctomycetia",
+          "id": 203683
+        },
+        "order": {
+          "name": "Pirellulales",
+          "id": 2691354
+        },
+        "family": {
+          "name": "Pirellulaceae",
+          "id": 2691357
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1783257,
+        203682,
+        203683,
+        2691354
+      ],
+      "children": [
+        2706753,
+        2699753,
+        2795973,
+        1579505,
+        2795779,
+        1579506,
+        2814446,
+        265488,
+        3720768,
+        123,
+        2795426,
+        3720767,
+        3028536,
+        2005380,
+        2795775,
+        3713208,
+        2714592,
+        2813766,
+        1441942,
+        2714594,
+        3702366,
+        265487,
+        2795605,
+        3028534,
+        2807414,
+        3028535
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 2225
+        },
+        {
+          "type": "COUNT_TYPE_GENE",
+          "count": 11299
+        },
+        {
+          "type": "COUNT_TYPE_tRNA",
+          "count": 135
+        },
+        {
+          "type": "COUNT_TYPE_rRNA",
+          "count": 6
+        },
+        {
+          "type": "COUNT_TYPE_PROTEIN_CODING",
+          "count": 11021
+        },
+        {
+          "type": "COUNT_TYPE_miscRNA",
+          "count": 2
+        },
+        {
+          "type": "COUNT_TYPE_ncRNA",
+          "count": 4
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Pirellulaceae"
+    ]
+  },
+  "Pirellulales": {
+    "taxonomy": {
+      "tax_id": 2691354,
+      "rank": "ORDER",
+      "current_scientific_name": {
+        "name": "Pirellulales",
+        "authority": "Dedysh et al. 2020"
+      },
+      "group_name": "planctomycetes",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Planctomycetota",
+          "id": 203682
+        },
+        "class": {
+          "name": "Planctomycetia",
+          "id": 203683
+        },
+        "order": {
+          "name": "Pirellulales",
+          "id": 2691354
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1783257,
+        203682,
+        203683
+      ],
+      "children": [
+        2890865,
+        2715252,
+        2691358,
+        2691357,
+        2691359
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 4590
+        },
+        {
+          "type": "COUNT_TYPE_GENE",
+          "count": 11299
+        },
+        {
+          "type": "COUNT_TYPE_tRNA",
+          "count": 135
+        },
+        {
+          "type": "COUNT_TYPE_rRNA",
+          "count": 6
+        },
+        {
+          "type": "COUNT_TYPE_PROTEIN_CODING",
+          "count": 11021
+        },
+        {
+          "type": "COUNT_TYPE_miscRNA",
+          "count": 2
+        },
+        {
+          "type": "COUNT_TYPE_ncRNA",
+          "count": 4
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Pirellulales"
+    ]
+  },
+  "Planctomycetaceae": {
+    "taxonomy": {
+      "tax_id": 126,
+      "rank": "FAMILY",
+      "current_scientific_name": {
+        "name": "Planctomycetaceae",
+        "authority": "Schlesner and Stackebrandt 1987 emend. Dedysh et al. 2020"
+      },
+      "group_name": "planctomycetes",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Planctomycetota",
+          "id": 203682
+        },
+        "class": {
+          "name": "Planctomycetia",
+          "id": 203683
+        },
+        "order": {
+          "name": "Planctomycetales",
+          "id": 112
+        },
+        "family": {
+          "name": "Planctomycetaceae",
+          "id": 126
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1783257,
+        203682,
+        203683,
+        112
+      ],
+      "children": [
+        69409,
+        69476,
+        2953811,
+        2795865,
+        2795780,
+        3076095,
+        656899,
+        1649490,
+        2795774,
+        1649480,
+        118,
+        1779141,
+        3132181,
+        2795777,
+        3473513,
+        1649453,
+        1936111,
+        2795778,
+        2795776,
+        2714737
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 3185
+        },
+        {
+          "type": "COUNT_TYPE_GENE",
+          "count": 5911
+        },
+        {
+          "type": "COUNT_TYPE_tRNA",
+          "count": 64
+        },
+        {
+          "type": "COUNT_TYPE_rRNA",
+          "count": 4
+        },
+        {
+          "type": "COUNT_TYPE_PROTEIN_CODING",
+          "count": 5812
+        },
+        {
+          "type": "COUNT_TYPE_miscRNA",
+          "count": 1
+        },
+        {
+          "type": "COUNT_TYPE_ncRNA",
+          "count": 1
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Planctomycetaceae"
+    ]
+  },
+  "Portibacter": {
+    "taxonomy": {
+      "tax_id": 1227556,
+      "rank": "GENUS",
+      "current_scientific_name": {
+        "name": "Portibacter",
+        "authority": "Yoon et al. 2014"
+      },
+      "group_name": "CFB group bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Bacteroidota",
+          "id": 976
+        },
+        "class": {
+          "name": "Saprospiria",
+          "id": 1937959
+        },
+        "order": {
+          "name": "Saprospirales",
+          "id": 1936988
+        },
+        "family": {
+          "name": "Haliscomenobacteraceae",
+          "id": 1937961
+        },
+        "genus": {
+          "name": "Portibacter",
+          "id": 1227556
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1783270,
+        68336,
+        976,
+        1937959,
+        1936988,
+        1937961
+      ],
+      "children": [
+        1706030,
+        2632282,
+        2898660,
+        1099794
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 4
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Portibacter"
+    ]
+  },
+  "Prolixibacteraceae": {
+    "taxonomy": {
+      "tax_id": 1471398,
+      "rank": "FAMILY",
+      "current_scientific_name": {
+        "name": "Prolixibacteraceae",
+        "authority": "Huang et al. 2014"
+      },
+      "group_name": "CFB group bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Bacteroidota",
+          "id": 976
+        },
+        "class": {
+          "name": "Bacteroidia",
+          "id": 200643
+        },
+        "order": {
+          "name": "Marinilabiliales",
+          "id": 1970189
+        },
+        "family": {
+          "name": "Prolixibacteraceae",
+          "id": 1471398
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1783270,
+        68336,
+        976,
+        200643,
+        1970189
+      ],
+      "children": [
+        2014370,
+        1952944,
+        1649501,
+        1254401,
+        1827484,
+        2705385,
+        314318,
+        200677,
+        1573806,
+        2678352,
+        1573808,
+        3374594,
+        3045890,
+        1471399,
+        2792393
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 947
+        },
+        {
+          "type": "COUNT_TYPE_GENE",
+          "count": 4061
+        },
+        {
+          "type": "COUNT_TYPE_tRNA",
+          "count": 44
+        },
+        {
+          "type": "COUNT_TYPE_rRNA",
+          "count": 3
+        },
+        {
+          "type": "COUNT_TYPE_PROTEIN_CODING",
+          "count": 3994
+        },
+        {
+          "type": "COUNT_TYPE_miscRNA",
+          "count": 1
+        },
+        {
+          "type": "COUNT_TYPE_ncRNA",
+          "count": 2
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Prolixibacteraceae"
+    ]
+  },
+  "Rhodobacteraceae": {
+    "taxonomy": {
+      "tax_id": 31989,
+      "rank": "FAMILY",
+      "current_scientific_name": {
+        "name": "Paracoccaceae",
+        "authority": "Liang et al. 2022"
+      },
+      "group_name": "a-proteobacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Pseudomonadota",
+          "id": 1224
+        },
+        "class": {
+          "name": "Alphaproteobacteria",
+          "id": 28211
+        },
+        "order": {
+          "name": "Rhodobacterales",
+          "id": 204455
+        },
+        "family": {
+          "name": "Paracoccaceae",
+          "id": 31989
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1224,
+        28211,
+        204455
+      ],
+      "children": [
+        58841,
+        58840,
+        2211641,
+        2250589,
+        2813041,
+        2083206,
+        285107,
+        2886871,
+        2679899,
+        633130,
+        56056,
+        1443919,
+        2915904,
+        2939640,
+        2661806,
+        1955420,
+        1541818,
+        1930618,
+        3144354,
+        89523,
+        2028104,
+        704105,
+        2888791,
+        121820,
+        1209946,
+        1972536,
+        34008,
+        2047740,
+        1640884,
+        2911684,
+        2816884,
+        1608404,
+        2831925,
+        2035345,
+        2919093,
+        2939641,
+        1748244,
+        343404,
+        1813601,
+        238783,
+        2846763,
+        2502952,
+        1649483,
+        1686374,
+        1679449,
+        1763886,
+        2109369,
+        1759417,
+        2663134,
+        1649481,
+        2211639,
+        2778525,
+        1844015,
+        3438629,
+        991903,
+        1663682,
+        1195766,
+        1284657,
+        2831955,
+        665869,
+        2918791,
+        2795377,
+        2338561,
+        2683599,
+        2738399,
+        1097465,
+        2027863,
+        3143987,
+        3367292,
+        3143992,
+        265,
+        68328,
+        3397061,
+        2846749,
+        3143968,
+        2815007,
+        1123955,
+        2047745,
+        1233054,
+        2662142,
+        2707025,
+        1775424,
+        2137249,
+        2946607,
+        3143991,
+        87171,
+        72021,
+        2917831,
+        2846747,
+        3020825,
+        50056,
+        1931200,
+        1914026,
+        2201383,
+        2813798,
+        1890287,
+        1523153,
+        2211638,
+        2036011,
+        1941108,
+        2888275,
+        1970231,
+        1511750,
+        2590586,
+        2841039,
+        1844498,
+        1822382,
+        1579315,
+        2681880,
+        366614,
+        2937410,
+        204456,
+        2818469,
+        2893205,
+        1775705,
+        3118803,
+        2211637,
+        2820419,
+        1434002,
+        2780027,
+        2804673,
+        1604279,
+        2939497,
+        2211636,
+        2211635,
+        2901886,
+        2562648,
+        2603319,
+        1653176,
+        2699245,
+        3381687,
+        3402436,
+        3721623,
+        2494551,
+        1855413,
+        1648497,
+        1648492,
+        2824249,
+        2824180,
+        1774278,
+        2055850,
+        2824145,
+        456240,
+        2997344,
+        1617805,
+        56999,
+        2840314,
+        3853869,
+        2823226,
+        2823221,
+        2680019,
+        3143989,
+        2603325,
+        1658781,
+        3143990,
+        3050722,
+        2927766,
+        1537716,
+        663242,
+        205889,
+        2821517,
+        1364858,
+        1608457,
+        1485945,
+        2054427,
+        2109360,
+        2676790,
+        3029205
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 13302
+        },
+        {
+          "type": "COUNT_TYPE_GENE",
+          "count": 74745
+        },
+        {
+          "type": "COUNT_TYPE_tRNA",
+          "count": 960
+        },
+        {
+          "type": "COUNT_TYPE_rRNA",
+          "count": 108
+        },
+        {
+          "type": "COUNT_TYPE_PROTEIN_CODING",
+          "count": 72470
+        },
+        {
+          "type": "COUNT_TYPE_miscRNA",
+          "count": 18
+        },
+        {
+          "type": "COUNT_TYPE_ncRNA",
+          "count": 40
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Rhodobacteraceae"
+    ]
+  },
+  "Rhodopirellula": {
+    "taxonomy": {
+      "tax_id": 265488,
+      "rank": "GENUS",
+      "current_scientific_name": {
+        "name": "Rhodopirellula",
+        "authority": "Schlesner et al. 2004"
+      },
+      "group_name": "planctomycetes",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Planctomycetota",
+          "id": 203682
+        },
+        "class": {
+          "name": "Planctomycetia",
+          "id": 203683
+        },
+        "order": {
+          "name": "Pirellulales",
+          "id": 2691354
+        },
+        "family": {
+          "name": "Pirellulaceae",
+          "id": 2691357
+        },
+        "genus": {
+          "name": "Rhodopirellula",
+          "id": 265488
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1783257,
+        203682,
+        203683,
+        2691354,
+        2691357
+      ],
+      "children": [
+        666711,
+        2624920,
+        595464,
+        595444,
+        595434,
+        2894198,
+        1263866,
+        265606,
+        2014065
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 149
+        },
+        {
+          "type": "COUNT_TYPE_GENE",
+          "count": 11299
+        },
+        {
+          "type": "COUNT_TYPE_tRNA",
+          "count": 135
+        },
+        {
+          "type": "COUNT_TYPE_rRNA",
+          "count": 6
+        },
+        {
+          "type": "COUNT_TYPE_PROTEIN_CODING",
+          "count": 11021
+        },
+        {
+          "type": "COUNT_TYPE_miscRNA",
+          "count": 2
+        },
+        {
+          "type": "COUNT_TYPE_ncRNA",
+          "count": 4
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Rhodopirellula"
+    ]
+  },
+  "Robiginitalea": {
+    "taxonomy": {
+      "tax_id": 252306,
+      "rank": "GENUS",
+      "current_scientific_name": {
+        "name": "Robiginitalea",
+        "authority": "Cho and Giovannoni 2004 emend. Manh et al. 2008"
+      },
+      "group_name": "CFB group bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Bacteroidota",
+          "id": 976
+        },
+        "class": {
+          "name": "Flavobacteriia",
+          "id": 117743
+        },
+        "order": {
+          "name": "Flavobacteriales",
+          "id": 200644
+        },
+        "family": {
+          "name": "Flavobacteriaceae",
+          "id": 49546
+        },
+        "genus": {
+          "name": "Robiginitalea",
+          "id": 252306
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1783270,
+        68336,
+        976,
+        117743,
+        200644,
+        49546
+      ],
+      "children": [
+        431313,
+        2619145,
+        1982593,
+        3459121,
+        400055,
+        2954105,
+        3459122,
+        252307,
+        3056915,
+        3036903
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 138
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Robiginitalea"
+    ]
+  },
+  "Ruminococcaceae": {
+    "taxonomy": {
+      "tax_id": 216572,
+      "rank": "FAMILY",
+      "current_scientific_name": {
+        "name": "Oscillospiraceae",
+        "authority": "Peshkoff 1940 (Approved Lists 1980)"
+      },
+      "group_name": "firmicutes",
+      "classification": {
+        "kingdom": {
+          "name": "Bacillati",
+          "id": 1783272
+        },
+        "phylum": {
+          "name": "Bacillota",
+          "id": 1239
+        },
+        "class": {
+          "name": "Clostridia",
+          "id": 186801
+        },
+        "order": {
+          "name": "Eubacteriales",
+          "id": 186802
+        },
+        "family": {
+          "name": "Oscillospiraceae",
+          "id": 216572
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        1783272,
+        1239,
+        186801,
+        186802
+      ],
+      "children": [
+        707002,
+        473772,
+        552397,
+        2983249,
+        2983250,
+        2983247,
+        2892396,
+        2941499,
+        2304691,
+        3048127,
+        2738922,
+        292632,
+        44748,
+        2842531,
+        2983248,
+        2912543,
+        1200657,
+        1905344,
+        1263,
+        2893095,
+        1508657,
+        2884634,
+        2983459,
+        1929305,
+        2892397,
+        1017280,
+        2304693,
+        1486726,
+        1987016,
+        2981643,
+        2304687,
+        3906491,
+        100175,
+        2038676,
+        3393728,
+        119852,
+        459786,
+        3056359,
+        2126544,
+        1924105,
+        2981639,
+        3028852,
+        2895461,
+        1930587,
+        1987749,
+        1637257,
+        2944149,
+        2172004,
+        596767,
+        3901757,
+        2981636,
+        2981634,
+        3073565,
+        3073564,
+        3073575,
+        1892380,
+        1935461,
+        204475,
+        2944151,
+        946234,
+        236752,
+        2840588,
+        3115229,
+        216851,
+        253238,
+        1649284,
+        2591381,
+        1903506,
+        2944150,
+        3915994,
+        1246649,
+        2834348,
+        3082800,
+        3064194,
+        3062447,
+        1929297,
+        3389389,
+        1935176,
+        244127,
+        52784,
+        1486725,
+        3079925,
+        1940255,
+        3570270,
+        258514,
+        2912262
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 36597
+        },
+        {
+          "type": "COUNT_TYPE_GENE",
+          "count": 68373
+        },
+        {
+          "type": "COUNT_TYPE_tRNA",
+          "count": 1276
+        },
+        {
+          "type": "COUNT_TYPE_rRNA",
+          "count": 195
+        },
+        {
+          "type": "COUNT_TYPE_PROTEIN_CODING",
+          "count": 65910
+        },
+        {
+          "type": "COUNT_TYPE_miscRNA",
+          "count": 23
+        },
+        {
+          "type": "COUNT_TYPE_ncRNA",
+          "count": 74
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "secondary_tax_ids": [
+        2304686,
+        541000
+      ],
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Ruminococcaceae"
+    ]
+  },
+  "Saccharicrinis": {
+    "taxonomy": {
+      "tax_id": 1618113,
+      "rank": "GENUS",
+      "current_scientific_name": {
+        "name": "Saccharicrinis",
+        "authority": "Yang et al. 2014 emend. Liu et al. 2014"
+      },
+      "group_name": "CFB group bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Bacteroidota",
+          "id": 976
+        },
+        "class": {
+          "name": "Bacteroidia",
+          "id": 200643
+        },
+        "order": {
+          "name": "Marinilabiliales",
+          "id": 1970189
+        },
+        "family": {
+          "name": "Marinilabiliaceae",
+          "id": 558415
+        },
+        "genus": {
+          "name": "Saccharicrinis",
+          "id": 1618113
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1783270,
+        68336,
+        976,
+        200643,
+        1970189,
+        558415
+      ],
+      "children": [
+        1618114,
+        2646859,
+        982,
+        1168039,
+        1849719
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 31
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Saccharicrinis"
+    ]
+  },
+  "Saprospirales": {
+    "taxonomy": {
+      "tax_id": 1936988,
+      "rank": "ORDER",
+      "current_scientific_name": {
+        "name": "Saprospirales",
+        "authority": "Hahnke et al. 2017"
+      },
+      "group_name": "CFB group bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Bacteroidota",
+          "id": 976
+        },
+        "class": {
+          "name": "Saprospiria",
+          "id": 1937959
+        },
+        "order": {
+          "name": "Saprospirales",
+          "id": 1936988
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1783270,
+        68336,
+        976,
+        1937959
+      ],
+      "children": [
+        2072649,
+        2019999,
+        89374,
+        1937960,
+        1937961
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 3195
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Saprospirales"
+    ]
+  },
+  "Seonamhaeicola": {
+    "taxonomy": {
+      "tax_id": 1649495,
+      "rank": "GENUS",
+      "current_scientific_name": {
+        "name": "Seonamhaeicola",
+        "authority": "Park et al. 2014 emend. Zhou et al. 2016"
+      },
+      "group_name": "CFB group bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Bacteroidota",
+          "id": 976
+        },
+        "class": {
+          "name": "Flavobacteriia",
+          "id": 117743
+        },
+        "order": {
+          "name": "Flavobacteriales",
+          "id": 200644
+        },
+        "family": {
+          "name": "Flavobacteriaceae",
+          "id": 49546
+        },
+        "genus": {
+          "name": "Seonamhaeicola",
+          "id": 1649495
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1783270,
+        68336,
+        976,
+        117743,
+        200644,
+        49546
+      ],
+      "children": [
+        1757945,
+        2622645,
+        2528206,
+        2591822,
+        1912246,
+        1461338,
+        1719036,
+        2488302
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 15
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Seonamhaeicola"
+    ]
+  },
+  "Solirubrobacterales": {
+    "taxonomy": {
+      "tax_id": 588673,
+      "rank": "ORDER",
+      "current_scientific_name": {
+        "name": "Solirubrobacterales",
+        "authority": "Reddy and Garcia-Pichel 2009 emend. Foesel et al. 2016"
+      },
+      "group_name": "actinobacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Bacillati",
+          "id": 1783272
+        },
+        "phylum": {
+          "name": "Actinomycetota",
+          "id": 201174
+        },
+        "class": {
+          "name": "Thermoleophilia",
+          "id": 1497346
+        },
+        "order": {
+          "name": "Solirubrobacterales",
+          "id": 588673
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        1783272,
+        201174,
+        1497346
+      ],
+      "children": [
+        768555,
+        1363568,
+        3233374,
+        320599,
+        361606,
+        1759334,
+        2758916,
+        320583,
+        2976758,
+        2600303
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 3826
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Solirubrobacterales"
+    ]
+  },
+  "Steroidobacteraceae": {
+    "taxonomy": {
+      "tax_id": 2689614,
+      "rank": "FAMILY",
+      "current_scientific_name": {
+        "name": "Steroidobacteraceae",
+        "authority": "Liu et al. 2019"
+      },
+      "group_name": "g-proteobacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Pseudomonadota",
+          "id": 1224
+        },
+        "class": {
+          "name": "Gammaproteobacteria",
+          "id": 1236
+        },
+        "order": {
+          "name": "Steroidobacterales",
+          "id": 3060226
+        },
+        "family": {
+          "name": "Steroidobacteraceae",
+          "id": 2689614
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1224,
+        1236,
+        3060226
+      ],
+      "children": [
+        2689617,
+        2689615,
+        469322,
+        1538468,
+        3060227
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 1751
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Steroidobacteraceae"
+    ]
+  },
+  "Syntrophobacteraceae": {
+    "taxonomy": {
+      "tax_id": 213465,
+      "rank": "FAMILY",
+      "current_scientific_name": {
+        "name": "Syntrophobacteraceae",
+        "authority": "Kuever et al. 2006"
+      },
+      "group_name": "bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Thermodesulfobacteriota",
+          "id": 200940
+        },
+        "class": {
+          "name": "Syntrophobacteria",
+          "id": 3024408
+        },
+        "order": {
+          "name": "Syntrophobacterales",
+          "id": 213462
+        },
+        "family": {
+          "name": "Syntrophobacteraceae",
+          "id": 213465
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        200940,
+        3024408,
+        213462
+      ],
+      "children": [
+        220495,
+        869804,
+        2905940,
+        29526,
+        149711,
+        1148150,
+        39840,
+        361106,
+        2976171,
+        326429,
+        35836,
+        1930573
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 239
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Syntrophobacteraceae"
+    ]
+  },
+  "Thermomarinilinea": {
+    "taxonomy": {
+      "tax_id": 1649507,
+      "rank": "GENUS",
+      "current_scientific_name": {
+        "name": "Thermomarinilinea",
+        "authority": "Nunoura et al. 2013"
+      },
+      "group_name": "GNS bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Bacillati",
+          "id": 1783272
+        },
+        "phylum": {
+          "name": "Chloroflexota",
+          "id": 200795
+        },
+        "class": {
+          "name": "Anaerolineae",
+          "id": 292625
+        },
+        "order": {
+          "name": "Anaerolineales",
+          "id": 292629
+        },
+        "family": {
+          "name": "Anaerolineaceae",
+          "id": 292628
+        },
+        "genus": {
+          "name": "Thermomarinilinea",
+          "id": 1649507
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        1783272,
+        200795,
+        292625,
+        292629,
+        292628
+      ],
+      "children": [
+        1671324,
+        2627077,
+        1081799
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Thermomarinilinea"
+    ]
+  },
+  "Thiohalocapsa": {
+    "taxonomy": {
+      "tax_id": 85079,
+      "rank": "GENUS",
+      "current_scientific_name": {
+        "name": "Thiohalocapsa",
+        "authority": "Imhoff et al. 1998"
+      },
+      "group_name": "g-proteobacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Pseudomonadota",
+          "id": 1224
+        },
+        "class": {
+          "name": "Gammaproteobacteria",
+          "id": 1236
+        },
+        "order": {
+          "name": "Chromatiales",
+          "id": 135613
+        },
+        "family": {
+          "name": "Chromatiaceae",
+          "id": 1046
+        },
+        "genus": {
+          "name": "Thiohalocapsa",
+          "id": 85079
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1224,
+        1236,
+        135613,
+        1046
+      ],
+      "children": [
+        768989,
+        2625335,
+        424902,
+        69359
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 25
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Thiohalocapsa"
+    ]
+  },
+  "Woeseia": {
+    "taxonomy": {
+      "tax_id": 1738655,
+      "rank": "GENUS",
+      "current_scientific_name": {
+        "name": "Woeseia",
+        "authority": "Du et al. 2016"
+      },
+      "group_name": "g-proteobacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Pseudomonadota",
+          "id": 1224
+        },
+        "class": {
+          "name": "Gammaproteobacteria",
+          "id": 1236
+        },
+        "order": {
+          "name": "Woeseiales",
+          "id": 3104269
+        },
+        "family": {
+          "name": "Woeseiaceae",
+          "id": 1738654
+        },
+        "genus": {
+          "name": "Woeseia",
+          "id": 1738655
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1224,
+        1236,
+        3104269,
+        1738654
+      ],
+      "children": [
+        1738656,
+        2626775,
+        1548547
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 160
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Woeseia"
+    ]
+  },
+  "Zeaxanthinibacter": {
+    "taxonomy": {
+      "tax_id": 561554,
+      "rank": "GENUS",
+      "current_scientific_name": {
+        "name": "Zeaxanthinibacter",
+        "authority": "Asker et al. 2007 emend. Lee et al. 2016"
+      },
+      "group_name": "CFB group bacteria",
+      "classification": {
+        "kingdom": {
+          "name": "Pseudomonadati",
+          "id": 3379134
+        },
+        "phylum": {
+          "name": "Bacteroidota",
+          "id": 976
+        },
+        "class": {
+          "name": "Flavobacteriia",
+          "id": 117743
+        },
+        "order": {
+          "name": "Flavobacteriales",
+          "id": 200644
+        },
+        "family": {
+          "name": "Flavobacteriaceae",
+          "id": 49546
+        },
+        "genus": {
+          "name": "Zeaxanthinibacter",
+          "id": 561554
+        },
+        "domain": {
+          "name": "Bacteria",
+          "id": 2
+        }
+      },
+      "parents": [
+        1,
+        131567,
+        2,
+        3379134,
+        1783270,
+        68336,
+        976,
+        117743,
+        200644,
+        49546
+      ],
+      "children": [
+        2045413,
+        2619594,
+        392009,
+        1796906
+      ],
+      "counts": [
+        {
+          "type": "COUNT_TYPE_ASSEMBLY",
+          "count": 15
+        }
+      ],
+      "genomic_moltype": "dsDNA",
+      "current_scientific_name_is_formal": true,
+      "genetic_code": {
+        "primary": {
+          "id": 11,
+          "name": "Bacterial, Archaeal and Plant Plastid"
+        }
+      }
+    },
+    "query": [
+      "Zeaxanthinibacter"
+    ]
+  }
+}

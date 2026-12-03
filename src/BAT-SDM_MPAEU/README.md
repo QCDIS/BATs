@@ -90,6 +90,28 @@ averages two Bio-ORACLE decades for each period:
 - `dec50`: decades 2030–2040 and 2040–2050, i.e. **2030–2050** ("2050");
 - `dec100`: decades 2080–2090 and 2090–2100, i.e. **2080–2100** ("2100").
 
+**The 11 layers.** These are all the prediction layers MPA Europe published for each species and model.
+The scenario name is the `scen=` token in the file name. It is also the run sub-folder name of
+`mpa_sdm_ssp_analysis.py` and the `run` column of `ssp_summary.csv`.
+
+| # | Scenario name in the tables | Scenario | Narrative (SSP) | Radiative forcing in 2100 | Period |
+|---|---|---|---|---|---|
+| 1 | `current` | Baseline | Present-day conditions | — | 2000–2020 |
+| 2 | `ssp126_dec50` | SSP1-2.6 | Sustainability | ≈ 2.6 W m⁻² (low) | 2030–2050 |
+| 3 | `ssp126_dec100` | SSP1-2.6 | Sustainability | ≈ 2.6 W m⁻² (low) | 2080–2100 |
+| 4 | `ssp245_dec50` | SSP2-4.5 | Middle of the road | ≈ 4.5 W m⁻² (intermediate) | 2030–2050 |
+| 5 | `ssp245_dec100` | SSP2-4.5 | Middle of the road | ≈ 4.5 W m⁻² (intermediate) | 2080–2100 |
+| 6 | `ssp370_dec50` | SSP3-7.0 | Regional rivalry | ≈ 7.0 W m⁻² (high) | 2030–2050 |
+| 7 | `ssp370_dec100` | SSP3-7.0 | Regional rivalry | ≈ 7.0 W m⁻² (high) | 2080–2100 |
+| 8 | `ssp460_dec50` | SSP4-6.0 | Inequality | ≈ 6.0 W m⁻² (intermediate-high) | 2030–2050 |
+| 9 | `ssp460_dec100` | SSP4-6.0 | Inequality | ≈ 6.0 W m⁻² (intermediate-high) | 2080–2100 |
+| 10 | `ssp585_dec50` | SSP5-8.5 | Fossil-fuelled development | ≈ 8.5 W m⁻² (very high) | 2030–2050 |
+| 11 | `ssp585_dec100` | SSP5-8.5 | Fossil-fuelled development | ≈ 8.5 W m⁻² (very high) | 2080–2100 |
+
+In the single-scenario tool the name is split into `--scenario` (e.g. `ssp245`) and `--decade` (`dec50` / `dec100`;
+ignored for `current`). Each future layer is compared with `current` of the same model, which gives the gain / loss /
+stable area and the % change.
+
 **Notes.**
 
 - `--decade` is ignored for `current`, but it must still be `dec50` or `dec100`; any other value (or an unknown `--scenario`) exits with code 2.

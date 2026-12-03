@@ -178,7 +178,8 @@ runner/        batch scripts (scan_aois.py, run_tool_batch.py, run_habitats.py, 
 scan/          stage A: species/<taxonid>.parquet (all AOIs x 11 scenarios), aoi_index.npz, failures*.csv, scan_progress.log
 tool_runs/     stage B: <aoi_id>/<taxonid>/<scenario>[_<decade>]/summary.json + summary.csv, ssp_summary.csv/.json, runs.csv
 habitats/      <aoi_id>/summary.json, summary.csv, classes.csv, quicklook.png, class_<scheme>_cog.tif; runs.csv
-tables/        sdm_all/ (overall table, hive-partitioned by aoi_id), sdm_by_aoi/<aoi_id>.parquet + .csv.gz,
+tables/        sdm_all/<aoi_id>.parquet (one file per AOI, all columns; read the folder as one table = overall table),
+               sdm_by_aoi_csv/<aoi_id>.csv.gz (key columns per AOI),
                sdm_aoi_overview.csv, sdm_failures.csv, tool_runs_protected.csv, tool_pairs_protected.csv,
                tool_vs_scan_verification.csv, habitats_summary.csv, habitats_classes.csv,
                habitats_eunis_protected.csv, habitats_runs.csv

@@ -1,21 +1,36 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="l-en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A practical guide to nine biodiversity indicator categories for species distribution modelling across marine, freshwater and terrestrial realms.">
+<meta name="description" content="A practical guide to nine biodiversity indicator categories for species distribution modelling across marine, freshwater and terrestrial realms. Available in English, Simplified Chinese (简体中文) or both.">
 <title>Biodiversity Indicators | SDM & BMD Research Guide</title>
+<script>
+/* Language mode: ?lang=en|zh|both overrides the saved choice; default is English. Runs early to avoid a flash. */
+(function(){
+ var mode = 'en', ok = {en:1, zh:1, both:1};
+ try { var saved = localStorage.getItem('bioind-lang'); if (ok[saved]) mode = saved; } catch(e) {}
+ try { var q = new URLSearchParams(location.search).get('lang'); if (q && ok[q]) mode = q; } catch(e) {}
+ var h = document.documentElement;
+ h.className = 'l-' + mode;
+ h.lang = mode === 'zh' ? 'zh-Hans' : 'en';
+ window.__bioindLang = mode;
+})();
+</script>
 <style>
 :root{
  --ink:#172b3a;--muted:#5e7180;--paper:#f5f8fa;--panel:#fff;--line:#dce5eb;
  --navy:#123047;--teal:#087e83;--blue:#2875a7;--green:#34836b;--amber:#a96a16;
  --soft-teal:#e8f4f3;--soft-blue:#eaf2f8;--soft-green:#edf5f0;--soft-amber:#fbf2e5;
  --shadow:0 12px 32px rgba(20,48,68,.08);--radius:18px;
+ --cjk:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","WenQuanYi Micro Hei",sans-serif;
 }
 *{box-sizing:border-box}html{scroll-behavior:smooth}
+[hidden]{display:none!important}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:#086d83;text-decoration:none}a:hover{text-decoration:underline}
 header{background:linear-gradient(120deg,#102f46 0%,#155c68 62%,#247b79 100%);color:white;padding:52px max(24px,calc((100vw - 1180px)/2)) 42px}
+.header-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
 .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:800;color:#b9e5e0}
 h1{font-size:clamp(34px,5vw,56px);line-height:1.04;letter-spacing:-.04em;margin:12px 0 16px;max-width:850px}
 header p{font-size:17px;color:#e0edf0;max-width:780px;margin:0}
@@ -36,7 +51,7 @@ h4{font-size:14px;margin:16px 0 6px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:0 4px 15px rgba(20,48,68,.035)}
 .indicator{display:flex;flex-direction:column;min-height:100%}
 .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
-.num{width:29px;height:29px;display:grid;place-items:center;background:var(--soft-teal);color:var(--teal);font-weight:800;border-radius:9px;font-size:13px}
+.num{width:29px;height:29px;display:grid;place-items:center;background:var(--soft-teal);color:var(--teal);font-weight:800;border-radius:9px;font-size:13px;flex:none}
 .tag{font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:#476576;background:#eef3f6;padding:4px 8px;border-radius:999px}
 .card p{color:var(--muted);margin:5px 0 11px;font-size:13px}
 .formula{background:#f2f6f8;border:1px solid #e3ebef;border-radius:10px;padding:11px 12px;margin:10px 0;font-family:Georgia,"Times New Roman",serif;font-size:17px;overflow-x:auto;color:#18384b}
@@ -64,209 +79,237 @@ tr:last-child td{border-bottom:0}
 footer{background:#102f46;color:#d9e7eb;padding:28px max(24px,calc((100vw - 1180px)/2));font-size:12px}
 footer a{color:#aee2df}
 .source-list li{margin:8px 0}
+
+/* ---- Language switch (English / 简体中文 / bilingual) ---- */
+.lang-switch{display:inline-flex;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px;background:rgba(0,0,0,.14);flex:none}
+.lang-switch button{font:600 12px/1.2 var(--cjk);color:#e0edf0;background:transparent;border:0;border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.lang-switch button:hover{background:rgba(255,255,255,.12)}
+.lang-switch button[aria-pressed="true"]{background:#fff;color:var(--navy)}
+.lang-switch button:focus-visible{outline:2px solid #b9e5e0;outline-offset:2px}
+html.l-en .zh{display:none}
+html.l-zh .en{display:none}
+.zh{font-family:var(--cjk)}
+html.l-zh body{font-family:var(--cjk)}
+html.l-zh h1,html.l-zh h2,.zh h1,h1 .zh,h2 .zh{letter-spacing:0}
+html.l-zh .eyebrow,html.l-zh .tag,html.l-zh th,.eyebrow .zh,.tag .zh,th .zh{letter-spacing:.04em}
+/* bilingual: Chinese follows each English block on its own line */
+html.l-both .zh{display:block;margin-top:.2em}
+html.l-both h1 .zh{font-size:.62em;line-height:1.2;margin-top:.25em;color:#d7eeee}
+html.l-both h2 .zh,html.l-both h3 .zh{font-size:.86em;color:#3d5868}
+html.l-both .lead .zh,html.l-both .card p .zh,html.l-both ul.clean .zh,html.l-both td .zh,html.l-both .step p .zh,html.l-both .formula small .zh,html.l-both .callout .zh,html.l-both .small .zh{margin-top:.3em}
+html.l-both th .zh{text-transform:none}
+/* bilingual: short labels stay on one line, separated by a dot */
+html.l-both :is(nav a,.pill,.tag,.step b,.eyebrow,footer b) .zh{display:inline;margin:0}
+html.l-both :is(nav a,.pill,.tag,.step b,.eyebrow,footer b) .zh::before{content:" · "}
+html.l-both .pill{display:inline-block}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){header{padding-top:38px}.wrap{padding:22px 15px 50px}.grid{grid-template-columns:1fr}.section-head{display:block}.steps{grid-template-columns:1fr}h2{font-size:23px}}
-@media print{body{background:white}.wrap{max-width:none;padding:10px}.card{box-shadow:none;break-inside:avoid}nav,.controls{display:none}header{padding:25px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){header{padding-top:38px}.wrap{padding:22px 15px 50px}.grid{grid-template-columns:1fr}.section-head{display:block}.steps{grid-template-columns:1fr}h2{font-size:23px}input{min-width:0}select{min-width:0;flex:1}.lang-switch button{padding:6px 10px}}
+@media print{body{background:white}.wrap{max-width:none;padding:10px}.card{box-shadow:none;break-inside:avoid}nav,.controls,.lang-switch{display:none}header{padding:25px}.grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
 <header>
-  <div class="eyebrow">Research guide · Species distribution modelling</div>
-  <h1>Biodiversity indicators</h1>
-  <p>A practical framework for translating species occurrence data, SDM predictions and ecological knowledge into spatially explicit biodiversity evidence across marine, freshwater and terrestrial realms.</p>
+  <div class="header-top">
+    <div class="eyebrow"><span class="en">Research guide · Species distribution modelling</span><span class="zh">研究指南 · 物种分布模型</span></div>
+    <div class="lang-switch" role="group" aria-label="Language / 语言">
+      <button type="button" data-lang="en" aria-pressed="true" lang="en">English</button><button type="button" data-lang="zh" aria-pressed="false" lang="zh-Hans">简体中文</button><button type="button" data-lang="both" aria-pressed="false" title="English + 简体中文 (bilingual / 双语)">EN + 中文</button>
+    </div>
+  </div>
+  <h1><span class="en">Biodiversity indicators</span><span class="zh">生物多样性指标</span></h1>
+  <p><span class="en">A practical framework for translating species occurrence data, SDM predictions and ecological knowledge into spatially explicit biodiversity evidence across marine, freshwater and terrestrial realms.</span><span class="zh">一个实用框架，用于把物种出现记录、物种分布模型（species distribution model，SDM）预测结果和生态学知识，转化为覆盖海洋、淡水和陆地生态领域、具有空间明确性的生物多样性证据。</span></p>
   <div class="header-meta">
-    <span class="pill">9 indicator categories</span><span class="pill">SDM & stacked-SDM workflows</span><span class="pill">BMD BAT development</span><span class="pill">Methods · data · caveats</span>
+    <span class="pill"><span class="en">9 indicator categories</span><span class="zh">9 类指标</span></span><span class="pill"><span class="en">SDM & stacked-SDM workflows</span><span class="zh">SDM 与叠加 SDM 工作流程</span></span><span class="pill"><span class="en">BMD BAT development</span><span class="zh">BMD BAT 开发</span></span><span class="pill"><span class="en">Methods · data · caveats</span><span class="zh">方法 · 数据 · 注意事项</span></span>
   </div>
 </header>
 
 <main class="wrap">
 <nav aria-label="Page sections">
-  <a href="#overview">Overview</a><a href="#catalogue">Nine indicators</a><a href="#data">Data requirements</a><a href="#workflow">Workflow</a><a href="#realms">Cross-realm use</a><a href="#policy">Policy context</a><a href="#references">References</a>
+  <a href="#overview"><span class="en">Overview</span><span class="zh">概览</span></a><a href="#catalogue"><span class="en">Nine indicators</span><span class="zh">九类指标</span></a><a href="#data"><span class="en">Data requirements</span><span class="zh">数据需求</span></a><a href="#workflow"><span class="en">Workflow</span><span class="zh">工作流程</span></a><a href="#realms"><span class="en">Cross-realm use</span><span class="zh">跨生态领域应用</span></a><a href="#policy"><span class="en">Policy context</span><span class="zh">政策背景</span></a><a href="#references"><span class="en">References</span><span class="zh">参考资料</span></a>
 </nav>
 
 <section id="overview">
- <div class="section-head"><div><h2>From species predictions to biodiversity evidence</h2><p class="lead">The MarineSDMs indicator framework groups metrics into nine broad categories. Each category can contain multiple metrics, and not every metric can be calculated from presence-only records or SDM suitability maps alone.</p></div></div>
+ <div class="section-head"><div><h2><span class="en">From species predictions to biodiversity evidence</span><span class="zh">从物种预测到生物多样性证据</span></h2><p class="lead"><span class="en">The MarineSDMs indicator framework groups metrics into nine broad categories. Each category can contain multiple metrics, and not every metric can be calculated from presence-only records or SDM suitability maps alone.</span><span class="zh">MarineSDMs 指标框架将各项度量归为九大类。每一类可包含多个度量，并非所有度量都能仅凭仅有出现（presence-only）记录或 SDM 生境适宜性图计算得出。</span></p></div></div>
  <div class="grid">
-  <article class="card"><div class="card-top"><span class="tag">Community composition</span></div><h3>Diversity & richness</h3><p>How many species are represented, and how are individuals or species distributed within a community?</p></article>
-  <article class="card"><div class="card-top"><span class="tag">Conservation value</span></div><h3>Endemism & extinction risk</h3><p>Where are restricted-range and threatened species concentrated?</p></article>
-  <article class="card"><div class="card-top"><span class="tag">Ecological structure</span></div><h3>Functional & phylogenetic uniqueness</h3><p>Which ecological roles and evolutionary lineages are represented?</p></article>
-  <article class="card"><div class="card-top"><span class="tag">Ecosystem structure</span></div><h3>Habitat forming & trophic index</h3><p>Where are habitat-building organisms and food-web components represented?</p></article>
-  <article class="card"><div class="card-top"><span class="tag">Human pressures</span></div><h3>Sensitivity</h3><p>Where do species and habitats overlap with pressures to which they may be sensitive?</p></article>
-  <article class="card"><div class="card-top"><span class="tag">Interpretation</span></div><h3>Keep the measures distinct</h3><p>Suitability, occurrence probability, occupancy, abundance, biomass and habitat condition are different quantities.</p></article>
+  <article class="card"><div class="card-top"><span class="tag"><span class="en">Community composition</span><span class="zh">群落组成</span></span></div><h3><span class="en">Diversity & richness</span><span class="zh">多样性与物种丰富度</span></h3><p><span class="en">How many species are represented, and how are individuals or species distributed within a community?</span><span class="zh">群落中有多少物种？个体或物种在群落内如何分布？</span></p></article>
+  <article class="card"><div class="card-top"><span class="tag"><span class="en">Conservation value</span><span class="zh">保护价值</span></span></div><h3><span class="en">Endemism & extinction risk</span><span class="zh">特有性与灭绝风险</span></h3><p><span class="en">Where are restricted-range and threatened species concentrated?</span><span class="zh">分布范围狭窄的物种和受威胁物种集中在哪里？</span></p></article>
+  <article class="card"><div class="card-top"><span class="tag"><span class="en">Ecological structure</span><span class="zh">生态结构</span></span></div><h3><span class="en">Functional & phylogenetic uniqueness</span><span class="zh">功能与系统发育独特性</span></h3><p><span class="en">Which ecological roles and evolutionary lineages are represented?</span><span class="zh">群落中包含哪些生态角色和进化谱系？</span></p></article>
+  <article class="card"><div class="card-top"><span class="tag"><span class="en">Ecosystem structure</span><span class="zh">生态系统结构</span></span></div><h3><span class="en">Habitat forming & trophic index</span><span class="zh">栖息地构建与营养级指数</span></h3><p><span class="en">Where are habitat-building organisms and food-web components represented?</span><span class="zh">构建栖息地的生物和食物网组分分布在哪里？</span></p></article>
+  <article class="card"><div class="card-top"><span class="tag"><span class="en">Human pressures</span><span class="zh">人类压力</span></span></div><h3><span class="en">Sensitivity</span><span class="zh">敏感性</span></h3><p><span class="en">Where do species and habitats overlap with pressures to which they may be sensitive?</span><span class="zh">物种和栖息地在哪些地方与其可能敏感的压力相重叠？</span></p></article>
+  <article class="card"><div class="card-top"><span class="tag"><span class="en">Interpretation</span><span class="zh">结果解读</span></span></div><h3><span class="en">Keep the measures distinct</span><span class="zh">区分不同的量</span></h3><p><span class="en">Suitability, occurrence probability, occupancy, abundance, biomass and habitat condition are different quantities.</span><span class="zh">生境适宜度、出现概率、占有率（occupancy）、多度（abundance）、生物量和栖息地状况是不同的量。</span></p></article>
  </div>
- <div class="callout warn"><strong>Critical data caveat</strong>GBIF and OBIS occurrence-record counts are not automatically abundance estimates. Calculating abundance-based Shannon or Simpson diversity from raw record frequencies can measure sampling and reporting effort rather than ecological community structure.</div>
+ <div class="callout warn"><strong><span class="en">Critical data caveat</span><span class="zh">关键数据注意事项</span></strong><span class="en">GBIF and OBIS occurrence-record counts are not automatically abundance estimates. Calculating abundance-based Shannon or Simpson diversity from raw record frequencies can measure sampling and reporting effort rather than ecological community structure.</span><span class="zh">GBIF 和 OBIS 的出现记录数量并不等同于多度估计。直接用原始记录频次计算基于多度的香农多样性指数（Shannon diversity index）或辛普森指数（Simpson index），反映的可能是采样和上报力度，而不是生态群落结构。</span></div>
 </section>
 
 <section id="catalogue">
- <div class="section-head"><div><h2>The nine indicator categories</h2><p class="lead">Search or filter the catalogue. Formulas shown are common metric definitions; they are not all prescribed by the MarineSDMs chapter.</p></div></div>
+ <div class="section-head"><div><h2><span class="en">The nine indicator categories</span><span class="zh">九类指标</span></h2><p class="lead"><span class="en">Search or filter the catalogue. Formulas shown are common metric definitions; they are not all prescribed by the MarineSDMs chapter.</span><span class="zh">可在目录中搜索或筛选。所列公式为常用的度量定义，并非全部出自 MarineSDMs 章节的规定。</span></p></div></div>
  <div class="controls">
-  <input id="search" type="search" placeholder="Search indicators, metrics or concepts…" aria-label="Search indicators">
-  <select id="filter" aria-label="Filter by theme"><option value="all">All categories</option><option value="community">Community patterns</option><option value="conservation">Conservation value</option><option value="ecology">Ecological structure</option><option value="pressure">Pressures</option></select>
+  <input id="search" type="search" placeholder="Search indicators, metrics or concepts…" data-zh-placeholder="搜索指标、度量或概念…" aria-label="Search indicators" data-zh-aria-label="搜索指标">
+  <select id="filter" aria-label="Filter by theme" data-zh-aria-label="按主题筛选"><option value="all" data-zh="全部类别">All categories</option><option value="community" data-zh="群落格局">Community patterns</option><option value="conservation" data-zh="保护价值">Conservation value</option><option value="ecology" data-zh="生态结构">Ecological structure</option><option value="pressure" data-zh="压力">Pressures</option></select>
  </div>
  <div class="grid" id="indicatorGrid">
-  <article class="card indicator" data-theme="community" data-search="diversity shannon simpson inverse simpson pielou hill numbers evenness">
-   <div class="card-top"><span class="num">01</span><span class="tag">Community patterns</span></div><h3>Diversity</h3><p>Combines species richness with the distribution of individuals among species (evenness).</p>
-   <b>Common metrics</b>
-   <div class="formula">H′ = − Σ pᵢ ln(pᵢ)<small>Shannon diversity; pᵢ is the proportion of individuals in species i.</small></div>
-   <div class="formula">1 − D = 1 − Σ pᵢ²<small>Simpson diversity; probability that two randomly selected individuals belong to different species.</small></div>
-   <div class="formula">1 / D = 1 / Σ pᵢ²<small>Inverse Simpson; effective number of common species.</small></div>
-   <ul class="clean"><li>Shannon: richness and evenness.</li><li>Simpson: gives greater weight to common species.</li><li>Hill numbers unify richness (q=0), exp(Shannon) (q=1), and inverse Simpson (q=2).</li></ul>
-   <p><b>Data:</b> defensible relative abundance or standardised sample counts. Presence-only records alone are insufficient for abundance-based interpretation.</p>
+  <article class="card indicator" data-theme="community" data-search="diversity shannon simpson inverse simpson pielou hill numbers evenness 多样性 香农 辛普森 逆辛普森 希尔数 均匀度">
+   <div class="card-top"><span class="num">01</span><span class="tag"><span class="en">Community patterns</span><span class="zh">群落格局</span></span></div><h3><span class="en">Diversity</span><span class="zh">多样性</span></h3><p><span class="en">Combines species richness with the distribution of individuals among species (evenness).</span><span class="zh">综合物种丰富度（species richness）与个体在各物种间的分配情况（均匀度，evenness）。</span></p>
+   <b><span class="en">Common metrics</span><span class="zh">常用度量</span></b>
+   <div class="formula">H′ = − Σ pᵢ ln(pᵢ)<small><span class="en">Shannon diversity; pᵢ is the proportion of individuals in species i.</span><span class="zh">香农多样性指数；pᵢ 为物种 i 的个体所占比例。</span></small></div>
+   <div class="formula">1 − D = 1 − Σ pᵢ²<small><span class="en">Simpson diversity; probability that two randomly selected individuals belong to different species.</span><span class="zh">辛普森多样性指数；随机抽取的两个个体属于不同物种的概率。</span></small></div>
+   <div class="formula">1 / D = 1 / Σ pᵢ²<small><span class="en">Inverse Simpson; effective number of common species.</span><span class="zh">逆辛普森指数（inverse Simpson）；常见物种的有效物种数。</span></small></div>
+   <ul class="clean"><li><span class="en">Shannon: richness and evenness.</span><span class="zh">香农指数：同时反映丰富度和均匀度。</span></li><li><span class="en">Simpson: gives greater weight to common species.</span><span class="zh">辛普森指数：对常见物种赋予更大权重。</span></li><li><span class="en">Hill numbers unify richness (q=0), exp(Shannon) (q=1), and inverse Simpson (q=2).</span><span class="zh">希尔数（Hill numbers）将丰富度（q=0）、exp(Shannon)（q=1）和逆辛普森指数（q=2）统一在同一框架下。</span></li></ul>
+   <p><span class="en"><b>Data:</b> defensible relative abundance or standardised sample counts. Presence-only records alone are insufficient for abundance-based interpretation.</span><span class="zh"><b>数据：</b>可靠的相对多度或标准化的样本计数。仅有出现记录不足以支撑基于多度的解释。</span></p>
   </article>
-  <article class="card indicator" data-theme="conservation" data-search="endemism weighted endemism corrected weighted endemism range restricted">
-   <div class="card-top"><span class="num">02</span><span class="tag">Conservation value</span></div><h3>Endemism</h3><p>Highlights places containing species with geographically restricted ranges.</p>
-   <div class="formula">WEⱼ = Σᵢ xᵢⱼ / Rᵢ<small>Weighted endemism: xᵢⱼ indicates species i in cell j; Rᵢ is the number of grid cells in its range.</small></div>
-   <div class="formula">CWEⱼ = WEⱼ / Sⱼ<small>Corrected weighted endemism; Sⱼ is species richness in cell j.</small></div>
-   <ul class="clean"><li>Range-restricted species contribute more to weighted endemism.</li><li>Can reveal hotspots not apparent from total richness.</li></ul>
-   <p><b>Data:</b> validated global or regional ranges from SDMs, distribution maps or well-curated occurrence data.</p>
-   <p><b>Caution:</b> state whether endemism is global or relative to a study region; results depend on grid size and range completeness.</p>
+  <article class="card indicator" data-theme="conservation" data-search="endemism weighted endemism corrected weighted endemism range restricted 特有性 加权特有性 校正加权特有性 分布范围">
+   <div class="card-top"><span class="num">02</span><span class="tag"><span class="en">Conservation value</span><span class="zh">保护价值</span></span></div><h3><span class="en">Endemism</span><span class="zh">特有性</span></h3><p><span class="en">Highlights places containing species with geographically restricted ranges.</span><span class="zh">突出显示分布有地理范围狭窄物种的地点。</span></p>
+   <div class="formula">WEⱼ = Σᵢ xᵢⱼ / Rᵢ<small><span class="en">Weighted endemism: xᵢⱼ indicates species i in cell j; Rᵢ is the number of grid cells in its range.</span><span class="zh">加权特有性（weighted endemism）：xᵢⱼ 表示物种 i 出现在网格单元 j 中；Rᵢ 为其分布范围所占的网格单元数。</span></small></div>
+   <div class="formula">CWEⱼ = WEⱼ / Sⱼ<small><span class="en">Corrected weighted endemism; Sⱼ is species richness in cell j.</span><span class="zh">校正加权特有性；Sⱼ 为网格单元 j 的物种丰富度。</span></small></div>
+   <ul class="clean"><li><span class="en">Range-restricted species contribute more to weighted endemism.</span><span class="zh">分布范围狭窄的物种对加权特有性的贡献更大。</span></li><li><span class="en">Can reveal hotspots not apparent from total richness.</span><span class="zh">可揭示仅凭总丰富度看不出的热点区域。</span></li></ul>
+   <p><span class="en"><b>Data:</b> validated global or regional ranges from SDMs, distribution maps or well-curated occurrence data.</span><span class="zh"><b>数据：</b>来自 SDM、分布图或经过良好整理的出现数据、且经过验证的全球或区域分布范围。</span></p>
+   <p><span class="en"><b>Caution:</b> state whether endemism is global or relative to a study region; results depend on grid size and range completeness.</span><span class="zh"><b>注意：</b>需说明特有性是全球尺度还是相对于研究区域；结果取决于网格大小和分布范围的完整性。</span></p>
   </article>
-  <article class="card indicator" data-theme="conservation" data-search="extinction risk threatened IUCN CR EN VU red list conservation">
-   <div class="card-top"><span class="num">03</span><span class="tag">Conservation value</span></div><h3>Extinction risk</h3><p>Maps the distribution and concentration of species assessed as threatened.</p>
-   <div class="formula">TRⱼ = Σᵢ I(cᵢ ∈ {CR, EN, VU}) xᵢⱼ<small>Threatened-species richness using IUCN categories and occurrence/predicted-presence indicator x.</small></div>
-   <ul class="clean"><li>Separate CR, EN and VU richness.</li><li>Map threatened-species proportion or overlap with protected areas.</li><li>Compare projected suitable-area changes under scenarios.</li></ul>
-   <p><b>Data:</b> IUCN Red List or relevant regional assessments, taxonomic matches and species distributions.</p>
-   <p><b>Caution:</b> retain assessment date and geography. Data Deficient and Not Evaluated do not mean low risk.</p>
+  <article class="card indicator" data-theme="conservation" data-search="extinction risk threatened IUCN CR EN VU red list conservation 灭绝风险 受威胁 红色名录 保护">
+   <div class="card-top"><span class="num">03</span><span class="tag"><span class="en">Conservation value</span><span class="zh">保护价值</span></span></div><h3><span class="en">Extinction risk</span><span class="zh">灭绝风险</span></h3><p><span class="en">Maps the distribution and concentration of species assessed as threatened.</span><span class="zh">绘制被评估为受威胁物种的分布及其集中程度。</span></p>
+   <div class="formula">TRⱼ = Σᵢ I(cᵢ ∈ {CR, EN, VU}) xᵢⱼ<small><span class="en">Threatened-species richness using IUCN categories and occurrence/predicted-presence indicator x.</span><span class="zh">受威胁物种丰富度：基于 IUCN 等级及出现/预测存在的指示变量 x。</span></small></div>
+   <ul class="clean"><li><span class="en">Separate CR, EN and VU richness.</span><span class="zh">分别计算极危（CR）、濒危（EN）和易危（VU）物种的丰富度。</span></li><li><span class="en">Map threatened-species proportion or overlap with protected areas.</span><span class="zh">绘制受威胁物种所占比例，或其与保护区的重叠情况。</span></li><li><span class="en">Compare projected suitable-area changes under scenarios.</span><span class="zh">比较不同情景下预测的适宜面积变化。</span></li></ul>
+   <p><span class="en"><b>Data:</b> IUCN Red List or relevant regional assessments, taxonomic matches and species distributions.</span><span class="zh"><b>数据：</b>IUCN 红色名录或相关区域评估、分类学名称匹配和物种分布。</span></p>
+   <p><span class="en"><b>Caution:</b> retain assessment date and geography. Data Deficient and Not Evaluated do not mean low risk.</span><span class="zh"><b>注意：</b>保留评估日期和评估地理范围。“数据缺乏”（Data Deficient）和“未评估”（Not Evaluated）并不代表低风险。</span></p>
   </article>
-  <article class="card indicator" data-theme="ecology" data-search="functional importance functional diversity FRic FEve FDiv FDis RaoQ redundancy traits">
-   <div class="card-top"><span class="num">04</span><span class="tag">Ecological structure</span></div><h3>Functional importance</h3><p>Describes ecological roles and trait diversity, rather than taxonomic identity alone.</p>
-   <ul class="clean"><li><b>FRic:</b> volume of functional trait space occupied.</li><li><b>FEve:</b> regularity of abundance distribution in trait space.</li><li><b>FDiv:</b> concentration of abundance towards trait-space extremes.</li><li><b>FDis:</b> mean distance from species to the community centroid.</li><li><b>RaoQ:</b> expected functional dissimilarity between two selected individuals.</li><li><b>Functional redundancy:</b> multiple species representing similar ecological roles.</li></ul>
-   <p><b>Data:</b> species traits (e.g. body size, feeding mode, mobility, habitat use); abundance improves abundance-weighted metrics.</p>
-   <p><b>Caution:</b> document trait source, missing-value handling, scaling and distance metric.</p>
+  <article class="card indicator" data-theme="ecology" data-search="functional importance functional diversity FRic FEve FDiv FDis RaoQ redundancy traits 功能重要性 功能多样性 功能冗余 性状">
+   <div class="card-top"><span class="num">04</span><span class="tag"><span class="en">Ecological structure</span><span class="zh">生态结构</span></span></div><h3><span class="en">Functional importance</span><span class="zh">功能重要性</span></h3><p><span class="en">Describes ecological roles and trait diversity, rather than taxonomic identity alone.</span><span class="zh">描述生态角色和性状多样性，而不仅仅是分类学身份。</span></p>
+   <ul class="clean"><li><span class="en"><b>FRic:</b> volume of functional trait space occupied.</span><span class="zh"><b>FRic（功能丰富度）：</b>所占据的功能性状空间体积。</span></li><li><span class="en"><b>FEve:</b> regularity of abundance distribution in trait space.</span><span class="zh"><b>FEve（功能均匀度）：</b>多度在性状空间中分布的规则程度。</span></li><li><span class="en"><b>FDiv:</b> concentration of abundance towards trait-space extremes.</span><span class="zh"><b>FDiv（功能分异度）：</b>多度向性状空间边缘集中的程度。</span></li><li><span class="en"><b>FDis:</b> mean distance from species to the community centroid.</span><span class="zh"><b>FDis（功能离散度）：</b>各物种到群落质心的平均距离。</span></li><li><span class="en"><b>RaoQ:</b> expected functional dissimilarity between two selected individuals.</span><span class="zh"><b>RaoQ（Rao 二次熵）：</b>随机选取的两个个体之间的期望功能差异。</span></li><li><span class="en"><b>Functional redundancy:</b> multiple species representing similar ecological roles.</span><span class="zh"><b>功能冗余：</b>多个物种承担相似的生态角色。</span></li></ul>
+   <p><span class="en"><b>Data:</b> species traits (e.g. body size, feeding mode, mobility, habitat use); abundance improves abundance-weighted metrics.</span><span class="zh"><b>数据：</b>物种性状（如体型、摄食方式、移动能力、栖息地利用）；有多度数据时可改进多度加权的度量。</span></p>
+   <p><span class="en"><b>Caution:</b> document trait source, missing-value handling, scaling and distance metric.</span><span class="zh"><b>注意：</b>记录性状来源、缺失值处理方式、标准化方法和距离度量。</span></p>
   </article>
-  <article class="card indicator" data-theme="ecology" data-search="habitat forming corals seagrass kelp mangrove shellfish habitat extent cover condition">
-   <div class="card-top"><span class="num">05</span><span class="tag">Ecological structure</span></div><h3>Habitat forming</h3><p>Maps organisms that create, maintain or modify habitat for other species.</p>
-   <ul class="clean"><li>Examples: corals, seagrasses, kelp, mangroves, shellfish beds and freshwater macrophytes.</li><li>Possible outputs: habitat-former richness, predicted distribution, suitable area, mapped extent, cover, condition and temporal change.</li></ul>
-   <p><b>Data:</b> SDMs plus field surveys, habitat maps, remote sensing or other observations when estimating actual extent or condition.</p>
-   <p><b>Caution:</b> suitability is not actual habitat cover, extent or ecological condition.</p>
+  <article class="card indicator" data-theme="ecology" data-search="habitat forming corals seagrass kelp mangrove shellfish habitat extent cover condition 栖息地构建 珊瑚 海草 海带 红树林 贝类 覆盖度 状况">
+   <div class="card-top"><span class="num">05</span><span class="tag"><span class="en">Ecological structure</span><span class="zh">生态结构</span></span></div><h3><span class="en">Habitat forming</span><span class="zh">栖息地构建</span></h3><p><span class="en">Maps organisms that create, maintain or modify habitat for other species.</span><span class="zh">绘制为其他物种创造、维持或改变栖息地的生物的分布。</span></p>
+   <ul class="clean"><li><span class="en">Examples: corals, seagrasses, kelp, mangroves, shellfish beds and freshwater macrophytes.</span><span class="zh">例如：珊瑚、海草、海带（大型褐藻）、红树林、贝类床和淡水大型水生植物。</span></li><li><span class="en">Possible outputs: habitat-former richness, predicted distribution, suitable area, mapped extent, cover, condition and temporal change.</span><span class="zh">可能的产出：栖息地构建者丰富度、预测分布、适宜面积、制图范围、覆盖度、状况及时间变化。</span></li></ul>
+   <p><span class="en"><b>Data:</b> SDMs plus field surveys, habitat maps, remote sensing or other observations when estimating actual extent or condition.</span><span class="zh"><b>数据：</b>估算实际范围或状况时，需将 SDM 与野外调查、栖息地图、遥感或其他观测结合。</span></p>
+   <p><span class="en"><b>Caution:</b> suitability is not actual habitat cover, extent or ecological condition.</span><span class="zh"><b>注意：</b>生境适宜度不等于实际的栖息地覆盖度、范围或生态状况。</span></p>
   </article>
-  <article class="card indicator" data-theme="ecology" data-search="phylogenetic uniqueness Faith PD phylogenetic diversity MPD MNTD evolutionary distinctiveness">
-   <div class="card-top"><span class="num">06</span><span class="tag">Ecological structure</span></div><h3>Phylogenetic uniqueness</h3><p>Measures evolutionary diversity and distinctiveness within a community.</p>
-   <div class="formula">PDⱼ = Σᵦ∈Tⱼ Lᵦ<small>Faith's phylogenetic diversity: sum of branch lengths connecting species in the cell.</small></div>
-   <div class="formula">MPDⱼ = 2/[Sⱼ(Sⱼ−1)] × Σᵢ&lt;ₖ dᵢₖ<small>Mean pairwise phylogenetic distance among species.</small></div>
-   <ul class="clean"><li>MNTD: mean distance to each species' nearest relative.</li><li>Evolutionary distinctiveness: species-level measure of isolated evolutionary history.</li></ul>
-   <p><b>Data:</b> harmonised taxonomy and a defensible phylogenetic tree with branch lengths.</p>
-   <p><b>Caution:</b> report tree coverage, unresolved taxa, branch units and uncertainty.</p>
+  <article class="card indicator" data-theme="ecology" data-search="phylogenetic uniqueness Faith PD phylogenetic diversity MPD MNTD evolutionary distinctiveness 系统发育 独特性 系统发育多样性 进化独特性">
+   <div class="card-top"><span class="num">06</span><span class="tag"><span class="en">Ecological structure</span><span class="zh">生态结构</span></span></div><h3><span class="en">Phylogenetic uniqueness</span><span class="zh">系统发育独特性</span></h3><p><span class="en">Measures evolutionary diversity and distinctiveness within a community.</span><span class="zh">衡量群落内的进化多样性和进化独特性。</span></p>
+   <div class="formula">PDⱼ = Σᵦ∈Tⱼ Lᵦ<small><span class="en">Faith's phylogenetic diversity: sum of branch lengths connecting species in the cell.</span><span class="zh">Faith 系统发育多样性（Faith's PD）：连接该网格单元内各物种的系统发育树枝长之和。</span></small></div>
+   <div class="formula">MPDⱼ = 2/[Sⱼ(Sⱼ−1)] × Σᵢ&lt;ₖ dᵢₖ<small><span class="en">Mean pairwise phylogenetic distance among species.</span><span class="zh">物种间平均成对系统发育距离（MPD）。</span></small></div>
+   <ul class="clean"><li><span class="en">MNTD: mean distance to each species' nearest relative.</span><span class="zh">MNTD：各物种到其最近亲缘物种的平均距离（平均最近类群距离）。</span></li><li><span class="en">Evolutionary distinctiveness: species-level measure of isolated evolutionary history.</span><span class="zh">进化独特性（evolutionary distinctiveness）：衡量物种独立进化历史的物种水平指标。</span></li></ul>
+   <p><span class="en"><b>Data:</b> harmonised taxonomy and a defensible phylogenetic tree with branch lengths.</span><span class="zh"><b>数据：</b>统一的分类体系，以及带枝长、可靠的系统发育树。</span></p>
+   <p><span class="en"><b>Caution:</b> report tree coverage, unresolved taxa, branch units and uncertainty.</span><span class="zh"><b>注意：</b>报告系统发育树的覆盖率、未解析的类群、枝长单位和不确定性。</span></p>
   </article>
-  <article class="card indicator" data-theme="community" data-search="richness species richness stacked SDM expected richness probability">
-   <div class="card-top"><span class="num">07</span><span class="tag">Community patterns</span></div><h3>Richness</h3><p>Number of species represented in a defined location and period.</p>
-   <div class="formula">SRⱼ = Σᵢ xᵢⱼ<small>Binary stacked-SDM richness; x is 1 when species i is classified present in cell j.</small></div>
-   <div class="formula">E(SRⱼ) = Σᵢ Pᵢⱼ<small>Expected richness from calibrated species occurrence probabilities.</small></div>
-   <ul class="clean"><li>Variants: total, native, endemic, threatened, taxonomic-group, functional-group and seasonal richness.</li><li>Rarefied or coverage-standardised richness can address unequal sampling.</li></ul>
-   <p><b>Data:</b> occurrence records or species-level SDM predictions on a common grid.</p>
-   <p><b>Caution:</b> binary richness depends on thresholds; probability sums require calibrated occurrence probabilities.</p>
+  <article class="card indicator" data-theme="community" data-search="richness species richness stacked SDM expected richness probability 物种丰富度 叠加 期望丰富度 概率">
+   <div class="card-top"><span class="num">07</span><span class="tag"><span class="en">Community patterns</span><span class="zh">群落格局</span></span></div><h3><span class="en">Richness</span><span class="zh">物种丰富度</span></h3><p><span class="en">Number of species represented in a defined location and period.</span><span class="zh">在指定地点和时段内出现的物种数量。</span></p>
+   <div class="formula">SRⱼ = Σᵢ xᵢⱼ<small><span class="en">Binary stacked-SDM richness; x is 1 when species i is classified present in cell j.</span><span class="zh">二值化叠加 SDM 丰富度；当物种 i 在网格单元 j 中被判定为存在时，x 取 1。</span></small></div>
+   <div class="formula">E(SRⱼ) = Σᵢ Pᵢⱼ<small><span class="en">Expected richness from calibrated species occurrence probabilities.</span><span class="zh">由经过校准的物种出现概率求得的期望丰富度。</span></small></div>
+   <ul class="clean"><li><span class="en">Variants: total, native, endemic, threatened, taxonomic-group, functional-group and seasonal richness.</span><span class="zh">变体：总丰富度、本地种、特有种、受威胁物种、分类类群、功能群及季节性丰富度。</span></li><li><span class="en">Rarefied or coverage-standardised richness can address unequal sampling.</span><span class="zh">稀疏化（rarefaction）或基于覆盖度标准化的丰富度可用于处理采样不均。</span></li></ul>
+   <p><span class="en"><b>Data:</b> occurrence records or species-level SDM predictions on a common grid.</span><span class="zh"><b>数据：</b>统一网格上的出现记录或物种水平的 SDM 预测。</span></p>
+   <p><span class="en"><b>Caution:</b> binary richness depends on thresholds; probability sums require calibrated occurrence probabilities.</span><span class="zh"><b>注意：</b>二值化丰富度取决于阈值；概率求和要求出现概率经过校准。</span></p>
   </article>
-  <article class="card indicator" data-theme="pressure" data-search="sensitivity vulnerability exposure fishing shipping noise pollution offshore wind climate pressure">
-   <div class="card-top"><span class="num">08</span><span class="tag">Pressures</span></div><h3>Sensitivity</h3><p>Describes how strongly species, habitats or communities respond to a specified pressure.</p>
-   <div class="formula">Oⱼ = Σᵢ Pᵢⱼ Eᵢⱼ<small>Illustrative pressure-overlap score: predicted occurrence × exposure.</small></div>
-   <div class="formula">Vⱼ = Σᵢ Pᵢⱼ Eᵢⱼ Sᵢ<small>Illustrative sensitivity-weighted score; not a universal standard formula.</small></div>
-   <ul class="clean"><li>Pressures: fishing, trawling, shipping, noise, offshore energy, pollution, warming and acidification.</li><li>Separate exposure, sensitivity, adaptive capacity/recovery and vulnerability.</li></ul>
-   <p><b>Data:</b> species distributions, pressure layers and evidence-based sensitivity scores.</p>
-   <p><b>Caution:</b> a pressure-overlap map alone is not a vulnerability assessment.</p>
+  <article class="card indicator" data-theme="pressure" data-search="sensitivity vulnerability exposure fishing shipping noise pollution offshore wind climate pressure 敏感性 脆弱性 暴露 捕捞 航运 噪声 污染 海上风电 气候 压力">
+   <div class="card-top"><span class="num">08</span><span class="tag"><span class="en">Pressures</span><span class="zh">压力</span></span></div><h3><span class="en">Sensitivity</span><span class="zh">敏感性</span></h3><p><span class="en">Describes how strongly species, habitats or communities respond to a specified pressure.</span><span class="zh">描述物种、栖息地或群落对特定压力的响应强度。</span></p>
+   <div class="formula">Oⱼ = Σᵢ Pᵢⱼ Eᵢⱼ<small><span class="en">Illustrative pressure-overlap score: predicted occurrence × exposure.</span><span class="zh">示意性的压力重叠得分：预测出现 × 暴露程度。</span></small></div>
+   <div class="formula">Vⱼ = Σᵢ Pᵢⱼ Eᵢⱼ Sᵢ<small><span class="en">Illustrative sensitivity-weighted score; not a universal standard formula.</span><span class="zh">示意性的敏感性加权得分；并非通用的标准公式。</span></small></div>
+   <ul class="clean"><li><span class="en">Pressures: fishing, trawling, shipping, noise, offshore energy, pollution, warming and acidification.</span><span class="zh">压力类型：捕捞、拖网作业、航运、噪声、海上能源、污染、变暖和酸化。</span></li><li><span class="en">Separate exposure, sensitivity, adaptive capacity/recovery and vulnerability.</span><span class="zh">区分暴露、敏感性、适应能力/恢复力和脆弱性。</span></li></ul>
+   <p><span class="en"><b>Data:</b> species distributions, pressure layers and evidence-based sensitivity scores.</span><span class="zh"><b>数据：</b>物种分布、压力图层以及基于证据的敏感性评分。</span></p>
+   <p><span class="en"><b>Caution:</b> a pressure-overlap map alone is not a vulnerability assessment.</span><span class="zh"><b>注意：</b>仅有压力重叠图并不构成脆弱性评估。</span></p>
   </article>
-  <article class="card indicator" data-theme="ecology" data-search="trophic index trophic level food web MTI mean trophic level biomass">
-   <div class="card-top"><span class="num">09</span><span class="tag">Ecological structure</span></div><h3>Trophic index</h3><p>Describes feeding relationships and trophic structure in communities or food webs.</p>
-   <div class="formula">MTLⱼ = Σᵢ(TLᵢ Bᵢⱼ) / Σᵢ Bᵢⱼ<small>Biomass-weighted mean trophic level; TL is species trophic level and B is biomass.</small></div>
-   <ul class="clean"><li>Other measures: trophic-guild richness/biomass, predator biomass, food-web links and mean trophic level of catch.</li><li>Marine Trophic Index methods are specifically associated with fisheries catch data and their defined methodology.</li></ul>
-   <p><b>Data:</b> trophic-level or diet information; biomass for biomass-weighted measures.</p>
-   <p><b>Caution:</b> occurrence-only SDMs cannot independently estimate biomass-weighted trophic structure.</p>
+  <article class="card indicator" data-theme="ecology" data-search="trophic index trophic level food web MTI mean trophic level biomass 营养级指数 营养级 食物网 平均营养级 生物量">
+   <div class="card-top"><span class="num">09</span><span class="tag"><span class="en">Ecological structure</span><span class="zh">生态结构</span></span></div><h3><span class="en">Trophic index</span><span class="zh">营养级指数</span></h3><p><span class="en">Describes feeding relationships and trophic structure in communities or food webs.</span><span class="zh">描述群落或食物网中的摄食关系和营养结构。</span></p>
+   <div class="formula">MTLⱼ = Σᵢ(TLᵢ Bᵢⱼ) / Σᵢ Bᵢⱼ<small><span class="en">Biomass-weighted mean trophic level; TL is species trophic level and B is biomass.</span><span class="zh">生物量加权平均营养级；TL 为物种营养级，B 为生物量。</span></small></div>
+   <ul class="clean"><li><span class="en">Other measures: trophic-guild richness/biomass, predator biomass, food-web links and mean trophic level of catch.</span><span class="zh">其他度量：营养功能群（trophic guild）的丰富度/生物量、捕食者生物量、食物网链接数以及渔获物平均营养级。</span></li><li><span class="en">Marine Trophic Index methods are specifically associated with fisheries catch data and their defined methodology.</span><span class="zh">海洋营养指数（Marine Trophic Index）方法专门针对渔业渔获数据及其既定方法。</span></li></ul>
+   <p><span class="en"><b>Data:</b> trophic-level or diet information; biomass for biomass-weighted measures.</span><span class="zh"><b>数据：</b>营养级或食性信息；生物量加权的度量需要生物量数据。</span></p>
+   <p><span class="en"><b>Caution:</b> occurrence-only SDMs cannot independently estimate biomass-weighted trophic structure.</span><span class="zh"><b>注意：</b>仅基于出现数据的 SDM 无法单独估算生物量加权的营养结构。</span></p>
   </article>
  </div>
- <p class="small" id="noResults" hidden>No matching indicator. Try another search term or filter.</p>
+ <p class="small" id="noResults" hidden><span class="en">No matching indicator. Try another search term or filter.</span><span class="zh">没有匹配的指标。请尝试其他搜索词或筛选条件。</span></p>
 </section>
 
 <section id="data">
- <div class="section-head"><div><h2>Data requirements at a glance</h2><p class="lead">The table describes typical inputs. Actual requirements depend on the selected metric and how it is defined.</p></div></div>
+ <div class="section-head"><div><h2><span class="en">Data requirements at a glance</span><span class="zh">数据需求一览</span></h2><p class="lead"><span class="en">The table describes typical inputs. Actual requirements depend on the selected metric and how it is defined.</span><span class="zh">下表列出典型输入。实际需求取决于所选度量及其定义方式。</span></p></div></div>
  <div class="table-wrap"><table>
-  <thead><tr><th>Category</th><th>Occurrence / SDM</th><th>Traits / taxonomy</th><th>Abundance / biomass</th><th>Additional information</th></tr></thead>
+  <thead><tr><th><span class="en">Category</span><span class="zh">类别</span></th><th><span class="en">Occurrence / SDM</span><span class="zh">出现记录 / SDM</span></th><th><span class="en">Traits / taxonomy</span><span class="zh">性状 / 分类学</span></th><th><span class="en">Abundance / biomass</span><span class="zh">多度 / 生物量</span></th><th><span class="en">Additional information</span><span class="zh">其他信息</span></th></tr></thead>
   <tbody>
-   <tr><td>Diversity</td><td>Usually useful</td><td>Not usually</td><td><b>Usually required</b> for abundance-based metrics</td><td>Sampling standardisation</td></tr>
-   <tr><td>Endemism</td><td>Ranges or SDMs</td><td>Taxonomic matching</td><td>No</td><td>Global/regional range maps</td></tr>
-   <tr><td>Extinction risk</td><td>Yes</td><td>Taxonomic matching</td><td>No</td><td>IUCN / regional assessment</td></tr>
-   <tr><td>Functional importance</td><td>Yes</td><td><b>Species traits</b></td><td>Useful for weighted metrics</td><td>Trait database / literature</td></tr>
-   <tr><td>Habitat forming</td><td>Yes</td><td>Functional/ecological role</td><td>Useful</td><td>Habitat cover, extent and condition</td></tr>
-   <tr><td>Phylogenetic uniqueness</td><td>Yes</td><td><b>Phylogenetic tree</b></td><td>No</td><td>Branch lengths and tree coverage</td></tr>
-   <tr><td>Richness</td><td><b>Core input</b></td><td>Taxonomic harmonisation</td><td>No</td><td>Sampling effort; thresholds/calibration</td></tr>
-   <tr><td>Sensitivity</td><td>Yes</td><td>Sensitivity traits/scores</td><td>Sometimes</td><td>Human-pressure layers</td></tr>
-   <tr><td>Trophic index</td><td>Yes</td><td><b>Trophic traits</b></td><td><b>Usually required</b> for biomass-weighted index</td><td>Food-web or fisheries data</td></tr>
+   <tr><td><span class="en">Diversity</span><span class="zh">多样性</span></td><td><span class="en">Usually useful</span><span class="zh">通常有用</span></td><td><span class="en">Not usually</span><span class="zh">通常不需要</span></td><td><span class="en"><b>Usually required</b> for abundance-based metrics</span><span class="zh">基于多度的度量<b>通常必需</b></span></td><td><span class="en">Sampling standardisation</span><span class="zh">采样标准化</span></td></tr>
+   <tr><td><span class="en">Endemism</span><span class="zh">特有性</span></td><td><span class="en">Ranges or SDMs</span><span class="zh">分布范围或 SDM</span></td><td><span class="en">Taxonomic matching</span><span class="zh">分类学名称匹配</span></td><td><span class="en">No</span><span class="zh">否</span></td><td><span class="en">Global/regional range maps</span><span class="zh">全球/区域分布范围图</span></td></tr>
+   <tr><td><span class="en">Extinction risk</span><span class="zh">灭绝风险</span></td><td><span class="en">Yes</span><span class="zh">是</span></td><td><span class="en">Taxonomic matching</span><span class="zh">分类学名称匹配</span></td><td><span class="en">No</span><span class="zh">否</span></td><td><span class="en">IUCN / regional assessment</span><span class="zh">IUCN / 区域评估</span></td></tr>
+   <tr><td><span class="en">Functional importance</span><span class="zh">功能重要性</span></td><td><span class="en">Yes</span><span class="zh">是</span></td><td><span class="en"><b>Species traits</b></span><span class="zh"><b>物种性状</b></span></td><td><span class="en">Useful for weighted metrics</span><span class="zh">对加权度量有用</span></td><td><span class="en">Trait database / literature</span><span class="zh">性状数据库 / 文献</span></td></tr>
+   <tr><td><span class="en">Habitat forming</span><span class="zh">栖息地构建</span></td><td><span class="en">Yes</span><span class="zh">是</span></td><td><span class="en">Functional/ecological role</span><span class="zh">功能/生态角色</span></td><td><span class="en">Useful</span><span class="zh">有用</span></td><td><span class="en">Habitat cover, extent and condition</span><span class="zh">栖息地覆盖度、范围和状况</span></td></tr>
+   <tr><td><span class="en">Phylogenetic uniqueness</span><span class="zh">系统发育独特性</span></td><td><span class="en">Yes</span><span class="zh">是</span></td><td><span class="en"><b>Phylogenetic tree</b></span><span class="zh"><b>系统发育树</b></span></td><td><span class="en">No</span><span class="zh">否</span></td><td><span class="en">Branch lengths and tree coverage</span><span class="zh">枝长和系统发育树覆盖率</span></td></tr>
+   <tr><td><span class="en">Richness</span><span class="zh">物种丰富度</span></td><td><span class="en"><b>Core input</b></span><span class="zh"><b>核心输入</b></span></td><td><span class="en">Taxonomic harmonisation</span><span class="zh">分类学统一</span></td><td><span class="en">No</span><span class="zh">否</span></td><td><span class="en">Sampling effort; thresholds/calibration</span><span class="zh">采样努力量；阈值/校准</span></td></tr>
+   <tr><td><span class="en">Sensitivity</span><span class="zh">敏感性</span></td><td><span class="en">Yes</span><span class="zh">是</span></td><td><span class="en">Sensitivity traits/scores</span><span class="zh">敏感性性状/评分</span></td><td><span class="en">Sometimes</span><span class="zh">有时需要</span></td><td><span class="en">Human-pressure layers</span><span class="zh">人类压力图层</span></td></tr>
+   <tr><td><span class="en">Trophic index</span><span class="zh">营养级指数</span></td><td><span class="en">Yes</span><span class="zh">是</span></td><td><span class="en"><b>Trophic traits</b></span><span class="zh"><b>营养性状</b></span></td><td><span class="en"><b>Usually required</b> for biomass-weighted index</span><span class="zh">生物量加权指数<b>通常必需</b></span></td><td><span class="en">Food-web or fisheries data</span><span class="zh">食物网或渔业数据</span></td></tr>
   </tbody>
  </table></div>
- <div class="callout"><strong>Occurrence data are the starting point, not the whole evidence base</strong>For marine work, OBIS and GBIF can provide occurrence records; WoRMS supports marine taxonomic harmonisation. IUCN provides conservation assessments. Trait databases, phylogenies, monitoring programmes, habitat maps and pressure datasets are needed for several of the other categories.</div>
+ <div class="callout"><strong><span class="en">Occurrence data are the starting point, not the whole evidence base</span><span class="zh">出现数据是起点，而非全部证据基础</span></strong><span class="en">For marine work, OBIS and GBIF can provide occurrence records; WoRMS supports marine taxonomic harmonisation. IUCN provides conservation assessments. Trait databases, phylogenies, monitoring programmes, habitat maps and pressure datasets are needed for several of the other categories.</span><span class="zh">在海洋研究中，OBIS 和 GBIF 可提供出现记录；WoRMS 支持海洋生物的分类学统一；IUCN 提供保护状况评估。其他若干类指标还需要性状数据库、系统发育树、监测计划、栖息地图和压力数据集。</span></div>
 </section>
 
 <section id="workflow">
- <div class="section-head"><div><h2>Recommended SDM-to-indicator workflow</h2><p class="lead">Keep the species-level modelling, community aggregation and indicator calculations as traceable stages.</p></div></div>
+ <div class="section-head"><div><h2><span class="en">Recommended SDM-to-indicator workflow</span><span class="zh">推荐的从 SDM 到指标的工作流程</span></h2><p class="lead"><span class="en">Keep the species-level modelling, community aggregation and indicator calculations as traceable stages.</span><span class="zh">将物种水平建模、群落聚合和指标计算作为可追溯的独立阶段。</span></p></div></div>
  <div class="steps">
-  <div class="step"><b>01 · DEFINE</b><h3>Assessment scope</h3><p>Realm, target groups, area, grid, period, scenario, ecological question and reporting purpose.</p></div>
-  <div class="step"><b>02 · PREPARE</b><h3>Harmonise data</h3><p>Taxonomy, coordinates, dates, duplicates, occurrence filters, sampling bias and provenance.</p></div>
-  <div class="step"><b>03 · MODEL</b><h3>Fit species SDMs</h3><p>Predictors, accessible area, spatial/temporal validation, calibration and uncertainty.</p></div>
-  <div class="step"><b>04 · STACK</b><h3>Align predictions</h3><p>Common grid, extent, time and scenario; retain species dimension and prediction type.</p></div>
-  <div class="step"><b>05 · CALCULATE</b><h3>Derive indicators</h3><p>Apply metric-specific formulas only where data requirements and assumptions are met.</p></div>
-  <div class="step"><b>06 · VALIDATE</b><h3>Test robustness</h3><p>Independent observations, sampling effort, thresholds, algorithms, trait gaps and grid size.</p></div>
-  <div class="step"><b>07 · QUANTIFY</b><h3>Propagate uncertainty</h3><p>Represent data, model, prediction, trait, phylogeny and pressure uncertainty.</p></div>
-  <div class="step"><b>08 · DELIVER</b><h3>Publish products</h3><p>Indicator layers, units, metadata, uncertainty, trends, validation and reproducible lineage.</p></div>
+  <div class="step"><b><span class="en">01 · DEFINE</span><span class="zh">01 · 界定</span></b><h3><span class="en">Assessment scope</span><span class="zh">评估范围</span></h3><p><span class="en">Realm, target groups, area, grid, period, scenario, ecological question and reporting purpose.</span><span class="zh">生态领域、目标类群、区域、网格、时段、情景、生态学问题和报告目的。</span></p></div>
+  <div class="step"><b><span class="en">02 · PREPARE</span><span class="zh">02 · 准备</span></b><h3><span class="en">Harmonise data</span><span class="zh">统一数据</span></h3><p><span class="en">Taxonomy, coordinates, dates, duplicates, occurrence filters, sampling bias and provenance.</span><span class="zh">分类学、坐标、日期、重复记录、出现记录过滤、采样偏差和数据来源。</span></p></div>
+  <div class="step"><b><span class="en">03 · MODEL</span><span class="zh">03 · 建模</span></b><h3><span class="en">Fit species SDMs</span><span class="zh">拟合物种 SDM</span></h3><p><span class="en">Predictors, accessible area, spatial/temporal validation, calibration and uncertainty.</span><span class="zh">预测变量、可达区域、空间/时间验证、校准和不确定性。</span></p></div>
+  <div class="step"><b><span class="en">04 · STACK</span><span class="zh">04 · 叠加</span></b><h3><span class="en">Align predictions</span><span class="zh">对齐预测结果</span></h3><p><span class="en">Common grid, extent, time and scenario; retain species dimension and prediction type.</span><span class="zh">统一网格、范围、时间和情景；保留物种维度和预测类型。</span></p></div>
+  <div class="step"><b><span class="en">05 · CALCULATE</span><span class="zh">05 · 计算</span></b><h3><span class="en">Derive indicators</span><span class="zh">推导指标</span></h3><p><span class="en">Apply metric-specific formulas only where data requirements and assumptions are met.</span><span class="zh">仅在满足数据需求和假设的前提下应用相应度量的公式。</span></p></div>
+  <div class="step"><b><span class="en">06 · VALIDATE</span><span class="zh">06 · 验证</span></b><h3><span class="en">Test robustness</span><span class="zh">检验稳健性</span></h3><p><span class="en">Independent observations, sampling effort, thresholds, algorithms, trait gaps and grid size.</span><span class="zh">独立观测、采样努力量、阈值、算法、性状缺失和网格大小。</span></p></div>
+  <div class="step"><b><span class="en">07 · QUANTIFY</span><span class="zh">07 · 量化</span></b><h3><span class="en">Propagate uncertainty</span><span class="zh">传递不确定性</span></h3><p><span class="en">Represent data, model, prediction, trait, phylogeny and pressure uncertainty.</span><span class="zh">表达数据、模型、预测、性状、系统发育和压力的不确定性。</span></p></div>
+  <div class="step"><b><span class="en">08 · DELIVER</span><span class="zh">08 · 交付</span></b><h3><span class="en">Publish products</span><span class="zh">发布产品</span></h3><p><span class="en">Indicator layers, units, metadata, uncertainty, trends, validation and reproducible lineage.</span><span class="zh">指标图层、单位、元数据、不确定性、趋势、验证结果和可复现的数据谱系。</span></p></div>
  </div>
- <h3 style="margin-top:24px">Minimum metadata for each indicator</h3>
+ <h3 style="margin-top:24px"><span class="en">Minimum metadata for each indicator</span><span class="zh">每项指标的最低元数据要求</span></h3>
  <div class="table-wrap"><table><tbody>
-  <tr><th>Identity</th><td>Stable indicator ID, category, metric name and version.</td></tr>
-  <tr><th>Definition</th><td>Ecological meaning, formula, units and direction of interpretation.</td></tr>
-  <tr><th>Inputs</th><td>Dataset/source, taxon IDs, prediction type, traits, time period and spatial grain.</td></tr>
-  <tr><th>Method</th><td>Parameters, thresholds, missing-data policy, software and processing history.</td></tr>
-  <tr><th>Quality</th><td>Validation method, uncertainty, known limitations and intended use.</td></tr>
+  <tr><th><span class="en">Identity</span><span class="zh">标识</span></th><td><span class="en">Stable indicator ID, category, metric name and version.</span><span class="zh">稳定的指标 ID、类别、度量名称和版本。</span></td></tr>
+  <tr><th><span class="en">Definition</span><span class="zh">定义</span></th><td><span class="en">Ecological meaning, formula, units and direction of interpretation.</span><span class="zh">生态学含义、公式、单位和解读方向。</span></td></tr>
+  <tr><th><span class="en">Inputs</span><span class="zh">输入</span></th><td><span class="en">Dataset/source, taxon IDs, prediction type, traits, time period and spatial grain.</span><span class="zh">数据集/来源、分类单元 ID、预测类型、性状、时段和空间粒度。</span></td></tr>
+  <tr><th><span class="en">Method</span><span class="zh">方法</span></th><td><span class="en">Parameters, thresholds, missing-data policy, software and processing history.</span><span class="zh">参数、阈值、缺失数据处理策略、软件和处理历史。</span></td></tr>
+  <tr><th><span class="en">Quality</span><span class="zh">质量</span></th><td><span class="en">Validation method, uncertainty, known limitations and intended use.</span><span class="zh">验证方法、不确定性、已知局限和预期用途。</span></td></tr>
  </tbody></table></div>
 </section>
 
 <section id="realms">
- <div class="section-head"><div><h2>Cross-realm applications for BMD BATs</h2><p class="lead">A shared computational architecture is useful, but ecological meaning, data availability and validation differ by realm.</p></div></div>
+ <div class="section-head"><div><h2><span class="en">Cross-realm applications for BMD BATs</span><span class="zh">BMD BAT 的跨生态领域应用</span></h2><p class="lead"><span class="en">A shared computational architecture is useful, but ecological meaning, data availability and validation differ by realm.</span><span class="zh">共享的计算架构很有用，但不同生态领域在生态学含义、数据可得性和验证方式上各不相同。</span></p></div></div>
  <div class="table-wrap"><table>
-  <thead><tr><th>Indicator</th><th>Marine examples</th><th>Freshwater examples</th><th>Terrestrial examples</th></tr></thead>
+  <thead><tr><th><span class="en">Indicator</span><span class="zh">指标</span></th><th><span class="en">Marine examples</span><span class="zh">海洋示例</span></th><th><span class="en">Freshwater examples</span><span class="zh">淡水示例</span></th><th><span class="en">Terrestrial examples</span><span class="zh">陆地示例</span></th></tr></thead>
   <tbody>
-   <tr><td>Diversity</td><td>Fish, benthos, plankton, eDNA communities</td><td>Fish, macroinvertebrates, eDNA</td><td>Plants, birds, insects, soil biota</td></tr>
-   <tr><td>Endemism</td><td>Restricted-range marine taxa</td><td>Catchment and basin endemics</td><td>Regional and habitat endemics</td></tr>
-   <tr><td>Extinction risk</td><td>Threatened marine species</td><td>Threatened freshwater taxa</td><td>Threatened terrestrial taxa</td></tr>
-   <tr><td>Functional importance</td><td>Filtration, grazing, bioturbation, trophic roles</td><td>Feeding guilds, nutrient cycling, decomposition</td><td>Pollination, seed dispersal, soil functions</td></tr>
-   <tr><td>Habitat forming</td><td>Corals, seagrass, kelp, shellfish beds</td><td>Macrophytes, riparian and aquatic habitat formers</td><td>Forests, grasslands, vegetation structure</td></tr>
-   <tr><td>Phylogenetic uniqueness</td><td>Marine evolutionary lineages</td><td>Freshwater lineages</td><td>Terrestrial lineages</td></tr>
-   <tr><td>Richness</td><td>Marine species/community richness</td><td>Freshwater species/community richness</td><td>Terrestrial species/community richness</td></tr>
-   <tr><td>Sensitivity</td><td>Fishing, shipping, noise, pollution</td><td>Flow alteration, barriers, nutrients, pollution</td><td>Land-use change, fragmentation, pollution</td></tr>
-   <tr><td>Trophic index</td><td>Marine food webs and fisheries</td><td>Aquatic food webs</td><td>Food webs where suitable data exist</td></tr>
+   <tr><td><span class="en">Diversity</span><span class="zh">多样性</span></td><td><span class="en">Fish, benthos, plankton, eDNA communities</span><span class="zh">鱼类、底栖生物、浮游生物、环境 DNA（eDNA）群落</span></td><td><span class="en">Fish, macroinvertebrates, eDNA</span><span class="zh">鱼类、大型无脊椎动物、eDNA</span></td><td><span class="en">Plants, birds, insects, soil biota</span><span class="zh">植物、鸟类、昆虫、土壤生物</span></td></tr>
+   <tr><td><span class="en">Endemism</span><span class="zh">特有性</span></td><td><span class="en">Restricted-range marine taxa</span><span class="zh">分布范围狭窄的海洋类群</span></td><td><span class="en">Catchment and basin endemics</span><span class="zh">集水区和流域特有种</span></td><td><span class="en">Regional and habitat endemics</span><span class="zh">区域特有种和栖息地特有种</span></td></tr>
+   <tr><td><span class="en">Extinction risk</span><span class="zh">灭绝风险</span></td><td><span class="en">Threatened marine species</span><span class="zh">受威胁的海洋物种</span></td><td><span class="en">Threatened freshwater taxa</span><span class="zh">受威胁的淡水类群</span></td><td><span class="en">Threatened terrestrial taxa</span><span class="zh">受威胁的陆地类群</span></td></tr>
+   <tr><td><span class="en">Functional importance</span><span class="zh">功能重要性</span></td><td><span class="en">Filtration, grazing, bioturbation, trophic roles</span><span class="zh">滤食、摄食（牧食）、生物扰动、营养角色</span></td><td><span class="en">Feeding guilds, nutrient cycling, decomposition</span><span class="zh">摄食功能群、养分循环、分解作用</span></td><td><span class="en">Pollination, seed dispersal, soil functions</span><span class="zh">传粉、种子传播、土壤功能</span></td></tr>
+   <tr><td><span class="en">Habitat forming</span><span class="zh">栖息地构建</span></td><td><span class="en">Corals, seagrass, kelp, shellfish beds</span><span class="zh">珊瑚、海草、海带、贝类床</span></td><td><span class="en">Macrophytes, riparian and aquatic habitat formers</span><span class="zh">大型水生植物、河岸带及水生栖息地构建者</span></td><td><span class="en">Forests, grasslands, vegetation structure</span><span class="zh">森林、草地、植被结构</span></td></tr>
+   <tr><td><span class="en">Phylogenetic uniqueness</span><span class="zh">系统发育独特性</span></td><td><span class="en">Marine evolutionary lineages</span><span class="zh">海洋进化谱系</span></td><td><span class="en">Freshwater lineages</span><span class="zh">淡水谱系</span></td><td><span class="en">Terrestrial lineages</span><span class="zh">陆地谱系</span></td></tr>
+   <tr><td><span class="en">Richness</span><span class="zh">物种丰富度</span></td><td><span class="en">Marine species/community richness</span><span class="zh">海洋物种/群落丰富度</span></td><td><span class="en">Freshwater species/community richness</span><span class="zh">淡水物种/群落丰富度</span></td><td><span class="en">Terrestrial species/community richness</span><span class="zh">陆地物种/群落丰富度</span></td></tr>
+   <tr><td><span class="en">Sensitivity</span><span class="zh">敏感性</span></td><td><span class="en">Fishing, shipping, noise, pollution</span><span class="zh">捕捞、航运、噪声、污染</span></td><td><span class="en">Flow alteration, barriers, nutrients, pollution</span><span class="zh">水流改变、阻隔设施、营养盐、污染</span></td><td><span class="en">Land-use change, fragmentation, pollution</span><span class="zh">土地利用变化、生境破碎化、污染</span></td></tr>
+   <tr><td><span class="en">Trophic index</span><span class="zh">营养级指数</span></td><td><span class="en">Marine food webs and fisheries</span><span class="zh">海洋食物网和渔业</span></td><td><span class="en">Aquatic food webs</span><span class="zh">水生食物网</span></td><td><span class="en">Food webs where suitable data exist</span><span class="zh">在有合适数据的情况下的食物网</span></td></tr>
   </tbody>
  </table></div>
- <div class="callout"><strong>Suggested BMD product grouping</strong>1) Distribution and biodiversity patterns: richness, diversity, endemism. 2) Conservation value: extinction risk, phylogenetic uniqueness. 3) Habitat and ecosystem functioning: habitat forming, functional importance, trophic index. 4) Pressures and vulnerability: sensitivity and exposure. This is a practical implementation proposal, not an official indicator classification.</div>
+ <div class="callout"><strong><span class="en">Suggested BMD product grouping</span><span class="zh">建议的 BMD 产品分组</span></strong><span class="en">1) Distribution and biodiversity patterns: richness, diversity, endemism. 2) Conservation value: extinction risk, phylogenetic uniqueness. 3) Habitat and ecosystem functioning: habitat forming, functional importance, trophic index. 4) Pressures and vulnerability: sensitivity and exposure. This is a practical implementation proposal, not an official indicator classification.</span><span class="zh">1）分布与生物多样性格局：物种丰富度、多样性、特有性。2）保护价值：灭绝风险、系统发育独特性。3）栖息地与生态系统功能：栖息地构建、功能重要性、营养级指数。4）压力与脆弱性：敏感性和暴露。这是一个实用的实施建议，并非官方的指标分类。</span></div>
 </section>
 
 <section id="policy">
- <div class="section-head"><div><h2>Potential policy relevance</h2><p class="lead">Scientific indicators can contribute evidence to policy assessments, but a biodiversity metric is not automatically a formally adopted regulatory indicator or a compliant status-classification method.</p></div></div>
+ <div class="section-head"><div><h2><span class="en">Potential policy relevance</span><span class="zh">潜在的政策相关性</span></h2><p class="lead"><span class="en">Scientific indicators can contribute evidence to policy assessments, but a biodiversity metric is not automatically a formally adopted regulatory indicator or a compliant status-classification method.</span><span class="zh">科学指标可以为政策评估提供证据，但生物多样性度量并不自动成为正式采用的监管指标，也不自动成为合规的状况分级方法。</span></p></div></div>
  <div class="table-wrap"><table>
-  <thead><tr><th>Framework</th><th>Relevant assessment themes</th><th>Potential contribution</th><th>Qualification</th></tr></thead>
+  <thead><tr><th><span class="en">Framework</span><span class="zh">框架</span></th><th><span class="en">Relevant assessment themes</span><span class="zh">相关评估主题</span></th><th><span class="en">Potential contribution</span><span class="zh">潜在贡献</span></th><th><span class="en">Qualification</span><span class="zh">限定条件</span></th></tr></thead>
   <tbody>
-   <tr><td><b>MSFD</b><br>Marine Strategy Framework Directive</td><td>D1 biodiversity, D2 non-indigenous species, D3 commercial fish/shellfish, D4 food webs, D6 seafloor integrity</td><td>Distribution, richness, threatened species, habitat-formers, food-web and pressure-overlap evidence</td><td>Align with current Commission decisions, regional methods and national monitoring programmes.</td></tr>
-   <tr><td><b>WFD</b><br>Water Framework Directive</td><td>Ecological status; biological quality elements; supporting hydromorphological and physico-chemical conditions</td><td>Species/community distribution, habitat and pressure evidence</td><td>Generic diversity metrics do not automatically replace WFD biological quality element methods or status-classification rules.</td></tr>
-   <tr><td><b>Habitats Directive</b></td><td>Conservation status of habitats and species</td><td>Distribution, range, habitat suitability, habitat extent and threatened-species evidence</td><td>Use the required reporting parameters and official assessment guidance.</td></tr>
-   <tr><td><b>Birds Directive</b></td><td>Wild bird populations, distribution and conservation</td><td>Bird distribution, richness and trend evidence</td><td>Align with species-specific monitoring and reporting requirements.</td></tr>
+   <tr><td><b>MSFD</b><br><span class="en">Marine Strategy Framework Directive</span><span class="zh">海洋战略框架指令</span></td><td><span class="en">D1 biodiversity, D2 non-indigenous species, D3 commercial fish/shellfish, D4 food webs, D6 seafloor integrity</span><span class="zh">D1 生物多样性、D2 非本地物种、D3 商业鱼类/贝类、D4 食物网、D6 海底完整性</span></td><td><span class="en">Distribution, richness, threatened species, habitat-formers, food-web and pressure-overlap evidence</span><span class="zh">分布、物种丰富度、受威胁物种、栖息地构建者、食物网及压力重叠方面的证据</span></td><td><span class="en">Align with current Commission decisions, regional methods and national monitoring programmes.</span><span class="zh">应与欧盟委员会现行决定、区域方法和国家监测计划保持一致。</span></td></tr>
+   <tr><td><b>WFD</b><br><span class="en">Water Framework Directive</span><span class="zh">水框架指令</span></td><td><span class="en">Ecological status; biological quality elements; supporting hydromorphological and physico-chemical conditions</span><span class="zh">生态状况；生物质量要素；辅助性的水文形态和理化条件</span></td><td><span class="en">Species/community distribution, habitat and pressure evidence</span><span class="zh">物种/群落分布、栖息地及压力方面的证据</span></td><td><span class="en">Generic diversity metrics do not automatically replace WFD biological quality element methods or status-classification rules.</span><span class="zh">通用多样性度量不能自动取代 WFD 生物质量要素方法或状况分级规则。</span></td></tr>
+   <tr><td><b><span class="en">Habitats Directive</span><span class="zh">栖息地指令（Habitats Directive）</span></b></td><td><span class="en">Conservation status of habitats and species</span><span class="zh">栖息地和物种的保护状况</span></td><td><span class="en">Distribution, range, habitat suitability, habitat extent and threatened-species evidence</span><span class="zh">分布、分布范围、生境适宜性、栖息地范围及受威胁物种方面的证据</span></td><td><span class="en">Use the required reporting parameters and official assessment guidance.</span><span class="zh">采用规定的报告参数和官方评估指南。</span></td></tr>
+   <tr><td><b><span class="en">Birds Directive</span><span class="zh">鸟类指令（Birds Directive）</span></b></td><td><span class="en">Wild bird populations, distribution and conservation</span><span class="zh">野生鸟类种群、分布与保护</span></td><td><span class="en">Bird distribution, richness and trend evidence</span><span class="zh">鸟类分布、丰富度及趋势方面的证据</span></td><td><span class="en">Align with species-specific monitoring and reporting requirements.</span><span class="zh">应与针对具体物种的监测和报告要求保持一致。</span></td></tr>
   </tbody>
  </table></div>
 </section>
 
 <section id="references">
- <div class="section-head"><div><h2>References & useful data portals</h2><p class="lead">Start with the MarineSDMs indicator chapter, then consult original metric methods and authoritative datasets before implementation.</p></div></div>
+ <div class="section-head"><div><h2><span class="en">References & useful data portals</span><span class="zh">参考资料与常用数据门户</span></h2><p class="lead"><span class="en">Start with the MarineSDMs indicator chapter, then consult original metric methods and authoritative datasets before implementation.</span><span class="zh">建议先阅读 MarineSDMs 的指标章节，然后在实施前查阅各度量的原始方法和权威数据集。</span></p></div></div>
  <div class="card">
   <ul class="source-list">
-   <li><a href="https://marinebon.org/MarineSDMs/indicators.html" target="_blank" rel="noopener">Marine Biodiversity Observation Network (MarineBON) – MarineSDMs, Chapter 16: Indicators</a>. Starting framework for the nine categories.</li>
-   <li><a href="https://obis.org/" target="_blank" rel="noopener">Ocean Biodiversity Information System (OBIS)</a>. Marine species occurrence data.</li>
-   <li><a href="https://www.gbif.org/" target="_blank" rel="noopener">Global Biodiversity Information Facility (GBIF)</a>. Global biodiversity occurrence data.</li>
-   <li><a href="https://www.marinespecies.org/" target="_blank" rel="noopener">World Register of Marine Species (WoRMS)</a>. Marine taxonomic names and identifiers.</li>
-   <li><a href="https://www.iucnredlist.org/" target="_blank" rel="noopener">IUCN Red List</a>. Species conservation assessments.</li>
-   <li><a href="https://www.fishbase.se/" target="_blank" rel="noopener">FishBase</a>. Fish ecology, traits and trophic information; check the provenance and suitability of each field.</li>
-   <li><a href="https://marinebon.org/" target="_blank" rel="noopener">MarineBON</a>. Marine biodiversity observation and analytical resources.</li>
+   <li><a href="https://marinebon.org/MarineSDMs/indicators.html" target="_blank" rel="noopener">Marine Biodiversity Observation Network (MarineBON) – MarineSDMs, Chapter 16: Indicators</a>. <span class="en">Starting framework for the nine categories.</span><span class="zh">海洋生物多样性观测网络 MarineSDMs 第 16 章“指标”：九类指标的起点框架。</span></li>
+   <li><a href="https://obis.org/" target="_blank" rel="noopener">Ocean Biodiversity Information System (OBIS)</a>. <span class="en">Marine species occurrence data.</span><span class="zh">海洋生物多样性信息系统：海洋物种出现数据。</span></li>
+   <li><a href="https://www.gbif.org/" target="_blank" rel="noopener">Global Biodiversity Information Facility (GBIF)</a>. <span class="en">Global biodiversity occurrence data.</span><span class="zh">全球生物多样性信息网络：全球生物多样性出现数据。</span></li>
+   <li><a href="https://www.marinespecies.org/" target="_blank" rel="noopener">World Register of Marine Species (WoRMS)</a>. <span class="en">Marine taxonomic names and identifiers.</span><span class="zh">世界海洋物种名录：海洋生物分类学名称和标识符。</span></li>
+   <li><a href="https://www.iucnredlist.org/" target="_blank" rel="noopener">IUCN Red List</a>. <span class="en">Species conservation assessments.</span><span class="zh">IUCN 濒危物种红色名录：物种保护状况评估。</span></li>
+   <li><a href="https://www.fishbase.se/" target="_blank" rel="noopener">FishBase</a>. <span class="en">Fish ecology, traits and trophic information; check the provenance and suitability of each field.</span><span class="zh">鱼类数据库：鱼类生态、性状和营养信息；请核查每个字段的来源和适用性。</span></li>
+   <li><a href="https://marinebon.org/" target="_blank" rel="noopener">MarineBON</a>. <span class="en">Marine biodiversity observation and analytical resources.</span><span class="zh">海洋生物多样性观测网络：海洋生物多样性观测与分析资源。</span></li>
   </ul>
-  <p class="small">Method note: formulas in this guide are standard illustrative definitions. Weighted endemism, diversity, functional metrics, phylogenetic metrics and trophic indices have multiple variants. Select and document a recognised method for the study question; do not assume every formula appears verbatim in the MarineSDMs chapter.</p>
+  <p class="small"><span class="en">Method note: formulas in this guide are standard illustrative definitions. Weighted endemism, diversity, functional metrics, phylogenetic metrics and trophic indices have multiple variants. Select and document a recognised method for the study question; do not assume every formula appears verbatim in the MarineSDMs chapter.</span><span class="zh">方法说明：本指南中的公式为标准的示意性定义。加权特有性、多样性、功能度量、系统发育度量和营养级指数都存在多种变体。请针对研究问题选择公认的方法并加以记录；不要假定每个公式都原样出现在 MarineSDMs 章节中。</span></p>
  </div>
 </section>
 </main>
 <footer>
- <div><b>Biodiversity Indicators · SDM & BMD Research Guide</b></div>
- <div>Standalone HTML · Responsive layout · Searchable indicator catalogue · No external JavaScript or CSS dependencies</div>
+ <div><b><span class="en">Biodiversity Indicators · SDM & BMD Research Guide</span><span class="zh">生物多样性指标 · SDM 与 BMD 研究指南</span></b></div>
+ <div><span class="en">Standalone HTML · Responsive layout · Searchable indicator catalogue · English / 简体中文 · No external JavaScript or CSS dependencies</span><span class="zh">独立 HTML · 响应式布局 · 可搜索的指标目录 · English / 简体中文 · 无外部 JavaScript 或 CSS 依赖</span></div>
 </footer>
 <script>
 const search = document.getElementById('search');
@@ -288,6 +331,49 @@ function updateCards(){
 }
 search.addEventListener('input', updateCards);
 filter.addEventListener('change', updateCards);
+
+/* ---- Language switch ---- */
+(function(){
+ const root = document.documentElement;
+ const titles = {
+  en: 'Biodiversity Indicators | SDM & BMD Research Guide',
+  zh: '生物多样性指标 | SDM 与 BMD 研究指南',
+  both: 'Biodiversity Indicators | 生物多样性指标 · SDM & BMD Research Guide'
+ };
+ document.querySelectorAll('.zh').forEach(el => el.lang = 'zh-Hans');
+ // Remember the English text of attributes and options so they can be restored.
+ const attrEls = [...document.querySelectorAll('[data-zh-placeholder],[data-zh-aria-label]')];
+ attrEls.forEach(el => {
+  if (el.hasAttribute('placeholder')) el.dataset.enPlaceholder = el.getAttribute('placeholder');
+  if (el.hasAttribute('aria-label')) el.dataset.enAriaLabel = el.getAttribute('aria-label');
+ });
+ const options = [...document.querySelectorAll('option[data-zh]')];
+ options.forEach(o => o.dataset.en = o.textContent);
+ const pick = (mode, en, zh) => mode === 'zh' ? zh : mode === 'both' ? en + ' / ' + zh : en;
+
+ function setLang(mode, save){
+  if (!['en','zh','both'].includes(mode)) mode = 'en';
+  root.className = 'l-' + mode;
+  root.lang = mode === 'zh' ? 'zh-Hans' : 'en';
+  document.title = titles[mode];
+  attrEls.forEach(el => {
+   if (el.dataset.zhPlaceholder) el.setAttribute('placeholder', pick(mode, el.dataset.enPlaceholder, el.dataset.zhPlaceholder));
+   if (el.dataset.zhAriaLabel) el.setAttribute('aria-label', pick(mode, el.dataset.enAriaLabel, el.dataset.zhAriaLabel));
+  });
+  options.forEach(o => o.textContent = pick(mode, o.dataset.en, o.dataset.zh));
+  document.querySelectorAll('.lang-switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === mode)));
+  if (save) {
+   try { localStorage.setItem('bioind-lang', mode); } catch(e) {}
+   try {
+    const url = new URL(location.href);
+    if (url.searchParams.has('lang')) { url.searchParams.set('lang', mode); history.replaceState(null, '', url); }
+   } catch(e) {}
+  }
+  updateCards(); // search matches visible text, which changes with the language
+ }
+ document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
+ setLang(window.__bioindLang || 'en', false);
+})();
 </script>
 </body>
 </html>

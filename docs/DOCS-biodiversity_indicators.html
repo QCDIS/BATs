@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A practical guide to nine biodiversity indicator categories for species distribution modelling across marine, freshwater and terrestrial realms.">
+<title>Biodiversity Indicators | SDM & BMD Research Guide</title>
+<style>
+:root{
+ --ink:#172b3a;--muted:#5e7180;--paper:#f5f8fa;--panel:#fff;--line:#dce5eb;
+ --navy:#123047;--teal:#087e83;--blue:#2875a7;--green:#34836b;--amber:#a96a16;
+ --soft-teal:#e8f4f3;--soft-blue:#eaf2f8;--soft-green:#edf5f0;--soft-amber:#fbf2e5;
+ --shadow:0 12px 32px rgba(20,48,68,.08);--radius:18px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:#086d83;text-decoration:none}a:hover{text-decoration:underline}
+header{background:linear-gradient(120deg,#102f46 0%,#155c68 62%,#247b79 100%);color:white;padding:52px max(24px,calc((100vw - 1180px)/2)) 42px}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:800;color:#b9e5e0}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.04;letter-spacing:-.04em;margin:12px 0 16px;max-width:850px}
+header p{font-size:17px;color:#e0edf0;max-width:780px;margin:0}
+.header-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}
+.pill{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 11px;font-size:12px;color:#f0fbfa}
+.wrap{max-width:1180px;margin:auto;padding:28px 24px 70px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px}
+nav a{font-size:13px;font-weight:700;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px}
+nav a:hover{background:var(--soft-teal);text-decoration:none}
+section{margin:38px 0;scroll-margin-top:18px}
+.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:17px}
+h2{font-size:26px;line-height:1.2;letter-spacing:-.025em;margin:0 0 7px}
+h3{font-size:18px;margin:0 0 8px;line-height:1.3}
+h4{font-size:14px;margin:16px 0 6px}
+.lead{color:var(--muted);max-width:820px;margin:0}
+.small{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:0 4px 15px rgba(20,48,68,.035)}
+.indicator{display:flex;flex-direction:column;min-height:100%}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.num{width:29px;height:29px;display:grid;place-items:center;background:var(--soft-teal);color:var(--teal);font-weight:800;border-radius:9px;font-size:13px}
+.tag{font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:#476576;background:#eef3f6;padding:4px 8px;border-radius:999px}
+.card p{color:var(--muted);margin:5px 0 11px;font-size:13px}
+.formula{background:#f2f6f8;border:1px solid #e3ebef;border-radius:10px;padding:11px 12px;margin:10px 0;font-family:Georgia,"Times New Roman",serif;font-size:17px;overflow-x:auto;color:#18384b}
+.formula small{display:block;font:11px/1.45 ui-sans-serif,system-ui;color:var(--muted);margin-top:5px}
+ul.clean{padding-left:18px;margin:7px 0;color:#435968;font-size:13px}
+ul.clean li{margin:4px 0}
+.callout{border-left:4px solid var(--teal);background:var(--soft-teal);padding:14px 17px;border-radius:0 12px 12px 0;margin:16px 0}
+.callout.warn{border-color:var(--amber);background:var(--soft-amber)}
+.callout strong{display:block;margin-bottom:3px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+input,select{font:inherit;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;color:var(--ink)}
+input{min-width:220px;flex:1}
+select{min-width:180px}
+table{width:100%;border-collapse:collapse;background:white;border-radius:14px;overflow:hidden;font-size:13px}
+th,td{text-align:left;padding:12px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#edf3f6;color:#294758;font-size:11px;text-transform:uppercase;letter-spacing:.07em}
+tr:last-child td{border-bottom:0}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px}
+.step b{display:block;color:var(--teal);font-size:12px;margin-bottom:5px}
+.step p{font-size:13px;color:var(--muted);margin:0}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.legend span{font-size:11px;padding:5px 9px;border-radius:99px;background:#edf3f6;color:#405c6c}
+footer{background:#102f46;color:#d9e7eb;padding:28px max(24px,calc((100vw - 1180px)/2));font-size:12px}
+footer a{color:#aee2df}
+.source-list li{margin:8px 0}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){header{padding-top:38px}.wrap{padding:22px 15px 50px}.grid{grid-template-columns:1fr}.section-head{display:block}.steps{grid-template-columns:1fr}h2{font-size:23px}}
+@media print{body{background:white}.wrap{max-width:none;padding:10px}.card{box-shadow:none;break-inside:avoid}nav,.controls{display:none}header{padding:25px}.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Research guide · Species distribution modelling</div>
+  <h1>Biodiversity indicators</h1>
+  <p>A practical framework for translating species occurrence data, SDM predictions and ecological knowledge into spatially explicit biodiversity evidence across marine, freshwater and terrestrial realms.</p>
+  <div class="header-meta">
+    <span class="pill">9 indicator categories</span><span class="pill">SDM & stacked-SDM workflows</span><span class="pill">BMD BAT development</span><span class="pill">Methods · data · caveats</span>
+  </div>
+</header>
+
+<main class="wrap">
+<nav aria-label="Page sections">
+  <a href="#overview">Overview</a><a href="#catalogue">Nine indicators</a><a href="#data">Data requirements</a><a href="#workflow">Workflow</a><a href="#realms">Cross-realm use</a><a href="#policy">Policy context</a><a href="#references">References</a>
+</nav>
+
+<section id="overview">
+ <div class="section-head"><div><h2>From species predictions to biodiversity evidence</h2><p class="lead">The MarineSDMs indicator framework groups metrics into nine broad categories. Each category can contain multiple metrics, and not every metric can be calculated from presence-only records or SDM suitability maps alone.</p></div></div>
+ <div class="grid">
+  <article class="card"><div class="card-top"><span class="tag">Community composition</span></div><h3>Diversity & richness</h3><p>How many species are represented, and how are individuals or species distributed within a community?</p></article>
+  <article class="card"><div class="card-top"><span class="tag">Conservation value</span></div><h3>Endemism & extinction risk</h3><p>Where are restricted-range and threatened species concentrated?</p></article>
+  <article class="card"><div class="card-top"><span class="tag">Ecological structure</span></div><h3>Functional & phylogenetic uniqueness</h3><p>Which ecological roles and evolutionary lineages are represented?</p></article>
+  <article class="card"><div class="card-top"><span class="tag">Ecosystem structure</span></div><h3>Habitat forming & trophic index</h3><p>Where are habitat-building organisms and food-web components represented?</p></article>
+  <article class="card"><div class="card-top"><span class="tag">Human pressures</span></div><h3>Sensitivity</h3><p>Where do species and habitats overlap with pressures to which they may be sensitive?</p></article>
+  <article class="card"><div class="card-top"><span class="tag">Interpretation</span></div><h3>Keep the measures distinct</h3><p>Suitability, occurrence probability, occupancy, abundance, biomass and habitat condition are different quantities.</p></article>
+ </div>
+ <div class="callout warn"><strong>Critical data caveat</strong>GBIF and OBIS occurrence-record counts are not automatically abundance estimates. Calculating abundance-based Shannon or Simpson diversity from raw record frequencies can measure sampling and reporting effort rather than ecological community structure.</div>
+</section>
+
+<section id="catalogue">
+ <div class="section-head"><div><h2>The nine indicator categories</h2><p class="lead">Search or filter the catalogue. Formulas shown are common metric definitions; they are not all prescribed by the MarineSDMs chapter.</p></div></div>
+ <div class="controls">
+  <input id="search" type="search" placeholder="Search indicators, metrics or concepts…" aria-label="Search indicators">
+  <select id="filter" aria-label="Filter by theme"><option value="all">All categories</option><option value="community">Community patterns</option><option value="conservation">Conservation value</option><option value="ecology">Ecological structure</option><option value="pressure">Pressures</option></select>
+ </div>
+ <div class="grid" id="indicatorGrid">
+  <article class="card indicator" data-theme="community" data-search="diversity shannon simpson inverse simpson pielou hill numbers evenness">
+   <div class="card-top"><span class="num">01</span><span class="tag">Community patterns</span></div><h3>Diversity</h3><p>Combines species richness with the distribution of individuals among species (evenness).</p>
+   <b>Common metrics</b>
+   <div class="formula">H′ = − Σ pᵢ ln(pᵢ)<small>Shannon diversity; pᵢ is the proportion of individuals in species i.</small></div>
+   <div class="formula">1 − D = 1 − Σ pᵢ²<small>Simpson diversity; probability that two randomly selected individuals belong to different species.</small></div>
+   <div class="formula">1 / D = 1 / Σ pᵢ²<small>Inverse Simpson; effective number of common species.</small></div>
+   <ul class="clean"><li>Shannon: richness and evenness.</li><li>Simpson: gives greater weight to common species.</li><li>Hill numbers unify richness (q=0), exp(Shannon) (q=1), and inverse Simpson (q=2).</li></ul>
+   <p><b>Data:</b> defensible relative abundance or standardised sample counts. Presence-only records alone are insufficient for abundance-based interpretation.</p>
+  </article>
+  <article class="card indicator" data-theme="conservation" data-search="endemism weighted endemism corrected weighted endemism range restricted">
+   <div class="card-top"><span class="num">02</span><span class="tag">Conservation value</span></div><h3>Endemism</h3><p>Highlights places containing species with geographically restricted ranges.</p>
+   <div class="formula">WEⱼ = Σᵢ xᵢⱼ / Rᵢ<small>Weighted endemism: xᵢⱼ indicates species i in cell j; Rᵢ is the number of grid cells in its range.</small></div>
+   <div class="formula">CWEⱼ = WEⱼ / Sⱼ<small>Corrected weighted endemism; Sⱼ is species richness in cell j.</small></div>
+   <ul class="clean"><li>Range-restricted species contribute more to weighted endemism.</li><li>Can reveal hotspots not apparent from total richness.</li></ul>
+   <p><b>Data:</b> validated global or regional ranges from SDMs, distribution maps or well-curated occurrence data.</p>
+   <p><b>Caution:</b> state whether endemism is global or relative to a study region; results depend on grid size and range completeness.</p>
+  </article>
+  <article class="card indicator" data-theme="conservation" data-search="extinction risk threatened IUCN CR EN VU red list conservation">
+   <div class="card-top"><span class="num">03</span><span class="tag">Conservation value</span></div><h3>Extinction risk</h3><p>Maps the distribution and concentration of species assessed as threatened.</p>
+   <div class="formula">TRⱼ = Σᵢ I(cᵢ ∈ {CR, EN, VU}) xᵢⱼ<small>Threatened-species richness using IUCN categories and occurrence/predicted-presence indicator x.</small></div>
+   <ul class="clean"><li>Separate CR, EN and VU richness.</li><li>Map threatened-species proportion or overlap with protected areas.</li><li>Compare projected suitable-area changes under scenarios.</li></ul>
+   <p><b>Data:</b> IUCN Red List or relevant regional assessments, taxonomic matches and species distributions.</p>
+   <p><b>Caution:</b> retain assessment date and geography. Data Deficient and Not Evaluated do not mean low risk.</p>
+  </article>
+  <article class="card indicator" data-theme="ecology" data-search="functional importance functional diversity FRic FEve FDiv FDis RaoQ redundancy traits">
+   <div class="card-top"><span class="num">04</span><span class="tag">Ecological structure</span></div><h3>Functional importance</h3><p>Describes ecological roles and trait diversity, rather than taxonomic identity alone.</p>
+   <ul class="clean"><li><b>FRic:</b> volume of functional trait space occupied.</li><li><b>FEve:</b> regularity of abundance distribution in trait space.</li><li><b>FDiv:</b> concentration of abundance towards trait-space extremes.</li><li><b>FDis:</b> mean distance from species to the community centroid.</li><li><b>RaoQ:</b> expected functional dissimilarity between two selected individuals.</li><li><b>Functional redundancy:</b> multiple species representing similar ecological roles.</li></ul>
+   <p><b>Data:</b> species traits (e.g. body size, feeding mode, mobility, habitat use); abundance improves abundance-weighted metrics.</p>
+   <p><b>Caution:</b> document trait source, missing-value handling, scaling and distance metric.</p>
+  </article>
+  <article class="card indicator" data-theme="ecology" data-search="habitat forming corals seagrass kelp mangrove shellfish habitat extent cover condition">
+   <div class="card-top"><span class="num">05</span><span class="tag">Ecological structure</span></div><h3>Habitat forming</h3><p>Maps organisms that create, maintain or modify habitat for other species.</p>
+   <ul class="clean"><li>Examples: corals, seagrasses, kelp, mangroves, shellfish beds and freshwater macrophytes.</li><li>Possible outputs: habitat-former richness, predicted distribution, suitable area, mapped extent, cover, condition and temporal change.</li></ul>
+   <p><b>Data:</b> SDMs plus field surveys, habitat maps, remote sensing or other observations when estimating actual extent or condition.</p>
+   <p><b>Caution:</b> suitability is not actual habitat cover, extent or ecological condition.</p>
+  </article>
+  <article class="card indicator" data-theme="ecology" data-search="phylogenetic uniqueness Faith PD phylogenetic diversity MPD MNTD evolutionary distinctiveness">
+   <div class="card-top"><span class="num">06</span><span class="tag">Ecological structure</span></div><h3>Phylogenetic uniqueness</h3><p>Measures evolutionary diversity and distinctiveness within a community.</p>
+   <div class="formula">PDⱼ = Σᵦ∈Tⱼ Lᵦ<small>Faith's phylogenetic diversity: sum of branch lengths connecting species in the cell.</small></div>
+   <div class="formula">MPDⱼ = 2/[Sⱼ(Sⱼ−1)] × Σᵢ&lt;ₖ dᵢₖ<small>Mean pairwise phylogenetic distance among species.</small></div>
+   <ul class="clean"><li>MNTD: mean distance to each species' nearest relative.</li><li>Evolutionary distinctiveness: species-level measure of isolated evolutionary history.</li></ul>
+   <p><b>Data:</b> harmonised taxonomy and a defensible phylogenetic tree with branch lengths.</p>
+   <p><b>Caution:</b> report tree coverage, unresolved taxa, branch units and uncertainty.</p>
+  </article>
+  <article class="card indicator" data-theme="community" data-search="richness species richness stacked SDM expected richness probability">
+   <div class="card-top"><span class="num">07</span><span class="tag">Community patterns</span></div><h3>Richness</h3><p>Number of species represented in a defined location and period.</p>
+   <div class="formula">SRⱼ = Σᵢ xᵢⱼ<small>Binary stacked-SDM richness; x is 1 when species i is classified present in cell j.</small></div>
+   <div class="formula">E(SRⱼ) = Σᵢ Pᵢⱼ<small>Expected richness from calibrated species occurrence probabilities.</small></div>
+   <ul class="clean"><li>Variants: total, native, endemic, threatened, taxonomic-group, functional-group and seasonal richness.</li><li>Rarefied or coverage-standardised richness can address unequal sampling.</li></ul>
+   <p><b>Data:</b> occurrence records or species-level SDM predictions on a common grid.</p>
+   <p><b>Caution:</b> binary richness depends on thresholds; probability sums require calibrated occurrence probabilities.</p>
+  </article>
+  <article class="card indicator" data-theme="pressure" data-search="sensitivity vulnerability exposure fishing shipping noise pollution offshore wind climate pressure">
+   <div class="card-top"><span class="num">08</span><span class="tag">Pressures</span></div><h3>Sensitivity</h3><p>Describes how strongly species, habitats or communities respond to a specified pressure.</p>
+   <div class="formula">Oⱼ = Σᵢ Pᵢⱼ Eᵢⱼ<small>Illustrative pressure-overlap score: predicted occurrence × exposure.</small></div>
+   <div class="formula">Vⱼ = Σᵢ Pᵢⱼ Eᵢⱼ Sᵢ<small>Illustrative sensitivity-weighted score; not a universal standard formula.</small></div>
+   <ul class="clean"><li>Pressures: fishing, trawling, shipping, noise, offshore energy, pollution, warming and acidification.</li><li>Separate exposure, sensitivity, adaptive capacity/recovery and vulnerability.</li></ul>
+   <p><b>Data:</b> species distributions, pressure layers and evidence-based sensitivity scores.</p>
+   <p><b>Caution:</b> a pressure-overlap map alone is not a vulnerability assessment.</p>
+  </article>
+  <article class="card indicator" data-theme="ecology" data-search="trophic index trophic level food web MTI mean trophic level biomass">
+   <div class="card-top"><span class="num">09</span><span class="tag">Ecological structure</span></div><h3>Trophic index</h3><p>Describes feeding relationships and trophic structure in communities or food webs.</p>
+   <div class="formula">MTLⱼ = Σᵢ(TLᵢ Bᵢⱼ) / Σᵢ Bᵢⱼ<small>Biomass-weighted mean trophic level; TL is species trophic level and B is biomass.</small></div>
+   <ul class="clean"><li>Other measures: trophic-guild richness/biomass, predator biomass, food-web links and mean trophic level of catch.</li><li>Marine Trophic Index methods are specifically associated with fisheries catch data and their defined methodology.</li></ul>
+   <p><b>Data:</b> trophic-level or diet information; biomass for biomass-weighted measures.</p>
+   <p><b>Caution:</b> occurrence-only SDMs cannot independently estimate biomass-weighted trophic structure.</p>
+  </article>
+ </div>
+ <p class="small" id="noResults" hidden>No matching indicator. Try another search term or filter.</p>
+</section>
+
+<section id="data">
+ <div class="section-head"><div><h2>Data requirements at a glance</h2><p class="lead">The table describes typical inputs. Actual requirements depend on the selected metric and how it is defined.</p></div></div>
+ <div class="table-wrap"><table>
+  <thead><tr><th>Category</th><th>Occurrence / SDM</th><th>Traits / taxonomy</th><th>Abundance / biomass</th><th>Additional information</th></tr></thead>
+  <tbody>
+   <tr><td>Diversity</td><td>Usually useful</td><td>Not usually</td><td><b>Usually required</b> for abundance-based metrics</td><td>Sampling standardisation</td></tr>
+   <tr><td>Endemism</td><td>Ranges or SDMs</td><td>Taxonomic matching</td><td>No</td><td>Global/regional range maps</td></tr>
+   <tr><td>Extinction risk</td><td>Yes</td><td>Taxonomic matching</td><td>No</td><td>IUCN / regional assessment</td></tr>
+   <tr><td>Functional importance</td><td>Yes</td><td><b>Species traits</b></td><td>Useful for weighted metrics</td><td>Trait database / literature</td></tr>
+   <tr><td>Habitat forming</td><td>Yes</td><td>Functional/ecological role</td><td>Useful</td><td>Habitat cover, extent and condition</td></tr>
+   <tr><td>Phylogenetic uniqueness</td><td>Yes</td><td><b>Phylogenetic tree</b></td><td>No</td><td>Branch lengths and tree coverage</td></tr>
+   <tr><td>Richness</td><td><b>Core input</b></td><td>Taxonomic harmonisation</td><td>No</td><td>Sampling effort; thresholds/calibration</td></tr>
+   <tr><td>Sensitivity</td><td>Yes</td><td>Sensitivity traits/scores</td><td>Sometimes</td><td>Human-pressure layers</td></tr>
+   <tr><td>Trophic index</td><td>Yes</td><td><b>Trophic traits</b></td><td><b>Usually required</b> for biomass-weighted index</td><td>Food-web or fisheries data</td></tr>
+  </tbody>
+ </table></div>
+ <div class="callout"><strong>Occurrence data are the starting point, not the whole evidence base</strong>For marine work, OBIS and GBIF can provide occurrence records; WoRMS supports marine taxonomic harmonisation. IUCN provides conservation assessments. Trait databases, phylogenies, monitoring programmes, habitat maps and pressure datasets are needed for several of the other categories.</div>
+</section>
+
+<section id="workflow">
+ <div class="section-head"><div><h2>Recommended SDM-to-indicator workflow</h2><p class="lead">Keep the species-level modelling, community aggregation and indicator calculations as traceable stages.</p></div></div>
+ <div class="steps">
+  <div class="step"><b>01 · DEFINE</b><h3>Assessment scope</h3><p>Realm, target groups, area, grid, period, scenario, ecological question and reporting purpose.</p></div>
+  <div class="step"><b>02 · PREPARE</b><h3>Harmonise data</h3><p>Taxonomy, coordinates, dates, duplicates, occurrence filters, sampling bias and provenance.</p></div>
+  <div class="step"><b>03 · MODEL</b><h3>Fit species SDMs</h3><p>Predictors, accessible area, spatial/temporal validation, calibration and uncertainty.</p></div>
+  <div class="step"><b>04 · STACK</b><h3>Align predictions</h3><p>Common grid, extent, time and scenario; retain species dimension and prediction type.</p></div>
+  <div class="step"><b>05 · CALCULATE</b><h3>Derive indicators</h3><p>Apply metric-specific formulas only where data requirements and assumptions are met.</p></div>
+  <div class="step"><b>06 · VALIDATE</b><h3>Test robustness</h3><p>Independent observations, sampling effort, thresholds, algorithms, trait gaps and grid size.</p></div>
+  <div class="step"><b>07 · QUANTIFY</b><h3>Propagate uncertainty</h3><p>Represent data, model, prediction, trait, phylogeny and pressure uncertainty.</p></div>
+  <div class="step"><b>08 · DELIVER</b><h3>Publish products</h3><p>Indicator layers, units, metadata, uncertainty, trends, validation and reproducible lineage.</p></div>
+ </div>
+ <h3 style="margin-top:24px">Minimum metadata for each indicator</h3>
+ <div class="table-wrap"><table><tbody>
+  <tr><th>Identity</th><td>Stable indicator ID, category, metric name and version.</td></tr>
+  <tr><th>Definition</th><td>Ecological meaning, formula, units and direction of interpretation.</td></tr>
+  <tr><th>Inputs</th><td>Dataset/source, taxon IDs, prediction type, traits, time period and spatial grain.</td></tr>
+  <tr><th>Method</th><td>Parameters, thresholds, missing-data policy, software and processing history.</td></tr>
+  <tr><th>Quality</th><td>Validation method, uncertainty, known limitations and intended use.</td></tr>
+ </tbody></table></div>
+</section>
+
+<section id="realms">
+ <div class="section-head"><div><h2>Cross-realm applications for BMD BATs</h2><p class="lead">A shared computational architecture is useful, but ecological meaning, data availability and validation differ by realm.</p></div></div>
+ <div class="table-wrap"><table>
+  <thead><tr><th>Indicator</th><th>Marine examples</th><th>Freshwater examples</th><th>Terrestrial examples</th></tr></thead>
+  <tbody>
+   <tr><td>Diversity</td><td>Fish, benthos, plankton, eDNA communities</td><td>Fish, macroinvertebrates, eDNA</td><td>Plants, birds, insects, soil biota</td></tr>
+   <tr><td>Endemism</td><td>Restricted-range marine taxa</td><td>Catchment and basin endemics</td><td>Regional and habitat endemics</td></tr>
+   <tr><td>Extinction risk</td><td>Threatened marine species</td><td>Threatened freshwater taxa</td><td>Threatened terrestrial taxa</td></tr>
+   <tr><td>Functional importance</td><td>Filtration, grazing, bioturbation, trophic roles</td><td>Feeding guilds, nutrient cycling, decomposition</td><td>Pollination, seed dispersal, soil functions</td></tr>
+   <tr><td>Habitat forming</td><td>Corals, seagrass, kelp, shellfish beds</td><td>Macrophytes, riparian and aquatic habitat formers</td><td>Forests, grasslands, vegetation structure</td></tr>
+   <tr><td>Phylogenetic uniqueness</td><td>Marine evolutionary lineages</td><td>Freshwater lineages</td><td>Terrestrial lineages</td></tr>
+   <tr><td>Richness</td><td>Marine species/community richness</td><td>Freshwater species/community richness</td><td>Terrestrial species/community richness</td></tr>
+   <tr><td>Sensitivity</td><td>Fishing, shipping, noise, pollution</td><td>Flow alteration, barriers, nutrients, pollution</td><td>Land-use change, fragmentation, pollution</td></tr>
+   <tr><td>Trophic index</td><td>Marine food webs and fisheries</td><td>Aquatic food webs</td><td>Food webs where suitable data exist</td></tr>
+  </tbody>
+ </table></div>
+ <div class="callout"><strong>Suggested BMD product grouping</strong>1) Distribution and biodiversity patterns: richness, diversity, endemism. 2) Conservation value: extinction risk, phylogenetic uniqueness. 3) Habitat and ecosystem functioning: habitat forming, functional importance, trophic index. 4) Pressures and vulnerability: sensitivity and exposure. This is a practical implementation proposal, not an official indicator classification.</div>
+</section>
+
+<section id="policy">
+ <div class="section-head"><div><h2>Potential policy relevance</h2><p class="lead">Scientific indicators can contribute evidence to policy assessments, but a biodiversity metric is not automatically a formally adopted regulatory indicator or a compliant status-classification method.</p></div></div>
+ <div class="table-wrap"><table>
+  <thead><tr><th>Framework</th><th>Relevant assessment themes</th><th>Potential contribution</th><th>Qualification</th></tr></thead>
+  <tbody>
+   <tr><td><b>MSFD</b><br>Marine Strategy Framework Directive</td><td>D1 biodiversity, D2 non-indigenous species, D3 commercial fish/shellfish, D4 food webs, D6 seafloor integrity</td><td>Distribution, richness, threatened species, habitat-formers, food-web and pressure-overlap evidence</td><td>Align with current Commission decisions, regional methods and national monitoring programmes.</td></tr>
+   <tr><td><b>WFD</b><br>Water Framework Directive</td><td>Ecological status; biological quality elements; supporting hydromorphological and physico-chemical conditions</td><td>Species/community distribution, habitat and pressure evidence</td><td>Generic diversity metrics do not automatically replace WFD biological quality element methods or status-classification rules.</td></tr>
+   <tr><td><b>Habitats Directive</b></td><td>Conservation status of habitats and species</td><td>Distribution, range, habitat suitability, habitat extent and threatened-species evidence</td><td>Use the required reporting parameters and official assessment guidance.</td></tr>
+   <tr><td><b>Birds Directive</b></td><td>Wild bird populations, distribution and conservation</td><td>Bird distribution, richness and trend evidence</td><td>Align with species-specific monitoring and reporting requirements.</td></tr>
+  </tbody>
+ </table></div>
+</section>
+
+<section id="references">
+ <div class="section-head"><div><h2>References & useful data portals</h2><p class="lead">Start with the MarineSDMs indicator chapter, then consult original metric methods and authoritative datasets before implementation.</p></div></div>
+ <div class="card">
+  <ul class="source-list">
+   <li><a href="https://marinebon.org/MarineSDMs/indicators.html" target="_blank" rel="noopener">Marine Biodiversity Observation Network (MarineBON) – MarineSDMs, Chapter 16: Indicators</a>. Starting framework for the nine categories.</li>
+   <li><a href="https://obis.org/" target="_blank" rel="noopener">Ocean Biodiversity Information System (OBIS)</a>. Marine species occurrence data.</li>
+   <li><a href="https://www.gbif.org/" target="_blank" rel="noopener">Global Biodiversity Information Facility (GBIF)</a>. Global biodiversity occurrence data.</li>
+   <li><a href="https://www.marinespecies.org/" target="_blank" rel="noopener">World Register of Marine Species (WoRMS)</a>. Marine taxonomic names and identifiers.</li>
+   <li><a href="https://www.iucnredlist.org/" target="_blank" rel="noopener">IUCN Red List</a>. Species conservation assessments.</li>
+   <li><a href="https://www.fishbase.se/" target="_blank" rel="noopener">FishBase</a>. Fish ecology, traits and trophic information; check the provenance and suitability of each field.</li>
+   <li><a href="https://marinebon.org/" target="_blank" rel="noopener">MarineBON</a>. Marine biodiversity observation and analytical resources.</li>
+  </ul>
+  <p class="small">Method note: formulas in this guide are standard illustrative definitions. Weighted endemism, diversity, functional metrics, phylogenetic metrics and trophic indices have multiple variants. Select and document a recognised method for the study question; do not assume every formula appears verbatim in the MarineSDMs chapter.</p>
+ </div>
+</section>
+</main>
+<footer>
+ <div><b>Biodiversity Indicators · SDM & BMD Research Guide</b></div>
+ <div>Standalone HTML · Responsive layout · Searchable indicator catalogue · No external JavaScript or CSS dependencies</div>
+</footer>
+<script>
+const search = document.getElementById('search');
+const filter = document.getElementById('filter');
+const cards = [...document.querySelectorAll('.indicator')];
+const noResults = document.getElementById('noResults');
+function updateCards(){
+ const q = search.value.trim().toLowerCase();
+ const f = filter.value;
+ let visible = 0;
+ cards.forEach(card=>{
+   const matchText = !q || (card.innerText + ' ' + card.dataset.search).toLowerCase().includes(q);
+   const matchFilter = f === 'all' || card.dataset.theme === f;
+   const show = matchText && matchFilter;
+   card.hidden = !show;
+   if(show) visible++;
+ });
+ noResults.hidden = visible !== 0;
+}
+search.addEventListener('input', updateCards);
+filter.addEventListener('change', updateCards);
+</script>
+</body>
+</html>

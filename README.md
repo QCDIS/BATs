@@ -41,10 +41,14 @@ BATs/
 │   ├── BIO-MPA-mpaeu_msdm-main/              # upstream: obissdm R package (OBIS/GBIF data functions)
 │   ├── BIO-MPA-mpaeu_maps-main/              # upstream: MPA Europe SDM products, access notes and notebooks
 │   ├── BIO-MPA-mpaeu_map_platform-main/      # upstream: MPA Europe Shiny/Quarto maps platform
+│   ├── BIO-MarineSDMs-main/                  # upstream: Marine SDM Quarto book (MarineBON)
+│   ├── BIO-captain-project-main/             # upstream: CAPTAIN, AI-based conservation prioritisation
+│   ├── BIO-captain-notebooks-main/           # upstream: CAPTAIN example Jupyter notebooks
 │   ├── Example-BMD-SDMExample/               # BMD example: annotated SDM workflow in R
 │   ├── Example-BMD-freshwater_sdm_IAS/       # BMD example: freshwater SDM workflow (Docker Compose)
 │   └── Example-BMD-bat-workflow-manifests-main/  # BMD example: Argo workflow manifests + RO-Crate metadata
 ├── .claude/                                  # Claude Code skills for working on the BATs (README.md lists them; see below)
+├── sdm_aoi_runs/                             # local-only: SDM and habitat results over all 468 bundled AOIs (only README.md in Git)
 ├── graphify-out/                             # graphify knowledge graph of the repository (graph.html, GRAPH_REPORT.md)
 ├── docs/                                     # policy framework, Natura 2000 map, plans, scan reports, background PDFs
 ├── archive/                                  # zipped upstream repos (not in Git) and two prototype scripts
@@ -64,6 +68,7 @@ for the repository's conventions, validation workflow and shared-data rules:
 
 | Skill | Use it to |
 |---|---|
+| `biodiversity-indicators` | Choose, calculate, validate and interpret biodiversity indicators from occurrences, SDMs, stacked SDMs, traits, habitats and pressures (incl. MSFD evidence). |
 | `sdm-mpaeu-run` | Run BAT-SDM_MPAEU for one or many species, one or all SSP scenarios and areas, including batch runs over the protected species list. |
 | `edna-pema-run` | Run BAT-eDNA_PEMA on amplicon reads and analyse the results with `edna_biodiversity.py`, write its YAML config, or compare it with the PEMA Nextflow pipeline. |
 | `habitat-diversity-run` | Run BAT-marine_habitat_diversity for an area of interest and compare habitat diversity between areas. |
@@ -91,6 +96,8 @@ summary and main communities. Rebuild it with `/graphify` in Claude Code.
 - [EU marine policy framework for the BATs](./docs/DOCS-policy_eu_marine_biodiversity.md) ([简体中文](./docs/DOCS-policy_eu_marine_biodiversity.zh.md); [single-page HTML](./docs/DOCS-policy_eu_marine_biodiversity.html) in English, Chinese or both, rebuilt with `python docs/DOCS-policy_eu_marine_biodiversity_html-build.py`): sourced overview (status Dec 2026) of the EU laws, strategies, reporting obligations and regional sea conventions the BAT outputs can support, with a findings table, gaps and unverified items.
 - BMD BAT dashboard designs: [version 1 (IRP2)](./docs/BMD-BAT-Dashboard-v1_IRP2.png) and [version 2 (D5.2)](./docs/BMD-BAT-Dashboard-v2_D5.2.png).
 - [LIST-Species_Habitats.xlsx](./docs/LIST-Species_Habitats.xlsx): the four species and habitat lists in one workbook (`eu_directives`, `mpaeu_s3_sdm_species`, `eu_protected_marine_species`, `eu_protected_marine_habitats`), for reading in Excel.
+- [Biodiversity indicators guide](./docs/DOCS-biodiversity_indicators.html): how to select, calculate and interpret biodiversity indicators for SDM-based BMD work (companion to the `biodiversity-indicators` skill).
+- [biomod2 workflow functions diagram](./docs/SCHEMA_BIOMOD2_WORKFLOW_functions.png): the biomod2 ensemble SDM workflow, from the [MarineSDMs book](https://marinebon.org/MarineSDMs/ensemble.html).
 - [GBIF vs. OBIS](./docs/DOCS-GBIF-OBIS_WoRMS.md): how the two handle taxonomic names and identifiers (WoRMS).
 
 Background documents (PDFs), grouped by source:
@@ -131,7 +138,45 @@ Excluded by [.gitignore](./.gitignore):
 - `archive/*.zip`.
 - `*.aux.xml`: GDAL statistics files that GIS tools write next to GeoTIFFs.
 - `.session/` and `session-export-*`: AI session exports.
+- `sdm_aoi_runs/` except its [README.md](./sdm_aoi_runs/README.md): the full SDM run over every bundled AOI × species × scenario, kept local through `.git/info/exclude`.
 - `graphify-out/cache/` and graphify's machine-local state files.
+
+## Abbreviations
+
+| Abbreviation | Meaning |
+|---|---|
+| AOI | Area of interest |
+| BAT | Biodiversity Analysis Tool |
+| BMD | Biodiversity Meets Data (EU project hosting the BATs) |
+| BPI | Bathymetric Position Index |
+| CBI | Continuous Boyce Index (model evaluation metric) |
+| CMIP6 | Coupled Model Intercomparison Project, Phase 6 |
+| COG | Cloud-Optimised GeoTIFF |
+| CSV | Comma-separated values |
+| EEZ | Exclusive Economic Zone |
+| EMODnet | European Marine Observation and Data Network |
+| ESM | Ensemble of small models (MPA Europe model type for rare species; not readable by the BAT) |
+| EU | European Union |
+| EUNIS | European Nature Information System (habitat classification) |
+| EUSeaMap | EMODnet Seabed Habitats broad-scale habitat map |
+| HD | Habitats Directive (92/43/EEC) |
+| HELCOM | Baltic Marine Environment Protection Commission (Helsinki Commission) |
+| ICES | International Council for the Exploration of the Sea |
+| IHO | International Hydrographic Organization |
+| MPA | Marine protected area |
+| MPA Europe | EU project that produced the species distribution models used here |
+| MSFD | Marine Strategy Framework Directive (2008/56/EC) |
+| MTP | Minimum training presence (threshold) |
+| OBIS | Ocean Biodiversity Information System |
+| OSPAR | Convention for the Protection of the Marine Environment of the North-East Atlantic (Oslo–Paris) |
+| P10 | 10th-percentile training presence threshold |
+| RF | Random forest |
+| SD | Standard deviation |
+| SDM | Species distribution model |
+| SSP | Shared Socioeconomic Pathway (climate scenario) |
+| VRM | Vector Ruggedness Measure |
+| WoRMS / AphiaID | World Register of Marine Species / its taxon identifier |
+| dec50 / dec100 | Future periods 2030–2050 / 2080–2100 |
 
 ## License
 

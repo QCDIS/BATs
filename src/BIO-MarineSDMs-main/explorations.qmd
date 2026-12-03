@@ -1,0 +1,12 @@
+---
+title: Explorations
+listing:
+  id: listing-experiments
+  contents:
+   - "explorations/*.qmd"
+  type: grid
+  categories: true
+---
+
+::: {#listing-experiments}
+:::

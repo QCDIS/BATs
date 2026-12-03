@@ -1,0 +1,6 @@
+---
+title: "Predict"
+subtitle: "Predict distribution of the species with environmental relationship from fitted model"
+---
+
+The prediction step applies the environmental relationships from the fitted model to a new set of data, typically the seascape of interest, and perhaps with some sort of temporal snapshot (e.g., climatic annual or monthly average).

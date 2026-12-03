@@ -1,0 +1,9 @@
+---
+title: "Fit"
+subtitle: "Fit environmental relationship distinguishing presence from absence of species"
+---
+
+Model fitting in theory is quite complex, but quite simple in practice, with feeding the prepared data into the modeling function.
+
+However there are MANY modeling techniques from which to choose. For instance check out 238 entries in [6 Available Models \| The caret Package](https://topepo.github.io/caret/available-models.html).
+

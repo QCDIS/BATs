@@ -1,0 +1,32 @@
+---
+description: "Predict species distribution of N Atlantic right whale using OBIS occcurrences and `predicts` package in R."
+image: "../figures/explorations/sdm-1_predicts.png"
+url: "https://marinebon.github.io/sdm-explore/sdm_1.html"
+url-code: "https://github.com/marinebon/sdm-explore/blob/main/sdm_1.qmd"
+categories: 
+   - "data: OBIS"
+   - "tech: R"
+   - "model: Maxent"
+editor: source   
+---
+
+# SDM `predicts` {.unnumbered}
+
+```{r}
+#| echo: false
+#| warning: false
+
+library(rmarkdown)
+descr    <- metadata[["description"]]
+img      <- metadata[["image"]]
+url_web  <- metadata[["url"]]
+url_code <- metadata[["url-code"]]
+```
+
+`r descr`
+
+-   [{{< fa globe >}} website](`r url_web`)
+
+-   [{{< fa brands github >}} `code`](`r url_code`)
+
+![](`r img`)

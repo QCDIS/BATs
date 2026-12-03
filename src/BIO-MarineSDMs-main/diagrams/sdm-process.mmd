@@ -1,0 +1,97 @@
+flowchart LR
+
+  %% nodes
+  P(presence):::in
+  A("pseudo-absence"):::in
+  pts(obs):::out
+  X[/extract/]:::fxn
+  env(env):::in
+  D[[data]]:::out
+  S[/split/]:::fxn
+  t1[[train]]:::out
+  t2[[test]]:::out
+  F[/fit/]:::fxn
+  M{{model}}:::out
+  E[/evaluate/]:::fxn
+  C[/calibrate/]:::fxn
+  pr[/predict/]:::fxn
+  N[["new data"]]:::in
+  prd(prediction):::out
+  prf(performance):::out
+  res[result set]:::out
+  ens[ensemble]:::fxn
+  der[derived]:::out
+  web[web]:::out
+
+  %% edges
+  P   --> pts
+  A   --> pts
+  pts --> X
+  env --> X
+  X   --> D
+  D   --> S
+  S   --> t1
+  S   --> t2
+  t1  --> F
+  F   --> M
+  t2  --> E
+  M   --> C
+  C   --> F
+  M   --> pr
+  N   --> pr
+  M   --> E
+  pr  --> prd
+  E   --> prf
+  prd --> res
+  prf --> res
+  res --x ens
+  ens --> der
+  der --> web
+  res --> web
+
+  %% subgraphs
+  subgraph Share
+    direction LR
+    subgraph Combine
+      subgraph Prepare
+        P
+        A
+        pts
+        env
+        X
+        D
+      end
+      subgraph Model
+        S
+        t1
+        t2
+        F
+        M
+        E
+        C
+        pr
+        N
+        prd
+        prf
+        res
+      end
+      ens
+      der
+    end
+    web
+  end
+
+  %% Legend
+  in(input):::in
+  fxn[/process/]:::fxn
+  out(output):::out
+  subgraph Legend
+    in
+    fxn
+    out
+  end
+
+  %% styles
+  classDef in  fill:lightblue
+  classDef out fill:lightgreen
+  classDef fxn fill:yellow

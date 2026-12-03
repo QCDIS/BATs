@@ -1,0 +1,7 @@
+# Glossary {.unnumbered}
+
+```{r}
+#| results="asis"
+glossary::glossary_table(as_kable=F) |> 
+  knitr::kable("pipe", escape = F, row.names = F)
+```

@@ -1,0 +1,31 @@
+---
+description: "Extract the species with the most numerous observations by unique Class from the OBIS parquet archive in R."
+image: "../figures/explorations/obis-top-spp-by-class.png"
+url: "https://marinebon.github.io/sdm-explore/explore_obis.html"
+url-code: "https://github.com/marinebon/sdm-explore/blob/main/explore_obis.qmd"
+categories: 
+   - "data: OBIS"
+   - "tech: R"
+editor: source   
+---
+
+# OBIS Top Classes {.unnumbered}
+
+```{r}
+#| echo: false
+#| warning: false
+
+library(rmarkdown)
+descr    <- metadata[["description"]]
+img      <- metadata[["image"]]
+url_web  <- metadata[["url"]]
+url_code <- metadata[["url-code"]]
+```
+
+`r descr`
+
+-   [{{< fa globe >}} website](`r url_web`)
+
+-   [{{< fa brands github >}} `code`](`r url_code`)
+
+![](`r img`)

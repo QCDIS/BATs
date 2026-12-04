@@ -27,7 +27,12 @@ The fast scan (stage A) evaluated all 55.4 M combinations.
 - A row is written only when the species' model has at least one valid cell in the AOI, i.e. a cell inside the
   species' published modelling-region mask.
 - A missing row means the species has no modelled habitat there.
-- The exact number of rows is in `run_manifest.json` (`sdm_scan.counts.rows`).
+- Result (from `run_manifest.json`, `sdm_scan.counts`):
+  - **28,339,542 rows**, i.e. 51 % of the 55.4 M combinations;
+  - **10,163** of the 10,755 species have valid cells in at least one AOI;
+  - **462** of the 468 AOIs have rows;
+  - 0 failed layers.
+- The scan ran from 06:07 to 12:26 UTC on 2026-12-03.
 
 The official per-run outputs (stage B) are a subset:
 
@@ -38,7 +43,17 @@ The official per-run outputs (stage B) are a subset:
 | (AOI, protected species) pairs with suitable area under current conditions | 53,221 |
 | Official runs (pairs × 11 scenarios) | 585,431 |
 
-Habitat diversity: 468 AOIs (356 Natura 2000 sites + 112 regional AOIs).
+Stage B result: all 53,221 pairs have exit code 0, and all 585,431 runs are `ok`, each with its own `summary.json`.
+
+- 24 pairs hit transient network errors (DNS, SSL, timeouts). They were re-run automatically and succeeded.
+- Runtime: 2026-12-03 06:24 to 2026-12-04 15:05 UTC, including pauses.
+
+Habitat diversity: all 468 AOIs (356 Natura 2000 sites + 112 regional AOIs) are `ok`.
+
+- 456 AOIs have EUNIS habitat classes. The other 12 have no EUSeaMap coverage: 11 Natura 2000 sites and the ICES Arctic
+  Ocean.
+- 446 AOIs contain at least one EU-protected habitat type; 140 protected habitat types are found in total.
+- Total runtime: 18.1 h.
 
 ## Climate scenarios
 
@@ -228,5 +243,6 @@ run_manifest.json
 The scan gives exactly the same results as the official tool (`verify_scan.py`).
 
 - It matched all 80 pilot runs.
-- It matched all 56,346 stage-B runs that existed on 2026-12-03, with no differences in statistics, change,
-  threshold or mask.
+- It matched **all 585,431** stage-B runs (2026-12-04), with no differences in statistics, change, threshold or
+  mask.
+- The comparison is recorded in `tables/tool_vs_scan_verification.csv`.

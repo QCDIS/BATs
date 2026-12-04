@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en" class="l-en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A practical research guide to PlutoF DNA and environmental DNA data types, lifecycle, standards, interoperability, quality control and biodiversity applications. Available in English, Simplified Chinese (简体中文) or both.">
+<title>DNA & eDNA Data Types — PlutoF Research Guide</title>
+<script>
+/* Language mode: ?lang=en|zh|both overrides the saved choice; default is English. Runs early to avoid a flash. */
+(function(){
+ var mode = 'en', ok = {en:1, zh:1, both:1};
+ try { var saved = localStorage.getItem('plutof-guide-lang'); if (ok[saved]) mode = saved; } catch(e) {}
+ try { var q = new URLSearchParams(location.search).get('lang'); if (q && ok[q]) mode = q; } catch(e) {}
+ var h = document.documentElement;
+ h.className = 'l-' + mode;
+ h.lang = mode === 'zh' ? 'zh-Hans' : 'en';
+ window.__plutofLang = mode;
+})();
+</script>
+<style>
+:root{--ink:#172333;--muted:#5b6878;--line:#dce3eb;--paper:#fff;--wash:#f4f7fa;--blue:#245b91;--teal:#167a75;--gold:#a86a12;--red:#a33b43;--shadow:0 8px 26px rgba(25,45,70,.08);
+ --cjk:system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.62 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+header{background:linear-gradient(125deg,#123b62,#176b70);color:white;padding:58px 24px 48px}
+.hero{max-width:1180px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.78rem;font-weight:700;opacity:.82}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px 18px;flex-wrap:wrap}
+h1{font-size:clamp(2.1rem,5vw,3.8rem);line-height:1.08;margin:.45rem 0 1rem;max-width:850px}
+header p{max-width:850px;font-size:1.12rem;color:#e4f0f5;margin:0}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.hero-tags>span{border:1px solid #ffffff55;border-radius:99px;padding:5px 12px;font-size:.82rem}
+.layout{max-width:1280px;margin:28px auto;padding:0 22px;display:grid;grid-template-columns:255px minmax(0,1fr);gap:28px}
+nav{position:sticky;top:18px;align-self:start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);max-height:calc(100vh - 36px);overflow:auto}
+nav strong{display:block;margin:0 0 10px;font-size:.9rem}nav a{display:block;padding:5px 0;color:#415269;font-size:.88rem}
+main{min-width:0}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,34px);margin-bottom:22px;box-shadow:var(--shadow)}
+h2{font-size:1.65rem;line-height:1.2;margin:0 0 16px;color:#183b5b}h3{font-size:1.16rem;margin:25px 0 9px;color:#204e70}h4{margin:18px 0 6px}
+p{margin:9px 0 14px}.lead{font-size:1.08rem;color:#34465a}
+.callout{border-left:4px solid var(--teal);background:#edf7f6;padding:14px 17px;border-radius:0 10px 10px 0;margin:18px 0}
+.note{border-left:4px solid var(--gold);background:#fff7e9;padding:13px 16px;border-radius:0 10px 10px 0;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fff}.tile h3{margin:0 0 6px;font-size:1rem}.tile p{margin:0;color:var(--muted);font-size:.92rem}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:10px 11px;border-bottom:1px solid var(--line)}
+th{background:#edf2f7;color:#263f59;font-weight:700}tr:last-child td{border-bottom:0}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}code{background:#eef2f6;padding:2px 5px;border-radius:4px;font-size:.9em}
+pre{background:#152638;color:#e8f1f8;padding:18px;border-radius:10px;overflow:auto;font-size:.85rem;line-height:1.5}
+.diagram{border:1px solid var(--line);border-radius:12px;padding:14px;margin:16px 0;background:#fbfdff;overflow:auto}
+.diagram svg{max-width:100%;height:auto}
+.diagram .mermaid{min-width:580px;text-align:center}
+.small{font-size:.86rem;color:var(--muted)}.pill{display:inline-block;border-radius:99px;background:#e8f1f8;color:#285477;padding:3px 9px;font-size:.78rem;margin:2px}
+.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;position:relative;padding:0 0 16px 48px}.steps li:before{content:counter(step);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:#e5f0f5;color:#20567a;display:grid;place-items:center;font-weight:700}
+footer{max-width:1180px;margin:0 auto;padding:10px 24px 50px;color:var(--muted);font-size:.88rem}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.toolbar button{border:1px solid #ffffff80;background:#ffffff18;color:white;border-radius:8px;padding:8px 12px;cursor:pointer}
+
+/* ---- Language switch (English / 简体中文 / bilingual) ---- */
+.lang-switch{display:inline-flex;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:3px;background:rgba(0,0,0,.16);flex:none}
+.lang-switch button{font:600 .8rem/1.2 var(--cjk);color:#e4f0f5;background:transparent;border:0;border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.lang-switch button:hover{background:rgba(255,255,255,.14)}
+.lang-switch button[aria-pressed="true"]{background:#fff;color:#123b62}
+.lang-switch button:focus-visible{outline:2px solid #b9e5e0;outline-offset:2px}
+html.l-en .zh{display:none}
+html.l-zh .en{display:none}
+.zh{font-family:var(--cjk)}
+html.l-zh body{font-family:var(--cjk)}
+html.l-zh .eyebrow{letter-spacing:.06em}
+/* bilingual: each Chinese block follows its English counterpart */
+html.l-both .zh{display:block;margin-top:.22em}
+html.l-both h1 .zh{font-size:.6em;line-height:1.25;margin-top:.3em;color:#d4ecef}
+html.l-both header p .zh{margin-top:.5em;color:#cfe4ea}
+html.l-both h2 .zh,html.l-both h3 .zh{font-size:.84em;color:#4a6580;font-weight:600}
+html.l-both .tile h3 .zh{font-size:.9em}
+html.l-both nav a .zh{font-size:.92em;color:#6a7a8c;margin-top:0}
+html.l-both nav a{padding:6px 0}
+html.l-both main p .zh,html.l-both main li .zh,html.l-both td .zh,html.l-both .callout .zh,html.l-both .note .zh,html.l-both footer .zh{margin-top:.35em;color:#3f5266}
+html.l-both .tile p .zh{color:#5f6e80}
+html.l-both th .zh{font-weight:600;color:#4a6580}
+/* short inline labels stay on one line in bilingual mode */
+html.l-both .eyebrow .zh,html.l-both .hero-tags .zh,html.l-both .pill .zh,html.l-both .toolbar .zh,html.l-both nav strong .zh{display:inline;margin:0}
+html.l-both .eyebrow .zh:before,html.l-both .hero-tags .zh:before,html.l-both .pill .zh:before,html.l-both .toolbar .zh:before,html.l-both nav strong .zh:before{content:" / "}
+.er-legend{margin:-6px 0 14px}
+/* CJK text can wrap after every character; keep translated table cells readable (table scrolls in .table-wrap instead) */
+html.l-zh :is(td,th):has(> .zh),html.l-both :is(td,th):has(> .zh){min-width:7em}
+
+@media(max-width:900px){.layout{grid-template-columns:1fr}nav{position:relative;top:auto;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}nav strong{grid-column:1/-1}}
+@media(max-width:560px){header{padding:42px 18px}.layout{padding:0 12px;margin:14px auto}.panel{padding:18px}nav{grid-template-columns:1fr}table{font-size:.84rem}.lang-switch button{padding:6px 10px}}
+@media print{body{background:white}.layout{display:block;max-width:none;margin:0;padding:0}nav,.toolbar,.lang-switch{display:none}.panel{box-shadow:none;break-inside:avoid;border:0;border-bottom:1px solid #ddd}header{background:#fff;color:#123b62;padding:20px 0}header p{color:#34465a}a{color:#123b62}footer{padding:20px 0}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+</head>
+<body>
+<header>
+ <div class="hero">
+  <div class="topbar">
+   <div class="eyebrow"><span class="en">Research data guide · PlutoF · Biodiversity informatics</span><span class="zh">研究数据指南 · PlutoF · 生物多样性信息学</span></div>
+   <div class="lang-switch" role="group" aria-label="Language / 语言">
+    <button type="button" data-lang="en" aria-pressed="true" lang="en">English</button><button type="button" data-lang="zh" aria-pressed="false" lang="zh-Hans">简体中文</button><button type="button" data-lang="both" aria-pressed="false" title="English + 简体中文 (bilingual / 双语)">EN + 中文</button>
+   </div>
+  </div>
+  <h1><span class="en">DNA & environmental DNA data types</span><span class="zh">DNA 与环境DNA数据类型</span></h1>
+  <p><span class="en">A practical guide to the eight PlutoF data categories, the molecular eDNA lifecycle, international standards, publication pathways, data quality and integration with biodiversity indicators and SDM/MSDM.</span><span class="zh">一份实用指南，介绍 PlutoF 的八大数据类别、分子环境DNA（environmental DNA，eDNA）数据的生命周期、国际标准、发布途径、数据质量，以及如何与生物多样性指标和物种分布模型 / 多物种分布模型（SDM/MSDM）相整合。</span></p>
+  <div class="hero-tags"><span><span class="en">Specimens</span><span class="zh">标本</span></span><span><span class="en">Traits</span><span class="zh">性状</span></span><span><span class="en">Samples</span><span class="zh">样品</span></span><span><span class="en">DNA sequences</span><span class="zh">DNA 序列</span></span><span><span class="en">eDNA</span><span class="zh">环境DNA</span></span><span><span class="en">Observations</span><span class="zh">观察记录</span></span><span><span class="en">Taxa</span><span class="zh">分类单元</span></span><span><span class="en">References & multimedia</span><span class="zh">参考文献与多媒体</span></span></div>
+  <div class="toolbar"><button type="button" onclick="window.print()"><span class="en">Print / save as PDF</span><span class="zh">打印 / 另存为 PDF</span></button><button type="button" onclick="document.querySelector('#references').scrollIntoView()"><span class="en">Jump to references</span><span class="zh">跳转到参考资源</span></button></div>
+ </div>
+</header>
+<div class="layout">
+<nav aria-label="Contents" data-zh-aria-label="目录">
+ <strong><span class="en">On this page</span><span class="zh">本页目录</span></strong>
+ <a href="#overview"><span class="en">1. Overview</span><span class="zh">1. 概览</span></a><a href="#categories"><span class="en">2. PlutoF data categories</span><span class="zh">2. PlutoF 数据类别</span></a>
+ <a href="#specimens"><span class="en">3. Specimens</span><span class="zh">3. 标本</span></a><a href="#traits"><span class="en">4. Traits</span><span class="zh">4. 性状</span></a><a href="#samples"><span class="en">5. Samples</span><span class="zh">5. 样品</span></a>
+ <a href="#sequences"><span class="en">6. DNA sequences</span><span class="zh">6. DNA 序列</span></a><a href="#edna"><span class="en">7. eDNA</span><span class="zh">7. 环境DNA</span></a><a href="#observations"><span class="en">8. Observations</span><span class="zh">8. 观察记录</span></a>
+ <a href="#taxonomy"><span class="en">9. Taxa & classifications</span><span class="zh">9. 分类单元与分类体系</span></a><a href="#references-media"><span class="en">10. References & multimedia</span><span class="zh">10. 参考文献与多媒体</span></a>
+ <a href="#lifecycle"><span class="en">11. End-to-end lifecycle</span><span class="zh">11. 端到端生命周期</span></a><a href="#standards"><span class="en">12. Standards</span><span class="zh">12. 标准</span></a>
+ <a href="#formats"><span class="en">13. File formats & storage</span><span class="zh">13. 文件格式与存储</span></a><a href="#publishing"><span class="en">14. Publication</span><span class="zh">14. 数据发布</span></a>
+ <a href="#quality"><span class="en">15. Quality & uncertainty</span><span class="zh">15. 质量与不确定性</span></a><a href="#applications"><span class="en">16. Research applications</span><span class="zh">16. 研究应用</span></a>
+ <a href="#architecture"><span class="en">17. Data architecture</span><span class="zh">17. 数据架构</span></a><a href="#example"><span class="en">18. Worked example</span><span class="zh">18. 应用实例</span></a>
+ <a href="#priorities"><span class="en">19. Implementation priorities</span><span class="zh">19. 实施优先级</span></a><a href="#references"><span class="en">20. Resources</span><span class="zh">20. 参考资源</span></a>
+</nav>
+<main>
+<section class="panel" id="overview">
+ <h2><span class="en">1. Executive overview</span><span class="zh">1. 内容概要</span></h2>
+ <p class="lead"><span class="en">The PlutoF categories describe connected entities in a biodiversity information system. They cover the journey from collecting organisms and environmental material through molecular laboratory analysis, taxonomic interpretation and publication.</span><span class="zh">PlutoF 的各个数据类别描述的是生物多样性信息系统中相互关联的实体，涵盖从采集生物体和环境材料，到分子实验室分析、分类学解释，再到数据发布的全过程。</span></p>
+ <div class="callout"><span class="en"><strong>Central distinction:</strong> a specimen, a sample, extracted DNA, a DNA sequence, an eDNA detection and a taxon are different scientific entities. They must be linked, not collapsed into one record.</span><span class="zh"><strong>核心区别：</strong>标本、样品、提取的 DNA、DNA 序列、环境DNA检出结果和分类单元（taxon）是不同的科学实体。它们应当相互关联，而不是合并为一条记录。</span></div>
+ <div class="grid">
+  <div class="tile"><h3><span class="en">Specimen</span><span class="zh">标本（specimen）</span></h3><p><span class="en">An organism or organism-derived voucher that provides physical biological evidence.</span><span class="zh">提供实物生物学证据的生物体或源自生物体的凭证材料。</span></p></div>
+  <div class="tile"><h3><span class="en">Sample</span><span class="zh">样品（sample）</span></h3><p><span class="en">Material collected from an organism or environment, such as water, soil, sediment or tissue.</span><span class="zh">从生物体或环境中采集的材料，如水、土壤、沉积物或组织。</span></p></div>
+  <div class="tile"><h3><span class="en">DNA sequence</span><span class="zh">DNA 序列（DNA sequence）</span></h3><p><span class="en">A digital nucleotide representation produced or curated through molecular analysis.</span><span class="zh">通过分子分析产生或整理的核苷酸数字化表示。</span></p></div>
+  <div class="tile"><h3><span class="en">eDNA detection</span><span class="zh">环境DNA检出（eDNA detection）</span></h3><p><span class="en">Evidence that DNA associated with a taxon was detected in an environmental sample.</span><span class="zh">表明在环境样品中检测到与某一分类单元相关 DNA 的证据。</span></p></div>
+  <div class="tile"><h3><span class="en">Taxon</span><span class="zh">分类单元（taxon）</span></h3><p><span class="en">A biological taxonomic concept or hypothesis assigned to an organism or sequence.</span><span class="zh">赋予生物体或序列的生物分类学概念或假说。</span></p></div>
+  <div class="tile"><h3><span class="en">Occurrence</span><span class="zh">出现记录（occurrence）</span></h3><p><span class="en">A structured assertion of a taxon's presence at a place and time, supported by evidence.</span><span class="zh">以证据为支撑、关于某分类单元在特定时间和地点存在的结构化断言。</span></p></div>
+ </div>
+ <p><span class="en">These distinctions matter for biodiversity monitoring, DNA barcoding, metabarcoding, freshwater and marine assessments, species distribution modelling (SDM), multi-species distribution modelling (MSDM), and long-term ecological monitoring.</span><span class="zh">这些区别对于生物多样性监测、DNA 条形码（DNA barcoding）、宏条形码（metabarcoding）、淡水与海洋评估、物种分布模型（species distribution modelling，SDM）、多物种分布模型（multi-species distribution modelling，MSDM）以及长期生态监测都至关重要。</span></p>
+</section>
+
+<section class="panel" id="categories">
+ <h2><span class="en">2. PlutoF data categories at a glance</span><span class="zh">2. PlutoF 数据类别一览</span></h2>
+ <p><span class="en">The description identifies eight headline categories, with References and Multimedia treated as separate categories in the list (nine headings if counted individually).</span><span class="zh">PlutoF 的说明列出了八个主要类别，其中参考文献（References）和多媒体（Multimedia）在列表中作为两个独立类别出现（若分别计数，共九个标题）。</span></p>
+ <div class="table-wrap"><table><thead><tr><th><span class="en">Category</span><span class="zh">类别</span></th><th><span class="en">Scientific meaning</span><span class="zh">科学含义</span></th><th><span class="en">Typical example</span><span class="zh">典型示例</span></th><th><span class="en">Purpose</span><span class="zh">用途</span></th></tr></thead><tbody>
+ <tr><td><span class="en">Specimens</span><span class="zh">标本</span></td><td><span class="en">Individual organisms or preserved organism-derived material</span><span class="zh">单个生物体或保存的源自生物体的材料</span></td><td><span class="en">Fish, insect, plant voucher, tissue</span><span class="zh">鱼类、昆虫、植物凭证标本、组织</span></td><td><span class="en">Physical biological evidence</span><span class="zh">实物生物学证据</span></td></tr>
+ <tr><td><span class="en">Traits</span><span class="zh">性状</span></td><td><span class="en">Measurable or categorical biological characteristics</span><span class="zh">可测量或分类型的生物学特征</span></td><td><span class="en">Body length, biomass, habitat preference</span><span class="zh">体长、生物量、生境偏好</span></td><td><span class="en">Describe biological properties</span><span class="zh">描述生物学属性</span></td></tr>
+ <tr><td><span class="en">Samples</span><span class="zh">样品</span></td><td><span class="en">Collected biological or environmental material</span><span class="zh">采集的生物或环境材料</span></td><td><span class="en">Water, sediment, soil, tissue</span><span class="zh">水、沉积物、土壤、组织</span></td><td><span class="en">Physical source of analysis</span><span class="zh">分析的实物来源</span></td></tr>
+ <tr><td><span class="en">DNA sequences</span><span class="zh">DNA 序列</span></td><td><span class="en">Digital nucleotide sequences and laboratory results</span><span class="zh">数字化核苷酸序列及实验室结果</span></td><td><span class="en">COI barcode, 12S, 16S, ITS</span><span class="zh">COI 条形码、12S、16S、ITS</span></td><td><span class="en">Molecular identification</span><span class="zh">分子鉴定</span></td></tr>
+ <tr><td><span class="en">eDNA</span><span class="zh">环境DNA</span></td><td><span class="en">Environmental DNA evidence and its lifecycle</span><span class="zh">环境DNA证据及其生命周期</span></td><td><span class="en">Fish DNA detected in river water</span><span class="zh">在河水中检测到的鱼类 DNA</span></td><td><span class="en">Detect organisms without capturing them</span><span class="zh">无需捕获即可检测生物</span></td></tr>
+ <tr><td><span class="en">Observations</span><span class="zh">观察记录</span></td><td><span class="en">Visual, acoustic or other records of organisms</span><span class="zh">对生物的目视、声学或其他记录</span></td><td><span class="en">Sighting, camera trap, sound</span><span class="zh">目击、红外相机、声音</span></td><td><span class="en">Record biodiversity evidence</span><span class="zh">记录生物多样性证据</span></td></tr>
+ <tr><td><span class="en">Taxa & classifications</span><span class="zh">分类单元与分类体系</span></td><td><span class="en">Taxonomic names, concepts and hypotheses</span><span class="zh">分类学名称、概念和假说</span></td><td><span class="en">Species, genus, ASV-based hypothesis</span><span class="zh">种、属、基于 ASV 的假说</span></td><td><span class="en">Organize biodiversity knowledge</span><span class="zh">组织生物多样性知识</span></td></tr>
+ <tr><td><span class="en">References</span><span class="zh">参考文献</span></td><td><span class="en">Published evidence associated with taxa and occurrences</span><span class="zh">与分类单元和出现记录相关的已发表证据</span></td><td><span class="en">Taxonomic revision, occurrence paper</span><span class="zh">分类修订、出现记录论文</span></td><td><span class="en">Scientific traceability</span><span class="zh">科学可追溯性</span></td></tr>
+ <tr><td><span class="en">Multimedia</span><span class="zh">多媒体</span></td><td><span class="en">Images, videos and sounds linked to records</span><span class="zh">与记录关联的图像、视频和声音</span></td><td><span class="en">Voucher photo, underwater audio</span><span class="zh">凭证标本照片、水下音频</span></td><td><span class="en">Supporting evidence</span><span class="zh">辅助证据</span></td></tr>
+ </tbody></table></div>
+</section>
+
+<section class="panel" id="specimens">
+ <h2><span class="en">3. Specimens: physical biological evidence</span><span class="zh">3. 标本：实物生物学证据</span></h2>
+ <p><span class="en">A specimen is an individual organism, or organism-derived material, collected, observed, preserved or maintained in a biological collection.</span><span class="zh">标本是指在生物收藏中被采集、观察、保存或维护的单个生物体或源自生物体的材料。</span></p>
+ <h3><span class="en">Examples</span><span class="zh">示例</span></h3><div class="grid">
+  <div class="tile"><h3><span class="en">Natural history collections</span><span class="zh">自然历史收藏</span></h3><p><span class="en">Preserved fish, insects, molluscs and other organisms.</span><span class="zh">保存的鱼类、昆虫、软体动物及其他生物。</span></p></div>
+  <div class="tile"><h3><span class="en">Herbaria</span><span class="zh">植物标本馆</span></h3><p><span class="en">Plant specimens with collection and identification records.</span><span class="zh">附有采集和鉴定记录的植物标本。</span></p></div>
+  <div class="tile"><h3><span class="en">Biobanks</span><span class="zh">生物样本库</span></h3><p><span class="en">Tissue, blood, muscle, fin clips and other preserved material.</span><span class="zh">组织、血液、肌肉、鳍条剪样及其他保存材料。</span></p></div>
+  <div class="tile"><h3><span class="en">Voucher specimens</span><span class="zh">凭证标本（voucher specimen）</span></h3><p><span class="en">Physical evidence associated with a DNA barcode or publication.</span><span class="zh">与 DNA 条形码或出版物相关联的实物证据。</span></p></div>
+ </div>
+ <h3><span class="en">Illustrative specimen fields</span><span class="zh">标本字段示例</span></h3>
+ <div class="table-wrap"><table><thead><tr><th><span class="en">Field</span><span class="zh">字段</span></th><th><span class="en">Example</span><span class="zh">示例</span></th><th><span class="en">Meaning</span><span class="zh">含义</span></th></tr></thead><tbody>
+ <tr><td>specimenID</td><td>SPEC-0001</td><td><span class="en">Local unique identifier</span><span class="zh">本地唯一标识符</span></td></tr><tr><td>catalogNumber</td><td>NHM-2026-001</td><td><span class="en">Collection accession</span><span class="zh">馆藏登记号</span></td></tr>
+ <tr><td>scientificName</td><td><i>Gasterosteus aculeatus</i></td><td><span class="en">Identified name</span><span class="zh">鉴定名称</span></td></tr><tr><td>basisOfRecord</td><td>PreservedSpecimen</td><td><span class="en">Nature of the record</span><span class="zh">记录性质</span></td></tr>
+ <tr><td>institutionCode</td><td>NHM</td><td><span class="en">Holding institution</span><span class="zh">收藏机构</span></td></tr><tr><td>eventDate</td><td>2026-05-10</td><td><span class="en">Collection date</span><span class="zh">采集日期</span></td></tr>
+ <tr><td>decimalLatitude / Longitude</td><td>52.1 / 4.3</td><td><span class="en">Collection location</span><span class="zh">采集地点</span></td></tr><tr><td>associatedSequences</td><td><span class="en">ENA accession</span><span class="zh">ENA 登录号</span></td><td><span class="en">Linked molecular record</span><span class="zh">关联的分子记录</span></td></tr>
+ </tbody></table></div>
+ <div class="note"><span class="en"><strong>Do not confuse specimen and eDNA evidence.</strong> A captured fish can be a specimen with tissue-derived DNA. A water sample containing fish DNA is an environmental sample; it does not create a physical fish specimen for every detected taxon.</span><span class="zh"><strong>不要混淆标本证据与环境DNA证据。</strong>一条被捕获的鱼可以作为标本，并提供源自组织的 DNA；而含有鱼类 DNA 的水样是环境样品，它不会为每个检出的分类单元产生一件实物鱼类标本。</span></div>
+</section>
+
+<section class="panel" id="traits">
+ <h2><span class="en">4. Traits: biological and environmental characteristics</span><span class="zh">4. 性状：生物学与环境特征</span></h2>
+ <p><span class="en">Traits describe measurable or categorical characteristics of organisms, taxa, samples, habitats and interactions. They can be associated with individual specimens, taxa, communities or environmental context.</span><span class="zh">性状（trait）描述生物体、分类单元、样品、生境及种间相互作用的可测量或分类型特征，可与单个标本、分类单元、群落或环境背景相关联。</span></p>
+ <div class="table-wrap"><table><thead><tr><th><span class="en">Trait category</span><span class="zh">性状类别</span></th><th><span class="en">Examples</span><span class="zh">示例</span></th><th><span class="en">Application</span><span class="zh">应用</span></th></tr></thead><tbody>
+ <tr><td><span class="en">Morphological</span><span class="zh">形态性状</span></td><td><span class="en">Body length, body mass, wing length</span><span class="zh">体长、体重、翼长</span></td><td><span class="en">Identification and functional ecology</span><span class="zh">物种鉴定与功能生态学</span></td></tr>
+ <tr><td><span class="en">Physiological</span><span class="zh">生理性状</span></td><td><span class="en">Metabolic rate, temperature tolerance</span><span class="zh">代谢速率、温度耐受性</span></td><td><span class="en">Environmental responses</span><span class="zh">环境响应</span></td></tr>
+ <tr><td><span class="en">Ecological</span><span class="zh">生态性状</span></td><td><span class="en">Habitat preference, trophic level</span><span class="zh">生境偏好、营养级</span></td><td><span class="en">Ecological modelling</span><span class="zh">生态建模</span></td></tr>
+ <tr><td><span class="en">Life-history</span><span class="zh">生活史性状</span></td><td><span class="en">Lifespan, reproductive rate</span><span class="zh">寿命、繁殖率</span></td><td><span class="en">Population dynamics</span><span class="zh">种群动态</span></td></tr>
+ <tr><td><span class="en">Functional</span><span class="zh">功能性状</span></td><td><span class="en">Feeding guild, dispersal ability</span><span class="zh">摄食功能群、扩散能力</span></td><td><span class="en">Functional diversity</span><span class="zh">功能多样性</span></td></tr>
+ <tr><td><span class="en">Molecular</span><span class="zh">分子性状</span></td><td><span class="en">GC content, barcode length</span><span class="zh">GC 含量、条形码长度</span></td><td><span class="en">Molecular characterization</span><span class="zh">分子特征描述</span></td></tr>
+ </tbody></table></div>
+ <p><span class="en">Keep organismal traits distinct from environmental measurements: water temperature is an environmental variable; thermal tolerance is a biological trait.</span><span class="zh">应将生物体性状与环境测量值区分开：水温是环境变量，而热耐受性是生物学性状。</span></p>
+ <p><span class="en">Trait integration can support functional richness, functional dispersion, functional evenness and community-weighted mean traits. Use stable taxonomic identifiers to link trait values to taxa, and retain units, methods, sources and uncertainty.</span><span class="zh">整合性状数据可支持功能丰富度、功能离散度、功能均匀度以及群落加权平均性状等指标的计算。应使用稳定的分类标识符将性状值与分类单元关联，并保留单位、方法、来源和不确定性信息。</span></p>
+</section>
+
+<section class="panel" id="samples">
+ <h2><span class="en">5. Samples: the physical foundation of eDNA</span><span class="zh">5. 样品：环境DNA的实物基础</span></h2>
+ <p><span class="en">A sample is a physical quantity of material collected from an organism, environment or biological community for subsequent analysis.</span><span class="zh">样品是从生物体、环境或生物群落中采集、用于后续分析的一定量实物材料。</span></p>
+ <div class="grid">
+  <div class="tile"><h3><span class="en">Water</span><span class="zh">水体</span></h3><p><span class="en">Freshwater, seawater and groundwater; fish, amphibian and plankton eDNA.</span><span class="zh">淡水、海水和地下水；鱼类、两栖动物和浮游生物的环境DNA。</span></p></div>
+  <div class="tile"><h3><span class="en">Sediment</span><span class="zh">沉积物</span></h3><p><span class="en">Riverbed, lake and seabed material; benthic and historical DNA.</span><span class="zh">河床、湖泊和海床物质；底栖生物 DNA 和历史 DNA。</span></p></div>
+  <div class="tile"><h3><span class="en">Soil</span><span class="zh">土壤</span></h3><p><span class="en">Fungi, bacteria, protists and soil fauna.</span><span class="zh">真菌、细菌、原生生物和土壤动物。</span></p></div>
+  <div class="tile"><h3><span class="en">Air</span><span class="zh">空气</span></h3><p><span class="en">Airborne particles, pollen and fungi.</span><span class="zh">空气颗粒物、花粉和真菌。</span></p></div>
+  <div class="tile"><h3><span class="en">Tissue</span><span class="zh">组织</span></h3><p><span class="en">Muscle, fin, leaf and root material for specimen-derived DNA.</span><span class="zh">用于获取标本来源 DNA 的肌肉、鳍、叶片和根部材料。</span></p></div>
+  <div class="tile"><h3><span class="en">Other substrates</span><span class="zh">其他基质</span></h3><p><span class="en">Faeces, biofilms, plankton and mucus.</span><span class="zh">粪便、生物膜、浮游生物和黏液。</span></p></div>
+ </div>
+ <h3><span class="en">Illustrative sample metadata</span><span class="zh">样品元数据示例</span></h3>
+ <div class="table-wrap"><table><thead><tr><th><span class="en">Field</span><span class="zh">字段</span></th><th><span class="en">Example</span><span class="zh">示例</span></th></tr></thead><tbody>
+ <tr><td>sampleID / projectID / eventID</td><td>SMP-001 / BMD-FW-001 / EVT-001</td></tr>
+ <tr><td>sampleType / envMedium</td><td><span class="en">Water / Freshwater</span><span class="zh">水体 / 淡水</span></td></tr><tr><td>collectionDate</td><td>2026-05-10</td></tr>
+ <tr><td>location</td><td><span class="en">Latitude, longitude, coordinate uncertainty</span><span class="zh">纬度、经度、坐标不确定性</span></td></tr><tr><td>depth</td><td>1.5 m</td></tr>
+ <tr><td>sampleVolume</td><td>2 L</td></tr><tr><td>samplingMethod</td><td><span class="en">Sterile water collection</span><span class="zh">无菌采水</span></td></tr>
+ <tr><td>preservationMethod</td><td><span class="en">Protocol-specific preservative / filtration</span><span class="zh">按规程使用的保存剂 / 过滤</span></td></tr><tr><td>storageTemperature</td><td><span class="en">Recorded value and unit</span><span class="zh">记录的数值及单位</span></td></tr>
+ </tbody></table></div>
+ <h3><span class="en">Sampling event hierarchy</span><span class="zh">采样事件层级结构</span></h3>
+ <div class="diagram"><div class="mermaid">
+ flowchart TD
+  A["Sampling event EVT-001<br/>River station · 10 May 2026"] --> B["SMP-001<br/>Water replicate A"]
+  A --> C["SMP-002<br/>Water replicate B"]
+  A --> D["SMP-003<br/>Sediment replicate A"]
+  A --> E["SMP-004<br/>Sediment replicate B"]
+ </div><script type="text/plain" class="mmd-zh">
+ flowchart TD
+  A["采样事件 EVT-001<br/>河流站点 · 2026年5月10日"] --> B["SMP-001<br/>水样重复 A"]
+  A --> C["SMP-002<br/>水样重复 B"]
+  A --> D["SMP-003<br/>沉积物重复 A"]
+  A --> E["SMP-004<br/>沉积物重复 B"]
+ </script></div>
+ <p><span class="en">Each sample can generate multiple extractions, PCR replicates, marker assays, sequencing libraries and sequence outputs. Persistent sample identifiers and parent-child links are therefore essential.</span><span class="zh">每个样品都可能产生多次 DNA 提取、多个 PCR 重复、多种标记检测、多个测序文库和多组序列输出。因此，持久的样品标识符和父子关联关系必不可少。</span></p>
+</section>
+
+<section class="panel" id="sequences">
+ <h2><span class="en">6. DNA sequences: molecular information</span><span class="zh">6. DNA 序列：分子信息</span></h2>
+ <p><span class="en">DNA sequences are digital representations of nucleotide arrangements. The standard DNA alphabet is A (adenine), T (thymine), C (cytosine), G (guanine), and N (unknown or ambiguous nucleotide).</span><span class="zh">DNA 序列是核苷酸排列顺序的数字化表示。标准 DNA 字母表包括 A（腺嘌呤）、T（胸腺嘧啶）、C（胞嘧啶）、G（鸟嘌呤）以及 N（未知或不确定的核苷酸）。</span></p>
+ <div class="table-wrap"><table><thead><tr><th><span class="en">Sequence/data category</span><span class="zh">序列 / 数据类别</span></th><th><span class="en">Description</span><span class="zh">说明</span></th><th><span class="en">Typical application</span><span class="zh">典型应用</span></th></tr></thead><tbody>
+ <tr><td><span class="en">DNA barcode</span><span class="zh">DNA 条形码</span></td><td><span class="en">Standardized gene region from an individual</span><span class="zh">来自单个个体的标准化基因区域</span></td><td><span class="en">Species identification</span><span class="zh">物种鉴定</span></td></tr>
+ <tr><td><span class="en">Amplicon sequence</span><span class="zh">扩增子序列</span></td><td><span class="en">PCR-amplified DNA fragment</span><span class="zh">经 PCR 扩增的 DNA 片段</span></td><td><span class="en">Metabarcoding</span><span class="zh">宏条形码</span></td></tr>
+ <tr><td>ASV</td><td><span class="en">Amplicon Sequence Variant inferred after denoising</span><span class="zh">扩增子序列变体（amplicon sequence variant），经去噪（denoising）推断得到</span></td><td><span class="en">Fine-resolution marker diversity</span><span class="zh">高分辨率的标记多样性</span></td></tr>
+ <tr><td>OTU</td><td><span class="en">Cluster of similar sequences</span><span class="zh">操作分类单元（operational taxonomic unit），即相似序列的聚类</span></td><td><span class="en">Community profiling</span><span class="zh">群落组成分析</span></td></tr>
+ <tr><td><span class="en">Genome</span><span class="zh">基因组</span></td><td><span class="en">Complete or partial genomic sequence</span><span class="zh">完整或部分基因组序列</span></td><td><span class="en">Genomics</span><span class="zh">基因组学</span></td></tr>
+ <tr><td><span class="en">Metagenome</span><span class="zh">宏基因组</span></td><td><span class="en">DNA sequence collection from a mixed sample</span><span class="zh">来自混合样品的 DNA 序列集合</span></td><td><span class="en">Community genomics</span><span class="zh">群落基因组学</span></td></tr>
+ <tr><td><span class="en">Transcriptome</span><span class="zh">转录组</span></td><td><span class="en">RNA-derived expressed sequence information</span><span class="zh">源自 RNA 的表达序列信息</span></td><td><span class="en">Gene expression</span><span class="zh">基因表达</span></td></tr>
+ </tbody></table></div>
+ <h3><span class="en">DNA barcoding versus metabarcoding</span><span class="zh">DNA 条形码与宏条形码的比较</span></h3>
+ <div class="grid">
+  <div class="tile"><h3><span class="en">DNA barcoding</span><span class="zh">DNA 条形码</span></h3><p><span class="en">One identified organism → DNA extraction → barcode region (for example COI) → sequence → identification. The physical specimen can be linked directly to the sequence.</span><span class="zh">一个已鉴定的生物体 → DNA 提取 → 条形码区域（例如 COI）→ 序列 → 鉴定。实物标本可与序列直接关联。</span></p></div>
+  <div class="tile"><h3><span class="en">DNA metabarcoding</span><span class="zh">DNA 宏条形码</span></h3><p><span class="en">Mixed sample → environmental DNA extraction → marker amplification → high-throughput sequencing → many reads → ASVs/OTUs → taxonomic assignments.</span><span class="zh">混合样品 → 环境DNA提取 → 标记扩增 → 高通量测序 → 大量读段（reads）→ ASV/OTU → 分类注释（taxonomic assignment）。</span></p></div>
+ </div>
+ <h3><span class="en">Laboratory metadata to retain</span><span class="zh">需保留的实验室元数据</span></h3>
+ <div class="table-wrap"><table><thead><tr><th><span class="en">Stage</span><span class="zh">阶段</span></th><th><span class="en">Record</span><span class="zh">记录内容</span></th></tr></thead><tbody>
+ <tr><td><span class="en">DNA extraction</span><span class="zh">DNA 提取</span></td><td><span class="en">Extraction ID, sample ID, kit, protocol, date, operator</span><span class="zh">提取 ID、样品 ID、试剂盒、操作规程、日期、操作人员</span></td></tr>
+ <tr><td><span class="en">Quantification</span><span class="zh">定量</span></td><td><span class="en">Concentration, purity, measurement method</span><span class="zh">浓度、纯度、测量方法</span></td></tr>
+ <tr><td><span class="en">PCR / assay</span><span class="zh">PCR / 检测</span></td><td><span class="en">Target marker, primers, protocol, cycle conditions, replicates</span><span class="zh">目标标记、引物、操作规程、循环条件、重复</span></td></tr>
+ <tr><td><span class="en">Controls</span><span class="zh">对照</span></td><td><span class="en">Field, filtration, extraction and PCR controls; positive controls</span><span class="zh">野外、过滤、提取和 PCR 对照；阳性对照</span></td></tr>
+ <tr><td><span class="en">Library preparation</span><span class="zh">文库制备</span></td><td><span class="en">Library ID, adapters and index information</span><span class="zh">文库 ID、接头及索引（index）信息</span></td></tr>
+ <tr><td><span class="en">Sequencing</span><span class="zh">测序</span></td><td><span class="en">Platform, instrument, run ID and read configuration</span><span class="zh">测序平台、仪器、运行 ID 及读段配置</span></td></tr>
+ <tr><td><span class="en">Bioinformatics</span><span class="zh">生物信息学</span></td><td><span class="en">Software, version, parameters, filtering and denoising</span><span class="zh">软件、版本、参数、过滤和去噪</span></td></tr>
+ <tr><td><span class="en">Taxonomic assignment</span><span class="zh">分类注释</span></td><td><span class="en">Reference database, version, algorithm and confidence</span><span class="zh">参考数据库、版本、算法和置信度</span></td></tr>
+ </tbody></table></div>
+ <p><span class="en">Keep stable sequence identifiers, nucleotide sequences and processing provenance. ASV and OTU labels alone are not sufficient persistent identifiers.</span><span class="zh">应保留稳定的序列标识符、核苷酸序列以及处理过程的溯源信息（provenance）。仅靠 ASV 和 OTU 标签不足以作为持久标识符。</span></p>
+</section>
+
+<section class="panel" id="edna">
+ <h2><span class="en">7. eDNA: environmental DNA data</span><span class="zh">7. 环境DNA：环境DNA数据</span></h2>
+ <p><span class="en">Environmental DNA is DNA obtained from environmental material rather than directly from a captured and individually identified target organism. It may originate from skin cells, mucus, scales, faeces, saliva, urine, gametes, decaying organisms and microorganisms.</span><span class="zh">环境DNA是从环境材料中获得的 DNA，而不是直接来自被捕获并逐一鉴定的目标生物。它可能来源于皮肤细胞、黏液、鳞片、粪便、唾液、尿液、配子、腐烂的生物体以及微生物。</span></p>
+ <div class="callout"><span class="en"><strong>eDNA is a DNA source/context, not one specific laboratory method.</strong> The same environmental sample can be investigated using metabarcoding, qPCR, ddPCR or other molecular approaches.</span><span class="zh"><strong>环境DNA指的是 DNA 的来源 / 背景，而非某一种特定的实验方法。</strong>同一个环境样品可以用宏条形码、qPCR、ddPCR 或其他分子方法进行研究。</span></div>
+ <h3><span class="en">Main analytical methods</span><span class="zh">主要分析方法</span></h3>
+ <div class="grid">
+  <div class="tile"><h3><span class="en">Metabarcoding</span><span class="zh">宏条形码</span></h3><p><span class="en">Broad or group-specific primers detect multiple taxa. Outputs include reads, ASVs/OTUs, taxonomic assignments and community composition.</span><span class="zh">使用通用引物或类群特异性引物检测多个分类单元。输出包括读段、ASV/OTU、分类注释和群落组成。</span></p><span class="pill"><span class="en">Community screening</span><span class="zh">群落筛查</span></span></div>
+  <div class="tile"><h3>qPCR</h3><p><span class="en">Species- or target-specific primers/probes. Outputs include Ct/Cq values, amplification curves and estimated target concentration.</span><span class="zh">实时荧光定量 PCR（quantitative PCR），使用物种或目标特异性引物 / 探针。输出包括 Ct/Cq 值、扩增曲线和估算的目标浓度。</span></p><span class="pill"><span class="en">Targeted detection</span><span class="zh">靶向检测</span></span></div>
+  <div class="tile"><h3>ddPCR</h3><p><span class="en">Partitions a reaction and estimates target concentration from positive and negative partitions.</span><span class="zh">微滴数字 PCR（droplet digital PCR），将反应体系分割成大量微滴，并根据阳性和阴性微滴估算目标浓度。</span></p><span class="pill"><span class="en">Target quantification</span><span class="zh">目标定量</span></span></div>
+ </div>
+ <h3><span class="en">GBIF DNA-derived data categories</span><span class="zh">GBIF DNA 衍生数据类别</span></h3>
+ <p><span class="en">GBIF's DNA-derived data guidance describes several publication patterns. They are useful for choosing how molecular results should be represented.</span><span class="zh">GBIF 的 DNA 衍生数据指南描述了几种发布模式，可用于确定分子结果应以何种方式表示。</span></p>
+ <div class="table-wrap"><table><thead><tr><th><span class="en">Category</span><span class="zh">类别</span></th><th><span class="en">Data pattern</span><span class="zh">数据模式</span></th><th><span class="en">Example</span><span class="zh">示例</span></th></tr></thead><tbody>
+ <tr><td>I</td><td><span class="en">DNA-derived occurrences</span><span class="zh">DNA 衍生出现记录</span></td><td><span class="en">Fish taxon occurrence inferred from metabarcoding</span><span class="zh">由宏条形码推断的鱼类分类单元出现记录</span></td></tr>
+ <tr><td>II</td><td><span class="en">Enriched occurrences</span><span class="zh">补充型出现记录</span></td><td><span class="en">DNA evidence linked to a specimen or observation</span><span class="zh">与标本或观察记录关联的 DNA 证据</span></td></tr>
+ <tr><td>III</td><td><span class="en">Targeted detection</span><span class="zh">靶向检测</span></td><td><span class="en">Species-specific qPCR/ddPCR detection</span><span class="zh">物种特异性 qPCR/ddPCR 检测</span></td></tr>
+ <tr><td>IV</td><td><span class="en">Name references</span><span class="zh">名称引用</span></td><td><span class="en">ASV, OTU or BIN identifiers used as molecular names</span><span class="zh">将 ASV、OTU 或 BIN 标识符用作分子名称</span></td></tr>
+ <tr><td>V</td><td><span class="en">Metadata-only</span><span class="zh">仅元数据</span></td><td><span class="en">Study or dataset metadata without occurrence-level molecular results</span><span class="zh">仅含研究或数据集元数据，不含出现记录层级的分子结果</span></td></tr>
+ </tbody></table></div>
+ <h3><span class="en">Important eDNA data entities</span><span class="zh">重要的环境DNA数据实体</span></h3>
+ <p><span class="en">Project · sampling event · environmental sample · DNA extraction · assay · PCR replicate · sequencing run · sequence · ASV/OTU · taxonomic assignment · occurrence · environmental measurement.</span><span class="zh">项目 · 采样事件（sampling event）· 环境样品 · DNA 提取 · 检测（assay）· PCR 重复 · 测序运行 · 序列 · ASV/OTU · 分类注释 · 出现记录 · 环境测量。</span></p>
+ <div class="note"><span class="en"><strong>Read counts are not organism abundance.</strong> Read numbers are affected by primer bias, extraction and amplification efficiency, marker copy number, DNA shedding and degradation, transport, sequencing depth and filtering. Report reads and denominators, but do not automatically interpret them as individual counts or biomass.</span><span class="zh"><strong>读段数不等于生物丰度。</strong>读段数量会受到引物偏好、提取和扩增效率、标记拷贝数、DNA 释放与降解、迁移扩散、测序深度和过滤等因素的影响。应报告读段数及其分母，但不要将其直接解释为个体数量或生物量。</span></div>
+</section>
+
+<section class="panel" id="observations">
+ <h2><span class="en">8. Observations: conventional biodiversity records</span><span class="zh">8. 观察记录：传统生物多样性记录</span></h2>
+ <p><span class="en">Observations capture organisms through direct or indirect evidence, including visual identification, photographs, acoustic recordings, citizen-science records, camera traps, field surveys and underwater video.</span><span class="zh">观察记录通过直接或间接证据记录生物，包括目视鉴定、照片、声学录音、公民科学记录、红外相机、野外调查和水下视频。</span></p>
+ <div class="table-wrap"><table><thead><tr><th><span class="en">Aspect</span><span class="zh">方面</span></th><th><span class="en">Observation</span><span class="zh">观察记录</span></th><th><span class="en">eDNA</span><span class="zh">环境DNA</span></th></tr></thead><tbody>
+ <tr><td><span class="en">Evidence</span><span class="zh">证据</span></td><td><span class="en">Visual, acoustic or other observation</span><span class="zh">目视、声学或其他观察</span></td><td><span class="en">Molecular evidence</span><span class="zh">分子证据</span></td></tr>
+ <tr><td><span class="en">Identification</span><span class="zh">鉴定方式</span></td><td><span class="en">Morphology, behaviour, sound</span><span class="zh">形态、行为、声音</span></td><td><span class="en">Sequence or molecular assay</span><span class="zh">序列或分子检测</span></td></tr>
+ <tr><td><span class="en">Detection failure</span><span class="zh">检测失败</span></td><td><span class="en">Organism not seen/heard</span><span class="zh">未看到 / 未听到生物</span></td><td><span class="en">DNA not captured or amplified</span><span class="zh">DNA 未被捕获或未被扩增</span></td></tr>
+ <tr><td><span class="en">False positives</span><span class="zh">假阳性</span></td><td><span class="en">Misidentification, observer error</span><span class="zh">错误鉴定、观察者误差</span></td><td><span class="en">Contamination, incorrect assignment</span><span class="zh">污染、错误的分类注释</span></td></tr>
+ <tr><td><span class="en">Spatial interpretation</span><span class="zh">空间解释</span></td><td><span class="en">Observation location</span><span class="zh">观察地点</span></td><td><span class="en">Sample location, potentially affected by DNA transport</span><span class="zh">采样地点，可能受 DNA 迁移扩散的影响</span></td></tr>
+ </tbody></table></div>
+ <p><span class="en">Combining observation and eDNA can broaden taxonomic coverage. Statistical analyses should nevertheless account for method-specific detection processes and survey effort.</span><span class="zh">将观察记录与环境DNA相结合可以扩大分类覆盖范围。但统计分析仍应考虑各方法特有的检测过程和调查努力量。</span></p>
+</section>
+
+<section class="panel" id="taxonomy">
+ <h2><span class="en">9. Taxa and classifications</span><span class="zh">9. 分类单元与分类体系</span></h2>
+ <p><span class="en">Taxa are named or otherwise recognized biological classification units. DNA-based taxonomic assignments are often inferred from sequence similarity and reference databases.</span><span class="zh">分类单元是已命名或以其他方式被认可的生物分类单位。基于 DNA 的分类注释通常根据序列相似性和参考数据库推断得出。</span></p>
+ <h3><span class="en">Taxonomic resolution</span><span class="zh">分类分辨率</span></h3>
+ <div class="table-wrap"><table><thead><tr><th><span class="en">Resolution</span><span class="zh">分辨率</span></th><th><span class="en">Example</span><span class="zh">示例</span></th><th><span class="en">Interpretation</span><span class="zh">解释</span></th></tr></thead><tbody>
+ <tr><td><span class="en">Species</span><span class="zh">种</span></td><td><i>Salmo trutta</i></td><td><span class="en">Species-level assignment supported</span><span class="zh">支持种级注释</span></td></tr>
+ <tr><td><span class="en">Genus</span><span class="zh">属</span></td><td><i>Salmo</i> sp.</td><td><span class="en">Genus supported; species unresolved</span><span class="zh">支持属级注释；种未确定</span></td></tr>
+ <tr><td><span class="en">Family</span><span class="zh">科</span></td><td>Salmonidae</td><td><span class="en">Family-level assignment</span><span class="zh">科级注释</span></td></tr>
+ <tr><td><span class="en">Unclassified</span><span class="zh">未分类</span></td><td>ASV_001</td><td><span class="en">No reliable formal identification</span><span class="zh">无可靠的正式鉴定</span></td></tr>
+ </tbody></table></div>
+ <h3><span class="en">ASV, OTU, BIN and Species Hypothesis</span><span class="zh">ASV、OTU、BIN 与物种假说（Species Hypothesis）</span></h3>
+ <div class="table-wrap"><table><thead><tr><th><span class="en">Concept</span><span class="zh">概念</span></th><th><span class="en">Meaning</span><span class="zh">含义</span></th></tr></thead><tbody>
+ <tr><td>ASV</td><td><span class="en">Exact inferred marker sequence variant after denoising.</span><span class="zh">经去噪后推断出的精确标记序列变体。</span></td></tr>
+ <tr><td>OTU</td><td><span class="en">Cluster of similar sequences, usually based on a stated similarity threshold.</span><span class="zh">相似序列的聚类，通常基于明确给出的相似度阈值。</span></td></tr>
+ <tr><td>BIN</td><td><span class="en">Barcode Index Number; a molecular cluster used by BOLD.</span><span class="zh">条形码索引号（Barcode Index Number），BOLD 使用的分子聚类单元。</span></td></tr>
+ <tr><td><span class="en">Species Hypothesis</span><span class="zh">物种假说</span></td><td><span class="en">Curated molecular taxonomic hypothesis; not necessarily a formally described species.</span><span class="zh">经人工整理的分子分类学假说，不一定对应已正式描述的物种。</span></td></tr>
+ <tr><td><span class="en">Scientific name</span><span class="zh">学名</span></td><td><span class="en">Formal taxonomic name associated with a taxonomic concept.</span><span class="zh">与某一分类学概念相关联的正式分类学名称。</span></td></tr>
+ </tbody></table></div>
+ <div class="diagram"><div class="mermaid">
+ flowchart TD
+  A["DNA sequence"] --> B["Denoising / clustering"]
+  B --> C["ASV: sequence variant"]
+  B --> D["OTU: sequence cluster"]
+  C --> E["Reference database matching"]
+  D --> E
+  E --> F["Taxonomic assignment"]
+  F --> G["Species / genus / family / unclassified"]
+ </div><script type="text/plain" class="mmd-zh">
+ flowchart TD
+  A["DNA 序列"] --> B["去噪 / 聚类"]
+  B --> C["ASV：序列变体"]
+  B --> D["OTU：序列聚类"]
+  C --> E["参考数据库比对"]
+  D --> E
+  E --> F["分类注释"]
+  F --> G["种 / 属 / 科 / 未分类"]
+ </script></div>
+ <h3><span class="en">Reference databases and backbones</span><span class="zh">参考数据库与分类骨架</span></h3>
+ <ul>
+  <li><a href="https://www.ncbi.nlm.nih.gov/genbank/" target="_blank" rel="noopener">NCBI GenBank</a> — <span class="en">broad nucleotide sequence repository.</span><span class="zh">综合性核苷酸序列数据库。</span></li>
+  <li><a href="https://www.boldsystems.org/" target="_blank" rel="noopener">BOLD Systems</a> — <span class="en">DNA barcode reference library.</span><span class="zh">DNA 条形码参考文库。</span></li>
+  <li><a href="https://unite.ut.ee/" target="_blank" rel="noopener">UNITE</a> — <span class="en">fungal ITS reference database.</span><span class="zh">真菌 ITS 参考数据库。</span></li>
+  <li><a href="https://www.arb-silva.de/" target="_blank" rel="noopener">SILVA</a> — <span class="en">ribosomal RNA reference database.</span><span class="zh">核糖体 RNA 参考数据库。</span></li>
+  <li><a href="https://pr2-database.org/" target="_blank" rel="noopener">PR2</a> — <span class="en">protist ribosomal reference database.</span><span class="zh">原生生物核糖体参考数据库。</span></li>
+  <li><a href="https://www.marinespecies.org/" target="_blank" rel="noopener">WoRMS</a> — <span class="en">marine taxonomic register; AphiaIDs support marine taxon reconciliation.</span><span class="zh">世界海洋物种名录；其 AphiaID 可用于海洋分类单元的名称核对与统一。</span></li>
+  <li><a href="https://www.gbif.org/" target="_blank" rel="noopener">GBIF</a> <span class="en">and</span><span class="zh">与</span> <a href="https://www.catalogueoflife.org/" target="_blank" rel="noopener">Catalogue of Life</a> — <span class="en">broader biodiversity taxonomic backbones.</span><span class="zh">覆盖面更广的生物多样性分类骨架。</span></li>
+ </ul>
+ <p><span class="en">Preserve the original assignment, database name and version, match method, confidence and later taxonomic corrections. Never overwrite the original molecular result with a newer interpretation.</span><span class="zh">应保留原始注释结果、数据库名称和版本、匹配方法、置信度以及之后的分类修正。切勿用更新的解释覆盖原始分子结果。</span></p>
+</section>
+
+<section class="panel" id="references-media">
+ <h2><span class="en">10. References and multimedia</span><span class="zh">10. 参考文献与多媒体</span></h2>
+ <h3><span class="en">References</span><span class="zh">参考文献</span></h3>
+ <p><span class="en">References link taxa, occurrences and methods to published scientific evidence. A useful record includes DOI, title, authors, year, journal, URL and the taxa or records it supports.</span><span class="zh">参考文献将分类单元、出现记录和方法与已发表的科学证据相关联。一条有用的文献记录应包括 DOI、标题、作者、年份、期刊、URL，以及它所支持的分类单元或记录。</span></p>
+ <p><span class="en">Distinguish the reference used to identify a sequence from the publication that reports an ecological occurrence: they may be different sources.</span><span class="zh">应区分用于鉴定序列的参考文献和报告生态出现记录的出版物：二者可能来自不同来源。</span></p>
+ <h3><span class="en">Multimedia</span><span class="zh">多媒体</span></h3>
+ <div class="table-wrap"><table><thead><tr><th><span class="en">Media</span><span class="zh">媒体</span></th><th><span class="en">Linked entity</span><span class="zh">关联实体</span></th><th><span class="en">Purpose</span><span class="zh">用途</span></th></tr></thead><tbody>
+ <tr><td><span class="en">Specimen photograph</span><span class="zh">标本照片</span></td><td><span class="en">Specimen</span><span class="zh">标本</span></td><td><span class="en">Physical evidence and identification</span><span class="zh">实物证据与鉴定</span></td></tr>
+ <tr><td><span class="en">Sampling-site photograph</span><span class="zh">采样点照片</span></td><td><span class="en">Sampling event</span><span class="zh">采样事件</span></td><td><span class="en">Site documentation</span><span class="zh">站点记录</span></td></tr>
+ <tr><td><span class="en">Filtration photograph</span><span class="zh">过滤过程照片</span></td><td><span class="en">Sample</span><span class="zh">样品</span></td><td><span class="en">Sampling method evidence</span><span class="zh">采样方法证据</span></td></tr>
+ <tr><td><span class="en">Gel image</span><span class="zh">凝胶电泳图</span></td><td><span class="en">PCR experiment</span><span class="zh">PCR 实验</span></td><td><span class="en">Molecular quality evidence</span><span class="zh">分子质量证据</span></td></tr>
+ <tr><td><span class="en">Chromatogram</span><span class="zh">测序峰图</span></td><td><span class="en">Sequence</span><span class="zh">序列</span></td><td><span class="en">Sequence validation</span><span class="zh">序列验证</span></td></tr>
+ <tr><td><span class="en">Underwater video / audio</span><span class="zh">水下视频 / 音频</span></td><td><span class="en">Observation</span><span class="zh">观察记录</span></td><td><span class="en">Marine biodiversity evidence</span><span class="zh">海洋生物多样性证据</span></td></tr>
+ </tbody></table></div>
+ <p><span class="en">Give multimedia its own identifiers and metadata; do not rely solely on unstructured attachments.</span><span class="zh">应为多媒体分配独立的标识符和元数据，不要仅依赖非结构化附件。</span></p>
+</section>
+
+<section class="panel" id="lifecycle">
+ <h2><span class="en">11. Complete eDNA lifecycle and entity relationships</span><span class="zh">11. 完整的环境DNA生命周期与实体关系</span></h2>
+ <p><span class="en">The PlutoF categories are best understood as a connected research information system. The diagram below is a conceptual workflow, not a depiction of PlutoF's internal database schema.</span><span class="zh">最好将 PlutoF 的各类别理解为一个相互关联的研究信息系统。下图是概念性工作流程，并非 PlutoF 内部数据库结构的描绘。</span></p>
+ <div class="diagram"><div class="mermaid">
+ flowchart TD
+  A["Research project"] --> B["Sampling event"]
+  B --> C["Environmental sample"]
+  B --> D["Environmental measurements"]
+  C --> E["Sample processing"]
+  E --> F["DNA extraction"]
+  F --> G["PCR / assay"]
+  G --> H["Library preparation"]
+  H --> I["Sequencing"]
+  I --> J["Raw sequence reads"]
+  J --> K["Quality control"]
+  K --> L["ASV / OTU generation"]
+  L --> M["Taxonomic assignment"]
+  M --> N["Taxon occurrence"]
+  N --> O["Biodiversity indicators"]
+  O --> P["SDM / MSDM / monitoring"]
+  Q["Voucher specimens"] --> R["DNA barcode reference"]
+  R --> M
+  S["Taxonomy and classification"] --> M
+  T["References and multimedia"] -.-> B
+  T -.-> C
+  T -.-> M
+ </div><script type="text/plain" class="mmd-zh">
+ flowchart TD
+  A["研究项目"] --> B["采样事件"]
+  B --> C["环境样品"]
+  B --> D["环境测量"]
+  C --> E["样品处理"]
+  E --> F["DNA 提取"]
+  F --> G["PCR / 检测"]
+  G --> H["文库制备"]
+  H --> I["测序"]
+  I --> J["原始序列读段"]
+  J --> K["质量控制"]
+  K --> L["生成 ASV / OTU"]
+  L --> M["分类注释"]
+  M --> N["分类单元出现记录"]
+  N --> O["生物多样性指标"]
+  O --> P["SDM / MSDM / 监测"]
+  Q["凭证标本"] --> R["DNA 条形码参考"]
+  R --> M
+  S["分类学与分类体系"] --> M
+  T["参考文献与多媒体"] -.-> B
+  T -.-> C
+  T -.-> M
+ </script></div>
+ <h3><span class="en">Conceptual entity relationship model</span><span class="zh">概念性实体关系模型</span></h3>
+ <div class="diagram"><div class="mermaid">
+ erDiagram
+  PROJECT ||--o{ SAMPLING_EVENT : "contains"
+  SAMPLING_EVENT ||--o{ SAMPLE : "produces"
+  SAMPLE ||--o{ DNA_EXTRACTION : "processed into"
+  DNA_EXTRACTION ||--o{ PCR_ASSAY : "used in"
+  PCR_ASSAY ||--o{ SEQUENCING_LIBRARY : "generates"
+  SEQUENCING_LIBRARY ||--o{ SEQUENCE_RESULT : "produces"
+  SEQUENCE_RESULT ||--o{ ASV_OTU : "resolves to"
+  ASV_OTU ||--o{ TAXON_ASSIGNMENT : "receives"
+  TAXON ||--o{ TAXON_ASSIGNMENT : "assigned to"
+  TAXON ||--o{ OCCURRENCE : "represented by"
+  SAMPLING_EVENT ||--o{ OCCURRENCE : "supports"
+  SAMPLE ||--o{ OCCURRENCE : "supports"
+  SPECIMEN ||--o{ DNA_EXTRACTION : "source of"
+  TAXON ||--o{ TRAIT_MEASUREMENT : "has"
+  SAMPLE ||--o{ ENVIRONMENTAL_MEASUREMENT : "has"
+ </div><script type="text/plain" class="mmd-zh">
+ erDiagram
+  PROJECT ||--o{ SAMPLING_EVENT : "包含"
+  SAMPLING_EVENT ||--o{ SAMPLE : "产生"
+  SAMPLE ||--o{ DNA_EXTRACTION : "处理为"
+  DNA_EXTRACTION ||--o{ PCR_ASSAY : "用于"
+  PCR_ASSAY ||--o{ SEQUENCING_LIBRARY : "生成"
+  SEQUENCING_LIBRARY ||--o{ SEQUENCE_RESULT : "产出"
+  SEQUENCE_RESULT ||--o{ ASV_OTU : "解析为"
+  ASV_OTU ||--o{ TAXON_ASSIGNMENT : "获得"
+  TAXON ||--o{ TAXON_ASSIGNMENT : "被指派于"
+  TAXON ||--o{ OCCURRENCE : "体现为"
+  SAMPLING_EVENT ||--o{ OCCURRENCE : "支持"
+  SAMPLE ||--o{ OCCURRENCE : "支持"
+  SPECIMEN ||--o{ DNA_EXTRACTION : "提供材料给"
+  TAXON ||--o{ TRAIT_MEASUREMENT : "具有"
+  SAMPLE ||--o{ ENVIRONMENTAL_MEASUREMENT : "具有"
+ </script></div>
+ <p class="small zh er-legend">实体名称（保留英文标识符）：PROJECT = 项目；SAMPLING_EVENT = 采样事件；SAMPLE = 样品；DNA_EXTRACTION = DNA 提取；PCR_ASSAY = PCR 检测；SEQUENCING_LIBRARY = 测序文库；SEQUENCE_RESULT = 序列结果；ASV_OTU = ASV/OTU；TAXON_ASSIGNMENT = 分类注释；TAXON = 分类单元；OCCURRENCE = 出现记录；SPECIMEN = 标本；TRAIT_MEASUREMENT = 性状测量；ENVIRONMENTAL_MEASUREMENT = 环境测量。图中每条关系从左侧实体读向右侧实体，例如“SPECIMEN 提供材料给 DNA_EXTRACTION”表示标本是 DNA 提取的材料来源。</p>
+ <div class="note"><span class="en">An occurrence is a derived scientific result. Retain its links to the sample, sampling event, molecular assay, sequence evidence and taxonomic assignment that support it.</span><span class="zh">出现记录是一种衍生的科学结果。应保留它与支撑它的样品、采样事件、分子检测、序列证据和分类注释之间的关联。</span></div>
+</section>
+
+<section class="panel" id="standards">
+ <h2><span class="en">12. International standards and reporting frameworks</span><span class="zh">12. 国际标准与报告框架</span></h2>
+ <p><span class="en">Use a well-defined internal model and map it to international standards for exchange. These frameworks complement each other; they are not competing database schemas.</span><span class="zh">应采用定义清晰的内部数据模型，并将其映射到国际标准以便数据交换。这些框架相互补充，而不是彼此竞争的数据库结构。</span></p>
+ <div class="table-wrap"><table><thead><tr><th><span class="en">Standard / framework</span><span class="zh">标准 / 框架</span></th><th><span class="en">Main purpose</span><span class="zh">主要用途</span></th><th><span class="en">Lifecycle coverage</span><span class="zh">覆盖的生命周期环节</span></th><th><span class="en">Priority</span><span class="zh">优先级</span></th></tr></thead><tbody>
+ <tr><td><a href="https://dwc.tdwg.org/" target="_blank" rel="noopener">Darwin Core (DwC)</a></td><td><span class="en">Biodiversity data exchange</span><span class="zh">生物多样性数据交换</span></td><td><span class="en">Occurrences, events, samples, specimens</span><span class="zh">出现记录、事件、样品、标本</span></td><td><span class="en">Essential</span><span class="zh">必需</span></td></tr>
+ <tr><td><a href="https://www.gensc.org/pages/standards/checklists.html" target="_blank" rel="noopener">MIxS</a></td><td><span class="en">Minimum sequence metadata</span><span class="zh">序列最低元数据要求</span></td><td><span class="en">Environmental and specimen sequence context</span><span class="zh">环境序列与标本序列的背景信息</span></td><td><span class="en">Essential</span><span class="zh">必需</span></td></tr>
+ <tr><td><a href="https://doi.org/10.3897/mbmg.8.128689" target="_blank" rel="noopener">MIEM (2024)</a></td><td><span class="en">Minimum reporting for environmental metabarcoding</span><span class="zh">环境宏条形码最低报告要求</span></td><td><span class="en">Sampling through archiving and analysis</span><span class="zh">从采样到归档和分析</span></td><td><span class="en">Essential for metabarcoding</span><span class="zh">宏条形码研究必需</span></td></tr>
+ <tr><td><a href="https://fair-edna.github.io/guidelines.html" target="_blank" rel="noopener">FAIRe</a></td><td><span class="en">FAIR eDNA metadata and data formatting</span><span class="zh">符合 FAIR 原则的环境DNA元数据与数据格式</span></td><td><span class="en">Project, sample, experiment, sequence and result tables</span><span class="zh">项目、样品、实验、序列和结果表</span></td><td><span class="en">Highly recommended</span><span class="zh">强烈推荐</span></td></tr>
+ <tr><td><a href="https://docs.gbif.org/publishing-dna-derived-data/en/" target="_blank" rel="noopener"><span class="en">GBIF DNA-derived data guidance</span><span class="zh">GBIF DNA 衍生数据指南</span></a></td><td><span class="en">Publishing molecular biodiversity evidence</span><span class="zh">发布分子生物多样性证据</span></td><td><span class="en">DNA-derived occurrences and related records</span><span class="zh">DNA 衍生出现记录及相关记录</span></td><td><span class="en">Essential for GBIF mapping</span><span class="zh">映射到 GBIF 时必需</span></td></tr>
+ </tbody></table></div>
+ <h3><span class="en">Darwin Core terms to consider</span><span class="zh">需考虑的 Darwin Core 术语</span></h3>
+ <div class="table-wrap"><table><thead><tr><th><span class="en">Term</span><span class="zh">术语</span></th><th><span class="en">Meaning / example</span><span class="zh">含义 / 示例</span></th></tr></thead><tbody>
+ <tr><td>occurrenceID</td><td><span class="en">Unique occurrence identifier</span><span class="zh">出现记录的唯一标识符</span></td></tr><tr><td>eventID</td><td><span class="en">Sampling event identifier</span><span class="zh">采样事件标识符</span></td></tr>
+ <tr><td>eventDate</td><td><span class="en">Sampling date</span><span class="zh">采样日期</span></td></tr><tr><td>samplingProtocol</td><td><span class="en">Water filtration / sampling method</span><span class="zh">水样过滤 / 采样方法</span></td></tr>
+ <tr><td>materialSampleID</td><td><span class="en">Physical sample identifier</span><span class="zh">实物样品标识符</span></td></tr><tr><td>basisOfRecord</td><td><span class="en">For DNA-derived records, GBIF guidance uses MaterialSample</span><span class="zh">对于 DNA 衍生记录，GBIF 指南使用 MaterialSample</span></td></tr>
+ <tr><td>occurrenceStatus</td><td><span class="en">Presence / absence assertion</span><span class="zh">存在 / 不存在的断言</span></td></tr><tr><td>scientificName / taxonID</td><td><span class="en">Taxon name and identifier</span><span class="zh">分类单元名称及标识符</span></td></tr>
+ <tr><td>associatedSequences</td><td><span class="en">Sequence repository reference</span><span class="zh">序列数据库引用</span></td></tr><tr><td>organismQuantity</td><td><span class="en">For example, number of DNA sequence reads</span><span class="zh">例如 DNA 序列读段数</span></td></tr>
+ <tr><td>organismQuantityType</td><td><span class="en">Type of quantity, e.g. DNA sequence reads</span><span class="zh">数量类型，例如 DNA sequence reads（DNA 序列读段）</span></td></tr><tr><td>sampleSizeValue / Unit</td><td><span class="en">Denominator, e.g. total reads and read unit</span><span class="zh">分母，例如总读段数及读段单位</span></td></tr>
+ </tbody></table></div>
+ <h3><span class="en">MIxS checklist distinction</span><span class="zh">MIxS 检查表的区别</span></h3>
+ <ul><li><strong>MIMARKS-SU:</strong> <span class="en">marker gene sequence from an environmental survey.</span><span class="zh">来自环境调查的标记基因序列。</span></li><li><strong>MIMARKS-SP:</strong> <span class="en">marker gene sequence from a specimen.</span><span class="zh">来自标本的标记基因序列。</span></li><li><strong>MIGS / MIMS:</strong> <span class="en">genome and metagenome sequence metadata, respectively.</span><span class="zh">分别对应基因组和宏基因组序列元数据。</span></li></ul>
+ <p><span class="en">MIEM adds detailed reporting for field sampling, sample processing, extraction, inhibition, library preparation, sequencing, reference databases, bioinformatics and controls. FAIRe offers a modular organization for project, sample, experiment-run, standard, amplification, FASTQ and ASV/OTU data. Retain both raw/non-curated and curated ASV/OTU outputs.</span><span class="zh">MIEM 补充了野外采样、样品处理、DNA 提取、抑制（inhibition）、文库制备、测序、参考数据库、生物信息学和对照等方面的详细报告要求。FAIRe 则为项目、样品、实验运行、标准品、扩增、FASTQ 和 ASV/OTU 数据提供了模块化的组织方式。原始 / 未整理和经整理的 ASV/OTU 输出都应保留。</span></p>
+</section>
+
+<section class="panel" id="formats">
+ <h2><span class="en">13. File formats and storage</span><span class="zh">13. 文件格式与存储</span></h2>
+ <div class="table-wrap"><table><thead><tr><th><span class="en">Format</span><span class="zh">格式</span></th><th><span class="en">Data</span><span class="zh">数据</span></th><th><span class="en">Typical purpose</span><span class="zh">典型用途</span></th></tr></thead><tbody>
+ <tr><td>FASTQ</td><td><span class="en">Reads and quality scores</span><span class="zh">读段及质量分数</span></td><td><span class="en">Raw sequencing data</span><span class="zh">原始测序数据</span></td></tr><tr><td>FASTA</td><td><span class="en">Nucleotide sequences</span><span class="zh">核苷酸序列</span></td><td><span class="en">Reference and representative sequences</span><span class="zh">参考序列和代表性序列</span></td></tr>
+ <tr><td>FAST5 / POD5</td><td><span class="en">Nanopore raw signal</span><span class="zh">纳米孔原始信号</span></td><td><span class="en">Raw signal data, where applicable</span><span class="zh">原始信号数据（如适用）</span></td></tr><tr><td>BAM / CRAM</td><td><span class="en">Aligned reads</span><span class="zh">比对后的读段</span></td><td><span class="en">Genomic workflows</span><span class="zh">基因组学工作流程</span></td></tr>
+ <tr><td>VCF</td><td><span class="en">Genetic variants</span><span class="zh">遗传变异</span></td><td><span class="en">Population / variant analysis</span><span class="zh">群体 / 变异分析</span></td></tr><tr><td>TSV / CSV</td><td><span class="en">ASV/OTU tables and metadata</span><span class="zh">ASV/OTU 表及元数据</span></td><td><span class="en">Tabular analysis</span><span class="zh">表格分析</span></td></tr>
+ <tr><td>JSON / JSON-LD / XML</td><td><span class="en">Structured metadata</span><span class="zh">结构化元数据</span></td><td><span class="en">Interoperability and repository submission</span><span class="zh">互操作性及数据库提交</span></td></tr>
+ <tr><td>Newick</td><td><span class="en">Phylogenetic trees</span><span class="zh">系统发育树</span></td><td><span class="en">Evolutionary analysis</span><span class="zh">进化分析</span></td></tr><tr><td>HDF5 / Parquet</td><td><span class="en">Large analytical datasets</span><span class="zh">大型分析数据集</span></td><td><span class="en">Scalable analytics</span><span class="zh">可扩展分析</span></td></tr>
+ </tbody></table></div>
+ <p><span class="en">Not every project needs every format. Amplicon metabarcoding commonly uses FASTQ, FASTA and ASV tables; BAM and VCF are more typical of other genomic analyses.</span><span class="zh">并非每个项目都需要所有格式。扩增子宏条形码研究通常使用 FASTQ、FASTA 和 ASV 表；BAM 和 VCF 则更常见于其他基因组学分析。</span></p>
+ <h3><span class="en">Suggested project repository layout</span><span class="zh">建议的项目存储目录结构</span></h3>
+ <pre>edna-project/
+├── metadata/
+│   ├── project_metadata.csv
+│   ├── sample_metadata.csv
+│   ├── event_metadata.csv
+│   └── environmental_metadata.csv
+├── laboratory/
+│   ├── extraction_metadata.csv
+│   ├── pcr_metadata.csv
+│   ├── primer_metadata.csv
+│   ├── controls.csv
+│   └── sequencing_runs.csv
+├── raw_sequences/
+│   └── fastq/
+├── processed_sequences/
+│   ├── filtered_reads/
+│   ├── representative_sequences.fasta
+│   ├── asv_table_raw.tsv
+│   └── asv_table_final.tsv
+├── taxonomy/
+│   ├── taxonomy_assignments.tsv
+│   └── taxonomic_reconciliation.csv
+├── biodiversity/
+│   ├── occurrences.csv
+│   ├── traits.csv
+│   └── species_list.csv
+├── environmental/
+│   ├── environmental_measurements.csv
+│   └── spatial_layers/
+├── workflows/
+│   ├── nextflow/
+│   ├── containers/
+│   └── parameters/
+├── publication/
+│   ├── darwin_core/
+│   ├── gbif/
+│   └── ena/
+└── documentation/
+    ├── data_dictionary.md
+    ├── methods.md
+    └── provenance.md</pre>
+ <p class="small zh">目录说明：metadata = 项目、样品、事件和环境元数据；laboratory = 提取、PCR、引物、对照和测序运行记录；raw_sequences = 原始 FASTQ；processed_sequences = 过滤后读段、代表性序列及原始 / 最终 ASV 表；taxonomy = 分类注释与名称核对；biodiversity = 出现记录、性状和物种名录；environmental = 环境测量与空间图层；workflows = Nextflow 流程、容器和参数；publication = Darwin Core、GBIF 和 ENA 提交文件；documentation = 数据字典、方法和溯源说明。</p>
+ <p><span class="en">Keep raw evidence separate from processed and interpreted data. Large raw sequencing files generally belong in suitable object storage or sequence archives, with stable references and metadata held in the research data system.</span><span class="zh">应将原始证据与处理后和经解释的数据分开保存。大型原始测序文件通常应存放在合适的对象存储或序列归档库中，而稳定的引用和元数据则保存在研究数据系统中。</span></p>
+</section>
+
+<section class="panel" id="publishing">
+ <h2><span class="en">14. Publication and interoperability: GBIF, ENA and OBIS</span><span class="zh">14. 数据发布与互操作性：GBIF、ENA 和 OBIS</span></h2>
+ <div class="grid">
+  <div class="tile"><h3><a href="https://www.gbif.org/" target="_blank" rel="noopener">GBIF</a></h3><p><span class="en">Biodiversity occurrences, sampling records, taxonomic information and DNA-derived occurrence records.</span><span class="zh">生物多样性出现记录、采样记录、分类信息以及 DNA 衍生出现记录。</span></p></div>
+  <div class="tile"><h3><a href="https://www.ebi.ac.uk/ena/browser/home" target="_blank" rel="noopener">ENA</a></h3><p><span class="en">Raw and assembled nucleotide sequences, sample metadata and study information.</span><span class="zh">原始和组装后的核苷酸序列、样品元数据及研究信息。</span></p></div>
+  <div class="tile"><h3><a href="https://obis.org/" target="_blank" rel="noopener">OBIS</a></h3><p><span class="en">Marine biodiversity occurrences, including relevant DNA-derived information.</span><span class="zh">海洋生物多样性出现记录，包括相关的 DNA 衍生信息。</span></p></div>
+  <div class="tile"><h3><a href="https://www.boldsystems.org/" target="_blank" rel="noopener">BOLD</a></h3><p><span class="en">Barcode records and specimen-linked barcode information, where appropriate.</span><span class="zh">条形码记录及与标本关联的条形码信息（如适用）。</span></p></div>
+ </div>
+ <div class="table-wrap"><table><thead><tr><th><span class="en">Data product</span><span class="zh">数据产品</span></th><th><span class="en">Potential destination</span><span class="zh">可能的发布去向</span></th></tr></thead><tbody>
+ <tr><td><span class="en">Raw FASTQ reads</span><span class="zh">原始 FASTQ 读段</span></td><td>ENA / INSDC</td></tr><tr><td><span class="en">Representative nucleotide sequences</span><span class="zh">代表性核苷酸序列</span></td><td>ENA / GenBank / DDBJ</td></tr>
+ <tr><td><span class="en">BioSample metadata</span><span class="zh">BioSample 元数据</span></td><td>ENA / NCBI</td></tr><tr><td><span class="en">Biodiversity occurrences</span><span class="zh">生物多样性出现记录</span></td><td>GBIF</td></tr>
+ <tr><td><span class="en">Marine occurrences</span><span class="zh">海洋出现记录</span></td><td>OBIS</td></tr><tr><td><span class="en">Specimen barcode records</span><span class="zh">标本条形码记录</span></td><td><span class="en">BOLD, where appropriate</span><span class="zh">BOLD（如适用）</span></td></tr>
+ <tr><td><span class="en">Research package and documentation</span><span class="zh">研究数据包及文档</span></td><td><span class="en">DOI-enabled repository</span><span class="zh">可分配 DOI 的存储库</span></td></tr><tr><td><span class="en">Analysis code</span><span class="zh">分析代码</span></td><td><span class="en">GitHub / GitLab with archival DOI</span><span class="zh">GitHub / GitLab，并附归档 DOI</span></td></tr>
+ </tbody></table></div>
+ <div class="diagram"><div class="mermaid">
+ flowchart TD
+  A["Environmental sample"] --> B["DNA analysis"]
+  B --> C["Sequence data and metadata"]
+  C --> D["ENA / INSDC accession"]
+  B --> E["Taxonomic interpretation"]
+  E --> F["DNA-derived occurrence"]
+  F --> G["GBIF publication"]
+  F --> H["OBIS marine publication"]
+  D -.-> F
+  I["Project methods and code"] --> J["DOI research package"]
+  J -.-> D
+  J -.-> G
+ </div><script type="text/plain" class="mmd-zh">
+ flowchart TD
+  A["环境样品"] --> B["DNA 分析"]
+  B --> C["序列数据与元数据"]
+  C --> D["ENA / INSDC 登录号"]
+  B --> E["分类学解释"]
+  E --> F["DNA 衍生出现记录"]
+  F --> G["发布到 GBIF"]
+  F --> H["发布到 OBIS（海洋）"]
+  D -.-> F
+  I["项目方法与代码"] --> J["带 DOI 的研究数据包"]
+  J -.-> D
+  J -.-> G
+ </script></div>
+ <div class="callout"><span class="en"><strong>Sequence publication is not occurrence publication.</strong> ENA may archive reads and sample metadata. GBIF or OBIS can publish the taxon occurrence derived from the analysis. Preserve links between them using stable identifiers and accessions.</span><span class="zh"><strong>发布序列不等于发布出现记录。</strong>ENA 可以归档读段和样品元数据；GBIF 或 OBIS 则可以发布由分析得出的分类单元出现记录。应使用稳定的标识符和登录号保持二者之间的关联。</span></div>
+</section>
+
+<section class="panel" id="quality">
+ <h2><span class="en">15. Data quality, contamination and uncertainty</span><span class="zh">15. 数据质量、污染与不确定性</span></h2>
+ <h3><span class="en">Quality control across the workflow</span><span class="zh">贯穿工作流程的质量控制</span></h3>
+ <div class="table-wrap"><table><thead><tr><th><span class="en">Stage</span><span class="zh">阶段</span></th><th><span class="en">Potential issue</span><span class="zh">潜在问题</span></th><th><span class="en">Control / practice</span><span class="zh">对照 / 做法</span></th></tr></thead><tbody>
+ <tr><td><span class="en">Field sampling</span><span class="zh">野外采样</span></td><td><span class="en">Cross-site contamination</span><span class="zh">站点间交叉污染</span></td><td><span class="en">Field blanks; clean equipment and protocols</span><span class="zh">野外空白；清洁的设备和操作规程</span></td></tr>
+ <tr><td><span class="en">Filtration</span><span class="zh">过滤</span></td><td><span class="en">Contamination during processing</span><span class="zh">处理过程中的污染</span></td><td><span class="en">Filtration blanks</span><span class="zh">过滤空白</span></td></tr>
+ <tr><td><span class="en">Extraction</span><span class="zh">提取</span></td><td><span class="en">Contamination or failed extraction</span><span class="zh">污染或提取失败</span></td><td><span class="en">Extraction negatives and positive controls</span><span class="zh">提取阴性对照和阳性对照</span></td></tr>
+ <tr><td>PCR</td><td><span class="en">Contamination or non-specific amplification</span><span class="zh">污染或非特异性扩增</span></td><td><span class="en">No-template controls and primer validation</span><span class="zh">无模板对照和引物验证</span></td></tr>
+ <tr><td><span class="en">Inhibition</span><span class="zh">抑制</span></td><td><span class="en">Amplification suppressed by sample matrix</span><span class="zh">扩增受到样品基质的抑制</span></td><td><span class="en">Internal positive controls and inhibition tests</span><span class="zh">内部阳性对照和抑制检测</span></td></tr>
+ <tr><td><span class="en">Sequencing</span><span class="zh">测序</span></td><td><span class="en">Index misassignment or run issues</span><span class="zh">索引错配（index misassignment）或运行问题</span></td><td><span class="en">Library/index validation and run QC</span><span class="zh">文库 / 索引验证和运行质控</span></td></tr>
+ <tr><td><span class="en">Bioinformatics</span><span class="zh">生物信息学</span></td><td><span class="en">Errors and artefacts</span><span class="zh">错误和人为假象</span></td><td><span class="en">Quality filtering, denoising and documented parameters</span><span class="zh">质量过滤、去噪及有记录的参数</span></td></tr>
+ <tr><td><span class="en">Taxonomy</span><span class="zh">分类</span></td><td><span class="en">Incorrect or overconfident identification</span><span class="zh">错误或过度自信的鉴定</span></td><td><span class="en">Reference validation and confidence thresholds</span><span class="zh">参考序列验证和置信度阈值</span></td></tr>
+ <tr><td><span class="en">Publication</span><span class="zh">发布</span></td><td><span class="en">Invalid coordinates or names</span><span class="zh">无效的坐标或名称</span></td><td><span class="en">Data validation and taxonomic reconciliation</span><span class="zh">数据验证和分类名称核对</span></td></tr>
+ </tbody></table></div>
+ <h3><span class="en">Controls are distinct analytical records</span><span class="zh">对照是独立的分析记录</span></h3>
+ <ul><li><span class="en"><strong>Field negative:</strong> contamination introduced during field collection.</span><span class="zh"><strong>野外阴性对照：</strong>检测野外采集过程中引入的污染。</span></li><li><span class="en"><strong>Filtration negative:</strong> contamination during filtration.</span><span class="zh"><strong>过滤阴性对照：</strong>检测过滤过程中的污染。</span></li><li><span class="en"><strong>Extraction negative:</strong> contamination during DNA extraction.</span><span class="zh"><strong>提取阴性对照：</strong>检测 DNA 提取过程中的污染。</span></li><li><span class="en"><strong>PCR negative:</strong> contamination in PCR reagents or setup.</span><span class="zh"><strong>PCR 阴性对照：</strong>检测 PCR 试剂或反应配置中的污染。</span></li><li><span class="en"><strong>Positive control:</strong> confirms the method can detect the target.</span><span class="zh"><strong>阳性对照：</strong>确认该方法能够检测到目标。</span></li><li><span class="en"><strong>Mock community:</strong> tests recovery and classification of a known community.</span><span class="zh"><strong>模拟群落（mock community）：</strong>检验对已知群落的回收和分类效果。</span></li><li><span class="en"><strong>Internal positive control:</strong> helps identify inhibition.</span><span class="zh"><strong>内部阳性对照：</strong>帮助识别扩增抑制。</span></li></ul>
+ <h3><span class="en">Detection, non-detection and absence</span><span class="zh">检出、未检出与不存在</span></h3>
+ <div class="grid">
+  <div class="tile"><h3><span class="en">Detected</span><span class="zh">检出</span></h3><p><span class="en">Target DNA was detected under the specified assay and quality criteria.</span><span class="zh">在指定的检测方法和质量标准下检测到了目标 DNA。</span></p></div>
+  <div class="tile"><h3><span class="en">Not detected</span><span class="zh">未检出</span></h3><p><span class="en">No qualifying detection was obtained. This may reflect low concentration, sampling or assay limitations.</span><span class="zh">未获得符合标准的检出结果。这可能反映了浓度过低、采样或检测方法的局限。</span></p></div>
+  <div class="tile"><h3><span class="en">Absent</span><span class="zh">不存在</span></h3><p><span class="en">A biological absence conclusion requires additional evidence and consideration of detection probability.</span><span class="zh">要得出生物学上“不存在”的结论，需要额外证据并考虑检出概率。</span></p></div>
+ </div>
+ <p><span class="en">A non-detection is not proof of absence. DNA may not have been shed, captured, preserved or amplified; it may be degraded, below detection limits or affected by inhibition or primer mismatch.</span><span class="zh">未检出并不能证明不存在。DNA 可能没有被释放、捕获、保存或扩增；也可能已经降解、低于检测限，或受到抑制或引物错配的影响。</span></p>
+ <h3><span class="en">Spatial and temporal uncertainty</span><span class="zh">空间与时间不确定性</span></h3>
+ <p><span class="en">DNA can move through river flow, sediment transport and ocean currents. Sediment may preserve historical DNA. A sample's location is the location of collection, not necessarily the exact location of the organism. Retain sample date, depth, medium, hydrological/oceanographic context and coordinate uncertainty.</span><span class="zh">DNA 可随河流水流、沉积物输运和洋流迁移，沉积物中还可能保存历史 DNA。样品的位置是采集地点，不一定是生物所在的确切位置。应保留采样日期、深度、介质、水文 / 海洋学背景以及坐标不确定性。</span></p>
+</section>
+
+<section class="panel" id="applications">
+ <h2><span class="en">16. Applying eDNA to biodiversity research and BATs</span><span class="zh">16. 将环境DNA应用于生物多样性研究与 BAT</span></h2>
+ <div class="grid">
+  <div class="tile"><h3><span class="en">Freshwater</span><span class="zh">淡水</span></h3><p><span class="en">Water, sediment and biofilm; fish and macroinvertebrate metabarcoding; qPCR for target species. Outputs: richness, composition, detection trends and invasive species surveillance.</span><span class="zh">水体、沉积物和生物膜；鱼类和大型无脊椎动物宏条形码；针对目标物种的 qPCR。输出：物种丰富度、群落组成、检出趋势及入侵物种监测。</span></p></div>
+  <div class="tile"><h3><span class="en">Marine</span><span class="zh">海洋</span></h3><p><span class="en">Seawater, sediment and plankton; fish, benthic and plankton markers. Outputs: community composition, richness, temporal change and non-indigenous species detection.</span><span class="zh">海水、沉积物和浮游生物；鱼类、底栖生物和浮游生物标记。输出：群落组成、物种丰富度、时间变化及非本地物种检测。</span></p></div>
+  <div class="tile"><h3><span class="en">Soil</span><span class="zh">土壤</span></h3><p><span class="en">Soil and litter; fungal ITS, bacterial 16S, protist 18S and fauna markers. Outputs: community composition, functional guilds and land-use responses.</span><span class="zh">土壤和凋落物；真菌 ITS、细菌 16S、原生生物 18S 及动物标记。输出：群落组成、功能类群及对土地利用的响应。</span></p></div>
+  <div class="tile"><h3><span class="en">Terrestrial</span><span class="zh">陆地</span></h3><p><span class="en">Soil, air, faeces and litter; insects, plants, fungi and microbes. Outputs: pollinator, fungal and soil-fauna diversity and habitat associations.</span><span class="zh">土壤、空气、粪便和凋落物；昆虫、植物、真菌和微生物。输出：传粉者、真菌和土壤动物多样性及其生境关联。</span></p></div>
+ </div>
+ <h3><span class="en">Cross-realm marker examples</span><span class="zh">跨生态领域的标记示例</span></h3>
+ <div class="table-wrap"><table><thead><tr><th><span class="en">Realm</span><span class="zh">生态领域</span></th><th><span class="en">Substrates</span><span class="zh">基质</span></th><th><span class="en">Example markers</span><span class="zh">示例标记</span></th><th><span class="en">Potential outputs</span><span class="zh">可能的输出</span></th></tr></thead><tbody>
+ <tr><td><span class="en">Freshwater</span><span class="zh">淡水</span></td><td><span class="en">Water, sediment, biofilm</span><span class="zh">水体、沉积物、生物膜</span></td><td>12S, COI, 16S, 18S</td><td><span class="en">Fish and invertebrate richness</span><span class="zh">鱼类和无脊椎动物丰富度</span></td></tr>
+ <tr><td><span class="en">Marine</span><span class="zh">海洋</span></td><td><span class="en">Seawater, sediment, plankton</span><span class="zh">海水、沉积物、浮游生物</span></td><td>12S, COI, 18S, 16S</td><td><span class="en">Fish, benthos and plankton diversity</span><span class="zh">鱼类、底栖生物和浮游生物多样性</span></td></tr>
+ <tr><td><span class="en">Terrestrial</span><span class="zh">陆地</span></td><td><span class="en">Soil, air, faeces, litter</span><span class="zh">土壤、空气、粪便、凋落物</span></td><td>COI, ITS, 16S, 18S</td><td><span class="en">Soil fauna, fungi and insects</span><span class="zh">土壤动物、真菌和昆虫</span></td></tr>
+ </tbody></table></div>
+ <p><span class="en">Marker selection depends on the target group, primer performance, reference-library coverage and research question. These are examples, not universal choices.</span><span class="zh">标记的选择取决于目标类群、引物性能、参考文库覆盖度和研究问题。以上仅为示例，并非通用选择。</span></p>
+ <h3><span class="en">Potential indicators and policy relevance</span><span class="zh">可能的指标及其政策意义</span></h3>
+ <ul><li><span class="en">Species richness and taxonomic composition.</span><span class="zh">物种丰富度和分类组成。</span></li><li><span class="en">Shannon and Simpson diversity, with the evidence basis clearly stated.</span><span class="zh">Shannon 和 Simpson 多样性，并明确说明其证据基础。</span></li><li><span class="en">Species turnover and community similarity.</span><span class="zh">物种周转和群落相似性。</span></li><li><span class="en">Functional diversity when robust trait data are available.</span><span class="zh">在有可靠性状数据时计算功能多样性。</span></li><li><span class="en">Detection trends for target and non-indigenous species.</span><span class="zh">目标物种和非本地物种的检出趋势。</span></li><li><span class="en">Habitat-associated and temporal biodiversity change.</span><span class="zh">与生境相关的生物多样性变化及其时间变化。</span></li></ul>
+ <p><span class="en">For Water Framework Directive and Marine Strategy Framework Directive applications, eDNA-derived indicators need calibration and validation against relevant ecological quality elements, monitoring designs and official assessment methodologies before being used as regulatory status classifications.</span><span class="zh">在《水框架指令》（Water Framework Directive）和《海洋战略框架指令》（Marine Strategy Framework Directive）的应用中，基于环境DNA的指标在用于法规层面的状态分级之前，需要对照相关的生态质量要素、监测设计和官方评估方法进行校准与验证。</span></p>
+</section>
+
+<section class="panel" id="architecture">
+ <h2><span class="en">17. Recommended research data architecture</span><span class="zh">17. 推荐的研究数据架构</span></h2>
+ <p><span class="en">A practical architecture separates field and collection data, molecular laboratory data, bioinformatics, biodiversity knowledge and research/publication outputs.</span><span class="zh">一个实用的架构会将野外与收藏数据、分子实验室数据、生物信息学、生物多样性知识以及研究 / 发布成果分层管理。</span></p>
+ <div class="diagram"><div class="mermaid">
+ flowchart TB
+  subgraph L1["1. Field and collection"]
+   A["Specimens"] --- B["Environmental samples"]
+   B --- C["Sampling events"]
+   C --- D["Observations"]
+   B --- E["Environmental measurements"]
+  end
+  subgraph L2["2. Molecular laboratory"]
+   F["DNA extraction"] --> G["PCR / qPCR / ddPCR"]
+   G --> H["Libraries and sequencing runs"]
+  end
+  subgraph L3["3. Bioinformatics"]
+   I["Raw FASTQ"] --> J["Quality control"]
+   J --> K["ASV / OTU"] --> L["Taxonomic assignment"]
+  end
+  subgraph L4["4. Biodiversity knowledge"]
+   M["Taxa and classifications"]
+   N["DNA-derived occurrences"]
+   O["Traits, references and media"]
+  end
+  subgraph L5["5. Research and publication"]
+   P["GBIF / OBIS"] --- Q["ENA / INSDC"]
+   P --- R["Indicators"]
+   R --> S["SDM / MSDM"]
+   S --> T["Conservation and policy reporting"]
+  end
+  B --> F
+  A --> F
+  H --> I
+  L --> M
+  M --> N
+  N --> P
+  O --> R
+  E --> R
+ </div><script type="text/plain" class="mmd-zh">
+ flowchart TB
+  subgraph L1["1. 野外与收藏"]
+   A["标本"] --- B["环境样品"]
+   B --- C["采样事件"]
+   C --- D["观察记录"]
+   B --- E["环境测量"]
+  end
+  subgraph L2["2. 分子实验室"]
+   F["DNA 提取"] --> G["PCR / qPCR / ddPCR"]
+   G --> H["文库与测序运行"]
+  end
+  subgraph L3["3. 生物信息学"]
+   I["原始 FASTQ"] --> J["质量控制"]
+   J --> K["ASV / OTU"] --> L["分类注释"]
+  end
+  subgraph L4["4. 生物多样性知识"]
+   M["分类单元与分类体系"]
+   N["DNA 衍生出现记录"]
+   O["性状、参考文献与媒体"]
+  end
+  subgraph L5["5. 研究与发布"]
+   P["GBIF / OBIS"] --- Q["ENA / INSDC"]
+   P --- R["指标"]
+   R --> S["SDM / MSDM"]
+   S --> T["保护与政策报告"]
+  end
+  B --> F
+  A --> F
+  H --> I
+  L --> M
+  M --> N
+  N --> P
+  O --> R
+  E --> R
+ </script></div>
+ <h3><span class="en">Complementary technology options</span><span class="zh">互补的技术选项</span></h3>
+ <div class="table-wrap"><table><thead><tr><th><span class="en">Layer</span><span class="zh">层级</span></th><th><span class="en">Responsibility</span><span class="zh">职责</span></th><th><span class="en">Possible technologies / standards</span><span class="zh">可选技术 / 标准</span></th></tr></thead><tbody>
+ <tr><td><span class="en">Field data</span><span class="zh">野外数据</span></td><td><span class="en">Sampling, specimens and observations</span><span class="zh">采样、标本和观察记录</span></td><td><span class="en">PlutoF, field applications</span><span class="zh">PlutoF、野外数据采集应用</span></td></tr>
+ <tr><td><span class="en">Laboratory</span><span class="zh">实验室</span></td><td><span class="en">Extraction, PCR and sequencing metadata</span><span class="zh">提取、PCR 和测序元数据</span></td><td><span class="en">PlutoF, laboratory information systems</span><span class="zh">PlutoF、实验室信息管理系统</span></td></tr>
+ <tr><td><span class="en">Sequence storage</span><span class="zh">序列存储</span></td><td><span class="en">Raw and processed sequence data</span><span class="zh">原始和处理后的序列数据</span></td><td><span class="en">ENA, S3-compatible storage / MinIO</span><span class="zh">ENA、S3 兼容存储 / MinIO</span></td></tr>
+ <tr><td><span class="en">Bioinformatics</span><span class="zh">生物信息学</span></td><td><span class="en">QC, ASV/OTU generation, taxonomy</span><span class="zh">质控、ASV/OTU 生成、分类注释</span></td><td>QIIME 2, DADA2, cutadapt, OBITools</td></tr>
+ <tr><td><span class="en">Taxonomy</span><span class="zh">分类学</span></td><td><span class="en">Reconciliation and hypotheses</span><span class="zh">名称核对与分类假说</span></td><td>GBIF, WoRMS, Catalogue of Life, BOLD, UNITE</td></tr>
+ <tr><td><span class="en">Biodiversity data</span><span class="zh">生物多样性数据</span></td><td><span class="en">Occurrences, traits, environment</span><span class="zh">出现记录、性状、环境</span></td><td>Darwin Core, PostgreSQL/PostGIS</td></tr>
+ <tr><td><span class="en">Analytics</span><span class="zh">分析</span></td><td><span class="en">Indicators and modelling</span><span class="zh">指标与建模</span></td><td>Python, R, xarray, GeoPandas</td></tr>
+ <tr><td><span class="en">Orchestration</span><span class="zh">流程编排</span></td><td><span class="en">Reproducible workflows</span><span class="zh">可复现的工作流程</span></td><td>Nextflow, Argo Workflows</td></tr>
+ <tr><td><span class="en">Publication</span><span class="zh">发布</span></td><td><span class="en">Sequence and occurrence sharing</span><span class="zh">序列与出现记录共享</span></td><td><span class="en">GBIF, OBIS, ENA, DOI repositories</span><span class="zh">GBIF、OBIS、ENA、DOI 存储库</span></td></tr>
+ </tbody></table></div>
+ <h3><span class="en">Architecture principles</span><span class="zh">架构原则</span></h3>
+ <ol><li><span class="en">Persistent identifiers for projects, events, samples, extractions, assays, sequences and occurrences.</span><span class="zh">为项目、事件、样品、提取、检测、序列和出现记录分配持久标识符。</span></li><li><span class="en">Preserve raw evidence: FASTQ, laboratory measurements and raw analytical results.</span><span class="zh">保留原始证据：FASTQ、实验室测量值和原始分析结果。</span></li><li><span class="en">Maintain provenance from occurrence back to sample and analytical workflow.</span><span class="zh">维护从出现记录回溯到样品和分析流程的溯源链。</span></li><li><span class="en">Separate biological entities from analytical entities.</span><span class="zh">将生物学实体与分析实体分开。</span></li><li><span class="en">Preserve taxonomic uncertainty, database versions and original assignments.</span><span class="zh">保留分类不确定性、数据库版本和原始注释结果。</span></li><li><span class="en">Version analytical outputs and parameters.</span><span class="zh">对分析输出和参数进行版本管理。</span></li><li><span class="en">Map metadata to Darwin Core, MIxS and FAIRe-compatible structures.</span><span class="zh">将元数据映射到兼容 Darwin Core、MIxS 和 FAIRe 的结构。</span></li><li><span class="en">Keep read abundance separate from organism abundance.</span><span class="zh">将读段丰度与生物丰度区分开。</span></li></ol>
+ <p class="small"><span class="en">This is a recommended complementary architecture, not a claim that PlutoF natively implements every listed technology.</span><span class="zh">这是一种推荐的互补架构，并不表示 PlutoF 原生实现了所列的每一项技术。</span></p>
+</section>
+
+<section class="panel" id="example">
+ <h2><span class="en">18. Worked example: freshwater eDNA project</span><span class="zh">18. 应用实例：淡水环境DNA项目</span></h2>
+ <p><span class="en">Hypothetical monitoring project investigating fish diversity at three European river stations.</span><span class="zh">一个假设的监测项目，调查欧洲三个河流站点的鱼类多样性。</span></p>
+ <h3><span class="en">Field sampling</span><span class="zh">野外采样</span></h3>
+ <div class="table-wrap"><table><thead><tr><th><span class="en">Event</span><span class="zh">事件</span></th><th><span class="en">Station</span><span class="zh">站点</span></th><th><span class="en">Sample</span><span class="zh">样品</span></th><th><span class="en">Medium</span><span class="zh">介质</span></th><th><span class="en">Date</span><span class="zh">日期</span></th></tr></thead><tbody>
+ <tr><td>EVT-001</td><td>ST-01</td><td>SMP-001</td><td><span class="en">Freshwater</span><span class="zh">淡水</span></td><td><span class="en">10 May 2026</span><span class="zh">2026年5月10日</span></td></tr>
+ <tr><td>EVT-002</td><td>ST-02</td><td>SMP-002</td><td><span class="en">Freshwater</span><span class="zh">淡水</span></td><td><span class="en">10 May 2026</span><span class="zh">2026年5月10日</span></td></tr>
+ <tr><td>EVT-003</td><td>ST-03</td><td>SMP-003</td><td><span class="en">Freshwater</span><span class="zh">淡水</span></td><td><span class="en">10 May 2026</span><span class="zh">2026年5月10日</span></td></tr>
+ </tbody></table></div>
+ <h3><span class="en">Molecular analysis</span><span class="zh">分子分析</span></h3>
+ <div class="table-wrap"><table><thead><tr><th><span class="en">Sample</span><span class="zh">样品</span></th><th><span class="en">Extraction</span><span class="zh">提取</span></th><th><span class="en">Marker</span><span class="zh">标记</span></th><th><span class="en">Method</span><span class="zh">方法</span></th></tr></thead><tbody>
+ <tr><td>SMP-001</td><td>EXT-001</td><td>12S</td><td><span class="en">Metabarcoding</span><span class="zh">宏条形码</span></td></tr>
+ <tr><td>SMP-002</td><td>EXT-002</td><td>12S</td><td><span class="en">Metabarcoding</span><span class="zh">宏条形码</span></td></tr>
+ <tr><td>SMP-003</td><td>EXT-003</td><td>12S</td><td><span class="en">Metabarcoding</span><span class="zh">宏条形码</span></td></tr>
+ </tbody></table></div>
+ <h3><span class="en">Illustrative curated ASV/read table</span><span class="zh">经整理的 ASV / 读段表示例</span></h3>
+ <div class="table-wrap"><table><thead><tr><th>ASV</th><th><span class="en">Fish identification</span><span class="zh">鱼类鉴定</span></th><th>ST-01</th><th>ST-02</th><th>ST-03</th></tr></thead><tbody>
+ <tr><td>ASV-001</td><td><i>Salmo trutta</i></td><td>1,250</td><td>0</td><td>850</td></tr>
+ <tr><td>ASV-002</td><td><i>Esox lucius</i></td><td>0</td><td>720</td><td>450</td></tr>
+ <tr><td>ASV-003</td><td><i>Perca fluviatilis</i></td><td>500</td><td>320</td><td>0</td></tr>
+ <tr><td>ASV-004</td><td><i>Rutilus rutilus</i></td><td>300</td><td>650</td><td>900</td></tr>
+ </tbody></table></div>
+ <p class="small"><span class="en">Illustrative read counts, not real measurements. Zero means no reads in this example table, not proof of species absence.</span><span class="zh">读段数仅为示例，并非真实测量值。表中的 0 表示该示例中没有读段，并不能证明物种不存在。</span></p>
+ <h3><span class="en">Potential derived indicators</span><span class="zh">可衍生的指标</span></h3>
+ <ul><li><span class="en">Detected-taxon richness per station.</span><span class="zh">每个站点检出的分类单元丰富度。</span></li><li><span class="en">Shannon and Simpson indices calculated from read proportions, clearly labelled as sequence-read-based.</span><span class="zh">根据读段比例计算的 Shannon 和 Simpson 指数，并明确标注为基于序列读段。</span></li><li><span class="en">Species turnover and community similarity.</span><span class="zh">物种周转和群落相似性。</span></li><li><span class="en">Spatial distribution of detections and temporal change with repeated surveys.</span><span class="zh">检出结果的空间分布，以及通过重复调查得到的时间变化。</span></li></ul>
+ <h3><span class="en">Shannon diversity</span><span class="zh">Shannon 多样性</span></h3>
+ <div class="callout"><strong>H′ = −Σ pᵢ ln(pᵢ)</strong><br><span class="en">where S is the number of taxa and pᵢ is the relative proportion for taxon i. For metabarcoding, pᵢ may be derived from read proportions, but this is not automatically equivalent to organism abundance or biomass.</span><span class="zh">其中 S 为分类单元数，pᵢ 为分类单元 i 的相对比例。对于宏条形码数据，pᵢ 可由读段比例得出，但这并不自动等同于生物丰度或生物量。</span></div>
+ <h3><span class="en">From eDNA to SDM/MSDM</span><span class="zh">从环境DNA到 SDM/MSDM</span></h3>
+ <div class="diagram"><div class="mermaid">
+ flowchart TD
+  A["PlutoF eDNA samples"] --> B["Taxon occurrences"]
+  C["Environmental monitoring"] --> D["Environmental predictors"]
+  E["Climate and remote sensing"] --> D
+  F["Conventional observations"] --> G["Occurrence integration"]
+  B --> G
+  D --> H["Spatial and temporal harmonization"]
+  G --> H
+  H --> I["Sampling bias and detection assessment"]
+  I --> J["Species distribution models"]
+  J --> K["Multi-species distribution models"]
+  K --> L["Biodiversity indicators"]
+  L --> M["Conservation assessment"]
+ </div><script type="text/plain" class="mmd-zh">
+ flowchart TD
+  A["PlutoF 环境DNA样品"] --> B["分类单元出现记录"]
+  C["环境监测"] --> D["环境预测变量"]
+  E["气候与遥感"] --> D
+  F["传统观察记录"] --> G["出现记录整合"]
+  B --> G
+  D --> H["时空数据协调统一"]
+  G --> H
+  H --> I["采样偏差与检出评估"]
+  I --> J["物种分布模型"]
+  J --> K["多物种分布模型"]
+  K --> L["生物多样性指标"]
+  L --> M["保护评估"]
+ </script></div>
+ <p><span class="en">Account for survey effort, sample volume, replicates, assay and primer choice, detection probability, false positives/negatives, DNA transport, temporal coverage and taxonomic confidence. Hierarchical occupancy models can separate ecological presence from the probability of detecting DNA.</span><span class="zh">应考虑调查努力量、样品体积、重复数、检测方法和引物选择、检出概率、假阳性 / 假阴性、DNA 迁移扩散、时间覆盖范围以及分类置信度。分层占域模型（hierarchical occupancy model）可以将生态学意义上的存在与检测到 DNA 的概率区分开来。</span></p>
+</section>
+
+<section class="panel" id="priorities">
+ <h2><span class="en">19. Implementation priorities</span><span class="zh">19. 实施优先级</span></h2>
+ <div class="table-wrap"><table><thead><tr><th><span class="en">Priority</span><span class="zh">优先级</span></th><th><span class="en">Capability</span><span class="zh">能力</span></th><th><span class="en">Why it matters</span><span class="zh">重要性</span></th></tr></thead><tbody>
+ <tr><td>1</td><td><span class="en">Sampling events and sample management</span><span class="zh">采样事件与样品管理</span></td><td><span class="en">Spatial and temporal provenance</span><span class="zh">时空溯源</span></td></tr>
+ <tr><td>2</td><td><span class="en">DNA extraction and PCR metadata</span><span class="zh">DNA 提取与 PCR 元数据</span></td><td><span class="en">Laboratory reproducibility</span><span class="zh">实验可复现性</span></td></tr>
+ <tr><td>3</td><td><span class="en">Raw sequence and ASV/OTU management</span><span class="zh">原始序列与 ASV/OTU 管理</span></td><td><span class="en">Preserve molecular evidence</span><span class="zh">保留分子证据</span></td></tr>
+ <tr><td>4</td><td><span class="en">Taxonomic assignment and reconciliation</span><span class="zh">分类注释与名称核对</span></td><td><span class="en">Consistent species identities</span><span class="zh">一致的物种身份</span></td></tr>
+ <tr><td>5</td><td><span class="en">DNA-derived occurrence generation</span><span class="zh">生成 DNA 衍生出现记录</span></td><td><span class="en">Use eDNA in biodiversity assessment</span><span class="zh">将环境DNA用于生物多样性评估</span></td></tr>
+ <tr><td>6</td><td><span class="en">Environmental measurements and traits</span><span class="zh">环境测量与性状</span></td><td><span class="en">Ecological interpretation</span><span class="zh">生态学解释</span></td></tr>
+ <tr><td>7</td><td><span class="en">GBIF/OBIS and ENA publication</span><span class="zh">发布到 GBIF/OBIS 和 ENA</span></td><td><span class="en">Interoperability and discoverability</span><span class="zh">互操作性与可发现性</span></td></tr>
+ <tr><td>8</td><td><span class="en">Biodiversity indicators</span><span class="zh">生物多样性指标</span></td><td><span class="en">Monitoring and assessment</span><span class="zh">监测与评估</span></td></tr>
+ <tr><td>9</td><td><span class="en">SDM/MSDM integration</span><span class="zh">SDM/MSDM 整合</span></td><td><span class="en">Spatial biodiversity analysis</span><span class="zh">空间生物多样性分析</span></td></tr>
+ <tr><td>10</td><td><span class="en">Long-term provenance and versioning</span><span class="zh">长期溯源与版本管理</span></td><td><span class="en">Reproducible assessments</span><span class="zh">可复现的评估</span></td></tr>
+ </tbody></table></div>
+ <h3><span class="en">Minimum viable entity model</span><span class="zh">最小可行实体模型</span></h3>
+ <div class="grid">
+  <div class="tile"><h3><span class="en">Study context</span><span class="zh">研究背景</span></h3><p><span class="en">Project · SamplingEvent · Reference</span><span class="zh">项目（Project）· 采样事件（SamplingEvent）· 参考文献（Reference）</span></p></div>
+  <div class="tile"><h3><span class="en">Physical evidence</span><span class="zh">实物证据</span></h3><p><span class="en">Sample · Specimen · Environment</span><span class="zh">样品（Sample）· 标本（Specimen）· 环境（Environment）</span></p></div>
+  <div class="tile"><h3><span class="en">Laboratory</span><span class="zh">实验室</span></h3><p><span class="en">DNAExtraction · Assay · SequencingRun</span><span class="zh">DNA 提取（DNAExtraction）· 检测（Assay）· 测序运行（SequencingRun）</span></p></div>
+  <div class="tile"><h3><span class="en">Molecular results</span><span class="zh">分子结果</span></h3><p><span class="en">Sequence · ASV/OTU · TaxonAssignment</span><span class="zh">序列（Sequence）· ASV/OTU · 分类注释（TaxonAssignment）</span></p></div>
+  <div class="tile"><h3><span class="en">Biodiversity</span><span class="zh">生物多样性</span></h3><p><span class="en">Taxon · Occurrence · Trait · Observation</span><span class="zh">分类单元（Taxon）· 出现记录（Occurrence）· 性状（Trait）· 观察记录（Observation）</span></p></div>
+  <div class="tile"><h3><span class="en">Supporting evidence</span><span class="zh">辅助证据</span></h3><p><span class="en">Media · Provenance · Publication accession</span><span class="zh">媒体（Media）· 溯源（Provenance）· 发布登录号（Publication accession）</span></p></div>
+ </div>
+</section>
+
+<section class="panel" id="references">
+ <h2><span class="en">20. Key research resources</span><span class="zh">20. 主要研究资源</span></h2>
+ <h3><span class="en">Platforms and standards</span><span class="zh">平台与标准</span></h3>
+ <ul>
+  <li><a href="https://plutof.ee/" target="_blank" rel="noopener">PlutoF Biodiversity Platform</a> — <span class="en">biodiversity, specimen, sample and molecular data management.</span><span class="zh">生物多样性、标本、样品及分子数据管理平台。</span></li>
+  <li><a href="https://docs.gbif.org/publishing-dna-derived-data/en/" target="_blank" rel="noopener">GBIF: Publishing DNA-derived data</a> — <span class="en">molecular biodiversity publishing guidance.</span><span class="zh">分子生物多样性数据发布指南。</span></li>
+  <li><a href="https://dwc.tdwg.org/" target="_blank" rel="noopener">Darwin Core</a> — <span class="en">biodiversity data exchange vocabulary.</span><span class="zh">生物多样性数据交换词表。</span></li>
+  <li><a href="https://www.gensc.org/pages/standards/checklists.html" target="_blank" rel="noopener">Genomic Standards Consortium / MIxS</a> — <span class="en">sequence metadata checklists.</span><span class="zh">序列元数据检查表。</span></li>
+  <li><a href="https://fair-edna.github.io/guidelines.html" target="_blank" rel="noopener">FAIRe guidelines</a> — <span class="en">FAIR eDNA metadata and data formatting.</span><span class="zh">符合 FAIR 原则的环境DNA元数据与数据格式。</span></li>
+  <li><a href="https://www.ebi.ac.uk/ena/browser/home" target="_blank" rel="noopener">European Nucleotide Archive</a> — <span class="en">sequence archiving.</span><span class="zh">序列归档（欧洲核苷酸档案库）。</span></li>
+  <li><a href="https://obis.org/" target="_blank" rel="noopener">OBIS</a> — <span class="en">marine biodiversity information.</span><span class="zh">海洋生物多样性信息。</span></li>
+ </ul>
+ <h3><span class="en">Analysis tools and reference resources</span><span class="zh">分析工具与参考资源</span></h3>
+ <ul>
+  <li><a href="https://qiime2.org/" target="_blank" rel="noopener">QIIME 2</a> — <span class="en">microbiome and metabarcoding analysis framework.</span><span class="zh">微生物组与宏条形码分析框架。</span></li>
+  <li><a href="https://benjjneb.github.io/dada2/" target="_blank" rel="noopener">DADA2</a> — <span class="en">amplicon denoising and ASV inference.</span><span class="zh">扩增子去噪与 ASV 推断。</span></li>
+  <li><a href="https://cutadapt.readthedocs.io/" target="_blank" rel="noopener">cutadapt</a> — <span class="en">adapter and primer trimming.</span><span class="zh">接头与引物切除。</span></li>
+  <li><a href="https://www.boldsystems.org/" target="_blank" rel="noopener">BOLD Systems</a> — <span class="en">DNA barcode reference data.</span><span class="zh">DNA 条形码参考数据。</span></li>
+  <li><a href="https://unite.ut.ee/" target="_blank" rel="noopener">UNITE</a> — <span class="en">fungal ITS reference data.</span><span class="zh">真菌 ITS 参考数据。</span></li>
+  <li><a href="https://www.marinespecies.org/" target="_blank" rel="noopener">WoRMS</a> — <span class="en">marine taxonomic reference.</span><span class="zh">海洋分类学参考名录。</span></li>
+ </ul>
+ <h3><span class="en">Selected publications</span><span class="zh">精选文献</span></h3>
+ <ol>
+  <li>Abarenkov et al. (GBIF), <em>Publishing DNA-derived data through biodiversity data platforms</em>. <a href="https://doi.org/10.35035/doc-vf1a-nr22" target="_blank" rel="noopener"><span class="en">DOI / documentation</span><span class="zh">DOI / 文档</span></a>. <span class="en">Consult the guide for its current version and update date.</span><span class="zh">请查阅该指南以了解其当前版本和更新日期。</span></li>
+  <li>Klymus et al. (2024), <em>The MIEM guidelines: Minimum information for reporting of environmental metabarcoding data</em>. <a href="https://doi.org/10.3897/mbmg.8.128689" target="_blank" rel="noopener">https://doi.org/10.3897/mbmg.8.128689</a>.</li>
+  <li><em>A Metadata Checklist and Data Formatting Guidelines to Make eDNA FAIR</em>. <a href="https://onlinelibrary.wiley.com/doi/full/10.1002/edn3.70100" target="_blank" rel="noopener"><span class="en">Read publication</span><span class="zh">阅读文献</span></a>.</li>
+ </ol>
+</section>
+
+<section class="panel">
+ <h2><span class="en">Conclusions</span><span class="zh">结论</span></h2>
+ <p class="lead"><span class="en">eDNA is not simply another DNA sequence record. It is a chain of physical samples, molecular experiments, computational results and taxonomic interpretations that produces biodiversity occurrence evidence.</span><span class="zh">环境DNA不只是又一条 DNA 序列记录。它是由实物样品、分子实验、计算结果和分类学解释构成的一条完整链条，最终产生生物多样性出现记录证据。</span></p>
+ <p><span class="en">For a research data architecture, treat PlutoF as a biodiversity data management and molecular research component; connect sequence archives such as ENA; use Darwin Core for biodiversity occurrence interoperability; and integrate the resulting evidence into analytical workflows for SDM/MSDM and biodiversity indicators.</span><span class="zh">在研究数据架构中，应将 PlutoF 视为生物多样性数据管理和分子研究的组成部分；对接 ENA 等序列归档库；使用 Darwin Core 实现生物多样性出现记录的互操作；并将由此得到的证据整合进 SDM/MSDM 和生物多样性指标的分析流程。</span></p>
+ <div class="callout"><span class="en"><strong>Most valuable outcome:</strong> a unified biodiversity knowledge graph connecting organisms and taxa, specimens and environmental samples, DNA sequences and molecular analyses, environmental conditions and habitats, traits and interactions, spatial-temporal occurrences, biodiversity indicators and conservation assessments.</span><span class="zh"><strong>最有价值的成果：</strong>一个统一的生物多样性知识图谱，将生物体与分类单元、标本与环境样品、DNA 序列与分子分析、环境条件与生境、性状与相互作用、时空出现记录、生物多样性指标以及保护评估连接起来。</span></div>
+ <p><span class="en">This allows molecular biodiversity evidence to be explored alongside conventional monitoring, remote sensing, environmental change and ecological modelling, rather than remaining isolated in laboratory datasets.</span><span class="zh">这样，分子生物多样性证据就能与传统监测、遥感、环境变化研究和生态建模结合起来进行探索，而不是孤立地停留在实验室数据集中。</span></p>
+</section>
+</main>
+</div>
+<footer>
+ <p><span class="en"><strong>Research note:</strong> This page is a conceptual synthesis and implementation guide. Example identifiers, sample values, read counts, entity relationships and architecture diagrams are illustrative. Verify current platform functionality, standard versions and repository submission requirements before operational implementation.</span><span class="zh"><strong>研究说明：</strong>本页为概念性综述和实施指南。示例中的标识符、样品数值、读段数、实体关系和架构图均为示意。在实际实施前，请核实平台的当前功能、标准版本以及数据库提交要求。</span></p>
+ <p><span class="en">Interactive diagrams use Mermaid from a CDN. The rest of the page is self-contained HTML/CSS and remains readable if the diagram library is unavailable.</span><span class="zh">交互式图表通过 CDN 加载 Mermaid 绘制。页面其余部分为独立的 HTML/CSS，即使图表库无法加载也能正常阅读。</span></p>
+ <p class="small"><span class="en">Language: use the English / 简体中文 / EN + 中文 switch at the top, or add <code>?lang=en</code>, <code>?lang=zh</code> or <code>?lang=both</code> to the URL. Your choice is remembered in this browser.</span><span class="zh">语言：可使用页面顶部的 English / 简体中文 / EN + 中文 切换按钮，或在网址后添加 <code>?lang=en</code>、<code>?lang=zh</code> 或 <code>?lang=both</code>。所选语言会保存在本浏览器中。</span></p>
+</footer>
+<script>
+(function(){
+ var root = document.documentElement;
+ var TITLES = {
+  en: 'DNA & eDNA Data Types — PlutoF Research Guide',
+  zh: 'DNA 与环境DNA数据类型 — PlutoF 研究指南',
+  both: 'DNA & eDNA Data Types · DNA 与环境DNA数据类型 — PlutoF Research Guide'
+ };
+ var FONT = 'system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif';
+ document.querySelectorAll('.zh').forEach(function(el){ el.lang = 'zh-Hans'; });
+ document.querySelectorAll('.en').forEach(function(el){ el.lang = 'en'; });
+
+ // Attributes that change with the language (English text is remembered for restoring).
+ var attrEls = Array.prototype.slice.call(document.querySelectorAll('[data-zh-aria-label]'));
+ attrEls.forEach(function(el){ el.dataset.enAriaLabel = el.getAttribute('aria-label') || ''; });
+ function pick(mode, en, zh){ return mode === 'zh' ? zh : mode === 'both' ? en + ' / ' + zh : en; }
+
+ // Mermaid diagrams: English source in the .mermaid div, Chinese source in the following
+ // <script type="text/plain" class="mmd-zh">. Bilingual labels are built by pairing the
+ // quoted labels of both sources in order.
+ function merge(en, zh){
+  var z = [], re = /"([^"]*)"/g, m, i = 0, er = /^\s*erDiagram/.test(en);
+  while ((m = re.exec(zh))) z.push(m[1]);
+  return en.replace(/"([^"]*)"/g, function(all, e){
+   var t = z[i++];
+   return (t && t !== e) ? '"' + e + (er ? ' / ' : '<br/>') + t + '"' : all;
+  });
+ }
+ var diagrams = Array.prototype.slice.call(document.querySelectorAll('.diagram .mermaid')).map(function(el, i){
+  var zhEl = el.parentNode.querySelector('script.mmd-zh');
+  var en = el.textContent, zh = zhEl ? zhEl.textContent : en;
+  return { el: el, id: 'plutof-mmd-' + i, src: { en: en, zh: zh, both: merge(en, zh) }, cache: {}, shown: null };
+ });
+ var hasMermaid = !!window.mermaid;
+ if (hasMermaid) {
+  try {
+   mermaid.initialize({startOnLoad:false, theme:'neutral', securityLevel:'strict', fontFamily: FONT,
+    flowchart:{curve:'basis', htmlLabels:true}, er:{useMaxWidth:true}});
+  } catch(e) { hasMermaid = false; }
+ }
+ var renderSeq = 0;
+ async function renderDiagrams(mode){
+  var seq = ++renderSeq;
+  for (var k = 0; k < diagrams.length; k++) {
+   var d = diagrams[k];
+   if (d.shown === mode) continue;
+   if (!hasMermaid) { d.el.textContent = d.src[mode]; d.shown = mode; continue; }
+   if (!d.cache[mode]) {
+    var rid = d.id + '-' + mode;
+    try {
+     var r = await mermaid.render(rid, d.src[mode]);
+     d.cache[mode] = r.svg;
+    } catch(e) {
+     var junk = document.getElementById('d' + rid); if (junk) junk.remove();
+     d.cache[mode] = null;
+    }
+   }
+   if (seq !== renderSeq) return; // a newer language choice superseded this render
+   if (d.cache[mode]) { d.el.innerHTML = d.cache[mode]; d.el.setAttribute('data-processed', 'true'); }
+   else { d.el.textContent = d.src[mode]; }
+   d.shown = mode;
+  }
+ }
+
+ function setLang(mode, save){
+  if (!{en:1, zh:1, both:1}[mode]) mode = 'en';
+  root.className = 'l-' + mode;
+  root.lang = mode === 'zh' ? 'zh-Hans' : 'en';
+  document.title = TITLES[mode];
+  attrEls.forEach(function(el){ el.setAttribute('aria-label', pick(mode, el.dataset.enAriaLabel, el.dataset.zhAriaLabel)); });
+  document.querySelectorAll('.lang-switch button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.lang === mode)); });
+  if (save) {
+   try { localStorage.setItem('plutof-guide-lang', mode); } catch(e) {}
+   try {
+    var url = new URL(location.href);
+    if (url.searchParams.has('lang')) { url.searchParams.set('lang', mode); history.replaceState(null, '', url); }
+   } catch(e) {}
+  }
+  renderDiagrams(mode);
+ }
+ document.querySelectorAll('.lang-switch button').forEach(function(b){
+  b.addEventListener('click', function(){ setLang(b.dataset.lang, true); });
+ });
+ setLang(window.__plutofLang || 'en', false);
+})();
+</script>
+</body>
+</html>

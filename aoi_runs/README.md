@@ -78,7 +78,7 @@ How the scenario name is stored:
 
 - In the scan tables it is split over two columns: `scenario` (e.g. `ssp245`) and `decade` (`dec50` / `dec100`; empty
   for `current`).
-- Stage-B folders use the combined name (e.g. `tool_runs/<aoi_id>/<taxonid>/ssp245_dec50/`).
+- Stage-B folders use the combined name (e.g. `sdm/tool_runs/<aoi_id>/<taxonid>/ssp245_dec50/`).
 
 Each future layer is compared with `current` of the same model, which gives the gain / loss / stable area and the
 % change. The scenarios are not guaranteed to be ordered by severity for a given species and area.
@@ -140,8 +140,8 @@ References:
 
 The model parameters are recorded at three levels.
 
-**1. Per row of the scan (all AOIs × all species × all scenarios).** Each row of `scan/species/<taxonid>.parquet`, and
-of the combined tables in `tables/`, carries the parameters it used:
+**1. Per row of the scan (all AOIs × all species × all scenarios).** Each row of `sdm/scan/species/<taxonid>.parquet`, and
+of the combined tables in `sdm/tables/`, carries the parameters it used:
 
 | Column | Content |
 |---|---|
@@ -158,7 +158,7 @@ pattern in `src/BAT-SDM_MPAEU/README.md`:
 `s3://obis-maps/sdm/species/taxonid={ID}/model=mpaeu/predictions/taxonid={ID}_model=mpaeu_method={METHOD}_scen={SCEN}_cog.tif`.
 
 **2. Per official run (stage B, protected species).** Each
-`tool_runs/<aoi_id>/<taxonid>/<scenario>[_<decade>]/summary.json` holds the full record written by the tool:
+`sdm/tool_runs/<aoi_id>/<taxonid>/<scenario>[_<decade>]/summary.json` holds the full record written by the tool:
 
 | Block | Content |
 |---|---|
@@ -189,16 +189,16 @@ the 11 scenarios of an (AOI, species) pair.
 ## Folder layout
 
 ```
-runner/        batch scripts (scan_aois.py, run_tool_batch.py, run_habitats.py, verify_scan.py, aggregate.py) + run_params.json
-scan/          stage A: species/<taxonid>.parquet (all AOIs x 11 scenarios), aoi_index.npz, failures*.csv, scan_progress.log
-tool_runs/     stage B: <aoi_id>/<taxonid>/<scenario>[_<decade>]/summary.json + summary.csv, ssp_summary.csv/.json, runs.csv
-habitats/      <aoi_id>/summary.json, summary.csv, classes.csv, quicklook.png, class_<scheme>_cog.tif; runs.csv
-tables/        sdm_all/<aoi_id>.parquet (one file per AOI, all columns; read the folder as one table = overall table),
-               sdm_by_aoi_csv/<aoi_id>.csv.gz (key columns per AOI),
-               sdm_aoi_overview.csv, sdm_failures.csv, tool_runs_protected.csv, tool_pairs_protected.csv,
-               tool_vs_scan_verification.csv, habitats_summary.csv, habitats_classes.csv,
-               habitats_eunis_protected.csv, habitats_runs.csv
-run_manifest.json
+runner/            batch scripts (scan_aois.py, run_tool_batch.py, run_habitats.py, verify_scan.py, aggregate.py) + run_params.json
+sdm/               all SDM results
+  scan/            stage A: species/<taxonid>.parquet (all AOIs x 11 scenarios), aoi_index.npz, failures*.csv, scan_progress.log
+  tool_runs/       stage B: <aoi_id>/<taxonid>/<scenario>[_<decade>]/summary.json + summary.csv, ssp_summary.csv/.json, runs.csv
+  tables/          sdm_all/<aoi_id>.parquet (one file per AOI, all columns; read the folder as one table = overall table),
+                   sdm_by_aoi_csv/<aoi_id>.csv.gz (key columns per AOI), sdm_aoi_overview.csv, sdm_failures.csv,
+                   tool_runs_protected.csv, tool_pairs_protected.csv, tool_vs_scan_verification.csv
+habitats/          habitat runs: <aoi_id>/summary.json, summary.csv, classes.csv, quicklook.png, class_<scheme>_cog.tif; runs.csv
+tables/            habitat tables: habitats_summary.csv, habitats_classes.csv, habitats_eunis_protected.csv, habitats_runs.csv
+run_manifest.json  provenance and counts of all stages
 ```
 
 ## Abbreviations
@@ -245,4 +245,4 @@ The scan gives exactly the same results as the official tool (`verify_scan.py`).
 - It matched all 80 pilot runs.
 - It matched **all 585,431** stage-B runs (2026-12-04), with no differences in statistics, change, threshold or
   mask.
-- The comparison is recorded in `tables/tool_vs_scan_verification.csv`.
+- The comparison is recorded in `sdm/tables/tool_vs_scan_verification.csv`.

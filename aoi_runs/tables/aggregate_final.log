@@ -1,0 +1,143 @@
+AOI tables: 462 already written, 6 to build
+2026-12-04T16:29:09+00:00 AOIs 468/468 written
+{
+  "created_utc": "2026-12-04T16:27:35+00:00",
+  "description": "SDM statistics of MPA Europe models for all bundled AOIs, official per-run outputs for EU-protected species, and habitat diversity for Natura 2000 sites",
+  "tool": {
+    "name": "BAT-SDM_MPAEU mpa_sdm_analysis",
+    "version": "1.0.0",
+    "image": "bmd-bat-sdm-mpaeu:1.0.0",
+    "image_id": "sha256:ec90bf52b8852675d3da8f299f44b8089e0bd69df2d814978f9bec306f746379"
+  },
+  "habitat_tool": {
+    "name": "BAT-marine_habitat_diversity",
+    "image": "bmd-bat-marine-habitat-diversity:1.0.0",
+    "image_id": "sha256:149daef8cd519262e3ccfdfbe5a018825554548c8cc9a8f260e4bee84fafb841"
+  },
+  "repo_commit": "ed54213928654c265d59ea0b42ec0197fda892b6",
+  "inputs": {
+    "species_list": {
+      "file": "src/BAT-SDM_MPAEU/data/mpaeu_sdm_species.csv",
+      "sha256": "f1b7b84aaa445621ba219fe7ccc42ea37afabe62a9c646f8da2fadd894275a51",
+      "rows": 12039,
+      "built": "2026-12-01"
+    },
+    "aoi_index": {
+      "file": "src/BAT-SDM_MPAEU/data/aoi/aois.csv",
+      "sha256": "7f7151844b58616c54a4d03778332e2480c0b1006b7eff06eec20c2822479913"
+    },
+    "protected_habitats": {
+      "file": "src/BAT-LIST-Species_Habitats/eu_protected_marine_habitats.csv",
+      "sha256": "6ee57a13376d28477aaad6d34c1d8797d329d224e7179c27cb7eb64cefb0d891"
+    },
+    "data_source": "https://obis-maps.s3.amazonaws.com/sdm/species"
+  },
+  "parameters": {
+    "sdm": {
+      "aois": "all 468 bundled AOIs (src/BAT-SDM_MPAEU/data/aoi/aois.csv)",
+      "species": "all 10,755 taxa readable by the BAT (mpaeu_sdm_species.csv minus 1,284 ESM-only taxa)",
+      "model_choice": "ensemble when published (has_ensemble), else first of maxent, rf, xgboost in methods",
+      "scenarios": [
+        "current",
+        "ssp126_dec50",
+        "ssp126_dec100",
+        "ssp245_dec50",
+        "ssp245_dec100",
+        "ssp370_dec50",
+        "ssp370_dec100",
+        "ssp460_dec50",
+        "ssp460_dec100",
+        "ssp585_dec50",
+        "ssp585_dec100"
+      ],
+      "mask": "fit_region_max_depth",
+      "threshold": "p10 (from thresholds.parquet of the chosen model, round(th*100) on the 0-100 scale)",
+      "aoi_cell_rule": "cell centre inside the AOI polygon, the tool's own window and rasterisation",
+      "row_rule": "scan rows are kept only when the AOI has >= 1 valid (data, inside mask) cell for that species and scenario",
+      "future_change": "vs current of the same model, on cells valid in both layers (tool's change_stats)"
+    },
+    "tool_runs_stage_B": {
+      "aoi_types": [
+        "natura2000",
+        "msfd_region",
+        "msfd_subregion"
+      ],
+      "species": "EU-protected taxa (eu_protected=True) whose current suitable area in the AOI is > 0 according to the scan",
+      "tool": "mpa_sdm_ssp_analysis.py (all 11 layers), --png false --binary false; suitability/change COGs deleted after each run",
+      "mask": "fit_region_max_depth",
+      "threshold": "p10"
+    },
+    "habitats": {
+      "aoi_types": [
+        "natura2000",
+        "study_area",
+        "eez",
+        "msfd_region",
+        "msfd_subregion",
+        "convention_area",
+        "convention_subregion",
+        "ices_ecoregion",
+        "iho_sea_area"
+      ],
+      "tool": "habitat_diversity_analysis.py, all 7 schemes, primary 'combined', EMODnet bathymetry + EUSeaMap 2025 + Bio-ORACLE (thetao, so, sws)",
+      "resolution": "by AOI area: 200 m <= 5,000 km2; 500 m (BPI 500,2500 / 2500,12500) <= 30,000 km2; 1 km (BPI 1000,5000 / 5000,25000) <= 150,000 km2; 2 km (BPI 2000,10000 / 10000,50000) <= 600,000 km2; 5 km (BPI 5000,25000 / 25000,125000) above. On a --max-cells refusal the next coarser rule is used",
+      "kept_outputs": "summary.json, summary.csv, classes.csv, quicklook.png, class_<scheme>_cog.tif; terrain/environment/diversity COGs deleted",
+      "protected_flag": "EUNIS 2019 code of each EUSeaMap class joined to eunis_codes of eu_protected_marine_habitats.csv",
+      "retries": "a run that exits 1 (service error, e.g. EMODnet 502) or times out (4 h) is retried twice after 300 s; Natura 2000 sites run first, then the 112 regional AOIs"
+    }
+  },
+  "sdm_scan": {
+    "runtime": {
+      "start_utc": "2026-12-03T06:07:30+00:00",
+      "end_utc": "2026-12-03T12:26:34+00:00"
+    },
+    "counts": {
+      "species_files": 10755,
+      "species_with_rows": 10163,
+      "rows": 28339542,
+      "aois_with_rows": 462,
+      "failures_by_status": {},
+      "failed_layers": 0,
+      "incomplete_species": 0,
+      "transient_failures_rerun_ok": {
+        "layers": 14,
+        "species": [
+          620378,
+          623754
+        ]
+      }
+    }
+  },
+  "sdm_tool_runs": {
+    "runtime": {
+      "start_utc": "2026-12-03T06:24:14+00:00",
+      "end_utc": "2026-12-04T15:05:21+00:00"
+    },
+    "counts": {
+      "pairs": 53221,
+      "pairs_by_exit_code": {
+        "0": 53221
+      },
+      "runs": 585431,
+      "runs_by_status": {
+        "ok": 585431
+      },
+      "summary_json_files": 585431
+    },
+    "verification_vs_scan": {
+      "compared": 585431,
+      "match": 585431
+    }
+  },
+  "habitats": {
+    "counts": {
+      "aois": 468,
+      "by_status": {
+        "ok": 468
+      },
+      "aois_with_eunis": 456,
+      "aois_with_protected_habitat": 446,
+      "total_runtime_h": 18.09
+    }
+  }
+}

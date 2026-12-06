@@ -1,0 +1,54 @@
+{
+  "sdm": {
+    "aois": "all 468 bundled AOIs (src/BAT-SDM_MPAEU/data/aoi/aois.csv)",
+    "species": "all 10,755 taxa readable by the BAT (mpaeu_sdm_species.csv minus 1,284 ESM-only taxa)",
+    "model_choice": "ensemble when published (has_ensemble), else first of maxent, rf, xgboost in methods",
+    "scenarios": [
+      "current",
+      "ssp126_dec50",
+      "ssp126_dec100",
+      "ssp245_dec50",
+      "ssp245_dec100",
+      "ssp370_dec50",
+      "ssp370_dec100",
+      "ssp460_dec50",
+      "ssp460_dec100",
+      "ssp585_dec50",
+      "ssp585_dec100"
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10 (from thresholds.parquet of the chosen model, round(th*100) on the 0-100 scale)",
+    "aoi_cell_rule": "cell centre inside the AOI polygon, the tool's own window and rasterisation",
+    "row_rule": "scan rows are kept only when the AOI has >= 1 valid (data, inside mask) cell for that species and scenario",
+    "future_change": "vs current of the same model, on cells valid in both layers (tool's change_stats)"
+  },
+  "tool_runs_stage_B": {
+    "aoi_types": [
+      "natura2000",
+      "msfd_region",
+      "msfd_subregion"
+    ],
+    "species": "EU-protected taxa (eu_protected=True) whose current suitable area in the AOI is > 0 according to the scan",
+    "tool": "mpa_sdm_ssp_analysis.py (all 11 layers), --png false --binary false; suitability/change COGs deleted after each run",
+    "mask": "fit_region_max_depth",
+    "threshold": "p10"
+  },
+  "habitats": {
+    "aoi_types": [
+      "natura2000",
+      "study_area",
+      "eez",
+      "msfd_region",
+      "msfd_subregion",
+      "convention_area",
+      "convention_subregion",
+      "ices_ecoregion",
+      "iho_sea_area"
+    ],
+    "tool": "habitat_diversity_analysis.py, all 7 schemes, primary 'combined', EMODnet bathymetry + EUSeaMap 2025 + Bio-ORACLE (thetao, so, sws)",
+    "resolution": "by AOI area: 200 m <= 5,000 km2; 500 m (BPI 500,2500 / 2500,12500) <= 30,000 km2; 1 km (BPI 1000,5000 / 5000,25000) <= 150,000 km2; 2 km (BPI 2000,10000 / 10000,50000) <= 600,000 km2; 5 km (BPI 5000,25000 / 25000,125000) above. On a --max-cells refusal the next coarser rule is used",
+    "kept_outputs": "summary.json, summary.csv, classes.csv, quicklook.png, class_<scheme>_cog.tif; terrain/environment/diversity COGs deleted",
+    "protected_flag": "EUNIS 2019 code of each EUSeaMap class joined to eunis_codes of eu_protected_marine_habitats.csv",
+    "retries": "a run that exits 1 (service error, e.g. EMODnet 502) or times out (4 h) is retried twice after 300 s; Natura 2000 sites run first, then the 112 regional AOIs"
+  }
+}

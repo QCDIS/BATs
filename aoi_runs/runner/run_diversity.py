@@ -2,8 +2,8 @@
 
 Runs inside the image (needs rasterio/shapely and /app/habitat_diversity_analysis.py):
 
-  python run_diversity.py tiers    OUT_DIR   -> OUT_DIR/aoi_tiers.csv  (+ aoi_tiers.tsv for the shell script)
-  python run_diversity.py collect  OUT_DIR   -> OUT_DIR/aoi_parameters.csv, aoi_results.csv, failures.csv
+  python run_diversity.py tiers    OUT_DIR   -> OUT_DIR/scan/aoi_tiers.csv  (+ aoi_tiers.tsv for the shell script)
+  python run_diversity.py collect  OUT_DIR   -> OUT_DIR/tables/aoi_parameters.csv, aoi_results.csv, failures.csv
   python run_diversity.py manifest OUT_DIR   -> OUT_DIR/run_manifest.json
 
 AOI catalogues (mounted read-only by run_diversity.sh):
@@ -21,6 +21,7 @@ sys.path.insert(0, "/app")
 # ---------------------------------------------------------------- settings
 LIBRARY_DIR = Path("/aoi/library")
 POLICY_DIR = Path("/aoi/policy")
+SCAN, RUNS, TABLES = "scan", "tool_runs", "tables"   # OUT_DIR layout, same as aoi_runs/sdm
 POLICY_PREFIX = "policy_"          # run ids of the Policy AOIs (4 site ids also exist in the library)
 CRS = "EPSG:3035"                  # tool default
 WINDOW = 9                         # tool default, kept in every tier
@@ -96,11 +97,12 @@ def tiers(out):
     cols = ["run_id", "aoi_id", "catalogue", "type", "scale", "name", "group", "area_km2", "area_source",
             "tier_by_area", "tier", "tier_note", "resolution", "bpi_fine", "bpi_broad", "timeout",
             "grid_width", "grid_height", "grid_cells", "grid_pad", "aoi_bounds", "file"]
-    with open(out / "aoi_tiers.csv", "w", newline="", encoding="utf-8") as fh:
+    (out / SCAN).mkdir(parents=True, exist_ok=True)
+    with open(out / SCAN / "aoi_tiers.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, cols)
         w.writeheader()
         w.writerows(rows)
-    with open(out / "aoi_tiers.tsv", "w", newline="\n", encoding="utf-8") as fh:
+    with open(out / SCAN / "aoi_tiers.tsv", "w", newline="\n", encoding="utf-8") as fh:
         for r in rows:
             fh.write("\t".join(str(r[c]) for c in ("run_id", "group", "file", "resolution", "bpi_fine",
                                                    "bpi_broad", "timeout")) + "\n")
@@ -111,7 +113,7 @@ def tiers(out):
 
 def _attempts(out):
     att = {}
-    p = out / "attempts.tsv"
+    p = out / RUNS / "attempts.tsv"
     if p.exists():
         for line in p.read_text(encoding="utf-8").splitlines()[1:]:
             f = line.split("\t")
@@ -121,7 +123,7 @@ def _attempts(out):
 
 
 def collect(out):
-    tiers_ = list(csv.DictReader(open(out / "aoi_tiers.csv", encoding="utf-8")))
+    tiers_ = list(csv.DictReader(open(out / SCAN / "aoi_tiers.csv", encoding="utf-8")))
     att = _attempts(out)
     par_rows, res_rows, fail_rows = [], [], []
     for t in tiers_:
@@ -130,7 +132,7 @@ def collect(out):
         last = a[-1] if a else dict(attempt="0", exit_code="", status="not_run", seconds="", error="")
         base = dict(run_id=rid, aoi_id=t["aoi_id"], catalogue=t["catalogue"], type=t["type"], scale=t["scale"],
                     name=t["name"], area_km2=t["area_km2"], tier=t["tier"])
-        sj = out / rid / "summary.json"
+        sj = out / RUNS / rid / "summary.json"
         s = json.loads(sj.read_text(encoding="utf-8")) if sj.exists() and last["status"] == "done" else None
         if last["status"] != "done":
             fail_rows.append(dict(base, attempts=len(a), exit_code=last["exit_code"], status=last["status"],
@@ -191,7 +193,8 @@ def collect(out):
         if not cols:
             cols = ["run_id", "aoi_id", "catalogue", "type", "scale", "name", "area_km2", "tier", "attempts",
                     "exit_code", "status", "error", "history"]
-        with open(out / name, "w", newline="", encoding="utf-8") as fh:
+        (out / TABLES).mkdir(parents=True, exist_ok=True)
+        with open(out / TABLES / name, "w", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, cols)
             w.writeheader()
             w.writerows(rows)
@@ -201,7 +204,7 @@ def collect(out):
 COMMAND_TEMPLATE = (
     "docker run --rm --name bmd-bat-marine-habitat-diversity-<run_id> "
     "-v <repo>/src/BAT-SDM_MPAEU/data/aoi:/aoi/library:ro -v <repo>/src/BAT-Policy/aoi:/aoi/policy:ro "
-    "-v <OUT_DIR>/<run_id>:/output bmd-bat-marine-habitat-diversity:1.0.0 "
+    "-v <OUT_DIR>/tool_runs/<run_id>:/output bmd-bat-marine-habitat-diversity:1.0.0 "
     "--aoi /aoi/<library|policy>/<file> --resolution <R> --bpi-fine <F> --bpi-broad <B> [--timeout <T>]")
 
 
@@ -211,10 +214,10 @@ def manifest(out):
         return p.read_text(encoding="utf-8").strip() if p.exists() else ""
     att = _attempts(out)
     all_att = [x for a in att.values() for x in a]
-    tiers_ = list(csv.DictReader(open(out / "aoi_tiers.csv", encoding="utf-8")))
+    tiers_ = list(csv.DictReader(open(out / SCAN / "aoi_tiers.csv", encoding="utf-8")))
     status = {t["run_id"]: (att.get(t["run_id"]) or [{"status": "not_run"}])[-1]["status"] for t in tiers_}
     img = json.loads(txt("image_inspect.json") or "{}")
-    inv = txt("batch_invocations.log").splitlines()
+    inv = txt(f"{RUNS}/batch_invocations.log").splitlines()
     host = next((w.split("=", 1)[1] for line in inv for w in line.split() if w.startswith("host=")), "")
     from collections import Counter
     m = {
@@ -236,6 +239,7 @@ def manifest(out):
                         "[sites|regional|all] [--retry]  (OUT_DIR default aoi_runs/diversity; "
                         "MHD_BATCH_JOBS=2)",
         "output_dir": "aoi_runs/diversity (repo root; local-only, aoi_runs/ is in .git/info/exclude)",
+        "layout": "scan/ (aoi_tiers.csv), tool_runs/ (<run_id>/, attempts.tsv, _attempt_logs/, batch logs), tables/ (CSV tables, validation)",
         "tier_rules": {
             "basis": "area_km2 (library: aois.csv; Policy: polygon area in EPSG:3035), then checked with the "
                      "tool's make_grid (pad = max BPI outer radius + window x resolution) against --max-cells; "

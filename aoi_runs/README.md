@@ -84,8 +84,8 @@ the two only within one resolution.
 Result: **476 of 476 AOIs done, 0 failed** (483 attempts; 7 AOIs needed their one retry: 6 EUSeaMap WFS outages, 1
 Bio-ORACLE 503). 2026-12-05 05:04–11:30 UTC, 11.2 h of container time, 2.1 GB. 12 AOIs have (almost) no EUSeaMap
 coverage, so their substrate/EUNIS schemes are missing. `validate_outputs.py` on 28 runs (every catalogue × type ×
-tier): 2,303 PASS, 22 SKIP, 0 FAIL, after a fix to the checker (see `diversity/validate_outputs_note.txt`).
-Rankings by combined Shannon within each tier: `diversity/heterogeneity_ranking_by_tier.csv` and
+tier): 2,303 PASS, 22 SKIP, 0 FAIL, after a fix to the checker (see `diversity/tables/validate_outputs_note.txt`).
+Rankings by combined Shannon within each tier: `diversity/tables/heterogeneity_ranking_by_tier.csv` and
 `diversity/README.md`.
 
 Re-run or resume (skips AOIs with a valid `summary.json`):
@@ -241,9 +241,11 @@ sdm/               all SDM results
                    tool_runs_protected.csv, tool_pairs_protected.csv, tool_vs_scan_verification.csv
 habitats/          habitat runs: <aoi_id>/summary.json, summary.csv, classes.csv, quicklook.png, class_<scheme>_cog.tif; runs.csv
 tables/            habitat tables: habitats_summary.csv, habitats_classes.csv, habitats_eunis_protected.csv, habitats_runs.csv
-diversity/         habitat diversity for 476 AOIs (library + BAT-Policy): <run_id>/ (all tool outputs + <run_id>.log),
-                   aoi_tiers.csv, aoi_parameters.csv, aoi_results.csv, failures.csv, attempts.tsv, run_manifest.json,
-                   heterogeneity_ranking_by_tier.csv, validate_outputs.txt, README.md
+diversity/         habitat diversity for 476 AOIs (library + BAT-Policy), same structure as sdm/; README.md, run_manifest.json
+  scan/            pre-run tier scan: aoi_tiers.csv (+ .tsv)
+  tool_runs/       <run_id>/ (all tool outputs + <run_id>.log), attempts.tsv, _attempt_logs/, batch logs
+  tables/          aoi_parameters.csv, aoi_results.csv, failures.csv, heterogeneity_ranking_by_tier.csv,
+                   validate_outputs.txt (+ note and earlier tries)
 run_manifest.json  provenance and counts of all stages (diversity/ has its own run_manifest.json)
 ```
 

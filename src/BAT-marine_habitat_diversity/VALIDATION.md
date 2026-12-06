@@ -198,3 +198,21 @@ also found and fixed three problems:
 - the dependence on the order of EUSeaMap features when rasterising.
 
 Details are in [REPORT.md](REPORT.md).
+
+## 9. Checker fix (2026-12-05)
+
+While checking the all-AOI batch (`aoi_runs/diversity/`, 476 AOIs), `tests/validate_outputs.py` reported
+`depth vs raw source (WCS re-request): median |diff| 22.72 m < 2.6 m` for the Slovenian EEZ. The tool's output was
+correct: the same WCS response saved to a file matched the output depth to a median of 0.02 m. The checker was at
+fault. `source_bathy()` returned `MemoryFile(data).open()` without keeping the `MemoryFile` referenced, so the
+in-memory GeoTIFF could be freed while the dataset still read from it, which gave wrong values or a segfault (exit
+139) in a manual test. It only affects runs without `sources/` whose bathymetry came in a single WCS tile.
+
+- Fix: `source_bathy()` also returns the `MemoryFile`; the caller keeps it until the dataset is closed. The tool is
+  unchanged.
+- Rebuilt image (`sha256:8e30bed6…`): build exit 0; pytest offline (`--network none`) 36 passed, 2 skipped.
+- Checker re-run, with network, on 28 runs of `aoi_runs/diversity/` (one per catalogue × AOI type × resolution tier):
+  2,303 PASS, 22 SKIP (depth vs source for tiled downloads without `--save-sources`), 0 FAIL, "ALL CHECKS PASSED".
+  Output in `aoi_runs/diversity/validate_outputs.txt`; the run before the fix is in
+  `aoi_runs/diversity/_attempt_logs/validate_outputs_before_checker_fix.txt`.
+- The 2026-12-01 validation (sections 1–6) was not re-run.

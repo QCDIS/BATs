@@ -67,16 +67,23 @@ def read_band(path, band=1):
 
 
 def source_bathy(run, s):
+    """Open the raw source bathymetry: (dataset, label, memfile) or (None, None, None).
+
+    For a WCS re-request the MemoryFile is returned too: the caller must keep it referenced until the dataset
+    is closed, otherwise the in-memory GeoTIFF can be freed while the dataset still reads from it (wrong
+    values or a segfault).
+    """
     p = run / "sources" / "bathymetry.tif"
     if p.exists():
-        return rasterio.open(p), "sources/bathymetry.tif"
+        return rasterio.open(p), "sources/bathymetry.tif", None
     src = s["sources"]["bathymetry"]
     if src.get("path") and Path(src["path"]).exists():
-        return rasterio.open(src["path"]), src["path"]
+        return rasterio.open(src["path"]), src["path"], None
     if src.get("url") and src.get("tiles", 1) == 1:
         data = urllib.request.urlopen(src["url"], timeout=180).read()
-        return MemoryFile(data).open(), "WCS re-request"
-    return None, None
+        mem = MemoryFile(data)
+        return mem.open(), "WCS re-request", mem
+    return None, None, None
 
 
 def validate(run):
@@ -164,7 +171,7 @@ def validate(run):
     check(np.nanmin(depth) >= s["parameters"]["min_depth_m"], "no land cells (depth <= min_depth) in output")
 
     # ---- bathymetry vs raw source at random cell centres
-    src, label = source_bathy(run, s)
+    src, label, mem = source_bathy(run, s)
     if src is not None:
         vi, vj = np.nonzero(np.isfinite(depth))
         pick = rng.choice(len(vi), min(300, len(vi)), replace=False)
@@ -179,6 +186,8 @@ def validate(run):
         check(np.median(diff) < tol, f"depth vs raw source ({label}): median |diff| {np.median(diff):.2f} m "
                                      f"< {tol:.1f} m at {len(pick)} cells")
         src.close()
+        if mem is not None:
+            mem.close()
     else:
         print("  SKIP depth vs raw source (tiled WCS download and no sources/bathymetry.tif saved)")
 

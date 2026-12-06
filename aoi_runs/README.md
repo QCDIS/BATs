@@ -55,6 +55,48 @@ Habitat diversity: all 468 AOIs (356 Natura 2000 sites + 112 regional AOIs) are 
 - 446 AOIs contain at least one EU-protected habitat type; 140 protected habitat types are found in total.
 - Total runtime: 18.1 h.
 
+## Habitat diversity for every AOI, incl. BAT-Policy (`diversity/`)
+
+A second, self-contained habitat diversity batch over **476 AOIs**: the 468 library AOIs plus the 8 BAT-Policy pilot
+AOIs (`src/BAT-Policy/aoi`: 4 Natura 2000 sites, 2 context boxes, 2 reference regions; run ids `policy_<aoi_id>`,
+because 4 of the site ids also exist in the library). It keeps every output of the tool and the exact parameters of
+each run. It differs from `habitats/` above in the resolution tiers (4 tiers instead of 5, see below), so compare
+the two only within one resolution.
+
+- Scripts: `runner/run_diversity.sh` (batch, Git Bash; resumable, at most 2 containers at once, one retry) and
+  `runner/run_diversity.py` (tier table, result tables, manifest; runs inside the tool image).
+- Tool: `src/BAT-marine_habitat_diversity/habitat_diversity_analysis.py`, image
+  `bmd-bat-marine-habitat-diversity:1.0.0`. Defaults except resolution and BPI radii: EUSeaMap `--eusm-layer auto`,
+  Bio-ORACLE `thetao,so,sws`, all 7 schemes, primary `combined`, window 9 cells, no `--save-sources`.
+- Tiers, chosen from `area_km2` (Policy AOIs: polygon area in EPSG:3035) and checked with the tool's `make_grid`
+  against `--max-cells` 4,000,000 (padding included); none needed bumping:
+
+| Tier | `area_km2` | Resolution | `--bpi-fine` | `--bpi-broad` | Other | AOIs |
+|---|---|---|---|---|---|---|
+| small | ≤ 3,000 | 200 m | 200,1000 | 1000,5000 | | 321 |
+| medium | ≤ 50,000 | 500 m | 500,2500 | 2500,12500 | | 72 |
+| large | ≤ 1,000,000 | 1 km | 1000,5000 | 5000,25000 | | 65 |
+| continental | above | 5 km | 5000,25000 | 25000,125000 | `--timeout 300` | 18 |
+
+- A run that exits 0 but warns "EUSeaMap WFS unavailable" or "EUSeaMap WFS returned N of M features" is a service
+  failure and is retried.
+
+Result: **476 of 476 AOIs done, 0 failed** (483 attempts; 7 AOIs needed their one retry: 6 EUSeaMap WFS outages, 1
+Bio-ORACLE 503). 2026-12-05 05:04–11:30 UTC, 11.2 h of container time, 2.1 GB. 12 AOIs have (almost) no EUSeaMap
+coverage, so their substrate/EUNIS schemes are missing. `validate_outputs.py` on 28 runs (every catalogue × type ×
+tier): 2,303 PASS, 22 SKIP, 0 FAIL, after a fix to the checker (see `diversity/validate_outputs_note.txt`).
+Rankings by combined Shannon within each tier: `diversity/heterogeneity_ranking_by_tier.csv` and
+`diversity/README.md`.
+
+Re-run or resume (skips AOIs with a valid `summary.json`):
+
+```bash
+bash aoi_runs/runner/run_diversity.sh                       # all AOIs, one attempt each
+bash aoi_runs/runner/run_diversity.sh ../diversity all --retry   # second attempt for failures
+```
+
+See `diversity/README.md` for the folder layout.
+
 ## Climate scenarios
 
 All 11 prediction layers that MPA Europe published for each species and model. Environmental layers come from
@@ -189,7 +231,8 @@ the 11 scenarios of an (AOI, species) pair.
 ## Folder layout
 
 ```
-runner/            batch scripts (scan_aois.py, run_tool_batch.py, run_habitats.py, verify_scan.py, aggregate.py) + run_params.json
+runner/            batch scripts (scan_aois.py, run_tool_batch.py, run_habitats.py, verify_scan.py, aggregate.py,
+                   run_diversity.sh, run_diversity.py) + run_params.json
 sdm/               all SDM results
   scan/            stage A: species/<taxonid>.parquet (all AOIs x 11 scenarios), aoi_index.npz, failures*.csv, scan_progress.log
   tool_runs/       stage B: <aoi_id>/<taxonid>/<scenario>[_<decade>]/summary.json + summary.csv, ssp_summary.csv/.json, runs.csv
@@ -198,7 +241,10 @@ sdm/               all SDM results
                    tool_runs_protected.csv, tool_pairs_protected.csv, tool_vs_scan_verification.csv
 habitats/          habitat runs: <aoi_id>/summary.json, summary.csv, classes.csv, quicklook.png, class_<scheme>_cog.tif; runs.csv
 tables/            habitat tables: habitats_summary.csv, habitats_classes.csv, habitats_eunis_protected.csv, habitats_runs.csv
-run_manifest.json  provenance and counts of all stages
+diversity/         habitat diversity for 476 AOIs (library + BAT-Policy): <run_id>/ (all tool outputs + <run_id>.log),
+                   aoi_tiers.csv, aoi_parameters.csv, aoi_results.csv, failures.csv, attempts.tsv, run_manifest.json,
+                   heterogeneity_ranking_by_tier.csv, validate_outputs.txt, README.md
+run_manifest.json  provenance and counts of all stages (diversity/ has its own run_manifest.json)
 ```
 
 ## Abbreviations

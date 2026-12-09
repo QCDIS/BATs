@@ -5,7 +5,7 @@
 **Image:** `bmd-bat-temporal-trends:1.0.0` (750 MB)
 **Test inputs:** a synthetic community with known answers (Darwin Core CSV and event-core DwC-A), live OBIS (records
 and checklist modes) and live GBIF queries.
-**Result: all checks passed.** Build exit 0; pytest 35 passed (offline, `--network none`); 6 real runs exit 0;
+**Result: all checks passed.** Build exit 0; pytest 35 passed (offline, `--network none`; 36 after fix 4 below, 2026-12-09); 6 real runs exit 0;
 7 error cases exit with the expected codes; `tests/validate_outputs.py`: 122 PASS, 0 FAIL ("ALL PASS");
 no leftover containers.
 
@@ -115,3 +115,11 @@ For each of the 6 runs, without importing the tool:
    36 s.
 3. Floating-point noise in rarefied richness created spurious Mann-Kendall signs → values rounded to 9 significant
    digits before testing (regression test added).
+4. 2026-12-09, found by the all-AOI batch (`aoi_runs/runner/run_trends.sh`): an AOI where no bin reaches
+   `--min-records-bin` (e.g. Natura 2000 site FR9402021, 26 OBIS records 1990–2024) crashed with `KeyError: 'trend'`
+   (exit 1). The empty trends table had no columns, and the summary's winners/losers `nlargest` then failed on the
+   empty species table → `trends.csv` always has its columns (`TREND_COLUMNS`), winners/losers use a stable sort.
+   Such runs now exit 0 with "insufficient data" everywhere (the quick-look plot is skipped with a warning).
+   Regression test `test_no_sufficient_bin` added; image rebuilt, pytest **36 passed** (`--network none`). The fixed
+   image gives identical `summary.json`, `trends.csv`, `species_trends.csv`, `turnover.csv` and `bin_metrics.csv`
+   for an AOI with sufficient bins (DE1123491, live OBIS), so earlier results are unchanged.

@@ -87,6 +87,23 @@ def _attempts(out):
     return att
 
 
+def _invocation_images(out):
+    """[(start_utc, image id)] of every batch invocation, from tool_runs/batch_invocations.log."""
+    inv, start = [], None
+    p = out / RUNS / "batch_invocations.log"
+    for line in (p.read_text(encoding="utf-8").splitlines() if p.exists() else []):
+        if line.startswith("start_utc="):
+            start = line.split()[0].split("=", 1)[1]
+        elif line.startswith("image=") and start:
+            inv.append((start, line.split("=", 1)[1].split()[0]))
+    return sorted(inv)
+
+
+def _image_at(inv, start_utc):
+    """Image id of the invocation that ran an attempt started at start_utc (ISO strings sort by time)."""
+    return next((img for s, img in reversed(inv) if s <= start_utc), "")
+
+
 def _v(x):
     return ",".join(map(str, x)) if isinstance(x, list) else ("" if x is None else x)
 
@@ -95,6 +112,7 @@ def collect(out):
     import pandas as pd
     aoi_rows = list(csv.DictReader(open(out / SCAN / "aoi_list.csv", encoding="utf-8")))
     att = _attempts(out)
+    inv = _invocation_images(out)
     par_rows, res_rows, fail_rows, sp_frames = [], [], [], []
     for t in aoi_rows:
         rid = t["run_id"]
@@ -112,7 +130,8 @@ def collect(out):
                                                     for x in a)))
         p = dict(base, status=last["status"], exit_code=last["exit_code"], attempts=len(a),
                  runtime_s=s["runtime_s"] if s else "", container_s=last["seconds"],
-                 cli_args=" ".join(["--aoi", t["file"]] + CLI), aoi_file=t["file"], image=IMAGE)
+                 cli_args=" ".join(["--aoi", t["file"]] + CLI), aoi_file=t["file"], image=IMAGE,
+                 image_id=_image_at(inv, last["start"]) if a else "")
         if s:
             for k, v in s["parameters"].items():
                 p[k] = _v(v)
@@ -259,6 +278,7 @@ def manifest(out):
                          "no_data": "exit 3 (no OBIS records left in the AOI and period); final, not retried",
                          "failed": "exit 1 (network/other) or batch timeout after the retry; exit 2 (invalid input "
                                    "or query too large) is not retried"},
+        "images_used": sorted({_image_at(_invocation_images(out), x["start"]) for x in all_att}),
         "counts": {"aois": len(aoi_rows), "by_status": dict(Counter(status.values())),
                    "done": sum(v == DONE for v in status.values()),
                    "no_data": sum(v == NO_DATA for v in status.values()),

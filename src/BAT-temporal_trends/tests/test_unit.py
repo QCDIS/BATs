@@ -225,6 +225,20 @@ def test_protected_only_groups_and_abundance(tmp_path, synth_csv, prot_csv):
     assert bm["abundance_total"].notna().all()
 
 
+def test_no_sufficient_bin(tmp_path, synth_csv):
+    """Tiny AOI: no bin reaches --min-records-bin -> outputs with 'insufficient data', not a crash (exit 1)."""
+    out = tmp_path / "few"
+    a = run_args(out, "--source", "csv", "--input", str(synth_csv), "--min-records-bin", "100000")
+    res = m.run(a)
+    assert res["totals"]["sufficient_bins_all"] == 0 and res["significant_group_trends"] == []
+    assert res["trends_all_groups"] == {} and res["turnover_all"] is None
+    tr = pd.read_csv(out / "trends.csv")
+    assert list(tr.columns) == m.TREND_COLUMNS and len(tr) == 0
+    assert (out / "summary.json").exists() and m.main(["--source", "csv", "--input", str(synth_csv),
+                                                       "--min-records-bin", "100000", "--png", "false",
+                                                       "--output-dir", str(tmp_path / "few2")]) == 0
+
+
 def test_taxon_filter_csv_and_effort_none(tmp_path, synth_csv):
     a = run_args(tmp_path / "t", "--source", "csv", "--input", str(synth_csv), "--taxon", "Gadus morhua,105883",
                  "--effort", "none", "--png", "false", "--min-records-bin", "1", "--group-rank", "none")

@@ -1152,6 +1152,11 @@ def sens_slope(x, y) -> tuple[float, float]:
     return b, float(np.median(y - b * x))
 
 
+TREND_COLUMNS = ["group", "metric", "n_bins", "first_value", "last_value", "mk_s", "mk_var", "mk_z", "mk_p",
+                 "mk_tau", "sen_slope_per_year", "sen_intercept", "ols_slope_per_year", "ols_p",
+                 "pct_change_per_decade", "trend"]   # columns of trends.csv
+
+
 def trend_test(x, y, alpha, min_n) -> dict:
     """Run Mann-Kendall, Sen's slope and OLS on one series (x = bin mid-years).
 
@@ -1340,7 +1345,8 @@ def analyse(counts, effort, bins, args, prot) -> dict:
                 continue
             t = trend_test(sub["bin_mid"], sub[m], args.alpha, args.min_bins_trend)
             trend_rows.append(dict(group=g, metric=m, **t))
-    trends = pd.DataFrame(trend_rows)
+    # named columns even when no group has a sufficient bin (tiny AOIs), so later steps see an empty table
+    trends = pd.DataFrame(trend_rows, columns=TREND_COLUMNS)
 
     # ---- species reporting rates, winners / losers, turnover, gains / losses
     sp_rows, turn_rows, chg_rows, rate_rows = [], [], [], []
@@ -1661,8 +1667,11 @@ def run(args) -> dict:
             {"group": r.group, "metric": r.metric, "trend": r.trend, "mk_p": r.mk_p,
              "sen_slope_per_year": r.sen_slope_per_year} for r in sig.itertuples()],
         "species_status_all": st_all["status"].value_counts().to_dict(),
-        "winners": st_all[st_all["status"] == "winner"].nlargest(SUMMARY_TOP_SPECIES, "sen_slope_per_decade")["species"].tolist(),
-        "losers": st_all[st_all["status"] == "loser"].nsmallest(SUMMARY_TOP_SPECIES, "sen_slope_per_decade")["species"].tolist(),
+        # stable sort = nlargest/nsmallest (keep first), but also works on an empty table (object dtype)
+        "winners": st_all[st_all["status"] == "winner"].sort_values("sen_slope_per_decade", ascending=False, kind="stable")
+                   .head(SUMMARY_TOP_SPECIES)["species"].tolist(),
+        "losers": st_all[st_all["status"] == "loser"].sort_values("sen_slope_per_decade", kind="stable")
+                  .head(SUMMARY_TOP_SPECIES)["species"].tolist(),
         "gained_lost_all": chg_all["change"].value_counts().to_dict() if len(chg_all) else {},
         "turnover_all": fl.drop(columns=["group"]).iloc[0].to_dict() if len(fl) else None,
         "outputs": files,

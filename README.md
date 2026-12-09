@@ -82,6 +82,8 @@ for the repository's conventions, validation workflow and shared-data rules:
 
 ## Knowledge graph
 
+![Repository knowledge graph](./knowledge-graph.png)
+
 [graphify-out/](./graphify-out/) holds a graphify knowledge graph of the
 repository (last rebuilt 2026-12-02): open `graph.html` in a browser to explore it, or read `GRAPH_REPORT.md` for the
 summary and main communities. Rebuild it with `/graphify` in Claude Code.

@@ -1,15 +1,51 @@
-# Species and habitats distribution results for the EU marine AOIs
+# BAT results for every EU marine AOI: species distributions, temporal trends, habitat diversity
 
-This folder holds the results of running the BAT-SDM_MPAEU species distribution models over every bundled AOI, plus
-the BAT-marine_habitat_diversity runs. It is local-only and kept out of git through `.git/info/exclude`.
-Parameters are in `runner/run_params.json`. Provenance (versions, image digests, checksums, counts) is in
+This folder holds the results of three Biodiversity Analysis Tools (BATs) run over the same library of areas of
+interest (AOIs):
+
+1. **Species distribution models** (`sdm/`): BAT-SDM_MPAEU, MPA Europe SDMs, all species × 11 climate scenarios.
+2. **Temporal trends** (`trends/`): BAT-temporal_trends, OBIS occurrences 1990–2024: richness, diversity, turnover,
+   species gained/lost and winners/losers.
+3. **Habitat diversity** (`diversity/`, plus the earlier `habitats/` + `tables/`): BAT-marine_habitat_diversity:
+   seabed terrain, EUSeaMap/EUNIS habitats and habitat diversity.
+
+The result folders are local-only and kept out of git through `.git/info/exclude`; only `runner/` (batch scripts and
+`run_params.json`) and this README are committed. `trends/` and `diversity/` each have their own `run_manifest.json`
+(versions, image digests, git commit, counts, checksums); `sdm/` and `habitats/` share the top-level
 `run_manifest.json`.
 
-## Counts
+## Overview
+
+| # | Analysis | Folder | AOIs | Tool and image | Batch scripts | Outcome | Runtime |
+|---|---|---|---|---|---|---|---|
+| 1 | Species distribution models | `sdm/` | 468 (library) | `mpa_sdm_analysis.py`, `mpa_sdm_ssp_analysis.py` (BAT-SDM_MPAEU) | `scan_aois.py`, `run_tool_batch.py`, `verify_scan.py`, `aggregate.py` | Scan: 28.3 M rows, 0 failed layers. Stage B: 585,431 runs, all `ok` | Scan 2026-12-03 06:07–12:26 UTC; stage B 2026-12-03 06:24 – 12-04 15:05 UTC |
+| 2 | Temporal trends | `trends/` | 476 (library + Policy) | `temporal_trends_analysis.py`, `bmd-bat-temporal-trends:1.0.0` | `run_trends.sh`, `run_trends.py` | 474 done, 2 no data (exit 3), 0 failed | 2026-12-09 06:14–09:01 UTC (incl. an 82-min network outage), 3.5 h container time |
+| 3 | Habitat diversity | `diversity/` | 476 (library + Policy) | `habitat_diversity_analysis.py`, `bmd-bat-marine-habitat-diversity:1.0.0` | `run_diversity.sh`, `run_diversity.py` | 476 done, 0 failed | 2026-12-05 05:04–11:30 UTC, 11.2 h container time |
+| 3a | Habitat diversity, first run | `habitats/`, `tables/` | 468 (library) | same tool, 5 resolution tiers | `run_habitats.py` | 468 `ok` | 18.1 h |
+
+## AOIs
+
+| Catalogue | AOIs | Types | Run ids |
+|---|---|---|---|
+| SDM BAT AOI library, `src/BAT-SDM_MPAEU/data/aoi/aois.csv` | 468 | 1 study area, 5 MSFD regions + 8 subregions, 4 regional-sea convention areas + 22 subregions, 17 ICES ecoregions, 29 IHO sea areas, 26 EEZs, 356 Natura 2000 sites | `aoi_id` |
+| BAT-Policy pilot AOIs, `src/BAT-Policy/aoi/aois.csv` | 8 | 4 Natura 2000 pilot/compare sites, 2 context boxes, 2 reference regions | `policy_<aoi_id>` (4 site ids also exist in the library) |
+| First habitat run, `aoi_runs/habitats/runs.csv` (run log of `run_habitats.py`) | 468 AOIs in 477 records | The 468 library AOIs, same types as above (356 Natura 2000, 29 IHO, 26 EEZ, 22 convention subregions, 17 ICES, 8 MSFD subregions, 5 MSFD regions, 4 convention areas, 1 study area); no Policy AOIs | `aoi_id` (library ids). 9 AOIs have 2 records: 7 errors (3 EMODnet/Bio-ORACLE request failures, 2 incomplete reads, 2 out-of-memory) and 1 `--max-cells` refusal (FR5302016) that succeeded on the rerun, plus a rerun of `msfd_atl_north_east_atlantic` after its first `ok` run had no EUSeaMap habitats. Last record `ok` for all 468; 2026-12-03 06:10–20:01 UTC |
+
+The `file` column of each `aois.csv` is the GeoJSON polygon, relative to that folder. The batch scripts mount both
+folders read-only as `/aoi/library` and `/aoi/policy` and pass the polygon with `--aoi`. The trends and diversity
+batches cover the same 476 run ids (`run_trends.sh` checks this against `diversity/scan/aoi_tiers.tsv`: 0
+differences); the SDM runs cover the 468 library AOIs.
+
+## 1. Species distribution models (`sdm/`)
+
+Results of the BAT-SDM_MPAEU species distribution models over every library AOI. Parameters: `sdm` and
+`tool_runs_stage_B` in `runner/run_params.json`.
+
+### Counts
 
 | Item | Count |
 |---|---|
-| **AOIs** | **468**: 1 study area, 13 MSFD (5 regions + 8 subregions), 26 regional-sea convention areas, 17 ICES ecoregions, 29 IHO sea areas, 26 EEZs, 356 Natura 2000 sites |
+| **AOIs** | **468** (library only): 1 study area, 13 MSFD (5 regions + 8 subregions), 26 regional-sea convention areas, 17 ICES ecoregions, 29 IHO sea areas, 26 EEZs, 356 Natura 2000 sites |
 | **Species** | **12,039** modelled by MPA Europe; **10,755** readable by the BAT (9,392 with an ensemble, 1,363 with single algorithms only). The other 1,284 have only an ESM model, which the tool cannot read, so they are skipped |
 | **Scenarios** | **11**: current, plus 5 SSPs (SSP1-2.6, SSP2-4.5, SSP3-7.0, SSP4-6.0, SSP5-8.5) × 2 periods (2030–2050, 2080–2100) |
 | **All AOIs × all species × all scenarios** | **55,366,740** combinations (468 × 10,755 × 11). With all 12,039 modelled species it would be 61,976,772 |
@@ -48,56 +84,7 @@ Stage B result: all 53,221 pairs have exit code 0, and all 585,431 runs are `ok`
 - 24 pairs hit transient network errors (DNS, SSL, timeouts). They were re-run automatically and succeeded.
 - Runtime: 2026-12-03 06:24 to 2026-12-04 15:05 UTC, including pauses.
 
-Habitat diversity: all 468 AOIs (356 Natura 2000 sites + 112 regional AOIs) are `ok`.
-
-- 456 AOIs have EUNIS habitat classes. The other 12 have no EUSeaMap coverage: 11 Natura 2000 sites and the ICES Arctic
-  Ocean.
-- 446 AOIs contain at least one EU-protected habitat type; 140 protected habitat types are found in total.
-- Total runtime: 18.1 h.
-
-## Habitat diversity for every AOI, incl. BAT-Policy (`diversity/`)
-
-A second, self-contained habitat diversity batch over **476 AOIs**: the 468 library AOIs plus the 8 BAT-Policy pilot
-AOIs (`src/BAT-Policy/aoi`: 4 Natura 2000 sites, 2 context boxes, 2 reference regions; run ids `policy_<aoi_id>`,
-because 4 of the site ids also exist in the library). It keeps every output of the tool and the exact parameters of
-each run. It differs from `habitats/` above in the resolution tiers (4 tiers instead of 5, see below), so compare
-the two only within one resolution.
-
-- Scripts: `runner/run_diversity.sh` (batch, Git Bash; resumable, at most 2 containers at once, one retry) and
-  `runner/run_diversity.py` (tier table, result tables, manifest; runs inside the tool image).
-- Tool: `src/BAT-marine_habitat_diversity/habitat_diversity_analysis.py`, image
-  `bmd-bat-marine-habitat-diversity:1.0.0`. Defaults except resolution and BPI radii: EUSeaMap `--eusm-layer auto`,
-  Bio-ORACLE `thetao,so,sws`, all 7 schemes, primary `combined`, window 9 cells, no `--save-sources`.
-- Tiers, chosen from `area_km2` (Policy AOIs: polygon area in EPSG:3035) and checked with the tool's `make_grid`
-  against `--max-cells` 4,000,000 (padding included); none needed bumping:
-
-| Tier | `area_km2` | Resolution | `--bpi-fine` | `--bpi-broad` | Other | AOIs |
-|---|---|---|---|---|---|---|
-| small | ≤ 3,000 | 200 m | 200,1000 | 1000,5000 | | 321 |
-| medium | ≤ 50,000 | 500 m | 500,2500 | 2500,12500 | | 72 |
-| large | ≤ 1,000,000 | 1 km | 1000,5000 | 5000,25000 | | 65 |
-| continental | above | 5 km | 5000,25000 | 25000,125000 | `--timeout 300` | 18 |
-
-- A run that exits 0 but warns "EUSeaMap WFS unavailable" or "EUSeaMap WFS returned N of M features" is a service
-  failure and is retried.
-
-Result: **476 of 476 AOIs done, 0 failed** (483 attempts; 7 AOIs needed their one retry: 6 EUSeaMap WFS outages, 1
-Bio-ORACLE 503). 2026-12-05 05:04–11:30 UTC, 11.2 h of container time, 2.1 GB. 12 AOIs have (almost) no EUSeaMap
-coverage, so their substrate/EUNIS schemes are missing. `validate_outputs.py` on 28 runs (every catalogue × type ×
-tier): 2,303 PASS, 22 SKIP, 0 FAIL, after a fix to the checker (see `diversity/tables/validate_outputs_note.txt`).
-Rankings by combined Shannon within each tier: `diversity/tables/heterogeneity_ranking_by_tier.csv` and
-`diversity/README.md`.
-
-Re-run or resume (skips AOIs with a valid `summary.json`):
-
-```bash
-bash aoi_runs/runner/run_diversity.sh                       # all AOIs, one attempt each
-bash aoi_runs/runner/run_diversity.sh ../diversity all --retry   # second attempt for failures
-```
-
-See `diversity/README.md` for the folder layout.
-
-## Climate scenarios
+### Climate scenarios
 
 All 11 prediction layers that MPA Europe published for each species and model. Environmental layers come from
 Bio-ORACLE v3.0 (CMIP6). Each period averages two decades.
@@ -125,14 +112,14 @@ How the scenario name is stored:
 Each future layer is compared with `current` of the same model, which gives the gain / loss / stable area and the
 % change. The scenarios are not guaranteed to be ordered by severity for a given species and area.
 
-## Settings
+### Settings
 
 - Mask: `fit_region_max_depth`.
 - Threshold: `p10`.
 - Model: the ensemble where it was published, otherwise maxent, rf or xgboost (the first of these the species has).
 - These are the tool's defaults.
 
-## ESM models (not included)
+### ESM models (not included)
 
 **ESM** stands for **Ensemble of Small Models**. It is a standard method for modelling **rare species with very few
 occurrence records** (Lomba et al. 2010; Breiner et al. 2015).
@@ -178,7 +165,7 @@ References:
   by using ensembles of small models. *Methods in Ecology and Evolution*, 6(10), 1210–1218.
   <https://doi.org/10.1111/2041-210X.12403>
 
-## Where the model parameters are stored
+### Where the model parameters are stored
 
 The model parameters are recorded at three levels.
 
@@ -228,11 +215,161 @@ the 11 scenarios of an (AOI, species) pair.
   - SHA-256 checksums of the species list, the AOI index and the protected-habitat list;
   - the data source URL, the parameters, runtimes, and ok/failed counts per stage.
 
+### Verification
+
+The scan gives exactly the same results as the official tool (`verify_scan.py`).
+
+- It matched all 80 pilot runs.
+- It matched **all 585,431** stage-B runs (2026-12-04), with no differences in statistics, change, threshold or
+  mask.
+- The comparison is recorded in `sdm/tables/tool_vs_scan_verification.csv`.
+
+## 2. Temporal trends (`trends/`)
+
+Runs of `src/BAT-temporal_trends/temporal_trends_analysis.py` (image `bmd-bat-temporal-trends:1.0.0`) for all
+**476 AOIs**. The tool reads OBIS occurrences of all taxa for 1990–2024 and reports, per class and for the whole
+community (`ALL`): effort-standardised (rarefied) richness, Shannon, Gini-Simpson, Mann-Kendall / Sen trends,
+compositional turnover (Jaccard, Baselga turnover/nestedness, Bray-Curtis), species gained/lost between the first and
+last bin, and species winners/losers, with EU-protected species flagged. Method details and caveats:
+`src/BAT-temporal_trends/README.md`.
+
+- Scripts: `runner/run_trends.sh` (batch, Git Bash; resumable; at most 2 containers at once to be polite to OBIS;
+  one automatic retry after 120 s for exit 1 or the 3 h batch timeout) and `runner/run_trends.py` (AOI list, result
+  tables, manifest; runs inside the tool image). Parameters: `trends` in `runner/run_params.json`.
+- The same parameters for every AOI; everything else is the tool default:
+
+| Parameter | Value | Why |
+|---|---|---|
+| `--source` | `obis` | Marine occurrences, WoRMS taxonomy |
+| `--taxon` | not set (all taxa) | Whole community, with classes as groups |
+| `--start-year`, `--end-year`, `--bin-years` | 1990, 2024, 5 | 7 complete bins (1990–1994 … 2020–2024); Mann-Kendall needs ≥ 5 bins to reach p < 0.05 |
+| `--group-rank` | `class` | Groups by WoRMS class, plus `ALL` |
+| `--obis-mode`, `--max-records` | `auto`, 100,000 | Records mode (download, de-duplication, event and dataset counts) when the AOI query has ≤ 100,000 records; otherwise per-bin checklist (species × record counts aggregated by OBIS; no de-duplication, events, datasets or abundance) |
+| defaults | `--weight records --effort rarefy --rarefy-n 0 --min-records-bin 50 --min-bins-species 3 --min-bins-trend 4 --alpha 0.05 --dedupe true --protected-only false` | Richness rarefied to the smallest sufficient bin; bins with < 50 species-level records are left out of tests, turnover and gained/lost; the bundled protected list (406 species) only flags species |
+
+- Status rules: exit 0 with `summary.json` = `done`; exit 3 = `no_data` (no OBIS records left in the AOI and
+  period; recorded, final, not a batch failure); exit 1 or timeout = retried; exit 2 = failed, not retried.
+- Order: Natura 2000 sites and Policy AOIs first, then the regional AOIs from small to large.
+- Long polygons are simplified (and buffered) for the OBIS query. In records mode the records are then filtered
+  exactly to the polygon; in checklist mode OBIS aggregates per taxon over the simplified query polygon.
+- Presence-only data: trends reflect changes in sampling and data mobilisation as well as in biodiversity. Read
+  `n_records`, and in records mode `n_events` and `n_datasets`, per bin before interpreting a trend. Winners/losers
+  are screening results without multiple-testing correction.
+
+Result: **all 476 AOIs have an outcome: 474 `done`, 2 `no_data`, 0 failed** (522 attempts in `tool_runs/attempts.tsv`).
+
+- `no_data` (exit 3, no OBIS records 1990–2024 in the polygon): ROSCI0311 Canionul Viteaz (RO), SE0630260
+  Finngrundet-Östra banken (SE).
+- OBIS mode used: records mode for 336 AOIs (all ≤ 100,000 records), checklist mode for 138 (larger Natura 2000
+  sites and the regional AOIs). Per-run tool time: median 7 s, maximum 139 s (EU EEZ); container time median 8 s
+  (records) / 15 s (checklist).
+- Sufficient bins (≥ 50 species-level records) in the `ALL` group: 7 of 7 in 251 AOIs, ≥ 5 in 328, < 4 in 109
+  (108 Natura 2000 sites and the ICES Arctic Ocean with 3). These 109 get no trend test: 77 are marked "insufficient
+  data", and 32 small sites without any sufficient bin have empty trend and turnover columns.
+- Rarefied richness (`ALL`): 60 AOIs increasing, 4 decreasing (Natura 2000 SE0430187, NL4000017, DE2104301,
+  ES0000506; −7 to −12 % per decade), 301 no trend, 77 insufficient data. Of the regional AOIs, 27 increase
+  (13 convention subregions, 7 EEZs, 6 IHO sea areas, 1 ICES ecoregion) and none decrease; the 5 MSFD regions, 8 MSFD
+  subregions, 4 convention areas and the study area show no trend (study area: Sen −46 species per year in rarefied
+  units, −4.6 % per decade, p = 0.37). Observed species (`n_species`) increase in 100 AOIs, in line with more
+  records (`n_records` increasing in 117), which is why the rarefied metric is the headline.
+- Turnover first vs last sufficient bin (`ALL`), medians over AOIs: Jaccard dissimilarity 0.86, of which β_sim
+  (turnover) 0.53 and β_sne (nestedness) 0.13; Bray-Curtis 0.85. Large areas have lower values (study area: Jaccard
+  0.66) because most species occur in both bins.
+- Species winners/losers (`ALL`, reporting-rate trends): EU-protected species most often classed as losers are
+  *Gadus morhua* (loser in 55 AOIs, winner in 2), *Cyclopterus lumpus* (40 / 2), *Merlangius merlangus* (39 / 5),
+  *Enchelyopus cimbrius* (35 / 0) and *Lagenorhynchus albirostris* (26 / 0); the most frequent protected winners
+  are coastal birds (*Actitis hypoleucos*, *Calidris alpina*: winners in 106 AOIs), which mainly reflects the growth of
+  bird observation data in OBIS. Screening results only (presence-only data, no multiple-testing correction).
+- Retries: 22 AOIs used 3 attempts. They hit a tool bug (`KeyError: 'trend'` when no bin is sufficient) on the first
+  image; the bug was fixed (`src/BAT-temporal_trends/VALIDATION.md`, fix 4), the image rebuilt, and those AOIs rerun
+  with a third attempt. Other failed attempts: 11 exit 137 and 2 exit 143 from a stopped first batch invocation that
+  kept running in parallel (containers of the same name removed each other), 1 DNS failure during a network outage
+  (07:08–08:30 UTC). Two AOIs finished by orphaned containers of that invocation (SE0430002, SE0430095) were rerun
+  cleanly; the orphan outputs are kept in `tool_runs/_orphan_runs/`.
+- Images: 223 AOIs ran on the first image (`sha256:60cccc07…`), 253 on the fixed one (`sha256:47853208…`); the column
+  `image_id` of `tables/aoi_parameters.csv` gives the image of each run. The fix only changes runs without a
+  sufficient bin; for a normal AOI (DE1123491) both images give identical outputs.
+- Tables: `species_status.csv` has 700,042 species × AOI rows. Provenance (git commit, image ids, attempts,
+  checksums of the AOI lists, protected list, tool and tables) in `trends/run_manifest.json`.
+
+Re-run or resume (skips AOIs with a `summary.json` or a `no_data` outcome):
+
+```bash
+TT_BATCH_AOI_REPO=/c/DockerShare/BATs bash aoi_runs/runner/run_trends.sh /c/DockerShare/BATs/aoi_runs/trends
+TT_BATCH_MAX_ATTEMPTS=3 bash aoi_runs/runner/run_trends.sh /c/DockerShare/BATs/aoi_runs/trends <run_id>,<run_id>   # one more attempt
+```
+
+Per AOI, `trends/tool_runs/<run_id>/` holds `records.csv` (records mode only), `bin_metrics.csv`, `trends.csv`,
+`species_trends.csv`, `species_by_bin.csv`, `turnover.csv`, `species_changes.csv`, `summary.json`, `summary.csv`,
+`timeseries.png`, `species_trends.png` and `<run_id>.log`.
+
+| Table (`trends/tables/`) | Content |
+|---|---|
+| `aoi_parameters.csv` | One row per AOI: status, exit code, attempts, the CLI string, every parameter as echoed in `summary.json` (incl. `obis_mode_used`, AOI kind and bounds), OBIS query total, number of API queries, query-polygon length, tool version, image tag and the image id of the run |
+| `aoi_results.csv` | One row per AOI: records, species, groups, datasets, events, sufficient bins; for `ALL` the trend, Mann-Kendall p and tau, Sen's slope per year, % change per decade and first/last value of `richness_rarefied`, `n_species`, `shannon`, `simpson` and `n_records`; first-last Jaccard, β_sim, β_sne and Bray-Curtis; winner / loser / stable / insufficient counts and the top 5 winners and losers; gained / lost / persistent; protected species; runtime; exit code |
+| `species_status.csv` | The `ALL`-group rows of every AOI's `species_trends.csv`, with run id, AOI id, type and OBIS mode |
+| `failures.csv` | AOIs whose last attempt is not `done` (incl. `no_data`), with their attempt history |
+
+## 3. Habitat diversity (`diversity/`; first run in `habitats/` + `tables/`)
+
+### `diversity/`: 476 AOIs incl. BAT-Policy
+
+The main habitat diversity batch, over **476 AOIs**: the 468 library AOIs plus the 8 BAT-Policy pilot AOIs. It
+keeps every output of the tool and the exact parameters of each run. It differs from the first habitat run
+(`habitats/`, below) in the resolution tiers (4 tiers instead of 5), so compare the two only within one resolution.
+
+- Scripts: `runner/run_diversity.sh` (batch, Git Bash; resumable, at most 2 containers at once, one retry) and
+  `runner/run_diversity.py` (tier table, result tables, manifest; runs inside the tool image).
+- Tool: `src/BAT-marine_habitat_diversity/habitat_diversity_analysis.py`, image
+  `bmd-bat-marine-habitat-diversity:1.0.0`. Defaults except resolution and BPI radii: EUSeaMap `--eusm-layer auto`,
+  Bio-ORACLE `thetao,so,sws`, all 7 schemes, primary `combined`, window 9 cells, no `--save-sources`.
+- Tiers, chosen from `area_km2` (Policy AOIs: polygon area in EPSG:3035) and checked with the tool's `make_grid`
+  against `--max-cells` 4,000,000 (padding included); none needed bumping:
+
+| Tier | `area_km2` | Resolution | `--bpi-fine` | `--bpi-broad` | Other | AOIs |
+|---|---|---|---|---|---|---|
+| small | ≤ 3,000 | 200 m | 200,1000 | 1000,5000 | | 321 |
+| medium | ≤ 50,000 | 500 m | 500,2500 | 2500,12500 | | 72 |
+| large | ≤ 1,000,000 | 1 km | 1000,5000 | 5000,25000 | | 65 |
+| continental | above | 5 km | 5000,25000 | 25000,125000 | `--timeout 300` | 18 |
+
+- A run that exits 0 but warns "EUSeaMap WFS unavailable" or "EUSeaMap WFS returned N of M features" is a service
+  failure and is retried.
+
+Result: **476 of 476 AOIs done, 0 failed** (483 attempts; 7 AOIs needed their one retry: 6 EUSeaMap WFS outages, 1
+Bio-ORACLE 503). 2026-12-05 05:04–11:30 UTC, 11.2 h of container time, 2.1 GB. 12 AOIs have (almost) no EUSeaMap
+coverage, so their substrate/EUNIS schemes are missing. `validate_outputs.py` on 28 runs (every catalogue × type ×
+tier): 2,303 PASS, 22 SKIP, 0 FAIL, after a fix to the checker (see `diversity/tables/validate_outputs_note.txt`).
+Rankings by combined Shannon within each tier: `diversity/tables/heterogeneity_ranking_by_tier.csv` and
+`diversity/README.md`.
+
+Re-run or resume (skips AOIs with a valid `summary.json`):
+
+```bash
+bash aoi_runs/runner/run_diversity.sh                       # all AOIs, one attempt each
+bash aoi_runs/runner/run_diversity.sh ../diversity all --retry   # second attempt for failures
+```
+
+See `diversity/README.md` for the folder layout.
+
+### First run: `habitats/` + `tables/` (468 library AOIs)
+
+Made with `runner/run_habitats.py` (parameters: `habitats` in `runner/run_params.json`; 5 resolution tiers by AOI
+area, 200 m to 5 km).
+
+Result: all 468 AOIs (356 Natura 2000 sites + 112 regional AOIs) are `ok`.
+
+- 456 AOIs have EUNIS habitat classes. The other 12 have no EUSeaMap coverage: 11 Natura 2000 sites and the ICES Arctic
+  Ocean.
+- 446 AOIs contain at least one EU-protected habitat type; 140 protected habitat types are found in total.
+- Total runtime: 18.1 h.
+
 ## Folder layout
 
 ```
 runner/            batch scripts (scan_aois.py, run_tool_batch.py, run_habitats.py, verify_scan.py, aggregate.py,
-                   run_diversity.sh, run_diversity.py) + run_params.json
+                   run_diversity.sh, run_diversity.py,
+                   run_trends.sh, run_trends.py) + run_params.json
 sdm/               all SDM results
   scan/            stage A: species/<taxonid>.parquet (all AOIs x 11 scenarios), aoi_index.npz, failures*.csv, scan_progress.log
   tool_runs/       stage B: <aoi_id>/<taxonid>/<scenario>[_<decade>]/summary.json + summary.csv, ssp_summary.csv/.json, runs.csv
@@ -241,12 +378,16 @@ sdm/               all SDM results
                    tool_runs_protected.csv, tool_pairs_protected.csv, tool_vs_scan_verification.csv
 habitats/          habitat runs: <aoi_id>/summary.json, summary.csv, classes.csv, quicklook.png, class_<scheme>_cog.tif; runs.csv
 tables/            habitat tables: habitats_summary.csv, habitats_classes.csv, habitats_eunis_protected.csv, habitats_runs.csv
+trends/            temporal trends for 476 AOIs (library + BAT-Policy), same structure as diversity/; run_manifest.json
+  scan/            aoi_list.csv (+ .tsv): run id, catalogue, type, area, group, polygon file; aoi_list_check.txt
+  tool_runs/       <run_id>/ (all tool outputs + <run_id>.log), attempts.tsv, _attempt_logs/, batch logs
+  tables/          aoi_parameters.csv, aoi_results.csv, species_status.csv, failures.csv
 diversity/         habitat diversity for 476 AOIs (library + BAT-Policy), same structure as sdm/; README.md, run_manifest.json
   scan/            pre-run tier scan: aoi_tiers.csv (+ .tsv)
   tool_runs/       <run_id>/ (all tool outputs + <run_id>.log), attempts.tsv, _attempt_logs/, batch logs
   tables/          aoi_parameters.csv, aoi_results.csv, failures.csv, heterogeneity_ranking_by_tier.csv,
                    validate_outputs.txt (+ note and earlier tries)
-run_manifest.json  provenance and counts of all stages (diversity/ has its own run_manifest.json)
+run_manifest.json  provenance and counts of all stages (diversity/ and trends/ have their own run_manifest.json)
 ```
 
 ## Abbreviations
@@ -285,12 +426,7 @@ run_manifest.json  provenance and counts of all stages (diversity/ has its own r
 | VRM | Vector Ruggedness Measure |
 | WoRMS / AphiaID | World Register of Marine Species / its taxon identifier |
 | dec50 / dec100 | Future periods 2030–2050 / 2080–2100 |
-
-## Verification
-
-The scan gives exactly the same results as the official tool (`verify_scan.py`).
-
-- It matched all 80 pilot runs.
-- It matched **all 585,431** stage-B runs (2026-12-04), with no differences in statistics, change, threshold or
-  mask.
-- The comparison is recorded in `sdm/tables/tool_vs_scan_verification.csv`.
+| Gini-Simpson | 1 − Σp², probability that two random records belong to different species/classes |
+| MK | Mann-Kendall trend test |
+| Sen | Sen's (Theil-Sen) slope: median of pairwise slopes |
+| β_sim / β_sne | Baselga's turnover / nestedness components of Sørensen dissimilarity |

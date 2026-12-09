@@ -202,6 +202,7 @@ def collect(out):
             w = csv.DictWriter(fh, cols)
             w.writeheader()
             w.writerows(rows)
+    sp_frames = [f for f in sp_frames if len(f)]   # AOIs without species rows add nothing
     sp = pd.concat(sp_frames, ignore_index=True) if sp_frames else pd.DataFrame()
     sp.to_csv(out / TABLES / "species_status.csv", index=False, float_format="%.6g")
     print(f"parameters: {len(par_rows)} rows, results: {len(res_rows)} rows, species_status: {len(sp)} rows, "

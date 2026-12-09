@@ -48,7 +48,7 @@ BATs/
 │   ├── Example-BMD-freshwater_sdm_IAS/       # BMD example: freshwater SDM workflow (Docker Compose)
 │   └── Example-BMD-bat-workflow-manifests-main/  # BMD example: Argo workflow manifests + RO-Crate metadata
 ├── .claude/                                  # Claude Code skills for working on the BATs (README.md lists them; see below)
-├── aoi_runs/                                 # local-only: SDM and habitat results over all 468 bundled AOIs (only README.md in Git)
+├── aoi_runs/                                 # local-only: SDM, temporal-trends and habitat-diversity results over all AOIs (README.md + runner/ in Git)
 ├── graphify-out/                             # graphify knowledge graph of the repository (graph.html, GRAPH_REPORT.md)
 ├── docs/                                     # policy framework, Natura 2000 map, plans, scan reports, background PDFs
 ├── archive/                                  # zipped upstream repos (not in Git) and two prototype scripts
@@ -138,7 +138,7 @@ Excluded by [.gitignore](./.gitignore):
 - `archive/*.zip`.
 - `*.aux.xml`: GDAL statistics files that GIS tools write next to GeoTIFFs.
 - `.session/` and `session-export-*`: AI session exports.
-- `aoi_runs/` except its [README.md](./aoi_runs/README.md): the full SDM run over every bundled AOI × species × scenario, kept local through `.git/info/exclude`.
+- `aoi_runs/` except its [README.md](./aoi_runs/README.md) and `runner/`: the SDM, temporal-trends and habitat-diversity runs over every AOI (468 library + 8 BAT-Policy), kept local through `.git/info/exclude`.
 - `graphify-out/cache/` and graphify's machine-local state files.
 
 ## Abbreviations

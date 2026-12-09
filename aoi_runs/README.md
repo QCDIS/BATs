@@ -36,6 +36,44 @@ folders read-only as `/aoi/library` and `/aoi/policy` and pass the polygon with 
 batches cover the same 476 run ids (`run_trends.sh` checks this against `diversity/scan/aoi_tiers.tsv`: 0
 differences); the SDM runs cover the 468 library AOIs.
 
+## Policy
+
+These results are evidence for EU marine policy. The full mapping is in the EU policy report
+[`docs/DOCS-policy_eu_marine_biodiversity.md`](../docs/DOCS-policy_eu_marine_biodiversity.md)
+([HTML](../docs/DOCS-policy_eu_marine_biodiversity.html), [中文](../docs/DOCS-policy_eu_marine_biodiversity.zh.md)), status
+December 2026. It has 21 instrument sections and a 106-row findings table with sources.
+
+The policy links are strongest where a legal text asks three questions: where are the protected features, how much of
+their habitat does an area hold, and how may that habitat change under climate change? That is what the SDM change
+under 5 SSPs × 2 periods (`sdm/`), the observed trends (`trends/`) and the EUNIS and protected habitat types
+(`diversity/`) give, for every Natura 2000 site, MSFD (sub)region, convention area, EEZ and sea area in the library.
+Other evidence these BATs cannot yet supply includes:
+
+- habitat condition;
+- seabed loss and pressures;
+- non-indigenous species and bycatch;
+- Art. 17 population and reference values.
+
+All numbers are **supporting information, not an official assessment**.
+
+The 10 policy hooks from the report's executive summary (section 2):
+
+| # | Policy hook | Instrument | Key date / status (Dec 2026) | What `aoi_runs/` supplies |
+|---|---|---|---|---|
+| 1 | Climate projections in restoration plans: reference areas and areas for re-establishment "taking into account … projected changes … due to climate change" | Nature Restoration Regulation (EU) 2024/1991, Art. 14(2) | Draft national plans due 1 Sep 2026; revisions by 30 Jun 2032 | `sdm/`: suitable area now and % change under 5 SSPs × 2050/2100 per AOI and species; gain / loss / stable areas |
+| 2 | "Future prospects" of species and habitats | Habitats Directive 92/43/EEC, Art. 17 and Art. 1(e)/(i) | 2019–2024 reports due 2025; State of Nature not yet published | `sdm/` scenario change for the 322 protected species in 356 Natura 2000 sites; `trends/` observed change. SSP horizons are longer than the Art. 17 horizon (≈12 years) |
+| 3 | Species distribution and habitat for the species (D1C4, D1C5); broad habitat type extent | MSFD 2008/56/EC, Decision (EU) 2017/848 | Third cycle: Art. 8/9/10 updates were due 15 Oct 2024; Art. 11 monitoring due 15 Oct 2026 (unverified) | `sdm/` per MSFD region and subregion; `diversity/` EUNIS classes and habitat heterogeneity; `trends/` richness and turnover |
+| 4 | 30 % protected and 10 % strictly protected by 2030 | EU Biodiversity Strategy for 2030; GBF Target 3; OSPAR, HELCOM and Barcelona targets | EU marine protection 13.8 % (2024 data), target judged "unlikely" | Comparison of Natura 2000 sites with EEZs and regions: protected-species suitable area, climate refugia (area that stays suitable under each SSP), habitat heterogeneity |
+| 5 | Fishing measures to protect Natura 2000 habitats; Dogger Bank bottom-gear ban (habitat 1110) | Common Fisheries Policy Reg. (EU) 1380/2013, Art. 11; Delegated Reg. (EU) 2025/2191 | Adopted (OJ 29 Oct 2025); covers NL2008001 and DE1003301 | `diversity/` protected habitat types for the Dogger Bank sites (library and `policy_` runs); `trends/` to follow the effect of the measures |
+| 6 | Ban mobile bottom fishing in Natura 2000 MPAs that protect the seabed; phase out in all MPAs by 2030; bycatch measures | Marine Action Plan, COM(2023) 102 | No Commission progress report found | `diversity/` seabed habitat types per MPA; `sdm/` distribution of protected bycatch species |
+| 7 | Ocean Act (revision of MSP); OceanEye; Digital Twin of the Ocean | European Ocean Pact, COM(2025) 281 | Ocean Act not yet proposed (now early 2027); DTO operational by 2030 | Reproducible, documented runs (`run_manifest.json`, image digests, COG rasters) that fit a digital-twin workflow |
+| 8 | Make the ecosystem-based approach in maritime spatial plans spatial, not "largely narrative" | MSP Directive 2014/89/EU | 20 of 22 coastal Member States have plans; COM(2026) 174 review | `sdm/` protected-species richness and climate refugia; `diversity/` habitat heterogeneity per EEZ and sea area |
+| 9 | Regional assessments and lists | OSPAR (12.0 % MPA coverage end 2025; Intermediate Assessment 2029), HELCOM (Red List II 2025), Barcelona (COP24 Annex II/III changes) | Ongoing; protected list to be updated to HELCOM Red List II | Results per OSPAR region, HELCOM sub-basin and Barcelona area (the 26 convention AOIs); EUNIS classes match the Barcelona habitat reference list |
+| 10 | Open environmental data under CC BY 4.0 | High-Value Datasets Regulation (EU) 2023/138; Open Data Directive (EU) 2019/1024 | In force | Licence lineage in `run_manifest.json`. SDM-derived layers are CC BY-NC (MPA Europe), so they cannot become official high-value datasets without a licence change |
+
+The per-site policy products (`brief.html`, `art17_support.csv`, `msfd_support.csv`, `network_comparison.csv`) are
+made by `src/BAT-Policy/policy_aggregator.py`. See [`src/BAT-Policy/README.md`](../src/BAT-Policy/README.md).
+
 ## 1. Species distribution models (`sdm/`)
 
 Results of the BAT-SDM_MPAEU species distribution models over every library AOI. Parameters: `sdm` and
@@ -423,6 +461,11 @@ run_manifest.json  provenance and counts of all stages (diversity/ and trends/ h
 | SD | Standard deviation |
 | SDM | Species distribution model |
 | SSP | Shared Socioeconomic Pathway (climate scenario) |
+| CFP | Common Fisheries Policy |
+| DTO | Digital Twin of the Ocean |
+| GBF | Kunming-Montreal Global Biodiversity Framework (CBD) |
+| MSP | Maritime spatial planning |
+| NRR | Nature Restoration Regulation (EU) 2024/1991 |
 | VRM | Vector Ruggedness Measure |
 | WoRMS / AphiaID | World Register of Marine Species / its taxon identifier |
 | dec50 / dec100 | Future periods 2030–2050 / 2080–2100 |

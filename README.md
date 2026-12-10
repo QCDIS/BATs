@@ -91,6 +91,7 @@ summary and main communities. Rebuild it with `/graphify` in Claude Code.
 
 ## Docs
 
+- [DATASET.md](./DATASET.md): every dataset, service endpoint, bundled data file and variable the BATs use, per BAT.
 - [MPA Europe SDM scan report](./docs/Project-MPAEU/BIO-MPA_mpaeu_scan_report.html): review of the MPA Europe SDM code.
 - [Freshwater SDM scan report](./docs/Project-BMD/BMD-freshwater_sdm_IAS_scan_report.html): review of the freshwater SDM example.
 - [Marine SDM for NaaVRE plan](./docs/PLAN-Marine%20SDM%20for%20BMD%20in%20the%20NaaVRE-20261125.html): plan for running the marine SDM BAT in the NaaVRE.

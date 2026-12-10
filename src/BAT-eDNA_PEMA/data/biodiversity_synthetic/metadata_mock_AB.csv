@@ -1,0 +1,3 @@
+sample,decimalLatitude,decimalLongitude,eventDate,depth,site,ecosystem,remarks
+A,52.4501,4.3502,2025-05-20,12,Station A,coastal,made-up position for the PEMA validation mock
+B,51.902,2.9033,2025-05-21,35,Station B,offshore,made-up position for the PEMA validation mock

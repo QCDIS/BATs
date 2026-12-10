@@ -1,0 +1,7 @@
+sample	reads	richness	chao1	shannon	simpson	inverse_simpson	pielou_evenness	singletons	doubletons	goods_coverage	ecosystem
+S01	3263	12	12	1.92639	0.828751	5.83946	0.775235	0	1	1	offshore sandbank
+S02	3263	12	12	1.94843	0.827557	5.79903	0.784106	0	0	1	offshore sandbank
+S03	3263	11	11	1.93612	0.803003	5.07621	0.807423	0	0	1	coastal shelf
+S04	3263	12	12	1.81586	0.780863	4.56335	0.730756	0	0	1	coastal shelf
+S05	3263	10	10	1.85815	0.822663	5.63897	0.806982	1	0	0.999694	estuary
+S06	3263	9	9	1.82835	0.815452	5.41863	0.832117	0	0	1	estuary

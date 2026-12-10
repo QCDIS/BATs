@@ -1,0 +1,14 @@
+species	n_samples_detected	S01	S02	S03	S04	S05	S06
+Clupea harengus	6	1	1	1	1	1	1
+Pleuronectes platessa	6	1	1	1	1	1	1
+Mytilus edulis	4	0	0	1	1	1	1
+Solea solea	4	0	0	1	1	1	1
+Gadus morhua	4	1	1	1	1	0	0
+Ammodytes tobianus	5	1	1	1	1	1	0
+Merlangius merlangus	6	1	1	1	1	1	1
+Scomber scombrus	3	1	1	1	0	0	0
+Alosa fallax	3	0	0	0	1	1	1
+Raja clavata	3	1	1	1	0	0	0
+Lophius piscatorius	2	1	1	0	0	0	0
+Anguilla anguilla	1	0	0	0	0	0	1
+Phocoena phocoena	2	0	1	0	1	0	0

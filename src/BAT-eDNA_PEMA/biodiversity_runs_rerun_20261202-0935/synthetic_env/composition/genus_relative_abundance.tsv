@@ -1,0 +1,16 @@
+taxon	lineage	n_asvs	total_percent	S01	S02	S03	S04	S05	S06
+Clupea	Eukaryota; Metazoa; Chordata; Actinopteri; Clupeiformes; Clupeidae	1	24.597	24.4099	27.452	37.0687	38.3083	11.6584	10.0689
+Pleuronectes	Eukaryota; Metazoa; Chordata; Actinopteri; Pleuronectiformes; Pleuronectidae	1	14.0949	8.04721	6.98777	14.8275	18.6945	20.4022	17.2231
+Mytilus	Eukaryota; Metazoa; Mollusca; Bivalvia; Mytilida; Mytilidae	1	10.9166	0	0	4.27716	6.74226	26.2314	29.1468
+Solea	Eukaryota; Metazoa; Chordata; Actinopteri; Pleuronectiformes; Soleidae	1	9.53478	0	0	9.98004	12.2587	17.4876	19.0779
+Gadus	Eukaryota; Metazoa; Chordata; Actinopteri; Gadiformes; Gadidae	2	8.38323	24.1416	17.4694	3.42173	3.06466	0	0
+Ammodytes	Eukaryota; Metazoa; Chordata; Actinopteri; Perciformes; Ammodytidae	1	7.83049	18.7768	20.4642	2.5663	1.8388	0.874381	0
+Merlangius	Eukaryota; Metazoa; Chordata; Actinopteri; Gadiformes; Gadidae	1	7.18563	6.97425	7.4869	11.6909	11.6457	3.49752	2.38474
+Scomber	Eukaryota; Metazoa; Chordata; Actinopteri; Scombriformes; Scombridae	1	5.75772	12.0708	12.4782	8.55432	0	0	0
+Alosa	Eukaryota; Metazoa; Chordata; Actinopteri; Clupeiformes; Alosidae	1	2.28005	0	0	0	0.766166	6.12066	6.88924
+Hyperoplus	Eukaryota; Metazoa; Chordata; Actinopteri; Perciformes; Ammodytidae	1	1.61216	4.0236	4.99127	0	0	0	0
+Raja	Eukaryota; Metazoa; Chordata; Chondrichthyes; Rajiformes; Rajidae	1	0.451405	0.080472	0.998253	1.56829	0	0	0
+Lophius	Eukaryota; Metazoa; Chordata; Actinopteri; Lophiiformes; Lophiidae	1	0.345463	1.07296	0.873471	0	0	0	0
+Anguilla	Eukaryota; Metazoa; Chordata; Actinopteri; Anguilliformes; Anguillidae	1	0.211884	0	0	0	0	0.029146	1.19237
+Phocoena	Eukaryota; Metazoa; Chordata; Mammalia; Artiodactyla; Phocoenidae	1	0.193459	0	0.299476	0	0.919399	0	0
+Unassigned		2	6.60525	0.402361	0.499127	6.04505	5.76157	13.6986	14.017

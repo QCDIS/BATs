@@ -1,0 +1,6 @@
+taxon	lineage	n_asvs	total_reads	A	B
+Polychaeta	Eukaryota; Annelida	5	8584	5576	3008
+Malacostraca	Eukaryota; Arthropoda	3	4206	1265	2941
+Bivalvia	Eukaryota; Mollusca	2	3629	979	2650
+Holothuroidea	Eukaryota; Echinodermata	1	2065	1967	98
+Ophiuroidea	Eukaryota; Echinodermata	1	972	0	972

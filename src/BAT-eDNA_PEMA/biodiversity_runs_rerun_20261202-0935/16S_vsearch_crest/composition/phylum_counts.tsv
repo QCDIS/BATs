@@ -1,0 +1,25 @@
+taxon	lineage	n_asvs	total_reads	S1	S2
+Bacteroidota	Bacteria	69	1521	760	761
+Spirochaetota	Bacteria	1	710	367	343
+Proteobacteria	Bacteria	38	568	294	274
+Myxococcota	Bacteria	6	235	114	121
+Chloroflexi	Bacteria	28	205	103	102
+Gemmatimonadota	Bacteria	3	124	69	55
+Desulfobacterota	Bacteria	10	66	29	37
+Planctomycetota	Bacteria	21	55	30	25
+Acidobacteriota	Bacteria	6	37	24	13
+Nanoarchaeota	Archaea	8	32	17	15
+Actinobacteriota	Bacteria	7	29	11	18
+Thermoplasmatota	Archaea	5	27	16	11
+Bathyarchaeota	Archaea	6	18	8	10
+Firmicutes	Bacteria	4	14	7	7
+Nitrospirota	Bacteria	2	11	6	5
+Dependentiae	Bacteria	1	7	3	4
+Cyanobacteria	Bacteria	3	6	4	2
+Calditrichota	Bacteria	1	4	3	1
+Aenigmarchaeota	Archaea	1	2	1	1
+Cloacimonadota	Bacteria	1	2	1	1
+Fibrobacterota	Bacteria	1	2	2	0
+Iainarchaeota	Archaea	1	2	0	2
+Verrucomicrobiota	Bacteria	1	2	2	0
+Unassigned		27	861	420	441

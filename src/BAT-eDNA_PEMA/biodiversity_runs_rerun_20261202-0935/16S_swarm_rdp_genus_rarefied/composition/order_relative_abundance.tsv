@@ -1,0 +1,25 @@
+taxon	lineage	n_asvs	total_percent	S1	S2
+Flavobacteriales	Bacteria; Bacteroidetes; Flavobacteriia	26	21.7527	21.3537	22.1379
+Chromatiales	Bacteria; Proteobacteria; Gammaproteobacteria	26	7.26161	7.1179	7.40038
+Bacteroidales	Bacteria; Bacteroidetes; Bacteroidia	22	4.48353	4.14847	4.80708
+Myxococcales	Bacteria; Proteobacteria; Deltaproteobacteria	8	4.17248	4.06114	4.27999
+Cytophagales	Bacteria; Bacteroidetes; Cytophagia	6	2.05942	2.09607	2.02404
+Cellvibrionales	Bacteria; Proteobacteria; Gammaproteobacteria	4	1.98434	1.81223	2.15054
+Rhizobiales	Bacteria; Proteobacteria; Alphaproteobacteria	4	1.1906	1.28821	1.09635
+Anaerolineales	Bacteria; Chloroflexi; Anaerolineae	6	1.12625	1.22271	1.0331
+Saprospirales	Bacteria; Bacteroidetes; Saprospiria	5	1.06189	1.00437	1.11744
+Pirellulales	Bacteria; Planctomycetes; Planctomycetacia	6	0.900998	0.80786	0.990934
+Rhodobacterales	Bacteria; Proteobacteria; Alphaproteobacteria	5	0.815188	0.80786	0.822264
+Syntrophobacterales	Bacteria; Proteobacteria; Deltaproteobacteria	2	0.6972	0.611354	0.780097
+Desulfuromonadales	Bacteria; Proteobacteria; Deltaproteobacteria	1	0.50413	0.502183	0.506009
+Desulfobacterales	Bacteria; Proteobacteria; Deltaproteobacteria	1	0.493403	0.567686	0.421674
+Ignavibacteriales	Bacteria; Ignavibacteriae; Ignavibacteria	2	0.364689	0.414847	0.316256
+Clostridiales	Bacteria; Firmicutes; Clostridia	2	0.300333	0.218341	0.379507
+Blastocatellales	Bacteria; Acidobacteria; Blastocatellia	2	0.268154	0.262009	0.274088
+Planctomycetales	Bacteria; Planctomycetes; Planctomycetacia	1	0.257428	0.305677	0.210837
+Acidimicrobiales	Bacteria; Actinobacteria; Acidimicrobiia	2	0.235976	0.327511	0.147586
+Nevskiales	Bacteria; Proteobacteria; Gammaproteobacteria	1	0.193071	0.10917	0.274088
+Solirubrobacterales	Bacteria; Actinobacteria; Thermoleophilia	1	0.171619	0.131004	0.210837
+Caldilineales	Bacteria; Chloroflexi; Caldilineae	1	0.117988	0.131004	0.105419
+Phycisphaerales	Bacteria; Planctomycetes; Phycisphaerae	1	0.117988	0.065502	0.16867
+Unassigned		134	49.4691	50.6332	48.3449

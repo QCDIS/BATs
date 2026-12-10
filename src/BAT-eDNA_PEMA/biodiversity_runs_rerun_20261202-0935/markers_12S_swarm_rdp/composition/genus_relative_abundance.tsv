@@ -1,0 +1,10 @@
+taxon	lineage	n_asvs	total_percent	A	B
+Pentaceros	Eukaryota; Metazoa; Chordata; Actinopteri; Pempheriformes; Pentacerotidae	1	15.1529	30.1107	0
+Lutjanus	Eukaryota; Metazoa; Chordata; Actinopteri; Lutjaniformes; Lutjanidae	1	10.5964	20.0704	0.998777
+Piaractus	Eukaryota; Metazoa; Chordata; Actinopteri; Characiformes; Serrasalmidae	1	10.5964	3.00805	18.2837
+Oncorhynchus	Eukaryota; Metazoa; Chordata; Actinopteri; Salmoniformes; Salmonidae	1	9.08769	6.03622	12.179
+Chaetodon	Eukaryota; Metazoa; Chordata; Actinopteri; Chaetodontiformes; Chaetodontidae	1	8.57635	8.01811	9.14187
+Kuhlia	Eukaryota; Metazoa; Chordata; Actinopteri; Centrarchiformes; Kuhliidae	1	8.08526	10.0402	6.10477
+Tetractenos	Eukaryota; Metazoa; Chordata; Actinopteri; Tetraodontiformes; Tetraodontidae	1	5.02228	0	10.1101
+Naso	Eukaryota; Metazoa; Chordata; Actinopteri; Acanthuriformes; Acanthuridae	1	2.49595	1.00604	4.0053
+Unassigned		4	30.3868	21.7103	39.1765

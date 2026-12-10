@@ -1,0 +1,7 @@
+sample,reads,asvs,richness,chao1,shannon,simpson,inverse_simpson,pielou_evenness,goods_coverage,species_detected,latitude,longitude,date,site,ecosystem
+S01,3728,12,12,12,1.92639,0.828751,5.83946,0.775235,1,6,54.7512,2.2031,2025-06-03,Dogger Bank,offshore sandbank
+S02,4007,12,12,12,1.94843,0.827557,5.79903,0.784106,1,8,54.6833,2.4167,2025-06-03,Dogger Bank,offshore sandbank
+S03,3507,11,11,11,1.93612,0.803003,5.07621,0.807423,1,9,52.3021,3.0144,2025-06-10,Southern Bight,coastal shelf
+S04,3263,12,12,12,1.81586,0.780863,4.56335,0.730756,1,9,52.1488,3.2203,2025-06-10,Southern Bight,coastal shelf
+S05,3431,10,10,10,1.85815,0.822663,5.63897,0.806982,0.999694,7,53.4502,5.6011,2025-06-17,Wadden Sea,estuary
+S06,3774,9,9,9,1.82835,0.815452,5.41863,0.832117,1,7,53.395,5.8012,2025-06-17,Wadden Sea,estuary

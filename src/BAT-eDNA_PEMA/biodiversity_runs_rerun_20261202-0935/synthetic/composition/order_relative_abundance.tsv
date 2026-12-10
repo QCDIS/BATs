@@ -1,0 +1,13 @@
+taxon	lineage	n_asvs	total_percent	S01	S02	S03	S04	S05	S06
+Clupeiformes	Eukaryota; Metazoa; Chordata; Actinopteri	2	26.877	24.4099	27.452	37.0687	39.0745	17.7791	16.9581
+Pleuronectiformes	Eukaryota; Metazoa; Chordata; Actinopteri	2	23.6297	8.04721	6.98777	24.8075	30.9531	37.8898	36.301
+Gadiformes	Eukaryota; Metazoa; Chordata; Actinopteri	3	15.5689	31.1159	24.9563	15.1126	14.7104	3.49752	2.38474
+Mytilida	Eukaryota; Metazoa; Mollusca; Bivalvia	1	10.9166	0	0	4.27716	6.74226	26.2314	29.1468
+Perciformes	Eukaryota; Metazoa; Chordata; Actinopteri	2	9.44265	22.8004	25.4555	2.5663	1.8388	0.874381	0
+Gobiiformes	Eukaryota; Metazoa; Chordata; Actinopteri	1	6.35652	0.26824	0.499127	5.70288	5.5164	13.1157	13.7785
+Scombriformes	Eukaryota; Metazoa; Chordata; Actinopteri	1	5.75772	12.0708	12.4782	8.55432	0	0	0
+Rajiformes	Eukaryota; Metazoa; Chordata; Chondrichthyes	1	0.451405	0.080472	0.998253	1.56829	0	0	0
+Lophiiformes	Eukaryota; Metazoa; Chordata; Actinopteri	1	0.345463	1.07296	0.873471	0	0	0	0
+Anguilliformes	Eukaryota; Metazoa; Chordata; Actinopteri	1	0.211884	0	0	0	0	0.029146	1.19237
+Artiodactyla	Eukaryota; Metazoa; Chordata; Mammalia	1	0.193459	0	0.299476	0	0.919399	0	0
+Unassigned		1	0.248733	0.13412	0	0.342173	0.245173	0.58292	0.238474

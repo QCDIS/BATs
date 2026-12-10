@@ -1,0 +1,3 @@
+sample	reads	richness	chao1	shannon	simpson	inverse_simpson	pielou_evenness	singletons	doubletons	goods_coverage	ecosystem
+A	9787	11	11	1.95759	0.822207	5.62453	0.816377	0	0	1	coastal
+B	9669	11	11	2.1101	0.8623	7.26215	0.879981	0	0	1	offshore

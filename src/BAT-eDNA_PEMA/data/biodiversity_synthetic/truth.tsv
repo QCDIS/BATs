@@ -1,0 +1,18 @@
+asv	species	deepest_rank	best_hit_identity	S01	S02	S03	S04	S05	S06
+ASV_1	Gadus morhua	species	100.0	820	640	120	90	0	0
+ASV_2	Clupea harengus	species	100.0	910	1100	1300	1250	400	380
+ASV_3	Pleuronectes platessa	species	99.4	300	280	520	610	700	650
+ASV_4	Scomber scombrus	species	100.0	450	500	300	0	0	0
+ASV_5	Merlangius merlangus	species	100.0	260	300	410	380	120	90
+ASV_6	Solea solea	species	99.4	0	0	350	400	600	720
+ASV_7	Ammodytes tobianus	species	100.0	700	820	90	60	30	0
+ASV_8	Alosa fallax	species	100.0	0	0	0	25	210	260
+ASV_9	Anguilla anguilla	species	100.0	0	0	0	0	1	45
+ASV_10	Raja clavata	species	99.4	3	40	55	0	0	0
+ASV_11	Phocoena phocoena	species	100.0	0	12	0	30	0	0
+ASV_12	Mytilus edulis	species	98.8	0	0	150	220	900	1100
+ASV_13	Gadus morhua	species	99.4	80	60	0	10	0	0
+ASV_14		genus	98.2	150	200	0	0	0	0
+ASV_15	Lophius piscatorius	species	88.1	40	35	0	0	0	0
+ASV_16		family	97.0	10	20	200	180	450	520
+ASV_17		none		5	0	12	8	20	9

@@ -1,0 +1,27 @@
+scientificName	taxonRank	domain	kingdom	phylum	class	order	family	n_asvs	total_reads	n_samples_detected	samples_detected	max_relative_abundance_percent	mean_confidence	mean_best_hit_identity	ncbi_taxid	aphia_id	accepted_name	protected	protection_lists	mpaeu_taxonid	has_mpaeu_sdm
+Bacillariophyta	genus	Bacteria		Cyanobacteria/Chloroplast	Chloroplast		Chloroplast	10	815	2	S1,S2	8.8762	1		2836						
+Robiginitalea	genus	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	8	590	2	S1,S2	6.3462	0.999		252306						
+Actibacter	genus	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	5	558	2	S1,S2	6.0917	0.962		449462						
+GpIIa	genus	Bacteria		Cyanobacteria/Chloroplast	Cyanobacteria		Family II	7	306	2	S1,S2	3.4934	0.971								
+Zeaxanthinibacter	genus	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	2	145	2	S1,S2	1.6867	0.97		561554						
+Eudoraea	genus	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	1	100	2	S1,S2	1.265	1		446680						
+Gp23	genus	Bacteria		Acidobacteria	Acidobacteria Gp23			4	71	2	S1,S2	0.786	1								
+Woeseia	genus	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales	Woeseiaceae	2	64	2	S1,S2	0.7424	0.92		1738655						
+Pacearchaeota Incertae Sedis AR13	genus	Archaea		Pacearchaeota				2	59	2	S1,S2	0.6987	1								
+Seonamhaeicola	genus	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	1	52	2	S1,S2	0.5895	0.98		1649495						
+Desulfopila	genus	Bacteria		Proteobacteria	Deltaproteobacteria	Desulfobacterales	Desulfobulbaceae	1	46	2	S1,S2	0.5677	0.9		429014						
+Maribellus	genus	Bacteria		Bacteroidetes	Bacteroidia	Bacteroidales	Prolixibacteraceae	4	43	2	S1,S2	0.5482	0.985		2678352						
+Fulvivirga	genus	Bacteria		Bacteroidetes	Cytophagia	Cytophagales	Fulvivirgaceae	1	41	2	S1,S2	0.506	0.98		396811						
+Carboxylicivirga	genus	Bacteria		Bacteroidetes	Bacteroidia	Bacteroidales	Marinilabiliaceae	2	38	2	S1,S2	0.4849	0.99		1628153						
+Lutimonas	genus	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	1	37	2	S1,S2	0.4367	0.93		449810						
+Hyunsoonleella	genus	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	1	35	2	S1,S2	0.4217	1		1080193						
+Saccharicrinis	genus	Bacteria		Bacteroidetes	Bacteroidia	Bacteroidales	Marinilabiliaceae	2	35	2	S1,S2	0.4006	0.95		1618113						
+Saccharibacteria genera incertae sedis	genus	Bacteria		Candidatus Saccharibacteria				2	34	2	S1,S2	0.4148	0.98								
+Parahaliea	genus	Bacteria		Proteobacteria	Gammaproteobacteria	Cellvibrionales	Halieaceae	1	33	2	S1,S2	0.3712	0.96		1857932						
+Pelolinea	genus	Bacteria		Chloroflexi	Anaerolineae	Anaerolineales	Anaerolineaceae	1	24	2	S1,S2	0.2838	1		1649478						
+Methyloceanibacter	genus	Bacteria		Proteobacteria	Alphaproteobacteria	Rhizobiales	Hyphomicrobiaceae	1	18	2	S1,S2	0.3057	1		1484898						
+Ilumatobacter	genus	Bacteria		Actinobacteria	Acidimicrobiia	Acidimicrobiales	Ilumatobacteraceae	1	12	2	S1,S2	0.2183	0.99		682522						
+Gp21	genus	Bacteria		Acidobacteria	Acidobacteria Gp21			1	11	2	S1,S2	0.131	1								
+Litorilinea	genus	Bacteria		Chloroflexi	Caldilineae	Caldilineales	Caldilineaceae	1	11	2	S1,S2	0.131	1		1215913						
+Gp10	genus	Bacteria		Acidobacteria	Acidobacteria Gp10			1	10	2	S1,S2	0.1265	1								
+Thiohalocapsa	genus	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales	Chromatiaceae	1	10	2	S1,S2	0.1265	0.96		85079						

@@ -1,0 +1,13 @@
+taxon	lineage	n_asvs	total_reads	S01	S02	S03	S04	S05	S06
+Clupeiformes	Eukaryota; Metazoa; Chordata; Actinopteri	2	5835	910	1100	1300	1275	610	640
+Pleuronectiformes	Eukaryota; Metazoa; Chordata; Actinopteri	2	5130	300	280	870	1010	1300	1370
+Gadiformes	Eukaryota; Metazoa; Chordata; Actinopteri	3	3380	1160	1000	530	480	120	90
+Mytilida	Eukaryota; Metazoa; Mollusca; Bivalvia	1	2370	0	0	150	220	900	1100
+Perciformes	Eukaryota; Metazoa; Chordata; Actinopteri	2	2050	850	1020	90	60	30	0
+Gobiiformes	Eukaryota; Metazoa; Chordata; Actinopteri	1	1380	10	20	200	180	450	520
+Scombriformes	Eukaryota; Metazoa; Chordata; Actinopteri	1	1250	450	500	300	0	0	0
+Rajiformes	Eukaryota; Metazoa; Chordata; Chondrichthyes	1	98	3	40	55	0	0	0
+Lophiiformes	Eukaryota; Metazoa; Chordata; Actinopteri	1	75	40	35	0	0	0	0
+Anguilliformes	Eukaryota; Metazoa; Chordata; Actinopteri	1	46	0	0	0	0	1	45
+Artiodactyla	Eukaryota; Metazoa; Chordata; Mammalia	1	42	0	12	0	30	0	0
+Unassigned		1	54	5	0	12	8	20	9

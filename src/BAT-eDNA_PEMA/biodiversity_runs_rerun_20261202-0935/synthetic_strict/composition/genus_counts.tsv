@@ -1,0 +1,16 @@
+taxon	lineage	n_asvs	total_reads	S01	S02	S03	S04	S05	S06
+Clupea	Eukaryota; Metazoa; Chordata; Actinopteri; Clupeiformes; Clupeidae	1	5340	910	1100	1300	1250	400	380
+Pleuronectes	Eukaryota; Metazoa; Chordata; Actinopteri; Pleuronectiformes; Pleuronectidae	1	3060	300	280	520	610	700	650
+Mytilus	Eukaryota; Metazoa; Mollusca; Bivalvia; Mytilida; Mytilidae	1	2370	0	0	150	220	900	1100
+Solea	Eukaryota; Metazoa; Chordata; Actinopteri; Pleuronectiformes; Soleidae	1	2070	0	0	350	400	600	720
+Gadus	Eukaryota; Metazoa; Chordata; Actinopteri; Gadiformes; Gadidae	2	1820	900	700	120	100	0	0
+Ammodytes	Eukaryota; Metazoa; Chordata; Actinopteri; Perciformes; Ammodytidae	1	1700	700	820	90	60	30	0
+Merlangius	Eukaryota; Metazoa; Chordata; Actinopteri; Gadiformes; Gadidae	1	1560	260	300	410	380	120	90
+Scomber	Eukaryota; Metazoa; Chordata; Actinopteri; Scombriformes; Scombridae	1	1250	450	500	300	0	0	0
+Alosa	Eukaryota; Metazoa; Chordata; Actinopteri; Clupeiformes; Alosidae	1	495	0	0	0	25	210	260
+Hyperoplus	Eukaryota; Metazoa; Chordata; Actinopteri; Perciformes; Ammodytidae	1	350	150	200	0	0	0	0
+Raja	Eukaryota; Metazoa; Chordata; Chondrichthyes; Rajiformes; Rajidae	1	98	3	40	55	0	0	0
+Lophius	Eukaryota; Metazoa; Chordata; Actinopteri; Lophiiformes; Lophiidae	1	75	40	35	0	0	0	0
+Anguilla	Eukaryota; Metazoa; Chordata; Actinopteri; Anguilliformes; Anguillidae	1	46	0	0	0	0	1	45
+Phocoena	Eukaryota; Metazoa; Chordata; Mammalia; Artiodactyla; Phocoenidae	1	42	0	12	0	30	0	0
+Unassigned		2	1434	15	20	212	188	470	529

@@ -1,0 +1,7 @@
+aphiaid,scientific_name,name_as_listed,group,hd_annex,bd_annex_i,ospar,barcelona_annex,helcom_category,other_lists,has_mpaeu_sdm,mpaeu_taxonid,gbif_scientific_name
+126436,Gadus morhua,Gadus morhua,fish,,False,True,,EN,,True,126436,"Gadus morhua Linnaeus, 1758"
+126415,Alosa fallax,Alosa fallax,fish,II;V,False,False,III,,,True,126415,
+126281,Anguilla anguilla,Anguilla anguilla,fish,,False,True,III,CR,,True,126281,
+105883,Raja clavata,Raja clavata,fish,,False,True,,VU,,True,105883,
+137117,Phocoena phocoena,Phocoena phocoena,mammal,II;IV,False,True,II,CR,,True,137117,
+127380,Hippocampus hippocampus,Hippocampus hippocampus,fish,,False,True,II,,,True,127380,

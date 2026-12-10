@@ -1,0 +1,10 @@
+taxon	lineage	n_asvs	total_reads	A	B
+Pentaceros	Eukaryota; Metazoa; Chordata; Actinopteri; Pempheriformes; Pentacerotidae	1	2993	2993	0
+Lutjanus	Eukaryota; Metazoa; Chordata; Actinopteri; Lutjaniformes; Lutjanidae	1	2093	1995	98
+Piaractus	Eukaryota; Metazoa; Chordata; Actinopteri; Characiformes; Serrasalmidae	1	2093	299	1794
+Oncorhynchus	Eukaryota; Metazoa; Chordata; Actinopteri; Salmoniformes; Salmonidae	1	1795	600	1195
+Chaetodon	Eukaryota; Metazoa; Chordata; Actinopteri; Chaetodontiformes; Chaetodontidae	1	1694	797	897
+Kuhlia	Eukaryota; Metazoa; Chordata; Actinopteri; Centrarchiformes; Kuhliidae	1	1597	998	599
+Tetractenos	Eukaryota; Metazoa; Chordata; Actinopteri; Tetraodontiformes; Tetraodontidae	1	992	0	992
+Naso	Eukaryota; Metazoa; Chordata; Actinopteri; Acanthuriformes; Acanthuridae	1	493	100	393
+Unassigned		4	6002	2158	3844

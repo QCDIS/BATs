@@ -125,6 +125,7 @@ against the actual files:
 | Folder | Content | Size |
 |---|---|---|
 | `src/BAT-eDNA_PEMA/validation_runs/`, `validation_runs_rerun_20261130-1151/`, `validation_runs_rerun_20261130-1631/`, `validation_runs_rerun_20261202-0935/` | Four full validation runs of every test configuration; the 2026-12-02 run checks the images after the crest4 fix (14/14 runs, 182/182 checks, result tables identical to `validation_runs/`) | ~385 MB each |
+| `src/BAT-eDNA_PEMA/biodiversity_runs_rerun_20261202-0935/` | `edna_biodiversity.py` validation (2026-12-10) on the PEMA outputs of `validation_runs_rerun_20261202-0935` and on the synthetic survey: 9 runs, 36/36 unit tests, 188/188 independent checks, results identical to the 2026-12-01 validation (see [VALIDATION.md](./src/BAT-eDNA_PEMA/VALIDATION.md)) | ~4 MB |
 | `src/BAT-SDM_MPAEU/validation_runs/`, `validation_runs_20261130T115116Z/` | SDM validation runs | ~2 MB each |
 | `src/BAT-SDM_MPAEU/validation_runs_20261202_aoi/` | Validation of the bundled AOIs: 10 real S3 runs on bundled AOIs plus error cases (`run_aoi_validation.sh`) | ~2 MB |
 | `src/BAT-SDM_MPAEU/scenario_runs_20261130_all_ssp/` | Europe and North Sea runs for every SSP and period, with `all_scenarios_summary.csv` | ~10 MB |
@@ -134,7 +135,7 @@ against the actual files:
 | `src/BAT-Policy/pilot_runs/`, `src/BAT-Policy/policy_output/` | Policy pilot: BAT runs for 4 Natura 2000 sites (SDM `summary.json` only; rasters re-created by `run_pilot.sh`) and the aggregated briefs, tables and layers | see `src/BAT-Policy/VALIDATION.md` |
 
 Test inputs are in Git too: the eDNA test reads (`src/BAT-eDNA_PEMA/data/16S_real/`, `COI_mock/`, and `markers/`
-for 12S, 16S, 18S, COI and ITS), the Iroise sample for the habitat diversity BAT, and the cached WoRMS, GBIF, OBIS
+for 12S, 16S, 18S, COI and ITS), the synthetic survey with known truth for `edna_biodiversity.py` (`src/BAT-eDNA_PEMA/data/biodiversity_synthetic/`), the Iroise sample for the habitat diversity BAT, and the cached WoRMS, GBIF, OBIS
 and Catalogue of Life API responses in `src/BAT-LIST-Species_Habitats/raw/{worms,gbif,obis,col}_cache/`
 (~5,700 files), so `build_lists.py` rebuilds the lists offline with exactly the same taxonomy.
 
@@ -144,7 +145,6 @@ Excluded by [.gitignore](./.gitignore):
 
 - `src/BAT-eDNA_PEMA/data/dbs/`: reference databases (~8 GB, single files up to 3 GB, downloaded by `run_validation.sh`).
 - `archive/*.zip`.
-- `src/*/biodiversity_runs*/` and `src/BAT-eDNA_PEMA/data/biodiversity_synthetic/`: outputs and synthetic inputs of the `edna_biodiversity.py` validation, re-created by `run_biodiversity_validation.sh`. The results are recorded in [BAT-eDNA_PEMA/VALIDATION.md](./src/BAT-eDNA_PEMA/VALIDATION.md); the latest run (2026-12-10, on the PEMA outputs of `validation_runs_rerun_20261202-0935`) passed 36/36 unit tests, 9/9 runs and 188/188 independent checks, with results identical to the 2026-12-01 validation.
 - `*.aux.xml`: GDAL statistics files that GIS tools write next to GeoTIFFs.
 - `.session/` and `session-export-*`: AI session exports.
 - `aoi_runs/` except its [README.md](./aoi_runs/README.md) and `runner/`: the SDM, temporal-trends and habitat-diversity runs over every AOI (468 library + 8 BAT-Policy), kept local through `.git/info/exclude`.

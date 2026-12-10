@@ -46,6 +46,139 @@ Opportunistic data are dominated by changes in effort, so the tool never compare
 Observed richness, Chao1 and Jaccard are still sensitive to effort; read them together with the rarefied
 richness and the effort columns.
 
+## Analysis methods
+
+This section summarises the methods as implemented in `temporal_trends_analysis.py` (function names are given so
+each step can be checked in the code). Defaults are the values in the script's `SETTINGS` block; every one can be
+changed per run (see [Input parameters](#input-parameters)).
+
+### 1. Workflow
+
+```
+OBIS / GBIF / Darwin Core file
+   │  normalise_records()   one common record table: species, AphiaID, GBIF key, year, date, lat/lon,
+   │                        event, dataset, abundance, kingdom … genus
+   ▼
+filter_records()            absences, not-species-level, no year, outside period, no coordinates,
+   │                        outside AOI, other taxa (local files), duplicates  → counts in summary.json
+   ▼
+aggregate_records()         counts per (group, time bin, species) + effort per (group, bin)
+   │  (or OBIS /checklist → checklist_to_counts() for queries larger than --max-records)
+   ▼
+analyse()                   ① per-bin metrics  ② trend tests  ③ species reporting rates and status
+                            ④ turnover between bins  ⑤ species gained / lost
+   ▼
+run()                       CSV tables, summary.json / summary.csv, quick-look PNGs
+```
+
+### 2. Units of analysis
+
+| Term | Definition in the code |
+|---|---|
+| **Record** | One presence of one species at a date and place. Absence records are removed; names are reduced to the binomial `Genus species` (`binomial()`), so subspecies are merged and records identified only to genus or higher are dropped. |
+| **Time bin** | Consecutive blocks of `--bin-years` years from `--start-year` (`make_bins()`); default 5 years. A shorter last bin is kept and flagged `bin_complete = False`. The bin mid-year (`bin_mid`) is the time axis of all trend tests. |
+| **Group** | Species sharing a value at `--group-rank` (default `class`); records without that rank go to `unassigned`. The extra group **`ALL`** pools all species (`add_all_group()`) and gives the whole-community results. |
+| **Sampling event** | `dataset + eventID`, or, when `eventID` is missing, `dataset + date + coordinates (4 decimals)`; counted per bin as `n_events`. |
+| **Sufficient bin** | A bin with ≥ `--min-records-bin` (default 50) species-level records *in that group*. Only sufficient bins enter trend tests, rarefaction size, turnover and gained/lost lists. |
+| **Duplicates** | Records equal in species, date, coordinates, dataset and count (`--dedupe`, default on); the same observation is often published by two networks. |
+
+### 3. Per-bin community metrics (`bin_metrics.csv`)
+
+For one group and bin, let *S* be the number of species, *Nᵢ* the records of species *i*, *N* = Σ *Nᵢ*, and
+*pᵢ* the share of species *i* in the weights (records by default, or summed `individualCount` /
+`organismQuantity` with `--weight abundance`).
+
+| Metric | Formula | Meaning | Function |
+|---|---|---|---|
+| `n_records` | *N* | Species-level records: a proxy for sampling effort | `analyse()` |
+| `n_species` | *S* | Observed richness (effort-sensitive) | `analyse()` |
+| `richness_rarefied` | E[*Sₙ*] = Σᵢ [1 − C(*N* − *Nᵢ*, *n*) / C(*N*, *n*)] | **Hurlbert (1971) rarefaction**: species expected in a random subsample of *n* records. *n* = the smallest record count among the group's sufficient bins (or `--rarefy-n`), so every bin is compared at the same effort (bins with fewer than *n* records get no value). Computed with log-gamma to avoid overflow. | `rarefied_richness()` |
+| `chao1` | *S* + *f₁*(*f₁* − 1) / (2(*f₂* + 1)) | **Bias-corrected Chao1**: estimated total richness incl. unseen species; *f₁*, *f₂* = species with exactly 1 and 2 records | `chao1()` |
+| `shannon` | *H′* = −Σ *pᵢ* ln *pᵢ* | Diversity (richness and evenness), natural log | `diversity()` |
+| `simpson` | 1 − Σ *pᵢ*² | Gini-Simpson: probability that two random records belong to different species | `diversity()` |
+| `pielou` | *J* = *H′* / ln *S* | Evenness, 0–1 (undefined for *S* = 1) | `diversity()` |
+| `abundance_total` | Σ counts | Total individuals, when counts are present (`abundance_coverage` = share of records with a count) | `analyse()` |
+| `share_records` | *N*(group) / *N*(ALL) | **Community structure**: the group's share of all records in the bin | `analyse()` |
+| `n_events`, `n_datasets` | distinct values | Effort and monitoring set-up per bin (records modes only) | `aggregate_records()` |
+
+### 4. Trend tests (`trends.csv`)
+
+Each metric of each group is tested across its sufficient bins (at least `--min-bins-trend`, default 4;
+`trend_test()`). The series is first rounded to 9 significant digits so floating-point noise cannot create
+spurious signs or ties.
+
+- **Mann-Kendall test** (Mann 1945; Kendall 1975; `mann_kendall()`): a non-parametric test for a monotonic trend.
+  *S* = Σ over all pairs *i* < *j* of sign(*yⱼ* − *yᵢ*);
+  Var(*S*) = [*n*(*n* − 1)(2*n* + 5) − Σ *t*(*t* − 1)(2*t* + 5)] / 18, with *t* the sizes of tied groups;
+  *Z* = (*S* − sign(*S*)) / √Var(*S*) (continuity correction); two-sided *p* from the normal distribution;
+  Kendall's τ = *S* / [*n*(*n* − 1)/2].
+  It needs no normality and is robust to outliers. With 4 bins the smallest possible *p* is ≈ 0.09, so at least
+  5–6 bins are needed for a significant result at α = 0.05.
+- **Sen's slope** (Theil 1950; Sen 1968; `sens_slope()`): the median of the slopes between all pairs of bins, per
+  year (x = bin mid-years); intercept = median(*y* − slope·*x*). Robust magnitude of change.
+- **OLS slope and p** (`scipy.stats.linregress`): reported for comparison only.
+- **`pct_change_per_decade`** = 100 × 10 × Sen slope / |fitted value in the first bin|.
+- **Decision**: `increasing` / `decreasing` if the Mann-Kendall *p* < `--alpha` (default 0.05), else `no trend`;
+  `insufficient data` if fewer bins than required. `share_records` is not tested for `ALL` (always 1).
+
+### 5. Species trends: winners, losers and stable species (`species_trends.csv`, `species_by_bin.csv`)
+
+- **Reporting rate** of species *i* in a bin = records of *i* ÷ all species-level records of its group in that
+  bin (0 when the species was not recorded in a sufficient bin). Because it is a share, it is not inflated when
+  overall sampling effort rises; it measures how often a species is reported relative to its group.
+- Species recorded in ≥ `--min-bins-species` (default 3) sufficient bins get a Mann-Kendall test and Sen's slope
+  on their reporting rate across all of the group's sufficient bins (which must number ≥ `--min-bins-trend`); status = **winner** (significant increase), **loser** (significant decrease) or
+  **stable** (no significant trend). Species in fewer bins are `insufficient data`.
+- `sen_slope_per_decade` is in reporting-rate units (multiply by 100 for percentage points per decade, as in
+  `species_trends.png`). `summary.json` lists the 10 strongest winners and losers of the `ALL` group.
+
+### 6. Compositional turnover (`turnover.csv`)
+
+For every pair of consecutive sufficient bins, and (with 3 or more sufficient bins) for the first versus the last
+sufficient bin (`beta_pair()`),
+with *a* = species in both, *b* = only in the first, *c* = only in the second:
+
+| Index | Formula | Meaning |
+|---|---|---|
+| Jaccard dissimilarity | (*b* + *c*) / (*a* + *b* + *c*) | Share of species not shared (Jaccard 1912) |
+| Sørensen dissimilarity, β_sor | (*b* + *c*) / (2*a* + *b* + *c*) | Total presence/absence turnover (Sørensen 1948) |
+| β_sim (turnover) | min(*b*, *c*) / (*a* + min(*b*, *c*)) | **Replacement** of species by other species (Baselga 2010) |
+| β_sne (nestedness) | β_sor − β_sim | Change from species being **added or lost** without replacement |
+| Bray-Curtis | Σ \|*p₁ᵢ* − *p₂ᵢ*\| / Σ (*p₁ᵢ* + *p₂ᵢ*) | Change in **relative frequencies** (Bray & Curtis 1957), computed on per-bin shares of the weights (records or abundance) so it is not driven by effort |
+
+All indices are 0 for identical communities and 1 for communities with nothing in common.
+
+### 7. Species gained and lost (`species_changes.csv`)
+
+Between the first and the last sufficient bin of each group, every species is `gained` (only in the last bin),
+`lost` (only in the first) or `persistent` (in both), with its records and reporting rates in both bins. The
+counts are the *b* and *c* of the first-last turnover row.
+
+### 8. Protected species
+
+Each species gets a `protection` label from the bundled EU list (`load_protected()`, `protection_of()`), matched
+by WoRMS AphiaID (including the MPA Europe taxon id), then GBIF backbone key, then binomial name; the label names
+the instruments (e.g. `HD II;IV; OSPAR; HELCOM EN`). With `--protected-only` all metrics, tests and turnover are
+computed on the protected species alone.
+
+### 9. Data access modes and their consequences
+
+| Mode | When | What changes |
+|---|---|---|
+| Records (OBIS, GBIF, local files) | OBIS query ≤ `--max-records` (default 100,000), GBIF ≤ 100,000, any local file | Full record-level cleaning, de-duplication, event and dataset counts, abundances |
+| OBIS checklist | OBIS query > `--max-records` (`--obis-mode auto`), or `--obis-mode checklist` | Per-bin species record counts from OBIS `/checklist`; works at any scale, but no de-duplication, no `n_events`/`n_datasets`, no abundance weights |
+
+### 10. How to read the results
+
+- A change in `n_species` with no change in `richness_rarefied` usually reflects **more sampling**, not more
+  species.
+- A significant trend in `share_records` of a group shows a **shift in community structure** (or in which groups
+  are reported).
+- A high first-last β_sim means species were **replaced**; a high β_sne with low β_sim means the community
+  **gained or lost** species while the rest stayed.
+- Winners and losers are **relative** (reporting rates) and screened without multiple-testing correction; check the
+  numbers in `species_by_bin.csv` and the caveats below before drawing conclusions.
+
 ## Data sources (APIs checked 2026-12-01)
 
 | Source | Access | Notes |

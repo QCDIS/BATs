@@ -171,6 +171,24 @@ Reproduce (Git Bash on Windows, or Linux; needs `validation_runs/` and `data/` o
 ./run_biodiversity_validation.sh --build      # unit tests + synthetic data + 9 runs + error cases + checks
 ```
 
+**2026-12-10, rerun on `validation_runs_rerun_20261202-0935`** (the PEMA outputs after the crest4 fix):
+
+```bash
+./run_biodiversity_validation.sh --build --pema-runs validation_runs_rerun_20261202-0935 --pema-data data \
+  biodiversity_runs_rerun_20261202-0935
+```
+
+Image rebuilt (`bmd-bat-edna-pema:1.0.0`, 3.32 GB, `edna_biodiversity 1.0.0`). **36/36 unit tests passed** (offline,
+`--network none`; the 1 skip of 2026-12-02 does not occur because the reference lists are mounted), **9/9 runs exit 0,
+5/5 error cases rejected** with the same exit codes (1, 2, 2, 1, 1) and messages as below, **188/188 independent
+checks passed** ("ALL CHECKS PASSED"); both mock `truth.tsv` files were present, so no truth check was skipped.
+Every key result equals the 2026-12-01 run: 16S_swarm_rdp 269 ASVs, 9,323 reads, Shannon 4.879 / 4.902, 33 genera,
+66 occurrences (rarefied: 1,888 reads, 26 genera); 16S_vsearch_crest 251 OTUs, richness 221 / 204; 12S crest4 9
+species, 18/22 recall; 12S RDP 9/22 at genus level; COI mock 12 species, 22/22; synthetic 49/50 with the same 6
+protected species and PCoA 85.1 % + 14.1 %; synthetic_strict 46/50; no false positive in any run. This is expected,
+since the PEMA result tables of that rerun are byte-identical to `validation_runs/`. PNGs checked by eye
+(PCoA, composition, rarefaction): they render correctly.
+
 `tests/validate_biodiversity.py` re-reads each run's input table and recomputes, with numpy and independently of the
 tool's functions: read totals; composition sums at all 8 ranks (counts = sample totals, relative abundances = 100 %);
 richness, Shannon, Simpson and Chao1; the Bray-Curtis and Jaccard matrices; that PCoA distances reproduce

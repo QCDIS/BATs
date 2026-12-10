@@ -1,0 +1,39 @@
+taxon	lineage	n_asvs	total_percent	S1	S2
+Flavobacteriaceae	Bacteria; Bacteroidota; Bacteroidia; Flavobacteriales	14	23.8987	23.7014	24.0996
+Spirochaetaceae	Bacteria; Spirochaetota; Spirochaetia; Spirochaetales	1	15.6388	16.0192	15.2512
+Sandaracinaceae	Bacteria; Myxococcota; Polyangia; Polyangiales	3	5.04405	4.75775	5.3357
+Thiotrichaceae	Bacteria; Proteobacteria; Gammaproteobacteria; Thiotrichales	2	3.56828	3.31733	3.82392
+Cyclobacteriaceae	Bacteria; Bacteroidota; Bacteroidia; Cytophagales	5	1.36564	1.17853	1.55625
+Lentimicrobiaceae	Bacteria; Bacteroidota; Bacteroidia; Sphingobacteriales	7	1.27753	1.57137	0.978213
+Halieaceae	Bacteria; Proteobacteria; Gammaproteobacteria; Pseudomonadales	3	1.07929	1.04758	1.1116
+Hyphomicrobiaceae	Bacteria; Proteobacteria; Alphaproteobacteria; Rhizobiales	2	0.903084	1.09123	0.711427
+Rhodobacteraceae	Bacteria; Proteobacteria; Alphaproteobacteria; Rhodobacterales	9	0.682819	0.654736	0.711427
+Thermoanaerobaculaceae	Bacteria; Acidobacteriota; Thermoanaerobaculia; Thermoanaerobaculales	3	0.61674	0.742034	0.489106
+Pirellulaceae	Bacteria; Planctomycetota; Planctomycetes; Pirellulales	10	0.528634	0.523789	0.53357
+Anaerolineaceae	Bacteria; Chloroflexi; Anaerolineae; Anaerolineales	3	0.418502	0.48014	0.355714
+Prolixibacteraceae	Bacteria; Bacteroidota; Bacteroidia; Bacteroidales	3	0.396476	0.130947	0.666963
+Propionibacteriaceae	Bacteria; Actinobacteriota; Actinobacteria; Propionibacteriales	1	0.30837	0.218245	0.400178
+Caldilineaceae	Bacteria; Chloroflexi; Anaerolineae; Caldilineales	4	0.220264	0.218245	0.222321
+Desulfocapsaceae	Bacteria; Desulfobacterota; Desulfobulbia; Desulfobulbales	4	0.220264	0.174596	0.266785
+Ilumatobacteraceae	Bacteria; Actinobacteriota; Acidimicrobiia; Microtrichales	2	0.154185	0.218245	0.088928
+Ectothiorhodospiraceae	Bacteria; Proteobacteria; Gammaproteobacteria; Ectothiorhodospirales	1	0.132159	0.087298	0.177857
+Gimesiaceae	Bacteria; Planctomycetota; Planctomycetes; Planctomycetales	2	0.132159	0.174596	0.088928
+Hungateiclostridiaceae	Bacteria; Firmicutes; Clostridia; Oscillospirales	1	0.132159	0.130947	0.133393
+Marinilabiliaceae	Bacteria; Bacteroidota; Bacteroidia; Bacteroidales	3	0.132159	0.130947	0.133393
+Desulfosarcinaceae	Bacteria; Desulfobacterota; Desulfobacteria; Desulfobacterales	2	0.088106	0.130947	0.044464
+Microtrichaceae	Bacteria; Actinobacteriota; Acidimicrobiia; Microtrichales	2	0.088106	0	0.177857
+Steroidobacteraceae	Bacteria; Proteobacteria; Gammaproteobacteria; Steroidobacterales	1	0.088106	0.043649	0.133393
+Blastocatellaceae	Bacteria; Acidobacteriota; Blastocatellales	1	0.066079	0.130947	0
+Desulfobulbaceae	Bacteria; Desulfobacterota; Desulfobulbia; Desulfobulbales	1	0.066079	0.087298	0.044464
+Chromatiaceae	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales	1	0.044053	0.043649	0.044464
+Crocinitomicaceae	Bacteria; Bacteroidota; Bacteroidia; Flavobacteriales	1	0.044053	0	0.088928
+Cryomorphaceae	Bacteria; Bacteroidota; Bacteroidia; Flavobacteriales	1	0.044053	0.087298	0
+Cyanobiaceae	Bacteria; Cyanobacteria; Cyanobacteriia; Synechococcales	1	0.044053	0.043649	0.044464
+Desulfatiglandaceae	Bacteria; Desulfobacterota; Desulfobacteria; Desulfatiglandales	1	0.044053	0	0.088928
+Geitlerinemaceae	Bacteria; Cyanobacteria; Cyanobacteriia; Cyanobacteriales	1	0.044053	0.043649	0.044464
+Kiritimatiellaceae	Bacteria; Verrucomicrobiota; Kiritimatiellae; Kiritimatiellales	1	0.044053	0.087298	0
+Lachnospiraceae	Bacteria; Firmicutes; Clostridia; Lachnospirales	1	0.044053	0.087298	0
+Saprospiraceae	Bacteria; Bacteroidota; Bacteroidia; Chitinophagales	1	0.044053	0.087298	0
+Sphingomonadaceae	Bacteria; Proteobacteria; Alphaproteobacteria; Sphingomonadales	1	0.044053	0.043649	0.044464
+Xenococcaceae	Bacteria; Cyanobacteria; Cyanobacteriia; Cyanobacteriales	1	0.044053	0.087298	0
+Unassigned		150	42.2687	42.4269	42.1076

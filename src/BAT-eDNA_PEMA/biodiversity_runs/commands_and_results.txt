@@ -1,0 +1,33 @@
+### 2026-12-01 06:33 UTC  container name: bmd-bat-edna-pema, PEMA runs: /c/DockerShare/BATs/src/BAT-eDNA_PEMA/validation_runs
+build bmd-bat-edna-pema:1.0.0 exit=0
+bmd-bat-edna-pema:1.0.0 3.29GB
+edna_biodiversity 1.0.0
+### unit tests (offline: --network none)
+pytest exit=0  36 passed in 2.90s
+### synthetic data (tests/make_biodiversity_data.py -> data/biodiversity_synthetic)
+synthetic data written to /data/biodiversity_synthetic
+### runs (-> biodiversity_runs/<run>/)
+synthetic exit=0  (4 s)  args: --input /data/biodiversity_synthetic/synthetic_run --metadata /data/biodiversity_synthetic/metadata.csv --protected-list /lists/eu_protected_marine_species.csv --species-list /sdm/species-details.csv
+synthetic_strict exit=0  (5 s)  args: --input /data/biodiversity_synthetic/synthetic_run --metadata /data/biodiversity_synthetic/metadata.csv --protected-list /lists/eu_protected_marine_species.csv --species-list /sdm/species-details.csv --min-identity 97 --min-relative-abundance 0.1 --rarefy min --plot-ranks class,family
+synthetic_env exit=0  (2 s)  env-only: EDNA_BIO_INPUT, _OUTDIR, _METADATA, _DIVERSITY_LEVEL=species, _PLOTS=false
+16S_swarm_rdp exit=0  (4 s)  args: --input /pema_runs/16S_swarm_rdp --detection-rank genus
+16S_swarm_rdp_genus_rarefied exit=0  (5 s)  args: --input /pema_runs/16S_swarm_rdp --diversity-level genus --rarefy min --detection-rank genus --min-confidence 0.9
+16S_vsearch_crest exit=0  (4 s)  args: --input /pema_runs/16S_vsearch_crest --detection-rank genus --plot-ranks phylum,family
+markers_12S_swarm_crest exit=0  (5 s)  args: --input /pema_runs/markers_12S_swarm_crest --metadata /data/biodiversity_synthetic/metadata_mock_AB.csv --protected-list /lists/eu_protected_marine_species.csv --species-list /sdm/species-details.csv
+markers_12S_swarm_rdp exit=0  (4 s)  args: --input /pema_runs/markers_12S_swarm_rdp --metadata /data/biodiversity_synthetic/metadata_mock_AB.csv --min-confidence 0.8
+COI_mock_swarm_crest exit=0  (5 s)  args: --input /pema_runs/COI_mock_swarm_crest --metadata /data/biodiversity_synthetic/metadata_mock_AB.csv --protected-list /lists/eu_protected_marine_species.csv --species-list /sdm/species-details.csv --plot-ranks phylum,class
+### error handling (expected: exit 1 with an ERROR line, or 2 for an invalid option)
+err_missing_input exit=1  (1 s)  args: --input /pema_runs/does_not_exist
+err_bad_rarefy exit=2  (2 s)  args: --input /data/biodiversity_synthetic/synthetic_run --rarefy lots
+err_bad_rank exit=2  (1 s)  args: --input /data/biodiversity_synthetic/synthetic_run --detection-rank family
+err_bad_coordinates exit=1  (2 s)  args: --input /data/biodiversity_synthetic/synthetic_run --metadata /runs/bad_metadata.csv
+err_metadata_no_sample_column exit=1  (2 s)  args: --input /data/biodiversity_synthetic/synthetic_run --metadata /runs/no_sample_metadata.csv
+  err_missing_input: ERROR input: '/pema_runs/does_not_exist' not found.
+  err_bad_rarefy: ERROR rarefy must be a positive integer, 'min' or none, not 'lots'.
+  err_bad_rank: ERROR detection_rank must be species or genus, not 'family'.
+  err_bad_coordinates: ERROR metadata: sample 'S01': coordinates (123.0, 2.0) out of range (latitude -90..90, longitude -180..180, decimal degrees WGS84).
+  err_metadata_no_sample_column: ERROR metadata '/runs/no_sample_metadata.csv': no sample ID column (one of sample, sample_id, sampleid, sample_name, materialsampleid, eventid, id).
+### independent validation (tests/validate_biodiversity.py -> biodiversity_runs/biodiversity_report.md)
+validate exit=0
+9 runs, 188 checks passed, 0 failed: **ALL CHECKS PASSED**
+checks passed: 188

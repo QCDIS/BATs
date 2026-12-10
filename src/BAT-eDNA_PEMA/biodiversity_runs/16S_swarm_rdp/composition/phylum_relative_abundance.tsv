@@ -1,0 +1,16 @@
+taxon	lineage	n_asvs	total_percent	S1	S2
+Bacteroidetes	Bacteria	88	36.662	36.2882	37.023
+Proteobacteria	Bacteria	65	22.7716	22.0742	23.4451
+Cyanobacteria/Chloroplast	Bacteria	19	12.3029	12.4017	12.2075
+Acidobacteria	Bacteria	9	1.53384	1.59389	1.47586
+Planctomycetes	Bacteria	9	1.38367	1.31004	1.45477
+Chloroflexi	Bacteria	7	1.24423	1.35371	1.13852
+Euryarchaeota	Archaea	6	1.11552	1.33188	0.906599
+Actinobacteria	Bacteria	4	0.858093	0.851528	0.864432
+Pacearchaeota	Archaea	2	0.632844	0.69869	0.56926
+Parcubacteria	Bacteria	2	0.386142	0.349345	0.421674
+Candidatus Saccharibacteria	Bacteria	2	0.364689	0.414847	0.316256
+Ignavibacteriae	Bacteria	2	0.364689	0.414847	0.316256
+Firmicutes	Bacteria	2	0.300333	0.218341	0.379507
+Cloacimonetes	Bacteria	1	0.150166	0.065502	0.231921
+Unassigned		51	19.9292	20.6332	19.2494

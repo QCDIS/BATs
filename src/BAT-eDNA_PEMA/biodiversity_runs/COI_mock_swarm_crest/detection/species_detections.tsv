@@ -1,0 +1,13 @@
+scientificName	taxonRank	domain	kingdom	phylum	class	order	family	genus	n_asvs	total_reads	n_samples_detected	samples_detected	max_relative_abundance_percent	mean_confidence	mean_best_hit_identity	ncbi_taxid	aphia_id	accepted_name	protected	protection_lists	mpaeu_taxonid	has_mpaeu_sdm
+Naineris laevigata	species	Eukaryota		Annelida	Polychaeta		Orbiniidae	Naineris	1	2962	1	A	30.2646		100		130515	Naineris laevigata	false		130515	true
+Monocorophium insidiosum	species	Eukaryota		Arthropoda	Malacostraca	Amphipoda	Corophiidae	Monocorophium	1	2161	2	A,B	20.3123		100		148592	Monocorophium insidiosum	false		148592	true
+Leptopentacta elongata	species	Eukaryota		Echinodermata	Holothuroidea	Dendrochirotida	Cucumariidae	Leptopentacta	1	2065	2	A,B	20.0981		100				false			false
+Hediste diversicolor	species	Eukaryota		Annelida	Polychaeta	Phyllodocida	Nereididae	Hediste	1	2062	2	A,B	18.2956		100		152302	Hediste diversicolor	false		152302	true
+Cerastoderma glaucum	species	Eukaryota		Mollusca	Bivalvia	Veneroida	Cardiidae	Cerastoderma	1	1868	2	A,B	15.2756		100		138999	Cerastoderma glaucum	false		138999	true
+Galathowenia oculata	species	Eukaryota		Annelida	Polychaeta	Sabellida	Oweniidae	Galathowenia	1	1776	2	A,B	15.1119		100		146950	Galathowenia oculata	false		146950	true
+Corbula gibba	species	Eukaryota		Mollusca	Bivalvia	Myoida	Corbulidae	Corbula	1	1761	2	A,B	12.1316		100				false			false
+Owenia fusiformis	species	Eukaryota		Annelida	Polychaeta	Sabellida	Oweniidae	Owenia	1	1672	2	A,B	9.1633		100		130544	Owenia fusiformis	false		130544	true
+Tanais dulongii	species	Eukaryota		Arthropoda	Malacostraca	Tanaidacea	Tanaididae	Tanais	1	1565	2	A,B	9.9418		100		136546	Tanais dulongii	false		136546	true
+Ophiura albida	species	Eukaryota		Echinodermata	Ophiuroidea	Ophiurida	Ophiuridae	Ophiura	1	972	1	B	10.0527		100		124913	Ophiura albida	false		124913	true
+Phtisica marina	species	Eukaryota		Arthropoda	Malacostraca	Amphipoda	Caprellidae	Phtisica	1	480	2	A,B	3.9818		100		101864	Phtisica marina	false		101864	true
+Heteromastus filiformis	species	Eukaryota		Annelida	Polychaeta	Capitellida	Capitellidae	Heteromastus	1	112	2	A,B	0.5792		100		129884	Heteromastus filiformis	false		129884	true

@@ -1,0 +1,25 @@
+taxon	lineage	n_asvs	total_percent	S1	S2
+Bacteroidota	Bacteria	69	33.5022	33.1733	33.8373
+Spirochaetota	Bacteria	1	15.6388	16.0192	15.2512
+Proteobacteria	Bacteria	38	12.511	12.8328	12.1832
+Myxococcota	Bacteria	6	5.17621	4.97599	5.38017
+Chloroflexi	Bacteria	28	4.51542	4.49585	4.53535
+Gemmatimonadota	Bacteria	3	2.73128	3.01179	2.44553
+Desulfobacterota	Bacteria	10	1.45374	1.26582	1.64518
+Planctomycetota	Bacteria	21	1.21145	1.30947	1.1116
+Acidobacteriota	Bacteria	6	0.814978	1.04758	0.578035
+Nanoarchaeota	Archaea	8	0.704846	0.742034	0.666963
+Actinobacteriota	Bacteria	7	0.638767	0.48014	0.800356
+Thermoplasmatota	Archaea	5	0.594714	0.698385	0.489106
+Bathyarchaeota	Archaea	6	0.396476	0.349192	0.444642
+Firmicutes	Bacteria	4	0.30837	0.305543	0.311249
+Nitrospirota	Bacteria	2	0.242291	0.261894	0.222321
+Dependentiae	Bacteria	1	0.154185	0.130947	0.177857
+Cyanobacteria	Bacteria	3	0.132159	0.174596	0.088928
+Calditrichota	Bacteria	1	0.088106	0.130947	0.044464
+Aenigmarchaeota	Archaea	1	0.044053	0.043649	0.044464
+Cloacimonadota	Bacteria	1	0.044053	0.043649	0.044464
+Fibrobacterota	Bacteria	1	0.044053	0.087298	0
+Iainarchaeota	Archaea	1	0.044053	0	0.088928
+Verrucomicrobiota	Bacteria	1	0.044053	0.087298	0
+Unassigned		27	18.9648	18.3326	19.6087

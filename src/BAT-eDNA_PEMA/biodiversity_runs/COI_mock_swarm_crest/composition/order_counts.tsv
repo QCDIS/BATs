@@ -1,0 +1,11 @@
+taxon	lineage	n_asvs	total_reads	A	B
+Sabellida	Eukaryota; Annelida; Polychaeta	2	3448	2265	1183
+Amphipoda	Eukaryota; Arthropoda; Malacostraca	2	2641	292	2349
+Dendrochirotida	Eukaryota; Echinodermata; Holothuroidea	1	2065	1967	98
+Phyllodocida	Eukaryota; Annelida; Polychaeta	1	2062	293	1769
+Veneroida	Eukaryota; Mollusca; Bivalvia	1	1868	391	1477
+Myoida	Eukaryota; Mollusca; Bivalvia	1	1761	588	1173
+Tanaidacea	Eukaryota; Arthropoda; Malacostraca	1	1565	973	592
+Ophiurida	Eukaryota; Echinodermata; Ophiuroidea	1	972	0	972
+Capitellida	Eukaryota; Annelida; Polychaeta	1	112	56	56
+Unassigned		1	2962	2962	0

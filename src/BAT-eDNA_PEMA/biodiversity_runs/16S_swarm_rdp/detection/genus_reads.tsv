@@ -1,0 +1,34 @@
+genus	domain	kingdom	phylum	class	order	family	n_asvs	total_reads	S1	S2
+Actibacter	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	8	999	484	515
+Bacillariophyta	Bacteria		Cyanobacteria/Chloroplast	Chloroplast		Chloroplast	10	815	394	421
+Robiginitalea	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	8	590	289	301
+GpIIa	Bacteria		Cyanobacteria/Chloroplast	Cyanobacteria		Family II	7	306	160	146
+Zeaxanthinibacter	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	2	145	65	80
+Eudoraea	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	1	100	40	60
+Gp23	Bacteria		Acidobacteria	Acidobacteria Gp23			4	71	36	35
+Filomicrobium	Bacteria		Proteobacteria	Alphaproteobacteria	Rhizobiales	Hyphomicrobiaceae	2	68	32	36
+Woeseia	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales	Woeseiaceae	2	64	34	30
+Pacearchaeota Incertae Sedis AR13	Archaea		Pacearchaeota				2	59	32	27
+Maribellus	Bacteria		Bacteroidetes	Bacteroidia	Bacteroidales	Prolixibacteraceae	5	55	21	34
+Seonamhaeicola	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	1	52	27	25
+Desulfopila	Bacteria		Proteobacteria	Deltaproteobacteria	Desulfobacterales	Desulfobulbaceae	1	46	26	20
+Fulvivirga	Bacteria		Bacteroidetes	Cytophagia	Cytophagales	Fulvivirgaceae	1	41	17	24
+Carboxylicivirga	Bacteria		Bacteroidetes	Bacteroidia	Bacteroidales	Marinilabiliaceae	2	38	15	23
+Lutimonas	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	1	37	20	17
+Parcubacteria genera incertae sedis	Bacteria		Parcubacteria				2	36	16	20
+Hyunsoonleella	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	1	35	15	20
+Saccharicrinis	Bacteria		Bacteroidetes	Bacteroidia	Bacteroidales	Marinilabiliaceae	2	35	16	19
+Saccharibacteria genera incertae sedis	Bacteria		Candidatus Saccharibacteria				2	34	19	15
+Parahaliea	Bacteria		Proteobacteria	Gammaproteobacteria	Cellvibrionales	Halieaceae	1	33	17	16
+Thermomarinilinea	Bacteria		Chloroflexi	Anaerolineae	Anaerolineales	Anaerolineaceae	1	27	17	10
+Gp16	Bacteria		Acidobacteria	Acidobacteria Gp16			1	26	15	11
+Thiohalocapsa	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales	Chromatiaceae	2	25	8	17
+Pelolinea	Bacteria		Chloroflexi	Anaerolineae	Anaerolineales	Anaerolineaceae	1	24	13	11
+Ilumatobacter	Bacteria		Actinobacteria	Acidimicrobiia	Acidimicrobiales	Ilumatobacteraceae	2	22	15	7
+Methyloceanibacter	Bacteria		Proteobacteria	Alphaproteobacteria	Rhizobiales	Hyphomicrobiaceae	1	18	14	4
+Candidatus Cloacamonas	Bacteria		Cloacimonetes				1	14	3	11
+Rhodopirellula	Bacteria		Planctomycetes	Planctomycetacia	Pirellulales	Pirellulaceae	1	12	5	7
+Gp21	Bacteria		Acidobacteria	Acidobacteria Gp21			1	11	6	5
+Litorilinea	Bacteria		Chloroflexi	Caldilineae	Caldilineales	Caldilineaceae	1	11	6	5
+Gp10	Bacteria		Acidobacteria	Acidobacteria Gp10			1	10	4	6
+Portibacter	Bacteria		Bacteroidetes	Saprospiria	Saprospirales	Lewinellaceae	1	10	7	3

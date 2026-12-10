@@ -1,0 +1,4 @@
+taxon	lineage	n_asvs	total_reads	S01	S02	S03	S04	S05	S06
+Chordata	Eukaryota; Metazoa	15	19286	3723	4007	3345	3035	2511	2665
+Mollusca	Eukaryota; Metazoa	1	2370	0	0	150	220	900	1100
+Unassigned		1	54	5	0	12	8	20	9

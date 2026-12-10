@@ -1,0 +1,6 @@
+scientificName	taxonRank	domain	kingdom	phylum	class	order	family	genus	n_asvs	total_reads	n_samples_detected	samples_detected	max_relative_abundance_percent	mean_confidence	mean_best_hit_identity	ncbi_taxid	aphia_id	accepted_name	protected	protection_lists	mpaeu_taxonid	has_mpaeu_sdm
+Lutjanus vitta	species	Eukaryota	Metazoa	Chordata	Actinopteri	Lutjaniformes	Lutjanidae	Lutjanus	1	2093	2	A,B	20.0704	0.94								
+Chaetodon capistratus	species	Eukaryota	Metazoa	Chordata	Actinopteri	Chaetodontiformes	Chaetodontidae	Chaetodon	1	1694	2	A,B	9.1419	1								
+Kuhlia mugil	species	Eukaryota	Metazoa	Chordata	Actinopteri	Centrarchiformes	Kuhliidae	Kuhlia	1	1597	2	A,B	10.0402	1								
+Tetractenos glaber	species	Eukaryota	Metazoa	Chordata	Actinopteri	Tetraodontiformes	Tetraodontidae	Tetractenos	1	992	1	B	10.1101	1								
+Naso lopezi	species	Eukaryota	Metazoa	Chordata	Actinopteri	Acanthuriformes	Acanthuridae	Naso	1	493	2	A,B	4.0053	0.99								

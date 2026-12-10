@@ -1,0 +1,518 @@
+{
+  "edna_biodiversity_version": "1.0.0",
+  "finished": "2026-12-01T06:33:57",
+  "runtime_seconds": 2.8,
+  "parameters": {
+    "input": "/pema_runs/16S_swarm_rdp",
+    "outdir": "/runs/16S_swarm_rdp_genus_rarefied",
+    "classifier": "auto",
+    "metadata": null,
+    "protected_list": null,
+    "species_list": null,
+    "rank_labels": null,
+    "diversity_level": "genus",
+    "rarefy": "min",
+    "seed": 42,
+    "min_reads": 2,
+    "min_relative_abundance": 0.0,
+    "min_confidence": 0.9,
+    "min_identity": 0.0,
+    "detection_rank": "genus",
+    "group_column": null,
+    "plot_ranks": "phylum,genus",
+    "top_taxa": 8,
+    "plots": true,
+    "marker_gene": null,
+    "dataset_name": null
+  },
+  "inputs": {
+    "table": "/pema_runs/16S_swarm_rdp/rdp_assignment/tax_assigned_table.tsv",
+    "run_dir": "/pema_runs/16S_swarm_rdp",
+    "classifier": "rdp",
+    "hash_table": "/pema_runs/16S_swarm_rdp/asvs_contingency_hash.tsv",
+    "representatives": "/pema_runs/16S_swarm_rdp/asvs_representatives.fa",
+    "rdp_assignments": "/pema_runs/16S_swarm_rdp/rdp_assignment/rdp_assignments.txt",
+    "crest_hits": null,
+    "ncbi_table": "/pema_runs/16S_swarm_rdp/ncbi_taxonomy/tax_assigned_with_ncbi.tsv"
+  },
+  "pema_run": {
+    "marker_gene": "16S",
+    "clustering_algo": "swarm",
+    "classifier": "rdp",
+    "min_oligotons": 10
+  },
+  "units": {
+    "id_label": "ASV",
+    "n": 269,
+    "total_reads": 9323
+  },
+  "rank_method_counts": {
+    "rdp_ranks": 269
+  },
+  "samples": {
+    "S1": {
+      "reads": 4580,
+      "asvs": 269,
+      "alpha": {
+        "reads": 1888,
+        "richness": 33,
+        "chao1": 33.0,
+        "shannon": 2.472211,
+        "simpson": 0.855683,
+        "inverse_simpson": 6.929195,
+        "pielou_evenness": 0.707051,
+        "singletons": 0,
+        "doubletons": 0,
+        "goods_coverage": 1.0
+      },
+      "top_phyla_percent": {
+        "Bacteroidetes": 36.29,
+        "Proteobacteria": 22.07,
+        "Cyanobacteria/Chloroplast": 12.4,
+        "Acidobacteria": 1.59,
+        "Chloroflexi": 1.35
+      },
+      "genus_detected": 26,
+      "metadata": null
+    },
+    "S2": {
+      "reads": 4743,
+      "asvs": 269,
+      "alpha": {
+        "reads": 1888,
+        "richness": 33,
+        "chao1": 33.0,
+        "shannon": 2.452045,
+        "simpson": 0.853669,
+        "inverse_simpson": 6.833813,
+        "pielou_evenness": 0.701284,
+        "singletons": 0,
+        "doubletons": 0,
+        "goods_coverage": 1.0
+      },
+      "top_phyla_percent": {
+        "Bacteroidetes": 37.02,
+        "Proteobacteria": 23.45,
+        "Cyanobacteria/Chloroplast": 12.21,
+        "Acidobacteria": 1.48,
+        "Planctomycetes": 1.45
+      },
+      "genus_detected": 26,
+      "metadata": null
+    }
+  },
+  "assigned_reads_percent_by_rank": {
+    "domain": {
+      "S1": 100.0,
+      "S2": 100.0
+    },
+    "kingdom": {
+      "S1": 0.0,
+      "S2": 0.0
+    },
+    "phylum": {
+      "S1": 79.37,
+      "S2": 80.75
+    },
+    "class": {
+      "S1": 68.82,
+      "S2": 71.37
+    },
+    "order": {
+      "S1": 49.37,
+      "S2": 51.66
+    },
+    "family": {
+      "S1": 46.97,
+      "S2": 48.51
+    },
+    "genus": {
+      "S1": 41.22,
+      "S2": 41.77
+    },
+    "species": {
+      "S1": 0.0,
+      "S2": 0.0
+    }
+  },
+  "diversity": {
+    "info": {
+      "level": "genus",
+      "units": 33,
+      "rarefied": true,
+      "rarefaction_depth": 1888,
+      "samples_dropped_by_rarefaction": [],
+      "seed": 42
+    },
+    "braycurtis": {
+      "samples": [
+        "S1",
+        "S2"
+      ],
+      "matrix": [
+        [
+          0.0,
+          0.051377
+        ],
+        [
+          0.051377,
+          0.0
+        ]
+      ],
+      "pcoa_explained_percent": [
+        100.0
+      ]
+    },
+    "jaccard": {
+      "samples": [
+        "S1",
+        "S2"
+      ],
+      "matrix": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "pcoa_explained_percent": []
+    }
+  },
+  "detection": {
+    "rank": "genus",
+    "names": 26,
+    "detected": 26,
+    "excluded_asvs": {
+      "no_name_at_rank": 190,
+      "below_min_confidence": 15,
+      "below_min_identity": 0
+    },
+    "excluded_reads": {
+      "no_name_at_rank": 5454,
+      "below_min_confidence": 671,
+      "below_min_identity": 0
+    },
+    "detected_taxa": [
+      {
+        "name": "Bacillariophyta",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 815,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Robiginitalea",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 590,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Actibacter",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 558,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "GpIIa",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 306,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Zeaxanthinibacter",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 145,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Eudoraea",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 100,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Gp23",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 71,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Woeseia",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 64,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Pacearchaeota Incertae Sedis AR13",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 59,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Seonamhaeicola",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 52,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Desulfopila",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 46,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Maribellus",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 43,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Fulvivirga",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 41,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Carboxylicivirga",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 38,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Lutimonas",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 37,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Hyunsoonleella",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 35,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Saccharicrinis",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 35,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Saccharibacteria genera incertae sedis",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 34,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Parahaliea",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 33,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Pelolinea",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 24,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Methyloceanibacter",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 18,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Ilumatobacter",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 12,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Gp21",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 11,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Litorilinea",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 11,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Gp10",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 10,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Thiohalocapsa",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 10,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      }
+    ],
+    "protected_species_detected": null,
+    "mpaeu_sdm_taxonids": null
+  },
+  "occurrences": {
+    "records": 52,
+    "with_coordinates": 0,
+    "sdm_points": 0,
+    "marker_gene": "16S",
+    "dataset_name": "16S_swarm_rdp"
+  },
+  "plots": [
+    "plots/composition_phylum.png",
+    "plots/composition_genus.png",
+    "plots/alpha_diversity.png",
+    "plots/pcoa_braycurtis.png",
+    "plots/rarefaction_curves.png"
+  ],
+  "warnings": [
+    "diversity at genus level: 5454 reads not assigned at genus are left out",
+    "occurrences have no coordinates: give --metadata with latitude/longitude for SDM/OBIS/GBIF use"
+  ],
+  "checks": {
+    "rank_totals_match_sample_totals": true,
+    "relative_abundance_sums_to_100": true,
+    "beta_matrices_symmetric_and_in_range": true,
+    "alpha_richness_not_above_units": true,
+    "rarefied_samples_have_equal_depth": true,
+    "detection_reads_not_above_sample_totals": true,
+    "occurrences_match_detections": true,
+    "total_reads_match_pema_run_summary": true
+  },
+  "all_checks_passed": true
+}

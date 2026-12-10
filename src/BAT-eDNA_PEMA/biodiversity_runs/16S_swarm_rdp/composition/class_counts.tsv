@@ -1,0 +1,25 @@
+taxon	lineage	n_asvs	total_reads	S1	S2
+Flavobacteriia	Bacteria; Bacteroidetes	26	2028	978	1050
+Gammaproteobacteria	Bacteria; Proteobacteria	43	1344	629	715
+Chloroplast	Bacteria; Cyanobacteria/Chloroplast	10	815	394	421
+Deltaproteobacteria	Bacteria; Proteobacteria	12	547	263	284
+Bacteroidia	Bacteria; Bacteroidetes	22	418	190	228
+Cyanobacteria	Bacteria; Cyanobacteria/Chloroplast	9	332	174	158
+Alphaproteobacteria	Bacteria; Proteobacteria	10	232	119	113
+Cytophagia	Bacteria; Bacteroidetes	6	192	96	96
+Planctomycetacia	Bacteria; Planctomycetes	7	108	51	57
+Anaerolineae	Bacteria; Chloroflexi	6	105	56	49
+Saprospiria	Bacteria; Bacteroidetes	5	99	46	53
+Acidobacteria Gp23	Bacteria; Acidobacteria	4	71	36	35
+Actinobacteria	Bacteria; Actinobacteria	1	42	18	24
+Ignavibacteria	Bacteria; Ignavibacteriae	2	34	19	15
+Clostridia	Bacteria; Firmicutes	2	28	10	18
+Acidobacteria Gp16	Bacteria; Acidobacteria	1	26	15	11
+Blastocatellia	Bacteria; Acidobacteria	2	25	12	13
+Acidimicrobiia	Bacteria; Actinobacteria	2	22	15	7
+Phycisphaerae	Bacteria; Planctomycetes	2	21	9	12
+Thermoleophilia	Bacteria; Actinobacteria	1	16	6	10
+Acidobacteria Gp21	Bacteria; Acidobacteria	1	11	6	5
+Caldilineae	Bacteria; Chloroflexi	1	11	6	5
+Acidobacteria Gp10	Bacteria; Acidobacteria	1	10	4	6
+Unassigned		93	2786	1428	1358

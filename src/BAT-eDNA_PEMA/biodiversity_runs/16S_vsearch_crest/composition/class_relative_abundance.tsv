@@ -1,0 +1,35 @@
+taxon	lineage	n_asvs	total_percent	S1	S2
+Bacteroidia	Bacteria; Bacteroidota	67	33.1498	32.7368	33.5705
+Spirochaetia	Bacteria; Spirochaetota	1	15.6388	16.0192	15.2512
+Gammaproteobacteria	Bacteria; Proteobacteria	23	10.6608	10.7377	10.5825
+Polyangia	Bacteria; Myxococcota	6	5.17621	4.97599	5.38017
+Gemmatimonadetes	Bacteria; Gemmatimonadota	1	2.55507	2.79354	2.31214
+Dehalococcoidia	Bacteria; Chloroflexi	6	2.26872	2.2261	2.31214
+Anaerolineae	Bacteria; Chloroflexi	18	2.00441	1.92056	2.08982
+Alphaproteobacteria	Bacteria; Proteobacteria	14	1.80617	2.00786	1.60071
+Planctomycetes	Bacteria; Planctomycetota	13	0.704846	0.742034	0.666963
+Thermoanaerobaculia	Bacteria; Acidobacteriota	4	0.704846	0.829332	0.578035
+Syntrophobacteria	Bacteria; Desulfobacterota	1	0.638767	0.436491	0.84482
+Thermoplasmata	Archaea; Thermoplasmatota	5	0.594714	0.698385	0.489106
+Nanoarchaeia	Archaea; Nanoarchaeota	7	0.572687	0.654736	0.489106
+Desulfuromonadia	Bacteria; Desulfobacterota	1	0.396476	0.436491	0.355714
+Ignavibacteria	Bacteria; Bacteroidota	2	0.352423	0.436491	0.266785
+Actinobacteria	Bacteria; Actinobacteriota	1	0.30837	0.218245	0.400178
+Clostridia	Bacteria; Firmicutes	4	0.30837	0.305543	0.311249
+Acidimicrobiia	Bacteria; Actinobacteriota	5	0.286344	0.261894	0.311249
+Desulfobulbia	Bacteria; Desulfobacterota	5	0.286344	0.261894	0.311249
+Phycisphaerae	Bacteria; Planctomycetota	5	0.264317	0.305543	0.222321
+Thermodesulfovibrionia	Bacteria; Nitrospirota	2	0.242291	0.261894	0.222321
+Babeliae	Bacteria; Dependentiae	1	0.154185	0.130947	0.177857
+vadinHA49	Bacteria; Planctomycetota	1	0.154185	0.130947	0.177857
+Cyanobacteriia	Bacteria; Cyanobacteria	3	0.132159	0.174596	0.088928
+Desulfobacteria	Bacteria; Desulfobacterota	3	0.132159	0.130947	0.133393
+KD4-96	Bacteria; Chloroflexi	2	0.110132	0.130947	0.088928
+Calditrichia	Bacteria; Calditrichota	1	0.088106	0.130947	0.044464
+OM190	Bacteria; Planctomycetota	2	0.088106	0.130947	0.044464
+Cloacimonadia	Bacteria; Cloacimonadota	1	0.044053	0.043649	0.044464
+Coriobacteriia	Bacteria; Actinobacteriota	1	0.044053	0	0.088928
+Fibrobacteria	Bacteria; Fibrobacterota	1	0.044053	0.087298	0
+Iainarchaeia	Archaea; Iainarchaeota	1	0.044053	0	0.088928
+Kiritimatiellae	Bacteria; Verrucomicrobiota	1	0.044053	0.087298	0
+Unassigned		42	20	19.5548	20.4535

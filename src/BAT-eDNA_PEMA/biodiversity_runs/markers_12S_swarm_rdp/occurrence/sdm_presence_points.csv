@@ -1,0 +1,10 @@
+scientificName,aphia_id,mpaeu_taxonid,decimalLongitude,decimalLatitude,eventDate,sampleID,reads
+Lutjanus vitta,,,4.3502,52.4501,2025-05-20,A,1995
+Lutjanus vitta,,,2.9033,51.902,2025-05-21,B,98
+Chaetodon capistratus,,,4.3502,52.4501,2025-05-20,A,797
+Chaetodon capistratus,,,2.9033,51.902,2025-05-21,B,897
+Kuhlia mugil,,,4.3502,52.4501,2025-05-20,A,998
+Kuhlia mugil,,,2.9033,51.902,2025-05-21,B,599
+Tetractenos glaber,,,2.9033,51.902,2025-05-21,B,992
+Naso lopezi,,,4.3502,52.4501,2025-05-20,A,100
+Naso lopezi,,,2.9033,51.902,2025-05-21,B,393

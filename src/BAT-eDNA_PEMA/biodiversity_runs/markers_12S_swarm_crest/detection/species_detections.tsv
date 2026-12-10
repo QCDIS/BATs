@@ -1,0 +1,10 @@
+scientificName	taxonRank	domain	kingdom	phylum	class	order	family	genus	n_asvs	total_reads	n_samples_detected	samples_detected	max_relative_abundance_percent	mean_confidence	mean_best_hit_identity	ncbi_taxid	aphia_id	accepted_name	protected	protection_lists	mpaeu_taxonid	has_mpaeu_sdm
+Plotosus canius	species	Eukaryota	Metazoa	Chordata	Actinopteri	Siluriformes	Plotosidae	Plotosus	1	2192	2	A,B	20.3017		100				false			false
+Crenicichla lacustris	species	Eukaryota	Metazoa	Chordata	Actinopteri	Cichliformes	Cichlidae	Crenicichla	1	2093	2	A,B	18.2837		100				false			false
+Lutjanus vitta	species	Eukaryota	Metazoa	Chordata	Actinopteri	Lutjaniformes	Lutjanidae	Lutjanus	1	2093	2	A,B	20.0704		100				false			false
+Moenkhausia sanctaefilomenae	species	Eukaryota	Metazoa	Chordata	Actinopteri	Characiformes	Characidae	Moenkhausia	1	1892	2	A,B	15.2161		100				false			false
+Percocypris tchangi	species	Eukaryota	Metazoa	Chordata	Actinopteri	Cypriniformes	Cyprinidae	Percocypris	1	1799	2	A,B	15.0805		100				false			false
+Oncorhynchus clarkii	species	Eukaryota	Metazoa	Chordata	Actinopteri	Salmoniformes	Salmonidae	Oncorhynchus	1	1795	2	A,B	12.179		100				false			false
+Chaetodon capistratus	species	Eukaryota	Metazoa	Chordata	Actinopteri	Chaetodontiformes	Chaetodontidae	Chaetodon	1	1694	2	A,B	9.1419		100				false			false
+Kuhlia mugil	species	Eukaryota	Metazoa	Chordata	Actinopteri	Centrarchiformes	Kuhliidae	Kuhlia	1	1597	2	A,B	10.0402		100				false			false
+Astyanax altiparanae	species	Eukaryota	Metazoa	Chordata	Actinopteri	Characiformes	Characidae	Astyanax	1	119	2	A,B	0.6036		100				false			false

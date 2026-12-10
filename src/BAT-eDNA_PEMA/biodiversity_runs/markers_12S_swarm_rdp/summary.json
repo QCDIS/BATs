@@ -1,0 +1,293 @@
+{
+  "edna_biodiversity_version": "1.0.0",
+  "finished": "2026-12-01T06:34:10",
+  "runtime_seconds": 2.8,
+  "parameters": {
+    "input": "/pema_runs/markers_12S_swarm_rdp",
+    "outdir": "/runs/markers_12S_swarm_rdp",
+    "classifier": "auto",
+    "metadata": "/data/biodiversity_synthetic/metadata_mock_AB.csv",
+    "protected_list": null,
+    "species_list": null,
+    "rank_labels": null,
+    "diversity_level": "asv",
+    "rarefy": null,
+    "seed": 42,
+    "min_reads": 2,
+    "min_relative_abundance": 0.0,
+    "min_confidence": 0.8,
+    "min_identity": 0.0,
+    "detection_rank": "species",
+    "group_column": null,
+    "plot_ranks": "phylum,genus",
+    "top_taxa": 8,
+    "plots": true,
+    "marker_gene": null,
+    "dataset_name": null
+  },
+  "inputs": {
+    "table": "/pema_runs/markers_12S_swarm_rdp/rdp_assignment/tax_assigned_table.tsv",
+    "run_dir": "/pema_runs/markers_12S_swarm_rdp",
+    "classifier": "rdp",
+    "hash_table": "/pema_runs/markers_12S_swarm_rdp/asvs_contingency_hash.tsv",
+    "representatives": "/pema_runs/markers_12S_swarm_rdp/asvs_representatives.fa",
+    "rdp_assignments": "/pema_runs/markers_12S_swarm_rdp/rdp_assignment/rdp_assignments.txt",
+    "crest_hits": null,
+    "ncbi_table": null
+  },
+  "pema_run": {
+    "marker_gene": "12S",
+    "clustering_algo": "swarm",
+    "classifier": "rdp",
+    "min_oligotons": 10
+  },
+  "units": {
+    "id_label": "ASV",
+    "n": 12,
+    "total_reads": 19752
+  },
+  "rank_method_counts": {
+    "rdp_ranks": 12
+  },
+  "samples": {
+    "A": {
+      "reads": 9940,
+      "asvs": 11,
+      "alpha": {
+        "reads": 9940,
+        "richness": 11,
+        "chao1": 11.0,
+        "shannon": 1.961767,
+        "simpson": 0.823099,
+        "inverse_simpson": 5.652868,
+        "pielou_evenness": 0.81812,
+        "singletons": 0,
+        "doubletons": 0,
+        "goods_coverage": 1.0
+      },
+      "top_phyla_percent": {
+        "Chordata": 100.0
+      },
+      "species_detected": 4,
+      "metadata": {
+        "_lat": 52.4501,
+        "_lon": 4.3502,
+        "_date": "2025-05-20",
+        "_min_depth": 12.0,
+        "_site": "Station A",
+        "_ecosystem": "coastal"
+      }
+    },
+    "B": {
+      "reads": 9812,
+      "asvs": 11,
+      "alpha": {
+        "reads": 9812,
+        "richness": 11,
+        "chao1": 11.0,
+        "shannon": 2.110632,
+        "simpson": 0.862389,
+        "inverse_simpson": 7.266841,
+        "pielou_evenness": 0.880202,
+        "singletons": 0,
+        "doubletons": 0,
+        "goods_coverage": 1.0
+      },
+      "top_phyla_percent": {
+        "Chordata": 100.0
+      },
+      "species_detected": 5,
+      "metadata": {
+        "_lat": 51.902,
+        "_lon": 2.9033,
+        "_date": "2025-05-21",
+        "_min_depth": 35.0,
+        "_site": "Station B",
+        "_ecosystem": "offshore"
+      }
+    }
+  },
+  "assigned_reads_percent_by_rank": {
+    "domain": {
+      "A": 100.0,
+      "B": 100.0
+    },
+    "kingdom": {
+      "A": 100.0,
+      "B": 100.0
+    },
+    "phylum": {
+      "A": 100.0,
+      "B": 100.0
+    },
+    "class": {
+      "A": 100.0,
+      "B": 100.0
+    },
+    "order": {
+      "A": 93.97,
+      "B": 64.48
+    },
+    "family": {
+      "A": 93.37,
+      "B": 63.88
+    },
+    "genus": {
+      "A": 78.29,
+      "B": 60.82
+    },
+    "species": {
+      "A": 39.13,
+      "B": 30.36
+    }
+  },
+  "diversity": {
+    "info": {
+      "level": "asv",
+      "units": 12,
+      "rarefied": false,
+      "rarefaction_depth": null,
+      "samples_dropped_by_rarefaction": [],
+      "seed": null
+    },
+    "braycurtis": {
+      "samples": [
+        "A",
+        "B"
+      ],
+      "matrix": [
+        [
+          0.0,
+          0.651431
+        ],
+        [
+          0.651431,
+          0.0
+        ]
+      ],
+      "pcoa_explained_percent": [
+        100.0
+      ]
+    },
+    "jaccard": {
+      "samples": [
+        "A",
+        "B"
+      ],
+      "matrix": [
+        [
+          0.0,
+          0.166667
+        ],
+        [
+          0.166667,
+          0.0
+        ]
+      ],
+      "pcoa_explained_percent": [
+        100.0
+      ]
+    }
+  },
+  "detection": {
+    "rank": "species",
+    "names": 5,
+    "detected": 5,
+    "excluded_asvs": {
+      "no_name_at_rank": 7,
+      "below_min_confidence": 0,
+      "below_min_identity": 0
+    },
+    "excluded_reads": {
+      "no_name_at_rank": 12883,
+      "below_min_confidence": 0,
+      "below_min_identity": 0
+    },
+    "detected_taxa": [
+      {
+        "name": "Lutjanus vitta",
+        "samples": [
+          "A",
+          "B"
+        ],
+        "reads": 2093,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Chaetodon capistratus",
+        "samples": [
+          "A",
+          "B"
+        ],
+        "reads": 1694,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Kuhlia mugil",
+        "samples": [
+          "A",
+          "B"
+        ],
+        "reads": 1597,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Tetractenos glaber",
+        "samples": [
+          "B"
+        ],
+        "reads": 992,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Naso lopezi",
+        "samples": [
+          "A",
+          "B"
+        ],
+        "reads": 493,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      }
+    ],
+    "protected_species_detected": null,
+    "mpaeu_sdm_taxonids": null
+  },
+  "occurrences": {
+    "records": 9,
+    "with_coordinates": 9,
+    "sdm_points": 9,
+    "marker_gene": "12S",
+    "dataset_name": "markers_12S_swarm_rdp"
+  },
+  "plots": [
+    "plots/composition_phylum.png",
+    "plots/composition_genus.png",
+    "plots/alpha_diversity.png",
+    "plots/pcoa_braycurtis.png",
+    "plots/pcoa_jaccard.png",
+    "plots/rarefaction_curves.png"
+  ],
+  "warnings": [
+    "the PEMA run removed ASVs with fewer than 10 reads in all samples (min_oligotons): singletons are rare, so Chao1 is close to the observed richness and underestimates it"
+  ],
+  "checks": {
+    "rank_totals_match_sample_totals": true,
+    "relative_abundance_sums_to_100": true,
+    "beta_matrices_symmetric_and_in_range": true,
+    "alpha_richness_not_above_units": true,
+    "detection_reads_not_above_sample_totals": true,
+    "occurrences_match_detections": true,
+    "total_reads_match_pema_run_summary": true
+  },
+  "all_checks_passed": true
+}

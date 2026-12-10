@@ -1,0 +1,371 @@
+{
+  "edna_biodiversity_version": "1.0.0",
+  "finished": "2026-12-01T06:34:02",
+  "runtime_seconds": 2.8,
+  "parameters": {
+    "input": "/pema_runs/16S_vsearch_crest",
+    "outdir": "/runs/16S_vsearch_crest",
+    "classifier": "auto",
+    "metadata": null,
+    "protected_list": null,
+    "species_list": null,
+    "rank_labels": null,
+    "diversity_level": "asv",
+    "rarefy": null,
+    "seed": 42,
+    "min_reads": 2,
+    "min_relative_abundance": 0.0,
+    "min_confidence": 0.0,
+    "min_identity": 0.0,
+    "detection_rank": "genus",
+    "group_column": null,
+    "plot_ranks": "phylum,family",
+    "top_taxa": 8,
+    "plots": true,
+    "marker_gene": null,
+    "dataset_name": null
+  },
+  "inputs": {
+    "table": "/pema_runs/16S_vsearch_crest/crest_assignment/tax_assigned_table.tsv",
+    "run_dir": "/pema_runs/16S_vsearch_crest",
+    "classifier": "crest",
+    "hash_table": "/pema_runs/16S_vsearch_crest/otus_contingency_hash.tsv",
+    "representatives": "/pema_runs/16S_vsearch_crest/otus_representatives.fa",
+    "rdp_assignments": null,
+    "crest_hits": "/pema_runs/16S_vsearch_crest/crest_assignment/search.hits",
+    "ncbi_table": null
+  },
+  "pema_run": {
+    "marker_gene": "16S",
+    "clustering_algo": "vsearch",
+    "classifier": "crest",
+    "min_oligotons": 10
+  },
+  "units": {
+    "id_label": "OTU",
+    "n": 251,
+    "total_reads": 4540
+  },
+  "rank_method_counts": {
+    "heuristic": 251
+  },
+  "samples": {
+    "S1": {
+      "reads": 2291,
+      "asvs": 221,
+      "alpha": {
+        "reads": 2291,
+        "richness": 221,
+        "chao1": 252.544118,
+        "shannon": 3.669112,
+        "simpson": 0.930635,
+        "inverse_simpson": 14.416404,
+        "pielou_evenness": 0.679696,
+        "singletons": 66,
+        "doubletons": 67,
+        "goods_coverage": 0.971192
+      },
+      "top_phyla_percent": {
+        "Bacteroidota": 33.17,
+        "Spirochaetota": 16.02,
+        "Proteobacteria": 12.83,
+        "Myxococcota": 4.98,
+        "Chloroflexi": 4.5
+      },
+      "genus_detected": 12,
+      "metadata": null
+    },
+    "S2": {
+      "reads": 2249,
+      "asvs": 204,
+      "alpha": {
+        "reads": 2249,
+        "richness": 204,
+        "chao1": 261.790698,
+        "shannon": 3.615092,
+        "simpson": 0.929906,
+        "inverse_simpson": 14.266658,
+        "pielou_evenness": 0.679769,
+        "singletons": 71,
+        "doubletons": 42,
+        "goods_coverage": 0.96843
+      },
+      "top_phyla_percent": {
+        "Bacteroidota": 33.84,
+        "Spirochaetota": 15.25,
+        "Proteobacteria": 12.18,
+        "Myxococcota": 5.38,
+        "Chloroflexi": 4.54
+      },
+      "genus_detected": 8,
+      "metadata": null
+    }
+  },
+  "assigned_reads_percent_by_rank": {
+    "domain": {
+      "S1": 96.38,
+      "S2": 96.31
+    },
+    "kingdom": {
+      "S1": 0.0,
+      "S2": 0.0
+    },
+    "phylum": {
+      "S1": 81.67,
+      "S2": 80.39
+    },
+    "class": {
+      "S1": 80.45,
+      "S2": 79.55
+    },
+    "order": {
+      "S1": 66.83,
+      "S2": 67.05
+    },
+    "family": {
+      "S1": 57.57,
+      "S2": 57.89
+    },
+    "genus": {
+      "S1": 25.4,
+      "S2": 24.32
+    },
+    "species": {
+      "S1": 0.0,
+      "S2": 0.0
+    }
+  },
+  "diversity": {
+    "info": {
+      "level": "asv",
+      "units": 251,
+      "rarefied": false,
+      "rarefaction_depth": null,
+      "samples_dropped_by_rarefaction": [],
+      "seed": null
+    },
+    "braycurtis": {
+      "samples": [
+        "S1",
+        "S2"
+      ],
+      "matrix": [
+        [
+          0.0,
+          0.120879
+        ],
+        [
+          0.120879,
+          0.0
+        ]
+      ],
+      "pcoa_explained_percent": [
+        100.0
+      ]
+    },
+    "jaccard": {
+      "samples": [
+        "S1",
+        "S2"
+      ],
+      "matrix": [
+        [
+          0.0,
+          0.306773
+        ],
+        [
+          0.306773,
+          0.0
+        ]
+      ],
+      "pcoa_explained_percent": [
+        100.0
+      ]
+    }
+  },
+  "detection": {
+    "rank": "genus",
+    "names": 16,
+    "detected": 13,
+    "excluded_asvs": {
+      "no_name_at_rank": 232,
+      "below_min_confidence": 0,
+      "below_min_identity": 0
+    },
+    "excluded_reads": {
+      "no_name_at_rank": 3411,
+      "below_min_confidence": 0,
+      "below_min_identity": 0
+    },
+    "detected_taxa": [
+      {
+        "name": "Spirochaeta",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 710,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Robiginitalea",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 328,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Filomicrobium",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 39,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Aquibacter",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 10,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Halioglobus",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 8,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Pelolinea",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 7,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Thiogranum",
+        "samples": [
+          "S1",
+          "S2"
+        ],
+        "reads": 6,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Blastopirellula",
+        "samples": [
+          "S1"
+        ],
+        "reads": 4,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Blastocatella",
+        "samples": [
+          "S1"
+        ],
+        "reads": 3,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Desulfatiglans",
+        "samples": [
+          "S2"
+        ],
+        "reads": 2,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Owenweeksia",
+        "samples": [
+          "S1"
+        ],
+        "reads": 2,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "R76-B128",
+        "samples": [
+          "S1"
+        ],
+        "reads": 2,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      },
+      {
+        "name": "Ulvibacter",
+        "samples": [
+          "S1"
+        ],
+        "reads": 2,
+        "aphia_id": null,
+        "mpaeu_taxonid": null,
+        "protected_lists": null
+      }
+    ],
+    "protected_species_detected": null,
+    "mpaeu_sdm_taxonids": null
+  },
+  "occurrences": {
+    "records": 20,
+    "with_coordinates": 0,
+    "sdm_points": 0,
+    "marker_gene": "16S",
+    "dataset_name": "16S_vsearch_crest"
+  },
+  "plots": [
+    "plots/composition_phylum.png",
+    "plots/composition_family.png",
+    "plots/alpha_diversity.png",
+    "plots/pcoa_braycurtis.png",
+    "plots/pcoa_jaccard.png",
+    "plots/rarefaction_curves.png"
+  ],
+  "warnings": [
+    "the PEMA run removed ASVs with fewer than 10 reads in all samples (min_oligotons): singletons are rare, so Chao1 is close to the observed richness and underestimates it",
+    "occurrences have no coordinates: give --metadata with latitude/longitude for SDM/OBIS/GBIF use"
+  ],
+  "checks": {
+    "rank_totals_match_sample_totals": true,
+    "relative_abundance_sums_to_100": true,
+    "beta_matrices_symmetric_and_in_range": true,
+    "alpha_richness_not_above_units": true,
+    "detection_reads_not_above_sample_totals": true,
+    "occurrences_match_detections": true,
+    "total_reads_match_pema_run_summary": true
+  },
+  "all_checks_passed": true
+}

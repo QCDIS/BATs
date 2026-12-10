@@ -1,0 +1,16 @@
+taxon	lineage	n_asvs	total_reads	S1	S2
+Bacteroidetes	Bacteria	88	3418	1662	1756
+Proteobacteria	Bacteria	65	2123	1011	1112
+Cyanobacteria/Chloroplast	Bacteria	19	1147	568	579
+Acidobacteria	Bacteria	9	143	73	70
+Planctomycetes	Bacteria	9	129	60	69
+Chloroflexi	Bacteria	7	116	62	54
+Euryarchaeota	Archaea	6	104	61	43
+Actinobacteria	Bacteria	4	80	39	41
+Pacearchaeota	Archaea	2	59	32	27
+Parcubacteria	Bacteria	2	36	16	20
+Candidatus Saccharibacteria	Bacteria	2	34	19	15
+Ignavibacteriae	Bacteria	2	34	19	15
+Firmicutes	Bacteria	2	28	10	18
+Cloacimonetes	Bacteria	1	14	3	11
+Unassigned		51	1858	945	913

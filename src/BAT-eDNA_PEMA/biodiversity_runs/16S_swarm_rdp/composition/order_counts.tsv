@@ -1,0 +1,25 @@
+taxon	lineage	n_asvs	total_reads	S1	S2
+Flavobacteriales	Bacteria; Bacteroidetes; Flavobacteriia	26	2028	978	1050
+Chromatiales	Bacteria; Proteobacteria; Gammaproteobacteria	26	677	326	351
+Bacteroidales	Bacteria; Bacteroidetes; Bacteroidia	22	418	190	228
+Myxococcales	Bacteria; Proteobacteria; Deltaproteobacteria	8	389	186	203
+Cytophagales	Bacteria; Bacteroidetes; Cytophagia	6	192	96	96
+Cellvibrionales	Bacteria; Proteobacteria; Gammaproteobacteria	4	185	83	102
+Rhizobiales	Bacteria; Proteobacteria; Alphaproteobacteria	4	111	59	52
+Anaerolineales	Bacteria; Chloroflexi; Anaerolineae	6	105	56	49
+Saprospirales	Bacteria; Bacteroidetes; Saprospiria	5	99	46	53
+Pirellulales	Bacteria; Planctomycetes; Planctomycetacia	6	84	37	47
+Rhodobacterales	Bacteria; Proteobacteria; Alphaproteobacteria	5	76	37	39
+Syntrophobacterales	Bacteria; Proteobacteria; Deltaproteobacteria	2	65	28	37
+Desulfuromonadales	Bacteria; Proteobacteria; Deltaproteobacteria	1	47	23	24
+Desulfobacterales	Bacteria; Proteobacteria; Deltaproteobacteria	1	46	26	20
+Ignavibacteriales	Bacteria; Ignavibacteriae; Ignavibacteria	2	34	19	15
+Clostridiales	Bacteria; Firmicutes; Clostridia	2	28	10	18
+Blastocatellales	Bacteria; Acidobacteria; Blastocatellia	2	25	12	13
+Planctomycetales	Bacteria; Planctomycetes; Planctomycetacia	1	24	14	10
+Acidimicrobiales	Bacteria; Actinobacteria; Acidimicrobiia	2	22	15	7
+Nevskiales	Bacteria; Proteobacteria; Gammaproteobacteria	1	18	5	13
+Solirubrobacterales	Bacteria; Actinobacteria; Thermoleophilia	1	16	6	10
+Caldilineales	Bacteria; Chloroflexi; Caldilineae	1	11	6	5
+Phycisphaerales	Bacteria; Planctomycetes; Phycisphaerae	1	11	3	8
+Unassigned		134	4612	2319	2293

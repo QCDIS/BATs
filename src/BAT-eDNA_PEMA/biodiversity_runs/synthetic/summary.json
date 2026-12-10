@@ -1,0 +1,666 @@
+{
+  "edna_biodiversity_version": "1.0.0",
+  "finished": "2026-12-01T06:33:42",
+  "runtime_seconds": 3.0,
+  "parameters": {
+    "input": "/data/biodiversity_synthetic/synthetic_run",
+    "outdir": "/runs/synthetic",
+    "classifier": "auto",
+    "metadata": "/data/biodiversity_synthetic/metadata.csv",
+    "protected_list": "/lists/eu_protected_marine_species.csv",
+    "species_list": "/sdm/species-details.csv",
+    "rank_labels": null,
+    "diversity_level": "asv",
+    "rarefy": null,
+    "seed": 42,
+    "min_reads": 2,
+    "min_relative_abundance": 0.0,
+    "min_confidence": 0.0,
+    "min_identity": 0.0,
+    "detection_rank": "species",
+    "group_column": null,
+    "plot_ranks": "phylum,genus",
+    "top_taxa": 8,
+    "plots": true,
+    "marker_gene": null,
+    "dataset_name": null
+  },
+  "inputs": {
+    "table": "/data/biodiversity_synthetic/synthetic_run/crest_assignment/tax_assigned_table.tsv",
+    "run_dir": "/data/biodiversity_synthetic/synthetic_run",
+    "classifier": "crest",
+    "hash_table": "/data/biodiversity_synthetic/synthetic_run/asvs_contingency_hash.tsv",
+    "representatives": "/data/biodiversity_synthetic/synthetic_run/asvs_representatives.fa",
+    "rdp_assignments": null,
+    "crest_hits": "/data/biodiversity_synthetic/synthetic_run/crest_assignment/search.hits",
+    "ncbi_table": null
+  },
+  "pema_run": {
+    "marker_gene": "12S",
+    "clustering_algo": "swarm",
+    "classifier": "crest",
+    "min_oligotons": 1
+  },
+  "units": {
+    "id_label": "ASV",
+    "n": 17,
+    "total_reads": 21710
+  },
+  "rank_method_counts": {
+    "heuristic": 17
+  },
+  "samples": {
+    "S01": {
+      "reads": 3728,
+      "asvs": 12,
+      "alpha": {
+        "reads": 3728,
+        "richness": 12,
+        "chao1": 12.0,
+        "shannon": 1.925941,
+        "simpson": 0.828663,
+        "inverse_simpson": 5.836463,
+        "pielou_evenness": 0.775056,
+        "singletons": 0,
+        "doubletons": 0,
+        "goods_coverage": 1.0
+      },
+      "top_phyla_percent": {
+        "Chordata": 99.87
+      },
+      "species_detected": 8,
+      "metadata": {
+        "_lat": 54.7512,
+        "_lon": 2.2031,
+        "_date": "2025-06-03",
+        "_min_depth": 25.0,
+        "_site": "Dogger Bank",
+        "_ecosystem": "offshore sandbank"
+      }
+    },
+    "S02": {
+      "reads": 4007,
+      "asvs": 12,
+      "alpha": {
+        "reads": 4007,
+        "richness": 12,
+        "chao1": 12.0,
+        "shannon": 1.956,
+        "simpson": 0.828266,
+        "inverse_simpson": 5.82296,
+        "pielou_evenness": 0.787152,
+        "singletons": 0,
+        "doubletons": 0,
+        "goods_coverage": 1.0
+      },
+      "top_phyla_percent": {
+        "Chordata": 100.0
+      },
+      "species_detected": 9,
+      "metadata": {
+        "_lat": 54.6833,
+        "_lon": 2.4167,
+        "_date": "2025-06-03",
+        "_min_depth": 30.0,
+        "_site": "Dogger Bank",
+        "_ecosystem": "offshore sandbank"
+      }
+    },
+    "S03": {
+      "reads": 3507,
+      "asvs": 11,
+      "alpha": {
+        "reads": 3507,
+        "richness": 11,
+        "chao1": 11.0,
+        "shannon": 1.93436,
+        "simpson": 0.802491,
+        "inverse_simpson": 5.063068,
+        "pielou_evenness": 0.806691,
+        "singletons": 0,
+        "doubletons": 0,
+        "goods_coverage": 1.0
+      },
+      "top_phyla_percent": {
+        "Chordata": 95.38,
+        "Mollusca": 4.28
+      },
+      "species_detected": 9,
+      "metadata": {
+        "_lat": 52.3021,
+        "_lon": 3.0144,
+        "_date": "2025-06-10",
+        "_min_depth": 20.0,
+        "_site": "Southern Bight",
+        "_ecosystem": "coastal shelf"
+      }
+    },
+    "S04": {
+      "reads": 3263,
+      "asvs": 12,
+      "alpha": {
+        "reads": 3263,
+        "richness": 12,
+        "chao1": 12.0,
+        "shannon": 1.815861,
+        "simpson": 0.780863,
+        "inverse_simpson": 4.563355,
+        "pielou_evenness": 0.730756,
+        "singletons": 0,
+        "doubletons": 0,
+        "goods_coverage": 1.0
+      },
+      "top_phyla_percent": {
+        "Chordata": 93.01,
+        "Mollusca": 6.74
+      },
+      "species_detected": 9,
+      "metadata": {
+        "_lat": 52.1488,
+        "_lon": 3.2203,
+        "_date": "2025-06-10",
+        "_min_depth": 22.0,
+        "_site": "Southern Bight",
+        "_ecosystem": "coastal shelf"
+      }
+    },
+    "S05": {
+      "reads": 3431,
+      "asvs": 10,
+      "alpha": {
+        "reads": 3431,
+        "richness": 10,
+        "chao1": 10.0,
+        "shannon": 1.859302,
+        "simpson": 0.82311,
+        "inverse_simpson": 5.653247,
+        "pielou_evenness": 0.807484,
+        "singletons": 1,
+        "doubletons": 0,
+        "goods_coverage": 0.999709
+      },
+      "top_phyla_percent": {
+        "Chordata": 73.19,
+        "Mollusca": 26.23
+      },
+      "species_detected": 7,
+      "metadata": {
+        "_lat": 53.4502,
+        "_lon": 5.6011,
+        "_date": "2025-06-17",
+        "_min_depth": 5.0,
+        "_site": "Wadden Sea",
+        "_ecosystem": "estuary"
+      }
+    },
+    "S06": {
+      "reads": 3774,
+      "asvs": 9,
+      "alpha": {
+        "reads": 3774,
+        "richness": 9,
+        "chao1": 9.0,
+        "shannon": 1.823184,
+        "simpson": 0.814401,
+        "inverse_simpson": 5.387949,
+        "pielou_evenness": 0.829767,
+        "singletons": 0,
+        "doubletons": 0,
+        "goods_coverage": 1.0
+      },
+      "top_phyla_percent": {
+        "Chordata": 70.61,
+        "Mollusca": 29.15
+      },
+      "species_detected": 7,
+      "metadata": {
+        "_lat": 53.395,
+        "_lon": 5.8012,
+        "_date": "2025-06-17",
+        "_min_depth": 4.0,
+        "_site": "Wadden Sea",
+        "_ecosystem": "estuary"
+      }
+    }
+  },
+  "assigned_reads_percent_by_rank": {
+    "domain": {
+      "S01": 99.87,
+      "S02": 100.0,
+      "S03": 99.66,
+      "S04": 99.75,
+      "S05": 99.42,
+      "S06": 99.76
+    },
+    "kingdom": {
+      "S01": 99.87,
+      "S02": 100.0,
+      "S03": 99.66,
+      "S04": 99.75,
+      "S05": 99.42,
+      "S06": 99.76
+    },
+    "phylum": {
+      "S01": 99.87,
+      "S02": 100.0,
+      "S03": 99.66,
+      "S04": 99.75,
+      "S05": 99.42,
+      "S06": 99.76
+    },
+    "class": {
+      "S01": 99.87,
+      "S02": 100.0,
+      "S03": 99.66,
+      "S04": 99.75,
+      "S05": 99.42,
+      "S06": 99.76
+    },
+    "order": {
+      "S01": 99.87,
+      "S02": 100.0,
+      "S03": 99.66,
+      "S04": 99.75,
+      "S05": 99.42,
+      "S06": 99.76
+    },
+    "family": {
+      "S01": 99.87,
+      "S02": 100.0,
+      "S03": 99.66,
+      "S04": 99.75,
+      "S05": 99.42,
+      "S06": 99.76
+    },
+    "genus": {
+      "S01": 99.6,
+      "S02": 99.5,
+      "S03": 93.95,
+      "S04": 94.24,
+      "S05": 86.3,
+      "S06": 85.98
+    },
+    "species": {
+      "S01": 95.57,
+      "S02": 94.51,
+      "S03": 93.95,
+      "S04": 94.24,
+      "S05": 86.3,
+      "S06": 85.98
+    }
+  },
+  "diversity": {
+    "info": {
+      "level": "asv",
+      "units": 17,
+      "rarefied": false,
+      "rarefaction_depth": null,
+      "samples_dropped_by_rarefaction": [],
+      "seed": null
+    },
+    "braycurtis": {
+      "samples": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06"
+      ],
+      "matrix": [
+        [
+          0.0,
+          0.080653,
+          0.455435,
+          0.552628,
+          0.755201,
+          0.790968
+        ],
+        [
+          0.080653,
+          0.0,
+          0.420336,
+          0.523713,
+          0.764828,
+          0.800595
+        ],
+        [
+          0.455435,
+          0.420336,
+          0.0,
+          0.118423,
+          0.488399,
+          0.525203
+        ],
+        [
+          0.552628,
+          0.523713,
+          0.118423,
+          0.0,
+          0.397466,
+          0.448013
+        ],
+        [
+          0.755201,
+          0.764828,
+          0.488399,
+          0.397466,
+          0.0,
+          0.071002
+        ],
+        [
+          0.790968,
+          0.800595,
+          0.525203,
+          0.448013,
+          0.071002,
+          0.0
+        ]
+      ],
+      "pcoa_explained_percent": [
+        85.14,
+        14.14,
+        0.61,
+        0.1
+      ]
+    },
+    "jaccard": {
+      "samples": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06"
+      ],
+      "matrix": [
+        [
+          0.0,
+          0.153846,
+          0.357143,
+          0.5,
+          0.625,
+          0.6875
+        ],
+        [
+          0.153846,
+          0.0,
+          0.466667,
+          0.5,
+          0.705882,
+          0.764706
+        ],
+        [
+          0.357143,
+          0.466667,
+          0.0,
+          0.357143,
+          0.384615,
+          0.461538
+        ],
+        [
+          0.5,
+          0.5,
+          0.357143,
+          0.0,
+          0.307692,
+          0.384615
+        ],
+        [
+          0.625,
+          0.705882,
+          0.384615,
+          0.307692,
+          0.0,
+          0.1
+        ],
+        [
+          0.6875,
+          0.764706,
+          0.461538,
+          0.384615,
+          0.1,
+          0.0
+        ]
+      ],
+      "pcoa_explained_percent": [
+        82.1,
+        11.74,
+        5.83,
+        0.33
+      ]
+    }
+  },
+  "detection": {
+    "rank": "species",
+    "names": 13,
+    "detected": 13,
+    "excluded_asvs": {
+      "no_name_at_rank": 3,
+      "below_min_confidence": 0,
+      "below_min_identity": 0
+    },
+    "excluded_reads": {
+      "no_name_at_rank": 1784,
+      "below_min_confidence": 0,
+      "below_min_identity": 0
+    },
+    "detected_taxa": [
+      {
+        "name": "Clupea harengus",
+        "samples": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06"
+        ],
+        "reads": 5340,
+        "aphia_id": "126417",
+        "mpaeu_taxonid": "126417",
+        "protected_lists": null
+      },
+      {
+        "name": "Pleuronectes platessa",
+        "samples": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06"
+        ],
+        "reads": 3060,
+        "aphia_id": "127143",
+        "mpaeu_taxonid": "127143",
+        "protected_lists": null
+      },
+      {
+        "name": "Mytilus edulis",
+        "samples": [
+          "S03",
+          "S04",
+          "S05",
+          "S06"
+        ],
+        "reads": 2370,
+        "aphia_id": "140480",
+        "mpaeu_taxonid": "140480",
+        "protected_lists": null
+      },
+      {
+        "name": "Solea solea",
+        "samples": [
+          "S03",
+          "S04",
+          "S05",
+          "S06"
+        ],
+        "reads": 2070,
+        "aphia_id": "127160",
+        "mpaeu_taxonid": "127160",
+        "protected_lists": null
+      },
+      {
+        "name": "Gadus morhua",
+        "samples": [
+          "S01",
+          "S02",
+          "S03",
+          "S04"
+        ],
+        "reads": 1820,
+        "aphia_id": "126436",
+        "mpaeu_taxonid": "126436",
+        "protected_lists": "OSPAR; HELCOM EN"
+      },
+      {
+        "name": "Ammodytes tobianus",
+        "samples": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05"
+        ],
+        "reads": 1700,
+        "aphia_id": "126752",
+        "mpaeu_taxonid": "126752",
+        "protected_lists": null
+      },
+      {
+        "name": "Merlangius merlangus",
+        "samples": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06"
+        ],
+        "reads": 1560,
+        "aphia_id": "126438",
+        "mpaeu_taxonid": "126438",
+        "protected_lists": "HELCOM VU"
+      },
+      {
+        "name": "Scomber scombrus",
+        "samples": [
+          "S01",
+          "S02",
+          "S03"
+        ],
+        "reads": 1250,
+        "aphia_id": "127023",
+        "mpaeu_taxonid": "127023",
+        "protected_lists": null
+      },
+      {
+        "name": "Alosa fallax",
+        "samples": [
+          "S04",
+          "S05",
+          "S06"
+        ],
+        "reads": 495,
+        "aphia_id": "126415",
+        "mpaeu_taxonid": "126415",
+        "protected_lists": "HD Annex II;V; Barcelona Annex III"
+      },
+      {
+        "name": "Raja clavata",
+        "samples": [
+          "S01",
+          "S02",
+          "S03"
+        ],
+        "reads": 98,
+        "aphia_id": "105883",
+        "mpaeu_taxonid": "105883",
+        "protected_lists": "OSPAR; HELCOM VU"
+      },
+      {
+        "name": "Lophius piscatorius",
+        "samples": [
+          "S01",
+          "S02"
+        ],
+        "reads": 75,
+        "aphia_id": "126555",
+        "mpaeu_taxonid": "126555",
+        "protected_lists": null
+      },
+      {
+        "name": "Anguilla anguilla",
+        "samples": [
+          "S06"
+        ],
+        "reads": 46,
+        "aphia_id": "126281",
+        "mpaeu_taxonid": "126281",
+        "protected_lists": "OSPAR; Barcelona Annex III; HELCOM CR"
+      },
+      {
+        "name": "Phocoena phocoena",
+        "samples": [
+          "S02",
+          "S04"
+        ],
+        "reads": 42,
+        "aphia_id": "137117",
+        "mpaeu_taxonid": "137117",
+        "protected_lists": "HD Annex II;IV; OSPAR; Barcelona Annex II; HELCOM CR"
+      }
+    ],
+    "protected_species_detected": [
+      "Gadus morhua",
+      "Merlangius merlangus",
+      "Alosa fallax",
+      "Raja clavata",
+      "Anguilla anguilla",
+      "Phocoena phocoena"
+    ],
+    "mpaeu_sdm_taxonids": [
+      "105883",
+      "126281",
+      "126415",
+      "126417",
+      "126436",
+      "126438",
+      "126555",
+      "126752",
+      "127023",
+      "127143",
+      "127160",
+      "137117",
+      "140480"
+    ]
+  },
+  "occurrences": {
+    "records": 49,
+    "with_coordinates": 49,
+    "sdm_points": 49,
+    "marker_gene": "12S",
+    "dataset_name": "synthetic_run"
+  },
+  "plots": [
+    "plots/composition_phylum.png",
+    "plots/composition_genus.png",
+    "plots/alpha_diversity.png",
+    "plots/pcoa_braycurtis.png",
+    "plots/pcoa_jaccard.png",
+    "plots/rarefaction_curves.png"
+  ],
+  "warnings": [],
+  "checks": {
+    "rank_totals_match_sample_totals": true,
+    "relative_abundance_sums_to_100": true,
+    "beta_matrices_symmetric_and_in_range": true,
+    "alpha_richness_not_above_units": true,
+    "detection_reads_not_above_sample_totals": true,
+    "occurrences_match_detections": true,
+    "total_reads_match_pema_run_summary": true
+  },
+  "all_checks_passed": true
+}

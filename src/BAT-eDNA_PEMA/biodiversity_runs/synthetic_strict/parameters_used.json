@@ -1,0 +1,23 @@
+{
+  "input": "/data/biodiversity_synthetic/synthetic_run",
+  "outdir": "/runs/synthetic_strict",
+  "classifier": "auto",
+  "metadata": "/data/biodiversity_synthetic/metadata.csv",
+  "protected_list": "/lists/eu_protected_marine_species.csv",
+  "species_list": "/sdm/species-details.csv",
+  "rank_labels": null,
+  "diversity_level": "asv",
+  "rarefy": "min",
+  "seed": 42,
+  "min_reads": 2,
+  "min_relative_abundance": 0.1,
+  "min_confidence": 0.0,
+  "min_identity": 97.0,
+  "detection_rank": "species",
+  "group_column": null,
+  "plot_ranks": "class,family",
+  "top_taxa": 8,
+  "plots": true,
+  "marker_gene": null,
+  "dataset_name": null
+}

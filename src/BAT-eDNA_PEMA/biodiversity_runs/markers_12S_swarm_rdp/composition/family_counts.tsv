@@ -1,0 +1,11 @@
+taxon	lineage	n_asvs	total_reads	A	B
+Pentacerotidae	Eukaryota; Metazoa; Chordata; Actinopteri; Pempheriformes	1	2993	2993	0
+Lutjanidae	Eukaryota; Metazoa; Chordata; Actinopteri; Lutjaniformes	1	2093	1995	98
+Serrasalmidae	Eukaryota; Metazoa; Chordata; Actinopteri; Characiformes	1	2093	299	1794
+Cyprinidae	Eukaryota; Metazoa; Chordata; Actinopteri; Cypriniformes	1	1799	1499	300
+Salmonidae	Eukaryota; Metazoa; Chordata; Actinopteri; Salmoniformes	1	1795	600	1195
+Chaetodontidae	Eukaryota; Metazoa; Chordata; Actinopteri; Chaetodontiformes	1	1694	797	897
+Kuhliidae	Eukaryota; Metazoa; Chordata; Actinopteri; Centrarchiformes	1	1597	998	599
+Tetraodontidae	Eukaryota; Metazoa; Chordata; Actinopteri; Tetraodontiformes	1	992	0	992
+Acanthuridae	Eukaryota; Metazoa; Chordata; Actinopteri; Acanthuriformes	1	493	100	393
+Unassigned		3	4203	659	3544

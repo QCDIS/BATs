@@ -1,0 +1,25 @@
+taxon	lineage	n_asvs	total_percent	S1	S2
+Flavobacteriia	Bacteria; Bacteroidetes	26	21.7527	21.3537	22.1379
+Gammaproteobacteria	Bacteria; Proteobacteria	43	14.416	13.7336	15.0748
+Chloroplast	Bacteria; Cyanobacteria/Chloroplast	10	8.74182	8.60262	8.87624
+Deltaproteobacteria	Bacteria; Proteobacteria	12	5.86721	5.74236	5.98777
+Bacteroidia	Bacteria; Bacteroidetes	22	4.48353	4.14847	4.80708
+Cyanobacteria	Bacteria; Cyanobacteria/Chloroplast	9	3.56108	3.79913	3.33122
+Alphaproteobacteria	Bacteria; Proteobacteria	10	2.48847	2.59825	2.38246
+Cytophagia	Bacteria; Bacteroidetes	6	2.05942	2.09607	2.02404
+Planctomycetacia	Bacteria; Planctomycetes	7	1.15843	1.11354	1.20177
+Anaerolineae	Bacteria; Chloroflexi	6	1.12625	1.22271	1.0331
+Saprospiria	Bacteria; Bacteroidetes	5	1.06189	1.00437	1.11744
+Acidobacteria Gp23	Bacteria; Acidobacteria	4	0.761557	0.786026	0.73793
+Actinobacteria	Bacteria; Actinobacteria	1	0.450499	0.393013	0.506009
+Ignavibacteria	Bacteria; Ignavibacteriae	2	0.364689	0.414847	0.316256
+Clostridia	Bacteria; Firmicutes	2	0.300333	0.218341	0.379507
+Acidobacteria Gp16	Bacteria; Acidobacteria	1	0.27888	0.327511	0.231921
+Blastocatellia	Bacteria; Acidobacteria	2	0.268154	0.262009	0.274088
+Acidimicrobiia	Bacteria; Actinobacteria	2	0.235976	0.327511	0.147586
+Phycisphaerae	Bacteria; Planctomycetes	2	0.225249	0.196507	0.253004
+Thermoleophilia	Bacteria; Actinobacteria	1	0.171619	0.131004	0.210837
+Acidobacteria Gp21	Bacteria; Acidobacteria	1	0.117988	0.131004	0.105419
+Caldilineae	Bacteria; Chloroflexi	1	0.117988	0.131004	0.105419
+Acidobacteria Gp10	Bacteria; Acidobacteria	1	0.107262	0.087336	0.126502
+Unassigned		93	29.8831	31.179	28.6317

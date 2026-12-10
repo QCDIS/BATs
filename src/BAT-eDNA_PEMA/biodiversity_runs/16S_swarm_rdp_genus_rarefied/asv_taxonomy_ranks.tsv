@@ -1,0 +1,270 @@
+id	seed	total_reads	domain	kingdom	phylum	class	order	family	genus	species	domain_confidence	kingdom_confidence	phylum_confidence	class_confidence	order_confidence	family_confidence	genus_confidence	species_confidence	best_hit_identity	ncbi_taxid	rank_method	Taxonomy
+ASV_1	df68398c51bc2507e4189bae8a999cd3252fa252	696	Bacteria		Cyanobacteria/Chloroplast	Chloroplast		Chloroplast	Bacillariophyta		1		1	1		1	1			2836	rdp_ranks	Bacteria; Cyanobacteria/Chloroplast; Chloroplast; Chloroplast; Bacillariophyta
+ASV_2	d329b895ae0ddb024e8a9c3f53a1e4f08a4117df	505	Bacteria								0.98									2	rdp_ranks	Bacteria
+ASV_3	01bd8ae482b42b1423779846e31604f1f33fe7b1	150	Bacteria								0.99									2	rdp_ranks	Bacteria
+ASV_4	ada7f17bdf9f2d37b20e0bcef6b2f129c1d1eb35	67	Bacteria								0.98									2	rdp_ranks	Bacteria
+ASV_5	1b2b990035ee43bfdaeeac24a7f510ebc50a508d	59	Bacteria								0.96									2	rdp_ranks	Bacteria
+ASV_6	5154d6e85fa66be29501236a6cb3eb0f3317031f	15	Bacteria		Cyanobacteria/Chloroplast	Chloroplast		Chloroplast	Bacillariophyta		1		1	1		1	1			2836	rdp_ranks	Bacteria; Cyanobacteria/Chloroplast; Chloroplast; Chloroplast; Bacillariophyta
+ASV_7	6d231c42885b46e1976d8e1124d76ec45b8b7926	14	Bacteria		Cyanobacteria/Chloroplast	Chloroplast		Chloroplast	Bacillariophyta		1		1	1		1	1			2836	rdp_ranks	Bacteria; Cyanobacteria/Chloroplast; Chloroplast; Chloroplast; Bacillariophyta
+ASV_8	7d916eccd1c57ec0d40bed81b5432574d366923f	181	Bacteria		Cyanobacteria/Chloroplast	Cyanobacteria		Family II	GpIIa		1		1	1		1	0.95				rdp_ranks	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family II; GpIIa
+ASV_9	2623b619ac97434a62e963a639b3b1b9b111b26d	426	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	Actibacter		1		1	1	1	1	0.99			449462	rdp_ranks	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Actibacter
+ASV_10	3cd1eaaa3b9f7a9a498aa30ce1de65359f87d9ad	230	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	Robiginitalea		1		1	1	1	1	1			252306	rdp_ranks	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+ASV_11	897b0644486475725a5dea0cf064756548ce92c5	35	Bacteria		Cyanobacteria/Chloroplast	Cyanobacteria		Family II	GpIIa		1		1	1		1	0.95				rdp_ranks	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family II; GpIIa
+ASV_12	d0377ad832b584fc910bbb930e8a5ab9c9985f8e	53	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	Robiginitalea		1		1	1	1	1	1			252306	rdp_ranks	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+ASV_13	8eeee8a96baf45e174c68bf55644185aa017e057	162	Bacteria		Proteobacteria	Deltaproteobacteria	Myxococcales				1		1	0.99	0.97					29	rdp_ranks	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales
+ASV_14	1dabeeceb77225a3c0fe980c1b0a31879f0c9b86	76	Bacteria		Proteobacteria	Deltaproteobacteria	Myxococcales				1		1	0.99	0.97					29	rdp_ranks	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales
+ASV_15	1f5d514cbd9390c6b93c927bc1df12e5d3d49d38	194	Bacteria		Proteobacteria	Gammaproteobacteria					1		1	0.99						1236	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_16	21c478c06ce727e1dbe1b5bcaa36834ae9a463f5	68	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	Actibacter		1		1	1	1	1	0.99			449462	rdp_ranks	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Actibacter
+ASV_17	302f541f2ceb1e67a17cf17299ada59fc7968cf8	14	Bacteria		Cyanobacteria/Chloroplast	Chloroplast		Chloroplast	Bacillariophyta		1		1	1		1	1			2836	rdp_ranks	Bacteria; Cyanobacteria/Chloroplast; Chloroplast; Chloroplast; Bacillariophyta
+ASV_18	3d375b1435f024f1dd45cd416356af6f666fbae9	79	Bacteria		Bacteroidetes	Cytophagia	Cytophagales				1		1	0.97	0.97					768507	rdp_ranks	Bacteria; Bacteroidetes; Cytophagia; Cytophagales
+ASV_19	423692c916ff30f0fc3ac313e81f66bc56ebb9c1	13	Bacteria		Proteobacteria	Deltaproteobacteria	Myxococcales				1		0.99	0.98	0.97					29	rdp_ranks	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales
+ASV_20	620dc33da1ae22a130355b21a9f96141dce1f041	31	Bacteria		Proteobacteria	Deltaproteobacteria	Myxococcales				1		0.99	0.98	0.97					29	rdp_ranks	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales
+ASV_21	9ecc06f228a0bb6b0a1eba2c65c521609a9f0903	44	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	Robiginitalea		1		1	1	1	1	1			252306	rdp_ranks	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+ASV_22	014d45352079c8ea2b46b5640e622c13cf303bf4	128	Bacteria								0.94									2	rdp_ranks	Bacteria
+ASV_23	082cca6f42965d21ccaa117003cae22517ec5943	23	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	Actibacter		1		1	1	1	1	0.99			449462	rdp_ranks	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Actibacter
+ASV_24	20b3f99b6dc88924cfff6e29e29cf229b0fef513	69	Bacteria		Bacteroidetes						1		1							976	rdp_ranks	Bacteria; Bacteroidetes
+ASV_25	ad1738e4db4c0df0194d6bbd9e53f75314354f70	34	Bacteria		Proteobacteria	Gammaproteobacteria					1		1	0.99						1236	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_26	b42e093ac53317bcc8756d252330fd27b5d7ac10	344	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	Actibacter		1		1	1	1	1	0.84			449462	rdp_ranks	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Actibacter
+ASV_27	e84b9c3a076ff81e27dc061e30c30f08d89cf6ca	12	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	Actibacter		1		1	1	1	1	0.83			449462	rdp_ranks	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Actibacter
+ASV_28	1123239a794960db7299c1fcfd285245b2635bbd	138	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	Robiginitalea		1		1	1	1	1	0.99			252306	rdp_ranks	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+ASV_29	3ac0a9e450d4b103a8136997bcc721e31a7619e1	10	Bacteria								1									2	rdp_ranks	Bacteria
+ASV_30	50cad1800588179ea74aaff38f4d29e604b02217	19	Bacteria		Cyanobacteria/Chloroplast	Cyanobacteria		Family II	GpIIa		1		1	1		1	0.98				rdp_ranks	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family II; GpIIa
+ASV_31	54b0d506fe101b51f5b4572218b7ef09b5bb4275	90	Bacteria								0.98									2	rdp_ranks	Bacteria
+ASV_32	5b459555d1f9cc79a12cc640ada6e5664bda8488	11	Bacteria		Proteobacteria	Gammaproteobacteria					1		1	0.99						1236	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_33	76ccef21d1fd962b6ba80b19fc74ffcf071ee75c	33	Bacteria		Proteobacteria	Gammaproteobacteria					1		0.97	0.97						1236	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_34	8d11027d0e8ec0ffe64ef9fcd2ace005fa1f250f	31	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	Actibacter		1		1	1	1	1	0.92			449462	rdp_ranks	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Actibacter
+ASV_35	955dfba42ee9d94c9a5ab5e261e7a110fa182b2e	54	Bacteria		Proteobacteria	Alphaproteobacteria	Rhizobiales	Hyphomicrobiaceae	Filomicrobium		1		1	1	1	0.91	0.83			119044	rdp_ranks	Bacteria; Proteobacteria; Alphaproteobacteria; Rhizobiales; Hyphomicrobiaceae; Filomicrobium
+ASV_36	973561e7d5fd514697bdf7631d25fbf8f309634e	32	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	Robiginitalea		1		1	1	1	1	1			252306	rdp_ranks	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+ASV_37	bbcaf77e26aca119b25d4ee5b022ba36da945c24	15	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	Robiginitalea		1		1	1	1	1	1			252306	rdp_ranks	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+ASV_38	dd610aee21a5d688639aebf2c1a2b3c099981a3f	10	Bacteria								0.98									2	rdp_ranks	Bacteria
+ASV_39	25eabe8f9e6f97251659d35e196d5b1f4efb8b4f	51	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales				1		1	1	0.87					135613	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_40	4cfcbc5a5d7075b6a9c3822a5007ab8d1f396ae6	52	Bacteria		Proteobacteria	Deltaproteobacteria	Myxococcales				1		1	0.99	0.98					29	rdp_ranks	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales
+ASV_41	50a385f1e3e79d72ce0649f48b79aabbf4481dd1	101	Bacteria		Proteobacteria	Gammaproteobacteria	Cellvibrionales	Halieaceae			1		1	1	1	1				1706372	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae
+ASV_42	686bb1e6ca495d789dee57c09d55d781bb2b5e08	134	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales				1		1	1	0.97					135613	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_43	7d5d46a0b7db0e054dbddc7f8cc7960ae8dc524e	14	Bacteria		Proteobacteria	Alphaproteobacteria	Rhizobiales	Hyphomicrobiaceae	Filomicrobium		1		1	1	1	0.91	0.83			119044	rdp_ranks	Bacteria; Proteobacteria; Alphaproteobacteria; Rhizobiales; Hyphomicrobiaceae; Filomicrobium
+ASV_44	8e414db8d62fb4a999ed0c8202791e002d1bad4d	22	Bacteria		Bacteroidetes						1		1							976	rdp_ranks	Bacteria; Bacteroidetes
+ASV_45	9b206b32c3da64573e07f5b0c7fd46ec6bd397d1	42	Bacteria		Actinobacteria	Actinobacteria					1		1	0.98						1760	rdp_ranks	Bacteria; Actinobacteria; Actinobacteria
+ASV_46	9b84a01f8756d599fcb3db5e4aba121ad40735f6	61	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	Robiginitalea		1		1	1	1	1	1			252306	rdp_ranks	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+ASV_47	b2a8c139c2e4e66f92054c5ed381c371ecb3dccf	10	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	Actibacter		1		1	1	1	1	0.92			449462	rdp_ranks	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Actibacter
+ASV_48	c4c65fa9ab7bcd60c854c4c794b9205153f19df2	33	Bacteria								0.98									2	rdp_ranks	Bacteria
+ASV_49	d020b37816acad66e297319781c6664ed95f6316	52	Bacteria		Bacteroidetes						1		1							976	rdp_ranks	Bacteria; Bacteroidetes
+ASV_50	d9da7bb25f5cacc0db714b806f84b72070cba4d6	85	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	Actibacter		1		1	1	1	1	0.88			449462	rdp_ranks	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Actibacter
+ASV_51	ea165daefa3cb1f77552ad588d426485c9853be1	135	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	Zeaxanthinibacter		1		1	1	1	1	0.97			561554	rdp_ranks	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Zeaxanthinibacter
+ASV_52	ef6babd34d3d156c738ad6eae15432e0618171c7	18	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales				1		0.96	0.96	0.82					135613	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_53	f63b57cd1c2f86acd5a8fc30b9685bd8aadc88ec	64	Bacteria		Bacteroidetes	Bacteroidia	Bacteroidales	Prolixibacteraceae			1		1	1	1	1				1471398	rdp_ranks	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Prolixibacteraceae
+ASV_54	fdf4a2e1900a0fefa233fed9ce57219bedb212d6	10	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	Zeaxanthinibacter		1		1	1	1	1	0.97			561554	rdp_ranks	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Zeaxanthinibacter
+ASV_55	030c5818a2c1a77385d16bdeaf3a926a71ce79f7	100	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	Eudoraea		1		1	1	1	1	1			446680	rdp_ranks	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Eudoraea
+ASV_56	07f3f07dff528a8fa627561c8f11ce0a4b4c6194	55	Bacteria								0.98									2	rdp_ranks	Bacteria
+ASV_57	08c4f1b0bdae173305682be95d06bccff7464b5f	61	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales				1		1	1	1					135613	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_58	0e0d0f4fdd77d39d9c58083753f75cb47bfb73b3	10	Bacteria								1									2	rdp_ranks	Bacteria
+ASV_59	109f1907cd98f80c25d9dba2a7ffa17610fd8a39	36	Bacteria		Proteobacteria	Gammaproteobacteria					1		1	0.99						1236	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_60	18993d35f25622cfea1778a6e4a011ce4f7dd93d	15	Archaea								0.87									2157	rdp_ranks	Archaea
+ASV_61	19963dc8a0edf034f42e8ca908eaa5414fe40095	39	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales				1		1	1	0.97					135613	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_62	19d2df7ec6096987328fab3b62db7155cd73a612	19	Bacteria		Bacteroidetes	Cytophagia	Cytophagales				1		1	0.95	0.95					768507	rdp_ranks	Bacteria; Bacteroidetes; Cytophagia; Cytophagales
+ASV_63	1c8edb3faf85eebc5fae2d669a8d4d79255751b9	41	Bacteria								1									2	rdp_ranks	Bacteria
+ASV_64	1f02e221078f1dbf7e0e4c767a93d4ce4cf4e465	51	Bacteria		Proteobacteria	Deltaproteobacteria	Syntrophobacterales	Syntrophobacteraceae			1		1	1	0.88	0.84				213465	rdp_ranks	Bacteria; Proteobacteria; Deltaproteobacteria; Syntrophobacterales; Syntrophobacteraceae
+ASV_65	2230210a41248e509d2895951df31e3caae3d632	11	Bacteria								1									2	rdp_ranks	Bacteria
+ASV_66	293b8d30d3b2a3ef6415eaa41580ee85156da832	11	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales				1		1	1	0.83					135613	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_67	2e9968da993ef1be9fc5e0a9a47a1fd5c6c637cb	49	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales				1		1	1	0.9					135613	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_68	367a3fbdcee0ccb762bffcd0bbbe4e13246b1461	10	Bacteria		Bacteroidetes						1		1							976	rdp_ranks	Bacteria; Bacteroidetes
+ASV_69	3c4e137cd44e0ca2cd1d09945798016eef987826	15	Bacteria		Proteobacteria	Deltaproteobacteria	Myxococcales				1		0.99	0.98	0.97					29	rdp_ranks	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales
+ASV_70	47ca5f38b621d8283a4cf418d787bb922be50f94	23	Bacteria		Proteobacteria	Alphaproteobacteria	Rhodobacterales	Rhodobacteraceae			1		1	1	1	1				31989	rdp_ranks	Bacteria; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae
+ASV_71	49887e5853359049c78383abe385981051c281af	27	Bacteria		Bacteroidetes						1		1							976	rdp_ranks	Bacteria; Bacteroidetes
+ASV_72	4f43fa214ede0848522f727a8188c03dd2c4ab9b	26	Bacteria		Bacteroidetes						1		1							976	rdp_ranks	Bacteria; Bacteroidetes
+ASV_73	5aff1fd657437215773d6ce95ed8c72d64a4dcef	11	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales				1		1	1	0.89					135613	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_74	73407c1f89db45cad84c0e67dffa67dc83a296bb	47	Bacteria		Proteobacteria	Deltaproteobacteria	Desulfuromonadales	Desulfuromonadaceae			1		1	1	1	0.98				213421	rdp_ranks	Bacteria; Proteobacteria; Deltaproteobacteria; Desulfuromonadales; Desulfuromonadaceae
+ASV_75	73bf3a129cc4add99f3972b09369fdba563cbb95	10	Bacteria								0.98									2	rdp_ranks	Bacteria
+ASV_76	749f6989ed0087c49b57bb9975db8784f0cfb1f4	29	Bacteria		Proteobacteria	Deltaproteobacteria	Myxococcales				1		1	0.99	0.98					29	rdp_ranks	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales
+ASV_77	7f5e01ffe909794129b069a6dc70ee7453b2dbc6	17	Bacteria								1									2	rdp_ranks	Bacteria
+ASV_78	83ba5f4c7780c6704ac3a8f2b93522d335c082fa	31	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales				1		0.99	0.96	0.88					135613	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_79	863a6e9abc4f3eaa079d41daecd65a4559049080	29	Bacteria		Proteobacteria	Gammaproteobacteria					1		0.99	0.99						1236	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_80	8c8a17941fcb9489b07c2532d3b2b1c4699b4886	49	Bacteria		Bacteroidetes						1		1							976	rdp_ranks	Bacteria; Bacteroidetes
+ASV_81	9bc675eb7c0a5f3019fd0eb1581b6a19e625b12e	14	Bacteria		Proteobacteria	Deltaproteobacteria	Syntrophobacterales	Syntrophobacteraceae			1		1	1	0.87	0.83				213465	rdp_ranks	Bacteria; Proteobacteria; Deltaproteobacteria; Syntrophobacterales; Syntrophobacteraceae
+ASV_82	a5b9ade6d3041ca96829da0dc45ff7cc9ad50320	26	Bacteria		Acidobacteria	Acidobacteria Gp16			Gp16		1		0.8	0.8			0.8				rdp_ranks	Bacteria; Acidobacteria; Acidobacteria Gp16; Gp16
+ASV_83	ad3f324c1ded597d692a0f57d0bd2c98ec983cd9	23	Bacteria		Bacteroidetes	Bacteroidia	Bacteroidales	Marinilabiliaceae	Carboxylicivirga		1		1	1	1	1	0.99			1628153	rdp_ranks	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Marinilabiliaceae; Carboxylicivirga
+ASV_84	b35bd3c525cfab2ec3a251d7dc78580e1b97acaa	33	Bacteria		Proteobacteria	Gammaproteobacteria	Cellvibrionales	Halieaceae	Parahaliea		1		1	1	1	1	0.96			1857932	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae; Parahaliea
+ASV_85	b49b9cb9f6fcfa9688ecc82ecd83af195c468cf0	35	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	Hyunsoonleella		1		1	1	1	1	1			1080193	rdp_ranks	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Hyunsoonleella
+ASV_86	c49574413175a0c376026eb022cb09d7121159e7	10	Bacteria		Actinobacteria	Acidimicrobiia	Acidimicrobiales	Ilumatobacteraceae	Ilumatobacter		1		1	1	1	1	0.87			682522	rdp_ranks	Bacteria; Actinobacteria; Acidimicrobiia; Acidimicrobiales; Ilumatobacteraceae; Ilumatobacter
+ASV_87	ca59e57682813905a69106fddf42fc664eab6e2c	47	Archaea		Euryarchaeota						1		0.97							28890	rdp_ranks	Archaea; Euryarchaeota
+ASV_88	d97c89c8839dd0a2a269cfe6327f663d09dc76fd	10	Bacteria								1									2	rdp_ranks	Bacteria
+ASV_89	e484fdae46e2c517406a34208fe65bb311d6ebee	31	Bacteria								0.99									2	rdp_ranks	Bacteria
+ASV_90	edcc0563a87c807fb60510d379073bbddb407109	41	Bacteria		Bacteroidetes	Bacteroidia	Bacteroidales				1		1	0.87	0.87					171549	rdp_ranks	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales
+ASV_91	ee745c0a00af667180027b5d6478034ca405f6e9	16	Bacteria		Candidatus Saccharibacteria				Saccharibacteria genera incertae sedis		1		0.97				0.97				rdp_ranks	Bacteria; Candidatus Saccharibacteria; Saccharibacteria genera incertae sedis
+ASV_92	ef739c0b4a85ee51fceec832638a0f291da27f0d	30	Bacteria								1									2	rdp_ranks	Bacteria
+ASV_93	f279de585152587eb734e868c29513f1a7df6799	10	Bacteria		Acidobacteria	Blastocatellia	Blastocatellales	Blastocatellaceae			1		1	0.94	0.94	0.81				1748772	rdp_ranks	Bacteria; Acidobacteria; Blastocatellia; Blastocatellales; Blastocatellaceae
+ASV_94	ffa8135735f3d81a45a8207259677149f114fa70	47	Bacteria		Bacteroidetes	Saprospiria	Saprospirales				1		1	0.87	0.87					1936988	rdp_ranks	Bacteria; Bacteroidetes; Saprospiria; Saprospirales
+ASV_95	000e4f90c64ac976dd12c804be1e3e20e3e5ec8e	35	Bacteria		Bacteroidetes						1		1							976	rdp_ranks	Bacteria; Bacteroidetes
+ASV_96	0201e49f4c332e5234db45b39ebfee60e2522acd	16	Bacteria		Proteobacteria	Gammaproteobacteria	Cellvibrionales	Halieaceae			1		1	1	1	1				1706372	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae
+ASV_97	03dc8191a9da3f456fed1f7a044454b951c0f2bd	19	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales				1		1	1	0.87					135613	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_98	06413675421f5548df5e135af2944e3830714abb	10	Bacteria		Bacteroidetes	Cytophagia	Cytophagales				1		1	1	1					768507	rdp_ranks	Bacteria; Bacteroidetes; Cytophagia; Cytophagales
+ASV_99	07fdee425f533eba59f60d904930750333d81aed	45	Archaea		Pacearchaeota				Pacearchaeota Incertae Sedis AR13		1		1				1				rdp_ranks	Archaea; Pacearchaeota; Pacearchaeota Incertae Sedis AR13
+ASV_100	084d583c1ac349631b5e9cf0f69154c8dda7c5b4	24	Bacteria								0.97									2	rdp_ranks	Bacteria
+ASV_101	088d1658ce26cfe3a36a55a4fe542c93e871a808	37	Bacteria		Bacteroidetes						1		1							976	rdp_ranks	Bacteria; Bacteroidetes
+ASV_102	0c0dd9acc293484804be716e38c0cf947be5dcf6	18	Bacteria		Candidatus Saccharibacteria				Saccharibacteria genera incertae sedis		1		0.99				0.99				rdp_ranks	Bacteria; Candidatus Saccharibacteria; Saccharibacteria genera incertae sedis
+ASV_103	0d860836c334b3aadeabd77236c99c0ba6e55b45	12	Bacteria		Proteobacteria	Alphaproteobacteria	Rhodobacterales	Rhodobacteraceae			1		1	1	0.98	0.98				31989	rdp_ranks	Bacteria; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae
+ASV_104	0ee554e2b3ff6b51d2e213d6192bd29c374969b2	32	Bacteria								1									2	rdp_ranks	Bacteria
+ASV_105	0fb4a542776a70b4c26359d1fb4c00a990b51c24	10	Bacteria		Bacteroidetes						1		1							976	rdp_ranks	Bacteria; Bacteroidetes
+ASV_106	0fe0749032b2c7f2de04600292f3b240248babab	12	Bacteria		Bacteroidetes						1		1							976	rdp_ranks	Bacteria; Bacteroidetes
+ASV_107	104b505253913b0ac901fad3c345744d35591d08	45	Bacteria		Proteobacteria	Alphaproteobacteria					1		1	1						28211	rdp_ranks	Bacteria; Proteobacteria; Alphaproteobacteria
+ASV_108	1070e8588862d9eea1dce3336a6aa9eeb729632f	28	Bacteria		Bacteroidetes						1		1							976	rdp_ranks	Bacteria; Bacteroidetes
+ASV_109	10fddfeba613bf92f874e224f2f4a27e33d1c7b7	24	Bacteria		Chloroflexi	Anaerolineae	Anaerolineales	Anaerolineaceae	Pelolinea		1		1	1	1	1	1			1649478	rdp_ranks	Bacteria; Chloroflexi; Anaerolineae; Anaerolineales; Anaerolineaceae; Pelolinea
+ASV_110	11244fc46b99a95cf283c6475fddbd3532955c03	18	Bacteria		Cyanobacteria/Chloroplast	Cyanobacteria		Family II	GpIIa		1		1	1		1	0.96				rdp_ranks	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family II; GpIIa
+ASV_111	124e3f51d95d8074e4002aedfcdc95015c88bec2	18	Bacteria								0.97									2	rdp_ranks	Bacteria
+ASV_112	12f713c32421e63d63f43f4de43c8f1fe19c01f3	15	Bacteria		Bacteroidetes	Bacteroidia	Bacteroidales	Marinilabiliaceae	Carboxylicivirga		1		1	1	1	1	0.99			1628153	rdp_ranks	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Marinilabiliaceae; Carboxylicivirga
+ASV_113	155cdf9b63ea1f0b5895f7e7f18e5699c0d69f65	17	Bacteria		Bacteroidetes						1		1							976	rdp_ranks	Bacteria; Bacteroidetes
+ASV_114	16865607b2e6707d5730533e304419942e8242f2	52	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	Seonamhaeicola		1		1	1	1	1	0.98			1649495	rdp_ranks	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Seonamhaeicola
+ASV_115	17b4dd318182370beae7e9cb2d4e1ebbed2f80bd	11	Bacteria		Proteobacteria	Deltaproteobacteria	Myxococcales				1		1	0.99	0.97					29	rdp_ranks	Bacteria; Proteobacteria; Deltaproteobacteria; Myxococcales
+ASV_116	18ed2e16275239cf058b64c5c1b34cc6524ecb2c	17	Bacteria		Planctomycetes	Planctomycetacia	Pirellulales				1		1	1	0.97					2691354	rdp_ranks	Bacteria; Planctomycetes; Planctomycetacia; Pirellulales
+ASV_117	1ff6eabf4d593d63213839509b15c79338c4c2b4	17	Bacteria		Firmicutes	Clostridia	Clostridiales	Ruminococcaceae			1		1	1	1	1				216572	rdp_ranks	Bacteria; Firmicutes; Clostridia; Clostridiales; Ruminococcaceae
+ASV_118	222e95dd45ff4440ae4a066a6ee58f6e166bddca	25	Bacteria								1									2	rdp_ranks	Bacteria
+ASV_119	22f5c5e96312731e52d396401fb3fc334ce3c048	10	Bacteria		Cyanobacteria/Chloroplast	Chloroplast		Chloroplast	Bacillariophyta		1		1	1		1	1			2836	rdp_ranks	Bacteria; Cyanobacteria/Chloroplast; Chloroplast; Chloroplast; Bacillariophyta
+ASV_120	234def92b2476d24882670a12ea41b841def27b9	21	Bacteria		Bacteroidetes						1		1							976	rdp_ranks	Bacteria; Bacteroidetes
+ASV_121	25074c2ba94f991c123bafd6729f88003982d5a3	19	Bacteria								0.94									2	rdp_ranks	Bacteria
+ASV_122	25ddd903c8fbf8cffe0ee6a8bdad7e3f13e173a8	22	Bacteria		Bacteroidetes						1		1							976	rdp_ranks	Bacteria; Bacteroidetes
+ASV_123	299a2824d72bdeabbf930816ce0e3076ab932ff2	40	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales	Woeseiaceae	Woeseia		1		1	1	1	0.91	0.91			1738655	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales; Woeseiaceae; Woeseia
+ASV_124	29f1f61b306b881de3cb9e155bacabb6ba1bd6d2	24	Bacteria		Planctomycetes	Planctomycetacia	Planctomycetales	Planctomycetaceae			1		1	1	1	0.98				126	rdp_ranks	Bacteria; Planctomycetes; Planctomycetacia; Planctomycetales; Planctomycetaceae
+ASV_125	2a326e09564db0016c51842ce51c33eedfb98b9c	30	Bacteria		Bacteroidetes						1		1							976	rdp_ranks	Bacteria; Bacteroidetes
+ASV_126	2a59e0f92ba4730f085867b04d2cc6c4b1e26984	26	Bacteria		Bacteroidetes	Bacteroidia	Bacteroidales				1		1	0.95	0.95					171549	rdp_ranks	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales
+ASV_127	2aaef374c5e45d1694b7211dd13282d11d85471f	14	Bacteria		Cyanobacteria/Chloroplast	Cyanobacteria					1		1	1						1117	rdp_ranks	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria
+ASV_128	2ad8dea976c959ea4d3854ce2f794d62cd7d76c3	17	Bacteria		Bacteroidetes						1		1							976	rdp_ranks	Bacteria; Bacteroidetes
+ASV_129	2c078ff64e02dc66725540f040eb92fccf8dd6a8	31	Bacteria		Proteobacteria	Gammaproteobacteria					1		1	0.99						1236	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_130	2dd833019887d785474092c24580dbad06921f66	19	Bacteria		Cyanobacteria/Chloroplast	Chloroplast		Chloroplast	Bacillariophyta		1		1	1		1	1			2836	rdp_ranks	Bacteria; Cyanobacteria/Chloroplast; Chloroplast; Chloroplast; Bacillariophyta
+ASV_131	319a7e73ed8eae029ae7679a5a0314e9834d137f	19	Archaea								0.97									2157	rdp_ranks	Archaea
+ASV_132	31f22b1dfa4508b816e0a91c6dafe12c63f8fa44	23	Bacteria		Parcubacteria				Parcubacteria genera incertae sedis		0.99		0.82				0.82				rdp_ranks	Bacteria; Parcubacteria; Parcubacteria genera incertae sedis
+ASV_133	3237c4ca0467349be1dee710cf70b4311fc4db0b	10	Bacteria								0.99									2	rdp_ranks	Bacteria
+ASV_134	32fe370fd287f00c03987bf67c768b6ed39a78f5	21	Bacteria								1									2	rdp_ranks	Bacteria
+ASV_135	343747082e626e98446d2d090b59c363dbf76429	15	Bacteria		Acidobacteria	Acidobacteria Gp23			Gp23		1		1	1			1				rdp_ranks	Bacteria; Acidobacteria; Acidobacteria Gp23; Gp23
+ASV_136	34d5b42c68238067fa6f006b11d562b72ab6570e	15	Archaea								0.9									2157	rdp_ranks	Archaea
+ASV_137	36fbb1f99de70d2436217ccb22c966faaaf73314	16	Bacteria		Acidobacteria	Acidobacteria Gp23			Gp23		1		1	1			1				rdp_ranks	Bacteria; Acidobacteria; Acidobacteria Gp23; Gp23
+ASV_138	379076d5a45afa3167ef3258570c40e603f5315c	30	Bacteria		Bacteroidetes						1		1							976	rdp_ranks	Bacteria; Bacteroidetes
+ASV_139	394c72fe83eff4940e4be811e9c59a2f69fe5845	15	Bacteria		Bacteroidetes						1		1							976	rdp_ranks	Bacteria; Bacteroidetes
+ASV_140	3a238a8708e69b78edd41d142d99cbeb0cc53f2e	17	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	Robiginitalea		1		1	1	1	1	1			252306	rdp_ranks	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Robiginitalea
+ASV_141	3a24596fdb304e8d417e96d3634b5e031a534572	13	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales				1		0.99	0.99	0.83					135613	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_142	3bfbde5a886cb0e1606210ca7afb129127eb8acb	77	Bacteria								1									2	rdp_ranks	Bacteria
+ASV_143	3cc2120e5e752680bfd2ee0a0bdac2e6f76b444e	11	Archaea								0.95									2157	rdp_ranks	Archaea
+ASV_144	3e3d7995fdca0cd3ac97ae0f459a97cfc0feaa73	11	Bacteria		Acidobacteria	Acidobacteria Gp21			Gp21		1		1	1			1				rdp_ranks	Bacteria; Acidobacteria; Acidobacteria Gp21; Gp21
+ASV_145	3fc45c0314b65df0f61ec2e1249f041f9375cb9e	17	Bacteria		Proteobacteria	Alphaproteobacteria	Rhodobacterales	Rhodobacteraceae			1		1	1	1	1				31989	rdp_ranks	Bacteria; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae
+ASV_146	3feb7e1c9a1d367dd51c0f510fc9803830999f8d	11	Bacteria		Firmicutes	Clostridia	Clostridiales	Ruminococcaceae			1		1	1	1	1				216572	rdp_ranks	Bacteria; Firmicutes; Clostridia; Clostridiales; Ruminococcaceae
+ASV_147	4033c9d9f35aa71886708bfe28ed4d391b94db64	11	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales				1		1	1	0.96					135613	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_148	4630aba69ccc8f57468d7e2310e911804574bbed	13	Bacteria		Cyanobacteria/Chloroplast	Cyanobacteria		Family II	GpIIa		1		1	1		1	1				rdp_ranks	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family II; GpIIa
+ASV_149	492b66ac21703f1e20ddd3cb529489bc3366f2ac	17	Bacteria		Bacteroidetes						1		1							976	rdp_ranks	Bacteria; Bacteroidetes
+ASV_150	4ae64c6c09e1a09b2e98b98f59587eb69b3f3c06	15	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales				1		1	1	0.95					135613	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_151	549e954c319c9638b3aab1b608da4ce1cf0d6fcf	25	Bacteria		Proteobacteria	Alphaproteobacteria	Rhizobiales	Hyphomicrobiaceae			1		1	1	1	1				45401	rdp_ranks	Bacteria; Proteobacteria; Alphaproteobacteria; Rhizobiales; Hyphomicrobiaceae
+ASV_152	54c26676eac43bf8e84c75660b2cb748f408d82e	18	Bacteria		Bacteroidetes	Saprospiria	Saprospirales	Lewinellaceae			1		1	0.98	0.98	0.8				1937960	rdp_ranks	Bacteria; Bacteroidetes; Saprospiria; Saprospirales; Lewinellaceae
+ASV_153	57496ac79dba2f0f76d507b2862069aca68ff63a	24	Bacteria		Ignavibacteriae	Ignavibacteria	Ignavibacteriales	Ignavibacteriaceae			1		1	1	1	1				795749	rdp_ranks	Bacteria; Ignavibacteriae; Ignavibacteria; Ignavibacteriales; Ignavibacteriaceae
+ASV_154	5987e7fc01b610c364ca29c0cc69f135b8312e09	16	Bacteria		Bacteroidetes						1		1							976	rdp_ranks	Bacteria; Bacteroidetes
+ASV_155	59ab2eb7e290e31276eaff49c27bad44eb9388eb	11	Bacteria								0.99									2	rdp_ranks	Bacteria
+ASV_156	5f91f4bd6df5ee67167dcbc13399f0e6931af3c0	24	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales	Woeseiaceae	Woeseia		1		1	1	1	0.93	0.93			1738655	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales; Woeseiaceae; Woeseia
+ASV_157	63d30b312a05c80c2c5d900796557787bb97f849	32	Bacteria		Bacteroidetes						1		1							976	rdp_ranks	Bacteria; Bacteroidetes
+ASV_158	68c3cfab360d90df4510e4e6e58077289831ff53	13	Bacteria		Parcubacteria				Parcubacteria genera incertae sedis		1		0.83				0.83				rdp_ranks	Bacteria; Parcubacteria; Parcubacteria genera incertae sedis
+ASV_159	6c196e16d0b55dd695a99d16b078b8d32177cb69	18	Bacteria		Acidobacteria	Acidobacteria Gp23			Gp23		1		1	1			1				rdp_ranks	Bacteria; Acidobacteria; Acidobacteria Gp23; Gp23
+ASV_160	6c5d86ecac95e863636347b7685c230b444ee3bf	14	Bacteria		Chloroflexi	Anaerolineae	Anaerolineales	Anaerolineaceae			1		0.97	0.97	0.88	0.88				292628	rdp_ranks	Bacteria; Chloroflexi; Anaerolineae; Anaerolineales; Anaerolineaceae
+ASV_161	6f71d1bb7e49c8b0c4026b42bf95e963fbb96832	12	Bacteria		Planctomycetes	Planctomycetacia	Pirellulales				1		1	1	1					2691354	rdp_ranks	Bacteria; Planctomycetes; Planctomycetacia; Pirellulales
+ASV_162	752bd96d411d17b3473f0919eb977675383fb39e	12	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae			1		1	1	1	1				49546	rdp_ranks	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae
+ASV_163	79373552621ea1a35d30a9d2b27242f436f653e3	16	Bacteria		Bacteroidetes	Bacteroidia	Bacteroidales	Marinilabiliaceae	Saccharicrinis		1		1	1	1	0.99	0.95			1618113	rdp_ranks	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Marinilabiliaceae; Saccharicrinis
+ASV_164	7db9fc4b827a38595ec38e7fa516c6b98627964d	10	Bacteria		Bacteroidetes						1		1							976	rdp_ranks	Bacteria; Bacteroidetes
+ASV_165	8289306f7fac25f03d98a84457a7caccaf1069ba	21	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae			1		1	1	1	1				49546	rdp_ranks	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae
+ASV_166	83df63f987b2b3990c352ffe279867ceabc67781	35	Bacteria		Proteobacteria	Gammaproteobacteria	Cellvibrionales	Halieaceae			1		1	1	1	1				1706372	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Cellvibrionales; Halieaceae
+ASV_167	85613d2f2d86697737365439403f21796b3541b5	11	Bacteria								0.99									2	rdp_ranks	Bacteria
+ASV_168	87975927a17b9dc4a1b8da9afe9d2294a109e0fc	10	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales				1		1	0.92	0.92					200644	rdp_ranks	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales
+ASV_169	889ae4e4cf6af45c5de958e0008ec1ca6c570340	13	Bacteria		Planctomycetes	Planctomycetacia	Pirellulales				1		1	1	1					2691354	rdp_ranks	Bacteria; Planctomycetes; Planctomycetacia; Pirellulales
+ASV_170	8c02ebe1c742e62260e38d15e93c7e89e021b39a	41	Bacteria		Bacteroidetes	Cytophagia	Cytophagales	Fulvivirgaceae	Fulvivirga		1		1	1	1	0.98	0.98			396811	rdp_ranks	Bacteria; Bacteroidetes; Cytophagia; Cytophagales; Fulvivirgaceae; Fulvivirga
+ASV_171	8c5960fbe48d6ec61d984615b2d9bf7b825bdf40	18	Bacteria		Proteobacteria	Alphaproteobacteria	Rhizobiales	Hyphomicrobiaceae	Methyloceanibacter		1		1	1	1	1	1			1484898	rdp_ranks	Bacteria; Proteobacteria; Alphaproteobacteria; Rhizobiales; Hyphomicrobiaceae; Methyloceanibacter
+ASV_172	965ecce9f69fff78cb6ed2ef028725d138861811	13	Bacteria		Bacteroidetes	Bacteroidia	Bacteroidales	Marinilabiliaceae			1		1	0.99	0.99	0.99				558415	rdp_ranks	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Marinilabiliaceae
+ASV_173	9a69e4582248b2b8320e2a082665e54fa5041d6f	10	Bacteria		Cyanobacteria/Chloroplast	Cyanobacteria		Family II	GpIIa		1		1	1		1	0.98				rdp_ranks	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family II; GpIIa
+ASV_174	a04a34b3336a086133ae20c5e9dfcca064c5c12e	13	Bacteria		Bacteroidetes						1		1							976	rdp_ranks	Bacteria; Bacteroidetes
+ASV_175	a87a3a52ed448058fe85d74d80770edeecf434d6	10	Bacteria								1									2	rdp_ranks	Bacteria
+ASV_176	aa1af51af635f3c51e8a5a23efc3e87f9702f94f	16	Bacteria		Proteobacteria	Gammaproteobacteria					1		1	1						1236	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_177	ab7e8dbd5d59658cd4001d3f590b441286d18227	22	Bacteria								1									2	rdp_ranks	Bacteria
+ASV_178	acf212e724bcafe56fd3f89e6e54098fd53637af	16	Bacteria		Bacteroidetes	Cytophagia	Cytophagales				1		1	0.93	0.93					768507	rdp_ranks	Bacteria; Bacteroidetes; Cytophagia; Cytophagales
+ASV_179	aec3e04d05bf15e229550b961b16ab3eb086d343	10	Bacteria		Acidobacteria	Acidobacteria Gp10			Gp10		1		1	1			1				rdp_ranks	Bacteria; Acidobacteria; Acidobacteria Gp10; Gp10
+ASV_180	af10a538ac597f8f0dee0b636ccde9aa22e1c848	31	Bacteria		Proteobacteria	Gammaproteobacteria					1		0.99	0.99						1236	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_181	b1a5608e9b2cf1b69ed3d20a6fb410136985405f	10	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales				1		1	1	0.94					135613	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_182	b3d5e46ad0e083ed1499366f799de9e146d217d0	13	Bacteria								0.99									2	rdp_ranks	Bacteria
+ASV_183	b49f60e6ca64be7dffd9dcce2039012124638b54	33	Bacteria		Bacteroidetes	Bacteroidia	Bacteroidales	Marinilabiliaceae			1		1	0.9	0.9	0.8				558415	rdp_ranks	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Marinilabiliaceae
+ASV_184	b6d0f6d5a29d23815d08fc11bb1cb2619a7d15f4	10	Bacteria		Planctomycetes	Phycisphaerae					1		0.91	0.8						666505	rdp_ranks	Bacteria; Planctomycetes; Phycisphaerae
+ASV_185	b77da9492f783b9da583103393683f6658119d97	10	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales	Chromatiaceae	Thiohalocapsa		1		1	1	1	1	0.96			85079	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales; Chromatiaceae; Thiohalocapsa
+ASV_186	baa77d48e4e3aee97b179224edf9ea30efdcf62c	11	Bacteria		Chloroflexi	Caldilineae	Caldilineales	Caldilineaceae	Litorilinea		1		1	1	1	1	1			1215913	rdp_ranks	Bacteria; Chloroflexi; Caldilineae; Caldilineales; Caldilineaceae; Litorilinea
+ASV_187	bb748530092749f0a1a78abd662bdadcbad04519	27	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae			1		1	1	1	1				49546	rdp_ranks	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae
+ASV_188	bf823529202ed6d66825eecba1e7abbace8de654	14	Bacteria		Cyanobacteria/Chloroplast	Chloroplast		Chloroplast	Bacillariophyta		1		1	1		1	1			2836	rdp_ranks	Bacteria; Cyanobacteria/Chloroplast; Chloroplast; Chloroplast; Bacillariophyta
+ASV_189	c2c2e542593a5f5a04e11a81d41a7521d9827316	27	Bacteria		Chloroflexi	Anaerolineae	Anaerolineales	Anaerolineaceae	Thermomarinilinea		0.99		0.91	0.87	0.87	0.87	0.87			1649507	rdp_ranks	Bacteria; Chloroflexi; Anaerolineae; Anaerolineales; Anaerolineaceae; Thermomarinilinea
+ASV_190	c50dea1dadb6cfbd7eb5b4211abdefb34d06429b	22	Bacteria		Acidobacteria	Acidobacteria Gp23			Gp23		1		1	1			1				rdp_ranks	Bacteria; Acidobacteria; Acidobacteria Gp23; Gp23
+ASV_191	c60723d8fd68fd34884f55ea9200575806764fc0	20	Bacteria		Chloroflexi	Anaerolineae	Anaerolineales	Anaerolineaceae			1		0.96	0.96	0.9	0.9				292628	rdp_ranks	Bacteria; Chloroflexi; Anaerolineae; Anaerolineales; Anaerolineaceae
+ASV_192	cb057b4b901e0a68979167598436f0bed134be47	15	Bacteria								0.98									2	rdp_ranks	Bacteria
+ASV_193	cc4ec1bbb3e769de4930c73e41bd6403524450da	10	Archaea		Euryarchaeota						1		0.97							28890	rdp_ranks	Archaea; Euryarchaeota
+ASV_194	cdf3c860b7ac93c147a015fdbb5ad40436c8fb1f	10	Bacteria		Bacteroidetes	Bacteroidia	Bacteroidales	Prolixibacteraceae	Maribellus		1		1	1	1	1	0.95			2678352	rdp_ranks	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Prolixibacteraceae; Maribellus
+ASV_195	cf12ec3a2ecab717e22e4ed30ba0b2d266a785a0	10	Bacteria		Planctomycetes	Planctomycetacia	Pirellulales				1		1	1	1					2691354	rdp_ranks	Bacteria; Planctomycetes; Planctomycetacia; Pirellulales
+ASV_196	d08890af23b11f6d800cee4e8af9c570128d9319	11	Bacteria		Planctomycetes	Phycisphaerae	Phycisphaerales	Phycisphaeraceae			1		0.99	0.99	0.99	0.99				666507	rdp_ranks	Bacteria; Planctomycetes; Phycisphaerae; Phycisphaerales; Phycisphaeraceae
+ASV_197	d506a86ca2ea82ed13c0dfc81204dd9584bd1d6d	13	Bacteria		Bacteroidetes	Bacteroidia	Bacteroidales				1		1	0.86	0.86					171549	rdp_ranks	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales
+ASV_198	d706b1dc8d53308a7ad869dbc6d47062dd494fd5	13	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales				1		1	1	0.91					135613	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_199	db953f5f8db7cc162a7a1cd24701978aa5298092	49	Bacteria								1									2	rdp_ranks	Bacteria
+ASV_200	dbdefae63e0baf6ef4f389a79af2230ecefcee32	10	Bacteria		Bacteroidetes	Bacteroidia	Bacteroidales	Prolixibacteraceae	Maribellus		1		1	1	1	1	1			2678352	rdp_ranks	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Prolixibacteraceae; Maribellus
+ASV_201	dfca48b1f6a61d3a761d0fc5b0d3416fa0d01dde	10	Bacteria								1									2	rdp_ranks	Bacteria
+ASV_202	f4a2f9beab95d8c20afb00f78e1216da66f4c83f	17	Bacteria								1									2	rdp_ranks	Bacteria
+ASV_203	f78cecd35f4c0d82df6d672777f42a81939d0476	12	Bacteria		Actinobacteria	Acidimicrobiia	Acidimicrobiales	Ilumatobacteraceae	Ilumatobacter		1		1	1	1	1	0.99			682522	rdp_ranks	Bacteria; Actinobacteria; Acidimicrobiia; Acidimicrobiales; Ilumatobacteraceae; Ilumatobacter
+ASV_204	f8ce7101cfc200aa786b07e1ddc8e23e3f9753ca	10	Bacteria								1									2	rdp_ranks	Bacteria
+ASV_205	fa3bc9a0330565f2b94ba4b6f4a4062da128a73f	14	Bacteria								0.89									2	rdp_ranks	Bacteria
+ASV_206	fb2c33eb55b49b71218c748ad03a1d0a8d473ddb	10	Bacteria		Chloroflexi	Anaerolineae	Anaerolineales	Anaerolineaceae			1		0.92	0.9	0.83	0.83				292628	rdp_ranks	Bacteria; Chloroflexi; Anaerolineae; Anaerolineales; Anaerolineaceae
+ASV_207	fbda76baf0bab37fde7d63be850dc4f96a393f0c	12	Bacteria		Bacteroidetes	Saprospiria	Saprospirales				1		1	0.98	0.98					1936988	rdp_ranks	Bacteria; Bacteroidetes; Saprospiria; Saprospirales
+ASV_208	fe1c78e0bc8fa2ce6227137589c3fee0dd35de3c	46	Bacteria		Proteobacteria	Deltaproteobacteria	Desulfobacterales	Desulfobulbaceae	Desulfopila		1		1	1	1	1	0.9			429014	rdp_ranks	Bacteria; Proteobacteria; Deltaproteobacteria; Desulfobacterales; Desulfobulbaceae; Desulfopila
+ASV_209	fe95559647c109ec2d7df1e9f5611bef4071e994	12	Archaea		Euryarchaeota						1		0.94							28890	rdp_ranks	Archaea; Euryarchaeota
+ASV_210	0002a69d3fbc6be68a954b1a93dec29fb3a87f01	16	Bacteria		Proteobacteria	Gammaproteobacteria					1		1	0.98						1236	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_211	00154aaa650f4689ef816de8269c3893f4bc36f7	10	Bacteria		Bacteroidetes	Saprospiria	Saprospirales	Lewinellaceae	Portibacter		1		1	0.95	0.95	0.93	0.82			1227556	rdp_ranks	Bacteria; Bacteroidetes; Saprospiria; Saprospirales; Lewinellaceae; Portibacter
+ASV_212	003d94563aba7bf87699cefee4e18556cd6332c0	12	Archaea		Euryarchaeota						0.99		0.85							28890	rdp_ranks	Archaea; Euryarchaeota
+ASV_213	00c060fe482c68b9fcbf49eaf8a7d121f34fd9a3	10	Bacteria		Bacteroidetes						1		1							976	rdp_ranks	Bacteria; Bacteroidetes
+ASV_214	00dc851b1edf7f1b8ff8530d7ef0e1a9cfd8c542	14	Bacteria		Bacteroidetes						1		1							976	rdp_ranks	Bacteria; Bacteroidetes
+ASV_215	00f95d536b6276cf3f22e3d7eceec42c1cb13007	30	Bacteria		Cyanobacteria/Chloroplast	Cyanobacteria		Family II	GpIIa		1		1	1		1	0.98				rdp_ranks	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family II; GpIIa
+ASV_216	011f82bb60158658e46ca904373a0e1aabab5a84	13	Bacteria		Bacteroidetes	Bacteroidia	Bacteroidales	Prolixibacteraceae	Maribellus		1		1	1	1	1	0.99			2678352	rdp_ranks	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Prolixibacteraceae; Maribellus
+ASV_217	01dfde6e49954b944c367e168ac84ca6f3521601	27	Bacteria		Bacteroidetes	Cytophagia	Cytophagales				1		1	0.99	0.99					768507	rdp_ranks	Bacteria; Bacteroidetes; Cytophagia; Cytophagales
+ASV_218	0264b1f162ec6fec4a7a9cc0685cf1724a919a71	12	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales				1		1	1	0.96					135613	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_219	027900c17e57b0c4b7c1748fbe3e7268550134d2	19	Bacteria		Bacteroidetes	Bacteroidia	Bacteroidales	Marinilabiliaceae	Saccharicrinis		1		1	1	1	1	0.95			1618113	rdp_ranks	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Marinilabiliaceae; Saccharicrinis
+ASV_220	035156a0efd66d1d1e3552e8d797bd47644b9e07	14	Bacteria								1									2	rdp_ranks	Bacteria
+ASV_221	035a0ec2e0fe825581a844c327f88110c5a656dc	11	Bacteria								1									2	rdp_ranks	Bacteria
+ASV_222	03faf719a5a43da080ebc401ceba88cd49590623	18	Bacteria		Proteobacteria	Gammaproteobacteria	Nevskiales	Steroidobacteraceae			1		1	1	1	1				2689614	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Nevskiales; Steroidobacteraceae
+ASV_223	04030696883c79a4574a09bad773f5843b9c1f25	10	Bacteria		Bacteroidetes	Bacteroidia	Bacteroidales	Prolixibacteraceae	Maribellus		1		1	1	1	1	1			2678352	rdp_ranks	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Prolixibacteraceae; Maribellus
+ASV_224	043c064d37eb85725e3bfd49cbe7fb0a7b25c277	13	Bacteria		Proteobacteria	Alphaproteobacteria	Rhodobacterales	Rhodobacteraceae			1		1	1	1	1				31989	rdp_ranks	Bacteria; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae
+ASV_225	0506ba46ee2350367bfd1a700dda3be6de954585	11	Bacteria								1									2	rdp_ranks	Bacteria
+ASV_226	05545697c8044c382c88f92bcf8fa70ece39c6b7	12	Bacteria		Cyanobacteria/Chloroplast	Chloroplast		Chloroplast	Bacillariophyta		1		1	1		1	1			2836	rdp_ranks	Bacteria; Cyanobacteria/Chloroplast; Chloroplast; Chloroplast; Bacillariophyta
+ASV_227	05de00110b50322ad3ae0697ff4da127e6b72be3	16	Bacteria		Actinobacteria	Thermoleophilia	Solirubrobacterales				1		1	0.99	0.99					588673	rdp_ranks	Bacteria; Actinobacteria; Thermoleophilia; Solirubrobacterales
+ASV_228	05f3a64faab66e973fe087e2d7b74e2378c06ed2	18	Bacteria								1									2	rdp_ranks	Bacteria
+ASV_229	063180f3a75554a198c023aa0c691bb8e9b48bc3	14	Bacteria								1									2	rdp_ranks	Bacteria
+ASV_230	071a53e57ef4abba6b9a7021b6f8929396b06e07	12	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales				1		1	1	0.99					135613	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_231	075076fb8d040b18a7d34cc3f299ba28c99e6607	12	Bacteria		Planctomycetes	Planctomycetacia	Pirellulales	Pirellulaceae	Rhodopirellula		1		1	1	1	1	0.84			265488	rdp_ranks	Bacteria; Planctomycetes; Planctomycetacia; Pirellulales; Pirellulaceae; Rhodopirellula
+ASV_232	07d0ce55a95d19de9995310eeff6491c5a2a4a0d	12	Bacteria		Bacteroidetes						1		1							976	rdp_ranks	Bacteria; Bacteroidetes
+ASV_233	0843a31acbf27d2b06750bb4fd27ac1fc4c998e0	11	Bacteria								0.94									2	rdp_ranks	Bacteria
+ASV_234	0847c5f22b2f764f44df918ecfbf51f664556fdc	10	Bacteria		Cyanobacteria/Chloroplast	Chloroplast		Chloroplast	Bacillariophyta		1		1	1		1	1			2836	rdp_ranks	Bacteria; Cyanobacteria/Chloroplast; Chloroplast; Chloroplast; Bacillariophyta
+ASV_235	0a97cb37a318b59da83f1cdcbc7909a9a80afd26	10	Bacteria		Bacteroidetes						1		1							976	rdp_ranks	Bacteria; Bacteroidetes
+ASV_236	0bab0068d06192d73fc805bf156ee49d97299b5f	10	Bacteria								0.98									2	rdp_ranks	Bacteria
+ASV_237	0c273446fd6742d364f5cde4a55e98800eacd871	10	Bacteria		Bacteroidetes	Bacteroidia	Bacteroidales				1		1	0.83	0.83					171549	rdp_ranks	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales
+ASV_238	0d0c959f3869592d74b82a50806be6d3225f1947	12	Bacteria		Bacteroidetes	Bacteroidia	Bacteroidales	Marinilabiliaceae			1		1	0.88	0.88	0.82				558415	rdp_ranks	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Marinilabiliaceae
+ASV_239	0dd06bdbd047df40d3e2e8fcaf3b73a45c18bbd4	17	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales				1		1	1	0.99					135613	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_240	0e246200dd688edd56ce6d01828ceff53d8b4e69	19	Bacteria		Proteobacteria	Gammaproteobacteria					1		1	0.99						1236	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_241	0e566def0addd7db80013b4b4cbd6d50010441d8	21	Bacteria		Bacteroidetes	Bacteroidia	Bacteroidales	Prolixibacteraceae			1		1	0.9	0.9	0.83				1471398	rdp_ranks	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Prolixibacteraceae
+ASV_242	0e9e9dd3777bd95d39df37a56fb120279cc2839a	14	Bacteria		Proteobacteria	Gammaproteobacteria					1		1	1						1236	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria
+ASV_243	0f74674422dc376deb56e6caeafeff600c6b325b	21	Bacteria		Bacteroidetes	Bacteroidia	Bacteroidales				1		1	0.81	0.81					171549	rdp_ranks	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales
+ASV_244	0fc8b69d2a7d9aec4207d86cb942afc9c9c3fa18	12	Bacteria		Bacteroidetes	Bacteroidia	Bacteroidales	Prolixibacteraceae	Maribellus		1		1	1	1	1	0.85			2678352	rdp_ranks	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Prolixibacteraceae; Maribellus
+ASV_245	1064f66928cca117903642e0bf800cac43d13659	37	Bacteria		Bacteroidetes	Flavobacteriia	Flavobacteriales	Flavobacteriaceae	Lutimonas		1		1	1	1	1	0.93			449810	rdp_ranks	Bacteria; Bacteroidetes; Flavobacteriia; Flavobacteriales; Flavobacteriaceae; Lutimonas
+ASV_246	10653b37dc4e41c9343ccba8af1aada5134a785b	11	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales				1		1	1	0.98					135613	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_247	10fc3c87f1022c2060c31e86b55fdf700a6b1b49	18	Bacteria		Bacteroidetes						1		1							976	rdp_ranks	Bacteria; Bacteroidetes
+ASV_248	13984d4722b858a6f195df0d93d286fcc75d7038	15	Bacteria		Acidobacteria	Blastocatellia	Blastocatellales	Blastocatellaceae			1		1	0.94	0.94	0.81				1748772	rdp_ranks	Bacteria; Acidobacteria; Blastocatellia; Blastocatellales; Blastocatellaceae
+ASV_249	13a4f80233cccc58f186a8e7eb8ccc1d24cfd0f2	20	Bacteria		Planctomycetes	Planctomycetacia	Pirellulales	Pirellulaceae			1		1	1	1	1				2691357	rdp_ranks	Bacteria; Planctomycetes; Planctomycetacia; Pirellulales; Pirellulaceae
+ASV_250	16516ac023e6140dba0d7857a8b352d9152936f4	21	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales	Chromatiaceae			1		1	1	1	1				1046	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales; Chromatiaceae
+ASV_251	16f436009a4567b02d15d622d39d0343845af772	17	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales				1		1	1	0.88					135613	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_252	19b3ae504efefb8c93ef0ced8a04ed4f77fc33e6	10	Bacteria								0.97									2	rdp_ranks	Bacteria
+ASV_253	1c4f815f5bebb4fcad42516ce985f1444195be76	12	Bacteria		Cyanobacteria/Chloroplast	Cyanobacteria		Family VIII			1		1	1		0.84					rdp_ranks	Bacteria; Cyanobacteria/Chloroplast; Cyanobacteria; Family VIII
+ASV_254	1f17a39c0d6f7845c8b3b7edec75d0cab2b97993	15	Bacteria		Bacteroidetes	Bacteroidia	Bacteroidales				1		1	0.92	0.92					171549	rdp_ranks	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales
+ASV_255	24033da96b86dcd3e7afdf9a45c2e2851db23f5d	11	Bacteria		Cyanobacteria/Chloroplast	Chloroplast		Chloroplast	Bacillariophyta		1		1	1		1	1			2836	rdp_ranks	Bacteria; Cyanobacteria/Chloroplast; Chloroplast; Chloroplast; Bacillariophyta
+ASV_256	2902908d4d357343f484491c49ba9dce91c38c64	10	Bacteria								1									2	rdp_ranks	Bacteria
+ASV_257	2db31a2ee6767d18a916efcd8c8669a1213285d8	12	Bacteria		Bacteroidetes	Saprospiria	Saprospirales				1		1	0.95	0.95					1936988	rdp_ranks	Bacteria; Bacteroidetes; Saprospiria; Saprospirales
+ASV_258	2f94c3eaff5935812b16987d8850b7ebf4704349	11	Bacteria		Bacteroidetes	Bacteroidia	Bacteroidales	Prolixibacteraceae			1		1	0.91	0.91	0.85				1471398	rdp_ranks	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales; Prolixibacteraceae
+ASV_259	31b7e7707cc04c4d5b2a87aaccd90056dadf7f8c	10	Bacteria		Chloroflexi	Anaerolineae	Anaerolineales	Anaerolineaceae			1		1	1	0.99	0.99				292628	rdp_ranks	Bacteria; Chloroflexi; Anaerolineae; Anaerolineales; Anaerolineaceae
+ASV_260	35c854f63752bcf773760a3665a73afcaed616d7	14	Archaea		Pacearchaeota				Pacearchaeota Incertae Sedis AR13		1		1				1				rdp_ranks	Archaea; Pacearchaeota; Pacearchaeota Incertae Sedis AR13
+ASV_261	40a075a665dda82e3665ab7d694f4c8fc7b9cfe7	12	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales				1		1	1	0.9					135613	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales
+ASV_262	411f3f130b32b3f1cc479db65f42f55514550496	12	Archaea		Euryarchaeota						1		0.95							28890	rdp_ranks	Archaea; Euryarchaeota
+ASV_263	425923d8551a1876073cd7632594dd1ea6ab677c	15	Bacteria		Proteobacteria	Gammaproteobacteria	Chromatiales	Chromatiaceae	Thiohalocapsa		1		1	1	1	1	0.87			85079	rdp_ranks	Bacteria; Proteobacteria; Gammaproteobacteria; Chromatiales; Chromatiaceae; Thiohalocapsa
+ASV_264	45819eae6a4a6b98627227e8c57291c747fa9f42	14	Bacteria								1									2	rdp_ranks	Bacteria
+ASV_265	4b84222b59c69b4ec99b1ce5cdcce7db6fd56523	10	Bacteria		Ignavibacteriae	Ignavibacteria	Ignavibacteriales	Ignavibacteriaceae			1		1	1	1	1				795749	rdp_ranks	Bacteria; Ignavibacteriae; Ignavibacteria; Ignavibacteriales; Ignavibacteriaceae
+ASV_266	4cfdc5072fe31a824e31292e9bae1e4a51f9f14d	11	Archaea		Euryarchaeota						0.98		0.82							28890	rdp_ranks	Archaea; Euryarchaeota
+ASV_267	4e2e57583fbf6b27565790672d7c36334d83f1c4	10	Bacteria		Bacteroidetes	Bacteroidia	Bacteroidales				1		1	0.94	0.94					171549	rdp_ranks	Bacteria; Bacteroidetes; Bacteroidia; Bacteroidales
+ASV_268	4e888589620b6ba4aa2a36ca56d50a8ff7244755	11	Bacteria		Proteobacteria	Alphaproteobacteria	Rhodobacterales	Rhodobacteraceae			1		1	1	0.98	0.98				31989	rdp_ranks	Bacteria; Proteobacteria; Alphaproteobacteria; Rhodobacterales; Rhodobacteraceae
+ASV_269	58cb20ca1484f5632ba3d144afa76b8e05a9ab81	14	Bacteria		Cloacimonetes				Candidatus Cloacamonas		1		0.87				0.87			456826	rdp_ranks	Bacteria; Cloacimonetes; Candidatus Cloacamonas

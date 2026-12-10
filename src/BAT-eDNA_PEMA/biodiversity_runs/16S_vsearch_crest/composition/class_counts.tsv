@@ -1,0 +1,35 @@
+taxon	lineage	n_asvs	total_reads	S1	S2
+Bacteroidia	Bacteria; Bacteroidota	67	1505	750	755
+Spirochaetia	Bacteria; Spirochaetota	1	710	367	343
+Gammaproteobacteria	Bacteria; Proteobacteria	23	484	246	238
+Polyangia	Bacteria; Myxococcota	6	235	114	121
+Gemmatimonadetes	Bacteria; Gemmatimonadota	1	116	64	52
+Dehalococcoidia	Bacteria; Chloroflexi	6	103	51	52
+Anaerolineae	Bacteria; Chloroflexi	18	91	44	47
+Alphaproteobacteria	Bacteria; Proteobacteria	14	82	46	36
+Planctomycetes	Bacteria; Planctomycetota	13	32	17	15
+Thermoanaerobaculia	Bacteria; Acidobacteriota	4	32	19	13
+Syntrophobacteria	Bacteria; Desulfobacterota	1	29	10	19
+Thermoplasmata	Archaea; Thermoplasmatota	5	27	16	11
+Nanoarchaeia	Archaea; Nanoarchaeota	7	26	15	11
+Desulfuromonadia	Bacteria; Desulfobacterota	1	18	10	8
+Ignavibacteria	Bacteria; Bacteroidota	2	16	10	6
+Actinobacteria	Bacteria; Actinobacteriota	1	14	5	9
+Clostridia	Bacteria; Firmicutes	4	14	7	7
+Acidimicrobiia	Bacteria; Actinobacteriota	5	13	6	7
+Desulfobulbia	Bacteria; Desulfobacterota	5	13	6	7
+Phycisphaerae	Bacteria; Planctomycetota	5	12	7	5
+Thermodesulfovibrionia	Bacteria; Nitrospirota	2	11	6	5
+Babeliae	Bacteria; Dependentiae	1	7	3	4
+vadinHA49	Bacteria; Planctomycetota	1	7	3	4
+Cyanobacteriia	Bacteria; Cyanobacteria	3	6	4	2
+Desulfobacteria	Bacteria; Desulfobacterota	3	6	3	3
+KD4-96	Bacteria; Chloroflexi	2	5	3	2
+Calditrichia	Bacteria; Calditrichota	1	4	3	1
+OM190	Bacteria; Planctomycetota	2	4	3	1
+Cloacimonadia	Bacteria; Cloacimonadota	1	2	1	1
+Coriobacteriia	Bacteria; Actinobacteriota	1	2	0	2
+Fibrobacteria	Bacteria; Fibrobacterota	1	2	2	0
+Iainarchaeia	Archaea; Iainarchaeota	1	2	0	2
+Kiritimatiellae	Bacteria; Verrucomicrobiota	1	2	2	0
+Unassigned		42	908	448	460

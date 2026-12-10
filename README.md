@@ -144,6 +144,7 @@ Excluded by [.gitignore](./.gitignore):
 
 - `src/BAT-eDNA_PEMA/data/dbs/`: reference databases (~8 GB, single files up to 3 GB, downloaded by `run_validation.sh`).
 - `archive/*.zip`.
+- `src/*/biodiversity_runs*/` and `src/BAT-eDNA_PEMA/data/biodiversity_synthetic/`: outputs and synthetic inputs of the `edna_biodiversity.py` validation, re-created by `run_biodiversity_validation.sh`. The results are recorded in [BAT-eDNA_PEMA/VALIDATION.md](./src/BAT-eDNA_PEMA/VALIDATION.md); the latest run (2026-12-10, on the PEMA outputs of `validation_runs_rerun_20261202-0935`) passed 36/36 unit tests, 9/9 runs and 188/188 independent checks, with results identical to the 2026-12-01 validation.
 - `*.aux.xml`: GDAL statistics files that GIS tools write next to GeoTIFFs.
 - `.session/` and `session-export-*`: AI session exports.
 - `aoi_runs/` except its [README.md](./aoi_runs/README.md) and `runner/`: the SDM, temporal-trends and habitat-diversity runs over every AOI (468 library + 8 BAT-Policy), kept local through `.git/info/exclude`.

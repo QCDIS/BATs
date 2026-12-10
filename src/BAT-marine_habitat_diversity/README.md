@@ -41,6 +41,170 @@ The EUNIS habitat codes match those in [BAT-LIST-Species_Habitats](../BAT-LIST-S
 (`eu_protected_marine_habitats.csv`, EUNIS 2022 column), so a habitat class map can be cross-checked against the
 protected habitat list.
 
+## Analysis methods
+
+This section summarises the methods as implemented in `habitat_diversity_analysis.py`. Function names are given so
+each step can be checked in the code. Defaults are the `DEFAULT_*` values in the script's `CONFIGURATION` block,
+and each can be changed per run (see [Input parameters](#input-parameters)). Other fixed settings named below
+(e.g. `KMEANS_FIT_MAX`) are constants in the same block.
+
+### 1. Workflow
+
+The same flow is drawn in [`habitat_diversity_analysis.drawio`](habitat_diversity_analysis.drawio), which opens in
+draw.io / diagrams.net. Page 1 shows the run flow, with its inputs, error exits and outputs; page 2 maps every
+function by code section.
+
+```
+AOI (bbox or GeoJSON, EPSG:4326)
+   │  resolve_aoi(), make_grid()     equal-area grid (EPSG:3035, 200 m) + padding ring
+   ▼
+inputs on the grid
+   │  fetch_bathymetry() → warp_to_grid()   EMODnet DTM elevation; land masked
+   │  fetch_habitats()   → rasterize_attr() EUSeaMap substrate / biozone / EUNIS per cell
+   │  fetch_env()        → warp_to_grid()   Bio-ORACLE seafloor temperature, salinity, current speed
+   ▼
+seabed morphology        slope_deg(), vrm(), bpi(), standardise()
+   ▼
+class schemes            landform_classes(), depth_zones(), EUSeaMap schemes, combined, kmeans()
+   ▼
+diversity                diversity_from_counts()  whole AOI, every scheme
+                         window_diversity()       moving window, primary scheme
+   ▼
+run()                    COGs, classes.csv, summary.json / summary.csv, quick-look PNG
+```
+
+### 2. Analysis grid and cells of interest
+
+| Term | Definition in the code |
+|---|---|
+| **Grid** | A regular raster in a projected CRS (`--crs`, default EPSG:3035 ETRS89-LAEA, which is **equal-area**) with square cells of `--resolution` m (default 200 m). The AOI box is projected and its edges are snapped outwards to multiples of the cell size (`make_grid()`). Every cell has the area *res*², so cell counts are areas. |
+| **Padding** | A ring of extra cells around the AOI, as wide as the outer broad-BPI radius plus one moving window (default 5 km + 9 × 200 m = 6.8 km). Slope, VRM, BPI and the moving windows at the AOI edge therefore use real seabed values instead of the array edge. Padding cells are never part of the statistics or the outputs (`Grid.inner()`). |
+| **In the AOI** | Cells whose **centre** lies inside the AOI polygon (a bbox is drawn as a densified polygon, because its straight lon/lat edges are curves in EPSG:3035). |
+| **Sea cell** | A cell with a bathymetry value and an elevation below −`--min-depth` (default: below 0 m). EMODnet also holds land heights, so land is removed here. |
+| **Valid cell** | Sea cell **and** in the AOI. All classes, diversity indices and statistics refer to valid cells only. Terrain is computed on all sea cells of the padded grid. |
+| **Classified cell** | A valid cell that has a class in the scheme concerned (code > 0). A valid cell can be unclassified, e.g. where EUSeaMap has no polygon or only a placeholder (`Na`, `Seabed`), or where a k-means feature is missing. |
+
+### 3. Preparing the inputs
+
+- **Bathymetry** (`fetch_bathymetry()`, `warp_to_grid()`): EMODnet DTM elevation (m, negative below sea level)
+  is reprojected to the grid. When a grid cell is at least `AVERAGE_RESAMPLING_FACTOR` (1.5) times larger than a
+  source cell, the **mean of all source cells** inside it is used. The source cell size is measured east–west at
+  the AOI's central latitude. Otherwise the values are **bilinearly interpolated**. For coarse grids the WCS is asked
+  for data at about one third of the grid cell (`SCALEFACTOR`), which is then averaged. For large AOIs the data are
+  downloaded in tiles of ≤ 2° and mosaicked.
+- **EUSeaMap habitats** (`fetch_habitats()`, `rasterize_attr()`): the generalised polygon layer that matches the
+  resolution (`--eusm-layer auto`: `_200` below 400 m, `_400` below 800 m, else `_800`) is reprojected to the grid.
+  For each attribute (`substrate`, `biozone`, `eunis2019d`) a cell gets the label of the polygon that covers its
+  centre. Where the generalised polygons overlap, the polygons are drawn largest first (then by feature id), so the
+  smaller polygon wins and the result does not depend on the order the server returns them in. The placeholders
+  `Na` and `Seabed` (and empty values) are treated as "no information" and leave the cell unclassified. Labels that
+  differ only in case (`SAND` / `Sand`) are merged. Class codes are numbered alphabetically by label.
+- **Seafloor environment** (`fetch_env()`): Bio-ORACLE v3 `*_baseline_*_depthmax` layers (values at the seabed),
+  last time step (2010–2019), `*_mean` variables, 0.05° grid. Missing coastal cells are first filled with the
+  **nearest valid value** on the 0.05° grid (`fill_nearest()`), then the layer is **bilinearly** interpolated to the
+  analysis grid. The coarse layers thus reach every sea cell, including the coastal cells of the finer bathymetry.
+
+### 4. Seabed morphology (`terrain_cog.tif`)
+
+*z* is the elevation (m, negative below sea level) on the grid, *Δ* the cell size (m), and *a…i* the 3 × 3
+neighbourhood of a cell (row *a b c* to the north, *e* the cell itself).
+
+| Variable | Formula | Meaning | Function |
+|---|---|---|---|
+| `depth_m` | −*z* | Water depth, positive down | `run()` |
+| `slope_deg` | arctan √[(∂z/∂x)² + (∂z/∂y)²] with **Horn (1981)** gradients ∂z/∂x = [(c + 2f + i) − (a + 2d + g)] / 8Δ, ∂z/∂y = [(a + 2b + c) − (g + 2h + i)] / 8Δ | Steepness of the seabed in degrees | `gradient_horn()`, `slope_deg()` |
+| `vrm` | 1 − ‖Σ **n**‖ / *N*, with **n** = (−∂z/∂x, −∂z/∂y, 1) / ‖(−∂z/∂x, −∂z/∂y, 1)‖ the unit surface normal, summed over the *N* sea cells of a `--vrm-window` × `--vrm-window` window (default 3 × 3) | **Vector ruggedness measure** (Sappington et al. 2007): 0 = smooth (flat *or* evenly sloping), towards 1 = rugged. It separates roughness from slope | `vrm()` |
+| `bpi_fine_m`, `bpi_broad_m` | *z* − mean(*z* of the sea cells in a ring *r*ᵢₙ ≤ *d* ≤ *r*ₒᵤₜ) | **Bathymetric position index** (Weiss 2001; Lundblad et al. 2006), in m: > 0 higher than the surroundings (bank, ridge, mound), < 0 lower (trough, channel), ≈ 0 flat or constant slope. Rings `--bpi-fine` 200–1000 m and `--bpi-broad` 1000–5000 m (radii in m ÷ Δ = cells; the centre cell is excluded when *r*ᵢₙ > 0). The ring mean is computed with FFT convolutions and is NaN-aware (land cells do not count) | `annulus()`, `bpi()` |
+| `bpi_fine_z`, `bpi_broad_z` | (BPI − mean) / SD over the valid cells of this AOI | **Standardised BPI** in SD units, so the landform threshold means "1 SD above / below the surroundings" in any area | `standardise()` |
+
+Missing neighbours along coasts and grid edges are extrapolated linearly from the opposite neighbour (2*e* − opposite;
+a missing corner lies on the plane through its two edge neighbours). This is exact on a planar surface, so slopes
+are not flattened next to land (`_neighbours()`).
+
+### 5. Habitat classification (`class_<scheme>_cog.tif`, `classes.csv`)
+
+Seven schemes, each an integer raster (0 = no data) with a `{code: label}` legend (see also [Class schemes](#class-schemes)):
+
+- **`landform`** (`landform_classes()`), a simplified Benthic Terrain Model. Rules in order of priority, with
+  *t* = `--bpi-threshold` (1.0 SD) and the standardised BPIs:
+
+  | Priority | Rule | Class |
+  |---|---|---|
+  | 1 | broad BPI ≤ −*t* | 1 Broad depression |
+  | 2 | broad BPI ≥ +*t* | 2 Broad crest / high |
+  | 3 | fine BPI ≤ −*t* | 4 Local depression |
+  | 4 | fine BPI ≥ +*t* | 5 Local crest |
+  | 5 | slope ≥ `--slope-threshold` (2°) | 3 Slope |
+  | 6 | otherwise | 6 Flat |
+- **`depth_zone`** (`depth_zones()`): bands [0, *b*₁), [*b*₁, *b*₂), …, ≥ *b*ₙ from `--depth-breaks`
+  (default 30, 80, 200, 1000 m → 5 zones). A depth equal to a break goes into the deeper band.
+- **`substrate`, `biozone`, `eunis`**: the rasterised EUSeaMap attributes (section 3).
+- **`combined`**: every combination of **zone × substrate × landform** that occurs in the AOI, e.g.
+  `Deep circalittoral | Sand | Flat`. The zone is the EUSeaMap biozone, or the depth zone when EUSeaMap is not
+  available; substrate is left out without EUSeaMap. Only cells classified in every part get a class. The part codes
+  are packed into one integer (base 1000) and the distinct values present are numbered 1, 2, 3, …
+- **`kmeans`** (`kmeans()`): unsupervised classes of cells with similar conditions.
+  - Features: `--kmeans-features`, by default depth, slope, VRM, standardised broad BPI and all environmental layers.
+  - Each feature is z-scored over the valid cells, so metres, degrees and °C weigh equally. Cells with a missing
+    feature stay unclassified.
+  - The *k* = `--n-clusters` (6) centres come from **k-means++** seeding (Arthur & Vassilvitskii 2007), followed by
+    **Lloyd iterations** (at most `KMEANS_MAX_ITER` = 100, stopping when no centre moves more than 1e-8).
+  - For speed the centres are fitted on at most `KMEANS_FIT_MAX` = 200,000 randomly sampled cells; then every
+    cell is assigned to its nearest centre.
+  - The random generator is seeded (`--seed`, 42), so runs are reproducible.
+  - Clusters are renumbered by the mean depth of their centre (K1 = shallowest), so codes are comparable between
+    runs. The labels show the centre values.
+
+### 6. Habitat diversity
+
+Habitat diversity uses the indices of species diversity, with *class* in place of *species* and *cells* in place of
+*individuals*. For one scheme, let *nᵢ* be the number of cells of class *i*, *N* = Σ *nᵢ* the classified cells and
+*pᵢ* = *nᵢ* / *N*. Unclassified cells are left out of *N*, and their share is reported separately
+(`classified_fraction` = *N* / valid cells). On the equal-area grid *pᵢ* is also the **area share** of class *i*.
+
+| Index | Formula | Meaning | Function |
+|---|---|---|---|
+| `richness` | *S* = number of classes with *nᵢ* > 0 | How many habitat classes occur | `diversity_from_counts()` |
+| `shannon` | *H′* = −Σ *pᵢ* ln *pᵢ* | Shannon entropy in nats (`SHANNON_LOG_BASE` = e): 0 for a single class; grows with more and more even classes | `diversity_from_counts()` |
+| `simpson` | *D* = 1 − Σ *pᵢ*² | Gini-Simpson: probability that two randomly drawn cells belong to different classes | `diversity_from_counts()` |
+| `inverse_simpson` | 1 / Σ *pᵢ*² | Effective number of classes of order 2 | `diversity_from_counts()` |
+| `evenness` | *J* = *H′* / ln *S* | **Pielou** evenness, 0–1 (1 = all classes equally common); undefined for *S* = 1 | `diversity_from_counts()` |
+| `effective_number` | exp(*H′*) | Number of equally common classes that would give the same *H′* (Hill number of order 1; Jost 2006) | `diversity_from_counts()` |
+
+- **Whole AOI** (`summary.json` → `diversity`, `summary.csv`, `classes.csv`): the indices above for every scheme,
+  plus a class table with cells, area (km²) and proportion of each class.
+- **Moving window** (`diversity_<primary>_cog.tif`, `window_diversity()`): for the primary scheme (`--primary-scheme`,
+  default `combined`), richness, Shannon, Gini-Simpson and Pielou evenness are computed for every cell from the
+  classes in the square `--window` × `--window` window centred on it (default 9 × 9 cells = 1.8 km at 200 m).
+  - Only classified cells of the AOI count, so windows at the AOI edge or the coast see fewer cells.
+  - A cell gets no value (nodata) when it is unclassified itself, or when fewer than `--window-min-valid` (0.5) of
+    the window's cells are classified (default: at least 41 of 81).
+  - Evenness is undefined where a window holds one class.
+  - The windows are counted class by class with box filters (`box_sum()`), not cell by cell. A brute-force
+    check is in the tests and in `tests/validate_outputs.py`.
+  - `summary.json` → `window_diversity` gives the distribution of these values over the AOI.
+
+### 7. Summary statistics (`summary.json`)
+
+For depth, slope, VRM, BPI and each environmental layer (`terrain`, `environment`), and for each moving-window
+index (`window_diversity`), `stats()` reports over the valid cells (window indices: cells with a value):
+- *n*;
+- mean and population SD;
+- min, 10th percentile, median, 90th percentile and max.
+
+`area` gives the AOI cells, sea cells, sea area (km²) and the land / no-data fraction of the AOI.
+
+### 8. Reproducibility and scale
+
+- Runs are deterministic for the same inputs and parameters: the k-means generator is seeded, and EUSeaMap polygons
+  are rasterised in a fixed order. The validation reproduces the online run offline from the bundled sample (see
+  [VALIDATION.md](VALIDATION.md)).
+- Every metric depends on the **cell size**, the **BPI radii**, the **window size** and the **class scheme**. Compare
+  AOIs only with the same settings, and scale the BPI radii with the cell size for large AOIs (see "Large AOIs"
+  under [Data sources](#data-sources-endpoints-verified-2026-12-01)).
+- The standardised BPI, and therefore the landforms, are **relative to the AOI**: the same seabed can get different
+  landforms in a small AOI and in a large one.
+
 ## Data sources (endpoints verified 2026-12-01)
 
 | Input | Default source | Access | Resolution | Licence |
@@ -234,6 +398,7 @@ docker run --rm --name bmd-bat-marine-habitat-diversity --network none --entrypo
 | File | Purpose |
 |---|---|
 | `habitat_diversity_analysis.py` | the tool |
+| `habitat_diversity_analysis.drawio` | draw.io diagram of the tool: run flow (page 1) and function map (page 2) |
 | `Dockerfile`, `requirements.txt`, `.dockerignore` | image `bmd-bat-marine-habitat-diversity:1.0.0` (python:3.12-slim-bookworm, non-root uid 1000) |
 | `data/sample_iroise/` | offline sample (EMODnet bathymetry, EUSeaMap polygons, Bio-ORACLE layers) for the Iroise Sea; provenance in `SOURCE.md` |
 | `tests/` | unit, integration and independent output checks |

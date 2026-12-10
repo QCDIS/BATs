@@ -13,6 +13,107 @@ All citations are `path:line` relative to `src/BIO-MPA-mpaeu_msdm-main/` (prefix
 
 ---
 
+## **Datasets required and their metadata**
+
+This section lists every external dataset the pipeline reads, and what is assembled from them to fit one species model. It has four tables:
+
+- **A.** sources, access and licences;
+- **B.** spatial and temporal metadata;
+- **C.** Bio-ORACLE layers in detail;
+- **D.** training data for each species model.
+
+Paths are relative to the pipeline root (`src/BIO-MPA-mpaeu_sdm-main/`). For OBIS and GBIF the licence is set per source dataset. Entries marked **(inferred)** are not stated in the code.
+
+### **A. Sources, access and licences**
+
+| # | Dataset | Provider / reference | Access (as in the code) | Version / date | Format | Licence | Used in | Role in the models |
+|---|---|---|---|---|---|---|---|---|
+| 1 | MPA Europe base files: study area (`mpa_europe_starea_v2.shp`), Marine Realms (`MarineRealms_BO.shp`), FAO zones (`World_Fao_Zones.shp`), FAO-area table (`fao_areas.parquet`) | MPA Europe / OBIS | `aws s3 cp --recursive s3://obis-maps/sdm/source/model=mpaeu/ . --no-sign-request` (`codes/p1_prepare_wd.R:16`) | study area v2 (v3 `.gpkg` used by some post scripts) | ESRI shapefile, parquet | study area: MIT (built from Marine Regions, CC BY 4.0); others not stated | P1 → all steps | Study area for the species list; realms for the fitting region; FAO areas for the `fao_confirmed` flag |
+| 2 | Marine biogeographic realms | Costello et al. 2017, *Nat. Commun.* 8:1057 **(inferred from the name)** | inside item 1 (`data/shapefiles/MarineRealms_BO.shp`, `functions/model_species.R:157`) | 30 realms **(inferred)** | shapefile | CC BY 4.0 **(inferred)** | P4 | Fitting region and mask bands 1–4 |
+| 3 | OBIS speciesgrids | OBIS ([iobis/speciesgrids](https://github.com/iobis/speciesgrids)) | DuckDB `read_parquet('s3://obis-products/speciesgrids/h3_7/*')` (`codes/get_species_list_grid.R:32`) | snapshot at run time | GeoParquet | per source dataset (CC0 / CC BY / CC BY-NC) | P2 | Candidate species list |
+| 4 | WoRMS | World Register of Marine Species, VLIZ | `worrms::wm_record` (API), batches of 50 | at run time | JSON API | CC BY 4.0 | P2 | AphiaID, taxonomy, environment flags, SDM group |
+| 5 | GBIF backbone | GBIF | `rgbif::name_backbone_checklist(strict = T)` | at run time | API | CC0 | P2 | GBIF `speciesKey` for each AphiaID |
+| 6 | OBIS full occurrence export | OBIS | `https://api.obis.org/export?complete=true` → `obis-datasets.ams3.digitaloceanspaces.com` (`codes/get_species_data_full.R:19-29`); deprecated January 2026 in favour of [obis-open-data](https://github.com/iobis/obis-open-data) | snapshot `data/raw/obis_<date>.parquet` (e.g. 20240625) | parquet | per dataset (CC0 / CC BY / CC BY-NC) | P2 → P3 | Presence (and absence) records |
+| 7 | GBIF occurrence monthly export | GBIF on AWS Open Data | `obissdm::occurrence_gbif_db(full_mode = F, …)` (`codes/get_species_data_full.R:52-54`) | monthly snapshot `data/raw/gbif_<date>/` (e.g. 20240726) | partitioned parquet | per dataset (CC0 / CC BY / CC BY-NC) | P2 → P3 | Presence records |
+| 8 | Source-dataset citation list | OBIS (MPA Europe) | `datasets_citation.json` in the repo (built by `codes/post_gen_ds_list.R`) | v1.0, 2025-02-13 | JSON (`Title`, `Source`, `Nodes`, `URL`) | — | citation | Attribution of the occurrence data |
+| 9 | Sea-path distance grid | derived (`obissdm::outqc_get_distances`) | `codes/get_distances_grid.R` → `data/distances` | built locally | RDS / zarr | — | P3 | Geographic outlier detection |
+| 10 | OBIS xylookup values | OBIS xylookup service | `obistools::lookup_xy()` (`R/outqc_environmental.R`) | at run time | API | not stated | P3 | Environmental outlier detection |
+| 11 | Mode of life | SeaLifeBase and FishBase (`rfishbase`), then WoRMS attributes | `obissdm::mp_get_ecoinfo()` (`codes/get_habitat_information.R:16-24`) | at run time → `data/species_ecoinfo.csv` | CSV | FishBase / SeaLifeBase CC BY-NC; WoRMS CC BY 4.0 | P2 → P4 | Chooses `depthmean` vs `depthsurf` (`hab_depth`) |
+| 12 | FishBase / SeaLifeBase native FAO areas | FishBase, SeaLifeBase | `rfishbase::species()` + item 1 FAO table (`R/mp_standardize.R:700-740`) | at run time | parquet / API | CC BY-NC | P3 | `fao_confirmed` column only (not used to filter) |
+| 13 | **Bio-ORACLE v3** ocean layers (table C) | Bio-ORACLE (Assis et al. 2024, *Global Ecol. Biogeogr.* 33:e13813) | ERDDAP `https://erddap.bio-oracle.org`, via `biooracler::download_layers` (`codes/get_env_data.R:29-80`) | v3.0 | NetCDF → GeoTIFF | CC BY 4.0 | P2 → P3/P4 | Predictor variables and the 0.05° base grid |
+| 14 | Bio-ORACLE v3 terrain: `bathymetry_mean`, `slope`, `terrain_ruggedness_index` (→ `rugosity`) | Bio-ORACLE | `terrain_characteristics` dataset, same ERDDAP | v3.0 | GeoTIFF | CC BY 4.0 | P2 → P4 | Predictors; bathymetry also sets the depth limits of `fit_region` and is the base of the mask |
+| 15 | Wave fetch | Figshare article 8668127 | `https://figshare.com/ndownloader/articles/8668127/versions/1` (`codes/get_add_env_data.R:15`) | version 1 | GeoTIFF | not stated | P2 → P4 | `wavefetch` in the `coastal` hypothesis |
+| 16 | Estuaries 2003 v2 | UNEP-WCMC / Sea Around Us (Alder 2003) | manual download from `https://data.unep-wcmc.org/datasets/23` (`codes/get_add_env_data.R:79-80`) | v2 | shapefile | UNEP-WCMC terms (non-commercial) **(inferred)** | P2 | `distestuary` (built but unused) |
+| 17 | Derived distance layers: `distcoast`, `seaicedist_*` | derived from items 13–14 | `codes/get_add_env_data.R:53-133` | built locally | GeoTIFF | — | P2 → P4 | `distcoast` for seabirds only; `seaicedist` unused |
+| 18 | Post-processing areas: EEZ and protected-seas cells (`eez_cell.rds`, `eez_h3.rds`, `protseas_cell.rds`, `protseas_h3.rds`) | MPA Europe (from Marine Regions EEZ and ProtectedSeas **(inferred)**) | inside item 1 | — | RDS | not stated | post_* only | Richness/habitat summaries; not used by the SDMs |
+
+### **B. Spatial and temporal metadata**
+
+All grids are EPSG:4326 (WGS 84, longitude/latitude). The model grid is the Bio-ORACLE v3 grid: 0.05° cells, 7,200 × 3,600, from −180 to 180° E and −90 to 90° N. A 0.05° cell is about 5.6 km north–south and 5.6 km × cos(latitude) east–west, so about 3.6 km at 50° N.
+
+| # | Dataset | Spatial coverage | Bounding box (W, S, E, N) | Grid / spatial unit | Time coverage | Fields or variables used |
+|---|---|---|---|---|---|---|
+| 1 | MPA Europe study area | European seas: NE Atlantic, Baltic, Mediterranean, Black Sea, Arctic part | v3 polygon: −35.59, 24.58, 41.80, 84.14 (computed from the bundled `data/aoi/study_area/mpaeu_study_area.geojson`). v2, used by the pipeline, not checked. Pipeline rectangle with a 5° margin: −41, 20, 47, 89 (`codes/prepare_envdata.R`, defined but not applied) | polygon | static | geometry |
+| 2 | Marine Realms | global ocean | −180, −90, 180, 90 | 30 polygons **(inferred)** | static | realm polygons intersected with the records |
+| 3 | OBIS speciesgrids | global (queried for the study area only) | study area (item 1) | H3 resolution 7 hexagons (mean area ≈ 5.2 km², edge ≈ 1.4 km) | all years in OBIS + GBIF at the snapshot date | `species`, `AphiaID`, `source_obis`, `source_gbif` |
+| 4–5 | WoRMS, GBIF backbone | global taxonomy | — | taxon | at run time | `AphiaID`, `kingdom`…`species`, `rank`, `isMarine`/`isBrackish`/`isFreshwater`/`isTerrestrial`, `gbif_speciesKey` |
+| 6–7 | OBIS and GBIF occurrences | **global**: all records of each listed species, not clipped to Europe | −180, −90, 180, 90 | points (`decimalLongitude`, `decimalLatitude`), then 1 per 0.05° cell | download: all years up to the snapshot (OBIS 2024-06, GBIF 2024-07). Used: **year ≥ 1950** (`mp_standardize` default `min_year = 1950`, not overridden in `codes/prepare_dataqc.R:36-41`) | coordinates, `year`, `basisOfRecord`, `datasetID`, `absence`, `minimumDepthInMeters` |
+| 9 | Sea-path distance grid | global ocean | −180, −90, 180, 90 | 0.05° base aggregated to **0.8°** (`agg_res = 0.8`, `codes/get_distances_grid.R:24`) | static | distances between ocean cells |
+| 10 | OBIS xylookup | global | — | point lookup | static climatologies **(inferred)** | `bathymetry`, `sstemperature`, `sssalinity`, `shoredistance` |
+| 11–12 | Mode of life; native FAO areas | per species; FAO major fishing areas | — | species; FAO area polygons (0.2° buffer) | at run time | `mode_life`; FAO `AreaCode` |
+| 13 | Bio-ORACLE v3 ocean layers | global ocean | −180, −90, 180, 90 | **0.05°, 7,200 × 3,600**; two depth layers: `depthsurf` (surface) and `depthmean` (mean over the water column at the seafloor depth) | current: decades 2000 and 2010 (2000–2020; dataset baselines end in 2018–2020, table C). Future: `dec50` = 2030 + 2040 decades (2030–2050), `dec100` = 2080 + 2090 (2080–2100). Each period is the mean of its two decades (`average_time = T`) | table C |
+| 14 | Bio-ORACLE terrain | global ocean | −180, −90, 180, 90 | 0.05° | static (time stamp 1970-01-01) | `bathymetry_mean` (m, negative below sea level), `slope`, `rugosity` |
+| 15 | Wave fetch | **European study area only** | extent of `mpa_europe_starea_v2.shp` (`codes/get_add_env_data.R:37-40`) | mosaicked and resampled to the 0.05° grid | static | `wavefetch` |
+| 16 | Estuaries | global coasts | −180, −90, 180, 90 | points → 0.05° distance grid (aggregated × 2 for the computation) | 2003 | `distestuary` |
+| 17 | `distcoast`, `seaicedist_*` | global ocean | −180, −90, 180, 90 | 0.05° (`distcoast` computed at × 4 aggregation, 0.2°, then disaggregated) | `distcoast` static; `seaicedist` per scenario/period of `siconc` | km |
+| 18 | EEZ / protected seas | Europe | study area | 0.05° cells and H3 cells | — | area IDs |
+
+### **C. Bio-ORACLE v3 layers downloaded**
+
+Dataset IDs as in `codes/get_env_data.R:29-46`. Each is downloaded for `depthsurf` and `depthmean` (no `depthmax`), with statistics `min`, `mean` and `max`, for the current period and 5 SSPs × 2 periods. The future ID replaces `baseline_2000_20xx` with `<ssp>_2020_2100`. Units are those of Bio-ORACLE v3 **(inferred: they are not in the code)**.
+
+| Variable | Bio-ORACLE dataset ID (current) | Baseline years | Unit | In `sdm_conf.yml` hypotheses |
+|---|---|---|---|---|
+| Sea water temperature `thetao` | `thetao_baseline_2000_2019_depthsurf` | 2000–2019 | °C | `thetao_max` (all groups); `thetao_range` (others; surface only, also `ltmin`/`ltmax` downloaded) |
+| Salinity `so` | `so_baseline_2000_2019_depthsurf` | 2000–2019 | PSU | `so_min` (photosynthesizers, mammals, others) |
+| Sea water speed `sws` | `sws_baseline_2000_2019_depthsurf` | 2000–2019 | m s⁻¹ | `sws_max` (all groups) |
+| Dissolved oxygen `o2` | `o2_baseline_2000_2018_depthsurf` | 2000–2018 | mmol m⁻³ | `o2_min` (others) |
+| Nitrate `no3` | `no3_baseline_2000_2018_depthsurf` | 2000–2018 | mmol m⁻³ | `no3_min` (photosynthesizers) |
+| Photosynthetically active radiation `PAR_mean` | `PAR_mean_baseline_2000_2020_depthsurf` | 2000–2020 | E m⁻² day⁻¹ | `par_min` (photosynthesizers) |
+| Sea-ice concentration `siconc` | `siconc_baseline_2000_2020_depthsurf` | 2000–2020 | fraction | `siconc_max` (seabirds, mammals); `seaicedist` |
+| Air temperature `tas` | `tas_baseline_2000_2020_depthsurf` | 2000–2020 | °C | `tas_mean` (seabirds) |
+| Phytoplankton `phyc` | `phyc_baseline_2000_2020_depthsurf` | 2000–2020 | mmol m⁻³ | not used |
+| pH `ph` | `ph_baseline_2000_2018_depthsurf` | 2000–2018 | — | not used |
+| Diffuse attenuation `KDPAR_mean` (→ `kd`) | `KDPAR_mean_baseline_2000_2020_depthsurf` | 2000–2020 | m⁻¹ | not used |
+| Chlorophyll `chl` | `chl_baseline_2000_2018_depthsurf` | 2000–2018 | mg m⁻³ | not used (depthmean files deleted: no future layers) |
+| Silicate `si` | `si_baseline_2000_2018_depthsurf` | 2000–2018 | mmol m⁻³ | not used |
+| Mixed-layer depth `mlotst` | `mlotst_baseline_2000_2019_depthsurf` | 2000–2019 | m | not used |
+| Terrain `bathymetry_mean`, `slope`, `terrain_ruggedness_index` | `terrain_characteristics` | static | m; °; — | `bathymetry_mean` (all groups); `rugosity` (coastal/complexity) |
+
+The current period requests the 2000 and 2010 decades, but the baselines of `o2`, `no3`, `ph`, `chl` and `si` end in 2018. Bio-ORACLE's last baseline decade is therefore shorter for these variables.
+
+### **D. Training data for each species model**
+
+This is what `model_species()` (`functions/model_species.R`) assembles from the datasets above before fitting one species.
+
+| Component | Built from | Spatial support | Time | Size / rule | Code |
+|---|---|---|---|---|---|
+| **Presence records (fit points)** | OBIS + GBIF (items 6–7) after QC | 1 point per 0.05° cell, global; then thinned at the first non-autocorrelated distance (5 km classes to 200 km, thinning only if ≥ 10 km) | year ≥ 1950 (no time matching with the environment) | ≥ 30 for full models, 10–29 for ESM; `model_fit_points` in `log.json` | `R/mp_standardize.R`, `outqc_sac_mantel` (`functions/model_species.R:188-195`) |
+| QC applied to presences | items 6–7, 9, 10 | — | — | geohash-6 + year duplicates removed; land points moved to the nearest sea cell or dropped; fossil and living specimens dropped; geographic outliers (isolation forest) and bathymetry outliers (MAD) dropped, ≤ 1 % each | `R/mp_standardize.R:126` |
+| **Evaluation points** | one whole source dataset held out | 1 per 0.05° cell | year ≥ 1950 | high-spread dataset with ≤ 10 % of the cells; often none; `model_eval_points` | `R/mp_standardize.R:68-100` |
+| Absence records | OBIS/GBIF records flagged as absences | 1 per 0.05° cell, cells without presences | year ≥ 1950 | stored as `absence_points` in the species parquet, **not used for fitting** | `functions/components_model_species.R:1350` |
+| **Background / quadrature points** | random 0.05° cells of the fitting region | inside `fit_region` | same period as the predictors | max(10,000, 1 % of the cells in the fitting region), or 2 × presences if more; `background_size` | `.cm_calc_quad`, `R/mp_prepare_data.R:57-77` |
+| **Fitting region** (where background is drawn) | Marine Realms (item 2) + bathymetry (item 14) + wave fetch for coastal species | realms with records + realms within 0.2°, ∩ depth range of the records ± 50 m | static | mask band 3 (`fit_region`); `ecoregions`, `range_depth` in `log.json` | `.cm_check_ecoregions` |
+| **Predictors** | Bio-ORACLE (items 13–14), wave fetch, `distcoast` | 0.05° | current = 2000–2020 mean | 5–8 variables of one hypothesis from `sdm_conf.yml`, chosen by RF CV; `depthmean` for benthic/demersal species, `depthsurf` otherwise; `bathymetry_mean`/`distcoast` dropped for species shallower than 50 m | `get_envofgroup`, `sdm_multhypo` |
+| **Cross-validation blocks** | presences + background | square grid; size from the variogram range of the predictors, 0.2–20° | — | 5 folds, 300 (or 800) random assignments, the most balanced kept | `get_block_grid`, `mp_prepare_blocks` |
+| **Projection layers** | Bio-ORACLE future layers | 0.05°, global (Europe only for coastal species) | 11 scenarios: current, SSP1-2.6/2-4.5/3-7.0/4-6.0/5-8.5 × 2030–2050 and 2080–2100 | same variables; static layers and layers without a projection kept at their current values | `.cm_predict_models` |
+
+Items 1–2 and 18 are fetched in bulk from the MPA Europe source bucket. Items 3–7 and 10–12 are read live, so a re-run today would use a different snapshot from the published models. Use `log.json` (`model_date`) and `datasets_citation.json` (2025-02-13) to tie a published model to its data. The citation list counts 28,119 source datasets: 23,998 from GBIF, 1,476 from OBIS and 2,645 in both.
+
+The occurrence records span 1950 to the 2024 snapshots, while the "current" environment is the 2000–2020 mean. Records are not matched to the environment of their year, so the models describe a long-term niche rather than a contemporary one.
+
+---
+
 ## **1. Overview of the data flow**
 
 ```mermaid
@@ -326,7 +427,7 @@ The pipeline is run from the repository root in four steps. The README also name
 
 Not called by any `p*` script but needed: `codes/get_distances_grid.R`, which pre-computes the sea-path distances that the geographic outlier QC reads.
 
-The external datasets each step needs are listed, with their metadata, in [3.10](#310-datasets-required-and-their-metadata).
+The external datasets each step needs are listed, with their metadata, in [Datasets required and their metadata](#datasets-required-and-their-metadata) at the top of this guide.
 
 ### **3.2 Species list and groups**
 
@@ -509,33 +610,6 @@ All except the groups and variables are hard-coded in R, not in the YAML.
 9. RF is named `rf_classification_ds` in STAC/S3 but `rf_ds_classification` in `post_restrict.R` and `post_proc_functions.R`.
 10. `model_fit.R` does not skip `all_failed`/`no_data` on relaunch.
 11. `get_habitat_information.R:70` contains an interactive `View()` call.
-
-### **3.10 Datasets required and their metadata**
-
-Every external dataset the pipeline reads, in the order it is needed. Paths are relative to the pipeline root (`src/BIO-MPA-mpaeu_sdm-main/`). Licences are those of the providers; for OBIS and GBIF the licence is set per source dataset. Entries marked **(inferred)** are not stated in the code.
-
-| # | Dataset | Provider / reference | Access (as in the code) | Version / date | Coverage and resolution | Format | Licence | Used in | Role in the models |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | MPA Europe base files: study area (`mpa_europe_starea_v2.shp`), Marine Realms (`MarineRealms_BO.shp`), FAO zones (`World_Fao_Zones.shp`), FAO-area table (`fao_areas.parquet`) | MPA Europe / OBIS | `aws s3 cp --recursive s3://obis-maps/sdm/source/model=mpaeu/ . --no-sign-request` (`codes/p1_prepare_wd.R:16`) | study area v2 (v3 `.gpkg` used by some post scripts) | Europe (study area); global (realms, FAO) | ESRI shapefile, parquet | not stated | P1 → all steps | Study area for the species list; realms → `native_ecoregions`, `fit_ecoregions`, `fit_region`; FAO areas → `fao_confirmed` flag |
-| 2 | Marine biogeographic realms | Costello et al. 2017, *Nat. Commun.* 8:1057 **(inferred from the name)** | inside item 1 (`data/shapefiles/MarineRealms_BO.shp`, `functions/model_species.R:157`) | 30 realms **(inferred)** | global ocean | shapefile | CC BY 4.0 **(inferred)** | P4 | Fitting region and mask bands 1–4 |
-| 3 | OBIS speciesgrids | OBIS ([iobis/speciesgrids](https://github.com/iobis/speciesgrids)) | DuckDB `read_parquet('s3://obis-products/speciesgrids/h3_7/*')` (`codes/get_species_list_grid.R:32`) | snapshot at run time | global; H3 resolution 7 cells (≈ 5 km²); OBIS + GBIF records | GeoParquet | per source dataset (CC0 / CC BY / CC BY-NC) | P2 | Candidate species list (species with records in the study area) |
-| 4 | WoRMS | World Register of Marine Species, VLIZ | `worrms::wm_record` (API), batches of 50 | at run time | global, marine taxa | JSON API | CC BY 4.0 | P2 | AphiaID, taxonomy, environment flags; SDM group via `sdm_conf.yml` |
-| 5 | GBIF backbone | GBIF | `rgbif::name_backbone_checklist(strict = T)` | at run time | global | API | CC0 (backbone) | P2 | GBIF `speciesKey` for each AphiaID |
-| 6 | OBIS full occurrence export | OBIS | `https://api.obis.org/export?complete=true` → `obis-datasets.ams3.digitaloceanspaces.com` (`codes/get_species_data_full.R:19-29`); deprecated January 2026 in favour of [obis-open-data](https://github.com/iobis/obis-open-data) | snapshot (`data/raw/obis_<date>.parquet`, e.g. 20240625) | global, all years | parquet | per dataset (CC0 / CC BY / CC BY-NC) | P2 → P3 | Presence (and absence) records |
-| 7 | GBIF occurrence monthly export | GBIF on AWS Open Data | `obissdm::occurrence_gbif_db(full_mode = F, …)` (`codes/get_species_data_full.R:52-54`) | monthly snapshot (`data/raw/gbif_<date>/`, e.g. 20240726) | global, all years; subset to the species list | partitioned parquet | per dataset (CC0 / CC BY / CC BY-NC) | P2 → P3 | Presence records |
-| 8 | Source-dataset citation list | OBIS (MPA Europe) | `datasets_citation.json` in the repo (built by `codes/post_gen_ds_list.R`) | v1.0, 2025-02-13 | 28,119 datasets: 23,998 GBIF, 1,476 OBIS, 2,645 both | JSON (`Title`, `Source`, `Nodes`, `URL`) | — | citation | Attribution of the occurrence data |
-| 9 | Sea-path distance grid | derived (`obissdm::outqc_get_distances`) | `codes/get_distances_grid.R` → `data/distances` | built locally | global; `agg_res = 0.8` | RDS / zarr | — | P3 | Geographic outlier detection in `mp_standardize` |
-| 10 | OBIS xylookup values (bathymetry, SST, SSS, shore distance) | OBIS xylookup service | `obistools::lookup_xy()` (`R/outqc_environmental.R`) | at run time | point values | API | not stated | P3 | Environmental outlier detection (default: bathymetry, MAD) |
-| 11 | Mode of life (benthic / pelagic / …) | SeaLifeBase and FishBase (`rfishbase`), then WoRMS attributes | `obissdm::mp_get_ecoinfo()` (`codes/get_habitat_information.R:16-24`) | at run time → `data/species_ecoinfo.csv` | per species (gap-filled from genus and family) | CSV | FishBase / SeaLifeBase CC BY-NC; WoRMS CC BY 4.0 | P2 → P4 | Chooses `depthmean` vs `depthsurf` (`hab_depth`) |
-| 12 | FishBase / SeaLifeBase native FAO areas | FishBase, SeaLifeBase | `rfishbase::species()` + item 1 FAO table (`R/mp_standardize.R:700-740`) | at run time | FAO major fishing areas | parquet / API | CC BY-NC | P3 | `fao_confirmed` column only (not used to filter) |
-| 13 | **Bio-ORACLE v3** ocean layers: `thetao`, `so`, `PAR_mean`, `phyc`, `ph`, `sws`, `siconc`, `o2`, `KDPAR_mean`, `no3`, `chl`, `tas`, `si`, `mlotst` | Bio-ORACLE (Assis et al. 2024, *Global Ecol. Biogeogr.* 33:e13813) | ERDDAP `https://erddap.bio-oracle.org`, via `biooracler::download_layers` (`codes/get_env_data.R:29-74`); IDs such as `thetao_baseline_2000_2019_depthsurf`, future `thetao_ssp245_2020_2100_depthsurf` | v3.0 | global, **0.05°**, EPSG:4326; layers `depthsurf` and `depthmean`; statistics min/mean/max (thetao also range/ltmin/ltmax, surface only); current = 2000+2010 decades, `dec50` = 2030+2040, `dec100` = 2080+2090, averaged; SSP1-2.6, 2-4.5, 3-7.0, 4-6.0, 5-8.5 | NetCDF → GeoTIFF | CC BY 4.0 | P2 → P3/P4 | Predictor variables (table 3.2) and the 0.05° base grid |
-| 14 | Bio-ORACLE v3 terrain: `bathymetry_mean`, `slope`, `terrain_ruggedness_index` (→ `rugosity`) | Bio-ORACLE | `terrain_characteristics` dataset, same ERDDAP | v3.0 | global, 0.05°, static | GeoTIFF | CC BY 4.0 | P2 → P4 | Predictors; bathymetry → depth limits of `fit_region` and the mask base |
-| 15 | Wave fetch | Figshare article 8668127 | `https://figshare.com/ndownloader/articles/8668127/versions/1` (`codes/get_add_env_data.R:15`) | version 1 | tiles mosaicked, resampled to the 0.05° grid and **cropped to the study area** (Europe only) | GeoTIFF | not stated | P2 → P4 | `wavefetch` in the `coastal` hypothesis |
-| 16 | Estuaries 2003 v2 | UNEP-WCMC / Sea Around Us (Alder 2003) | manual download from `https://data.unep-wcmc.org/datasets/23` → `data/raw/estuaries2003_v2/` (`codes/get_add_env_data.R:79-80`) | v2 | global points | shapefile | UNEP-WCMC terms (non-commercial) **(inferred)** | P2 | `distestuary` (built but not used in `sdm_conf.yml`) |
-| 17 | Derived distance layers: `distcoast`, `seaicedist_*` | derived from items 13–14 | `codes/get_add_env_data.R:53-133` | built locally | 0.05°, km | GeoTIFF | — | P2 → P4 | `distcoast` for seabirds only; `seaicedist` unused |
-| 18 | Post-processing areas: EEZ and protected-seas cells (`eez_cell.rds`, `eez_h3.rds`, `protseas_cell.rds`, `protseas_h3.rds`) | MPA Europe (from Marine Regions EEZ and ProtectedSeas **(inferred)**) | inside item 1 | — | Europe | RDS | not stated | post_* only | Richness/habitat summaries; not used by the SDMs |
-
-Items 1–2 and 18 are fetched in bulk from the MPA Europe source bucket; items 3–7 and 10–12 are read live, so a re-run today gives a different snapshot from the published models. Use `log.json` (`model_date`) and `datasets_citation.json` (2025-02-13) to tie a published model to its data.
 
 ---
 

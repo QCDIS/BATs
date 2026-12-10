@@ -53,6 +53,7 @@ BATs/
 ├── docs/                                     # policy framework, Natura 2000 map, plans, scan reports, background PDFs
 ├── archive/                                  # zipped upstream repos (not in Git) and two prototype scripts
 ├── AGENTS.md                                 # guidance for coding agents: conventions, validation, shared data
+├── knowledge-graph.png                       # image of the knowledge graph shown in this README
 ├── BMD-Slack.md                              # list of freshwater and marine BATs (WP5 channel, 2026-10-30)
 └── LICENSE                                   # Apache 2.0
 ```
@@ -100,6 +101,7 @@ summary and main communities. Rebuild it with `/graphify` in Claude Code.
 - [LIST-Species_Habitats.xlsx](./docs/LIST-Species_Habitats.xlsx): the four species and habitat lists in one workbook (`eu_directives`, `mpaeu_s3_sdm_species`, `eu_protected_marine_species`, `eu_protected_marine_habitats`), for reading in Excel.
 - [Biodiversity indicators guide](./docs/DOCS-biodiversity_indicators.html): how to select, calculate and interpret biodiversity indicators for SDM-based BMD work (companion to the `biodiversity-indicators` skill). Switch between English, 简体中文 or both (bilingual) with the buttons in the header or `?lang=en|zh|both`.
 - [PlutoF DNA and eDNA research guide](./docs/DOCS-plutof_dna_edna_research_guide.html): the DNA and eDNA data types in PlutoF and how to use them for research, in English, 简体中文 or both (buttons in the header or `?lang=en|zh|both`).
+- [How the MPA Europe SDMs are made](./docs/DOCS-obissdm_mpaeu_sdm.md): guide to the `obissdm` R package and the `mpaeu_sdm` pipeline behind the published SDMs, the datasets they need, and what each file BAT-SDM_MPAEU reads means; with a data-flow diagram ([draw.io](./docs/DOCS-obissdm_mpaeu_sdm_dataflow.drawio), [PNG](./docs/DOCS-obissdm_mpaeu_sdm_dataflow.drawio.png)).
 - [biomod2 workflow functions diagram](./docs/SCHEMA_BIOMOD2_WORKFLOW_functions.png): the biomod2 ensemble SDM workflow, from the [MarineSDMs book](https://marinebon.org/MarineSDMs/ensemble.html).
 - [GBIF vs. OBIS](./docs/DOCS-GBIF-OBIS_WoRMS.md): how the two handle taxonomic names and identifiers (WoRMS).
 

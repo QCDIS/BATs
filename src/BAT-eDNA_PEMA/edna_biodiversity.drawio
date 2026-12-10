@@ -1,0 +1,139 @@
+<mxfile host="Electron" agent="Claude Code">
+  <diagram id="edna-biodiversity-dataflow" name="edna_biodiversity.py data flow">
+    <mxGraphModel dx="1600" dy="1210" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1210" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#555555;" value="&lt;b style=&#x27;font-size:16px&#x27;&gt;BAT-eDNA_PEMA · edna_biodiversity.py&lt;/b&gt;&lt;br&gt;Data flow from the ASV/OTU table of pema_edna.py to composition, diversity, species detections and Darwin Core occurrences. Function names in &lt;i&gt;italics&lt;/i&gt;; dashed = optional inputs and paths. No network needed." vertex="1">
+          <mxGeometry x="20" y="10" width="1500" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="L1" parent="1" style="swimlane;html=1;startSize=26;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;rounded=1;" value="1 · Parameters and inputs  (main → resolve_params → run)" vertex="1">
+          <mxGeometry x="20" y="60" width="1560" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="P1" parent="L1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;" value="&lt;b&gt;Parameters&lt;/b&gt;&lt;br&gt;OPTIONS table: CLI &amp;gt; EDNA_BIO_* env vars &amp;gt; --config &amp;gt; defaults&lt;br&gt;&lt;i&gt;build_parser() · resolve_params() · validate_params()&lt;/i&gt;&lt;br&gt;bad value → exit 2" vertex="1">
+          <mxGeometry x="15" y="40" width="290" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="P2" parent="L1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;" value="&lt;b&gt;PEMA results&lt;/b&gt; (--input)&lt;br&gt;outdir · *_assignment/ · or any table (ID, samples, Taxonomy)&lt;br&gt;side files: parameters_used.json, run_summary.json, *_contingency_hash.tsv, representatives, rdp_assignments.txt / search.hits, ncbi_taxonomy/&lt;br&gt;&lt;i&gt;locate_inputs() · read_abundance_table()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="330" y="40" width="430" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="P3" parent="L1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;dashed=1;" value="&lt;b&gt;Sample metadata&lt;/b&gt; (--metadata)&lt;br&gt;sample · lat/lon · date · depth · site · ecosystem&lt;br&gt;column aliases, range checks&lt;br&gt;&lt;i&gt;load_metadata()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="1310" y="40" width="235" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="P4" parent="L1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;dashed=1;" value="&lt;b&gt;EU protected species list&lt;/b&gt;&lt;br&gt;(--protected-list, BAT-LIST-Species_Habitats)&lt;br&gt;&lt;i&gt;load_protected_list()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="790" y="40" width="230" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="P5" parent="L1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;dashed=1;" value="&lt;b&gt;MPA Europe species list&lt;/b&gt;&lt;br&gt;(--species-list, BAT-SDM_MPAEU) AphiaIDs&lt;br&gt;&lt;i&gt;load_species_list()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="1050" y="40" width="230" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="L2" parent="1" style="swimlane;html=1;startSize=26;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;rounded=1;" value="2 · Taxonomy → ranks domain … species  (parse_taxonomy)" vertex="1">
+          <mxGeometry x="20" y="255" width="1560" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="R1" parent="L2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;RDP runs&lt;/b&gt;&lt;br&gt;RDP&#x27;s own rank labels + bootstrap confidences, run&#x27;s cut-off re-applied; used when the lineage matches the Taxonomy column&lt;br&gt;&lt;i&gt;read_rdp_assignments()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="15" y="40" width="230" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="R2" parent="L2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;crest4 / other tables&lt;/b&gt;: ranks inferred&lt;br&gt;domain/kingdom by name · species = binomial · phylum by list or -ota/-mycota/-phyta · family -idae/-aceae · class/order in between&lt;br&gt;&lt;i&gt;parse_lineage_heuristic()&lt;/i&gt; + best-hit identity &lt;i&gt;read_crest_identity()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="260" y="40" width="300" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="R3" parent="L2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;dashed=1;" value="&lt;b&gt;--rank-labels&lt;/b&gt;&lt;br&gt;fixed rank per lineage level (&#x27;-&#x27; = skip)&lt;br&gt;&lt;i&gt;parse_lineage_labels()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="575" y="40" width="185" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="R4" parent="L2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;Per ASV/OTU&lt;/b&gt;: name at each rank · confidence · identity · NCBI taxid → asv_taxonomy_ranks.tsv" vertex="1">
+          <mxGeometry x="15" y="160" width="745" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="L3" parent="1" style="swimlane;html=1;startSize=26;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;rounded=1;" value="3 · Analyses  (run)" vertex="1">
+          <mxGeometry x="20" y="515" width="1560" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="A1" parent="L3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" value="&lt;b&gt;Composition&lt;/b&gt; → composition/&lt;br&gt;reads and % of the sample per taxon, at every rank (Unassigned kept)&lt;br&gt;% of reads assigned per rank&lt;br&gt;&lt;i&gt;aggregate() · composition()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="15" y="45" width="290" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="A2" parent="L3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" value="&lt;b&gt;Diversity&lt;/b&gt; → diversity/&lt;br&gt;unit: ASVs or a rank (--diversity-level)&lt;br&gt;optional rarefaction to even depth (--rarefy, seed)&lt;br&gt;alpha: richness · Shannon · Simpson · inverse Simpson · Pielou · Chao1 · Good&#x27;s coverage&lt;br&gt;beta: Bray-Curtis (proportions) · Jaccard → PCoA&lt;br&gt;rarefaction curves (Hurlbert)&lt;br&gt;&lt;i&gt;rarefy_counts() · alpha_metrics() · bray_curtis() · jaccard() · pcoa() · expected_richness()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="330" y="45" width="420" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="A3" parent="L3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" value="&lt;b&gt;Species detection&lt;/b&gt; → detection/&lt;br&gt;drop ASVs &amp;lt; --min-confidence (RDP) or &amp;lt; --min-identity (crest4); sum per species (or genus)&lt;br&gt;detected: reads ≥ --min-reads (2) and ≥ --min-relative-abundance % of the sample&lt;br&gt;names matched to the lists: AphiaID · protection · MPA Europe taxonid&lt;br&gt;&lt;i&gt;detections() · name_key()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="790" y="45" width="390" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="A4" parent="L3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" value="&lt;b&gt;Occurrences&lt;/b&gt; → occurrence/&lt;br&gt;Darwin Core record per detected species × sample, joined to metadata&lt;br&gt;+ DNA-derived data extension&lt;br&gt;+ SDM presence points&lt;br&gt;&lt;i&gt;occurrences()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="1200" y="45" width="345" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="L4" parent="1" style="swimlane;html=1;startSize=26;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;rounded=1;" value="4 · Plots  (make_plots → plots/, matplotlib Agg)" vertex="1">
+          <mxGeometry x="20" y="795" width="1560" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="G1" parent="L4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d79b00;fontSize=11;" value="composition_&amp;lt;rank&amp;gt;.png&lt;br&gt;&lt;i&gt;plot_composition()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="15" y="40" width="230" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="G2" parent="L4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d79b00;fontSize=11;" value="alpha_diversity.png&lt;br&gt;&lt;i&gt;plot_alpha()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="260" y="40" width="230" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="G3" parent="L4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d79b00;fontSize=11;" value="pcoa_braycurtis.png · pcoa_jaccard.png&lt;br&gt;&lt;i&gt;plot_pcoa()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="505" y="40" width="250" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="G4" parent="L4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d79b00;fontSize=11;" value="rarefaction_curves.png&lt;br&gt;&lt;i&gt;plot_rarefaction()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="770" y="40" width="230" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="N4" parent="L4" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#555555;" value="Coloured and shaped by --group-column (default ecosystem, else site); skipped with --no-plots or without matplotlib (WARN)." vertex="1">
+          <mxGeometry x="1015" y="40" width="240" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="L5" parent="1" style="swimlane;html=1;startSize=26;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;rounded=1;" value="5 · Checks and outputs  (run → outdir)" vertex="1">
+          <mxGeometry x="20" y="945" width="1170" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="O1" parent="L5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" value="&lt;b&gt;Consistency checks&lt;/b&gt; → summary.json&lt;br&gt;ranks sum to sample totals · relative abundance 100 % · distances symmetric, 0–1 · richness ≤ units · equal rarefied depth · detection reads ≤ sample reads · occurrences = detections · total = PEMA run_summary.json" vertex="1">
+          <mxGeometry x="15" y="45" width="380" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="O2" parent="L5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" value="&lt;b&gt;summary.json · summary.csv&lt;/b&gt;&lt;br&gt;parameters · inputs · per-sample reads, alpha, top phyla, detections, metadata · beta matrices + PCoA % · detected taxa (AphiaID, protection, SDM taxonid) · warnings&lt;br&gt;+ parameters_used.json · edna_biodiversity.log" vertex="1">
+          <mxGeometry x="420" y="45" width="360" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="O3" parent="L5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;dashed=1;" value="&lt;b&gt;Use downstream&lt;/b&gt;&lt;br&gt;BAT-SDM_MPAEU: --taxonid from mpaeu_sdm_taxonids, overlay sdm_presence_points.csv&lt;br&gt;OBIS / GBIF: occurrences_dwc.csv + dna_derived_data.csv" vertex="1">
+          <mxGeometry x="810" y="45" width="340" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="L6" parent="1" style="swimlane;html=1;startSize=26;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;rounded=1;" value="Exit codes (main)" vertex="1">
+          <mxGeometry x="1210" y="945" width="370" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="X1" parent="L6" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;fontSize=11;" value="0 ok&lt;br&gt;1 input error (BioError; ERROR line in edna_biodiversity.log)&lt;br&gt;2 invalid option (OptionError, argparse)&lt;br&gt;3 finished, but a consistency check failed" vertex="1">
+          <mxGeometry x="15" y="45" width="340" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="P2" target="R2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="P2" target="R1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.155;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="R1" target="R4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.53;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="R2" target="R4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.88;entryY=0;entryDx=0;entryDy=0;dashed=1;" value="" edge="1" source="R3" target="R4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.19;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="R4" target="A1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="R4" target="A3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="" edge="1" source="A1" target="A2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="" edge="1" source="A3" target="A4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;dashed=1;" value="coordinates, dates" edge="1" source="P3" target="A4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.295;entryY=0;entryDx=0;entryDy=0;dashed=1;" value="protection" edge="1" source="P4" target="A3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11b" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.96;entryY=0;entryDx=0;entryDy=0;dashed=1;" value="AphiaIDs" edge="1" source="P5" target="A3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="A2" target="G2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;dashed=1;" value="" edge="1" source="A4" target="O3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1392" y="930" /><mxPoint x="1000" y="930" /></Array></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

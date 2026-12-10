@@ -42,6 +42,11 @@ parameter is listed under [Parameters](#parameters) and in the
 
 ### Part 1: from reads to an ASV/OTU table with taxonomy (`pema_edna.py`)
 
+![Data flow of pema_edna.py](pema_edna.drawio.png)
+
+The diagram, with the function behind every step, is [pema_edna.drawio](pema_edna.drawio). Open it in draw.io /
+diagrams.net; the PNG above is its export.
+
 | Step | Method | Tool and default settings | Output |
 |---|---|---|---|
 | Input | Read pairs found by file name: `_1/_2`, `_R1/_R2`, ... marks read 1 and 2, and the text before it is the sample name (`find_read_pairs()`). All naming problems are reported together. | – | – |
@@ -57,6 +62,10 @@ parameter is listed under [Parameters](#parameters) and in the
 | Checks | Consistency between the files of different steps: reads per sample = amplicon table; ASV/OTU reads ≤ merged reads; the clustering total = the tool's own total; the taxonomy table = the ASV/OTU table, row by row. A failed check gives exit code 3. | – | `run_summary.json` |
 
 ### Part 2: from the ASV/OTU table to biodiversity results (`edna_biodiversity.py`)
+
+![Data flow of edna_biodiversity.py](edna_biodiversity.drawio.png)
+
+The diagram is [edna_biodiversity.drawio](edna_biodiversity.drawio) (draw.io source; the PNG above is its export).
 
 | Step | Method | Default settings | Output |
 |---|---|---|---|
@@ -517,6 +526,7 @@ attached, 2 x 250 bp reads, 0.3 % substitution errors, two samples of known comp
 | `tests/validate_outputs.py` | independent checks of the outputs -> `validation_report.md` |
 | `validation_runs/` | `<run>/` outputs, `<run>.log`, `build.log`, `validate.log`, `validation_report.md`, `commands_and_results.txt` |
 | `edna_biodiversity.py` | composition, diversity, detections and occurrences from the results (single file; numpy, matplotlib) |
+| `pema_edna.drawio`, `edna_biodiversity.drawio` (+ `.drawio.png`) | data-flow diagrams of the two scripts (draw.io source and PNG export) |
 | `run_biodiversity_validation.sh` | its in-Docker validation -> `biodiversity_runs/` |
 | `REPORT.md` | its task, plan, implementation and the steps carried out |
 | `tests/test_edna_biodiversity.py` | its unit and end-to-end tests (pytest, offline) |

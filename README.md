@@ -52,6 +52,7 @@ BATs/
 ├── graphify-out/                             # graphify knowledge graph of the repository (graph.html, GRAPH_REPORT.md)
 ├── docs/                                     # policy framework, Natura 2000 map, plans, scan reports, background PDFs
 ├── archive/                                  # zipped upstream repos (not in Git) and two prototype scripts
+├── DATASET.md                                # inventory of the datasets, endpoints and variables each BAT uses
 ├── AGENTS.md                                 # guidance for coding agents: conventions, validation, shared data
 ├── knowledge-graph.png                       # image of the knowledge graph shown in this README
 ├── BMD-Slack.md                              # list of freshwater and marine BATs (WP5 channel, 2026-10-30)
@@ -103,6 +104,7 @@ summary and main communities. Rebuild it with `/graphify` in Claude Code.
 - [Biodiversity indicators guide](./docs/DOCS-biodiversity_indicators.html): how to select, calculate and interpret biodiversity indicators for SDM-based BMD work (companion to the `biodiversity-indicators` skill). Switch between English, 简体中文 or both (bilingual) with the buttons in the header or `?lang=en|zh|both`.
 - [PlutoF DNA and eDNA research guide](./docs/DOCS-plutof_dna_edna_research_guide.html): the DNA and eDNA data types in PlutoF and how to use them for research, in English, 简体中文 or both (buttons in the header or `?lang=en|zh|both`).
 - [How the MPA Europe SDMs are made](./docs/DOCS-obissdm_mpaeu_sdm.md): guide to the `obissdm` R package and the `mpaeu_sdm` pipeline behind the published SDMs, the datasets they need, and what each file BAT-SDM_MPAEU reads means; with a data-flow diagram ([draw.io](./docs/DOCS-obissdm_mpaeu_sdm_dataflow.drawio), [PNG](./docs/DOCS-obissdm_mpaeu_sdm_dataflow.drawio.png)).
+- How each BAT works: the READMEs of [BAT-temporal_trends](./src/BAT-temporal_trends/README.md#analysis-methods), [BAT-marine_habitat_diversity](./src/BAT-marine_habitat_diversity/README.md#analysis-methods) and [BAT-eDNA_PEMA](./src/BAT-eDNA_PEMA/README.md#analysis-methods) now have an "Analysis methods" section, and each tool has a draw.io data-flow diagram with a PNG export: [temporal_trends_analysis](./src/BAT-temporal_trends/temporal_trends_analysis.drawio.png), [habitat_diversity_analysis](./src/BAT-marine_habitat_diversity/habitat_diversity_analysis.drawio-1.%20Run%20flow.png), [pema_edna](./src/BAT-eDNA_PEMA/pema_edna.drawio.png), [edna_biodiversity](./src/BAT-eDNA_PEMA/edna_biodiversity.drawio.png) and [mpa_sdm_analysis](./src/BAT-SDM_MPAEU/mpa_sdm_analysis.drawio-1.%20Run%20flow.png) (the `.drawio` source sits next to each PNG).
 - [biomod2 workflow functions diagram](./docs/SCHEMA_BIOMOD2_WORKFLOW_functions.png): the biomod2 ensemble SDM workflow, from the [MarineSDMs book](https://marinebon.org/MarineSDMs/ensemble.html).
 - [GBIF vs. OBIS](./docs/DOCS-GBIF-OBIS_WoRMS.md): how the two handle taxonomic names and identifiers (WoRMS).
 
@@ -113,7 +115,7 @@ Background documents (PDFs), grouped by source:
 - [Project-MarcoBolo/](./docs/Project-MarcoBolo/): MARCO-BOLO deliverable D5.1.
 - [Project-eDNAqua/](./docs/Project-eDNAqua/): eDNAqua-Plan deliverables on European aquatic eDNA monitoring workflows.
 - [Organization-LWE_VLIZ/](./docs/Organization-LWE_VLIZ/) and [Organization-Naturalis/](./docs/Organization-Naturalis/): SDM papers from LWE/VLIZ and Naturalis.
-- [References/](./docs/References/): SDM method papers (Maxent, open marine SDM frameworks, Natura 2000 habitat modelling).
+- [References/](./docs/References/): SDM method papers (Maxent, open marine SDM frameworks, Natura 2000 habitat modelling) at the top level, and the papers behind the analysis methods of the other BATs in topic folders: `Biodiversity time series` (BioTIME and assemblage time series), `Compositional turnover` (Jaccard, Sørensen, Bray-Curtis, Baselga partitioning), `Diversity, richness and effort` (Shannon, Simpson, Chao1, rarefaction), `Trend tests` (Mann-Kendall, Sen's slope), `Data standards and sources` (Darwin Core) and `eDNA` (PEMA).
 
 ## Validation results and test data
 

@@ -32,6 +32,49 @@ What is the same as PEMA, what differs:
 | Extensions | – | `rdp.database: 16srrna` (etc.): the models shipped with RDPClassifier, no download/training needed; `cutadapt.enabled` to remove primers for any marker; built-in consistency checks |
 | Parallelism | samples processed in parallel by Nextflow | samples processed one after the other (each tool multi-threaded with `threads`) |
 
+## Analysis methods
+
+This BAT has two parts. `pema_edna.py` turns raw amplicon reads into an ASV/OTU table with a taxonomy (the
+bioinformatics). `edna_biodiversity.py` turns that table into ecological results (the ecology). This section
+summarises the methods both scripts use, as implemented in the source. The defaults are those of the code. Every
+parameter is listed under [Parameters](#parameters) and in the
+[`edna_biodiversity.py` parameter table](#biodiversity-analysis-of-the-results-edna_biodiversitypy).
+
+### Part 1: from reads to an ASV/OTU table with taxonomy (`pema_edna.py`)
+
+| Step | Method | Tool and default settings | Output |
+|---|---|---|---|
+| Input | Read pairs found by file name: `_1/_2`, `_R1/_R2`, ... marks read 1 and 2, and the text before it is the sample name (`find_read_pairs()`). All naming problems are reported together. | – | – |
+| 1. Primer removal (optional) | The forward primer is removed from the 5' end of read 1, and the reverse primer from the 5' end of read 2. When the amplicon is shorter than the read, the reverse complement of the other primer is removed from the 3' end. IUPAC codes allowed; a second pass (`-n 2`) catches primers at both ends. | cutadapt; on for `marker_gene: ITS` (as PEMA) or with `cutadapt.enabled: true` | `cutadapt/` reports |
+| 2. Quality control and merging | Adapter and quality trimming and filtering, then the two reads of a pair are merged into one amplicon sequence by their overlap. For Swarm and DADA2, reads with any `N` are discarded (`n_base_limit 0`, forced). For DADA2 the pairs are only filtered and truncated (`dada2.trunc_len_*`), not merged. | fastp; any `fastp.*` option, otherwise fastp's defaults | `fastp/qc/`, `fastp/merged/` (or `filtered/`) |
+| 3. Dereplication and naming | Identical sequences of a sample are collapsed with their count. Every distinct sequence is then named by the **SHA1 hash** of its sequence, so the same sequence has the same name in every sample and every run. The amplicon × sample table is built. | VSEARCH `--fastx_uniques` | `hash_all_samples.fa`, `amplicon_contingency_table.tsv` |
+| 4a. ASVs (default) | **Swarm** clustering: amplicons linked by ≤ `d` differences grow into a cluster around the most abundant sequence (its seed). Fastidious mode grafts small clusters onto large ones. **Oligotons** (ASVs with < `min_oligotons` reads in all samples together, mostly errors) are removed. | Swarm, `d` = 1, fastidious, boundary 2; `min_oligotons` 5 | `asvs_contingency_table.tsv`, `asvs_representatives.fa` |
+| 4b. OTUs | Dereplicate all samples together, dropping amplicons seen < `vsearch.min_oligotons` times. Precluster at the identity threshold, remove chimeras de novo (UCHIME), map the non-chimeric preclusters back to their amplicons, then cluster at the threshold into OTUs (centroid = most abundant). | VSEARCH, `--id` 0.97, both strands | `otus_contingency_table.tsv`, `otus_representatives.fa` |
+| 4c. ASVs (DADA2) | Error model learnt from the quality scores, denoising of each read direction into exact sequence variants, merging of the pairs, removal of bimeras (chimeras), and removal of ASVs with < `min_oligotons` reads. The ASVs are then named by SHA1 as above. | DADA2 (R, `:1.0.0-dada2` image); `nbases` 1e8, `pool` false, `min_overlap` 12, `max_mismatch` 0, chimera method `consensus` | `dada2/`, ASV files as 4a |
+| 5a. Taxonomy (default) | **crest4**, lowest common ancestor (LCA): each ASV/OTU representative is searched against the reference. All hits scoring within `score_drop` % of the best hit are kept, and the ASV gets the deepest taxon they share. With `min_smlrty`, a rank is assigned only if the identity reaches that rank's threshold (e.g. species needs about 99 %). | crest4 + BLAST (or VSEARCH); database `silvamod138pr2`; `min_score` 155 (bit score; 0.75 identity with VSEARCH), `score_drop` 2 | `crest_assignment/tax_assigned_table.tsv` |
+| 5b. Taxonomy | **RDPClassifier**, naive Bayesian classifier on 8-mer words. 100 bootstrap subsamples give a confidence per rank, and ranks are kept from the top down while their confidence is ≥ `rdp.confidence`. | RDPClassifier 2.13; built-in models (`16srrna`, ...) or PEMA/trained databases; confidence 0.8 | `rdp_assignment/tax_assigned_table.tsv` |
+| 6. NCBI Taxonomy (optional) | The lowest taxon of each lineage is looked up in NCBI Taxonomy. When a name matches several taxa, the candidate whose lineage agrees best with the assignment is taken. | NCBI Datasets v2 API (internet) | `ncbi_taxonomy/` |
+| Checks | Consistency between the files of different steps: reads per sample = amplicon table; ASV/OTU reads ≤ merged reads; the clustering total = the tool's own total; the taxonomy table = the ASV/OTU table, row by row. A failed check gives exit code 3. | – | `run_summary.json` |
+
+### Part 2: from the ASV/OTU table to biodiversity results (`edna_biodiversity.py`)
+
+| Step | Method | Default settings | Output |
+|---|---|---|---|
+| Ranks | Each ASV/OTU's taxonomy is split into domain, kingdom, phylum, class, order, family, genus and species. RDP results take RDP's own rank labels and bootstrap confidences (with the run's cut-off re-applied). crest4 lineages carry no rank labels, so their ranks are inferred:<br>- domain and kingdom by name<br>- species = a binomial in the last position<br>- phylum from a list of phyla or the suffixes -ota/-mycota/-phyta<br>- family by -idae/-aceae<br>- class and order between phylum and family<br>`--rank-labels` sets fixed ranks instead. crest4's best-hit identity and NCBI taxids are attached. | – | `asv_taxonomy_ranks.tsv` |
+| Composition | Reads of each taxon per sample at every rank, and relative abundance (% of the sample's reads). Reads without a name at a rank count as `Unassigned` there. | – | `composition/` |
+| Alpha diversity | Per sample:<br>- richness *S*<br>- Shannon *H* = −Σ *pᵢ* ln *pᵢ*<br>- Gini-Simpson 1 − Σ *pᵢ*² and inverse Simpson 1/Σ *pᵢ*²<br>- Pielou evenness *H*/ln *S*<br>- bias-corrected Chao1 *S* + *F₁*(*F₁* − 1)/(2(*F₂* + 1))<br>- Good's coverage 1 − *F₁*/*N*<br>*pᵢ* = share of reads; *F₁*, *F₂* = units with 1 or 2 reads. Unit: ASVs/OTUs, or the taxa of a rank (`--diversity-level`). | ASVs/OTUs | `diversity/alpha_diversity.tsv` |
+| Rarefaction | Optional: every sample is subsampled without replacement to the same read depth (multivariate hypergeometric, fixed seed), so samples of different sequencing depth can be compared. Rarefaction curves are always computed: the expected richness at increasing depth (Hurlbert 1971). | off (`--rarefy N` or `min`); seed 42 | `rarefied_table.tsv`, `rarefaction_curves.tsv` |
+| Beta diversity | Between every pair of samples: **Bray-Curtis** on proportions (composition, independent of depth) and **Jaccard** on presence/absence. **PCoA** (classical scaling, Gower 1966) of both matrices: % of variance per axis, with the size of any negative eigenvalues reported. | – | `beta_*.tsv`, `pcoa_*.tsv` |
+| Species detection | An ASV/OTU counts for its species (or genus, `--detection-rank`) unless its RDP confidence is below `--min-confidence` or its crest4 identity below `--min-identity`. The ASVs/OTUs of a species are summed. A species is **detected** in a sample when its reads are ≥ `--min-reads` **and** ≥ `--min-relative-abundance` % of the sample's reads (unrarefied). Detection is presence/absence: read numbers are not abundances. | `min_reads` 2, other thresholds off | `detection/` |
+| Reference lists (offline) | Detected names are matched by binomial (accepted, listed and GBIF names) to two lists:<br>- the EU protected marine species list: protection status (Habitats and Birds Directives, OSPAR, Barcelona, HELCOM)<br>- the MPA Europe species list: WoRMS AphiaID, and whether an SDM exists | only when given | `protected_species_detected.tsv` |
+| Occurrence records | One Darwin Core record per detected species and sample (`basisOfRecord` MaterialSample, reads as `organismQuantity`), joined to the sample metadata (coordinates, date, depth, site, habitat). Also a GBIF/OBIS DNA-derived data extension (the ASV sequence, marker, primers, classifier, database) and presence points for SDMs. | – | `occurrence/` |
+| Checks | Each rank sums to the sample totals; relative abundances sum to 100 %; distance matrices are symmetric and within 0–1; rarefied samples have equal depth; occurrences = detections; total reads = PEMA's `run_summary.json`. A failed check gives exit code 3. | – | `summary.json` |
+
+How to read the results: read counts reflect PCR and sequencing as much as biomass, so compare **relative
+abundances**, **detections** and **rarefied diversity** between samples rather than raw reads. A species name is only
+as good as the reference database and the classifier: check the confidence or identity of each detection. Formulas
+are cited under [References](#references); caveats are listed under [Caveats](#caveats).
+
 ## Build
 
 ```powershell

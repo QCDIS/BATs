@@ -116,6 +116,8 @@ The occurrence records span 1950 to the 2024 snapshots, while the "current" envi
 
 ## **1. Overview of the data flow**
 
+An editable draw.io version of this diagram is in [DOCS-obissdm_mpaeu_sdm_dataflow.drawio](./DOCS-obissdm_mpaeu_sdm_dataflow.drawio) (open it with [app.diagrams.net](https://app.diagrams.net) or the draw.io desktop app / VS Code extension).
+
 ```mermaid
 flowchart TD
     subgraph P1["p1_prepare_wd.R"]

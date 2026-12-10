@@ -1,0 +1,162 @@
+<mxfile host="app.diagrams.net" agent="Claude Code" version="24.0.0">
+  <diagram id="mpaeu-sdm-dataflow" name="MPA Europe SDM data flow">
+    <mxGraphModel dx="1600" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;How the MPA Europe SDMs are made: obissdm + mpaeu_sdm pipeline → s3://obis-maps/sdm → BAT-SDM_MPAEU&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="20" y="-30" width="1200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" value="p1_prepare_wd.R" style="swimlane;html=1;startSize=26;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="250" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="A0" value="S3 source files&lt;br&gt;s3://obis-maps/sdm/source/model=mpaeu/&lt;br&gt;(shapefiles, realms, FAO areas)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;" vertex="1" parent="p1">
+          <mxGeometry x="15" y="40" width="220" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" value="p2_download_data.R" style="swimlane;html=1;startSize=26;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="1150" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="A1" value="&lt;b&gt;Species list&lt;/b&gt;&lt;br&gt;get_species_list_grid.R&lt;br&gt;OBIS speciesgrids H3-7 ∩ study area&lt;br&gt;+ WoRMS taxonomy" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="p2">
+          <mxGeometry x="15" y="40" width="210" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="A2" value="&lt;b&gt;Occurrences&lt;/b&gt;&lt;br&gt;get_species_data_full.R&lt;br&gt;OBIS full export + GBIF AWS export&lt;br&gt;(occurrence_gbif_db)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="p2">
+          <mxGeometry x="240" y="40" width="210" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="A3" value="&lt;b&gt;Bio-ORACLE v3&lt;/b&gt;&lt;br&gt;get_env_data.R → obissdm::get_env_data&lt;br&gt;min/mean/max, depthsurf + depthmean&lt;br&gt;current, 5 SSP × dec50/dec100" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="p2">
+          <mxGeometry x="465" y="40" width="210" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="A4" value="&lt;b&gt;Extra layers&lt;/b&gt;&lt;br&gt;get_add_env_data.R&lt;br&gt;wavefetch, distcoast, …" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="p2">
+          <mxGeometry x="690" y="40" width="210" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="A5" value="&lt;b&gt;Mode of life&lt;/b&gt;&lt;br&gt;get_habitat_information.R&lt;br&gt;mp_get_ecoinfo&lt;br&gt;(SeaLifeBase / FishBase / WoRMS)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="p2">
+          <mxGeometry x="915" y="40" width="210" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" value="p3_prepare_data.R" style="swimlane;html=1;startSize=26;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="230" width="700" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="B1" value="&lt;b&gt;QC + fit/eval split&lt;/b&gt;&lt;br&gt;prepare_dataqc.R → mp_standardize&lt;br&gt;dedup, land, outliers, 1 pt per 0.05° cell&lt;br&gt;data/species/key=ID.parquet" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" vertex="1" parent="p3">
+          <mxGeometry x="15" y="40" width="330" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="B2" value="&lt;b&gt;VIF screening (manual)&lt;/b&gt;&lt;br&gt;prepare_envdata.R → sdm_conf.yml" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" vertex="1" parent="p3">
+          <mxGeometry x="360" y="40" width="320" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" value="p4_model_distributions.R → model_fit.R → model_species()" style="swimlane;html=1;startSize=26;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="430" width="420" height="720" as="geometry" />
+        </mxCell>
+        <mxCell id="C1" value="≥ 30 fit points?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;fontStyle=1;" vertex="1" parent="p4">
+          <mxGeometry x="110" y="40" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="C2" value="Realm + depth mask, SAC thinning&lt;br&gt;quadrature, spatial blocks&lt;br&gt;hypothesis choice (RF)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="p4">
+          <mxGeometry x="60" y="160" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="C3" value="maxent · rf (down-sampled) · xgboost&lt;br&gt;tuned by spatial-block CV on CBI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="p4">
+          <mxGeometry x="60" y="280" width="300" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="C4" value="Keep models with mean CV CBI ≥ 0.3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="p4">
+          <mxGeometry x="60" y="390" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="C5" value="Predict 11 scenarios ×100 → uint8 COG&lt;br&gt;ensemble = median of good models" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="p4">
+          <mxGeometry x="60" y="480" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="C6" value="thresholds.parquet · 7-band mask&lt;br&gt;metrics · log.json" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="p4">
+          <mxGeometry x="60" y="600" width="300" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="esm" value="model_fit_esm.R (separate run)" style="swimlane;html=1;startSize=26;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="780" y="430" width="320" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="E1" value="10–29 fit points:&lt;br&gt;ESM = bivariate Maxent,&lt;br&gt;Somers' D-weighted mean" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="esm">
+          <mxGeometry x="15" y="40" width="290" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="post" value="post_* (separate runs)" style="swimlane;html=1;startSize=26;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="780" y="700" width="320" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="D1" value="post_bootstrap.R → what=bootcv" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="post">
+          <mxGeometry x="15" y="40" width="290" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="D2" value="post_generate_stac.R → STAC →&lt;br&gt;s3://obis-maps/sdm/stac" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="post">
+          <mxGeometry x="15" y="120" width="290" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="S3" value="&lt;b&gt;s3://obis-maps/sdm/species/&lt;/b&gt;&lt;br&gt;taxonid=ID/model=mpaeu/…&lt;br&gt;&lt;i&gt;(upload of the results is not in the repo)&lt;/i&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="790" width="300" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="BAT" value="&lt;b&gt;BAT-SDM_MPAEU&lt;/b&gt;&lt;br&gt;windowed COG reads, mask, threshold, statistics" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b0e3e6;strokeColor=#0e8088;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="960" width="300" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_A0_p2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="A0" target="p2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_A1_A2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="A1" target="A2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_A2_B1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="A2" target="B1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_A3_B2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="A3" target="B2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_A4_B2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="A4" target="B2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_A5_C2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="A5" target="C2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1320" y="400" />
+              <mxPoint x="740" y="400" />
+              <mxPoint x="740" y="635" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_B1_C1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="B1" target="C1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_B2_C2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;exitX=0.5;exitY=1;entryX=1;entryY=0.25;" edge="1" parent="1" source="B2" target="C2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="820" y="415" />
+              <mxPoint x="700" y="415" />
+              <mxPoint x="700" y="612" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_C1_C2" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontStyle=1;" edge="1" parent="1" source="C1" target="C2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_C1_E1" value="no (low_data / no_data)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontStyle=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="C1" target="E1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_C2_C3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="C2" target="C3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_C3_C4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="C3" target="C4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_C4_C5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="C4" target="C5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_C5_C6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="C5" target="C6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_C6_D1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="C6" target="D1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_D1_D2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="D1" target="D2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_E1_D2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="E1" target="D2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1130" y="517" />
+              <mxPoint x="1130" y="850" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_D2_S3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;exitX=1;exitY=0.75;entryX=0;entryY=0.75;" edge="1" parent="1" source="D2" target="S3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_S3_BAT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="S3" target="BAT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

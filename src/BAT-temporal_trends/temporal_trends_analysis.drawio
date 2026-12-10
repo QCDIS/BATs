@@ -1,0 +1,193 @@
+<mxfile host="Electron" agent="Claude Code">
+  <diagram id="temporal-trends-dataflow" name="Temporal trends BAT data flow">
+    <mxGraphModel dx="1600" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1220" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#555555;" value="&lt;b style='font-size:16px'&gt;BAT-temporal_trends · temporal_trends_analysis.py&lt;/b&gt;&lt;br&gt;Data flow from input data to outputs. Function names in &lt;i&gt;italics&lt;/i&gt;; dashed arrows = OBIS checklist path (large queries)." vertex="1">
+          <mxGeometry x="20" y="10" width="1200" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="L1" parent="1" style="swimlane;html=1;startSize=26;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;rounded=1;" value="1 · Parameters and set-up  (main → parse_args → run)" vertex="1">
+          <mxGeometry x="20" y="60" width="1560" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="P1" parent="L1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;" value="&lt;b&gt;Parameters&lt;/b&gt;&lt;br&gt;CLI flags &amp;gt; TT_* env vars &amp;gt; SETTINGS defaults&lt;br&gt;&lt;i&gt;PARAMS · build_parser() · parse_args()&lt;/i&gt;&lt;br&gt;bad value → exit 2" vertex="1">
+          <mxGeometry x="15" y="40" width="290" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="P2" parent="L1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;" value="&lt;b&gt;Area of interest&lt;/b&gt;&lt;br&gt;europe · global · bbox · WKT · GeoJSON&lt;br&gt;&lt;i&gt;resolve_aoi() · AOI.wkt() · AOI.contains()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="330" y="40" width="290" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="P3" parent="L1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;" value="&lt;b&gt;Time bins&lt;/b&gt;&lt;br&gt;--start-year … --end-year, --bin-years wide&lt;br&gt;bin_mid = x axis of every trend test&lt;br&gt;&lt;i&gt;make_bins() · assign_bin()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="645" y="40" width="290" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="P4" parent="L1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;" value="&lt;b&gt;EU protected species list&lt;/b&gt;&lt;br&gt;data/eu_protected_marine_species.csv&lt;br&gt;lookups by AphiaID · GBIF key · name&lt;br&gt;&lt;i&gt;load_protected()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="960" y="40" width="290" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="P5" parent="L1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;" value="&lt;b&gt;--source&lt;/b&gt;&lt;br&gt;csv | obis | gbif&lt;br&gt;selects one input path below" vertex="1">
+          <mxGeometry x="1275" y="40" width="270" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="L2a" parent="1" style="swimlane;html=1;startSize=26;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;rounded=1;" value="2a · Local Darwin Core  (--source csv)" vertex="1">
+          <mxGeometry x="20" y="240" width="440" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="C1" parent="L2a" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;CSV / TSV occurrence table&lt;/b&gt;&lt;br&gt;&lt;i&gt;read_table()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="15" y="40" width="195" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="C2" parent="L2a" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;DwC-A zip&lt;/b&gt;&lt;br&gt;meta.xml: Occurrence core, or&lt;br&gt;Event core + Occurrence ext.&lt;br&gt;&lt;i&gt;read_dwca()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="225" y="40" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="C3" parent="L2a" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;Event table join&lt;/b&gt;&lt;br&gt;--event-file, or event core&lt;br&gt;date / lat / lon from (parent) events&lt;br&gt;&lt;i&gt;join_events()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="15" y="130" width="410" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="C4" parent="L2a" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#555555;" value="&lt;i&gt;load_csv_source()&lt;/i&gt; · missing file → exit 3" vertex="1">
+          <mxGeometry x="15" y="205" width="410" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="L2b" parent="1" style="swimlane;html=1;startSize=26;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;rounded=1;" value="2b · OBIS API v3  (--source obis)" vertex="1">
+          <mxGeometry x="480" y="240" width="640" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="O1" parent="L2b" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;Check taxa, count records&lt;/b&gt;&lt;br&gt;&lt;i&gt;check_taxa_obis() · obis_queries() · obis_total()&lt;/i&gt;&lt;br&gt;unknown taxon → exit 3" vertex="1">
+          <mxGeometry x="15" y="40" width="300" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="O2" parent="L2b" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=10;" value="--obis-mode auto:&lt;br&gt;total ≤ --max-records?" vertex="1">
+          <mxGeometry x="400" y="32" width="170" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="O3" parent="L2b" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;Records mode&lt;/b&gt;&lt;br&gt;/occurrence, 5,000 per page,&lt;br&gt;'after' cursor paging&lt;br&gt;&lt;i&gt;fetch_obis_records()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="15" y="145" width="290" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="O4" parent="L2b" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;Checklist mode&lt;/b&gt;&lt;br&gt;/checklist per time bin:&lt;br&gt;species-rank taxa + record counts&lt;br&gt;&lt;i&gt;fetch_obis_checklist()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="325" y="145" width="300" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="L2c" parent="1" style="swimlane;html=1;startSize=26;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;rounded=1;" value="2c · GBIF API v1  (--source gbif)" vertex="1">
+          <mxGeometry x="1140" y="240" width="440" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="G1" parent="L2c" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;Query&lt;/b&gt;&lt;br&gt;presence, coordinates, no geo issues;&lt;br&gt;names → backbone keys&lt;br&gt;&lt;i&gt;gbif_base()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="15" y="40" width="410" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="G2" parent="L2c" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;Download, one year at a time&lt;/b&gt;&lt;br&gt;300 per page (deep offsets are slow)&lt;br&gt;&amp;gt; 100,000 records → exit 2 (no truncation)&lt;br&gt;&lt;i&gt;fetch_gbif_records()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="15" y="130" width="410" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="L3" parent="1" style="swimlane;html=1;startSize=26;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;rounded=1;" value="3 · Normalise and clean  (records modes)" vertex="1">
+          <mxGeometry x="20" y="510" width="1100" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="N1" parent="L3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" value="&lt;b&gt;Common record table&lt;/b&gt;&lt;br&gt;species (binomial) · AphiaID · GBIF key · year · date · lat/lon ·&lt;br&gt;event · dataset · abundance · kingdom … genus&lt;br&gt;&lt;i&gt;normalise_records() · binomial() · aphia_from()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="15" y="40" width="480" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="N2" parent="L3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" value="&lt;b&gt;Filters (each drop counted → summary.json 'filtering')&lt;/b&gt;&lt;br&gt;absences · not species level · no year · outside period ·&lt;br&gt;no coordinates · outside AOI · other taxa (csv) · duplicates&lt;br&gt;&lt;i&gt;filter_records()&lt;/i&gt; · none left → exit 3" vertex="1">
+          <mxGeometry x="520" y="40" width="565" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="L4" parent="1" style="swimlane;html=1;startSize=26;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;rounded=1;" value="4 · Aggregate" vertex="1">
+          <mxGeometry x="1140" y="510" width="440" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="A1" parent="L4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d79b00;fontSize=11;" value="&lt;b&gt;counts&lt;/b&gt; per (group, bin, species):&lt;br&gt;n_records, abundance&lt;br&gt;&lt;b&gt;effort&lt;/b&gt; per (group, bin): n_events,&lt;br&gt;n_datasets, abundance_coverage&lt;br&gt;&lt;i&gt;aggregate_records() · checklist_to_counts()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="15" y="35" width="410" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="L5" parent="1" style="swimlane;html=1;startSize=26;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;rounded=1;" value="5 · analyse()  — per group (--group-rank) and for ALL (whole community)" vertex="1">
+          <mxGeometry x="20" y="690" width="1560" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="S0" parent="L5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" value="&lt;b&gt;① Prepare&lt;/b&gt;&lt;br&gt;--groups filter&lt;br&gt;protection label per species&lt;br&gt;--protected-only filter&lt;br&gt;add ALL group&lt;br&gt;&lt;i&gt;protection_of() · add_all_group()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="15" y="40" width="230" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="S1" parent="L5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" value="&lt;b&gt;② Per-bin metrics&lt;/b&gt;  → bin_metrics.csv&lt;br&gt;sufficient bin: ≥ --min-records-bin records&lt;br&gt;n_records · n_species · share_records&lt;br&gt;rarefied richness E[S&lt;sub&gt;n&lt;/sub&gt;] (Hurlbert), n = smallest sufficient bin&lt;br&gt;Chao1 = S + f1(f1−1)/(2(f2+1))&lt;br&gt;Shannon H′ · Gini-Simpson · Pielou J&lt;br&gt;&lt;i&gt;rarefied_richness() · chao1() · diversity()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="265" y="40" width="330" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="S2" parent="L5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" value="&lt;b&gt;③ Trend test per metric&lt;/b&gt;  → trends.csv&lt;br&gt;sufficient bins only, ≥ --min-bins-trend&lt;br&gt;values rounded to 9 significant digits&lt;br&gt;Mann-Kendall S, tie-corrected Var(S), Z, p, τ&lt;br&gt;Sen's slope / year · OLS slope (comparison)&lt;br&gt;p &amp;lt; --alpha → increasing / decreasing&lt;br&gt;&lt;i&gt;trend_test() · mann_kendall() · sens_slope()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="615" y="40" width="310" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="S3" parent="L5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" value="&lt;b&gt;④ Species trends&lt;/b&gt;  → species_trends.csv, species_by_bin.csv&lt;br&gt;reporting rate = species records ÷ group records per bin&lt;br&gt;(effort-standardised share)&lt;br&gt;species in ≥ --min-bins-species bins:&lt;br&gt;Mann-Kendall + Sen on reporting rate&lt;br&gt;→ winner · loser · stable · insufficient data" vertex="1">
+          <mxGeometry x="945" y="40" width="300" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="S4" parent="L5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" value="&lt;b&gt;⑤ Turnover&lt;/b&gt;  → turnover.csv&lt;br&gt;consecutive bins + first vs last&lt;br&gt;Jaccard · Sørensen (β&lt;sub&gt;sor&lt;/sub&gt;)&lt;br&gt;β&lt;sub&gt;sim&lt;/sub&gt; replacement · β&lt;sub&gt;sne&lt;/sub&gt; nestedness&lt;br&gt;Bray-Curtis on per-bin shares&lt;br&gt;&lt;i&gt;beta_pair()&lt;/i&gt;" vertex="1">
+          <mxGeometry x="1265" y="40" width="280" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="S5" parent="L5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" value="&lt;b&gt;⑥ Species gained / lost&lt;/b&gt;  → species_changes.csv&lt;br&gt;first vs last sufficient bin: gained · lost · persistent" vertex="1">
+          <mxGeometry x="1265" y="190" width="280" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="S6" parent="L5" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#555555;" value="Weights for Shannon / Simpson / Bray-Curtis: record counts (default) or abundance (--weight abundance). Rarefaction off with --effort none. Insufficient bins stay in bin_metrics.csv (sufficient = False) but are left out of ③–⑥." vertex="1">
+          <mxGeometry x="15" y="270" width="1230" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="L6" parent="1" style="swimlane;html=1;startSize=26;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;rounded=1;" value="6 · Outputs  (run() → --output-dir, /output in the image)" vertex="1">
+          <mxGeometry x="20" y="1050" width="1180" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="W1" parent="L6" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" value="&lt;b&gt;Tidy CSVs&lt;/b&gt;&lt;br&gt;records.csv · bin_metrics.csv · trends.csv ·&lt;br&gt;species_trends.csv · species_by_bin.csv ·&lt;br&gt;turnover.csv · species_changes.csv" vertex="1">
+          <mxGeometry x="15" y="40" width="360" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="W2" parent="L6" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" value="&lt;b&gt;summary.json / summary.csv&lt;/b&gt;&lt;br&gt;parameters · sources · filtering · totals ·&lt;br&gt;ALL-group trends · top winners/losers ·&lt;br&gt;gained/lost · first-last turnover" vertex="1">
+          <mxGeometry x="395" y="40" width="360" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="W3" parent="L6" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" value="&lt;b&gt;Quick-look PNGs&lt;/b&gt;&lt;br&gt;timeseries.png &lt;i&gt;(plot_timeseries)&lt;/i&gt;&lt;br&gt;species_trends.png &lt;i&gt;(plot_species)&lt;/i&gt;" vertex="1">
+          <mxGeometry x="775" y="40" width="390" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="L7" parent="1" style="swimlane;html=1;startSize=26;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;rounded=1;" value="Exit codes  (main)" vertex="1">
+          <mxGeometry x="1220" y="1050" width="360" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="X1" parent="L7" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;fontSize=11;" value="0 ok · 2 invalid input (InputError)&lt;br&gt;3 not found (NotFoundError)&lt;br&gt;1 other error (e.g. network after 4 retries)" vertex="1">
+          <mxGeometry x="15" y="40" width="330" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="P5" target="L2a">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="P5" target="L2b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="P5" target="L2c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;" value="" edge="1" source="C1" target="C3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;" value="" edge="1" source="C2" target="C3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;" value="" edge="1" source="O1" target="O2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="yes" edge="1" source="O2" target="O3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;" value="no" edge="1" source="O2" target="O4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;" value="" edge="1" source="G1" target="G2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.15;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="C3" target="N1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="O3" target="N1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.85;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="G2" target="N1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1360" y="496" /><mxPoint x="443" y="496" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e12" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;" value="" edge="1" source="N1" target="N2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;" value="" edge="1" source="N2" target="A1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" value="" edge="1" source="O4" target="A1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="A1" target="S0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;" value="" edge="1" source="S0" target="S1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;" value="" edge="1" source="S1" target="S2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;" value="" edge="1" source="S2" target="S3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;" value="" edge="1" source="S3" target="S4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;" value="" edge="1" source="S4" target="S5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.4;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="L5" target="L6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

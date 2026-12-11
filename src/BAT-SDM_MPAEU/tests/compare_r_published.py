@@ -31,7 +31,7 @@ import rasterio
 from rasterio.windows import from_bounds
 
 PUB = "https://obis-maps.s3.amazonaws.com/sdm/species"
-METHODS = {"maxent": "maxent", "rf_classification_ds": "rf", "xgboost": "xgboost", "ensemble": "ensemble"}
+METHODS = {"maxent": "maxent", "rf_classification_ds": "rf", "xgboost": "xgboost", "ensemble": "ensemble", "esm": "esm"}
 NODATA = 255
 MASK_BAND = 4  # fit_region_max_depth
 

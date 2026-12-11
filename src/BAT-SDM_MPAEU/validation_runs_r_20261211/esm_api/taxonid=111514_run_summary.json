@@ -1,0 +1,213 @@
+{
+  "tool": "mpa_sdm_analysis.R",
+  "obissdm_version": "1.2.0",
+  "started": "2026-12-11T13:01:21+0000",
+  "parameters": {
+    "taxonid": 111514,
+    "extent": "-20,45,15,70",
+    "scenarios": "ssp245",
+    "decades": "dec50",
+    "algorithms": "maxent,rf,xgboost",
+    "ensemble": true,
+    "occurrences": "api",
+    "gbif": true,
+    "gbif_max": 100000,
+    "min_year": 1950,
+    "group": "auto",
+    "hab_depth": "auto",
+    "hypotheses": "all",
+    "min_points": 30,
+    "esm": "auto",
+    "esm_min_points": 10,
+    "depth_buffer": 50,
+    "limit_by_depth": true,
+    "quad_samp": 0.01,
+    "fit_mode": "tune",
+    "params_from": "published",
+    "pretrained_variables": true,
+    "tuning": "upstream",
+    "tg_metric": "cbi",
+    "tg_threshold": 0.3,
+    "n_iterate": 300,
+    "save_models": false,
+    "model_acro": "mpaeu",
+    "output_dir": "/output",
+    "work_dir": "/work",
+    "source_url": "https://obis-maps.s3.amazonaws.com/sdm/source/model=mpaeu",
+    "timeout": 600,
+    "seed": 2023,
+    "log_level": "INFO"
+  },
+  "status": "succeeded",
+  "species": {
+    "taxonid": 111514,
+    "name": "Escharina alderi",
+    "status": "accepted",
+    "valid_aphiaid": 111514,
+    "kingdom": "Animalia",
+    "class": "Gymnolaemata",
+    "rank": "Species",
+    "group": "others",
+    "mode_life": "benthic",
+    "hab_depth": "depthmean"
+  },
+  "occurrences": {
+    "source": "api",
+    "obis_records": 66,
+    "gbif_records": 144,
+    "gbif_species_key": 1007549,
+    "after_filters": 210,
+    "absences_excluded": 0,
+    "after_dedup": 80,
+    "moved_from_land": 3,
+    "in_sea": 80,
+    "geo_outlier_cells": 1,
+    "env_outlier_cells": 0,
+    "fit_points": 53,
+    "eval_points": 0,
+    "eval_dataset": null
+  },
+  "cv_metrics": {
+    "maxent": {
+      "auc": 0.740193270208944,
+      "cbi": 0.438453333817051,
+      "pr": 0.0177327807527048,
+      "prg": -2.04936179638563
+    },
+    "rf": {
+      "auc": 0.85533875953145,
+      "cbi": 0.296244744903895,
+      "pr": 0.0346159908501308,
+      "prg": -3.87333062591381
+    },
+    "xgboost": {
+      "auc": 0.775438863070009,
+      "cbi": 0.0544675699243895,
+      "pr": 0.0447740956046902,
+      "prg": -2.5254197540702
+    }
+  },
+  "thresholds": [
+    {
+      "model": "maxent",
+      "p10": 0.6,
+      "mtp": 0.24,
+      "max_kappa": 0.9099,
+      "max_spec_sens": 0.6299,
+      "no_omission": 0.2399,
+      "equal_prevalence": 0.0199,
+      "equal_sens_spec": 0.6599
+    }
+  ],
+  "model": {
+    "hab_depth": "depthmean",
+    "ecoregions": 3,
+    "ecoregions_included": [3, 18],
+    "range_depth": [-349.722229003906, -1.55555558204651],
+    "fit_points_before_sac": 53,
+    "fit_points": 53,
+    "eval_points": 0,
+    "background": 10000,
+    "block_size": 3.85,
+    "hypotheses_tested": ["basevars", "complexity"],
+    "best_hypothesis": "basevars",
+    "variables": ["thetao_max", "thetao_range", "bathymetry_mean", "sws_max", "so_min", "o2_min"],
+    "good_models": "maxent",
+    "ensemble": false,
+    "best_params": {
+      "maxent": [
+        {
+          "remult": 4,
+          "features": "h"
+        }
+      ]
+    }
+  },
+  "fit": {
+    "mode": "tune",
+    "per_algorithm": {
+      "maxent": "tune",
+      "rf": "tune",
+      "xgboost": "tune"
+    },
+    "params_from": null,
+    "pretrained_params": null,
+    "chosen_params": {
+      "maxent": [
+        {
+          "remult": 4,
+          "features": "h"
+        }
+      ],
+      "rf": {
+        "n_trees": 500,
+        "mtry": "default",
+        "method": "classification",
+        "type": "down-sampled"
+      },
+      "xgboost": {
+        "depth": 3,
+        "gamma": 4,
+        "scale_pos_weight": 188.679245283019,
+        "rounds": 10,
+        "shrinkage": 0.3,
+        "objective": "binary:logistic",
+        "monotone_constraints": [0, 0, 0, 0, 0, 0]
+      }
+    },
+    "variables_from": "sdm_multhypo (rf)",
+    "options_used": {
+      "maxent": {
+        "features": ["lq", "h"],
+        "remult": [1, 2, 3, 4]
+      },
+      "rf": {
+        "n_trees": 500,
+        "mtry": ["default", "double", "total"],
+        "method": "classification",
+        "type": "down-sampled"
+      },
+      "xgboost": {
+        "shrinkage": [0.1, 0.3],
+        "gamma": [0, 4],
+        "depth": [3, 5],
+        "rounds": [10, 50, 100],
+        "scale_pos_weight": ["balanced", "equal"],
+        "monotone_constraints": 0
+      }
+    }
+  },
+  "scenarios": ["current", "ssp245_dec50"],
+  "files": ["taxonid=111514/model=mpaeu/predictions/taxonid=111514_model=mpaeu_method=maxent_scen=current_cog.tif", "taxonid=111514/model=mpaeu/predictions/taxonid=111514_model=mpaeu_method=maxent_scen=ssp245_dec50_cog.tif", "taxonid=111514/model=mpaeu/predictions/taxonid=111514_model=mpaeu_what=mask_cog.tif", "taxonid=111514/model=mpaeu/metrics/taxonid=111514_model=mpaeu_method=maxent_what=cvmetrics.parquet", "taxonid=111514/model=mpaeu/metrics/taxonid=111514_model=mpaeu_method=maxent_what=fullmetrics.parquet", "taxonid=111514/model=mpaeu/metrics/taxonid=111514_model=mpaeu_method=maxent_what=respcurves.parquet", "taxonid=111514/model=mpaeu/metrics/taxonid=111514_model=mpaeu_method=maxent_what=varimportance.parquet", "taxonid=111514/model=mpaeu/metrics/taxonid=111514_model=mpaeu_what=thresholds.parquet", "taxonid=111514/model=mpaeu/taxonid=111514_model=mpaeu_what=fitocc.parquet", "taxonid=111514/model=mpaeu/taxonid=111514_model=mpaeu_what=log.json"],
+  "timings_min": [
+    {
+      "what": "Environmental data",
+      "time_mins": 0.616963736216227
+    },
+    {
+      "what": "Species data loading",
+      "time_mins": 0.649234843254089
+    },
+    {
+      "what": "Data preparing",
+      "time_mins": 0.838287925720215
+    },
+    {
+      "what": "Model selection",
+      "time_mins": 1.04547191460927
+    },
+    {
+      "what": "Model fit",
+      "time_mins": 4.16709339618683
+    },
+    {
+      "what": "Model prediction",
+      "time_mins": 4.23098199367523
+    },
+    {
+      "what": "Masks",
+      "time_mins": 4.27845429579417
+    }
+  ],
+  "runtime_min": 4.28
+}

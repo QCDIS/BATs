@@ -1,0 +1,111 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-11T13:17:06+00:00"
+  },
+  "parameters": {
+    "taxonid": 111514,
+    "model": "esm",
+    "method_token": "esm",
+    "scenario": "ssp245",
+    "decade": "dec50",
+    "aoi": "-8,54,6,62",
+    "aoi_kind": "bbox",
+    "aoi_bounds": [
+      -8.0,
+      54.0,
+      6.0,
+      62.0
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Escharina alderi",
+    "family": "Escharinidae",
+    "class": "Gymnolaemata",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "/data/taxonid=111514/model=mpaeu/predictions/taxonid=111514_model=mpaeu_method=esm_scen=ssp245_dec50_cog.tif",
+    "current": "/data/taxonid=111514/model=mpaeu/predictions/taxonid=111514_model=mpaeu_method=esm_scen=current_cog.tif",
+    "mask": "/data/taxonid=111514/model=mpaeu/predictions/taxonid=111514_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "/data/taxonid=111514/model=mpaeu/metrics/taxonid=111514_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.05000000109147275,
+      0.049999993884252886
+    ],
+    "width": 280,
+    "height": 160,
+    "bounds": [
+      -8.000000120062005,
+      54.0000004281023,
+      6.000000185550364,
+      61.99999944958276
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.65",
+    "value": 65.0
+  },
+  "statistics": {
+    "n_cells": 27808,
+    "valid_area_km2": 454002.98328478355,
+    "mean": 31.420742232451094,
+    "median": 30.0,
+    "sd": 13.77093985079785,
+    "min": 9.0,
+    "max": 63.0,
+    "area_weighted_mean": 30.806370299806005,
+    "suitable_cells": 0,
+    "suitable_area_km2": 0.0,
+    "suitable_fraction": 0.0
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "change": "change_cog.tif",
+    "quicklook": "quicklook.png",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "statistics_current": {
+    "n_cells": 27808,
+    "valid_area_km2": 454002.98328478355,
+    "mean": 50.09720224395857,
+    "median": 50.0,
+    "sd": 14.685358274097846,
+    "min": 14.0,
+    "max": 78.0,
+    "area_weighted_mean": 49.44254995796907,
+    "suitable_cells": 5729,
+    "suitable_area_km2": 87623.00456963664,
+    "suitable_fraction": 0.1930009444776559
+  },
+  "change": {
+    "common_valid_cells": 27808,
+    "common_valid_area_km2": 454002.98328478355,
+    "current_suitable_area_km2": 87623.00456963664,
+    "future_suitable_area_km2": 0.0,
+    "gain_area_km2": 0.0,
+    "loss_area_km2": 87623.00456963664,
+    "stable_area_km2": 0.0,
+    "gain_cells": 0,
+    "loss_cells": 5729,
+    "stable_cells": 0,
+    "net_change_km2": -87623.00456963664,
+    "pct_change": -100.0,
+    "mean_suitability_change": -18.676460011507476
+  },
+  "runtime_s": 1.75
+}

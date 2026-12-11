@@ -284,6 +284,7 @@ models and an ensemble. All 5 analyses with `mpa_sdm_analysis.py --base-url` exi
 | `--hab-depth deep` | 2 | `--hab-depth: auto, depthsurf or depthmean` |
 | `--bogus 1` | 2 | `unknown option --bogus` |
 | `--fit-mode guess` | 2 | `--fit-mode: tune or pretrained` (now `tune, pretrained or finetune`) |
+| `--esm maybe` | 2 | `--esm: auto, never or only` |
 | `--fit-mode pretrained --params-from /no/log.json` | 2 | `--params-from: 'published', a URL or an existing log.json` |
 | env `SDMR_DECADES=dec75` | 2 | `--decades: use all or a comma list of dec50,dec100` |
 | `--taxonid 999999999` | 3 | AphiaID not found in WoRMS (7 s) |
@@ -445,6 +446,64 @@ Findings:
   time.
 - **The North Sea change is closest to the published value** (−22.8 % vs −24.2 %), but that is one species and one
   run, not a general result.
+
+### ESM: ensemble of small models (`--esm`, `--model esm`, 2026-12-11)
+
+**Python.** The image was rebuilt with `docker build -f Dockerfile.py`. Offline pytest: **49 passed, 2 skipped**.
+That is 2 new tests: `test_build_urls_esm`, and `test_end_to_end_esm` on a synthetic ESM layer whose threshold is
+taken from the `esm` row. `mpa_sdm_ssp_analysis.py --help` lists `esm` among the `--model` choices.
+
+**R.** Four runs in `run_validation_r.sh` for *Escharina alderi* (AphiaID 111514), with extent `-20,45,15,70`,
+current + SSP2-4.5 2030–2050, and `--save-models false`. The bucket has only an ESM for this species, fitted on 29
+points (log of 2025-07-08). The other runs were reused.
+
+| Run | Records → fit points | Path | Pairs kept | Score-weighted mean CV CBI / AUC | ESM P10 | Run time |
+|---|---|---|---|---|---|---|
+| `esm_mpaeu` (pipeline points, tune) | 29 → 10 after thinning | ESM (`auto`, 29 < 30) | 12 of 15 | 0.348 / 0.686 | 0.64 | 3.1 min |
+| `esm_mpaeu_pretrained` (published per-pair parameters) | 29 → 10 | ESM, `pretrained` | 13 of 15 | 0.341 / 0.675 | 0.65 | 2.5 min |
+| `esm_api` (today's OBIS 66 + GBIF 144 records) | 53 → 53 | **full models** (`auto`, 53 ≥ 30): only maxent good (CBI 0.438) | — | — | — | 4.4 min |
+| `esm_api_only` (`--esm only`) | 53 → 53 | ESM | 13 of 15 | 0.382 / 0.688 | 0.54 | 4.7 min |
+| published | 29 (no thinning) | ESM | 15 | — | 0.596 | — |
+
+All four exit 0. The structure matches the published model: realms 3 and 18; record depth range −350 to −92 m
+(today's records: to −2 m); 10,000 background points; `basevars`. Our blocks are 2.71° vs 2.87° published.
+`esm_mpaeu_pretrained` used each pair's stored regmult/features, matched by variable pair. The output `log.json`
+has `model_good = 1` and `model_bestparams$esm` (`individual_parameters`, `scores`, `variable_combinations`) in the
+published layout.
+
+**Python on the outputs** (`--model esm`, area `-8,54,6,62`, default mask and P10, SSP2-4.5 2030–2050 vs current):
+all exit 0.
+
+| Analysis | Threshold | Suitable km² current → future | Change |
+|---|---|---|---|
+| `esm_mpaeu` | p10 0.64 | 89,435 → 0 | −100 % |
+| `esm_mpaeu_pretrained` | p10 0.65 | 87,623 → 0 | −100 % |
+| `esm_api_only` | p10 0.54 | 183,788 → 128,148 | −30.3 % |
+| `esm_api` (full models, `--model maxent`) | p10 0.60 | 145,956 → 95,678 | −34.4 % |
+| published ESM (S3) | p10 0.596 | 64,927 → 6,640 | −89.8 % |
+
+**Comparison with the published ESM layer** (`tests/compare_r_published.py`, current, Pearson r / kappa at own P10):
+
+| Run | Scotland, no mask | Scotland, own `fit_region_max_depth` | NE Atlantic, no mask | NE Atlantic, own mask |
+|---|---|---|---|---|
+| `esm_mpaeu` | 0.733 / 0.531 | 0.889 / 0.733 | 0.308 / 0.065 | 0.851 / 0.666 |
+| `esm_mpaeu_pretrained` | 0.750 / 0.529 | 0.880 / 0.730 | 0.369 / 0.097 | 0.837 / 0.666 |
+| `esm_api_only` | 0.437 / 0.263 | 0.639 / 0.397 | −0.095 / 0.018 | 0.459 / 0.309 |
+
+Findings:
+- **Within the fitting region, the same points reproduce the published ESM well** (r 0.84–0.89). Outside it the
+  agreement drops: the pairs were fitted on a bounded background and extrapolate differently from the published
+  global prediction. Use the default mask for ESM species.
+- **Thinning differs.** It kept 10 of the 29 points, while the published model kept all 29. The upstream ESM path
+  calls the same `outqc_sac_mantel`, whose correlogram uses random resampling and permutations; with 29 points the
+  first non-autocorrelated distance can fall either side of the 10 km pruning limit.
+- **The SSP2-4.5 change around Scotland is more extreme in our runs** (−100 %) than published (−89.8 %), with the
+  same direction. The current suitable area is larger than published (89,435 vs 64,927 km²).
+- **Today's records change the picture.** 53 points (new shallow records to −2 m) give full models under `auto`,
+  and a much smaller loss (−30 % to −34 %).
+- **Pretrained per-pair parameters give almost the same map as tuning.** The current `esm_mpaeu` and
+  `esm_mpaeu_pretrained` maps correlate at r = 0.995 over 246,495 cells, with a mean absolute difference of 1.8 on
+  the 0–100 scale. Pretrained kept 13 pairs instead of 12.
 
 **Not covered.** No offline unit tests for the R helpers (the error cases run with `--network none`). No ESM,
 MESS/SHAPE, bootstrap or post-evaluation outputs (not implemented). No `global` extent run. Memory use not measured.

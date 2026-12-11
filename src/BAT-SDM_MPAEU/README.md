@@ -27,10 +27,10 @@ For one species (AphiaID), algorithm, scenario and decade, the tool:
 s3://obis-maps/sdm/species/taxonid={ID}/model=mpaeu/
   predictions/taxonid={ID}_model=mpaeu_method={METHOD}_scen={current|sspXXX_decNN}_cog.tif
   predictions/taxonid={ID}_model=mpaeu_what=mask_cog.tif        (7 bands, see --mask)
-  metrics/taxonid={ID}_model=mpaeu_what=thresholds.parquet      (rows maxent/rf/xgboost/ensemble; values 0-1)
+  metrics/taxonid={ID}_model=mpaeu_what=thresholds.parquet      (rows maxent/rf/xgboost/ensemble, or esm; values 0-1)
   taxonid={ID}_model=mpaeu_what=log.json | fitocc.parquet
 ```
-`METHOD` is `ensemble`, `maxent`, `rf_classification_ds` or `xgboost`. The
+`METHOD` is `ensemble`, `maxent`, `rf_classification_ds`, `xgboost` or `esm` (rare taxa only). The
 predictions are global 0.05° EPSG:4326 grids (7200×3600) in **uint8 on a 0–100 suitability scale, nodata 255**.
 Ensemble files also carry an SD band; the tool uses band 1 only.
 Thresholds are stored on a 0–1 scale. They are converted with `round(th*100)`,
@@ -47,7 +47,7 @@ Boolean environment values accept `true/false/1/0/yes/no/on/off`.
 | Name | CLI flag | Environment variable | Type | Default | Allowed values | Description |
 |---|---|---|---|---|---|---|
 | taxonid | `--taxonid` | `MPA_TAXONID` | int | — (**required**) | positive WoRMS AphiaID in the MPA Europe list | Species to analyse |
-| model | `--model` | `MPA_MODEL` | str | `ensemble` | `ensemble`, `maxent`, `rf`, `xgboost` | SDM algorithm (`rf` → file token `rf_classification_ds`) |
+| model | `--model` | `MPA_MODEL` | str | `ensemble` | `ensemble`, `maxent`, `rf`, `xgboost`, `esm` | SDM algorithm (`rf` → file token `rf_classification_ds`; `esm` = ensemble of small models, the only model of the 1,284 rare taxa with 10–29 fit points) |
 | scenario | `--scenario` | `MPA_SCENARIO` | str | `current` | `current`, `ssp126`, `ssp245`, `ssp370`, `ssp460`, `ssp585` | Climate scenario |
 | decade | `--decade` | `MPA_DECADE` | str | `dec50` | `dec50` (2030–2050), `dec100` (2080–2100) | Future period; ignored for `current`. See [SSP scenarios](#ssp-scenarios) |
 | aoi | `--aoi` | `MPA_AOI` | str | `europe` | `europe`, `global`, bbox `minx,miny,maxx,maxy` (EPSG:4326 degrees), path to `.geojson`/`.json`/`.gpkg`/`.shp` | Area of interest. `europe` = study-area extent `-41,20,47,89` (from `mpaeu_sdm/codes/prepare_envdata.R`). Polygon files are reprojected to EPSG:4326 and cells are kept when their centre falls inside. Ready-made polygons: `/app/data/aoi/<category>/<aoi_id>.geojson` (see [Bundled AOIs](#bundled-aois-dataaoi)) |
@@ -326,7 +326,9 @@ in [`DOCS-obissdm_mpaeu_sdm.md`](./DOCS-obissdm_mpaeu_sdm.md).
    quadrature = 1 % of the region's cells, at least 10,000 (`mp_prepare_data`); spatial blocks (`get_block_grid`,
    `mp_prepare_blocks`, manual, 5 folds, 300/800 iterations); hypothesis choice with rf (`sdm_multhypo`); maxent,
    rf and xgboost fitted with spatial CV (see **Model fit** below); a model is good when its mean CV CBI ≥ 0.3.
-5. **Outputs**: predictions × 100 as uint8 COGs, median ensemble + SD band (≥ 2 good models), thresholds
+5. **ESM for rare species** (`--esm auto`, see **ESM** below): with 10–29 fit points the run fits an ensemble of
+   small models instead of step 4's algorithms.
+6. **Outputs**: predictions × 100 as uint8 COGs, median ensemble + SD band (≥ 2 good models), thresholds
    (`p10`, `mtp`, `max_spec_sens`, … from `predicts::threshold`) on the current predictions at the thinned training
    presences, 7-band mask, CV/full metrics, response curves, variable importance, models, fit points, `log.json`.
 
@@ -354,6 +356,36 @@ good-model rule still apply.
   `run_summary.json` (`fit`) and `log.json` (`other_details`). `fit.pretrained_params` (start) and
   `fit.chosen_params` (result) show what `finetune` changed.
 
+**ESM: ensemble of small models for rare species** (`--esm`, functions `run_esm`, `fit_esm`). This is upstream's
+separate pass (`codes/model_fit_esm.R` → `functions/model_species_esm.R`), built into the same run:
+
+- **When:** `--esm auto` (default) fits an ESM when `--esm-min-points` (10) ≤ fit points < `--min-points` (30).
+  `--esm only` fits an ESM whatever the number of points; `--esm never` exits 3 below 30 points.
+- **Shared steps:** QC, environment, fitting region, thinning, background points and spatial blocks are the same as
+  for the full models. ESM uses the group's **first hypothesis only** (`basevars`; the log's one in
+  `pretrained`/`finetune`), with no hypothesis test. The coastal check is relaxed as upstream: ≥ 10 points with
+  wave fetch.
+- **Fit:** one Maxent model per **pair of variables** (6 variables → 15), each tuned on the spatial folds by CBI.
+  `fit_esm` mirrors `obissdm::sdm_module_esm`, but as a loop so each pair can take its own hyper-parameters:
+  - `tune`: `sdm_options("esm")`, i.e. features `lq` × regmult 2, 3;
+  - `pretrained`: the pair's stored values from the log's `model_bestparams$esm`, which the published ESM logs have;
+  - `finetune`: regmult ±0.5, ±1 around the stored value.
+
+  Each pair's score is **Somers' D = 2 × mean CV AUC − 1**; pairs below 0 are dropped.
+- **Acceptance:** the score-weighted mean of the pairs' mean CV CBI must be ≥ 0.3 (a pair with ≥ 3 missing folds
+  counts as 0). Otherwise the run exits 1 with `no_good_model`.
+- **Prediction:** each pair is predicted for every scenario (× 100, integer). The ESM map is their
+  **score-weighted mean**, written as `method=esm_scen=…_cog.tif` (one band).
+- **Other outputs:**
+  - thresholds from the ESM map (row `esm`) and the 7-band mask;
+  - `method=esm_what={cvmetrics,fullmetrics,parts,varimportance}.parquet`, where `parts` lists each pair with its
+    score, parameters and CV metrics;
+  - `log.json` with `model_good = 1` and `model_bestparams$esm` in the published layout, so a run's own log can be
+    reused with `--fit-mode pretrained`.
+- **Not used:** `--algorithms`, `--ensemble` and `--tuning`.
+
+Analyse an ESM result with `mpa_sdm_analysis.py --base-url <output-dir> --model esm`.
+
 **Kept, simplified, left out** (compared with the upstream pipeline):
 
 | Upstream step | Here | Why |
@@ -366,7 +398,7 @@ good-model rule still apply.
 | `cogeo_optim` (`rio cogeo` CLI) | GDAL COG driver (`terra::writeRaster(filetype = "COG")`), DEFLATE | No Python in the image; same COG result |
 | `_mask_cog.tif`, renamed later to `_what=mask_cog.tif` | written directly as `_what=mask_cog.tif` | Matches the bucket |
 | `p10` counts NA predictions (`docs`, 3.9 #8); `.cm_calc_quad` undefined variables (3.9 #6) | NAs dropped before counting; variables fixed | Bugs |
-| ESM for 10–29 points (`model_fit_esm.R`) | **Not run**: exit 3 with status `low_data` | Separate upstream run |
+| ESM for 10–29 points, a separate run upstream (`model_fit_esm.R`) | Same method, **in the same run** (`--esm auto`); per-pair loop instead of `sdm_module_esm` so pretrained/finetune parameters can be applied per pair; the pair predictions are not kept as files | One command per species |
 | MESS/SHAPE maps, bias metrics (spatstat), thermal/niche/hypervolume post-evaluation, bootstrap (`what=bootcv`), figures, STAC | **Left out** | Not read by this BAT; large extra dependencies and runtime |
 
 **Parameters** (CLI flag or environment variable `SDMR_<NAME>`; CLI > env > default; `Rscript mpa_sdm_analysis.R --help`):
@@ -385,7 +417,9 @@ good-model rule still apply.
 | `--group` | `auto` | `auto`, `seabirds`, `photosynthesizers`, `mammals`, `others` | SDM group |
 | `--hab-depth` | `auto` | `auto`, `depthsurf`, `depthmean` | Depth layer |
 | `--hypotheses` | `all` | `all` or comma list (`basevars,coastal,complexity`) | Variable sets to test |
-| `--min-points` | `30` | int ≥ 5 | Minimum fit points |
+| `--min-points` | `30` | int ≥ 5 | Minimum fit points for the full models |
+| `--esm` | `auto` | `auto`, `never`, `only` | Ensemble of small models: `auto` = for `--esm-min-points` ≤ fit points < `--min-points` (see **ESM**) |
+| `--esm-min-points` | `10` | int, 5 … `--min-points` | Minimum fit points for an ESM |
 | `--depth-buffer`, `--limit-by-depth` | `50`, `true` | m, bool | Fitting-region depth rule |
 | `--quad-samp` | `0.01` | share (0–1] or a number | Quadrature points (≥ 10,000 when a share) |
 | `--fit-mode` | `tune` | `tune`, `pretrained`, `finetune` | Train from scratch (grid search), reuse the hyper-parameters of a `log.json`, or update them with a small grid around them (see **Model fit**) |
@@ -402,12 +436,13 @@ good-model rule still apply.
 | `--timeout`, `--seed`, `--log-level` | `600`, `2023`, `INFO` | | Download timeout (s), random seed, log level |
 
 Exit codes: `0` succeeded · `2` invalid input · `3` not found (AphiaID unknown in WoRMS, or `low_data` / `no_data`:
-fewer than `--min-points` fit points) · `1` other error, `all_failed` or `no_good_model`. Logs go to stderr.
+fewer than `--esm-min-points` fit points, or than `--min-points` with `--esm never`) · `1` other error, `all_failed`
+or `no_good_model` (also for an ESM). Logs go to stderr.
 
 **Outputs** in `--output-dir`, with the bucket's names (only the scenarios you ran):
 
 ```
-taxonid={ID}/model={acro}/predictions/taxonid={ID}_model={acro}_method={maxent|rf_classification_ds|xgboost|ensemble}_scen={current|sspXXX_decNN}_cog.tif
+taxonid={ID}/model={acro}/predictions/taxonid={ID}_model={acro}_method={maxent|rf_classification_ds|xgboost|ensemble|esm}_scen={current|sspXXX_decNN}_cog.tif
 taxonid={ID}/model={acro}/predictions/taxonid={ID}_model={acro}_what=mask_cog.tif
 taxonid={ID}/model={acro}/metrics/taxonid={ID}_model={acro}_what=thresholds.parquet          (+ cvmetrics, fullmetrics, respcurves, varimportance per method)
 taxonid={ID}/model={acro}/models/taxonid={ID}_model={acro}_method={m}_what=model.rds        (--save-models)
@@ -416,7 +451,7 @@ taxonid={ID}_run_summary.json   status, parameters, species, occurrence/QC count
 ```
 
 Only good models are written, and an ensemble only with ≥ 2 of them, as upstream. Pick `--model` in the
-analysis tool from `model.good_models` in the run summary.
+analysis tool from `model.good_models` in the run summary (`esm` for an ESM run).
 
 **Build and run** (image `bmd-bat-sdm-mpaeu-r:1.0.0`, 3.16 GB; `obissdm` comes from `../BIO-MPA-mpaeu_msdm-main` as a
 named build context):
@@ -462,7 +497,7 @@ calls without declaring (`automap` and `cowplot` for `blockCV::cv_spatial_autoco
 - **Live data are not the published snapshot.** `api` uses today's OBIS/GBIF; the published models used the 2024
   exports. To reproduce a published model, use `--occurrences mpaeu`.
 - Predictions cover `--extent` only (the published ones are global). Masks do not move with climate (as upstream).
-- No ESM, MESS/SHAPE, bootstrap or post-evaluation (table above).
+- No MESS/SHAPE, bootstrap or post-evaluation (table above). ESM pair predictions are not written separately.
 
 **Validation** (2026-12-11, *Sebastes norvegicus*, North Atlantic extent, upstream grids; details in
 [VALIDATION.md](VALIDATION.md#r-model-run-mpa_sdm_analysisr-2026-12-11)):
@@ -488,6 +523,14 @@ calls without declaring (`automap` and `cowplot` for `blockCV::cv_spatial_autoco
   - North Sea SSP2-4.5 2030–2050 change −22.8 %, the closest to the published −24.2 %.
 - Re-using the `api_natl` run's own `log.json` reproduces that run: identical maxent and xgboost maps, an ensemble
   r = 0.86 vs published (0.86 before).
+- **ESM** (*Escharina alderi*, 29 published points, ESM-only in the bucket), on the pipeline points:
+  - the ESM path ran in 3.1 min (2.5 min pretrained), keeping 12 of 15 pairs;
+  - within each model's own fitting-region mask, r = 0.89 around Scotland and 0.85 over the NE Atlantic vs the
+    published ESM;
+  - SSP2-4.5 2030–2050 around Scotland: −100 % vs −89.8 % published.
+
+  Today's records give 53 points, so `--esm auto` fits full models instead. `mpa_sdm_analysis.py --model esm` reads
+  both these and the published ESM layers.
 - `run_validation_r.sh` reproduces everything; `tests/compare_r_published.py` does the comparison.
 
 ## Species with published models
@@ -500,7 +543,7 @@ calls without declaring (`automap` and `cowplot` for `blockCV::cv_spatial_autoco
 - `in_bat_species_csv`: the AphiaID is in `species-details.csv`, so the tool accepts it.
 - `eu_protected`: the id matches `aphiaid` or `mpaeu_taxonid` in `../BAT-LIST-Species_Habitats/eu_protected_marine_species.csv`. 333 taxa match.
 
-**Not every taxon has an ensemble.** Only 9,392 of the 12,039 taxa have one, so the default `--model ensemble` fails for the other 2,647. Pick a model from `methods`. For 1,284 rare taxa the only model is `esm` (ensemble of small models), which this tool does not read.
+**Not every taxon has an ensemble.** Only 9,392 of the 12,039 taxa have one, so the default `--model ensemble` fails for the other 2,647. Pick a model from `methods`. For 1,284 rare taxa the only model is `esm` (ensemble of small models: the score-weighted mean of bivariate Maxent models, one band, threshold row `esm`); analyse them with `--model esm`.
 
 To refresh the list (standard library only, takes about 7 minutes; the STAC items are cached, so a re-run only fetches new taxa; `--refresh` ignores the cache):
 

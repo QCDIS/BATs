@@ -166,7 +166,7 @@ Excluded by [.gitignore](./.gitignore):
 | CSV | Comma-separated values |
 | EEZ | Exclusive Economic Zone |
 | EMODnet | European Marine Observation and Data Network |
-| ESM | Ensemble of small models (MPA Europe model type for rare species; not readable by the BAT) |
+| ESM | Ensemble of small models (MPA Europe model type for rare species with 10–29 fit points; read with `--model esm`, fitted by `mpa_sdm_analysis.R --esm auto`) |
 | EU | European Union |
 | EUNIS | European Nature Information System (habitat classification) |
 | EUSeaMap | EMODnet Seabed Habitats broad-scale habitat map |

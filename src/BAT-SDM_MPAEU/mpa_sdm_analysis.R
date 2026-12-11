@@ -35,12 +35,17 @@
 #     hyper-parameters, updated on this run's data), good = mean CV CBI >= 0.3, predictions x100 uint8 COG,
 #     median ensemble + SD band, thresholds (p10, mtp, predicts::threshold),
 #     7-band mask, metrics, models, fit points, log.json.
+#   5 ESM (--esm auto, 10-29 fit points; model_fit_esm.R / model_species_esm.R): first
+#     hypothesis only, one Maxent per pair of variables (fit_esm, mirrors obissdm::
+#     sdm_module_esm; tune / pretrained / finetune per pair), Somers' D scores, pairs < 0
+#     dropped, good when the score-weighted mean CV CBI >= 0.3, prediction = score-weighted
+#     mean of the pair predictions -> method=esm, threshold row "esm", log model_good = 1.
 #
 # Usage:  Rscript mpa_sdm_analysis.R --taxonid 151324 --extent=-80,25,55,85 --scenarios ssp245 --decades dec50
 # Every parameter is a CLI flag (--name value or --name=value) or an environment
 # variable SDMR_<NAME>; the CLI wins over the environment, which wins over the default.
-# Exit codes: 0 succeeded | 1 other error, all models failed or no good model |
-#             2 invalid input | 3 not found (unknown AphiaID, no or too few records)
+# Exit codes: 0 succeeded | 1 other error, all models failed or no good model (incl. ESM) |
+#             2 invalid input | 3 not found (unknown AphiaID, fewer than --esm-min-points / --min-points records)
 # Logs go to stderr.
 # =============================================================================
 
@@ -61,6 +66,8 @@ SETTINGS <- list(
   hab_depth      = list("auto",               "str",   "auto (mode of life via obissdm::mp_get_ecoinfo), depthsurf or depthmean"),
   hypotheses     = list("all",                "str",   "variable sets to test: 'all' or comma list (basevars,coastal,complexity)"),
   min_points     = list(30L,                  "int",   "minimum fit points for full models (upstream 30)"),
+  esm            = list("auto",               "str",   "ensemble of small models (ESM, bivariate Maxent, score-weighted mean) for rare species: 'auto' = when --esm-min-points <= fit points < --min-points (upstream model_fit_esm.R), 'never', or 'only' (ESM whatever the number of points)"),
+  esm_min_points = list(10L,                  "int",   "minimum fit points for ESM (upstream 10)"),
   depth_buffer   = list(50,                   "num",   "metres added to the record depth range for the fitting region (upstream 50)"),
   limit_by_depth = list(TRUE,                 "bool",  "restrict the fitting region to the record depth range +/- depth_buffer"),
   quad_samp      = list(0.01,                 "num",   "quadrature points: share (0-1] of fitting-region cells (min 10,000) or a number"),
@@ -132,6 +139,8 @@ COORDS <- c("decimalLongitude", "decimalLatitude")
 FINETUNE <- list(
   maxent  = list(remult = function(p) p + c(-1, -0.5, 0, 0.5, 1),           # regularisation multiplier, > 0
                  features = function(p) p),                                 # feature class kept
+  esm     = list(remult = function(p) p + c(-1, -0.5, 0, 0.5, 1),           # per variable pair (bivariate Maxent)
+                 features = function(p) p),
   rf      = list(mtry = function(p) {                                       # pretrained mtry and its neighbours
                    o <- c("default", "double", "total"); i <- match(p, o)
                    if (is.na(i)) p else o[max(1, i - 1):min(3, i + 1)] }),
@@ -242,6 +251,8 @@ validate_params <- function(p) {
   if (!p$tg_metric %in% c("cbi", "auc", "pr", "prg")) input_error("--tg-metric: cbi, auc, pr or prg")
   if (p$quad_samp <= 0) input_error("--quad-samp must be > 0")
   if (p$min_points < 5) input_error("--min-points must be >= 5")
+  if (!p$esm %in% c("auto", "never", "only")) input_error("--esm: auto, never or only")
+  if (p$esm_min_points < 5 || p$esm_min_points > p$min_points) input_error("--esm-min-points must be >= 5 and <= --min-points")
   occ <- p$occurrences
   if (!occ %in% c("api", "mpaeu") && !file.exists(occ)) input_error("--occurrences: 'api', 'mpaeu' or an existing file, got ", occ)
   p
@@ -661,9 +672,14 @@ load_pretrained <- function(p) {
     if (is.null(names(x))) x <- x[[1]]
     lapply(x, function(v) unlist(v, use.names = FALSE))
   }
-  params <- lapply(lg$model_bestparams, flat)
+  esm <- lg$model_bestparams$esm   # ESM: one parameter set per variable pair, kept as stored
+  params <- lapply(lg$model_bestparams[setdiff(names(lg$model_bestparams), "esm")], flat)
   params <- params[!vapply(params, is.null, logical(1))]
   list(source = src, params = params,
+       esm = if (!is.null(esm)) list(
+         parameters = lapply(esm$individual_parameters, function(x) lapply(x, function(v) unlist(v, use.names = FALSE))),
+         pairs = lapply(esm$variable_combinations, function(x) unlist(x, use.names = FALSE)),
+         scores = unlist(esm$scores)),
        best_hypothesis = unlist(lg$model_details$best_hypothesis),
        variables = unlist(lg$model_details$variables),
        taxonid = unlist(lg$taxonID)[1], model_date = unlist(lg$model_date)[1],
@@ -729,6 +745,54 @@ fit_models <- function(sp_data, algo_list, algo_opts, fit_mode, metric) {
   })
 }
 
+# ---- ESM: ensemble of small models (rare species, upstream model_fit_esm.R) ----
+# Mirrors obissdm::sdm_module_esm: one Maxent model per pair of variables (sdm_module_maxent, tuned on
+# the spatial folds), score = Somers' D = 2 x mean CV AUC - 1, pairs scoring < 0 dropped. Written as a
+# loop here so that each pair can take its own hyper-parameters:
+#   tune       sdm_options("esm") for every pair (features lq x regmult 2, 3)
+#   pretrained the pair's stored parameters (model_bestparams$esm$individual_parameters of a log.json)
+#   finetune   the FINETUNE$esm neighbourhood around the pair's stored regmult
+# A pair without stored parameters is tuned (warning).
+fit_esm <- function(sp_data, vars, mode, ptr_esm) {
+  pairs <- utils::combn(vars, 2, simplify = FALSE)
+  base_opt <- obissdm::sdm_options("esm")
+  parts <- lapply(seq_along(pairs), function(i) {
+    pr <- pairs[[i]]
+    opt <- base_opt; pmode <- "tune"
+    if (mode != "tune" && !is.null(ptr_esm)) {
+      j <- which(vapply(ptr_esm$pairs, function(x) setequal(x, pr), logical(1)))
+      if (length(j)) {
+        bp <- ptr_esm$parameters[[j[1]]]
+        opt$features <- bp$features[1]; opt$remult <- as.numeric(bp$remult[1]); pmode <- "pretrained"
+        if (mode == "finetune") {
+          for (k in names(FINETUNE$esm)) opt[[k]] <- unique(FINETUNE$esm[[k]](opt[[k]]))
+          opt$remult <- opt$remult[opt$remult > 0]; pmode <- "finetune"
+        }
+      } else log_msg("WARNING", "ESM pair ", paste(pr, collapse = "+"), " not in the pretrained log; tuning it")
+    }
+    sd <- sp_data
+    sd$training <- sd$training[, c("presence", pr)]
+    if (!is.null(sd$eval_data)) sd$eval_data <- sd$eval_data[, c("presence", pr)]
+    f <- try(obissdm::sdm_module_maxent(sd, options = opt, verbose = .log_level <= 10), silent = TRUE)
+    if (inherits(f, "try-error")) { log_msg("WARNING", "ESM pair ", paste(pr, collapse = "+"), " failed: ", trimws(f)); return(NULL) }
+    score <- 2 * mean(f$cv_metrics$auc, na.rm = TRUE) - 1
+    log_msg("INFO", sprintf("ESM pair %2d/%d %-34s %s, regmult %s, features %s, Somers' D %.3f, CV CBI %.3f",
+                            i, length(pairs), paste(pr, collapse = " + "), pmode, f$parameters$remult,
+                            f$parameters$features, score, mean(f$cv_metrics$cbi, na.rm = TRUE)))
+    list(model = f, pair = pr, score = score, mode = pmode, part = i)
+  })
+  parts <- Filter(Negate(is.null), parts)
+  keep <- vapply(parts, function(x) !is.na(x$score) && x$score >= 0, logical(1))   # esm_threshold = 0
+  if (any(!keep)) log_msg("INFO", sum(!keep), " ESM pair(s) with Somers' D < 0 dropped")
+  parts[keep]
+}
+
+# Score-weighted mean CV metric of the ESM (model_species_esm.R: a part with >= 3 NA folds counts 0)
+esm_weighted_metric <- function(parts, metric) {
+  v <- vapply(parts, function(x) { m <- x$model$cv_metrics[[metric]]; if (sum(is.na(m)) >= 3) 0 else mean(m, na.rm = TRUE) }, numeric(1))
+  stats::weighted.mean(v, vapply(parts, `[[`, numeric(1), "score"))
+}
+
 check_good_models <- function(fits, metric, th) {   # .cm_check_good_models
   which(vapply(fits, function(m) {
     if (is.logical(m)) return(FALSE)
@@ -785,6 +849,124 @@ reduce_model <- function(sdm) {   # .reduce_model_file
   sdm
 }
 
+# ESM path of run_model (functions/model_species_esm.R): fit, accept, predict, thresholds, masks, log
+run_esm <- function(p, sp, sp_data, env, ptr, model_log, summary, treg, t_start, occ, fit_pts,
+                    eco_unique, ecoreg_occ, ecoreg_sel, bath, max_depth, conf_file, env_dir,
+                    root, pre, pred_out, metric_out, mod_out, quad_n) {
+  vars <- env$hypothesis[[1]]; hyp <- names(env$hypothesis)[1]
+  mode <- if (p$fit_mode != "tune" && !is.null(ptr$esm)) p$fit_mode else "tune"
+  if (p$fit_mode != "tune" && is.null(ptr$esm))
+    log_msg("WARNING", "--fit-mode ", p$fit_mode, ": the log has no ESM parameters (model_bestparams$esm); tuning every pair")
+  model_log$model_details$hypothesis_tested <- env$hypothesis
+  model_log$model_details$best_hypothesis <- hyp
+  model_log$model_details$variables <- vars
+  sp_data$training <- sp_data$training[, c("presence", vars)]
+  if (!is.null(sp_data$eval_data)) sp_data$eval_data <- sp_data$eval_data[, c("presence", vars)]
+  log_msg("INFO", "ESM on hypothesis ", hyp, ": ", length(vars), " variables -> ", choose(length(vars), 2),
+          " bivariate Maxent models (", mode, ")")
+
+  # PART 5: fit
+  parts <- fit_esm(sp_data, vars, mode, ptr$esm)
+  treg <- obissdm::.get_time(treg, "Model fit")
+  model_log$model_result$esm <- if (length(parts)) "succeeded" else "failed"
+  scores <- vapply(parts, `[[`, numeric(1), "score")
+  w_metric <- if (length(parts)) esm_weighted_metric(parts, p$tg_metric) else NA
+  summary$cv_metrics <- list(esm = if (length(parts)) setNames(lapply(c("auc", "cbi", "pr", "prg"), function(m) esm_weighted_metric(parts, m)), c("auc", "cbi", "pr", "prg")))
+  summary$fit <- list(mode = p$fit_mode, esm_mode = mode, params_from = if (!is.null(ptr)) ptr$source,
+                      parts = lapply(parts, function(x) list(pair = x$pair, mode = x$mode, score = x$score,
+                                                             parameters = x$model$parameters,
+                                                             cv_cbi = mean(x$model$cv_metrics$cbi, na.rm = TRUE))))
+  if (!length(parts)) { summary$status <- "all_failed"; e <- cond("model_status", "all ESM pairs failed or scored < 0"); e$summary <- summary; stop(e) }
+  log_msg("INFO", "ESM: ", length(parts), " pairs kept, score-weighted mean CV ", p$tg_metric, " = ", round(w_metric, 3))
+  if (is.na(w_metric) || w_metric < p$tg_threshold) {
+    summary$status <- "no_good_model"
+    e <- cond("model_status", paste0("ESM score-weighted mean CV ", p$tg_metric, " ", round(w_metric, 3), " < ", p$tg_threshold))
+    e$summary <- summary; stop(e)
+  }
+  model_log$model_good <- 1; model_log$model_good_metric <- p$tg_metric; model_log$model_good_threshold <- p$tg_threshold
+
+  # PART 6: predict every pair, then the score-weighted mean (x 100, uint8)
+  scen <- data.frame(scenario = c("current", rep(p$scen_list, each = length(p$dec_list))),
+                     year = c(NA, rep(p$dec_list, length(p$scen_list))))
+  scen$tag <- ifelse(is.na(scen$year), scen$scenario, paste0(scen$scenario, "_", scen$year))
+  files <- list()
+  for (k in seq_len(nrow(scen))) {
+    e <- obissdm::get_envofgroup(sp$group, depth = sp$hab_depth, load_all = FALSE, scenario = scen$scenario[k],
+                                 period = if (is.na(scen$year[k])) NULL else scen$year[k], hypothesis = hyp,
+                                 env_folder = env_dir, conf_file = conf_file, verbose = .log_level <= 10)
+    e <- terra::subset(e, vars)
+    if (hyp == "coastal") e <- terra::mask(e, env$layers[[1]])
+    log_msg("INFO", "predicting esm ", scen$tag[k], " (", length(parts), " pairs)")
+    stk <- terra::rast(lapply(parts, function(x) terra::as.int(predict(x$model, terra::subset(e, x$pair)) * 100)))
+    ens <- terra::as.int(terra::weighted.mean(stk, scores, na.rm = TRUE))
+    names(ens) <- scen$tag[k]
+    out <- file.path(pred_out, paste0(pre, "_method=esm_scen=", scen$tag[k], "_cog.tif"))
+    write_cog(ens, out); files[[length(files) + 1]] <- out
+    if (scen$tag[k] == "current") esm_cur <- terra::rast(out)
+  }
+  treg <- obissdm::.get_time(treg, "Model prediction")
+
+  # metrics: per-fold score-weighted CV metrics, full metrics, parts table, variable importance
+  dir.create(metric_out, recursive = TRUE, showWarnings = FALSE)
+  cvs <- lapply(parts, function(x) as.data.frame(x$model$cv_metrics))
+  cvw <- as.data.frame(apply(simplify2array(lapply(cvs, as.matrix)), c(1, 2), stats::weighted.mean, w = scores, na.rm = TRUE))
+  arrow::write_parquet(cvw, file.path(metric_out, paste0(pre, "_method=esm_what=cvmetrics.parquet")))
+  fe <- terra::extract(esm_cur / 100, sp_data$coord_training, ID = FALSE)[, 1]
+  om <- cbind(what = "full", as.data.frame(t(obissdm::eval_metrics(sp_data$training$presence, fe))))
+  if (!is.null(sp_data$coord_eval)) {
+    ev <- terra::extract(esm_cur / 100, sp_data$coord_eval, ID = FALSE)[, 1]
+    om <- dplyr::bind_rows(om, cbind(what = "eval", as.data.frame(t(obissdm::eval_metrics(sp_data$eval_data$presence, ev)))))
+  }
+  arrow::write_parquet(om, file.path(metric_out, paste0(pre, "_method=esm_what=fullmetrics.parquet")))
+  arrow::write_parquet(do.call(rbind, lapply(parts, function(x) data.frame(
+    part = x$part, variable_1 = x$pair[1], variable_2 = x$pair[2], mode = x$mode, score = x$score,
+    features = x$model$parameters$features, remult = x$model$parameters$remult,
+    cv_auc = mean(x$model$cv_metrics$auc, na.rm = TRUE), cv_cbi = mean(x$model$cv_metrics$cbi, na.rm = TRUE)))),
+    file.path(metric_out, paste0(pre, "_method=esm_what=parts.parquet")))
+  esm_obj <- structure(lapply(parts, `[[`, "model"), scores = scores, class = c("sdm_esm_result", "list"))
+  vi <- try(obissdm::variable_importance_esm(esm_obj, sdm_data = sp_data), silent = TRUE)
+  if (!inherits(vi, "try-error")) arrow::write_parquet(as.data.frame(vi), file.path(metric_out, paste0(pre, "_method=esm_what=varimportance.parquet")))
+
+  # PART 9-10: thresholds (row "esm") and masks
+  summary$thresholds <- save_thresholds(list(esm_cur), sp_data, "esm", file.path(metric_out, paste0(pre, "_what=thresholds.parquet")))
+  files[[length(files) + 1]] <- save_masks(ecoreg_occ, ecoreg_sel, env, esm_cur, sp_data, bath, max_depth,
+                                           file.path(pred_out, paste0(pre, "_what=mask_cog.tif")))
+  treg <- obissdm::.get_time(treg, "Masks")
+
+  # PART 12: model, fit points, log (model_bestparams$esm in the published layout, so it can be reused)
+  if (p$save_models) {
+    dir.create(mod_out, recursive = TRUE, showWarnings = FALSE)
+    saveRDS(structure(lapply(parts, function(x) reduce_model(x$model)), scores = scores, class = c("sdm_esm_result", "list")),
+            file.path(mod_out, paste0(pre, "_method=esm_what=model.rds")))
+  }
+  model_log$model_bestparams$esm <- list(
+    individual_parameters = lapply(parts, function(x) list(remult = x$model$parameters$remult,
+                                                          features = x$model$parameters$features, part = x$part)),
+    scores = round(scores, 4),
+    variable_combinations = lapply(parts, `[[`, "pair"))
+  arrow::write_parquet(sp_data$coord_training[sp_data$training$presence == 1, ], file.path(root, paste0(pre, "_what=fitocc.parquet")))
+  model_log$other_details <- list(tool = "BAT-SDM_MPAEU mpa_sdm_analysis.R", extent = p$bbox, scenarios = scen$tag,
+                                  occurrences = occ$stats, mode_life = sp$mode_life, esm = TRUE,
+                                  fit_mode = mode, params_from = if (!is.null(ptr)) ptr$source)
+  tr <- as.data.frame(unclass(treg)); model_log$timings <- data.frame(what = row.names(tr), time_mins = tr[, 1])
+  obissdm::save_log(model_log, file.path(root, paste0(pre, "_what=log.json")))
+
+  summary$status <- "succeeded"
+  summary$model <- list(type = "esm", hab_depth = sp$hab_depth, ecoregions = eco_unique,
+                        ecoregions_included = unique(ecoreg_sel$Realm), range_depth = model_log$range_depth,
+                        fit_points_before_sac = nrow(fit_pts), fit_points = model_log$model_fit_points,
+                        eval_points = model_log$model_eval_points, background = quad_n,
+                        block_size = model_log$model_details$block_size, best_hypothesis = hyp, variables = vars,
+                        esm_pairs = length(parts), esm_weighted_cv = setNames(list(w_metric), p$tg_metric),
+                        good_models = "esm", ensemble = FALSE)
+  summary$scenarios <- scen$tag
+  summary$files <- unique(sub(paste0("^", normalizePath(p$output_dir, winslash = "/"), "/?"), "",
+                              normalizePath(unlist(c(files, list.files(root, recursive = TRUE, full.names = TRUE))), winslash = "/")))
+  summary$timings_min <- model_log$timings
+  summary$runtime_min <- round(as.numeric(difftime(Sys.time(), t_start, units = "mins")), 2)
+  summary
+}
+
 run_model <- function(p) {
   t_start <- Sys.time()
   sp_id <- p$taxonid; acro <- p$model_acro
@@ -812,7 +994,7 @@ run_model <- function(p) {
   if (p$fit_mode %in% c("pretrained", "finetune")) {
     ptr <- load_pretrained(p)
     log_msg("INFO", "pretrained hyper-parameters from ", ptr$source, " (taxonID ", ptr$taxonid, ", model_date ",
-            ptr$model_date, "): ", paste(names(ptr$params), collapse = ", "))
+            ptr$model_date, "): ", paste(c(names(ptr$params), if (!is.null(ptr$esm)) paste0("esm (", length(ptr$esm$pairs), " pairs)")), collapse = ", "))
     if (!is.null(ptr$taxonid) && !identical(as.integer(ptr$taxonid), as.integer(sp_id)))
       log_msg("WARNING", "the log.json is for taxonID ", ptr$taxonid, ", not ", sp_id)
     if (p$pretrained_variables && length(ptr$best_hypothesis) && ptr$best_hypothesis %in% names(hyps)) {
@@ -846,21 +1028,26 @@ run_model <- function(p) {
   log_msg("INFO", "occurrences after QC: ", n_fit, " fit points, ",
           if (is.null(pts)) 0 else sum(pts$data_type == "eval_points"), " eval points")
   treg <- obissdm::.get_time(treg, "Species data loading")
-  if (n_fit < p$min_points) {
+  # full models (>= --min-points), ESM (--esm-min-points .. --min-points - 1, or --esm only), or stop
+  use_esm <- p$esm == "only" || (p$esm == "auto" && n_fit < p$min_points)
+  need <- if (use_esm) p$esm_min_points else p$min_points
+  if (n_fit < need) {
     summary$status <- if (n_fit > 0) "low_data" else "no_data"
-    e <- cond("notfound_error", paste0(summary$status, ": ", n_fit, " fit points (< ", p$min_points,
-                                       ") inside the extent; the pipeline sends 10-29 points to ESM, not run here"))
+    e <- cond("notfound_error", paste0(summary$status, ": ", n_fit, " fit points (< ", need, ") inside the extent",
+                                       if (!use_esm && p$esm == "never" && n_fit >= p$esm_min_points) "; --esm auto would fit an ESM" else ""))
     e$summary <- summary; stop(e)
   }
+  if (use_esm) log_msg("INFO", "ESM (ensemble of small models): ", n_fit, " fit points",
+                       if (p$esm == "only") " (--esm only)" else paste0(" < --min-points ", p$min_points))
 
   if (dir.exists(file.path(p$output_dir, paste0("taxonid=", sp_id)))) unlink(file.path(p$output_dir, paste0("taxonid=", sp_id)), recursive = TRUE)
-  model_log <- obissdm::gen_log(p$algo_list)
+  model_log <- obissdm::gen_log(if (use_esm) "esm" else p$algo_list)
   model_log$taxonID <- sp_id; model_log$scientificName <- sp$name; model_log$group <- sp$group
   model_log$hab_depth <- sp$hab_depth; model_log$model_acro <- acro; model_log$model_date <- Sys.Date()
   algo_opts <- algo_options(p)
   fit_mode <- setNames(rep("tune", length(algo_opts)), names(algo_opts))
-  if (!is.null(ptr)) { po <- pretrained_options(algo_opts, ptr); algo_opts <- po$opts; fit_mode <- po$mode }
-  if (p$fit_mode == "finetune") { po <- finetune_options(algo_opts, fit_mode); algo_opts <- po$opts; fit_mode <- po$mode }
+  if (!is.null(ptr) && !use_esm) { po <- pretrained_options(algo_opts, ptr); algo_opts <- po$opts; fit_mode <- po$mode }
+  if (p$fit_mode == "finetune" && !use_esm) { po <- finetune_options(algo_opts, fit_mode); algo_opts <- po$opts; fit_mode <- po$mode }
   for (o in names(algo_opts)) model_log$algorithms_parameters[[o]] <- algo_opts[[o]]
 
   # PART 1: data loading
@@ -873,11 +1060,19 @@ run_model <- function(p) {
   # .cm_check_coastal
   if ("coastal" %in% names(env$hypothesis) && "wavefetch" %in% names(env$layers)) {
     wv <- terra::extract(env$layers[["wavefetch"]], pts[, COORDS])[, 2]
-    if (sum(is.na(wv)) > ceiling(nrow(pts) * 0.05) || (nrow(pts) - sum(is.na(wv))) < 15) {
+    drop_coastal <- if (use_esm) (nrow(pts) - sum(is.na(wv))) < 10 else   # filter_mode "esm" / "normal"
+      sum(is.na(wv)) > ceiling(nrow(pts) * 0.05) || (nrow(pts) - sum(is.na(wv))) < 15
+    if (drop_coastal) {
       env$hypothesis <- env$hypothesis[names(env$hypothesis) != "coastal"]
       env$layers <- terra::subset(env$layers, "wavefetch", negate = TRUE)
       log_msg("INFO", "coastal hypothesis discarded (too many points without wavefetch)")
     }
+  }
+  if (use_esm) {   # model_species_esm.R: first hypothesis only (pretrained: the log's), no hypothesis test
+    h1 <- if (!is.null(ptr) && p$pretrained_variables && length(ptr$best_hypothesis) &&
+              ptr$best_hypothesis %in% names(env$hypothesis)) ptr$best_hypothesis else names(env$hypothesis)[1]
+    env$hypothesis <- env$hypothesis[h1]
+    env$layers <- terra::subset(env$layers, env$hypothesis[[1]])
   }
   # PART 2: realms + depth (.cm_check_ecoregions)
   realms_dir <- file.path(p$work_dir, "source", "shapefiles")
@@ -955,6 +1150,10 @@ run_model <- function(p) {
   log_msg("INFO", "fit points ", model_log$model_fit_points, ", eval points ", model_log$model_eval_points,
           ", background ", quad_n, ", block size ", round(model_log$model_details$block_size, 2), " deg")
   treg <- obissdm::.get_time(treg, "Data preparing")
+
+  if (use_esm) return(run_esm(p, sp, sp_data, env, ptr, model_log, summary, treg, t_start, occ, fit_pts,
+                               eco_unique, ecoreg_occ, ecoreg_sel, bath, max_depth, conf_file, env_dir,
+                               root, pre, pred_out, metric_out, mod_out, quad_n))
 
   # PART 4: hypothesis selection (rf); pretrained: the log's variable set
   use_pre_vars <- !is.null(ptr) && p$pretrained_variables && length(ptr$variables) &&

@@ -163,7 +163,7 @@ the averaged periods 2030–2050 / 2080–2100.
 source species list, resolves missing ids through WoRMS and flags taxa in the bundled CSV and the EU protected lists.
 Result: 12,039 taxa, all named, 333 EU-protected, every taxon with all 11 scenario layers. **2,647 taxa have no
 ensemble**, so the default `--model ensemble` fails for them. For 1,284 rare taxa the only model is `esm`, which this
-tool does not read. The README documents the columns and how to refresh the list (about 7 minutes, cached).
+tool did not read at the time (`--model esm` was added in Step 15). The README documents the columns and how to refresh the list (about 7 minutes, cached).
 
 ### Step 8: Multi-scenario runner (commit `1f78aaea`)
 
@@ -312,6 +312,39 @@ Task: add a fit mode that updates the pretrained hyper-parameters instead of onl
 
    Numbers in VALIDATION.md.
 
+### Step 15: ESM for rare species in both tools (2026-12-11)
+
+Task: fit the ensemble of small models (ESM) in `mpa_sdm_analysis.R`, read it in the Python tools, then update the
+diagram.
+
+1. **R** (`--esm auto|never|only`, `--esm-min-points 10`).
+   - With 10–29 fit points (`auto`) the run takes the ESM path (`run_esm`). It shares QC, environment, fitting
+     region, thinning, background points and blocks with the full models.
+   - Like upstream `model_species_esm.R`, it uses the first hypothesis only and relaxes the coastal check to
+     ≥ 10 points.
+   - `fit_esm` mirrors `obissdm::sdm_module_esm`: one Maxent model per variable pair, Somers' D scores, pairs < 0
+     dropped. It is written as a loop so that `--fit-mode pretrained|finetune` can apply the published per-pair
+     parameters (`model_bestparams$esm`).
+   - A model is good when the score-weighted mean CV CBI is ≥ 0.3. The ESM map is the score-weighted mean of the
+     pair predictions (`method=esm`).
+   - Also written: the `esm` threshold row, the mask, CV/full/parts/importance metrics, and a `log.json` in the
+     published layout (`model_good = 1`).
+2. **Python.** `MODELS` gains `esm` (file token and threshold row `esm`), so `mpa_sdm_analysis.py` and
+   `mpa_sdm_ssp_analysis.py` accept `--model esm`. Two new offline tests: URL building, and an end-to-end run on a
+   synthetic ESM layer whose threshold comes from the `esm` row. 49 passed, 2 skipped.
+3. **Validation.** *Escharina alderi* (AphiaID 111514), ESM-only in the bucket with 29 published fit points; NE
+   Atlantic extent `-20,45,15,70`.
+   - **Pipeline points, tuned and pretrained:** within each model's own fitting-region mask, the maps correlate with
+     the published ESM at r = 0.89 / 0.88 around Scotland and 0.85 / 0.84 over the NE Atlantic. Thinning kept 10 of
+     the 29 points (published: 29); the Mantel correlogram behind the thinning is random.
+   - **Today's records:** 53 fit points, so `--esm auto` fitted the full models (only maxent good). An `--esm only`
+     run was added as well.
+   - **Python:** the analyses of all three ESM runs and of the published ESM (S3) exit 0.
+
+   Numbers in VALIDATION.md.
+4. **Diagram:** `mpa_sdm_analysis.R.drawio` has a points gate that branches to ESM; the Python diagram lists `esm`
+   among the models.
+
 ## 6. Results summary
 
 See [VALIDATION.md](./VALIDATION.md) for all numbers. In short, for *Sebastes norvegicus* (ensemble, P10 = 71):
@@ -330,7 +363,6 @@ See [VALIDATION.md](./VALIDATION.md) for all numbers. In short, for *Sebastes no
 
 ## 7. Open points and possible follow-ups
 
-- Read the `esm` models (ensemble of small models) so the 1,284 rare taxa without other models can be analysed.
 - Use the irregular study-area polygon for `europe` instead of the rectangular extent. The polygon is now bundled
   (`data/aoi/study_area/mpaeu_study_area.geojson`); `europe` still means the rectangle, to keep earlier results stable.
 - Run the `rf` / `xgboost` models against S3 (so far tested offline / by URL building only). Polygon AOIs were run
@@ -339,9 +371,10 @@ See [VALIDATION.md](./VALIDATION.md) for all numbers. In short, for *Sebastes no
   network if needed; re-check the MSFD layer against the EEA download once the EEA services are back.
 - Read the current layer and mask once in the SSP runner instead of once per future run.
 - A smaller image without geopandas/pyarrow for bbox-only use.
-- Re-fitting many species, or global/ESM/bootstrap outputs, still needs the upstream R pipeline on a compute cluster.
-  `mpa_sdm_analysis.R` covers one species on a bounded extent (no ESM, MESS/SHAPE, bootstrap or post-evaluation).
-- `mpa_sdm_analysis.R`: add ESM for 10–29 points; optionally use the published sea-path distance grid for the
+- Re-fitting many species, or global/bootstrap outputs, still needs the upstream R pipeline on a compute cluster.
+  `mpa_sdm_analysis.R` covers one species on a bounded extent (no MESS/SHAPE, bootstrap or post-evaluation).
+- `src/BAT-Policy/run_sdm_batch.py` still lists ESM-only taxa as not modelled; it could now pass `--model esm`.
+- `mpa_sdm_analysis.R`: optionally use the published sea-path distance grid for the
   geographic outliers; offline unit tests for the R helpers.
 - An Argo manifest (`argo-manifest` skill) for BMD workflows.
 

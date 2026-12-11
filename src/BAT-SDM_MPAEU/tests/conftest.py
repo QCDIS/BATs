@@ -46,7 +46,7 @@ def fake_bucket(tmp_path):
     fit[0, :] = 0
     root = tmp_path / "species" / f"taxonid={TAXON}" / "model=mpaeu"
     pre = f"taxonid={TAXON}_model=mpaeu"
-    for meth in ("ensemble", "maxent"):
+    for meth in ("ensemble", "maxent", "esm"):
         _write_tif(root / "predictions" / f"{pre}_method={meth}_scen=current_cog.tif", [cur], tr, ["current"])
         _write_tif(root / "predictions" / f"{pre}_method={meth}_scen=ssp245_dec50_cog.tif", [fut], tr, ["ssp245_dec50"])
     names = ["native_ecoregions", "fit_ecoregions", "fit_region", "fit_region_max_depth",
@@ -54,8 +54,8 @@ def fake_bucket(tmp_path):
     _write_tif(root / "predictions" / f"{pre}_what=mask_cog.tif",
                [mask_other, mask_other, mask_other, fit, mask_other, mask_other, mask_other], tr, names)
     (root / "metrics").mkdir(parents=True, exist_ok=True)
-    pd.DataFrame({"model": ["maxent", "rf", "xgboost", "ensemble"], "p10": [0.5, 0.6, 0.7, 0.5],
-                  "mtp": [0.1, 0.1, 0.1, 0.1], "max_spec_sens": [0.4, 0.4, 0.4, 0.4]}
+    pd.DataFrame({"model": ["maxent", "rf", "xgboost", "ensemble", "esm"], "p10": [0.5, 0.6, 0.7, 0.5, 0.3],
+                  "mtp": [0.1, 0.1, 0.1, 0.1, 0.1], "max_spec_sens": [0.4, 0.4, 0.4, 0.4, 0.4]}
                  ).to_parquet(root / "metrics" / f"{pre}_what=thresholds.parquet")
     (root / f"{pre}_what=log.json").write_text(json.dumps({"taxonID": [[TAXON]]}))
     csv = tmp_path / "species.csv"

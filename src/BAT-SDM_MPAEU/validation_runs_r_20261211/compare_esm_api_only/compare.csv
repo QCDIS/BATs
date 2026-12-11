@@ -1,0 +1,9 @@
+area,method,scenario,mask,cells,pearson,spearman,mean_local,mean_published,mean_abs_diff,p10_local,p10_published,suitable_km2_local,suitable_km2_published,jaccard,kappa
+scotland,esm,current,none,36727,0.437,0.405,49.06,38.91,14.67,54,60,224984,72620,0.254,0.263
+scotland,esm,current,fit_region_max_depth (own),27808,0.639,0.667,47.86,42.01,10.4,54,60,156557,64709,0.357,0.397
+scotland,esm,ssp245_dec50,none,36727,0.411,0.426,44.63,28.64,17.13,54,60,162311,6618,0.032,0.041
+scotland,esm,ssp245_dec50,fit_region_max_depth (own),27808,0.715,0.775,43.89,31.26,13.12,54,60,113960,6618,0.046,0.06
+neatl,esm,current,none,246495,-0.095,-0.097,53.79,29.5,29.38,54,60,1921424,195117,0.057,0.018
+neatl,esm,current,fit_region_max_depth (own),60186,0.459,0.482,45.7,42.55,14.03,54,60,324123,173244,0.311,0.309
+neatl,esm,ssp245_dec50,none,246495,-0.143,-0.204,50.61,20.18,31.91,54,60,1658871,12535,0.005,0.003
+neatl,esm,ssp245_dec50,fit_region_max_depth (own),60186,0.612,0.659,40.89,30.43,12.55,54,60,223735,12461,0.038,0.049

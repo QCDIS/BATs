@@ -1,0 +1,280 @@
+{
+  "tool": "mpa_sdm_analysis.R",
+  "obissdm_version": "1.2.0",
+  "started": "2026-12-11T12:55:27+0000",
+  "parameters": {
+    "taxonid": 111514,
+    "extent": "-20,45,15,70",
+    "scenarios": "ssp245",
+    "decades": "dec50",
+    "algorithms": "maxent,rf,xgboost",
+    "ensemble": true,
+    "occurrences": "mpaeu",
+    "gbif": true,
+    "gbif_max": 100000,
+    "min_year": 1950,
+    "group": "auto",
+    "hab_depth": "auto",
+    "hypotheses": "all",
+    "min_points": 30,
+    "esm": "auto",
+    "esm_min_points": 10,
+    "depth_buffer": 50,
+    "limit_by_depth": true,
+    "quad_samp": 0.01,
+    "fit_mode": "tune",
+    "params_from": "published",
+    "pretrained_variables": true,
+    "tuning": "upstream",
+    "tg_metric": "cbi",
+    "tg_threshold": 0.3,
+    "n_iterate": 300,
+    "save_models": false,
+    "model_acro": "mpaeu",
+    "output_dir": "/output",
+    "work_dir": "/work",
+    "source_url": "https://obis-maps.s3.amazonaws.com/sdm/source/model=mpaeu",
+    "timeout": 600,
+    "seed": 2023,
+    "log_level": "INFO"
+  },
+  "status": "succeeded",
+  "species": {
+    "taxonid": 111514,
+    "name": "Escharina alderi",
+    "status": "accepted",
+    "valid_aphiaid": 111514,
+    "kingdom": "Animalia",
+    "class": "Gymnolaemata",
+    "rank": "Species",
+    "group": "others",
+    "mode_life": "benthic",
+    "hab_depth": "depthmean"
+  },
+  "occurrences": {
+    "source": "mpaeu (pipeline QC'd points, data/species/key=ID.parquet)",
+    "points_in_file": 29,
+    "fit_points": 29,
+    "eval_points": 0
+  },
+  "cv_metrics": {
+    "esm": {
+      "auc": 0.686364417895301,
+      "cbi": 0.348408559879432,
+      "pr": 0.00430462798973626,
+      "prg": -212.39654693338
+    }
+  },
+  "fit": {
+    "mode": "tune",
+    "esm_mode": "tune",
+    "params_from": null,
+    "parts": [
+      {
+        "pair": ["thetao_max", "thetao_range"],
+        "mode": "tune",
+        "score": 0.273436137978802,
+        "parameters": [
+          {
+            "remult": 3,
+            "features": "lq"
+          }
+        ],
+        "cv_cbi": 0.305904568858395
+      },
+      {
+        "pair": ["thetao_max", "so_min"],
+        "mode": "tune",
+        "score": 0.338712562746917,
+        "parameters": [
+          {
+            "remult": 3,
+            "features": "lq"
+          }
+        ],
+        "cv_cbi": 0.425857169867305
+      },
+      {
+        "pair": ["thetao_max", "o2_min"],
+        "mode": "tune",
+        "score": 0.193870913091077,
+        "parameters": [
+          {
+            "remult": 2,
+            "features": "lq"
+          }
+        ],
+        "cv_cbi": 0.212920475666341
+      },
+      {
+        "pair": ["thetao_range", "bathymetry_mean"],
+        "mode": "tune",
+        "score": 0.33086226925496,
+        "parameters": [
+          {
+            "remult": 3,
+            "features": "lq"
+          }
+        ],
+        "cv_cbi": 0.354427519705872
+      },
+      {
+        "pair": ["thetao_range", "sws_max"],
+        "mode": "tune",
+        "score": 0.402620648895928,
+        "parameters": [
+          {
+            "remult": 3,
+            "features": "lq"
+          }
+        ],
+        "cv_cbi": 0.310933439891236
+      },
+      {
+        "pair": ["thetao_range", "so_min"],
+        "mode": "tune",
+        "score": 0.361572454290611,
+        "parameters": [
+          {
+            "remult": 3,
+            "features": "lq"
+          }
+        ],
+        "cv_cbi": 0.405135802177447
+      },
+      {
+        "pair": ["thetao_range", "o2_min"],
+        "mode": "tune",
+        "score": 0.433157188303402,
+        "parameters": [
+          {
+            "remult": 2,
+            "features": "lq"
+          }
+        ],
+        "cv_cbi": 0.306236244607448
+      },
+      {
+        "pair": ["bathymetry_mean", "so_min"],
+        "mode": "tune",
+        "score": 0.264582066828226,
+        "parameters": [
+          {
+            "remult": 3,
+            "features": "lq"
+          }
+        ],
+        "cv_cbi": 0.481902523619598
+      },
+      {
+        "pair": ["bathymetry_mean", "o2_min"],
+        "mode": "tune",
+        "score": 0.0636871603360647,
+        "parameters": [
+          {
+            "remult": 2,
+            "features": "lq"
+          }
+        ],
+        "cv_cbi": 0.242811673325561
+      },
+      {
+        "pair": ["sws_max", "so_min"],
+        "mode": "tune",
+        "score": 0.39705804605843,
+        "parameters": [
+          {
+            "remult": 3,
+            "features": "lq"
+          }
+        ],
+        "cv_cbi": 0.424088446559751
+      },
+      {
+        "pair": ["sws_max", "o2_min"],
+        "mode": "tune",
+        "score": 0.223528647683932,
+        "parameters": [
+          {
+            "remult": 2,
+            "features": "lq"
+          }
+        ],
+        "cv_cbi": 0.110647915711746
+      },
+      {
+        "pair": ["so_min", "o2_min"],
+        "mode": "tune",
+        "score": 0.58604048279382,
+        "parameters": [
+          {
+            "remult": 2,
+            "features": "lq"
+          }
+        ],
+        "cv_cbi": 0.377436617033576
+      }
+    ]
+  },
+  "thresholds": [
+    {
+      "model": "esm",
+      "p10": 0.64,
+      "mtp": 0.46,
+      "max_kappa": 0.7799,
+      "max_spec_sens": 0.6399,
+      "no_omission": 0.4599,
+      "equal_prevalence": 0.0799,
+      "equal_sens_spec": 0.6699
+    }
+  ],
+  "model": {
+    "type": "esm",
+    "hab_depth": "depthmean",
+    "ecoregions": 3,
+    "ecoregions_included": [3, 18],
+    "range_depth": [-349.722229003906, -92.0833358764648],
+    "fit_points_before_sac": 29,
+    "fit_points": 10,
+    "eval_points": 0,
+    "background": 10000,
+    "block_size": 2.71428571428571,
+    "best_hypothesis": "basevars",
+    "variables": ["thetao_max", "thetao_range", "bathymetry_mean", "sws_max", "so_min", "o2_min"],
+    "esm_pairs": 12,
+    "esm_weighted_cv": {
+      "cbi": 0.348408559879432
+    },
+    "good_models": "esm",
+    "ensemble": false
+  },
+  "scenarios": ["current", "ssp245_dec50"],
+  "files": ["taxonid=111514/model=mpaeu/predictions/taxonid=111514_model=mpaeu_method=esm_scen=current_cog.tif", "taxonid=111514/model=mpaeu/predictions/taxonid=111514_model=mpaeu_method=esm_scen=ssp245_dec50_cog.tif", "taxonid=111514/model=mpaeu/predictions/taxonid=111514_model=mpaeu_what=mask_cog.tif", "taxonid=111514/model=mpaeu/metrics/taxonid=111514_model=mpaeu_method=esm_what=cvmetrics.parquet", "taxonid=111514/model=mpaeu/metrics/taxonid=111514_model=mpaeu_method=esm_what=fullmetrics.parquet", "taxonid=111514/model=mpaeu/metrics/taxonid=111514_model=mpaeu_method=esm_what=parts.parquet", "taxonid=111514/model=mpaeu/metrics/taxonid=111514_model=mpaeu_method=esm_what=varimportance.parquet", "taxonid=111514/model=mpaeu/metrics/taxonid=111514_model=mpaeu_what=thresholds.parquet", "taxonid=111514/model=mpaeu/taxonid=111514_model=mpaeu_what=fitocc.parquet", "taxonid=111514/model=mpaeu/taxonid=111514_model=mpaeu_what=log.json"],
+  "timings_min": [
+    {
+      "what": "Environmental data",
+      "time_mins": 0.73760632276535
+    },
+    {
+      "what": "Species data loading",
+      "time_mins": 0.739863665898641
+    },
+    {
+      "what": "Data preparing",
+      "time_mins": 0.93114249308904
+    },
+    {
+      "what": "Model fit",
+      "time_mins": 2.57131257454554
+    },
+    {
+      "what": "Model prediction",
+      "time_mins": 2.7440202275912
+    },
+    {
+      "what": "Masks",
+      "time_mins": 3.06486931244532
+    }
+  ],
+  "runtime_min": 3.07
+}

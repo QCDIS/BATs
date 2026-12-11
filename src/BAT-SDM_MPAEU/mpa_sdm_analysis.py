@@ -70,11 +70,14 @@ MODEL_ACRO = "mpaeu"
 # CLI model name -> (method token in file names, model name in thresholds.parquet)
 # The names differ only for random forest: the files say "rf_classification_ds"
 # (down-sampled classification RF), the thresholds table says "rf".
+# "esm" = ensemble of small models (score-weighted mean of bivariate Maxent models),
+# the only model of the rare taxa with 10-29 fit points (single band, threshold row "esm").
 MODELS = {
     "ensemble": ("ensemble", "ensemble"),
     "maxent": ("maxent", "maxent"),
     "rf": ("rf_classification_ds", "rf"),
     "xgboost": ("xgboost", "xgboost"),
+    "esm": ("esm", "esm"),
 }
 # "current" = 2000-2020 baseline; sspXXX = CMIP6 scenarios (Bio-ORACLE v3.0 layers).
 CURRENT = "current"                    # scenario token of the present-day baseline

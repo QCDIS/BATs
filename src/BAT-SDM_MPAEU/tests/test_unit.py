@@ -90,6 +90,23 @@ def test_build_urls_current_and_future():
     assert "//taxonid" not in u["prediction"]
 
 
+def test_build_urls_esm():
+    u = m.build_urls(BASE, 111514, "esm", "ssp245", "dec50")
+    assert u["prediction"].endswith("taxonid=111514_model=mpaeu_method=esm_scen=ssp245_dec50_cog.tif")
+    assert u["current"].endswith("method=esm_scen=current_cog.tif")
+
+
+def test_end_to_end_esm(fake_bucket, tmp_path):
+    out = tmp_path / "esm"
+    assert _run(fake_bucket, out, "--model", "esm", "--scenario", "ssp245", "--decade", "dec50",
+                "--aoi", "-10,40,10,60", "--mask", "none") == 0
+    s = json.loads((out / "summary.json").read_text())
+    assert s["parameters"]["model"] == "esm" and s["parameters"]["method_token"] == "esm"
+    # threshold from the "esm" row (0.3 -> 30), not from another model's row
+    assert s["threshold"]["value"] == 30
+    assert s["change"]["loss_cells"] == 0
+
+
 def test_build_urls_rejects_bad():
     with pytest.raises(m.InputError):
         m.build_urls(BASE, 1, "glm", "current", "dec50")

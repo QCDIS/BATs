@@ -1,0 +1,153 @@
+{
+  "taxonID": [111514],
+  "scientificName": ["Escharina alderi"],
+  "group": ["others"],
+  "hab_depth": ["depthmean"],
+  "range_depth": [-349.7222, -1.5556],
+  "model_date": ["2026-12-11"],
+  "model_acro": ["mpaeu"],
+  "n_init_points": [53],
+  "model_fit_points": [53],
+  "model_eval_points": [0],
+  "algorithms": ["maxent", "rf", "xgboost"],
+  "algorithms_parameters": {
+    "maxent": {
+      "features": ["lq", "h"],
+      "remult": [1, 2, 3, 4]
+    },
+    "rf": {
+      "n_trees": [500],
+      "mtry": ["default", "double", "total"],
+      "method": ["classification"],
+      "type": ["down-sampled"]
+    },
+    "xgboost": {
+      "shrinkage": [0.1, 0.3],
+      "gamma": [0, 4],
+      "depth": [3, 5],
+      "rounds": [10, 50, 100],
+      "scale_pos_weight": ["balanced", "equal"],
+      "monotone_constraints": [0]
+    }
+  },
+  "model_result": {
+    "maxent": ["succeeded"],
+    "rf": ["succeeded"],
+    "xgboost": ["succeeded"],
+    "ensemble": {}
+  },
+  "model_bestparams": {
+    "maxent": [
+      {
+        "remult": 4,
+        "features": "h"
+      }
+    ],
+    "rf": {
+      "n_trees": [500],
+      "mtry": ["default"],
+      "method": ["classification"],
+      "type": ["down-sampled"]
+    },
+    "xgboost": {
+      "depth": [3],
+      "gamma": [4],
+      "scale_pos_weight": [188.6792],
+      "rounds": [10],
+      "shrinkage": [0.3],
+      "objective": ["binary:logistic"],
+      "monotone_constraints": [0, 0, 0, 0, 0, 0]
+    }
+  },
+  "model_details": {
+    "ecoregions": [3],
+    "ecoregions_included": [3, 18],
+    "limited_by_depth": [true],
+    "depth_buffer": [50],
+    "block_size": [3.85],
+    "background_size": [10000],
+    "control_bias": {},
+    "hypothesis_tested": {
+      "basevars": ["thetao_max", "thetao_range", "bathymetry_mean", "sws_max", "so_min", "o2_min"],
+      "complexity": ["thetao_max", "thetao_range", "bathymetry_mean", "sws_max", "so_min", "o2_min", "rugosity"]
+    },
+    "best_hypothesis": ["basevars"],
+    "variables": ["thetao_max", "thetao_range", "bathymetry_mean", "sws_max", "so_min", "o2_min"]
+  },
+  "model_good": ["maxent"],
+  "model_good_metric": ["cbi"],
+  "model_good_threshold": [0.3],
+  "model_posteval": {
+    "maxent": {},
+    "rf": {},
+    "xgboost": {},
+    "ensemble": {},
+    "niche": {},
+    "hyperniche": {}
+  },
+  "model_uncertainty": {
+    "bootstrap_status": {},
+    "bootstrap_iterations": {},
+    "bootstrap_models": {},
+    "bootstrap_max_n": {}
+  },
+  "other_details": {
+    "tool": ["BAT-SDM_MPAEU mpa_sdm_analysis.R"],
+    "extent": [-20, 45, 15, 70],
+    "fit_mode": {
+      "maxent": ["tune"],
+      "rf": ["tune"],
+      "xgboost": ["tune"]
+    },
+    "params_from": {},
+    "scenarios": ["current", "ssp245_dec50"],
+    "occurrences": {
+      "source": ["api"],
+      "obis_records": [66],
+      "gbif_records": [144],
+      "gbif_species_key": [1007549],
+      "after_filters": [210],
+      "absences_excluded": [0],
+      "after_dedup": [80],
+      "moved_from_land": [3],
+      "in_sea": [80],
+      "geo_outlier_cells": [1],
+      "env_outlier_cells": [0],
+      "fit_points": [53],
+      "eval_points": [0],
+      "eval_dataset": [null]
+    },
+    "mode_life": ["benthic"]
+  },
+  "timings": [
+    {
+      "what": "Environmental data",
+      "time_mins": 0.617
+    },
+    {
+      "what": "Species data loading",
+      "time_mins": 0.6492
+    },
+    {
+      "what": "Data preparing",
+      "time_mins": 0.8383
+    },
+    {
+      "what": "Model selection",
+      "time_mins": 1.0455
+    },
+    {
+      "what": "Model fit",
+      "time_mins": 4.1671
+    },
+    {
+      "what": "Model prediction",
+      "time_mins": 4.231
+    },
+    {
+      "what": "Masks",
+      "time_mins": 4.2785
+    }
+  ],
+  "obissdm_version": ["1.2.0"]
+}

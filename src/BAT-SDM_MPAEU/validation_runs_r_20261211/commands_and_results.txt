@@ -26,6 +26,7 @@ exit=2  args: [--taxonid 151324 --algorithms glm]  ERROR --algorithms: comma lis
 exit=2  args: [--taxonid 151324 --hab-depth deep]  ERROR --hab-depth: auto, depthsurf or depthmean 
 exit=2  args: [--taxonid 151324 --bogus 1]  ERROR unknown option --bogus 
 exit=2  args: [--taxonid 151324 --fit-mode guess]  ERROR --fit-mode: tune, pretrained or finetune 
+exit=2  args: [--taxonid 151324 --esm maybe]  ERROR --esm: auto, never or only 
 exit=2  args: [--taxonid 151324 --fit-mode pretrained --params-from /no/log.json]  ERROR --params-from: 'published', a URL or an existing log.json, got /no/log.json 
 exit=2  env SDMR_DECADES=dec75  ERROR --decades: use all or a comma list of dec50,dec100 
 not_found: reused existing output (not_found exit=3 runtime_s=7  args: --taxonid 999999999 --scenarios none)
@@ -35,7 +36,7 @@ api_natl: reused existing output (exit=0 runtime_s=923)
 mpaeu_natl: reused existing output (mpaeu_natl exit=0 runtime_s=624  args: --taxonid 151324 --extent=-80,25,55,85 --scenarios ssp245 --decades all --save-models false --occurrences mpaeu)
 ### pretrained hyper-parameters (--fit-mode pretrained, no grid search) and their update (--fit-mode finetune)
 mpaeu_natl_pretrained: reused existing output (mpaeu_natl_pretrained exit=0 runtime_s=298  args: --taxonid 151324 --extent=-80,25,55,85 --scenarios ssp245 --decades all --save-models false --occurrences mpaeu --fit-mode pretrained)
-mpaeu_natl_finetune exit=0 runtime_s=492  args: --taxonid 151324 --extent=-80,25,55,85 --scenarios ssp245 --decades all --save-models false --occurrences mpaeu --fit-mode finetune
+mpaeu_natl_finetune: reused existing output (mpaeu_natl_finetune exit=0 runtime_s=492  args: --taxonid 151324 --extent=-80,25,55,85 --scenarios ssp245 --decades all --save-models false --occurrences mpaeu --fit-mode finetune)
 api_natl_pretrained: reused existing output (api_natl_pretrained exit=0 runtime_s=346  args: --taxonid 151324 --extent=-80,25,55,85 --scenarios ssp245 --decades all --save-models false --fit-mode pretrained --params-from /work/pretrained_logs/api_natl_log.json)
 --- api_natl
 09:12:51 INFO species 151324 Sebastes norvegicus | group others | mode of life pelagic -> depthsurf 
@@ -116,6 +117,92 @@ api_natl_pretrained: reused existing output (api_natl_pretrained exit=0 runtime_
 11:20:25 INFO xgboost done in 0.1 min, mean CV cbi = 0.688, parameters depth=5 gamma=0 scale_pos_weight=59.4628099173554 rounds=10 shrinkage=0.3 objective=binary:logistic monotone_constraints=0|0|0|0|0|0|0 
 11:20:25 INFO good models: maxent, rf, xgboost 
 11:22:22 INFO succeeded in 5.61 min; results under /output/taxonid=151324 
+### ESM: ensemble of small models (taxon 111514 Escharina alderi, 29 published fit points, extent -20,45,15,70)
+esm_mpaeu: reused existing output (esm_mpaeu exit=0 runtime_s=193  args: --taxonid 111514 --extent=-20,45,15,70 --scenarios ssp245 --decades dec50 --save-models false --occurrences mpaeu)
+esm_mpaeu_pretrained: reused existing output (esm_mpaeu_pretrained exit=0 runtime_s=161  args: --taxonid 111514 --extent=-20,45,15,70 --scenarios ssp245 --decades dec50 --save-models false --occurrences mpaeu --fit-mode pretrained)
+esm_api: reused existing output (esm_api exit=0 runtime_s=265  args: --taxonid 111514 --extent=-20,45,15,70 --scenarios ssp245 --decades dec50 --save-models false)
+esm_api_only exit=0 runtime_s=287  args: --taxonid 111514 --extent=-20,45,15,70 --scenarios ssp245 --decades dec50 --save-models false --esm only
+--- esm_mpaeu
+12:56:11 INFO species 111514 Escharina alderi | group others | mode of life benthic -> depthmean 
+12:56:12 INFO occurrences after QC: 29 fit points, 0 eval points 
+12:56:12 INFO ESM (ensemble of small models): 29 fit points < --min-points 30 
+12:56:13 INFO SAC thinning: 29 -> 10 fit points 
+12:56:23 INFO fit points 10, eval points 0, background 10000, block size 2.71 deg 
+12:56:23 INFO ESM on hypothesis basevars: 6 variables -> 15 bivariate Maxent models (tune) 
+12:56:31 INFO ESM pair  1/15 thetao_max + thetao_range          tune, regmult 3, features lq, Somers' D 0.273, CV CBI 0.306 
+12:56:38 INFO ESM pair  2/15 thetao_max + bathymetry_mean       tune, regmult 3, features lq, Somers' D -0.070, CV CBI 0.286 
+12:56:44 INFO ESM pair  3/15 thetao_max + sws_max               tune, regmult 3, features lq, Somers' D -0.019, CV CBI 0.053 
+12:56:50 INFO ESM pair  4/15 thetao_max + so_min                tune, regmult 3, features lq, Somers' D 0.339, CV CBI 0.426 
+12:56:57 INFO ESM pair  5/15 thetao_max + o2_min                tune, regmult 2, features lq, Somers' D 0.194, CV CBI 0.213 
+12:57:04 INFO ESM pair  6/15 thetao_range + bathymetry_mean     tune, regmult 3, features lq, Somers' D 0.331, CV CBI 0.354 
+12:57:10 INFO ESM pair  7/15 thetao_range + sws_max             tune, regmult 3, features lq, Somers' D 0.403, CV CBI 0.311 
+12:57:17 INFO ESM pair  8/15 thetao_range + so_min              tune, regmult 3, features lq, Somers' D 0.362, CV CBI 0.405 
+12:57:23 INFO ESM pair  9/15 thetao_range + o2_min              tune, regmult 2, features lq, Somers' D 0.433, CV CBI 0.306 
+12:57:29 INFO ESM pair 10/15 bathymetry_mean + sws_max          tune, regmult 3, features lq, Somers' D -0.217, CV CBI -0.093 
+12:57:36 INFO ESM pair 11/15 bathymetry_mean + so_min           tune, regmult 3, features lq, Somers' D 0.265, CV CBI 0.482 
+12:57:42 INFO ESM pair 12/15 bathymetry_mean + o2_min           tune, regmult 2, features lq, Somers' D 0.064, CV CBI 0.243 
+12:57:49 INFO ESM pair 13/15 sws_max + so_min                   tune, regmult 3, features lq, Somers' D 0.397, CV CBI 0.424 
+12:57:55 INFO ESM pair 14/15 sws_max + o2_min                   tune, regmult 2, features lq, Somers' D 0.224, CV CBI 0.111 
+12:58:02 INFO ESM pair 15/15 so_min + o2_min                    tune, regmult 2, features lq, Somers' D 0.586, CV CBI 0.377 
+12:58:02 INFO ESM: 12 pairs kept, score-weighted mean CV cbi = 0.348 
+12:58:31 INFO succeeded in 3.07 min; results under /output/taxonid=111514 
+--- esm_mpaeu_pretrained
+12:59:17 INFO species 111514 Escharina alderi | group others | mode of life benthic -> depthmean 
+12:59:17 INFO pretrained hyper-parameters from https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=111514/model=mpaeu/taxonid=111514_model=mpaeu_what=log.json (taxonID 111514, model_date 2025-07-08):  
+12:59:18 INFO occurrences after QC: 29 fit points, 0 eval points 
+12:59:18 INFO ESM (ensemble of small models): 29 fit points < --min-points 30 
+12:59:20 INFO SAC thinning: 29 -> 10 fit points 
+12:59:29 INFO fit points 10, eval points 0, background 10000, block size 2.71 deg 
+12:59:29 INFO ESM on hypothesis basevars: 6 variables -> 15 bivariate Maxent models (pretrained) 
+12:59:34 INFO ESM pair  1/15 thetao_max + thetao_range          pretrained, regmult 3, features lq, Somers' D 0.273, CV CBI 0.306 
+12:59:40 INFO ESM pair  2/15 thetao_max + bathymetry_mean       pretrained, regmult 2, features lq, Somers' D 0.073, CV CBI 0.278 
+12:59:43 INFO ESM pair  3/15 thetao_max + sws_max               pretrained, regmult 3, features lq, Somers' D -0.019, CV CBI 0.053 
+12:59:47 INFO ESM pair  4/15 thetao_max + so_min                pretrained, regmult 2, features lq, Somers' D 0.344, CV CBI 0.385 
+12:59:52 INFO ESM pair  5/15 thetao_max + o2_min                pretrained, regmult 2, features lq, Somers' D 0.194, CV CBI 0.213 
+12:59:55 INFO ESM pair  6/15 thetao_range + bathymetry_mean     pretrained, regmult 3, features lq, Somers' D 0.331, CV CBI 0.354 
+12:59:59 INFO ESM pair  7/15 thetao_range + sws_max             pretrained, regmult 3, features lq, Somers' D 0.403, CV CBI 0.311 
+13:00:03 INFO ESM pair  8/15 thetao_range + so_min              pretrained, regmult 3, features lq, Somers' D 0.362, CV CBI 0.405 
+13:00:07 INFO ESM pair  9/15 thetao_range + o2_min              pretrained, regmult 3, features lq, Somers' D 0.385, CV CBI 0.303 
+13:00:11 INFO ESM pair 10/15 bathymetry_mean + sws_max          pretrained, regmult 2, features lq, Somers' D -0.099, CV CBI -0.249 
+13:00:15 INFO ESM pair 11/15 bathymetry_mean + so_min           pretrained, regmult 2, features lq, Somers' D 0.281, CV CBI 0.450 
+13:00:19 INFO ESM pair 12/15 bathymetry_mean + o2_min           pretrained, regmult 2, features lq, Somers' D 0.064, CV CBI 0.243 
+13:00:23 INFO ESM pair 13/15 sws_max + so_min                   pretrained, regmult 3, features lq, Somers' D 0.397, CV CBI 0.424 
+13:00:27 INFO ESM pair 14/15 sws_max + o2_min                   pretrained, regmult 2, features lq, Somers' D 0.224, CV CBI 0.111 
+13:00:31 INFO ESM pair 15/15 so_min + o2_min                    pretrained, regmult 3, features lq, Somers' D 0.524, CV CBI 0.372 
+13:00:31 INFO ESM: 13 pairs kept, score-weighted mean CV cbi = 0.341 
+13:01:13 INFO succeeded in 2.53 min; results under /output/taxonid=111514 
+--- esm_api
+13:01:57 INFO species 111514 Escharina alderi | group others | mode of life benthic -> depthmean 
+13:02:00 INFO records downloaded: OBIS 66, GBIF 144 
+13:02:00 INFO occurrences after QC: 53 fit points, 0 eval points 
+13:02:01 INFO SAC thinning: 53 -> 53 fit points 
+13:02:12 INFO fit points 53, eval points 0, background 10000, block size 3.85 deg 
+13:05:38 INFO succeeded in 4.28 min; results under /output/taxonid=111514 
+--- esm_api_only
+13:13:10 INFO species 111514 Escharina alderi | group others | mode of life benthic -> depthmean 
+13:13:11 INFO records downloaded: OBIS 66, GBIF 144 
+13:13:12 INFO occurrences after QC: 53 fit points, 0 eval points 
+13:13:12 INFO ESM (ensemble of small models): 53 fit points (--esm only) 
+13:13:13 INFO SAC thinning: 53 -> 53 fit points 
+13:13:21 INFO fit points 53, eval points 0, background 10000, block size 3.85 deg 
+13:13:21 INFO ESM on hypothesis basevars: 6 variables -> 15 bivariate Maxent models (tune) 
+13:13:32 INFO ESM pair  1/15 thetao_max + thetao_range          tune, regmult 3, features lq, Somers' D 0.044, CV CBI 0.244 
+13:13:42 INFO ESM pair  2/15 thetao_max + bathymetry_mean       tune, regmult 3, features lq, Somers' D 0.135, CV CBI 0.279 
+13:13:52 INFO ESM pair  3/15 thetao_max + sws_max               tune, regmult 2, features lq, Somers' D 0.339, CV CBI 0.399 
+13:14:02 INFO ESM pair  4/15 thetao_max + so_min                tune, regmult 3, features lq, Somers' D 0.089, CV CBI 0.292 
+13:14:12 INFO ESM pair  5/15 thetao_max + o2_min                tune, regmult 3, features lq, Somers' D 0.482, CV CBI 0.384 
+13:14:22 INFO ESM pair  6/15 thetao_range + bathymetry_mean     tune, regmult 2, features lq, Somers' D 0.087, CV CBI 0.111 
+13:14:32 INFO ESM pair  7/15 thetao_range + sws_max             tune, regmult 2, features lq, Somers' D 0.143, CV CBI 0.129 
+13:14:43 INFO ESM pair  8/15 thetao_range + so_min              tune, regmult 3, features lq, Somers' D -0.438, CV CBI 0.120 
+13:14:54 INFO ESM pair  9/15 thetao_range + o2_min              tune, regmult 3, features lq, Somers' D 0.339, CV CBI 0.290 
+13:15:05 INFO ESM pair 10/15 bathymetry_mean + sws_max          tune, regmult 2, features lq, Somers' D 0.339, CV CBI 0.346 
+13:15:15 INFO ESM pair 11/15 bathymetry_mean + so_min           tune, regmult 3, features lq, Somers' D -0.101, CV CBI 0.332 
+13:15:26 INFO ESM pair 12/15 bathymetry_mean + o2_min           tune, regmult 3, features lq, Somers' D 0.528, CV CBI 0.618 
+13:15:36 INFO ESM pair 13/15 sws_max + so_min                   tune, regmult 2, features lq, Somers' D 0.261, CV CBI 0.407 
+13:15:47 INFO ESM pair 14/15 sws_max + o2_min                   tune, regmult 2, features lq, Somers' D 0.357, CV CBI 0.359 
+13:15:58 INFO ESM pair 15/15 so_min + o2_min                    tune, regmult 3, features lq, Somers' D 0.515, CV CBI 0.381 
+13:15:58 INFO ESM: 13 pairs kept, score-weighted mean CV cbi = 0.382 
+13:16:28 INFO succeeded in 4.65 min; results under /output/taxonid=111514 
 ### outputs readable by mpa_sdm_analysis.py --base-url (North Sea, default mask + p10)
 analysis api_cur_ensemble exit=0  args: --base-url api_natl --model ensemble --scenario current --aoi=-4,51,9,61
 analysis api_ssp245_ensemble exit=0  args: --base-url api_natl --model ensemble --scenario ssp245 --decade dec50 --aoi=-4,51,9,61
@@ -124,14 +211,24 @@ analysis mpaeu_ssp245_ensemble exit=0  args: --base-url mpaeu_natl --model ensem
 analysis mpaeu_pretrained_ssp245_ensemble exit=0  args: --base-url mpaeu_natl_pretrained --model ensemble --scenario ssp245 --decade dec50 --aoi=-4,51,9,61
 analysis mpaeu_finetune_ssp245_ensemble exit=0  args: --base-url mpaeu_natl_finetune --model ensemble --scenario ssp245 --decade dec50 --aoi=-4,51,9,61
 analysis api_pretrained_ssp245_ensemble exit=0  args: --base-url api_natl_pretrained --model ensemble --scenario ssp245 --decade dec50 --aoi=-4,51,9,61
+analysis esm_mpaeu_ssp245 exit=0  args: --base-url esm_mpaeu --model esm --scenario ssp245 --decade dec50 --aoi=-8,54,6,62
+analysis esm_pretrained_ssp245 exit=0  args: --base-url esm_mpaeu_pretrained --model esm --scenario ssp245 --decade dec50 --aoi=-8,54,6,62
+analysis esm_api_only_ssp245 exit=0  args: --base-url esm_api_only --model esm --scenario ssp245 --decade dec50 --aoi=-8,54,6,62
+analysis esm_api_auto_ssp245 exit=0  args: --base-url esm_api --model maxent --scenario ssp245 --decade dec50 --aoi=-8,54,6,62
+analysis published_esm_ssp245 exit=0
 analysis published_ssp245_ensemble exit=0
 api_cur_ensemble             thr p10:0.61  mean 49.4 suitable_km2 178717 
 api_pretrained_ssp245_ensemble thr p10:0.61  mean 54.2 suitable_km2 247594 pct_change 31.8
 api_ssp245_ensemble          thr p10:0.61  mean 53.6 suitable_km2 240762 pct_change 34.7
 api_ssp245d100_maxent        thr p10:0.32  mean 68.2 suitable_km2 573884 pct_change 0.0
+esm_api_auto_ssp245          thr p10:0.6   mean 41.0 suitable_km2 95678 pct_change -34.4
+esm_api_only_ssp245          thr p10:0.54  mean 43.9 suitable_km2 128148 pct_change -30.3
+esm_mpaeu_ssp245             thr p10:0.64  mean 29.8 suitable_km2 0 pct_change -100.0
+esm_pretrained_ssp245        thr p10:0.65  mean 31.4 suitable_km2 0 pct_change -100.0
 mpaeu_finetune_ssp245_ensemble thr p10:0.54  mean 40.6 suitable_km2 142177 pct_change -22.8
 mpaeu_pretrained_ssp245_ensemble thr p10:0.55  mean 42.4 suitable_km2 134840 pct_change -9.6
 mpaeu_ssp245_ensemble        thr p10:0.58  mean 42.7 suitable_km2 126918 pct_change -26.7
+published_esm_ssp245         thr p10:0.59586 mean 31.3 suitable_km2 6640 pct_change -89.8
 published_ssp245_ensemble    thr p10:0.71  mean 56.4 suitable_km2 112061 pct_change -24.2
 ### comparison with the published layers (tests/compare_r_published.py)
 --- api_natl
@@ -388,4 +485,37 @@ northsea             ensemble ssp245_dec100 fit_region_max_depth (own)   33698  
     natl             ensemble  ssp245_dec50 fit_region_max_depth (own) 1190807    0.714     0.720       37.63           42.93          16.44         61             71             3502395                 2987470    0.445  0.523
     natl             ensemble ssp245_dec100                       none 1910882    0.793     0.852       28.99           31.28          13.37         61             71             4180473                 2961521    0.392  0.491
     natl             ensemble ssp245_dec100 fit_region_max_depth (own) 1190807    0.658     0.657       40.79           46.47          17.83         61             71             3846233                 2961521    0.412  0.466
+compare exit=0
+--- esm_mpaeu
+    area method     scenario                       mask  cells  pearson  spearman  mean_local  mean_published  mean_abs_diff  p10_local  p10_published  suitable_km2_local  suitable_km2_published  jaccard  kappa
+scotland    esm      current                       none  36727    0.733     0.719       49.15           38.91          11.45         64             60              148396                   72620    0.441  0.531
+scotland    esm      current fit_region_max_depth (own)  27808    0.889     0.897       48.77           42.01           8.29         64             60               89128                   64709    0.639  0.733
+scotland    esm ssp245_dec50                       none  36727    0.522     0.564       31.59           28.64           9.55         64             60               20756                    6618    0.000 -0.018
+scotland    esm ssp245_dec50 fit_region_max_depth (own)  27808    0.805     0.769       29.80           31.26           6.82         64             60                   0                    6618    0.000  0.000
+   neatl    esm      current                       none 246495    0.308     0.318       59.07           29.50          30.27         64             60             2118333                  195117    0.081  0.065
+   neatl    esm      current fit_region_max_depth (own)  60186    0.851     0.872       51.34           42.55          10.51         64             60              279964                  173244    0.587  0.666
+   neatl    esm ssp245_dec50                       none 246495    0.025     0.027       45.18           20.18          27.05         64             60              184307                   12535    0.000 -0.006
+   neatl    esm ssp245_dec50 fit_region_max_depth (own)  60186    0.738     0.716       32.92           30.43           8.20         64             60                   0                   12461    0.000  0.000
+compare exit=0
+--- esm_mpaeu_pretrained
+    area method     scenario                       mask  cells  pearson  spearman  mean_local  mean_published  mean_abs_diff  p10_local  p10_published  suitable_km2_local  suitable_km2_published  jaccard  kappa
+scotland    esm      current                       none  36727    0.750     0.740       50.04           38.91          12.17         65             60              145964                   72620    0.439  0.529
+scotland    esm      current fit_region_max_depth (own)  27808    0.880     0.893       50.10           42.01           9.42         65             60               87323                   64709    0.635  0.730
+scotland    esm ssp245_dec50                       none  36727    0.555     0.573       32.87           28.64           9.43         65             60                5568                    6618    0.000 -0.011
+scotland    esm ssp245_dec50 fit_region_max_depth (own)  27808    0.801     0.768       31.42           31.26           6.72         65             60                   0                    6618    0.000  0.000
+   neatl    esm      current                       none 246495    0.369     0.452       58.34           29.50          29.42         65             60             1767571                  195117    0.098  0.097
+   neatl    esm      current fit_region_max_depth (own)  60186    0.837     0.867       52.76           42.55          11.74         65             60              279251                  173244    0.587  0.666
+   neatl    esm ssp245_dec50                       none 246495    0.085     0.142       45.28           20.18          26.75         65             60               61709                   12535    0.001 -0.004
+   neatl    esm ssp245_dec50 fit_region_max_depth (own)  60186    0.722     0.704       34.81           30.43           8.98         65             60                  15                   12461    0.001  0.002
+compare exit=0
+--- esm_api_only
+    area method     scenario                       mask  cells  pearson  spearman  mean_local  mean_published  mean_abs_diff  p10_local  p10_published  suitable_km2_local  suitable_km2_published  jaccard  kappa
+scotland    esm      current                       none  36727    0.437     0.405       49.06           38.91          14.67         54             60              224984                   72620    0.254  0.263
+scotland    esm      current fit_region_max_depth (own)  27808    0.639     0.667       47.86           42.01          10.40         54             60              156557                   64709    0.357  0.397
+scotland    esm ssp245_dec50                       none  36727    0.411     0.426       44.63           28.64          17.13         54             60              162311                    6618    0.032  0.041
+scotland    esm ssp245_dec50 fit_region_max_depth (own)  27808    0.715     0.775       43.89           31.26          13.12         54             60              113960                    6618    0.046  0.060
+   neatl    esm      current                       none 246495   -0.095    -0.097       53.79           29.50          29.38         54             60             1921424                  195117    0.057  0.018
+   neatl    esm      current fit_region_max_depth (own)  60186    0.459     0.482       45.70           42.55          14.03         54             60              324123                  173244    0.311  0.309
+   neatl    esm ssp245_dec50                       none 246495   -0.143    -0.204       50.61           20.18          31.91         54             60             1658871                   12535    0.005  0.003
+   neatl    esm ssp245_dec50 fit_region_max_depth (own)  60186    0.612     0.659       40.89           30.43          12.55         54             60              223735                   12461    0.038  0.049
 compare exit=0

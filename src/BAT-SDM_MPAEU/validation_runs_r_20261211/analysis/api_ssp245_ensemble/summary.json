@@ -2,7 +2,7 @@
   "tool": {
     "name": "mpa_sdm_analysis",
     "version": "1.0.0",
-    "run_utc": "2026-12-11T12:11:47+00:00"
+    "run_utc": "2026-12-11T13:16:36+00:00"
   },
   "parameters": {
     "taxonid": 151324,
@@ -107,5 +107,5 @@
     "pct_change": 34.717224036464195,
     "mean_suitability_change": 4.130897976141021
   },
-  "runtime_s": 2.07
+  "runtime_s": 1.71
 }

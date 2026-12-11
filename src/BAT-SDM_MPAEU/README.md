@@ -304,7 +304,7 @@ fork of the upstream pipeline (`../BIO-MPA-mpaeu_sdm-main`: `codes/model_fit.R` 
 `components_model_species.R`) that calls the **`obissdm`** package (`../BIO-MPA-mpaeu_msdm-main`, v1.2.0,
 installed unmodified from the vendored source) for every modelling step. Use it to refit a species with today's
 OBIS/GBIF data, another area, other SSPs, or your own occurrence file. How the upstream code works is described
-in [`docs/DOCS-obissdm_mpaeu_sdm.md`](../../docs/DOCS-obissdm_mpaeu_sdm.md).
+in [`DOCS-obissdm_mpaeu_sdm.md`](./DOCS-obissdm_mpaeu_sdm.md).
 
 **What it does, per run (one AphiaID):**
 

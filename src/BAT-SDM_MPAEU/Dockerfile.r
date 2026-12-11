@@ -27,7 +27,7 @@ RUN apt-get update \
       libnetcdf-dev cmake git ca-certificates \
  && rm -rf /var/lib/apt/lists/*
 
-# obissdm Imports + the packages it calls without declaring them (see docs/DOCS-obissdm_mpaeu_sdm.md, 2.1)
+# obissdm Imports + the packages it calls without declaring them (see DOCS-obissdm_mpaeu_sdm.md, 2.1)
 RUN install2.r --error --skipinstalled --ncpus -1 \
       terra sf arrow dplyr tidyr stringr glue fs cli yaml jsonlite rlang lubridate \
       data.table assertthat sys remotes \

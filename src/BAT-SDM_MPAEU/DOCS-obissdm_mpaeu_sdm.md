@@ -1,11 +1,11 @@
 # **How the MPA Europe SDMs are made: the `obissdm` package and the `mpaeu_sdm` pipeline**
 
-**This guide explains how the species distribution models published in `s3://obis-maps/sdm/` are produced, and what each file our [`BAT-SDM_MPAEU`](../src/BAT-SDM_MPAEU/README.md) reads actually means.**
+**This guide explains how the species distribution models published in `s3://obis-maps/sdm/` are produced, and what each file our [`BAT-SDM_MPAEU`](./README.md) reads actually means.**
 
 Two upstream code bases are involved, both vendored read-only in this repository:
 
-- **[`src/BIO-MPA-mpaeu_msdm-main`](../src/BIO-MPA-mpaeu_msdm-main/)**: the R package **`obissdm`** (v1.2.0, Silas Principe & Pieter Provoost, OBIS/UNESCO, MIT). It is the toolbox: occurrence download, QC, data preparation, spatial blocking, one fitting module per algorithm, evaluation metrics, ensembling, bootstrap, logging and COG writing.
-- **[`src/BIO-MPA-mpaeu_sdm-main`](../src/BIO-MPA-mpaeu_sdm-main/)**: the MPA Europe (WP3) **project pipeline**. It runs `obissdm` for about 12,000 species and makes all the project-specific choices: variables, thresholds of acceptance, masks, file naming and the S3 layout.
+- **[`src/BIO-MPA-mpaeu_msdm-main`](../BIO-MPA-mpaeu_msdm-main/)**: the R package **`obissdm`** (v1.2.0, Silas Principe & Pieter Provoost, OBIS/UNESCO, MIT). It is the toolbox: occurrence download, QC, data preparation, spatial blocking, one fitting module per algorithm, evaluation metrics, ensembling, bootstrap, logging and COG writing.
+- **[`src/BIO-MPA-mpaeu_sdm-main`](../BIO-MPA-mpaeu_sdm-main/)**: the MPA Europe (WP3) **project pipeline**. It runs `obissdm` for about 12,000 species and makes all the project-specific choices: variables, thresholds of acceptance, masks, file naming and the S3 layout.
 
 In short: `obissdm` knows *how* to fit an SDM; `mpaeu_sdm` decides *what* is fitted and *what* is written.
 

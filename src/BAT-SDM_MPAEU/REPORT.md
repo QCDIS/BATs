@@ -229,7 +229,7 @@ Task: one R script in this BAT that runs the SDM itself for one AphiaID, forked 
 names, so `mpa_sdm_analysis.py --base-url` can analyse them. Laptop scale; BAT conventions; a real run, compared with
 the published layers.
 
-1. **Read** `docs/DOCS-obissdm_mpaeu_sdm.md`, `codes/model_fit.R`, `functions/model_species.R`,
+1. **Read** `DOCS-obissdm_mpaeu_sdm.md` (this folder), `codes/model_fit.R`, `functions/model_species.R`,
    `components_model_species.R`, `codes/get_env_data.R`, `sdm_conf.yml` and the `obissdm` functions used
    (`get_env_data`, `get_envofgroup`, `mp_standardize`, `outqc_*`, `mp_prepare_data`, `get_block_grid`,
    `mp_prepare_blocks`, `sdm_multhypo`, `sdm_module_*`, `predict`, `ensemble_models`, `gen_log`).

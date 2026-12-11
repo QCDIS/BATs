@@ -1,6 +1,6 @@
 ---
 name: sdm-mpaeu-run
-description: Run the MPA Europe marine SDM BAT (src/BAT-SDM_MPAEU) - mpa_sdm_analysis.py for one species/scenario/area, mpa_sdm_ssp_analysis.py for current + all SSP scenarios in one go, batch runs over the EU protected species list - check which species and models are published (data/mpaeu_sdm_species.csv, build_species_list.py), and interpret the summaries. Use for questions like "habitat suitability of species X in the North Sea under SSP5-8.5", "how does species X fare across all climate scenarios", "is species X modelled", or "run all protected species".
+description: Run the MPA Europe marine SDM BAT (src/BAT-SDM_MPAEU) - mpa_sdm_analysis.py for one species/scenario/area, mpa_sdm_ssp_analysis.py for current + all SSP scenarios in one go, mpaeu_sdm_run.R to refit one species' SDM with obissdm (today's OBIS/GBIF data, Bio-ORACLE, maxent/rf/xgboost), batch runs over the EU protected species list - check which species and models are published (data/mpaeu_sdm_species.csv, build_species_list.py), and interpret the summaries. Use for questions like "habitat suitability of species X in the North Sea under SSP5-8.5", "how does species X fare across all climate scenarios", "is species X modelled", "run all protected species", or "refit species X with current data".
 ---
 
 # Run the MPA Europe SDM BAT
@@ -62,6 +62,29 @@ Exit codes: 3 if any layer was not found, but the combined files are still writt
 - A hand-written loop works too: filter `has_mpaeu_sdm == True` and loop over `mpaeu_taxonid` (example in `src/BAT-LIST-Species_Habitats/README.md`).
 - Afterwards, combine the `summary.csv` files into one table (as `run_all_scenarios.sh` does with `all_scenarios_summary.csv`) and list non-zero exits separately.
 - Habitats: the tool handles species only. Habitat products are separate rasters under `s3://obis-maps/sdm/habitat/model=mpaeu/` — see the README of the lists BAT.
+
+## Refit a model yourself: `mpaeu_sdm_run.R` (R image `bmd-bat-sdm-mpaeu-r:1.0.0`)
+
+Use it only when the published model is not what is needed: refitting with today's OBIS/GBIF data, other SSPs, an own occurrence file, or a species without a published model. Otherwise read the published layers as above. It fits one species with `obissdm` (maxent, rf, xgboost, median ensemble; thresholds; 7-band mask) and writes the bucket layout, so the analysis tools read it with `--base-url`. Build it from `src/BAT-SDM_MPAEU`:
+
+```powershell
+docker build -f Dockerfile.r --build-context obissdm=../BIO-MPA-mpaeu_msdm-main -t bmd-bat-sdm-mpaeu-r:1.0.0 .
+```
+
+```powershell
+docker run --rm --name bmd-bat-sdm-mpaeu-r -v ${PWD}\work:/work -v ${PWD}\sdm_out:/output bmd-bat-sdm-mpaeu-r:1.0.0 --taxonid 151324 --extent=-80,25,55,85 --scenarios ssp245 --decades all
+```
+
+```powershell
+docker run --rm -v ${PWD}\sdm_out:/data:ro -v ${PWD}\output:/output bmd-bat-sdm-mpaeu:1.0.0 --taxonid 151324 --base-url /data --scenario ssp245 --decade dec50 --aoi=-4,51,9,61
+```
+
+- Parameters are CLI flags or `SDMR_*` env: `--extent` (bbox or `global`), `--scenarios`, `--decades`, `--algorithms`, `--occurrences api|mpaeu|file`, `--tuning upstream|fast`, and others (`--help`; full table in the README section "R script").
+- Exit codes: 0 ok, 2 bad input, 3 unknown AphiaID or fewer than 30 fit points (no ESM), 1 error / no good model.
+- **Pick an extent that holds the species' records.** The background comes from realms ∩ extent; a North Sea-only extent truncates the niche. About 15 min for a North Atlantic run; keep `/work` mounted (cache).
+- `--occurrences api` uses today's records, which can differ a lot from the 2024 snapshot behind the published maps. *S. norvegicus*: North Sea SSP2-4.5 change +34.7 % vs −24.2 % published. `--occurrences mpaeu` (the pipeline's own points) reproduces the published model closely (r ≈ 0.97). State which one you used.
+- Only good models (mean CV CBI ≥ 0.3) are written. Choose `--model` from `model.good_models` in `taxonid={ID}_run_summary.json`. Predictions cover `--extent` only.
+- Validation: `run_validation_r.sh`; record in VALIDATION.md, section "R model run".
 
 ## Reporting results
 

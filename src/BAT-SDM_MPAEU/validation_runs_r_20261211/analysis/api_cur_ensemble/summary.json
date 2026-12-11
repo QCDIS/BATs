@@ -1,0 +1,81 @@
+{
+  "tool": {
+    "name": "mpa_sdm_analysis",
+    "version": "1.0.0",
+    "run_utc": "2026-12-11T09:44:53+00:00"
+  },
+  "parameters": {
+    "taxonid": 151324,
+    "model": "ensemble",
+    "method_token": "ensemble",
+    "scenario": "current",
+    "decade": null,
+    "aoi": "-4,51,9,61",
+    "aoi_kind": "bbox",
+    "aoi_bounds": [
+      -4.0,
+      51.0,
+      9.0,
+      61.0
+    ],
+    "mask": "fit_region_max_depth",
+    "threshold": "p10",
+    "binary": true,
+    "compare_current": true,
+    "model_acro": "mpaeu"
+  },
+  "species": {
+    "scientific_name": "Sebastes norvegicus",
+    "family": "Sebastidae",
+    "class": "Teleostei",
+    "licence": "CC-BY-NC"
+  },
+  "sources": {
+    "prediction": "/data/taxonid=151324/model=mpaeu/predictions/taxonid=151324_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "mask": "/data/taxonid=151324/model=mpaeu/predictions/taxonid=151324_model=mpaeu_what=mask_cog.tif",
+    "thresholds": "/data/taxonid=151324/model=mpaeu/metrics/taxonid=151324_model=mpaeu_what=thresholds.parquet"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "resolution_deg": [
+      0.04999999886930055,
+      0.04999999904553029
+    ],
+    "width": 260,
+    "height": 200,
+    "bounds": [
+      -4.000000192218906,
+      50.99999912268326,
+      8.999999513799239,
+      60.99999893178932
+    ],
+    "value_scale": "0-100",
+    "source_dtype": "uint8",
+    "source_nodata": 255.0
+  },
+  "threshold": {
+    "label": "p10:0.61",
+    "value": 61.0
+  },
+  "statistics": {
+    "n_cells": 33698,
+    "valid_area_km2": 573884.4865195956,
+    "mean": 49.43317110807763,
+    "median": 51.0,
+    "sd": 18.738738087241714,
+    "min": 12.0,
+    "max": 92.0,
+    "area_weighted_mean": 49.126017985972084,
+    "suitable_cells": 10545,
+    "suitable_area_km2": 178716.74309420283,
+    "suitable_fraction": 0.311415881230831
+  },
+  "outputs": {
+    "suitability": "suitability_cog.tif",
+    "binary": "binary_cog.tif",
+    "quicklook": "quicklook.png",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv"
+  },
+  "runtime_s": 1.38
+}

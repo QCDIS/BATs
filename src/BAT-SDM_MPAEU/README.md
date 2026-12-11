@@ -2,9 +2,12 @@
 
 A single-file Python BAT (`mpa_sdm_analysis.py`) that **consumes the published
 MPA Europe species distribution models** (OBIS, WP3: 12,039 marine species,
-European waters) from the public bucket `s3://obis-maps/sdm/`. It does not
-re-run the R modelling pipeline. That pipeline is not portable: it needs a
-40–110-core server, full OBIS/GBIF exports and hardcoded paths.
+European waters) from the public bucket `s3://obis-maps/sdm/`. The upstream R
+modelling pipeline is not portable as it is: it needs a 40–110-core server, full
+OBIS/GBIF exports and hardcoded paths. For fitting a model yourself, the folder also
+has **`mpaeu_sdm_run.R`**, a laptop-scale fork of that pipeline for one species
+(own Docker image, see [R script: `mpaeu_sdm_run.R`](#r-script-mpaeu_sdm_runr-fit-the-sdm-yourself)).
+Its outputs use the bucket layout, so `mpa_sdm_analysis.py --base-url <folder>` analyses them.
 
 For one species (AphiaID), algorithm, scenario and decade, the tool:
 
@@ -294,6 +297,155 @@ Options: `--only ID,ID`, `--no-natura2000`, `--refresh`, `--list`, `--out`, `--c
 `MPA_AOI_*`). Exit codes 0 ok, 1 download/other error, 2 invalid input, 3 selection matched nothing.
 The AOIs add about 9 MB to the image (1.01 → 1.02 GB).
 
+## R script: `mpaeu_sdm_run.R` (fit the SDM yourself)
+
+`mpaeu_sdm_run.R` **fits** an MPA Europe-style SDM for one species, instead of reading the published one. It is a
+fork of the upstream pipeline (`../BIO-MPA-mpaeu_sdm-main`: `codes/model_fit.R` → `functions/model_species.R` +
+`components_model_species.R`) that calls the **`obissdm`** package (`../BIO-MPA-mpaeu_msdm-main`, v1.2.0,
+installed unmodified from the vendored source) for every modelling step. Use it to refit a species with today's
+OBIS/GBIF data, another area, other SSPs, or your own occurrence file. How the upstream code works is described
+in [`docs/DOCS-obissdm_mpaeu_sdm.md`](../../docs/DOCS-obissdm_mpaeu_sdm.md).
+
+**What it does, per run (one AphiaID):**
+
+1. **Species**: WoRMS record → SDM group (`sdm_conf.yml` rules, embedded in the script); mode of life via
+   `obissdm::mp_get_ecoinfo` (SeaLifeBase → FishBase → WoRMS) → depth layer `depthmean` (benthic/demersal) or
+   `depthsurf` (`hab_to_depth`).
+2. **Environment**: Bio-ORACLE v3 via `obissdm::get_env_data` for `--extent` only: current (2000–2020) and each
+   selected SSP × `dec50` (2030–2050) / `dec100` (2080–2100), each the mean of two decades; terrain
+   (`bathymetry_mean`, `terrain_ruggedness_index` → `rugosity`); `wavefetch`/`distcoast` from the MPA Europe source
+   bucket. Only the variables of the group's hypotheses are downloaded, in the `get_env_data` folder layout, and
+   are cached in `--work-dir`.
+3. **Occurrences** (`--occurrences api`): OBIS (`robis`) and GBIF (`rgbif`, backbone species key) inside
+   `--extent`, then the `mp_standardize` QC: year ≥ 1950, no fossil/living specimens or absences, duplicates by
+   geohash-6 + year (`outqc_dup_check`), land points moved to an adjacent sea cell or dropped, geographic outliers
+   (isolation forest on 15-nearest-neighbour distances, ≤ 1 %) and bathymetry outliers (`outqc_env`, MAD, ≤ 1 %),
+   one point per 0.05° cell, one dataset held out for evaluation.
+4. **`model_species()`**: ≥ 30 fit points; coastal-hypothesis check; fitting region = Marine Realms with records
+   (+ 0.2° buffer) ∩ record depth range ± 50 m; shallow-species check; SAC thinning (`outqc_sac_mantel`);
+   quadrature = 1 % of the region's cells, at least 10,000 (`mp_prepare_data`); spatial blocks (`get_block_grid`,
+   `mp_prepare_blocks`, manual, 5 folds, 300/800 iterations); hypothesis choice with rf (`sdm_multhypo`); maxent,
+   rf and xgboost with the upstream grids, tuned on CBI; a model is good when its mean CV CBI ≥ 0.3.
+5. **Outputs**: predictions × 100 as uint8 COGs, median ensemble + SD band (≥ 2 good models), thresholds
+   (`p10`, `mtp`, `max_spec_sens`, … from `predicts::threshold`) on the current predictions at the thinned training
+   presences, 7-band mask, CV/full metrics, response curves, variable importance, models, fit points, `log.json`.
+
+**Kept, simplified, left out** (compared with the upstream pipeline):
+
+| Upstream step | Here | Why |
+|---|---|---|
+| Occurrences from the full OBIS export and the GBIF AWS monthly export | OBIS and GBIF **APIs** inside `--extent` (GBIF ≤ 100,000 records); or `--occurrences mpaeu` = the pipeline's own QC'd points (`source/.../data/species/key=ID.parquet`); or a CSV/Parquet file | The exports are hundreds of GB |
+| Geographic outliers on pre-computed **sea-path** distances (`outqc_get_distances`, 6 GB grid) | Same isolation forest, threshold 0.8 and 1 % cap, on **great-circle** distances | The distance grid is too large for a laptop |
+| Bathymetry outliers on OBIS `xylookup` | Same MAD rule on Bio-ORACLE `bathymetry_mean` | No extra service; same variable |
+| Global fitting and prediction (realms worldwide) | Realms and depth rules unchanged, but **clipped to `--extent`**; predictions cover `--extent` | Download size and memory; choose an extent that holds the species' records |
+| 11 scenarios | current + the SSPs/periods you select | Runtime |
+| `cogeo_optim` (`rio cogeo` CLI) | GDAL COG driver (`terra::writeRaster(filetype = "COG")`), DEFLATE | No Python in the image; same COG result |
+| `_mask_cog.tif`, renamed later to `_what=mask_cog.tif` | written directly as `_what=mask_cog.tif` | Matches the bucket |
+| `p10` counts NA predictions (`docs`, 3.9 #8); `.cm_calc_quad` undefined variables (3.9 #6) | NAs dropped before counting; variables fixed | Bugs |
+| ESM for 10–29 points (`model_fit_esm.R`) | **Not run**: exit 3 with status `low_data` | Separate upstream run |
+| MESS/SHAPE maps, bias metrics (spatstat), thermal/niche/hypervolume post-evaluation, bootstrap (`what=bootcv`), figures, STAC | **Left out** | Not read by this BAT; large extra dependencies and runtime |
+
+**Parameters** (CLI flag or environment variable `SDMR_<NAME>`; CLI > env > default; `Rscript mpaeu_sdm_run.R --help`):
+
+| CLI flag | Default | Allowed values | Description |
+|---|---|---|---|
+| `--taxonid` | — (**required**) | positive WoRMS AphiaID | Species |
+| `--extent` | `-41,20,47,89` | `xmin,ymin,xmax,ymax` (EPSG:4326) or `global` | Area for occurrences, environment, fitting and prediction (default = MPA Europe rectangle). Use the glued form for a leading minus |
+| `--scenarios` | `ssp245` | `all`, `none`, comma list of `ssp126,ssp245,ssp370,ssp460,ssp585` | Future scenarios to predict |
+| `--decades` | `dec50` | `all` or `dec50,dec100` | Future periods |
+| `--algorithms` | `maxent,rf,xgboost` | subset of these | Algorithms (upstream: all three) |
+| `--ensemble` | `true` | bool | Median ensemble of the good models |
+| `--occurrences` | `api` | `api`, `mpaeu`, path to `.csv`/`.parquet` with `decimalLongitude`, `decimalLatitude` (optional `data_type` = `fit_points`/`eval_points`) | Occurrence source |
+| `--gbif`, `--gbif-max` | `true`, `100000` | bool, int | Use GBIF; record cap |
+| `--min-year` | `1950` | int | Oldest record year |
+| `--group` | `auto` | `auto`, `seabirds`, `photosynthesizers`, `mammals`, `others` | SDM group |
+| `--hab-depth` | `auto` | `auto`, `depthsurf`, `depthmean` | Depth layer |
+| `--hypotheses` | `all` | `all` or comma list (`basevars,coastal,complexity`) | Variable sets to test |
+| `--min-points` | `30` | int ≥ 5 | Minimum fit points |
+| `--depth-buffer`, `--limit-by-depth` | `50`, `true` | m, bool | Fitting-region depth rule |
+| `--quad-samp` | `0.01` | share (0–1] or a number | Quadrature points (≥ 10,000 when a share) |
+| `--tuning` | `upstream` | `upstream`, `fast` | Hyper-parameter grids (`fast`: maxent regmult 1–2, rf mtry default, xgboost 8 combinations) |
+| `--tg-metric`, `--tg-threshold` | `cbi`, `0.3` | `cbi`/`auc`/`pr`/`prg`, number | Good-model rule |
+| `--n-iterate` | `300` | int | Block-assignment iterations |
+| `--save-models` | `true` | bool | Write `models/…_what=model.rds` |
+| `--model-acro` | `mpaeu` | string | `model=` token in paths and names |
+| `--output-dir` | `./output` (`/output` in the image) | path | Results root, i.e. the `--base-url` for the analysis tool |
+| `--work-dir` | `./work` (`/work` in the image) | path | Download cache (env layers per extent, realms, occurrences) |
+| `--source-url` | `https://obis-maps.s3.amazonaws.com/sdm/source/model=mpaeu` | URL | MPA Europe source bucket |
+| `--timeout`, `--seed`, `--log-level` | `600`, `2023`, `INFO` | | Download timeout (s), random seed, log level |
+
+Exit codes: `0` succeeded · `2` invalid input · `3` not found (AphiaID unknown in WoRMS, or `low_data` / `no_data`:
+fewer than `--min-points` fit points) · `1` other error, `all_failed` or `no_good_model`. Logs go to stderr.
+
+**Outputs** in `--output-dir`, with the bucket's names (only the scenarios you ran):
+
+```
+taxonid={ID}/model={acro}/predictions/taxonid={ID}_model={acro}_method={maxent|rf_classification_ds|xgboost|ensemble}_scen={current|sspXXX_decNN}_cog.tif
+taxonid={ID}/model={acro}/predictions/taxonid={ID}_model={acro}_what=mask_cog.tif
+taxonid={ID}/model={acro}/metrics/taxonid={ID}_model={acro}_what=thresholds.parquet          (+ cvmetrics, fullmetrics, respcurves, varimportance per method)
+taxonid={ID}/model={acro}/models/taxonid={ID}_model={acro}_method={m}_what=model.rds        (--save-models)
+taxonid={ID}/model={acro}/taxonid={ID}_model={acro}_what=log.json | _what=fitocc.parquet
+taxonid={ID}_run_summary.json   status, parameters, species, occurrence/QC counts, model details, CV metrics, thresholds, files, timings
+```
+
+Only good models are written, and an ensemble only with ≥ 2 of them, as upstream. Pick `--model` in the
+analysis tool from `model.good_models` in the run summary.
+
+**Build and run** (image `bmd-bat-sdm-mpaeu-r:1.0.0`, 3.16 GB; `obissdm` comes from `../BIO-MPA-mpaeu_msdm-main` as a
+named build context):
+
+```powershell
+cd C:\DockerShare\BATs\src\BAT-SDM_MPAEU
+docker build -f Dockerfile.r --build-context obissdm=../BIO-MPA-mpaeu_msdm-main -t bmd-bat-sdm-mpaeu-r:1.0.0 .
+```
+
+```powershell
+# Sebastes norvegicus, North Atlantic, current + SSP2-4.5 2030-2050 and 2080-2100 (about 15 min on a laptop)
+docker run --rm --name bmd-bat-sdm-mpaeu-r -v ${PWD}\work:/work -v ${PWD}\sdm_out:/output bmd-bat-sdm-mpaeu-r:1.0.0 --taxonid 151324 --extent=-80,25,55,85 --scenarios ssp245 --decades all
+```
+
+```powershell
+# analyse the result with the Python tool (North Sea, ensemble, SSP2-4.5 2030-2050)
+docker run --rm -v ${PWD}\sdm_out:/data:ro -v ${PWD}\output:/output bmd-bat-sdm-mpaeu:1.0.0 --taxonid 151324 --base-url /data --scenario ssp245 --decade dec50 --aoi=-4,51,9,61
+```
+
+Environment-only: `-e SDMR_TAXONID=151324 -e SDMR_EXTENT=-80,25,55,85 -e SDMR_SCENARIOS=ssp126,ssp585 -e SDMR_DECADES=dec100`.
+Keep `/work` mounted between runs: env layers are cached per extent and occurrences per species and extent.
+
+**Pinned runtime** (`Dockerfile.r`): `rocker/r-ver:4.4.2` (R 4.4.2, Ubuntu 24.04), CRAN = Posit snapshot
+`https://p3m.dev/cran/__linux__/noble/2025-02-27` (terra 1.8-29, sf 1.0-19, maxnet 0.1.4, randomForest 4.7-1.2,
+xgboost 1.7.8.1, blockCV 3.1-5, robis 2.11.3, rgbif 3.8.1, predicts 0.1-17, rfishbase 5.0.1, …; xgboost < 2 is needed
+by obissdm's xgboost module), GitHub `prg` @ `73ce510` and `biooracler` @ `71931e3`, plus the packages obissdm
+calls without declaring (`automap` and `cowplot` for `blockCV::cv_spatial_autocor`). The container runs as uid 1000.
+
+**Limits.**
+
+- **Laptop scale, one species per run.** A run needs internet (WoRMS, OBIS, GBIF, Bio-ORACLE ERDDAP, the source
+  bucket). The validation run (2,700 × 1,200-cell extent, 3 scenarios) took 15.3 min in Docker Desktop on a Windows laptop (14 logical CPUs, 32 GB):
+  4.3 min downloads and QC, 1.3 min data preparation and hypothesis choice, 7.1 min fitting, 2.6 min prediction,
+  ensemble and masks. Memory was not measured. `global` works, but downloads 7,200 × 3,600 layers.
+- **The extent changes the model.** Background points come from the realms ∩ extent, so a smaller extent gives
+  lower AUC and a different niche. Choose an extent that contains the species' records (check its
+  `fit_n_points`/range first); a North Sea-only extent truncates the niche of most species.
+- **Live data are not the published snapshot.** `api` uses today's OBIS/GBIF; the published models used the 2024
+  exports. To reproduce a published model, use `--occurrences mpaeu`.
+- Predictions cover `--extent` only (the published ones are global). Masks do not move with climate (as upstream).
+- No ESM, MESS/SHAPE, bootstrap or post-evaluation (table above).
+
+**Validation** (2026-12-11, *Sebastes norvegicus*, North Atlantic extent, upstream grids; details in
+[VALIDATION.md](VALIDATION.md#r-model-run-mpaeu_sdm_runr-2026-12-11)):
+
+- With the pipeline's own points (`--occurrences mpaeu`), the run reproduces the published model's structure:
+  the same realms, depth range (−3,527 to 0 m), 20° blocks and hypothesis (`basevars`); 465 vs 461 thinned fit
+  points; all three models good.
+- Against the published layers over the North Atlantic, Pearson r is 0.97 (ensemble), 0.97 (rf), 0.96 (xgboost)
+  and 0.91 (maxent).
+- North Sea, SSP2-4.5 2030–2050, ensemble with the default mask and P10: −26.7 % suitable area (published −24.2 %).
+- With today's OBIS/GBIF records (`api`), r = 0.79–0.86 over the North Atlantic. In the North Sea, the change
+  becomes +34.7 %, because the records now include about 6,200 new Norwegian/Barents Sea cells and lack about
+  1,500 NW Atlantic cells.
+- `run_validation_r.sh` reproduces everything; `tests/compare_r_published.py` does the comparison.
+
 ## Species with published models
 
 `data/mpaeu_sdm_species.csv` lists every taxon that has outputs under `s3://obis-maps/sdm/species/`. It has 12,039 rows (built 2026-12-01), the same AphiaIDs as `species-details.csv`. Columns:
@@ -326,6 +478,8 @@ Ids missing from the source list are resolved as AphiaIDs through the WoRMS REST
 | `data/aoi/`, `build_aois.py` | 468 bundled EU marine polygon AOIs in category sub-folders, their index `aois.csv` and source notes, and the script that builds them. See "Bundled AOIs" |
 | `tests/` | `test_unit.py`, `test_ssp_unit.py` and `test_bundled_aois.py` (offline), `test_integration_s3.py` (`MPA_RUN_INTEGRATION=1`), `validate_outputs.py` (independent checker; applies polygon AOIs found under `VALIDATE_AOI_DIR`, default `/app/data/aoi`) |
 | `run_validation.sh`, `VALIDATION.md`, `validation_runs/` | Validation script, its record, and its outputs |
+| `mpaeu_sdm_run.R`, `Dockerfile.r` | R script that fits the SDM for one species with `obissdm`, and its pinned R image (see "R script: `mpaeu_sdm_run.R`") |
+| `run_validation_r.sh`, `validation_runs_r_20261211/`, `tests/compare_r_published.py` | Validation of the R script (build, error cases, two real runs, analysis with `--base-url`, comparison with the published layers) and its outputs |
 | `run_aoi_validation.sh`, `validation_runs_20261202_aoi/` | Validation of the bundled AOIs: image build, offline tests, real runs on 10 bundled AOIs and independent output checks (see VALIDATION.md, "Bundled AOI library") |
 
 ## Caveats

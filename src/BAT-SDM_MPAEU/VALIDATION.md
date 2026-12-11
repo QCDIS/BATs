@@ -246,3 +246,109 @@ pass without (2) and (3) reported 21 FAILs, all from these two expectations, wit
 During the build, two issues were found and fixed in `build_aois.py`: the MSFD code field `id` was dropped by the
 GeoJSON reader (now parsed with `GeoDataFrame.from_features`), and GeoServer read `id IN (…)` as a feature-id filter
 (now `id = … OR …`).
+
+## R model run (`mpaeu_sdm_run.R`, 2026-12-11)
+
+**Date:** 2026-12-11. **Host:** Windows 11, Docker Desktop 28.5.1. **Image:** `bmd-bat-sdm-mpaeu-r:1.0.0`
+(3.16 GB, built from `Dockerfile.r`; R 4.4.2, CRAN snapshot `p3m.dev/cran/__linux__/noble/2025-02-27`; obissdm 1.2.0,
+terra 1.8.29, sf 1.0.19, maxnet 0.1.4, randomForest 4.7.1.2, xgboost 1.7.8.1, blockCV 3.1.5, biooracler 1.0.0,
+robis 2.11.3, rgbif 3.8.1, worrms 0.4.3, predicts 0.1.17, modEvA 3.30, isotree 0.6.1.4, rfishbase 5.0.1).
+**Species:** AphiaID 151324, *Sebastes norvegicus* (WoRMS: accepted, group `others`; mode of life `pelagic` →
+`depthsurf`, the same `hab_depth` as the published `log.json`).
+
+Commands: `run_validation_r.sh` (Git Bash), run as `REUSE_RUNS=1 WORK_DIR=<cache> bash run_validation_r.sh
+validation_runs_r_20261211`. Full output: `validation_runs_r_20261211/commands_and_results.txt`; per-run logs, outputs
+and `taxonid=151324_run_summary.json` in the same folder. The `api_natl` run was made with the same arguments just
+before the script's final version and reused by it (its log ends with `exit=0 runtime_s=923`). `mpaeu_natl` was run
+by the script (`exit=0 runtime_s=624`). The derived steps (errors, analysis, comparison) were then re-run cleanly with
+both runs reused.
+
+**Result: all checks passed.** Build exit 0. Error cases exit as documented. Both real runs exit 0, with three good
+models and an ensemble. All 5 analyses with `mpa_sdm_analysis.py --base-url` exit 0. The comparison script exits 0.
+
+### Error handling
+
+| Case | Exit | Message (stderr) |
+|---|---|---|
+| no arguments (offline) | 2 | `--taxonid is required and must be a positive AphiaID` |
+| `--extent 10,50,5,60` | 2 | `--extent: need -180 <= xmin < xmax <= 180 and -90 <= ymin < ymax <= 90` |
+| `--scenarios ssp999` | 2 | `--scenarios: unknown ssp999` |
+| `--algorithms glm` | 2 | `--algorithms: comma list of maxent,rf,xgboost` |
+| `--hab-depth deep` | 2 | `--hab-depth: auto, depthsurf or depthmean` |
+| `--bogus 1` | 2 | `unknown option --bogus` |
+| env `SDMR_DECADES=dec75` | 2 | `--decades: use all or a comma list of dec50,dec100` |
+| `--taxonid 999999999` | 3 | AphiaID not found in WoRMS (7 s) |
+| `--extent=10,35,12,37` (no records) | 3 | `no_data: 0 fit points (< 30) inside the extent` (40 s) |
+
+### Real runs (North Atlantic extent `-80,25,55,85`, upstream grids, current + SSP2-4.5 dec50 + dec100)
+
+| | `api_natl` (today's OBIS + GBIF) | `mpaeu_natl` (pipeline's QC'd points) | Published model (`log.json`, 2025-05-22) |
+|---|---|---|---|
+| Records → QC | OBIS 18,082 + GBIF 9,444 → 10,948 after dedup → 6,901 fit + 14 eval cells (111 moved from land, 3 geographic outlier cells, 0 bathymetry) | 2,161 fit + 15 eval cells (file) | 2,161 fit + 15 eval |
+| Fit points after SAC thinning | 242 | 465 | 461 |
+| Background points | 14,390 | 12,051 | 27,246 |
+| Realms (`ecoregions_included`) | 3, 4, 6, 8, 11, 18 | 3, 4, 6, 8, 11, 18 | 3, 4, 6, 8, 11, 18 |
+| Depth range (m) | −4,514 to 0 | −3,527 to 0 | −3,527 to 0 |
+| Block size | 20° | 20° | 20° |
+| Best hypothesis | `complexity` (+ rugosity) | `basevars` | `basevars` |
+| Mean CV CBI maxent / rf / xgboost | 0.875 / 0.875 / 0.688 | 0.751 / 0.831 / 0.744 | 0.755 / 0.895 / 0.813 |
+| Mean CV AUC maxent / rf / xgboost | 0.754 / 0.765 / 0.756 | 0.724 / 0.717 / 0.727 | 0.861 / 0.874 / 0.866 |
+| Good models | maxent, rf, xgboost + ensemble | maxent, rf, xgboost + ensemble | maxent, rf, xgboost + ensemble |
+| P10 maxent / rf / xgboost / ensemble | 0.32 / 0.74 / 0.59 / 0.61 | 0.46 / 0.74 / 0.53 / 0.58 | 0.38 / 0.80 / 0.71 / 0.71 |
+| Runtime | 15.3 min | 10.3 min | 143 min to post-evaluation, 11 scenarios, global (server) |
+
+Chosen maxent settings: `api_natl` features `h`, regmult 2 (the published choice); `mpaeu_natl` features `lq`, regmult 4.
+Output per run: 12 prediction COGs (4 methods × 3 scenarios, uint8, nodata 255, ensemble 2 bands), the 7-band mask,
+14 metrics parquets, `fitocc.parquet`, `log.json` and the run summary: 17 MB (`api_natl`) and 11 MB (`mpaeu_natl`) with `--save-models false`.
+
+### Outputs read by `mpa_sdm_analysis.py --base-url` (North Sea `-4,51,9,61`, mask `fit_region_max_depth`, P10)
+
+| Analysis | Exit | Threshold | Mean suitability | Suitable km² | Change vs current |
+|---|---|---|---|---|---|
+| `api_natl` ensemble current | 0 | p10 0.61 | 49.4 | 178,717 | — |
+| `api_natl` ensemble SSP2-4.5 2030–2050 | 0 | p10 0.61 | 53.6 | 240,762 | +34.7 % |
+| `api_natl` maxent SSP2-4.5 2080–2100 | 0 | p10 0.32 | 68.2 | 573,884 | 0.0 % (all cells above P10) |
+| `mpaeu_natl` ensemble SSP2-4.5 2030–2050 | 0 | p10 0.58 | 42.7 | 126,918 | −26.7 % |
+| published ensemble SSP2-4.5 2030–2050 (S3) | 0 | p10 0.71 | 56.4 | 112,061 | −24.2 % |
+
+### Comparison with the published layers (`tests/compare_r_published.py`)
+
+Cells valid in both grids, no mask; binary maps at each side's own P10. Full table, including each side's own
+`fit_region_max_depth` mask, in `commands_and_results.txt` and `compare_*/compare.csv`.
+
+North Atlantic (`-80,25,55,85`, 1,910,882 cells), current:
+
+| Method | `mpaeu_natl` Pearson / Spearman | `mpaeu_natl` Jaccard / kappa | `api_natl` Pearson / Spearman | `api_natl` Jaccard / kappa |
+|---|---|---|---|---|
+| ensemble | 0.970 / 0.952 | 0.752 / 0.839 | 0.859 / 0.884 | 0.480 / 0.603 |
+| maxent | 0.911 / 0.943 | 0.736 / 0.783 | 0.832 / 0.882 | 0.587 / 0.606 |
+| rf | 0.968 / 0.967 | 0.572 / 0.714 | 0.861 / 0.856 | 0.282 / 0.413 |
+| xgboost | 0.962 / 0.960 | 0.805 / 0.871 | 0.828 / 0.859 | 0.503 / 0.611 |
+
+SSP2-4.5 (North Atlantic, ensemble): `mpaeu_natl` r = 0.968 (2030–2050) and 0.964 (2080–2100); `api_natl` 0.804 and
+0.789.
+
+North Sea (`-4,51,9,61`, 33,698 cells), ensemble: `mpaeu_natl` r = 0.886 (current), 0.924 (2030–2050), 0.839
+(2080–2100); `api_natl` 0.399, 0.418, 0.372. For `mpaeu_natl` in the North Sea, rf (r 0.95) and xgboost (0.93) agree
+well. maxent does not (r −0.37 current): its values saturate there (mean 71; every North Sea cell is above its P10 of
+0.46), so the correlation reflects small differences near the top of the scale.
+
+**Why the results differ from the published layers.**
+
+1. **Occurrence snapshot** (the main cause for `api`). Only 679 of the 0.05° cells are shared between today's QC'd
+   records and the 2024 pipeline input. About 6,200 new cells are in the Norwegian/Barents Sea (median 16.8° E,
+   70.8° N), and about 1,500 published cells in the NW Atlantic (median −51.5° E) are no longer returned for this
+   AphiaID. This shifts the niche: SAC thinning keeps 242 points instead of 461, the `complexity` hypothesis wins, and
+   the North Sea future change flips sign.
+2. **Bounded extent.** The background is drawn from realms ∩ extent instead of whole realms worldwide (12,051–14,390
+   vs 27,246 points). The environmental contrast is therefore smaller: CV AUC is 0.72–0.77 vs 0.86–0.87, while CBI
+   is similar.
+3. **Randomness.** Random draws in SAC thinning (465 vs 461), background sampling, block assignment and the rf/xgboost
+   fits.
+4. **Environmental layers** are downloaded today from the Bio-ORACLE ERDDAP for the extent. The published model used
+   the 2024 downloads; any server-side updates since then are not checked here.
+5. **Thresholds** are computed from these predictions, so P10 differs (ensemble 0.58 vs 0.71). Suitable areas
+   therefore differ more than the continuous maps do.
+
+**Not covered.** No offline unit tests for the R helpers (the error cases run with `--network none`). No ESM,
+MESS/SHAPE, bootstrap or post-evaluation outputs (not implemented). No `global` extent run. Memory use not measured.

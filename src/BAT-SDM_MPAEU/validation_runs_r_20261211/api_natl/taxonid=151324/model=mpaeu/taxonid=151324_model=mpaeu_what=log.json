@@ -1,0 +1,151 @@
+{
+  "taxonID": [151324],
+  "scientificName": ["Sebastes norvegicus"],
+  "group": ["others"],
+  "hab_depth": ["depthsurf"],
+  "range_depth": [-4514.25, 0],
+  "model_date": ["2026-12-11"],
+  "model_acro": ["mpaeu"],
+  "n_init_points": [6901],
+  "model_fit_points": [242],
+  "model_eval_points": [14],
+  "algorithms": ["maxent", "rf", "xgboost"],
+  "algorithms_parameters": {
+    "maxent": {
+      "features": ["lq", "h"],
+      "remult": [1, 2, 3, 4]
+    },
+    "rf": {
+      "n_trees": [500],
+      "mtry": ["default", "double", "total"],
+      "method": ["classification"],
+      "type": ["down-sampled"]
+    },
+    "xgboost": {
+      "shrinkage": [0.1, 0.3],
+      "gamma": [0, 4],
+      "depth": [3, 5],
+      "rounds": [10, 50, 100],
+      "scale_pos_weight": ["balanced", "equal"],
+      "monotone_constraints": [0]
+    }
+  },
+  "model_result": {
+    "maxent": ["succeeded"],
+    "rf": ["succeeded"],
+    "xgboost": ["succeeded"],
+    "ensemble": ["succeeded"]
+  },
+  "model_bestparams": {
+    "maxent": [
+      {
+        "remult": 2,
+        "features": "h"
+      }
+    ],
+    "rf": {
+      "n_trees": [500],
+      "mtry": ["total"],
+      "method": ["classification"],
+      "type": ["down-sampled"]
+    },
+    "xgboost": {
+      "depth": [5],
+      "gamma": [0],
+      "scale_pos_weight": [59.4628],
+      "rounds": [10],
+      "shrinkage": [0.3],
+      "objective": ["binary:logistic"],
+      "monotone_constraints": [0, 0, 0, 0, 0, 0, 0]
+    }
+  },
+  "model_details": {
+    "ecoregions": [3, 4, 6, 8, 11, 18],
+    "ecoregions_included": [3, 4, 6, 8, 11, 18],
+    "limited_by_depth": [true],
+    "depth_buffer": [50],
+    "block_size": [20],
+    "background_size": [14390],
+    "control_bias": {},
+    "hypothesis_tested": {
+      "basevars": ["thetao_max", "thetao_range", "bathymetry_mean", "sws_max", "so_min", "o2_min"],
+      "complexity": ["thetao_max", "thetao_range", "bathymetry_mean", "sws_max", "so_min", "o2_min", "rugosity"]
+    },
+    "best_hypothesis": ["complexity"],
+    "variables": ["thetao_max", "thetao_range", "bathymetry_mean", "sws_max", "so_min", "o2_min", "rugosity"]
+  },
+  "model_good": ["maxent", "rf", "xgboost"],
+  "model_good_metric": ["cbi"],
+  "model_good_threshold": [0.3],
+  "model_posteval": {
+    "maxent": {},
+    "rf": {},
+    "xgboost": {},
+    "ensemble": {},
+    "niche": {},
+    "hyperniche": {}
+  },
+  "model_uncertainty": {
+    "bootstrap_status": {},
+    "bootstrap_iterations": {},
+    "bootstrap_models": {},
+    "bootstrap_max_n": {}
+  },
+  "other_details": {
+    "tool": ["BAT-SDM_MPAEU mpaeu_sdm_run.R"],
+    "extent": [-80, 25, 55, 85],
+    "scenarios": ["current", "ssp245_dec50", "ssp245_dec100"],
+    "occurrences": {
+      "source": ["api"],
+      "obis_records": [18082],
+      "gbif_records": [9444],
+      "gbif_species_key": [9787268],
+      "after_filters": [27526],
+      "absences_excluded": [0],
+      "after_dedup": [10948],
+      "moved_from_land": [111],
+      "in_sea": [10896],
+      "geo_outlier_cells": [3],
+      "env_outlier_cells": [0],
+      "fit_points": [6901],
+      "eval_points": [14],
+      "eval_dataset": ["b9baec9c-0b04-4b23-8f16-6933964e31d2"]
+    },
+    "mode_life": ["pelagic"]
+  },
+  "timings": [
+    {
+      "what": "Environmental data",
+      "time_mins": 2.9421
+    },
+    {
+      "what": "Species data loading",
+      "time_mins": 4.3129
+    },
+    {
+      "what": "Data preparing",
+      "time_mins": 5.2983
+    },
+    {
+      "what": "Model selection",
+      "time_mins": 5.6236
+    },
+    {
+      "what": "Model fit",
+      "time_mins": 12.7207
+    },
+    {
+      "what": "Model prediction",
+      "time_mins": 14.6937
+    },
+    {
+      "what": "Ensemble",
+      "time_mins": 15.2025
+    },
+    {
+      "what": "Masks",
+      "time_mins": 15.2821
+    }
+  ],
+  "obissdm_version": ["1.2.0"]
+}

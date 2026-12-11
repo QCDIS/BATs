@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+# Validation of the R model run (mpaeu_sdm_run.R, image bmd-bat-sdm-mpaeu-r) in Docker.
+# Git Bash / Linux; needs internet (WoRMS, OBIS, GBIF, Bio-ORACLE ERDDAP, s3://obis-maps).
+# Usage: bash run_validation_r.sh [OUT_DIR]   (default validation_runs_r_<date>)
+#   REUSE_RUNS=1  keep model runs whose output already exists in OUT_DIR (each takes ~15 min)
+#   WORK_DIR=...  download cache, absolute or relative to this folder (default .sdmr_work, git-ignored)
+# Writes OUT_DIR/commands_and_results.txt plus one folder and log per run.
+set -u
+cd "$(dirname "$0")"
+IMG_R=bmd-bat-sdm-mpaeu-r:1.0.0
+IMG_PY=bmd-bat-sdm-mpaeu:1.0.0
+export MSYS_NO_PATHCONV=1
+HERE="$(pwd -W 2>/dev/null || pwd)"
+OUT="${1:-validation_runs_r_$(date +%Y%m%d)}"
+WORK="${WORK_DIR:-.sdmr_work}"
+mkdir -p "$OUT" "$WORK"
+WORK_ABS="$(cd "$WORK" && (pwd -W 2>/dev/null || pwd))"   # absolute host path for docker -v
+SP=151324                       # Sebastes norvegicus
+NATL="-80,25,55,85"             # North Atlantic: covers the species' records (published fit points -72..45 E, 39..81 N)
+NS="-4,51,9,61"                 # North Sea bbox (as in run_validation.sh)
+
+rrun(){ name=$1; shift; mkdir -p "$OUT/$name"
+  if [ "${REUSE_RUNS:-0}" = 1 ] && ls "$OUT/$name"/taxonid=*_run_summary.json >/dev/null 2>&1; then
+    echo "$name: reused existing output ($(grep -h "exit=" "$OUT/$name.log" 2>/dev/null))"; return; fi
+  local t0=$(date +%s)
+  docker run --rm --name "sdmr-$name" -v "$WORK_ABS:/work" -v "$HERE/$OUT/$name:/output" $IMG_R "$@" > "$OUT/$name.log" 2>&1
+  echo "$name exit=$? runtime_s=$(( $(date +%s) - t0 ))  args: $*" | tee -a "$OUT/$name.log"; }
+ana(){ name=$1; run=$2; shift 2; mkdir -p "$OUT/analysis/$name"
+  docker run --rm -v "$HERE/$OUT/$run:/data:ro" -v "$HERE/$OUT/analysis/$name:/output" $IMG_PY \
+    --taxonid $SP --base-url /data "$@" > "$OUT/analysis/$name.log" 2>&1
+  echo "analysis $name exit=$?  args: --base-url $run $*"; }
+{
+echo "### docker build (Dockerfile.r)"
+docker build -f Dockerfile.r --build-context obissdm=../BIO-MPA-mpaeu_msdm-main -t $IMG_R . > "$OUT/build.log" 2>&1
+echo "build exit=$?"; docker image ls ${IMG_R%:*} --format '{{.Repository}}:{{.Tag}} {{.Size}}'
+docker run --rm --entrypoint Rscript $IMG_R -e 'for (p in c("obissdm","terra","sf","maxnet","randomForest","xgboost","blockCV","biooracler","robis","rgbif","worrms","predicts","modEvA","isotree","rfishbase")) cat(p, as.character(packageVersion(p)), "\n"); cat(R.version.string, "\n"); cat("repos:", getOption("repos"), "\n")'
+
+echo "### input errors (expect exit 2, offline: --network none) and not found (expect exit 3)"
+for args in "" "--taxonid 151324 --extent 10,50,5,60" "--taxonid 151324 --scenarios ssp999" \
+            "--taxonid 151324 --algorithms glm" "--taxonid 151324 --hab-depth deep" "--taxonid 151324 --bogus 1"; do
+  docker run --rm --network none $IMG_R $args > "$OUT/err.log" 2>&1; echo "exit=$?  args: [$args]  $(grep ERROR "$OUT/err.log" | sed 's/^[0-9-]* [0-9:]* //')"; done
+docker run --rm --network none -e SDMR_TAXONID=151324 -e SDMR_DECADES=dec75 $IMG_R > "$OUT/err.log" 2>&1
+echo "exit=$?  env SDMR_DECADES=dec75  $(grep ERROR "$OUT/err.log" | sed 's/^[0-9-]* [0-9:]* //')"; rm -f "$OUT/err.log"
+rrun not_found --taxonid 999999999 --scenarios none
+rrun low_data  --taxonid $SP --extent=10,35,12,37 --scenarios none
+
+echo "### real runs (taxon $SP, upstream tuning grids, current + SSP2-4.5 dec50/dec100)"
+rrun api_natl    --taxonid $SP --extent=$NATL --scenarios ssp245 --decades all --save-models false
+rrun mpaeu_natl  --taxonid $SP --extent=$NATL --scenarios ssp245 --decades all --save-models false --occurrences mpaeu
+for r in api_natl mpaeu_natl; do echo "--- $r"; grep -E " INFO (species|records|occurrences|SAC|fit points|best hypothesis|(maxent|rf|xgboost) done|good models|succeeded)| ERROR" "$OUT/$r.log" | sed 's/^[0-9-]* //'; done
+
+echo "### outputs readable by mpa_sdm_analysis.py --base-url (North Sea, default mask + p10)"
+ana api_cur_ensemble     api_natl --model ensemble --scenario current --aoi=$NS
+ana api_ssp245_ensemble  api_natl --model ensemble --scenario ssp245 --decade dec50 --aoi=$NS
+ana api_ssp245d100_maxent api_natl --model maxent --scenario ssp245 --decade dec100 --aoi=$NS
+ana mpaeu_ssp245_ensemble mpaeu_natl --model ensemble --scenario ssp245 --decade dec50 --aoi=$NS
+mkdir -p "$OUT/analysis/published_ssp245_ensemble"
+docker run --rm -v "$HERE/$OUT/analysis/published_ssp245_ensemble:/output" $IMG_PY --taxonid $SP --model ensemble \
+  --scenario ssp245 --decade dec50 --aoi=$NS > "$OUT/analysis/published_ssp245_ensemble.log" 2>&1
+echo "analysis published_ssp245_ensemble exit=$?"
+for d in "$OUT"/analysis/*/; do n=$(basename "$d"); docker run --rm --entrypoint python -v "$HERE/$d:/r:ro" $IMG_PY -c "
+import json; s=json.load(open('/r/summary.json')); st=s['statistics']; c=s.get('change') or {}
+print('$n'.ljust(28), 'thr', s['threshold']['label'].ljust(9), 'mean %.1f'%st['mean'], 'suitable_km2 %.0f'%st['suitable_area_km2'],
+      ('pct_change %.1f'%c['pct_change']) if c else '')"; done
+
+echo "### comparison with the published layers (tests/compare_r_published.py)"
+for r in api_natl mpaeu_natl; do echo "--- $r"
+  docker run --rm --entrypoint python -v "$HERE/$OUT/$r:/runs:ro" -v "$HERE/$OUT/compare_$r:/cmp" -v "$HERE/tests:/t:ro" $IMG_PY \
+    /t/compare_r_published.py --local-root /runs --taxonid $SP --scenarios current,ssp245_dec50,ssp245_dec100 \
+    --area northsea=$NS --area natl=$NATL --out /cmp; echo "compare exit=$?"; done
+} 2>&1 | tee "$OUT/commands_and_results.txt"

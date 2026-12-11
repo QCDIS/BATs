@@ -1,0 +1,49 @@
+area,method,scenario,mask,cells,pearson,spearman,mean_local,mean_published,mean_abs_diff,p10_local,p10_published,suitable_km2_local,suitable_km2_published,jaccard,kappa
+northsea,maxent,current,none,33698,-0.371,-0.439,71.46,47.18,27.7,46,38,572390,376665,0.67,0.0
+northsea,maxent,current,fit_region_max_depth (own),33698,-0.371,-0.439,71.46,47.18,27.7,46,38,572390,376665,0.67,0.0
+northsea,maxent,ssp245_dec50,none,33698,-0.165,-0.223,73.48,52.72,23.25,46,38,572390,530345,0.932,0.0
+northsea,maxent,ssp245_dec50,fit_region_max_depth (own),33698,-0.165,-0.223,73.48,52.72,23.25,46,38,572390,530345,0.932,0.0
+northsea,maxent,ssp245_dec100,none,33698,0.122,-0.087,68.53,52.09,18.51,46,38,569730,484637,0.861,0.048
+northsea,maxent,ssp245_dec100,fit_region_max_depth (own),33698,0.122,-0.087,68.53,52.09,18.51,46,38,569730,484637,0.861,0.048
+northsea,rf_classification_ds,current,none,33698,0.952,0.954,39.17,56.44,17.33,74,80,26588,65335,0.304,0.426
+northsea,rf_classification_ds,current,fit_region_max_depth (own),33698,0.952,0.954,39.17,56.44,17.33,74,80,26588,65335,0.304,0.426
+northsea,rf_classification_ds,ssp245_dec50,none,33698,0.951,0.943,37.76,55.46,17.7,74,80,20578,37599,0.45,0.601
+northsea,rf_classification_ds,ssp245_dec50,fit_region_max_depth (own),33698,0.951,0.943,37.76,55.46,17.7,74,80,20578,37599,0.45,0.601
+northsea,rf_classification_ds,ssp245_dec100,none,33698,0.932,0.931,36.79,52.92,16.13,74,80,2065,6459,0.221,0.358
+northsea,rf_classification_ds,ssp245_dec100,fit_region_max_depth (own),33698,0.932,0.931,36.79,52.92,16.13,74,80,2065,6459,0.221,0.358
+northsea,xgboost,current,none,33698,0.931,0.931,45.76,62.35,16.62,53,71,209210,224332,0.776,0.791
+northsea,xgboost,current,fit_region_max_depth (own),33698,0.931,0.931,45.76,62.35,16.62,53,71,209210,224332,0.776,0.791
+northsea,xgboost,ssp245_dec50,none,33698,0.878,0.891,40.61,60.77,20.3,53,71,160221,177443,0.632,0.673
+northsea,xgboost,ssp245_dec50,fit_region_max_depth (own),33698,0.878,0.891,40.61,60.77,20.3,53,71,160221,177443,0.632,0.673
+northsea,xgboost,ssp245_dec100,none,33698,0.723,0.725,40.52,59.76,19.63,53,71,120284,80679,0.435,0.52
+northsea,xgboost,ssp245_dec100,fit_region_max_depth (own),33698,0.723,0.725,40.52,59.76,19.63,53,71,120284,80679,0.435,0.52
+northsea,ensemble,current,none,33698,0.886,0.896,46.71,56.09,10.68,58,71,172523,147290,0.571,0.612
+northsea,ensemble,current,fit_region_max_depth (own),33698,0.886,0.896,46.71,56.09,10.68,58,71,172523,147290,0.571,0.612
+northsea,ensemble,ssp245_dec50,none,33698,0.924,0.92,42.75,56.36,13.78,58,71,126535,111711,0.644,0.723
+northsea,ensemble,ssp245_dec50,fit_region_max_depth (own),33698,0.924,0.92,42.75,56.36,13.78,58,71,126535,111711,0.644,0.723
+northsea,ensemble,ssp245_dec100,none,33698,0.839,0.803,42.19,54.04,12.29,58,71,108882,56273,0.491,0.603
+northsea,ensemble,ssp245_dec100,fit_region_max_depth (own),33698,0.839,0.803,42.19,54.04,12.29,58,71,108882,56273,0.491,0.603
+natl,maxent,current,none,1910882,0.911,0.943,30.01,23.43,9.67,46,38,8569800,7923449,0.736,0.783
+natl,maxent,current,fit_region_max_depth (own),1190807,0.871,0.881,42.74,35.17,12.44,46,38,8545490,7842885,0.742,0.717
+natl,maxent,ssp245_dec50,none,1910882,0.945,0.952,36.78,29.42,8.92,46,38,11071440,9947207,0.87,0.883
+natl,maxent,ssp245_dec50,fit_region_max_depth (own),1190807,0.911,0.896,53.73,44.82,11.36,46,38,10650538,9635961,0.879,0.825
+natl,maxent,ssp245_dec100,none,1910882,0.949,0.955,39.51,33.1,8.37,46,38,11520980,10598925,0.892,0.896
+natl,maxent,ssp245_dec100,fit_region_max_depth (own),1190807,0.907,0.868,58.05,50.36,10.81,46,38,11063588,10258021,0.9,0.823
+natl,rf_classification_ds,current,none,1910882,0.968,0.967,17.04,23.6,7.09,74,80,1221487,1967831,0.572,0.714
+natl,rf_classification_ds,current,fit_region_max_depth (own),1190807,0.96,0.97,25.31,34.72,10.09,74,80,1221487,1967681,0.572,0.705
+natl,rf_classification_ds,ssp245_dec50,none,1910882,0.97,0.969,18.74,25.32,7.41,74,80,466510,849053,0.512,0.671
+natl,rf_classification_ds,ssp245_dec50,fit_region_max_depth (own),1190807,0.956,0.961,27.81,37.19,10.42,74,80,466510,849053,0.512,0.667
+natl,rf_classification_ds,ssp245_dec100,none,1910882,0.97,0.973,20.24,26.95,7.55,74,80,344290,658552,0.469,0.633
+natl,rf_classification_ds,ssp245_dec100,fit_region_max_depth (own),1190807,0.955,0.956,29.75,39.15,10.39,74,80,344290,658552,0.469,0.629
+natl,xgboost,current,none,1910882,0.962,0.96,21.24,27.45,7.72,53,71,4607020,4571006,0.805,0.871
+natl,xgboost,current,fit_region_max_depth (own),1190807,0.953,0.966,31.46,40.54,10.74,53,71,4553948,4516934,0.809,0.858
+natl,xgboost,ssp245_dec50,none,1910882,0.963,0.968,23.82,30.58,8.56,53,71,4631655,4203015,0.736,0.816
+natl,xgboost,ssp245_dec50,fit_region_max_depth (own),1190807,0.945,0.956,35.57,45.83,12.24,53,71,4591364,4164151,0.742,0.795
+natl,xgboost,ssp245_dec100,none,1910882,0.96,0.962,25.76,32.68,8.95,53,71,4565838,3860739,0.679,0.766
+natl,xgboost,ssp245_dec100,fit_region_max_depth (own),1190807,0.937,0.933,38.17,48.44,12.45,53,71,4469725,3677377,0.698,0.751
+natl,ensemble,current,none,1910882,0.97,0.952,21.12,24.94,5.91,58,71,3550622,3375207,0.752,0.839
+natl,ensemble,current,fit_region_max_depth (own),1190807,0.96,0.962,31.34,36.97,8.14,58,71,3550115,3357547,0.755,0.827
+natl,ensemble,ssp245_dec50,none,1910882,0.968,0.965,24.03,28.69,6.95,58,71,2997477,2987470,0.655,0.765
+natl,ensemble,ssp245_dec50,fit_region_max_depth (own),1190807,0.949,0.951,35.98,42.93,9.73,58,71,2997477,2987470,0.655,0.745
+natl,ensemble,ssp245_dec100,none,1910882,0.964,0.97,25.83,31.28,7.64,58,71,2743011,2961521,0.61,0.725
+natl,ensemble,ssp245_dec100,fit_region_max_depth (own),1190807,0.939,0.932,38.5,46.47,10.58,58,71,2743011,2961521,0.61,0.7

@@ -280,7 +280,7 @@ models and an ensemble. All 5 analyses with `mpa_sdm_analysis.py --base-url` exi
 | `--algorithms glm` | 2 | `--algorithms: comma list of maxent,rf,xgboost` |
 | `--hab-depth deep` | 2 | `--hab-depth: auto, depthsurf or depthmean` |
 | `--bogus 1` | 2 | `unknown option --bogus` |
-| `--fit-mode guess` | 2 | `--fit-mode: tune or pretrained` |
+| `--fit-mode guess` | 2 | `--fit-mode: tune or pretrained` (now `tune, pretrained or finetune`) |
 | `--fit-mode pretrained --params-from /no/log.json` | 2 | `--params-from: 'published', a URL or an existing log.json` |
 | env `SDMR_DECADES=dec75` | 2 | `--decades: use all or a comma list of dec50,dec100` |
 | `--taxonid 999999999` | 3 | AphiaID not found in WoRMS (7 s) |
@@ -412,6 +412,36 @@ Findings:
 - **WoRMS hiccup.** In `mpaeu_natl_pretrained` the mode-of-life lookup got an HTTP 500 from WoRMS, so the run fell
   back to `NOT_FOUND` → `depthsurf`, as upstream does. That is the same depth layer as the lookup gives, so the run
   is unaffected, but a transient WoRMS error can change `hab_depth` for a benthic species. Use `--hab-depth` to fix it.
+
+### Updating the pretrained hyper-parameters (`--fit-mode finetune`, 2026-12-11)
+
+One more run in `run_validation_r.sh`, `mpaeu_natl_finetune`: the pipeline's points, the published `log.json` as
+the start, and the same extent and scenarios. The other runs were reused, and the error cases, analyses and
+comparisons were re-run. The `--fit-mode guess` error now lists all three modes; the image was rebuilt first.
+Exit 0 in 492 s; its analysis and comparison exit 0.
+
+| | `mpaeu_natl` (tune) | `mpaeu_natl_pretrained` | `mpaeu_natl_finetune` | published |
+|---|---|---|---|---|
+| Combinations tried maxent / rf / xgboost | 8 / 3 / 48 | 1 / 1 / 1 | 5 / 2 / 27 | — |
+| maxent | `lq`, regmult 4 | `h`, regmult 2 | `h`, regmult **3** | `h`, regmult 2 |
+| rf mtry | — | default | **double** | default |
+| xgboost depth / rounds / shrinkage | — | 3 / 50 / 0.1 | 3 / **25** / **0.2** | 3 / 50 / 0.1 |
+| Mean CV CBI maxent / rf / xgboost | 0.751 / 0.831 / 0.744 | 0.572 / 0.777 / 0.650 | 0.663 / 0.796 / 0.751 | 0.755 / 0.895 / 0.813 |
+| Model fit time / run time | 6.3 / 10.3 min | 0.9 / 4.8 min | 4.1 / 8.0 min | — |
+| Pearson r, North Atlantic: maxent / ensemble | 0.911 / 0.970 | 0.983 / 0.979 | 0.969 / 0.970 | 1 |
+| Pearson r, North Sea: maxent / ensemble | −0.371 / 0.886 | 0.964 / 0.928 | 0.911 / 0.917 | 1 |
+| North Sea ensemble P10, suitable km², SSP2-4.5 2030–2050 change | 0.58, 126,918, −26.7 % | 0.55, 134,840, −9.6 % | 0.54, 142,177, −22.8 % | 0.71, 112,061, −24.2 % |
+
+Bold = changed by `finetune`. Fit points after SAC thinning: 465 / 463 / 465 (random thinning), so small CBI
+differences between runs partly reflect different training sets.
+
+Findings:
+- **Every algorithm moved away from the published value.** CV CBI improved for each of them over the pretrained run.
+- **finetune sits between pretrained and tune.** Its maps stay close to the published ones (North Atlantic r 0.96–0.97;
+  North Sea maxent 0.91 instead of −0.37 when tuned from scratch). It costs about two-thirds of a full tune's fitting
+  time.
+- **The North Sea change is closest to the published value** (−22.8 % vs −24.2 %), but that is one species and one
+  run, not a general result.
 
 **Not covered.** No offline unit tests for the R helpers (the error cases run with `--network none`). No ESM,
 MESS/SHAPE, bootstrap or post-evaluation outputs (not implemented). No `global` extent run. Memory use not measured.

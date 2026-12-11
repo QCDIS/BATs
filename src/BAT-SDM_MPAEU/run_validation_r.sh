@@ -48,13 +48,15 @@ rrun low_data  --taxonid $SP --extent=10,35,12,37 --scenarios none
 echo "### real runs (taxon $SP, --fit-mode tune with the upstream grids, current + SSP2-4.5 dec50/dec100)"
 rrun api_natl    --taxonid $SP --extent=$NATL --scenarios ssp245 --decades all --save-models false
 rrun mpaeu_natl  --taxonid $SP --extent=$NATL --scenarios ssp245 --decades all --save-models false --occurrences mpaeu
-echo "### pretrained hyper-parameters (--fit-mode pretrained, no grid search)"
+echo "### pretrained hyper-parameters (--fit-mode pretrained, no grid search) and their update (--fit-mode finetune)"
 # published model's log.json (default --params-from published), same points as the published model
 rrun mpaeu_natl_pretrained --taxonid $SP --extent=$NATL --scenarios ssp245 --decades all --save-models false --occurrences mpaeu --fit-mode pretrained
+# finetune: update the published hyper-parameters (small grid around them), same points
+rrun mpaeu_natl_finetune --taxonid $SP --extent=$NATL --scenarios ssp245 --decades all --save-models false --occurrences mpaeu --fit-mode finetune
 # own earlier run's log.json (api_natl), today's records
 mkdir -p "$WORK/pretrained_logs"; cp "$OUT/api_natl/taxonid=$SP/model=mpaeu/taxonid=${SP}_model=mpaeu_what=log.json" "$WORK/pretrained_logs/api_natl_log.json"
 rrun api_natl_pretrained --taxonid $SP --extent=$NATL --scenarios ssp245 --decades all --save-models false --fit-mode pretrained --params-from /work/pretrained_logs/api_natl_log.json
-for r in api_natl mpaeu_natl mpaeu_natl_pretrained api_natl_pretrained; do echo "--- $r"; grep -E " INFO (species|records|occurrences|SAC|fit points|pretrained|variable set|best hypothesis|fitting|(maxent|rf|xgboost) done|good models|succeeded)| (WARNING|ERROR)" "$OUT/$r.log" | sed 's/^[0-9-]* //'; done
+for r in api_natl mpaeu_natl mpaeu_natl_pretrained mpaeu_natl_finetune api_natl_pretrained; do echo "--- $r"; grep -E " INFO (species|records|occurrences|SAC|fit points|pretrained|variable set|best hypothesis|fitting|(maxent|rf|xgboost) done|good models|succeeded)| (WARNING|ERROR)" "$OUT/$r.log" | sed 's/^[0-9-]* //'; done
 
 echo "### outputs readable by mpa_sdm_analysis.py --base-url (North Sea, default mask + p10)"
 ana api_cur_ensemble     api_natl --model ensemble --scenario current --aoi=$NS
@@ -62,6 +64,7 @@ ana api_ssp245_ensemble  api_natl --model ensemble --scenario ssp245 --decade de
 ana api_ssp245d100_maxent api_natl --model maxent --scenario ssp245 --decade dec100 --aoi=$NS
 ana mpaeu_ssp245_ensemble mpaeu_natl --model ensemble --scenario ssp245 --decade dec50 --aoi=$NS
 ana mpaeu_pretrained_ssp245_ensemble mpaeu_natl_pretrained --model ensemble --scenario ssp245 --decade dec50 --aoi=$NS
+ana mpaeu_finetune_ssp245_ensemble mpaeu_natl_finetune --model ensemble --scenario ssp245 --decade dec50 --aoi=$NS
 ana api_pretrained_ssp245_ensemble api_natl_pretrained --model ensemble --scenario ssp245 --decade dec50 --aoi=$NS
 mkdir -p "$OUT/analysis/published_ssp245_ensemble"
 docker run --rm -v "$HERE/$OUT/analysis/published_ssp245_ensemble:/output" $IMG_PY --taxonid $SP --model ensemble \
@@ -73,7 +76,7 @@ print('$n'.ljust(28), 'thr', s['threshold']['label'].ljust(9), 'mean %.1f'%st['m
       ('pct_change %.1f'%c['pct_change']) if c else '')"; done
 
 echo "### comparison with the published layers (tests/compare_r_published.py)"
-for r in api_natl mpaeu_natl mpaeu_natl_pretrained api_natl_pretrained; do echo "--- $r"
+for r in api_natl mpaeu_natl mpaeu_natl_pretrained mpaeu_natl_finetune api_natl_pretrained; do echo "--- $r"
   docker run --rm --entrypoint python -v "$HERE/$OUT/$r:/runs:ro" -v "$HERE/$OUT/compare_$r:/cmp" -v "$HERE/tests:/t:ro" $IMG_PY \
     /t/compare_r_published.py --local-root /runs --taxonid $SP --scenarios current,ssp245_dec50,ssp245_dec100 \
     --area northsea=$NS --area natl=$NATL --out /cmp; echo "compare exit=$?"; done

@@ -31,7 +31,8 @@
 #     (manual, 5 folds, 300/800 iterations), sdm_multhypo (rf), maxent/rf/xgboost
 #     tuned on CBI (--fit-mode tune: grid search from scratch; --fit-mode pretrained:
 #     the best hyper-parameters and variable set of an existing log.json, by default
-#     the published model's), good = mean CV CBI >= 0.3, predictions x100 uint8 COG,
+#     the published model's; --fit-mode finetune: a small grid around those pretrained
+#     hyper-parameters, updated on this run's data), good = mean CV CBI >= 0.3, predictions x100 uint8 COG,
 #     median ensemble + SD band, thresholds (p10, mtp, predicts::threshold),
 #     7-band mask, metrics, models, fit points, log.json.
 #
@@ -63,9 +64,9 @@ SETTINGS <- list(
   depth_buffer   = list(50,                   "num",   "metres added to the record depth range for the fitting region (upstream 50)"),
   limit_by_depth = list(TRUE,                 "bool",  "restrict the fitting region to the record depth range +/- depth_buffer"),
   quad_samp      = list(0.01,                 "num",   "quadrature points: share (0-1] of fitting-region cells (min 10,000) or a number"),
-  fit_mode       = list("tune",               "str",   "'tune' = train from scratch: grid search of the hyper-parameters on the spatial CV folds; 'pretrained' = reuse the best hyper-parameters (and variable set) of an existing model's log.json, no grid search"),
-  params_from    = list("published",          "str",   "fit-mode pretrained: 'published' (the species' MPA Europe model on s3://obis-maps) or a path/URL to a log.json (e.g. from an earlier run of this script)"),
-  pretrained_variables = list(TRUE,           "bool",  "fit-mode pretrained: also reuse the log's variable set (skips the rf hypothesis choice)"),
+  fit_mode       = list("tune",               "str",   "'tune' = train from scratch: grid search of the hyper-parameters on the spatial CV folds; 'pretrained' = reuse the best hyper-parameters (and variable set) of an existing model's log.json, no grid search; 'finetune' = update the pretrained hyper-parameters: small grid around them (FINETUNE), best on this run's CV"),
+  params_from    = list("published",          "str",   "fit-mode pretrained/finetune: 'published' (the species' MPA Europe model on s3://obis-maps) or a path/URL to a log.json (e.g. from an earlier run of this script)"),
+  pretrained_variables = list(TRUE,           "bool",  "fit-mode pretrained/finetune: also reuse the log's variable set (skips the rf hypothesis choice)"),
   tuning         = list("upstream",           "str",   "fit-mode tune: hyper-parameter grids 'upstream' (model_fit.R) or 'fast' (smaller grids)"),
   tg_metric      = list("cbi",                "str",   "metric for good models (upstream cbi)"),
   tg_threshold   = list(0.3,                  "num",   "minimum mean CV metric for a good model (upstream 0.3)"),
@@ -125,6 +126,19 @@ SDM_CONF <- list(
       complexity = c("thetao_max", "thetao_range", "bathymetry_mean", "sws_max", "so_min", "o2_min", "rugosity")))
 )
 COORDS <- c("decimalLongitude", "decimalLatitude")
+# --fit-mode finetune: neighbourhood searched around each pretrained value p (the value itself is
+# always included, so the CV result can only stay equal or improve). Values outside the valid range
+# are dropped; duplicates removed.
+FINETUNE <- list(
+  maxent  = list(remult = function(p) p + c(-1, -0.5, 0, 0.5, 1),           # regularisation multiplier, > 0
+                 features = function(p) p),                                 # feature class kept
+  rf      = list(mtry = function(p) {                                       # pretrained mtry and its neighbours
+                   o <- c("default", "double", "total"); i <- match(p, o)
+                   if (is.na(i)) p else o[max(1, i - 1):min(3, i + 1)] }),
+  xgboost = list(depth = function(p) p + c(-1, 0, 1),                       # tree depth, >= 1
+                 rounds = function(p) round(p * c(0.5, 1, 2)),              # boosting rounds, >= 5
+                 shrinkage = function(p) p * c(0.5, 1, 2))                  # learning rate, (0, 1]
+)
 # --fit-mode pretrained --params-from published: log.json of the published model
 PUBLISHED_LOG <- "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=%d/model=mpaeu/taxonid=%d_model=mpaeu_what=log.json"
 
@@ -222,8 +236,8 @@ validate_params <- function(p) {
   if (!p$group %in% c("auto", GROUPS)) input_error("--group: auto or one of ", paste(GROUPS, collapse = ", "))
   if (!p$hab_depth %in% c("auto", "depthsurf", "depthmean")) input_error("--hab-depth: auto, depthsurf or depthmean")
   if (!p$tuning %in% c("upstream", "fast")) input_error("--tuning: upstream or fast")
-  if (!p$fit_mode %in% c("tune", "pretrained")) input_error("--fit-mode: tune or pretrained")
-  if (p$fit_mode == "pretrained" && p$params_from != "published" && !grepl("^https?://", p$params_from) &&
+  if (!p$fit_mode %in% c("tune", "pretrained", "finetune")) input_error("--fit-mode: tune, pretrained or finetune")
+  if (p$fit_mode %in% c("pretrained", "finetune") && p$params_from != "published" && !grepl("^https?://", p$params_from) &&
       !file.exists(p$params_from)) input_error("--params-from: 'published', a URL or an existing log.json, got ", p$params_from)
   if (!p$tg_metric %in% c("cbi", "auc", "pr", "prg")) input_error("--tg-metric: cbi, auc, pr or prg")
   if (p$quad_samp <= 0) input_error("--quad-samp must be > 0")
@@ -609,9 +623,9 @@ algo_options <- function(p) {
   o
 }
 
-# ---- Model fit: train from scratch (tune) or reuse hyper-parameters (pretrained) ----
+# ---- Model fit: train from scratch (tune), reuse (pretrained) or update (finetune) hyper-parameters ----
 #
-# Both modes fit through the same obissdm modules (sdm_module_maxent / _rf / _xgboost). A module
+# All modes fit through the same obissdm modules (sdm_module_maxent / _rf / _xgboost). A module
 #   1. expands its options into a grid of hyper-parameter combinations;
 #   2. for each combination fits on 4 of the 5 spatial folds and predicts the 5th (5 times), giving
 #      CV metrics (AUC, CBI, PR, PRG, threshold metrics) per fold;
@@ -627,6 +641,11 @@ algo_options <- function(p) {
 #   this run's data (obissdm models cannot be transferred between data sets / extents). xgboost's
 #   scale_pos_weight is stored as a number (n_background / n_presence of the original run): a value
 #   != 1 is reused as the rule "balanced" (recomputed for this data), 1 as "equal".
+# - finetune: starts from the pretrained combination and searches the small FINETUNE neighbourhood
+#   around it (maxent regmult +/- 0.5 and 1 with the same feature class: 5; rf the pretrained mtry
+#   and its neighbours: 2-3; xgboost depth +/- 1 x rounds x 0.5/1/2 x shrinkage x 0.5/1/2: 27, gamma
+#   and the class weighting kept). The pretrained combination is part of the grid, so the update is
+#   only kept when it improves the mean CV CBI on this run's folds.
 
 # Read a log.json (published or own) and return its best parameters and variable set
 load_pretrained <- function(p) {
@@ -634,7 +653,7 @@ load_pretrained <- function(p) {
   txt <- try(if (grepl("^https?://", src)) {
     con <- url(src); on.exit(close(con), add = TRUE); paste(readLines(con, warn = FALSE), collapse = "\n")
   } else paste(readLines(src, warn = FALSE), collapse = "\n"), silent = TRUE)
-  if (inherits(txt, "try-error")) notfound_error("--fit-mode pretrained: cannot read ", src,
+  if (inherits(txt, "try-error")) notfound_error("--fit-mode ", p$fit_mode, ": cannot read ", src,
                                                  if (p$params_from == "published") " (no published model for this AphiaID?)" else "")
   lg <- jsonlite::fromJSON(txt, simplifyVector = FALSE)
   flat <- function(x) {   # [{"remult":[2]}] / {"mtry":[["default"]]} -> list(remult = 2) / list(mtry = "default")
@@ -668,6 +687,24 @@ pretrained_options <- function(opts, pre) {
       opts$xgboost$scale_pos_weight <- if (is.na(spw)) bp$scale_pos_weight[1] else if (abs(spw - 1) < 1e-9) "equal" else "balanced"
     }
     mode[[a]] <- "pretrained"
+  }
+  list(opts = opts, mode = mode)
+}
+
+# Widen each pretrained combination into the FINETUNE neighbourhood (--fit-mode finetune)
+finetune_options <- function(opts, mode) {
+  for (a in names(opts)[mode[names(opts)] == "pretrained"]) {
+    for (k in names(FINETUNE[[a]])) {
+      v <- FINETUNE[[a]][[k]](opts[[a]][[k]])
+      v <- switch(k,
+                  remult = v[v > 0],
+                  depth = v[v >= 1],
+                  rounds = v[v >= 5],
+                  shrinkage = v[v > 0 & v <= 1],
+                  v)
+      opts[[a]][[k]] <- unique(v)
+    }
+    mode[[a]] <- "finetune"
   }
   list(opts = opts, mode = mode)
 }
@@ -772,7 +809,7 @@ run_model <- function(p) {
     hyps <- hyps[sel]
   }
   ptr <- NULL   # pretrained log (not `pre`, which is the file-name prefix)
-  if (p$fit_mode == "pretrained") {
+  if (p$fit_mode %in% c("pretrained", "finetune")) {
     ptr <- load_pretrained(p)
     log_msg("INFO", "pretrained hyper-parameters from ", ptr$source, " (taxonID ", ptr$taxonid, ", model_date ",
             ptr$model_date, "): ", paste(names(ptr$params), collapse = ", "))
@@ -823,6 +860,7 @@ run_model <- function(p) {
   algo_opts <- algo_options(p)
   fit_mode <- setNames(rep("tune", length(algo_opts)), names(algo_opts))
   if (!is.null(ptr)) { po <- pretrained_options(algo_opts, ptr); algo_opts <- po$opts; fit_mode <- po$mode }
+  if (p$fit_mode == "finetune") { po <- finetune_options(algo_opts, fit_mode); algo_opts <- po$opts; fit_mode <- po$mode }
   for (o in names(algo_opts)) model_log$algorithms_parameters[[o]] <- algo_opts[[o]]
 
   # PART 1: data loading
@@ -1064,6 +1102,8 @@ run_model <- function(p) {
                         best_params = setNames(lapply(good, function(id) fits[[id]]$parameters), good_names))
   summary$fit <- list(mode = p$fit_mode, per_algorithm = as.list(fit_mode),
                       params_from = if (!is.null(ptr)) ptr$source,
+                      pretrained_params = if (!is.null(ptr)) ptr$params[intersect(names(ptr$params), p$algo_list)],
+                      chosen_params = setNames(lapply(fits, function(f) if (is.logical(f)) NULL else f$parameters), p$algo_list),
                       variables_from = if (use_pre_vars) "pretrained log" else if (length(env$hypothesis) != 1) "sdm_multhypo (rf)" else "single hypothesis",
                       options_used = algo_opts)
   summary$scenarios <- scen$tag

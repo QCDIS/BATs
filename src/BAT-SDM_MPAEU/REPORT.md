@@ -291,6 +291,27 @@ pretrained hyper-parameters of a model.
      closer to the published layer (North Atlantic r 0.98 vs 0.91 tuned);
    - re-using the `api_natl` log reproduces that run.
 
+### Step 14: Update the pretrained hyper-parameters: `--fit-mode finetune` (2026-12-11)
+
+Task: add a fit mode that updates the pretrained hyper-parameters instead of only reusing them.
+
+1. **`--fit-mode finetune`** starts like `pretrained`, reading `model_bestparams` and the variable set from the
+   published or another `log.json`. `finetune_options()` then widens each value into a small neighbourhood, defined
+   in the settings block (`FINETUNE`):
+   - maxent regmult −1 … +1 in steps of 0.5, same feature class;
+   - rf: the logged mtry and its neighbours;
+   - xgboost depth ±1 × rounds ×0.5/1/2 × shrinkage ×0.5/1/2.
+
+   Invalid values are dropped. The logged combination is always in the grid, so obissdm's CV selection only replaces
+   it when another combination scores a better mean CV CBI on this run's folds. The start and the result are stored
+   in `run_summary.json` (`fit.pretrained_params`, `fit.chosen_params`).
+2. **Validation** (`mpaeu_natl_finetune`: pipeline points, published parameters as the start):
+   - exit 0 in 8.0 min, of which 4.1 min fitting (5 + 2 + 27 combinations);
+   - all three algorithms updated, with higher CV CBI than `pretrained`;
+   - North Sea SSP2-4.5 2030–2050 change −22.8 % vs published −24.2 %.
+
+   Numbers in VALIDATION.md.
+
 ## 6. Results summary
 
 See [VALIDATION.md](./VALIDATION.md) for all numbers. In short, for *Sebastes norvegicus* (ensemble, P10 = 71):

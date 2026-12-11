@@ -1,6 +1,6 @@
 ---
 name: sdm-mpaeu-run
-description: Run the MPA Europe marine SDM BAT (src/BAT-SDM_MPAEU) - mpa_sdm_analysis.py for one species/scenario/area, mpa_sdm_ssp_analysis.py for current + all SSP scenarios in one go, mpaeu_sdm_run.R to refit one species' SDM with obissdm (today's OBIS/GBIF data, Bio-ORACLE, maxent/rf/xgboost), batch runs over the EU protected species list - check which species and models are published (data/mpaeu_sdm_species.csv, build_species_list.py), and interpret the summaries. Use for questions like "habitat suitability of species X in the North Sea under SSP5-8.5", "how does species X fare across all climate scenarios", "is species X modelled", "run all protected species", or "refit species X with current data".
+description: Run the MPA Europe marine SDM BAT (src/BAT-SDM_MPAEU) - mpa_sdm_analysis.py for one species/scenario/area, mpa_sdm_ssp_analysis.py for current + all SSP scenarios in one go, mpa_sdm_analysis.R to refit one species' SDM with obissdm (today's OBIS/GBIF data, Bio-ORACLE, maxent/rf/xgboost), batch runs over the EU protected species list - check which species and models are published (data/mpaeu_sdm_species.csv, build_species_list.py), and interpret the summaries. Use for questions like "habitat suitability of species X in the North Sea under SSP5-8.5", "how does species X fare across all climate scenarios", "is species X modelled", "run all protected species", or "refit species X with current data".
 ---
 
 # Run the MPA Europe SDM BAT
@@ -63,7 +63,7 @@ Exit codes: 3 if any layer was not found, but the combined files are still writt
 - Afterwards, combine the `summary.csv` files into one table (as `run_all_scenarios_py.sh` does with `all_scenarios_summary.csv`) and list non-zero exits separately.
 - Habitats: the tool handles species only. Habitat products are separate rasters under `s3://obis-maps/sdm/habitat/model=mpaeu/` — see the README of the lists BAT.
 
-## Refit a model yourself: `mpaeu_sdm_run.R` (R image `bmd-bat-sdm-mpaeu-r:1.0.0`)
+## Refit a model yourself: `mpa_sdm_analysis.R` (R image `bmd-bat-sdm-mpaeu-r:1.0.0`)
 
 Use it only when the published model is not what is needed: refitting with today's OBIS/GBIF data, other SSPs, an own occurrence file, or a species without a published model. Otherwise read the published layers as above. It fits one species with `obissdm` (maxent, rf, xgboost, median ensemble; thresholds; 7-band mask) and writes the bucket layout, so the analysis tools read it with `--base-url`. Build it from `src/BAT-SDM_MPAEU`:
 

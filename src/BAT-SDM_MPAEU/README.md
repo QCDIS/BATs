@@ -5,8 +5,8 @@ MPA Europe species distribution models** (OBIS, WP3: 12,039 marine species,
 European waters) from the public bucket `s3://obis-maps/sdm/`. The upstream R
 modelling pipeline is not portable as it is: it needs a 40–110-core server, full
 OBIS/GBIF exports and hardcoded paths. For fitting a model yourself, the folder also
-has **`mpaeu_sdm_run.R`**, a laptop-scale fork of that pipeline for one species
-(own Docker image, see [R script: `mpaeu_sdm_run.R`](#r-script-mpaeu_sdm_runr-fit-the-sdm-yourself)).
+has **`mpa_sdm_analysis.R`**, a laptop-scale fork of that pipeline for one species
+(own Docker image, see [R script: `mpa_sdm_analysis.R`](#r-script-mpa_sdm_analysisr-fit-the-sdm-yourself)).
 Its outputs use the bucket layout, so `mpa_sdm_analysis.py --base-url <folder>` analyses them.
 
 For one species (AphiaID), algorithm, scenario and decade, the tool:
@@ -297,9 +297,9 @@ Options: `--only ID,ID`, `--no-natura2000`, `--refresh`, `--list`, `--out`, `--c
 `MPA_AOI_*`). Exit codes 0 ok, 1 download/other error, 2 invalid input, 3 selection matched nothing.
 The AOIs add about 9 MB to the image (1.01 → 1.02 GB).
 
-## R script: `mpaeu_sdm_run.R` (fit the SDM yourself)
+## R script: `mpa_sdm_analysis.R` (fit the SDM yourself)
 
-`mpaeu_sdm_run.R` **fits** an MPA Europe-style SDM for one species, instead of reading the published one. It is a
+`mpa_sdm_analysis.R` **fits** an MPA Europe-style SDM for one species, instead of reading the published one. It is a
 fork of the upstream pipeline (`../BIO-MPA-mpaeu_sdm-main`: `codes/model_fit.R` → `functions/model_species.R` +
 `components_model_species.R`) that calls the **`obissdm`** package (`../BIO-MPA-mpaeu_msdm-main`, v1.2.0,
 installed unmodified from the vendored source) for every modelling step. Use it to refit a species with today's
@@ -369,7 +369,7 @@ good-model rule still apply.
 | ESM for 10–29 points (`model_fit_esm.R`) | **Not run**: exit 3 with status `low_data` | Separate upstream run |
 | MESS/SHAPE maps, bias metrics (spatstat), thermal/niche/hypervolume post-evaluation, bootstrap (`what=bootcv`), figures, STAC | **Left out** | Not read by this BAT; large extra dependencies and runtime |
 
-**Parameters** (CLI flag or environment variable `SDMR_<NAME>`; CLI > env > default; `Rscript mpaeu_sdm_run.R --help`):
+**Parameters** (CLI flag or environment variable `SDMR_<NAME>`; CLI > env > default; `Rscript mpa_sdm_analysis.R --help`):
 
 | CLI flag | Default | Allowed values | Description |
 |---|---|---|---|
@@ -465,7 +465,7 @@ calls without declaring (`automap` and `cowplot` for `blockCV::cv_spatial_autoco
 - No ESM, MESS/SHAPE, bootstrap or post-evaluation (table above).
 
 **Validation** (2026-12-11, *Sebastes norvegicus*, North Atlantic extent, upstream grids; details in
-[VALIDATION.md](VALIDATION.md#r-model-run-mpaeu_sdm_runr-2026-12-11)):
+[VALIDATION.md](VALIDATION.md#r-model-run-mpa_sdm_analysisr-2026-12-11)):
 
 - With the pipeline's own points (`--occurrences mpaeu`), the run reproduces the published model's structure:
   the same realms, depth range (−3,527 to 0 m), 20° blocks and hypothesis (`basevars`); 465 vs 461 thinned fit
@@ -522,7 +522,7 @@ Ids missing from the source list are resolved as AphiaIDs through the WoRMS REST
 | `data/aoi/`, `build_aois.py` | 468 bundled EU marine polygon AOIs in category sub-folders, their index `aois.csv` and source notes, and the script that builds them. See "Bundled AOIs" |
 | `tests/` | `test_unit.py`, `test_ssp_unit.py` and `test_bundled_aois.py` (offline), `test_integration_s3.py` (`MPA_RUN_INTEGRATION=1`), `validate_outputs.py` (independent checker; applies polygon AOIs found under `VALIDATE_AOI_DIR`, default `/app/data/aoi`) |
 | `run_validation_py.sh`, `VALIDATION.md`, `validation_runs/` | Validation script, its record, and its outputs |
-| `mpaeu_sdm_run.R`, `Dockerfile.r` | R script that fits the SDM for one species with `obissdm`, and its pinned R image (see "R script: `mpaeu_sdm_run.R`") |
+| `mpa_sdm_analysis.R`, `Dockerfile.r` | R script that fits the SDM for one species with `obissdm`, and its pinned R image (see "R script: `mpa_sdm_analysis.R`") |
 | `run_validation_r.sh`, `validation_runs_r_20261211/`, `tests/compare_r_published.py` | Validation of the R script (build, error cases, two real runs, analysis with `--base-url`, comparison with the published layers) and its outputs |
 | `run_aoi_validation_py.sh`, `validation_runs_20261202_aoi/` | Validation of the bundled AOIs: image build, offline tests, real runs on 10 bundled AOIs and independent output checks (see VALIDATION.md, "Bundled AOI library") |
 

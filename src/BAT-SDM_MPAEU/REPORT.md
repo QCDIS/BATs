@@ -47,7 +47,7 @@ portable container step. MPA Europe publishes every result as cloud-optimised Ge
 `s3://obis-maps/sdm/`. The BAT therefore **reads those outputs** and does the analysis a user needs on top of them:
 clip to an area, apply a mask and threshold, compute statistics and compare future with present. Fitting new models
 was out of scope for the Python tool. A laptop-scale R fork of the pipeline for one species was added later
-(`mpaeu_sdm_run.R`, Step 12).
+(`mpa_sdm_analysis.R`, Step 12).
 
 ### 3.2 Data access
 
@@ -222,7 +222,7 @@ kind, in one sub-folder per category.
    missing file exits 2; `tests/validate_outputs.py`, extended to apply polygon AOIs, gives 289 PASS. Script:
    `run_aoi_validation.sh`; outputs in `validation_runs_20261202_aoi/`; numbers in VALIDATION.md.
 
-### Step 12: R script that fits the SDM: `mpaeu_sdm_run.R` (2026-12-11)
+### Step 12: R script that fits the SDM: `mpa_sdm_analysis.R` (2026-12-11)
 
 Task: one R script in this BAT that runs the SDM itself for one AphiaID, forked from the upstream pipeline
 (`BIO-MPA-mpaeu_sdm-main`) and using `obissdm` (`BIO-MPA-mpaeu_msdm-main`). Outputs must use the bucket's layout and
@@ -236,7 +236,7 @@ the published layers.
 2. **Data access checked.** WoRMS, the OBIS and GBIF APIs, the Bio-ORACLE ERDDAP and the MPA Europe source bucket
    (`sdm/source/model=mpaeu/`: Marine Realms, `wavefetch`, `distcoast`, and the pipeline's QC'd points
    `data/species/key=ID.parquet`) are all public. The sea-path distance grid is about 6 GB, so it is not used.
-3. **Script** (`mpaeu_sdm_run.R`, about 1,000 lines, one file). It has a settings block, CLI + `SDMR_*` env,
+3. **Script** (`mpa_sdm_analysis.R`, about 1,000 lines, one file). It has a settings block, CLI + `SDMR_*` env,
    exit codes 0/1/2/3, logs on stderr, and a `taxonid={ID}_run_summary.json`. It mirrors `model_species()` step by
    step, calling `obissdm` for each step. The `mp_standardize` QC is rebuilt around the API downloads with the same
    rules. Two changes from upstream: great-circle instead of sea-path distances for the geographic outliers, and
@@ -323,7 +323,7 @@ See [VALIDATION.md](./VALIDATION.md) for all numbers. In short, for *Sebastes no
 - The scenarios are not ordered by severity: SSP4-6.0 is more severe than SSP5-8.5 in some runs. This is in the
   published layers, not a tool issue.
 - Every statistic was confirmed by an independent re-read of the source data, geodesic areas and GDAL statistics.
-- Refitting with `mpaeu_sdm_run.R` (Step 12) on the pipeline's own points reproduces the published layers closely.
+- Refitting with `mpa_sdm_analysis.R` (Step 12) on the pipeline's own points reproduces the published layers closely.
   Over the North Atlantic, r = 0.97 (ensemble); in the North Sea, SSP2-4.5 2030–2050 gives −26.7 % vs −24.2 %
   published. With today's OBIS/GBIF records the result differs markedly (+34.7 %), because the occurrence data have
   changed since the 2024 snapshot.
@@ -340,8 +340,8 @@ See [VALIDATION.md](./VALIDATION.md) for all numbers. In short, for *Sebastes no
 - Read the current layer and mask once in the SSP runner instead of once per future run.
 - A smaller image without geopandas/pyarrow for bbox-only use.
 - Re-fitting many species, or global/ESM/bootstrap outputs, still needs the upstream R pipeline on a compute cluster.
-  `mpaeu_sdm_run.R` covers one species on a bounded extent (no ESM, MESS/SHAPE, bootstrap or post-evaluation).
-- `mpaeu_sdm_run.R`: add ESM for 10–29 points; optionally use the published sea-path distance grid for the
+  `mpa_sdm_analysis.R` covers one species on a bounded extent (no ESM, MESS/SHAPE, bootstrap or post-evaluation).
+- `mpa_sdm_analysis.R`: add ESM for 10–29 points; optionally use the published sea-path distance grid for the
   geographic outliers; offline unit tests for the R helpers.
 - An Argo manifest (`argo-manifest` skill) for BMD workflows.
 

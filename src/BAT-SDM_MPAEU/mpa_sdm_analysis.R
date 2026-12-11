@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # =============================================================================
-# mpaeu_sdm_run.R - fit an MPA Europe-style species distribution model for ONE
+# mpa_sdm_analysis.R - fit an MPA Europe-style species distribution model for ONE
 # species (WoRMS AphiaID) with the obissdm R package, and write the results in
 # the layout and file names of the published bucket s3://obis-maps/sdm/species/,
 # so that mpa_sdm_analysis.py --base-url <output_dir> can analyse them.
@@ -11,7 +11,7 @@
 # SAC thinning, quadrature, spatial blocks, hypothesis choice, model fitting,
 # prediction and ensembling. Upstream steps that need the full OBIS/GBIF exports,
 # the pre-computed sea-path distance grid or a 40-core server are replaced by
-# small equivalents (see README.md, "R script: mpaeu_sdm_run.R").
+# small equivalents (see README.md, "R script: mpa_sdm_analysis.R").
 #
 # Steps (upstream reference in brackets):
 #   1 species: WoRMS record -> SDM group, mode of life -> depth layer
@@ -36,7 +36,7 @@
 #     median ensemble + SD band, thresholds (p10, mtp, predicts::threshold),
 #     7-band mask, metrics, models, fit points, log.json.
 #
-# Usage:  Rscript mpaeu_sdm_run.R --taxonid 151324 --extent=-80,25,55,85 --scenarios ssp245 --decades dec50
+# Usage:  Rscript mpa_sdm_analysis.R --taxonid 151324 --extent=-80,25,55,85 --scenarios ssp245 --decades dec50
 # Every parameter is a CLI flag (--name value or --name=value) or an environment
 # variable SDMR_<NAME>; the CLI wins over the environment, which wins over the default.
 # Exit codes: 0 succeeded | 1 other error, all models failed or no good model |
@@ -176,7 +176,7 @@ parse_params <- function(args) {
   while (i <= length(args)) {
     a <- args[i]
     if (a %in% c("-h", "--help")) {
-      cat("Usage: Rscript mpaeu_sdm_run.R --taxonid ID [options]\n\n")
+      cat("Usage: Rscript mpa_sdm_analysis.R --taxonid ID [options]\n\n")
       for (n in names(SETTINGS)) {
         cat(sprintf("  --%-16s %-14s %s (default %s)\n", gsub("_", "-", n),
                     paste0(ENV_PREFIX, toupper(n)), SETTINGS[[n]][[3]], format(SETTINGS[[n]][[1]])))
@@ -791,7 +791,7 @@ run_model <- function(p) {
   root <- file.path(p$output_dir, paste0("taxonid=", sp_id), paste0("model=", acro))
   pre <- paste0("taxonid=", sp_id, "_model=", acro)
   pred_out <- file.path(root, "predictions"); metric_out <- file.path(root, "metrics"); mod_out <- file.path(root, "models")
-  summary <- list(tool = "mpaeu_sdm_run.R", obissdm_version = as.character(utils::packageVersion("obissdm")),
+  summary <- list(tool = "mpa_sdm_analysis.R", obissdm_version = as.character(utils::packageVersion("obissdm")),
                   started = format(t_start, "%Y-%m-%dT%H:%M:%S%z"),
                   parameters = p[names(SETTINGS)], status = NA)
   treg <- obissdm::.get_time()
@@ -1084,7 +1084,7 @@ run_model <- function(p) {
   }
   for (i in seq_along(p$algo_list)) if (!is.logical(fits[[i]])) model_log$model_bestparams[[p$algo_list[i]]] <- fits[[i]]$parameters
   arrow::write_parquet(sp_data$coord_training[sp_data$training$presence == 1, ], file.path(root, paste0(pre, "_what=fitocc.parquet")))
-  model_log$other_details <- list(tool = "BAT-SDM_MPAEU mpaeu_sdm_run.R", extent = p$bbox,
+  model_log$other_details <- list(tool = "BAT-SDM_MPAEU mpa_sdm_analysis.R", extent = p$bbox,
                                   fit_mode = as.list(fit_mode), params_from = if (!is.null(ptr)) ptr$source,
                                   scenarios = scen$tag, occurrences = occ$stats,
                                   mode_life = sp$mode_life)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare a local mpaeu_sdm_run.R result with the published MPA Europe layers.
+"""Compare a local mpa_sdm_analysis.R result with the published MPA Europe layers.
 
 For each method present locally, each scenario and each area (bbox), the local
 and the published 0-100 suitability grids are read over the same 0.05 deg window

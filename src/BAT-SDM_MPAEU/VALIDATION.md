@@ -251,7 +251,10 @@ During the build, two issues were found and fixed in `build_aois.py`: the MSFD c
 GeoJSON reader (now parsed with `GeoDataFrame.from_features`), and GeoServer read `id IN (…)` as a feature-id filter
 (now `id = … OR …`).
 
-## R model run (`mpaeu_sdm_run.R`, 2026-12-11)
+## R model run (`mpa_sdm_analysis.R`, 2026-12-11)
+
+The script was called `mpaeu_sdm_run.R` when these runs were made and was renamed to `mpa_sdm_analysis.R` afterwards
+(same code). The logs, `log.json` and `run_summary.json` files in `validation_runs_r_20261211/` keep the old name.
 
 **Date:** 2026-12-11. **Host:** Windows 11, Docker Desktop 28.5.1. **Image:** `bmd-bat-sdm-mpaeu-r:1.0.0`
 (3.16 GB, built from `Dockerfile.r`; R 4.4.2, CRAN snapshot `p3m.dev/cran/__linux__/noble/2025-02-27`; obissdm 1.2.0,

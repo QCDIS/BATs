@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Validation of the R model run (mpaeu_sdm_run.R, image bmd-bat-sdm-mpaeu-r) in Docker.
+# Validation of the R model run (mpa_sdm_analysis.R, image bmd-bat-sdm-mpaeu-r) in Docker.
 # Git Bash / Linux; needs internet (WoRMS, OBIS, GBIF, Bio-ORACLE ERDDAP, s3://obis-maps).
 # Usage: bash run_validation_r.sh [OUT_DIR]   (default validation_runs_r_<date>)
 #   REUSE_RUNS=1  keep model runs whose output already exists in OUT_DIR (each takes ~15 min)

@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-# R runtime for mpaeu_sdm_run.R: fit MPA Europe-style SDMs for one species with obissdm.
+# R runtime for mpa_sdm_analysis.R: fit MPA Europe-style SDMs for one species with obissdm.
 #
 # Build from this folder; obissdm is installed from the vendored source tree,
 # passed in as a named build context (it is outside this folder):
@@ -53,7 +53,7 @@ RUN install2.r --error --skipinstalled --ncpus -1 rfishbase duckdb automap cowpl
  && rm -rf /tmp/downloaded_packages
 
 WORKDIR /app
-COPY mpaeu_sdm_run.R /app/mpaeu_sdm_run.R
+COPY mpa_sdm_analysis.R /app/mpa_sdm_analysis.R
 
 RUN useradd --create-home --uid 1000 bat \
  && mkdir -p /output /work && chown bat:bat /output /work
@@ -62,4 +62,4 @@ USER bat
 ENV SDMR_OUTPUT_DIR=/output \
     SDMR_WORK_DIR=/work
 
-ENTRYPOINT ["Rscript", "/app/mpaeu_sdm_run.R"]
+ENTRYPOINT ["Rscript", "/app/mpa_sdm_analysis.R"]

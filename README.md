@@ -125,6 +125,7 @@ against the actual files:
 | Folder | Content | Size |
 |---|---|---|
 | `src/BAT-eDNA_PEMA/validation_runs/`, `validation_runs_rerun_20261130-1151/`, `validation_runs_rerun_20261130-1631/`, `validation_runs_rerun_20261202-0935/` | Four full validation runs of every test configuration; the 2026-12-02 run checks the images after the crest4 fix (14/14 runs, 182/182 checks, result tables identical to `validation_runs/`) | ~385 MB each |
+| `src/BAT-eDNA_PEMA/biodiversity_runs/` | `edna_biodiversity.py` validation (2026-12-01) on the PEMA outputs of `validation_runs/` and on the synthetic survey: the run behind the 188/188 checks cited in [VALIDATION.md](./src/BAT-eDNA_PEMA/VALIDATION.md) (9 runs, 5 error cases, `biodiversity_report.md`, `commands_and_results.txt`) | ~3 MB |
 | `src/BAT-eDNA_PEMA/biodiversity_runs_rerun_20261202-0935/` | `edna_biodiversity.py` validation (2026-12-10) on the PEMA outputs of `validation_runs_rerun_20261202-0935` and on the synthetic survey: 9 runs, 36/36 unit tests, 188/188 independent checks, results identical to the 2026-12-01 validation (see [VALIDATION.md](./src/BAT-eDNA_PEMA/VALIDATION.md)) | ~4 MB |
 | `src/BAT-SDM_MPAEU/validation_runs/`, `validation_runs_20261130T115116Z/` | SDM validation runs | ~2 MB each |
 | `src/BAT-SDM_MPAEU/validation_runs_20261202_aoi/` | Validation of the bundled AOIs: 10 real S3 runs on bundled AOIs plus error cases (`run_aoi_validation.sh`) | ~2 MB |

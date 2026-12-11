@@ -325,10 +325,32 @@ in [`DOCS-obissdm_mpaeu_sdm.md`](./DOCS-obissdm_mpaeu_sdm.md).
    (+ 0.2° buffer) ∩ record depth range ± 50 m; shallow-species check; SAC thinning (`outqc_sac_mantel`);
    quadrature = 1 % of the region's cells, at least 10,000 (`mp_prepare_data`); spatial blocks (`get_block_grid`,
    `mp_prepare_blocks`, manual, 5 folds, 300/800 iterations); hypothesis choice with rf (`sdm_multhypo`); maxent,
-   rf and xgboost with the upstream grids, tuned on CBI; a model is good when its mean CV CBI ≥ 0.3.
+   rf and xgboost fitted with spatial CV (see **Model fit** below); a model is good when its mean CV CBI ≥ 0.3.
 5. **Outputs**: predictions × 100 as uint8 COGs, median ensemble + SD band (≥ 2 good models), thresholds
    (`p10`, `mtp`, `max_spec_sens`, … from `predicts::threshold`) on the current predictions at the thinned training
    presences, 7-band mask, CV/full metrics, response curves, variable importance, models, fit points, `log.json`.
+
+**Model fit: from scratch or with pretrained hyper-parameters** (`--fit-mode`, function `fit_models` in the script).
+Both modes call the same obissdm modules (`sdm_module_maxent`, `_rf`, `_xgboost`). A module fits each
+hyper-parameter combination on 4 of the 5 spatial folds and predicts the fifth, five times. It keeps the
+combination with the best mean CV CBI and refits it on all training data; that refit is the final model. It then
+computes full metrics on the training data, and evaluation metrics on the held-out dataset when there is one.
+
+| `--fit-mode` | Hyper-parameters | Variable set | Fitting time (validation run) |
+|---|---|---|---|
+| `tune` (default) | **Learnt from this data**: grid search over the upstream grids (`model_fit.R`): maxent features `lq`/`h` × regmult 1–4 (8 combinations), rf mtry default/double/total (3), xgboost 48 combinations; `--tuning fast` uses smaller grids | Chosen by `sdm_multhypo` (rf) among the group's hypotheses | 6.3–7.2 min |
+| `pretrained` | **Taken from a `log.json`** (`model_bestparams`): each grid is reduced to that one combination, so there is no grid search. `--params-from published` (default) reads the species' published MPA Europe model; a path or URL reads any other log, e.g. one written by an earlier run of this script | With `--pretrained-variables true` (default), the log's `best_hypothesis` / `variables`; no hypothesis test | 0.8–0.9 min |
+
+In `pretrained` mode the models are still **refitted on this run's data**: obissdm model objects cannot be moved
+between data sets or extents. The 5-fold CV still runs for the one combination, so the CV metrics and the
+good-model rule still apply.
+- **xgboost weighting:** the log stores `scale_pos_weight` as a number (background/presence ratio of the original
+  run). A value ≠ 1 is reused as the rule `balanced` and recomputed for this data; 1 is reused as `equal`.
+- **Missing parameters:** an algorithm missing from the log is tuned, with a warning.
+- **Missing variables:** a logged variable that is missing here (e.g. bathymetry dropped for a shallow species) is
+  dropped, with a warning.
+- **Record:** the mode used per algorithm, the parameter source and the options are recorded in
+  `run_summary.json` (`fit`) and `log.json` (`other_details`).
 
 **Kept, simplified, left out** (compared with the upstream pipeline):
 
@@ -364,7 +386,10 @@ in [`DOCS-obissdm_mpaeu_sdm.md`](./DOCS-obissdm_mpaeu_sdm.md).
 | `--min-points` | `30` | int ≥ 5 | Minimum fit points |
 | `--depth-buffer`, `--limit-by-depth` | `50`, `true` | m, bool | Fitting-region depth rule |
 | `--quad-samp` | `0.01` | share (0–1] or a number | Quadrature points (≥ 10,000 when a share) |
-| `--tuning` | `upstream` | `upstream`, `fast` | Hyper-parameter grids (`fast`: maxent regmult 1–2, rf mtry default, xgboost 8 combinations) |
+| `--fit-mode` | `tune` | `tune`, `pretrained` | Train from scratch (grid search) or reuse the hyper-parameters of a `log.json` (see **Model fit**) |
+| `--params-from` | `published` | `published`, path or URL of a `log.json` | `pretrained` only: where the hyper-parameters come from |
+| `--pretrained-variables` | `true` | bool | `pretrained` only: also reuse the log's variable set |
+| `--tuning` | `upstream` | `upstream`, `fast` | `tune` only: hyper-parameter grids (`fast`: maxent regmult 1–2, rf mtry default, xgboost 8 combinations) |
 | `--tg-metric`, `--tg-threshold` | `cbi`, `0.3` | `cbi`/`auc`/`pr`/`prg`, number | Good-model rule |
 | `--n-iterate` | `300` | int | Block-assignment iterations |
 | `--save-models` | `true` | bool | Write `models/…_what=model.rds` |
@@ -409,6 +434,11 @@ docker run --rm --name bmd-bat-sdm-mpaeu-r -v ${PWD}\work:/work -v ${PWD}\sdm_ou
 docker run --rm -v ${PWD}\sdm_out:/data:ro -v ${PWD}\output:/output bmd-bat-sdm-mpaeu:1.0.0 --taxonid 151324 --base-url /data --scenario ssp245 --decade dec50 --aoi=-4,51,9,61
 ```
 
+```powershell
+# same, but with the published model's hyper-parameters and variable set (no grid search)
+docker run --rm --name bmd-bat-sdm-mpaeu-r -v ${PWD}\work:/work -v ${PWD}\sdm_out_pt:/output bmd-bat-sdm-mpaeu-r:1.0.0 --taxonid 151324 --extent=-80,25,55,85 --scenarios ssp245 --decades all --fit-mode pretrained
+```
+
 Environment-only: `-e SDMR_TAXONID=151324 -e SDMR_EXTENT=-80,25,55,85 -e SDMR_SCENARIOS=ssp126,ssp585 -e SDMR_DECADES=dec100`.
 Keep `/work` mounted between runs: env layers are cached per extent and occurrences per species and extent.
 
@@ -444,6 +474,13 @@ calls without declaring (`automap` and `cowplot` for `blockCV::cv_spatial_autoco
 - With today's OBIS/GBIF records (`api`), r = 0.79–0.86 over the North Atlantic. In the North Sea, the change
   becomes +34.7 %, because the records now include about 6,200 new Norwegian/Barents Sea cells and lack about
   1,500 NW Atlantic cells.
+- `--fit-mode pretrained` with the published hyper-parameters and variable set (pipeline's points) fits in 0.9 min
+  (run 4.8 min instead of 10.3).
+  - Against the published layers over the North Atlantic: maxent r = 0.98 (tuned: 0.91), ensemble r = 0.98.
+  - In the North Sea, maxent agrees too (r 0.96, against −0.37 tuned). The North Sea SSP2-4.5 2030–2050 ensemble
+    change is −9.6 % (published −24.2 %, tuned −26.7 %).
+- Re-using the `api_natl` run's own `log.json` reproduces that run: identical maxent and xgboost maps, an ensemble
+  r = 0.86 vs published (0.86 before).
 - `run_validation_r.sh` reproduces everything; `tests/compare_r_published.py` does the comparison.
 
 ## Species with published models

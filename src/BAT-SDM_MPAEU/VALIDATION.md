@@ -280,6 +280,8 @@ models and an ensemble. All 5 analyses with `mpa_sdm_analysis.py --base-url` exi
 | `--algorithms glm` | 2 | `--algorithms: comma list of maxent,rf,xgboost` |
 | `--hab-depth deep` | 2 | `--hab-depth: auto, depthsurf or depthmean` |
 | `--bogus 1` | 2 | `unknown option --bogus` |
+| `--fit-mode guess` | 2 | `--fit-mode: tune or pretrained` |
+| `--fit-mode pretrained --params-from /no/log.json` | 2 | `--params-from: 'published', a URL or an existing log.json` |
 | env `SDMR_DECADES=dec75` | 2 | `--decades: use all or a comma list of dec50,dec100` |
 | `--taxonid 999999999` | 3 | AphiaID not found in WoRMS (7 s) |
 | `--extent=10,35,12,37` (no records) | 3 | `no_data: 0 fit points (< 30) inside the extent` (40 s) |
@@ -353,6 +355,63 @@ well. maxent does not (r −0.37 current): its values saturate there (mean 71; e
    the 2024 downloads; any server-side updates since then are not checked here.
 5. **Thresholds** are computed from these predictions, so P10 differs (ensemble 0.58 vs 0.71). Suitable areas
    therefore differ more than the continuous maps do.
+
+### Pretrained hyper-parameters (`--fit-mode pretrained`, added later on 2026-12-11)
+
+Two more runs in `run_validation_r.sh`, with the same extent and scenarios. The other runs were reused
+(`REUSE_RUNS=1`), and the error cases, analyses and comparisons were re-run.
+
+- `mpaeu_natl_pretrained`: pipeline points, `--fit-mode pretrained` with the published `log.json`;
+- `api_natl_pretrained`: today's records, `--params-from` the `api_natl` run's own `log.json`.
+
+Both exit 0, and their `mpa_sdm_analysis.py --base-url` analyses exit 0.
+
+The first attempt of both runs failed at the first prediction (`invalid 'path' argument`). The new variable for the
+pretrained log had the name `pre`, which already held the output file-name prefix. Renamed to `ptr`, rebuilt and
+re-run; the results below are from that run.
+
+| | `mpaeu_natl` (tune) | `mpaeu_natl_pretrained` | `api_natl` (tune) | `api_natl_pretrained` |
+|---|---|---|---|---|
+| Parameters | grid search | published log (2025-05-22) | grid search | `api_natl` log |
+| Variable set | `basevars` (rf test) | `basevars` (from log) | `complexity` (rf test) | `complexity` (from log) |
+| maxent | `lq`, regmult 4 | `h`, regmult 2 | `h`, regmult 2 | `h`, regmult 2 |
+| rf mtry | — | `default` | `total` | `total` |
+| xgboost depth / rounds / shrinkage | — | 3 / 50 / 0.1, balanced | 5 / 10 / 0.3, balanced | 5 / 10 / 0.3, balanced |
+| Fit points after thinning | 465 | 463 | 242 | 242 |
+| Mean CV CBI maxent / rf / xgboost | 0.751 / 0.831 / 0.744 | 0.572 / 0.777 / 0.650 | 0.875 / 0.875 / 0.688 | 0.875 / 0.813 / 0.688 |
+| Model fit time | 6.3 min | 0.9 min | 7.2 min | 0.8 min |
+| Run time | 10.3 min | 4.8 min | 15.3 min | 5.6 min (occurrences cached) |
+| Ensemble P10 | 0.58 | 0.55 | 0.61 | 0.61 |
+
+Pearson r with the published layers (no mask, current):
+
+| Run | maxent North Atlantic | maxent North Sea | ensemble North Atlantic | ensemble North Sea |
+|---|---|---|---|---|
+| `mpaeu_natl` (tune) | 0.911 | −0.371 | 0.970 | 0.886 |
+| `mpaeu_natl_pretrained` | 0.983 | 0.964 | 0.979 | 0.928 |
+| `api_natl` (tune) | 0.832 | 0.417 | 0.859 | 0.399 |
+| `api_natl_pretrained` | 0.832 | 0.417 | 0.860 | 0.412 |
+
+North Sea, ensemble, SSP2-4.5 2030–2050 vs current (`mpa_sdm_analysis.py`, default mask, P10):
+- `mpaeu_natl_pretrained`: −9.6 % (134,840 km² suitable);
+- `api_natl_pretrained`: +31.8 %;
+- for reference, `mpaeu_natl` −26.7 %, `api_natl` +34.7 %, published −24.2 %.
+
+Findings:
+
+- **The published hyper-parameters make maxent match the published layer** (r 0.98 / 0.96 vs 0.91 / −0.37). They are
+  tuned on the published 27,246-point global background. On this bounded background the grid search prefers
+  `lq`/regmult 4 instead.
+- **CV CBI is lower with the published parameters** (maxent 0.57 vs 0.75), as expected: they were not chosen for
+  this data. All three models still pass CBI ≥ 0.3.
+- **The ensemble agrees with the published one about as well in both modes**, but the North Sea change differs
+  (−9.6 % vs −26.7 % tuned, −24.2 % published). The future change near the range edge is sensitive to which
+  combination is used.
+- **Re-using a run's own log reproduces it.** maxent and xgboost maps are identical to `api_natl` (same r to three
+  decimals); rf differs slightly (CV CBI 0.813 vs 0.875, r 0.863 vs 0.861) because of its random draws.
+- **WoRMS hiccup.** In `mpaeu_natl_pretrained` the mode-of-life lookup got an HTTP 500 from WoRMS, so the run fell
+  back to `NOT_FOUND` → `depthsurf`, as upstream does. That is the same depth layer as the lookup gives, so the run
+  is unaffected, but a transient WoRMS error can change `hab_depth` for a benthic species. Use `--hab-depth` to fix it.
 
 **Not covered.** No offline unit tests for the R helpers (the error cases run with `--network none`). No ESM,
 MESS/SHAPE, bootstrap or post-evaluation outputs (not implemented). No `global` extent run. Memory use not measured.

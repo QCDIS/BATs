@@ -1,0 +1,236 @@
+{
+  "tool": "mpaeu_sdm_run.R",
+  "obissdm_version": "1.2.0",
+  "started": "2026-12-11T11:16:46+0000",
+  "parameters": {
+    "taxonid": 151324,
+    "extent": "-80,25,55,85",
+    "scenarios": "ssp245",
+    "decades": "all",
+    "algorithms": "maxent,rf,xgboost",
+    "ensemble": true,
+    "occurrences": "api",
+    "gbif": true,
+    "gbif_max": 100000,
+    "min_year": 1950,
+    "group": "auto",
+    "hab_depth": "auto",
+    "hypotheses": "all",
+    "min_points": 30,
+    "depth_buffer": 50,
+    "limit_by_depth": true,
+    "quad_samp": 0.01,
+    "fit_mode": "pretrained",
+    "params_from": "/work/pretrained_logs/api_natl_log.json",
+    "pretrained_variables": true,
+    "tuning": "upstream",
+    "tg_metric": "cbi",
+    "tg_threshold": 0.3,
+    "n_iterate": 300,
+    "save_models": false,
+    "model_acro": "mpaeu",
+    "output_dir": "/output",
+    "work_dir": "/work",
+    "source_url": "https://obis-maps.s3.amazonaws.com/sdm/source/model=mpaeu",
+    "timeout": 600,
+    "seed": 2023,
+    "log_level": "INFO"
+  },
+  "status": "succeeded",
+  "species": {
+    "taxonid": 151324,
+    "name": "Sebastes norvegicus",
+    "status": "accepted",
+    "valid_aphiaid": 151324,
+    "kingdom": "Animalia",
+    "class": "Teleostei",
+    "rank": "Species",
+    "group": "others",
+    "mode_life": "pelagic",
+    "hab_depth": "depthsurf"
+  },
+  "occurrences": {
+    "source": "api",
+    "obis_records": 18082,
+    "gbif_records": 9444,
+    "gbif_species_key": 9787268,
+    "after_filters": 27526,
+    "absences_excluded": 0,
+    "after_dedup": 10948,
+    "moved_from_land": 111,
+    "in_sea": 10896,
+    "geo_outlier_cells": 3,
+    "env_outlier_cells": 0,
+    "fit_points": 6901,
+    "eval_points": 14,
+    "eval_dataset": "b9baec9c-0b04-4b23-8f16-6933964e31d2"
+  },
+  "cv_metrics": {
+    "maxent": {
+      "auc": 0.753576251396842,
+      "cbi": 0.875390248911093,
+      "pr": 0.0541955322918015,
+      "prg": 0.766564047660525
+    },
+    "rf": {
+      "auc": 0.761633234480654,
+      "cbi": 0.813149126937998,
+      "pr": 0.060592346704168,
+      "prg": 0.750745938139521
+    },
+    "xgboost": {
+      "auc": 0.756303217478003,
+      "cbi": 0.688272054954773,
+      "pr": 0.0541928870546526,
+      "prg": 0.799162852366504
+    }
+  },
+  "thresholds": [
+    {
+      "model": "maxent",
+      "p10": 0.32,
+      "mtp": 0.06,
+      "max_kappa": 0.8899,
+      "max_spec_sens": 0.4599,
+      "no_omission": 0.0599,
+      "equal_prevalence": 0.0199,
+      "equal_sens_spec": 0.5399
+    },
+    {
+      "model": "rf",
+      "p10": 0.73,
+      "mtp": 0.63,
+      "max_kappa": 0.8499,
+      "max_spec_sens": 0.6799,
+      "no_omission": 0.6299,
+      "equal_prevalence": 0.0199,
+      "equal_sens_spec": 0.7099
+    },
+    {
+      "model": "xgboost",
+      "p10": 0.59,
+      "mtp": 0.43,
+      "max_kappa": 0.7999,
+      "max_spec_sens": 0.4999,
+      "no_omission": 0.4299,
+      "equal_prevalence": 0.0199,
+      "equal_sens_spec": 0.6299
+    },
+    {
+      "model": "ensemble",
+      "p10": 0.61,
+      "mtp": 0.44,
+      "max_kappa": 0.8699,
+      "max_spec_sens": 0.5799,
+      "no_omission": 0.4399,
+      "equal_prevalence": 0.0199,
+      "equal_sens_spec": 0.6399
+    }
+  ],
+  "model": {
+    "hab_depth": "depthsurf",
+    "ecoregions": [3, 4, 6, 8, 11, 18],
+    "ecoregions_included": [3, 4, 6, 8, 11, 18],
+    "range_depth": [-4514.25, 0],
+    "fit_points_before_sac": 6901,
+    "fit_points": 242,
+    "eval_points": 14,
+    "background": 14390,
+    "block_size": 20,
+    "hypotheses_tested": "complexity",
+    "best_hypothesis": "complexity",
+    "variables": ["thetao_max", "thetao_range", "bathymetry_mean", "sws_max", "so_min", "o2_min", "rugosity"],
+    "good_models": ["maxent", "rf", "xgboost"],
+    "ensemble": true,
+    "best_params": {
+      "maxent": [
+        {
+          "remult": 2,
+          "features": "h"
+        }
+      ],
+      "rf": {
+        "n_trees": 500,
+        "mtry": "total",
+        "method": "classification",
+        "type": "down-sampled"
+      },
+      "xgboost": {
+        "depth": 5,
+        "gamma": 0,
+        "scale_pos_weight": 59.4628099173554,
+        "rounds": 10,
+        "shrinkage": 0.3,
+        "objective": "binary:logistic",
+        "monotone_constraints": [0, 0, 0, 0, 0, 0, 0]
+      }
+    }
+  },
+  "fit": {
+    "mode": "pretrained",
+    "per_algorithm": {
+      "maxent": "pretrained",
+      "rf": "pretrained",
+      "xgboost": "pretrained"
+    },
+    "params_from": "/work/pretrained_logs/api_natl_log.json",
+    "variables_from": "pretrained log",
+    "options_used": {
+      "maxent": {
+        "features": "h",
+        "remult": 2
+      },
+      "rf": {
+        "n_trees": 500,
+        "mtry": "total",
+        "method": "classification",
+        "type": "down-sampled"
+      },
+      "xgboost": {
+        "shrinkage": 0.3,
+        "gamma": 0,
+        "depth": 5,
+        "rounds": 10,
+        "scale_pos_weight": "balanced",
+        "monotone_constraints": 0
+      }
+    }
+  },
+  "scenarios": ["current", "ssp245_dec50", "ssp245_dec100"],
+  "files": ["taxonid=151324/model=mpaeu/predictions/taxonid=151324_model=mpaeu_method=maxent_scen=current_cog.tif", "taxonid=151324/model=mpaeu/predictions/taxonid=151324_model=mpaeu_method=maxent_scen=ssp245_dec50_cog.tif", "taxonid=151324/model=mpaeu/predictions/taxonid=151324_model=mpaeu_method=maxent_scen=ssp245_dec100_cog.tif", "taxonid=151324/model=mpaeu/predictions/taxonid=151324_model=mpaeu_method=rf_classification_ds_scen=current_cog.tif", "taxonid=151324/model=mpaeu/predictions/taxonid=151324_model=mpaeu_method=rf_classification_ds_scen=ssp245_dec50_cog.tif", "taxonid=151324/model=mpaeu/predictions/taxonid=151324_model=mpaeu_method=rf_classification_ds_scen=ssp245_dec100_cog.tif", "taxonid=151324/model=mpaeu/predictions/taxonid=151324_model=mpaeu_method=xgboost_scen=current_cog.tif", "taxonid=151324/model=mpaeu/predictions/taxonid=151324_model=mpaeu_method=xgboost_scen=ssp245_dec50_cog.tif", "taxonid=151324/model=mpaeu/predictions/taxonid=151324_model=mpaeu_method=xgboost_scen=ssp245_dec100_cog.tif", "taxonid=151324/model=mpaeu/predictions/taxonid=151324_model=mpaeu_method=ensemble_scen=current_cog.tif", "taxonid=151324/model=mpaeu/predictions/taxonid=151324_model=mpaeu_method=ensemble_scen=ssp245_dec50_cog.tif", "taxonid=151324/model=mpaeu/predictions/taxonid=151324_model=mpaeu_method=ensemble_scen=ssp245_dec100_cog.tif", "taxonid=151324/model=mpaeu/predictions/taxonid=151324_model=mpaeu_what=mask_cog.tif", "taxonid=151324/model=mpaeu/metrics/taxonid=151324_model=mpaeu_method=ensemble_what=cvmetrics.parquet", "taxonid=151324/model=mpaeu/metrics/taxonid=151324_model=mpaeu_method=maxent_what=cvmetrics.parquet", "taxonid=151324/model=mpaeu/metrics/taxonid=151324_model=mpaeu_method=maxent_what=fullmetrics.parquet", "taxonid=151324/model=mpaeu/metrics/taxonid=151324_model=mpaeu_method=maxent_what=respcurves.parquet", "taxonid=151324/model=mpaeu/metrics/taxonid=151324_model=mpaeu_method=maxent_what=varimportance.parquet", "taxonid=151324/model=mpaeu/metrics/taxonid=151324_model=mpaeu_method=rf_classification_ds_what=cvmetrics.parquet", "taxonid=151324/model=mpaeu/metrics/taxonid=151324_model=mpaeu_method=rf_classification_ds_what=fullmetrics.parquet", "taxonid=151324/model=mpaeu/metrics/taxonid=151324_model=mpaeu_method=rf_classification_ds_what=respcurves.parquet", "taxonid=151324/model=mpaeu/metrics/taxonid=151324_model=mpaeu_method=rf_classification_ds_what=varimportance.parquet", "taxonid=151324/model=mpaeu/metrics/taxonid=151324_model=mpaeu_method=xgboost_what=cvmetrics.parquet", "taxonid=151324/model=mpaeu/metrics/taxonid=151324_model=mpaeu_method=xgboost_what=fullmetrics.parquet", "taxonid=151324/model=mpaeu/metrics/taxonid=151324_model=mpaeu_method=xgboost_what=respcurves.parquet", "taxonid=151324/model=mpaeu/metrics/taxonid=151324_model=mpaeu_method=xgboost_what=varimportance.parquet", "taxonid=151324/model=mpaeu/metrics/taxonid=151324_model=mpaeu_what=thresholds.parquet", "taxonid=151324/model=mpaeu/taxonid=151324_model=mpaeu_what=fitocc.parquet", "taxonid=151324/model=mpaeu/taxonid=151324_model=mpaeu_what=log.json"],
+  "timings_min": [
+    {
+      "what": "Environmental data",
+      "time_mins": 0.853391555945079
+    },
+    {
+      "what": "Species data loading",
+      "time_mins": 1.77840093374252
+    },
+    {
+      "what": "Data preparing",
+      "time_mins": 2.85171907742818
+    },
+    {
+      "what": "Model selection",
+      "time_mins": 2.85172559022903
+    },
+    {
+      "what": "Model fit",
+      "time_mins": 3.6418301820755
+    },
+    {
+      "what": "Model prediction",
+      "time_mins": 5.13278340895971
+    },
+    {
+      "what": "Ensemble",
+      "time_mins": 5.53532737493515
+    },
+    {
+      "what": "Masks",
+      "time_mins": 5.59769381682078
+    }
+  ],
+  "runtime_min": 5.61
+}

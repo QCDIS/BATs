@@ -29,7 +29,9 @@
 #     +/- 50 m fitting region, shallow check, outqc_sac_mantel thinning,
 #     quadrature (1 % of cells, >= 10,000), get_block_grid + mp_prepare_blocks
 #     (manual, 5 folds, 300/800 iterations), sdm_multhypo (rf), maxent/rf/xgboost
-#     tuned on CBI, good = mean CV CBI >= 0.3, predictions x100 uint8 COG,
+#     tuned on CBI (--fit-mode tune: grid search from scratch; --fit-mode pretrained:
+#     the best hyper-parameters and variable set of an existing log.json, by default
+#     the published model's), good = mean CV CBI >= 0.3, predictions x100 uint8 COG,
 #     median ensemble + SD band, thresholds (p10, mtp, predicts::threshold),
 #     7-band mask, metrics, models, fit points, log.json.
 #
@@ -61,7 +63,10 @@ SETTINGS <- list(
   depth_buffer   = list(50,                   "num",   "metres added to the record depth range for the fitting region (upstream 50)"),
   limit_by_depth = list(TRUE,                 "bool",  "restrict the fitting region to the record depth range +/- depth_buffer"),
   quad_samp      = list(0.01,                 "num",   "quadrature points: share (0-1] of fitting-region cells (min 10,000) or a number"),
-  tuning         = list("upstream",           "str",   "hyper-parameter grids: 'upstream' (model_fit.R) or 'fast' (smaller grids)"),
+  fit_mode       = list("tune",               "str",   "'tune' = train from scratch: grid search of the hyper-parameters on the spatial CV folds; 'pretrained' = reuse the best hyper-parameters (and variable set) of an existing model's log.json, no grid search"),
+  params_from    = list("published",          "str",   "fit-mode pretrained: 'published' (the species' MPA Europe model on s3://obis-maps) or a path/URL to a log.json (e.g. from an earlier run of this script)"),
+  pretrained_variables = list(TRUE,           "bool",  "fit-mode pretrained: also reuse the log's variable set (skips the rf hypothesis choice)"),
+  tuning         = list("upstream",           "str",   "fit-mode tune: hyper-parameter grids 'upstream' (model_fit.R) or 'fast' (smaller grids)"),
   tg_metric      = list("cbi",                "str",   "metric for good models (upstream cbi)"),
   tg_threshold   = list(0.3,                  "num",   "minimum mean CV metric for a good model (upstream 0.3)"),
   n_iterate      = list(300L,                 "int",   "block assignment iterations (upstream 300; retried with 800)"),
@@ -120,6 +125,8 @@ SDM_CONF <- list(
       complexity = c("thetao_max", "thetao_range", "bathymetry_mean", "sws_max", "so_min", "o2_min", "rugosity")))
 )
 COORDS <- c("decimalLongitude", "decimalLatitude")
+# --fit-mode pretrained --params-from published: log.json of the published model
+PUBLISHED_LOG <- "https://obis-maps.s3.amazonaws.com/sdm/species/taxonid=%d/model=mpaeu/taxonid=%d_model=mpaeu_what=log.json"
 
 # ---- Logging and errors ------------------------------------------------------
 LEVELS <- c(DEBUG = 10, INFO = 20, WARNING = 30, ERROR = 40)
@@ -215,6 +222,9 @@ validate_params <- function(p) {
   if (!p$group %in% c("auto", GROUPS)) input_error("--group: auto or one of ", paste(GROUPS, collapse = ", "))
   if (!p$hab_depth %in% c("auto", "depthsurf", "depthmean")) input_error("--hab-depth: auto, depthsurf or depthmean")
   if (!p$tuning %in% c("upstream", "fast")) input_error("--tuning: upstream or fast")
+  if (!p$fit_mode %in% c("tune", "pretrained")) input_error("--fit-mode: tune or pretrained")
+  if (p$fit_mode == "pretrained" && p$params_from != "published" && !grepl("^https?://", p$params_from) &&
+      !file.exists(p$params_from)) input_error("--params-from: 'published', a URL or an existing log.json, got ", p$params_from)
   if (!p$tg_metric %in% c("cbi", "auc", "pr", "prg")) input_error("--tg-metric: cbi, auc, pr or prg")
   if (p$quad_samp <= 0) input_error("--quad-samp must be > 0")
   if (p$min_points < 5) input_error("--min-points must be >= 5")
@@ -599,6 +609,89 @@ algo_options <- function(p) {
   o
 }
 
+# ---- Model fit: train from scratch (tune) or reuse hyper-parameters (pretrained) ----
+#
+# Both modes fit through the same obissdm modules (sdm_module_maxent / _rf / _xgboost). A module
+#   1. expands its options into a grid of hyper-parameter combinations;
+#   2. for each combination fits on 4 of the 5 spatial folds and predicts the 5th (5 times), giving
+#      CV metrics (AUC, CBI, PR, PRG, threshold metrics) per fold;
+#   3. keeps the combination with the highest mean CV --tg-metric (CBI);
+#   4. refits it on all training data (the final model) and computes full metrics, plus
+#      evaluation metrics on the held-out dataset when there is one.
+# - tune: the grids of upstream codes/model_fit.R (or --tuning fast): maxent features lq|h x regmult
+#   1-4 (8), rf mtry default|double|total (3), xgboost 48 combinations. Hyper-parameters are learnt
+#   from this species' data.
+# - pretrained: each grid is reduced to the ONE combination stored in model_bestparams of a log.json
+#   (the published MPA Europe model by default). Step 2 still runs for that combination, so the CV
+#   metrics and the good-model rule (mean CV CBI >= 0.3) stay valid; the model itself is refitted on
+#   this run's data (obissdm models cannot be transferred between data sets / extents). xgboost's
+#   scale_pos_weight is stored as a number (n_background / n_presence of the original run): a value
+#   != 1 is reused as the rule "balanced" (recomputed for this data), 1 as "equal".
+
+# Read a log.json (published or own) and return its best parameters and variable set
+load_pretrained <- function(p) {
+  src <- if (p$params_from == "published") sprintf(PUBLISHED_LOG, p$taxonid, p$taxonid) else p$params_from
+  txt <- try(if (grepl("^https?://", src)) {
+    con <- url(src); on.exit(close(con), add = TRUE); paste(readLines(con, warn = FALSE), collapse = "\n")
+  } else paste(readLines(src, warn = FALSE), collapse = "\n"), silent = TRUE)
+  if (inherits(txt, "try-error")) notfound_error("--fit-mode pretrained: cannot read ", src,
+                                                 if (p$params_from == "published") " (no published model for this AphiaID?)" else "")
+  lg <- jsonlite::fromJSON(txt, simplifyVector = FALSE)
+  flat <- function(x) {   # [{"remult":[2]}] / {"mtry":[["default"]]} -> list(remult = 2) / list(mtry = "default")
+    if (is.null(x) || !length(x)) return(NULL)
+    if (is.null(names(x))) x <- x[[1]]
+    lapply(x, function(v) unlist(v, use.names = FALSE))
+  }
+  params <- lapply(lg$model_bestparams, flat)
+  params <- params[!vapply(params, is.null, logical(1))]
+  list(source = src, params = params,
+       best_hypothesis = unlist(lg$model_details$best_hypothesis),
+       variables = unlist(lg$model_details$variables),
+       taxonid = unlist(lg$taxonID)[1], model_date = unlist(lg$model_date)[1],
+       good = unlist(lg$model_good))
+}
+
+# Reduce the tuning grids to the pretrained combination; algorithms without stored parameters keep their grid
+pretrained_options <- function(opts, pre) {
+  mode <- setNames(rep("tune", length(opts)), names(opts))
+  for (a in names(opts)) {
+    bp <- pre$params[[a]]
+    if (is.null(bp)) { log_msg("WARNING", "no pretrained parameters for ", a, " in ", pre$source, "; tuning it"); next }
+    if (a == "maxent") {
+      opts$maxent$features <- bp$features[1]; opts$maxent$remult <- as.numeric(bp$remult[1])
+    } else if (a == "rf") {
+      for (k in intersect(c("n_trees", "mtry", "method", "type"), names(bp))) opts$rf[[k]] <- bp[[k]][1]
+      opts$rf$n_trees <- as.numeric(opts$rf$n_trees)
+    } else if (a == "xgboost") {
+      for (k in intersect(c("shrinkage", "gamma", "depth", "rounds"), names(bp))) opts$xgboost[[k]] <- as.numeric(bp[[k]][1])
+      spw <- suppressWarnings(as.numeric(bp$scale_pos_weight[1]))
+      opts$xgboost$scale_pos_weight <- if (is.na(spw)) bp$scale_pos_weight[1] else if (abs(spw - 1) < 1e-9) "equal" else "balanced"
+    }
+    mode[[a]] <- "pretrained"
+  }
+  list(opts = opts, mode = mode)
+}
+
+# Fit every algorithm (.cm_model_fit); a failure is logged and returned as FALSE
+# (the modules tune on CBI, as upstream; `metric` only sets what is logged)
+fit_models <- function(sp_data, algo_list, algo_opts, fit_mode, metric) {
+  lapply(algo_list, function(a) {
+    n_comb <- nrow(expand.grid(algo_opts[[a]][vapply(algo_opts[[a]], function(v) length(v) > 0 && !is.list(v), logical(1))],
+                               stringsAsFactors = FALSE))
+    log_msg("INFO", "fitting ", a, " (", fit_mode[[a]], ", ", n_comb, " hyper-parameter combination",
+            if (n_comb != 1) "s", " x 5 CV folds, then refit on all data)")
+    t0 <- Sys.time()
+    f <- try(do.call(getExportedValue("obissdm", paste0("sdm_module_", a)),
+                     list(sp_data, verbose = .log_level <= 10, options = algo_opts[[a]])), silent = TRUE)
+    if (inherits(f, "try-error")) { log_msg("WARNING", a, " failed: ", trimws(f)); return(FALSE) }
+    log_msg("INFO", a, " done in ", round(as.numeric(difftime(Sys.time(), t0, units = "mins")), 1),
+            " min, mean CV ", metric, " = ", round(mean(f$cv_metrics[[metric]], na.rm = TRUE), 3),
+            ", parameters ", paste(names(f$parameters), unlist(lapply(f$parameters, function(v) paste(unlist(v), collapse = "|"))),
+                                    sep = "=", collapse = " "))
+    f
+  })
+}
+
 check_good_models <- function(fits, metric, th) {   # .cm_check_good_models
   which(vapply(fits, function(m) {
     if (is.logical(m)) return(FALSE)
@@ -678,6 +771,20 @@ run_model <- function(p) {
     if (length(bad)) input_error("--hypotheses: ", paste(bad, collapse = ","), " not in ", paste(names(hyps), collapse = ","))
     hyps <- hyps[sel]
   }
+  ptr <- NULL   # pretrained log (not `pre`, which is the file-name prefix)
+  if (p$fit_mode == "pretrained") {
+    ptr <- load_pretrained(p)
+    log_msg("INFO", "pretrained hyper-parameters from ", ptr$source, " (taxonID ", ptr$taxonid, ", model_date ",
+            ptr$model_date, "): ", paste(names(ptr$params), collapse = ", "))
+    if (!is.null(ptr$taxonid) && !identical(as.integer(ptr$taxonid), as.integer(sp_id)))
+      log_msg("WARNING", "the log.json is for taxonID ", ptr$taxonid, ", not ", sp_id)
+    if (p$pretrained_variables && length(ptr$best_hypothesis) && ptr$best_hypothesis %in% names(hyps)) {
+      hyps <- hyps[ptr$best_hypothesis]   # download and use only the pretrained variable set
+    } else if (p$pretrained_variables) {
+      log_msg("WARNING", "pretrained hypothesis '", paste(ptr$best_hypothesis, collapse = ","), "' not in group ",
+              sp$group, "; the variable set is chosen as in --fit-mode tune")
+    }
+  }
 
   # 3 environment (needed for QC too)
   env_dir <- file.path(normalizePath(p$work_dir, mustWork = FALSE), "env", ext_tag(p$bbox))
@@ -714,6 +821,8 @@ run_model <- function(p) {
   model_log$taxonID <- sp_id; model_log$scientificName <- sp$name; model_log$group <- sp$group
   model_log$hab_depth <- sp$hab_depth; model_log$model_acro <- acro; model_log$model_date <- Sys.Date()
   algo_opts <- algo_options(p)
+  fit_mode <- setNames(rep("tune", length(algo_opts)), names(algo_opts))
+  if (!is.null(ptr)) { po <- pretrained_options(algo_opts, ptr); algo_opts <- po$opts; fit_mode <- po$mode }
   for (o in names(algo_opts)) model_log$algorithms_parameters[[o]] <- algo_opts[[o]]
 
   # PART 1: data loading
@@ -809,8 +918,16 @@ run_model <- function(p) {
           ", background ", quad_n, ", block size ", round(model_log$model_details$block_size, 2), " deg")
   treg <- obissdm::.get_time(treg, "Data preparing")
 
-  # PART 4: hypothesis selection (rf)
-  if (length(env$hypothesis) != 1) {
+  # PART 4: hypothesis selection (rf); pretrained: the log's variable set
+  use_pre_vars <- !is.null(ptr) && p$pretrained_variables && length(ptr$variables) &&
+    length(ptr$best_hypothesis) && ptr$best_hypothesis %in% names(env$hypothesis)
+  if (use_pre_vars) {
+    vars <- intersect(ptr$variables, env$hypothesis[[ptr$best_hypothesis]])
+    miss <- setdiff(ptr$variables, vars)
+    if (length(miss)) log_msg("WARNING", "pretrained variables not available here (dropped): ", paste(miss, collapse = ", "))
+    multi <- list(best_model = ptr$best_hypothesis, best_variables = vars)
+    log_msg("INFO", "variable set from the pretrained log (no hypothesis test)")
+  } else if (length(env$hypothesis) != 1) {
     log_msg("INFO", "testing hypotheses ", paste(names(env$hypothesis), collapse = ", "), " with rf")
     multi <- obissdm::sdm_multhypo(sdm_data = sp_data, sdm_method = "rf", variables = env$hypothesis,
                                    options = algo_opts[["rf"]], verbose = .log_level <= 10)
@@ -825,17 +942,8 @@ run_model <- function(p) {
   if (!is.null(sp_data$eval_data)) sp_data$eval_data <- sp_data$eval_data[, c("presence", multi$best_variables)]
   treg <- obissdm::.get_time(treg, "Model selection")
 
-  # PART 5: fit (.cm_model_fit)
-  fits <- lapply(p$algo_list, function(a) {
-    log_msg("INFO", "fitting ", a)
-    t0 <- Sys.time()
-    f <- try(do.call(getExportedValue("obissdm", paste0("sdm_module_", a)),
-                     list(sp_data, verbose = .log_level <= 10, options = algo_opts[[a]])), silent = TRUE)
-    if (inherits(f, "try-error")) { log_msg("WARNING", a, " failed: ", trimws(f)); return(FALSE) }
-    log_msg("INFO", a, " done in ", round(as.numeric(difftime(Sys.time(), t0, units = "mins")), 1),
-            " min, mean CV ", p$tg_metric, " = ", round(mean(f$cv_metrics[[p$tg_metric]], na.rm = TRUE), 3))
-    f
-  })
+  # PART 5: fit (.cm_model_fit) - see "Model fit" above: tune = grid search, pretrained = one combination
+  fits <- fit_models(sp_data, p$algo_list, algo_opts, fit_mode, p$tg_metric)
   for (i in seq_along(p$algo_list)) model_log$model_result[[p$algo_list[i]]] <- if (is.logical(fits[[i]])) "failed" else "succeeded"
   treg <- obissdm::.get_time(treg, "Model fit")
   summary$cv_metrics <- setNames(lapply(fits, function(f) if (is.logical(f)) NULL else
@@ -939,6 +1047,7 @@ run_model <- function(p) {
   for (i in seq_along(p$algo_list)) if (!is.logical(fits[[i]])) model_log$model_bestparams[[p$algo_list[i]]] <- fits[[i]]$parameters
   arrow::write_parquet(sp_data$coord_training[sp_data$training$presence == 1, ], file.path(root, paste0(pre, "_what=fitocc.parquet")))
   model_log$other_details <- list(tool = "BAT-SDM_MPAEU mpaeu_sdm_run.R", extent = p$bbox,
+                                  fit_mode = as.list(fit_mode), params_from = if (!is.null(ptr)) ptr$source,
                                   scenarios = scen$tag, occurrences = occ$stats,
                                   mode_life = sp$mode_life)
   tr <- as.data.frame(unclass(treg)); model_log$timings <- data.frame(what = row.names(tr), time_mins = tr[, 1])
@@ -953,6 +1062,10 @@ run_model <- function(p) {
                         variables = multi$best_variables, good_models = good_names,
                         ensemble = isTRUE(model_log$model_result$ensemble == "succeeded"),
                         best_params = setNames(lapply(good, function(id) fits[[id]]$parameters), good_names))
+  summary$fit <- list(mode = p$fit_mode, per_algorithm = as.list(fit_mode),
+                      params_from = if (!is.null(ptr)) ptr$source,
+                      variables_from = if (use_pre_vars) "pretrained log" else if (length(env$hypothesis) != 1) "sdm_multhypo (rf)" else "single hypothesis",
+                      options_used = algo_opts)
   summary$scenarios <- scen$tag
   summary$files <- sub(paste0("^", normalizePath(p$output_dir, winslash = "/"), "/?"), "",
                        normalizePath(unlist(c(files, list.files(root, recursive = TRUE, full.names = TRUE))), winslash = "/"))

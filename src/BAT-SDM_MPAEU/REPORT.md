@@ -265,6 +265,32 @@ the published layers.
    - random seeds in thinning, background and blocks;
    - the Bio-ORACLE layers as served today.
 
+### Step 13: Train from scratch or with pretrained hyper-parameters (2026-12-11)
+
+Task: make the model fit explicit in the script, and let users choose between training from scratch and using the
+pretrained hyper-parameters of a model.
+
+1. **Fit step** moved into `fit_models()`, with a header comment on how obissdm fits:
+   - each grid combination is fitted on 4 of the 5 spatial folds, five times;
+   - the best mean CV CBI is kept;
+   - that combination is refitted on all data.
+2. **`--fit-mode tune|pretrained`**, with `--params-from published|<log.json path or URL>` and
+   `--pretrained-variables`.
+   - `load_pretrained()` reads `model_bestparams`, `best_hypothesis` and `variables` from the published `log.json`
+     or from any log, including one written by this script.
+   - `pretrained_options()` reduces each grid to that one combination. obissdm still runs the 5-fold CV for it, so the
+     good-model rule applies, then refits on this run's data. Model objects are not transferred.
+   - xgboost `scale_pos_weight` (a stored number) becomes the rule `balanced` (≠ 1) or `equal` (1).
+   - An algorithm missing from the log is tuned, with a warning.
+   - The mode, source and options are recorded in `run_summary.json` (`fit`) and `log.json` (`other_details`).
+3. **Bug found while testing.** The first pretrained runs failed at the first prediction (`invalid 'path'
+   argument`). The new variable `pre` had overwritten the file-name prefix of the same name. It is now `ptr`.
+4. **Validation** (`run_validation_r.sh`, numbers in VALIDATION.md):
+   - two new input errors exit 2;
+   - the published-parameter run on the pipeline's points fits in 0.9 min and takes 4.8 min in total, with maxent
+     closer to the published layer (North Atlantic r 0.98 vs 0.91 tuned);
+   - re-using the `api_natl` log reproduces that run.
+
 ## 6. Results summary
 
 See [VALIDATION.md](./VALIDATION.md) for all numbers. In short, for *Sebastes norvegicus* (ensemble, P10 = 71):

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Full in-Docker validation (Git Bash / Linux). Needs internet for S3.
-# Usage: bash run_validation.sh [OUT_DIR]   (default: validation_runs; OUT_DIR is
+# Usage: bash run_validation_py.sh [OUT_DIR]   (default: validation_runs; OUT_DIR is
 # relative to this folder, is wiped first, and receives the run outputs, logs and
 # OUT_DIR/commands_and_results.txt)
 set -u
@@ -16,7 +16,7 @@ run(){ name=$1; shift; mkdir -p $OUT/$name
   docker run --rm --name bmd-bat-sdm-mpaeu -v "$HERE/$OUT/$name:/output" $IMG "$@" > $OUT/$name.log 2>&1
   echo "$name exit=$?  args: $*"; }
 {
-echo "### docker build"; docker build -t $IMG . > $OUT/build.log 2>&1; echo "build exit=$?"
+echo "### docker build"; docker build -f Dockerfile.py -t $IMG . > $OUT/build.log 2>&1; echo "build exit=$?"
 docker image ls ${IMG%:*} --format '{{.Repository}}:{{.Tag}} {{.Size}}'
 echo "### pytest (network, MPA_RUN_INTEGRATION=1)"
 docker run --rm --name bmd-bat-sdm-mpaeu --entrypoint python -w /app -e MPA_RUN_INTEGRATION=1 $IMG -m pytest -v 2>&1 | tail -34

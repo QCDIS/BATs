@@ -3,7 +3,7 @@
 # bbox and the full European extent, validate all outputs, and combine the
 # summaries into one table. Containers are named after the image.
 #
-# Usage: bash run_all_scenarios.sh [OUT_DIR] [TAXONID] [MODEL]
+# Usage: bash run_all_scenarios_py.sh [OUT_DIR] [TAXONID] [MODEL]
 #   defaults: scenario_runs_<UTC timestamp>, 151324, ensemble
 set -u
 cd "$(dirname "$0")"

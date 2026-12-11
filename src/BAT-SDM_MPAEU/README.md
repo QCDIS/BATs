@@ -122,7 +122,7 @@ stable area and the % change.
 - Only these 11 combinations exist in the bucket. Other SSPs (e.g. SSP1-1.9, SSP4-3.4, SSP5-3.4-OS) and other periods are not available.
 - The scenarios are not guaranteed to be ordered by severity for a given species and area.
   For example, ssp460 is more severe than ssp585 for some runs of *S. norvegicus* (see [VALIDATION.md](VALIDATION.md)).
-- `run_all_scenarios.sh` runs all 11 combinations (see [Tests](#tests)).
+- `run_all_scenarios_py.sh` runs all 11 combinations (see [Tests](#tests)).
 
 ### All scenarios in one run: `mpa_sdm_ssp_analysis.py`
 
@@ -208,7 +208,7 @@ layers, so that gain + stable = future and loss + stable = current.
 
 ```powershell
 cd C:\DockerShare\BATs\src\BAT-SDM_MPAEU
-docker build -t bmd-bat-sdm-mpaeu:1.0.0 .
+docker build -f Dockerfile.py -t bmd-bat-sdm-mpaeu:1.0.0 .
 ```
 
 ```powershell
@@ -257,9 +257,9 @@ docker run --rm --name bmd-bat-sdm-mpaeu --network none --entrypoint python -w /
 docker run --rm --name bmd-bat-sdm-mpaeu --entrypoint python -w /app -e MPA_RUN_INTEGRATION=1 bmd-bat-sdm-mpaeu:1.0.0 -m pytest -q
 ```
 
-`run_all_scenarios.sh [OUT_DIR] [TAXONID] [MODEL]` runs current + all 5 SSPs × 2 decades on the North Sea bbox and the European extent, validates every run and writes `all_scenarios_summary.csv`.
+`run_all_scenarios_py.sh [OUT_DIR] [TAXONID] [MODEL]` runs current + all 5 SSPs × 2 decades on the North Sea bbox and the European extent, validates every run and writes `all_scenarios_summary.csv`.
 
-`run_validation.sh [OUT_DIR]` (Git Bash; default `OUT_DIR` = `validation_runs`, which is wiped first) runs the complete validation recorded in [VALIDATION.md](VALIDATION.md).
+`run_validation_py.sh [OUT_DIR]` (Git Bash; default `OUT_DIR` = `validation_runs`, which is wiped first) runs the complete validation recorded in [VALIDATION.md](VALIDATION.md).
 It covers the build, both pytest modes, the real runs, the error cases and the independent output checks (`tests/validate_outputs.py`).
 
 ## Bundled AOIs (`data/aoi/`)
@@ -474,13 +474,13 @@ Ids missing from the source list are resolved as AphiaIDs through the WoRMS REST
 | `mpa_sdm_ssp_analysis.py` | Runs the tool for current + all SSP scenarios × periods and combines the results (see [SSP scenarios](#ssp-scenarios)) |
 | `data/species-details.csv` | Species list copied from `BIO-MPA-mpaeu_maps-main` (AphiaID, taxonomy, `possibleLicense`) |
 | `data/mpaeu_sdm_species.csv`, `build_species_list.py` | Every taxon that has outputs in the bucket, with its name and taxonomy, the methods and scenarios it has, and whether it is EU-protected. See "Species with published models" |
-| `Dockerfile`, `requirements.txt` | `python:3.12-slim-bookworm`, pinned rasterio/numpy/pandas/pyarrow/matplotlib/geopandas; non-root user; `ENTRYPOINT` = the script |
+| `Dockerfile.py`, `requirements.txt` | `python:3.12-slim-bookworm`, pinned rasterio/numpy/pandas/pyarrow/matplotlib/geopandas; non-root user; `ENTRYPOINT` = the script |
 | `data/aoi/`, `build_aois.py` | 468 bundled EU marine polygon AOIs in category sub-folders, their index `aois.csv` and source notes, and the script that builds them. See "Bundled AOIs" |
 | `tests/` | `test_unit.py`, `test_ssp_unit.py` and `test_bundled_aois.py` (offline), `test_integration_s3.py` (`MPA_RUN_INTEGRATION=1`), `validate_outputs.py` (independent checker; applies polygon AOIs found under `VALIDATE_AOI_DIR`, default `/app/data/aoi`) |
-| `run_validation.sh`, `VALIDATION.md`, `validation_runs/` | Validation script, its record, and its outputs |
+| `run_validation_py.sh`, `VALIDATION.md`, `validation_runs/` | Validation script, its record, and its outputs |
 | `mpaeu_sdm_run.R`, `Dockerfile.r` | R script that fits the SDM for one species with `obissdm`, and its pinned R image (see "R script: `mpaeu_sdm_run.R`") |
 | `run_validation_r.sh`, `validation_runs_r_20261211/`, `tests/compare_r_published.py` | Validation of the R script (build, error cases, two real runs, analysis with `--base-url`, comparison with the published layers) and its outputs |
-| `run_aoi_validation.sh`, `validation_runs_20261202_aoi/` | Validation of the bundled AOIs: image build, offline tests, real runs on 10 bundled AOIs and independent output checks (see VALIDATION.md, "Bundled AOI library") |
+| `run_aoi_validation_py.sh`, `validation_runs_20261202_aoi/` | Validation of the bundled AOIs: image build, offline tests, real runs on 10 bundled AOIs and independent output checks (see VALIDATION.md, "Bundled AOI library") |
 
 ## Caveats
 

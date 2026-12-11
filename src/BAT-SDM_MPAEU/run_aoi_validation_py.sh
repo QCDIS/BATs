@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Validation of the bundled AOI library (Git Bash / Linux; needs internet for S3).
-# Usage: bash run_aoi_validation.sh [OUT_DIR]  (default validation_runs_aoi; wiped first)
+# Usage: bash run_aoi_validation_py.sh [OUT_DIR]  (default validation_runs_aoi; wiped first)
 # Rebuilds the image, runs the offline tests, real runs on bundled AOIs (taxon 151324, data/aoi mounted
 # read-only), one error case, and the independent output checks (tests/validate_outputs.py).
 set -u
@@ -10,7 +10,7 @@ IMG=bmd-bat-sdm-mpaeu:1.0.0
 HERE="$(pwd -W 2>/dev/null || pwd)"       # Windows path for docker -v under Git Bash
 OUT="${1:-validation_runs_aoi}"; rm -rf "$OUT"; mkdir -p "$OUT"; OUTW="$(cd "$OUT" && (pwd -W 2>/dev/null || pwd))"
 exec > >(tee "$OUT/commands_and_results.txt") 2>&1
-docker build -t $IMG . > "$OUT/build.log" 2>&1; echo "build exit=$?"
+docker build -f Dockerfile.py -t $IMG . > "$OUT/build.log" 2>&1; echo "build exit=$?"
 docker image ls ${IMG%:*} --format '{{.Repository}}:{{.Tag}} {{.Size}}'
 docker run --rm --name bmd-bat-sdm-mpaeu --network none --entrypoint python -w /app $IMG -m pytest -q 2>&1 | tail -1
 run(){ name=$1; shift; mkdir -p "$OUT/$name"

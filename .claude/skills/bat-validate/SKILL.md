@@ -11,8 +11,8 @@ Each BAT has a `VALIDATION.md` that records what was actually run. Never edit nu
 
 | BAT | Command | Needs | Time |
 |---|---|---|---|
-| `src/BAT-SDM_MPAEU` | `bash run_validation.sh validation_runs_<UTC>` | Docker, internet (S3 `obis-maps`) | minutes |
-| `src/BAT-SDM_MPAEU` (all scenarios) | `bash run_all_scenarios.sh [OUT] [TAXONID] [MODEL]` | same | longer |
+| `src/BAT-SDM_MPAEU` | `bash run_validation_py.sh validation_runs_<UTC>` | Docker, internet (S3 `obis-maps`) | minutes |
+| `src/BAT-SDM_MPAEU` (all scenarios) | `bash run_all_scenarios_py.sh [OUT] [TAXONID] [MODEL]` | same | longer |
 | `src/BAT-eDNA_PEMA` | `bash run_validation.sh [--skip-build] [--no-markers] [--no-dada2] --out validation_runs_<UTC>` | Docker, internet first time (~1.3 GB DBs into `data/dbs/`), `../BIO-PEMA` | long (DADA2 build adds 5.3 GB image) |
 | `src/BAT-marine_habitat_diversity` | `bash run_validation.sh validation_runs_<UTC>` | Docker, internet (EMODnet WCS/WFS, Bio-ORACLE ERDDAP) | ~1 h (Europe extent ~45 min); EUSeaMap WFS and EMODnet WCS can be slow |
 | `src/BAT-eDNA_PEMA` (`edna_biodiversity.py`) | `bash run_biodiversity_validation.sh [--build] [OUT_DIR]` | the image; `validation_runs/` of `run_validation.sh` (PEMA results to analyse) | minutes |

@@ -16,7 +16,7 @@ engine (Argo in BMD, or NaaVRE).
 | [BAT-Policy](./src/BAT-Policy/README.md) | BAT outputs for policy makers: `policy_aggregator.py` joins the outputs of the other BATs for an area (a Natura 2000 site) on WoRMS AphiaID and EUNIS codes and writes indicators, a one-page area brief, Habitats Directive Art. 17 and MSFD support tables, GeoTIFF layers (protected-species richness, climate refugia) and a dashboard. `fetch_aois.py` builds the AOI library, `run_sdm_batch.py` runs the SDM BAT over the protected list, `argo/` chains everything as a BMD Argo workflow. Plan: [PLAN-BATs_for_policy.md](./src/BAT-Policy/PLAN-BATs_for_policy.md). | All BATs above, EEA Natura 2000 |
 
 BAT-eDNA_PEMA, BAT-SDM_MPAEU, BAT-marine_habitat_diversity and BAT-temporal_trends each contain a `Dockerfile` and a `run_validation.sh` that builds the image and runs
-every test configuration in Docker. BAT-Policy has a `Dockerfile` and a `run_pilot.sh` that runs the other BATs
+every test configuration in Docker. BAT-SDM_MPAEU has two tools, so its files carry a language suffix: `Dockerfile.py` and `run_validation_py.sh` for the Python tool, `Dockerfile.r` and `run_validation_r.sh` for the R refit. BAT-Policy has a `Dockerfile` and a `run_pilot.sh` that runs the other BATs
 for 4 Natura 2000 pilot sites and aggregates the results. All six folders have a `VALIDATION.md` with the results.
 
 Every BAT folder also has a `REPORT.md` (plan, design decisions and implementation notes) next to its `README.md`.
@@ -128,7 +128,7 @@ against the actual files:
 | `src/BAT-eDNA_PEMA/biodiversity_runs/` | `edna_biodiversity.py` validation (2026-12-01) on the PEMA outputs of `validation_runs/` and on the synthetic survey: the run behind the 188/188 checks cited in [VALIDATION.md](./src/BAT-eDNA_PEMA/VALIDATION.md) (9 runs, 5 error cases, `biodiversity_report.md`, `commands_and_results.txt`) | ~3 MB |
 | `src/BAT-eDNA_PEMA/biodiversity_runs_rerun_20261202-0935/` | `edna_biodiversity.py` validation (2026-12-10) on the PEMA outputs of `validation_runs_rerun_20261202-0935` and on the synthetic survey: 9 runs, 36/36 unit tests, 188/188 independent checks, results identical to the 2026-12-01 validation (see [VALIDATION.md](./src/BAT-eDNA_PEMA/VALIDATION.md)) | ~4 MB |
 | `src/BAT-SDM_MPAEU/validation_runs/`, `validation_runs_20261130T115116Z/` | SDM validation runs | ~2 MB each |
-| `src/BAT-SDM_MPAEU/validation_runs_20261202_aoi/` | Validation of the bundled AOIs: 10 real S3 runs on bundled AOIs plus error cases (`run_aoi_validation.sh`) | ~2 MB |
+| `src/BAT-SDM_MPAEU/validation_runs_20261202_aoi/` | Validation of the bundled AOIs: 10 real S3 runs on bundled AOIs plus error cases (`run_aoi_validation_py.sh`) | ~2 MB |
 | `src/BAT-SDM_MPAEU/scenario_runs_20261130_all_ssp/` | Europe and North Sea runs for every SSP and period, with `all_scenarios_summary.csv` | ~10 MB |
 | `src/BAT-marine_habitat_diversity/validation_runs/` | Habitat diversity validation runs | ~8 MB |
 | `src/BAT-marine_habitat_diversity/validation_runs_20261201T103238Z/` | Habitat diversity validation incl. the SDM North Sea and Europe extents | ~157 MB |

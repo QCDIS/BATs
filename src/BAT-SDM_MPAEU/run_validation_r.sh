@@ -17,7 +17,7 @@ mkdir -p "$OUT" "$WORK"
 WORK_ABS="$(cd "$WORK" && (pwd -W 2>/dev/null || pwd))"   # absolute host path for docker -v
 SP=151324                       # Sebastes norvegicus
 NATL="-80,25,55,85"             # North Atlantic: covers the species' records (published fit points -72..45 E, 39..81 N)
-NS="-4,51,9,61"                 # North Sea bbox (as in run_validation.sh)
+NS="-4,51,9,61"                 # North Sea bbox (as in run_validation_py.sh)
 
 rrun(){ name=$1; shift; mkdir -p "$OUT/$name"
   if [ "${REUSE_RUNS:-0}" = 1 ] && ls "$OUT/$name"/taxonid=*_run_summary.json >/dev/null 2>&1; then

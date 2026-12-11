@@ -17,7 +17,7 @@
 
 ## Validation
 
-- Build and run tests in Docker from the affected BAT folder. The authoritative full commands are in that BAT's `run_validation.sh`; on Windows, run them with Git Bash.
+- Build and run tests in Docker from the affected BAT folder. The authoritative full commands are in that BAT's `run_validation.sh` (`run_validation_py.sh` / `run_validation_r.sh` in BAT-SDM_MPAEU); on Windows, run them with Git Bash.
 - Offline container tests use `--network none`. Run networked integration tests only when the change affects external data access.
 - Rebuild the image after source or dependency changes; do not accidentally validate a stale image.
 - After changing behavior or results, update `VALIDATION.md` from actual validation output and retain the generated run evidence where the BAT's workflow expects it.

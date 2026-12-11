@@ -7,6 +7,10 @@
 **Defaults used:** model `ensemble`, mask `fit_region_max_depth`, threshold `p10`
 **Result: all checks passed.**
 
+> **File names (2026-12-11):** the Python tool's files were renamed to `Dockerfile.py`, `run_validation_py.sh`,
+> `run_aoi_validation_py.sh` and `run_all_scenarios_py.sh` (the R refit uses `Dockerfile.r` / `run_validation_r.sh`).
+> The records below keep the names that were used when each run was made.
+
 Every `docker run` uses `--rm --name bmd-bat-sdm-mpaeu`, so the container has the same name as the image; the commands below leave this out for brevity. After the last validation run, `docker ps -a` showed no leftover containers.
 
 **Latest re-run:** 2026-11-30, about 10:44 UTC, with named containers (7 `docker run` calls in `run_validation.sh`).

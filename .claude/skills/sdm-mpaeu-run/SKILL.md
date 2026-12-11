@@ -60,7 +60,7 @@ Exit codes: 3 if any layer was not found, but the combined files are still writt
 - Parallel Docker runs need unique `--name` suffixes.
 - Over the protected list, prefer **`src/BAT-Policy/run_sdm_batch.py`**. It runs inside the SDM image with a thread pool and picks the ensemble, or else a single algorithm. It lists ESM-only taxa in `not_modelled.csv`, resumes finished runs, and writes `runs.csv`. Choose the scenarios with `--plan AOI:current|compare|full` and filter the lists with `--instruments`. See the `policy-brief` skill.
 - A hand-written loop works too: filter `has_mpaeu_sdm == True` and loop over `mpaeu_taxonid` (example in `src/BAT-LIST-Species_Habitats/README.md`).
-- Afterwards, combine the `summary.csv` files into one table (as `run_all_scenarios.sh` does with `all_scenarios_summary.csv`) and list non-zero exits separately.
+- Afterwards, combine the `summary.csv` files into one table (as `run_all_scenarios_py.sh` does with `all_scenarios_summary.csv`) and list non-zero exits separately.
 - Habitats: the tool handles species only. Habitat products are separate rasters under `s3://obis-maps/sdm/habitat/model=mpaeu/` — see the README of the lists BAT.
 
 ## Refit a model yourself: `mpaeu_sdm_run.R` (R image `bmd-bat-sdm-mpaeu-r:1.0.0`)

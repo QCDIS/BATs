@@ -18,7 +18,7 @@ of the marine BATs in `BMD-Slack.md`):
 Requirements and follow-up requests:
 
 - One Python file per tool, every parameter as CLI flag and environment variable, exit codes 0/1/2/3, Dockerfile,
-  offline tests, `run_validation.sh`, `VALIDATION.md`, README (this BAT set the convention the later BATs follow).
+  offline tests, `run_validation_py.sh`, `VALIDATION.md`, README (this BAT set the convention the later BATs follow).
 - Areas from a single MPA (bbox or polygon) to the European study area; present and future (SSP) conditions.
 - Build and validate in Docker and record the real results.
 - Follow-ups on 2026-12-01: document the SSP scenarios with references; a list of every species with published
@@ -31,10 +31,10 @@ Requirements and follow-up requests:
 | 1 | Study the upstream MPA Europe code (`BIO-MPA-mpaeu_sdm-main`, `_msdm-main`, `_maps-main`, `_map_platform-main`) and decide between re-running and consuming the models | Design: consume published outputs |
 | 2 | Verify the real bucket layout, file names, data type and scale on `s3://obis-maps/sdm/` | Data-access design |
 | 3 | Write `mpa_sdm_analysis.py`: parameters → URLs → AOI → windowed read → mask → threshold → statistics → change → outputs | The tool |
-| 4 | Dockerfile, pinned `requirements.txt`, bundled species list | Image `bmd-bat-sdm-mpaeu:1.0.0` |
-| 5 | Offline tests on a synthetic local mirror of the bucket, opt-in S3 tests, independent output checker, `run_validation.sh` | `tests/`, `run_validation.sh` |
+| 4 | `Dockerfile.py`, pinned `requirements.txt`, bundled species list | Image `bmd-bat-sdm-mpaeu:1.0.0` |
+| 5 | Offline tests on a synthetic local mirror of the bucket, opt-in S3 tests, independent output checker, `run_validation_py.sh` | `tests/`, `run_validation_py.sh` |
 | 6 | Validate in Docker; fix what the runs reveal; write `VALIDATION.md` from the actual output | `VALIDATION.md` |
-| 7 | All 11 scenario layers for two areas (`run_all_scenarios.sh`) | `scenario_runs_20261130_all_ssp/` |
+| 7 | All 11 scenario layers for two areas (`run_all_scenarios_py.sh`) | `scenario_runs_20261130_all_ssp/` |
 | 8 | Follow-ups: SSP docs, species list, SSP runner, comments, constants, report | Sections 5.6–5.10 |
 
 ## 3. Design decisions
@@ -88,17 +88,17 @@ tool.
 | `mpa_sdm_analysis.py` | The single-scenario tool (1,045 lines). Sections: constants; parameter parsing; AOI; URL building and HTTP checks; species list; raster helpers (GDAL env, cell areas, windowed read, AOI mask, scale); statistics; outputs (COG, PNG, flatten); `load_threshold`, `run`, `main` |
 | `mpa_sdm_ssp_analysis.py` | Multi-scenario runner (529 lines): calls `mpa_sdm_analysis.run()` for current + each SSP × period, writes `ssp_summary.csv/json` and `ssp_overview.png` |
 | `build_species_list.py` | Builds `data/mpaeu_sdm_species.csv` from the bucket listing, STAC items, the project's source species list and WoRMS (333 lines, standard library only) |
-| `build_aois.py`, `data/aoi/` | Builds the 468 bundled EU marine polygon AOIs (category sub-folders, `aois.csv`, source and licence notes in `data/aoi/README.md`); `run_aoi_validation.sh` validates them |
+| `build_aois.py`, `data/aoi/` | Builds the 468 bundled EU marine polygon AOIs (category sub-folders, `aois.csv`, source and licence notes in `data/aoi/README.md`); `run_aoi_validation_py.sh` validates them |
 | `data/species-details.csv` | Species list from `BIO-MPA-mpaeu_maps-main` (AphiaID, taxonomy, `possibleLicense`); used to check the AphiaID |
 | `data/mpaeu_sdm_species.csv` | 12,039 taxa with published outputs: names, taxonomy, methods, scenarios, EU-protected flag |
-| `Dockerfile`, `requirements.txt`, `.dockerignore`, `pytest.ini` | numpy 2.2.6, rasterio 1.4.3, pandas 2.2.3, pyarrow 20.0.0, matplotlib 3.10.3, shapely 2.1.1, pyproj 3.7.1, pyogrio 0.11.0, geopandas 1.1.0, pytest 8.4.1; image 1.01 GB |
+| `Dockerfile.py`, `requirements.txt`, `.dockerignore`, `pytest.ini` | numpy 2.2.6, rasterio 1.4.3, pandas 2.2.3, pyarrow 20.0.0, matplotlib 3.10.3, shapely 2.1.1, pyproj 3.7.1, pyogrio 0.11.0, geopandas 1.1.0, pytest 8.4.1; image 1.01 GB |
 | `tests/conftest.py` | Synthetic local mirror of the bucket layout (predictions, mask, thresholds, log) |
 | `tests/test_unit.py` | Offline tests: parameters and env vars, URL building, AOIs, cell areas (globe = 510,065,621.7 km²), statistics and change identities, window snapping, end-to-end runs, exit codes |
 | `tests/test_ssp_unit.py` | Offline tests of the SSP runner: list parsing, run plan, parameter checks, combined outputs, exit codes |
 | `tests/test_integration_s3.py` | Two runs against the real bucket (opt-in, `MPA_RUN_INTEGRATION=1`) |
 | `tests/validate_outputs.py` | Independent checker: re-reads the source COG and mask from S3, recomputes statistics, geodesic areas with pyproj `Geod`, checks CRS, bounds, value ranges and area identities |
-| `run_validation.sh` | Build → pytest (online and offline) → 5 real runs → 5 error cases → output checks |
-| `run_all_scenarios.sh` | Current + 5 SSPs × 2 periods on the North Sea bbox and the European extent, validated |
+| `run_validation_py.sh` | Build → pytest (online and offline) → 5 real runs → 5 error cases → output checks |
+| `run_all_scenarios_py.sh` | Current + 5 SSPs × 2 periods on the North Sea bbox and the European extent, validated |
 
 Outputs per run: `suitability_cog.tif`, `binary_cog.tif`, `change_cog.tif` (future only), `quicklook.png`,
 `summary.json`, `summary.csv`. The SSP runner adds `ssp_summary.csv`, `ssp_summary.json` and `ssp_overview.png`.
@@ -302,7 +302,7 @@ See [VALIDATION.md](./VALIDATION.md) for all numbers. In short, for *Sebastes no
 
 ```powershell
 cd C:\DockerShare\BATs\src\BAT-SDM_MPAEU
-docker build -t bmd-bat-sdm-mpaeu:1.0.0 .
+docker build -f Dockerfile.py -t bmd-bat-sdm-mpaeu:1.0.0 .
 ```
 
 ```powershell
@@ -310,11 +310,11 @@ docker run --rm --name bmd-bat-sdm-mpaeu --network none --entrypoint python -w /
 ```
 
 ```powershell
-bash run_validation.sh
+bash run_validation_py.sh
 ```
 
 ```powershell
-bash run_all_scenarios.sh scenario_runs_new 151324 ensemble
+bash run_all_scenarios_py.sh scenario_runs_new 151324 ensemble
 ```
 
 ```powershell

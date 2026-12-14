@@ -20,6 +20,10 @@ every test configuration in Docker. BAT-SDM_MPAEU has two tools, so its files ca
 for 4 Natura 2000 pilot sites and aggregates the results. All six folders have a `VALIDATION.md` with the results.
 
 Every BAT folder also has a `REPORT.md` (plan, design decisions and implementation notes) next to its `README.md`.
+The five analysis BATs also have a one-page `DESCRIPTION.md` (overview, current status, methods, inputs and outputs, policy relevance and planned updates) for readers who
+want the tool in brief: [BAT-SDM_MPAEU](./src/BAT-SDM_MPAEU/DESCRIPTION.md), [BAT-eDNA_PEMA](./src/BAT-eDNA_PEMA/DESCRIPTION.md),
+[BAT-marine_habitat_diversity](./src/BAT-marine_habitat_diversity/DESCRIPTION.md), [BAT-temporal_trends](./src/BAT-temporal_trends/DESCRIPTION.md)
+and [BAT-Policy](./src/BAT-Policy/DESCRIPTION.md).
 Tunable values (thresholds, defaults, file names, map styling) are named constants in a settings block near the
 top of each script, so they can be changed in one place.
 

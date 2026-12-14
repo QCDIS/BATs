@@ -527,6 +527,7 @@ attached, 2 x 250 bp reads, 0.3 % substitution errors, two samples of known comp
 | `validation_runs/` | `<run>/` outputs, `<run>.log`, `build.log`, `validate.log`, `validation_report.md`, `commands_and_results.txt` |
 | `edna_biodiversity.py` | composition, diversity, detections and occurrences from the results (single file; numpy, matplotlib) |
 | `pema_edna.drawio`, `edna_biodiversity.drawio` (+ `.drawio.png`) | data-flow diagrams of the two scripts (draw.io source and PNG export) |
+| [`DOCS-PEMA.md`](DOCS-PEMA.md), [`DOCS-PEMA.drawio`](DOCS-PEMA.drawio) (+ `.drawio.png`) | reference to the original PEMA v3.0.0 Nextflow pipeline (`../BIO-PEMA`) and its workflow diagram, with a mapping to `pema_edna.py` |
 | `run_biodiversity_validation.sh` | its in-Docker validation -> `biodiversity_runs/` |
 | `REPORT.md` | its task, plan, implementation and the steps carried out |
 | `tests/test_edna_biodiversity.py` | its unit and end-to-end tests (pytest, offline) |

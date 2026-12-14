@@ -1,0 +1,306 @@
+<mxfile host="Electron" agent="Claude Code">
+  <diagram id="pema-nextflow-workflow" name="PEMA v3.0.0 workflow (pema.nf)">
+    <mxGraphModel dx="1600" dy="1470" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1610" pageHeight="1470" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#555555;" value="&lt;b style='font-size:16px'&gt;BIO-PEMA · PEMA v3.0.0 (Nextflow, pema.nf)&lt;/b&gt;&lt;br&gt;Workflow from paired-end amplicon reads to an ASV/OTU table with taxonomy: the original pipeline that pema_edna.py ports (compare with pema_edna.drawio). Nextflow processes in &lt;i&gt;ITALIC CAPITALS&lt;/i&gt;, each in its own container; channel / file names on the arrows and after →; dashed boxes and arrows = optional or alternative paths." vertex="1">
+          <mxGeometry x="20" y="10" width="1500" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="L1" parent="1" style="swimlane;html=1;startSize=26;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;rounded=1;" value="1 · Parameters and set-up  (pema.nf: loadYamlParams → checkSupported → resolve*Params)" vertex="1">
+          <mxGeometry x="20" y="60" width="1560" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="P1" parent="L1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;" value="&lt;b&gt;Input read pairs&lt;/b&gt;&lt;br&gt;raw_reads/: &amp;lt;sample&amp;gt;_1/_2 or _R1/_R2 .fastq[.gz]&lt;br&gt;all naming problems reported together&lt;br&gt;&lt;i&gt;findReadPairs()&lt;/i&gt; → channel [sample, R1, R2]" vertex="1">
+          <mxGeometry x="15" y="40" width="290" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="P2" parent="L1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;" value="&lt;b&gt;pema.yaml&lt;/b&gt; (--params-file)&lt;br&gt;marker_gene · clustering_algo · classifier · min_oligotons · threads · outdir&lt;br&gt;tool sections → CLI options &lt;i&gt;paramsToCliArgs()&lt;/i&gt;&lt;br&gt;empty key = tool default" vertex="1">
+          <mxGeometry x="330" y="40" width="290" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="P3" parent="L1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;" value="&lt;b&gt;PEMA rules&lt;/b&gt;&lt;br&gt;cutadapt for ITS · fastp n_base_limit 0 for Swarm/DADA2 · Swarm fastidious only with d = 1 · DADA2 trunc_len → fastp max_len&lt;br&gt;&lt;i&gt;checkSupported() · resolve*Params()&lt;/i&gt; · bad value → error" vertex="1">
+          <mxGeometry x="645" y="40" width="290" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="P4" parent="L1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;" value="&lt;b&gt;Reference database&lt;/b&gt;&lt;br&gt;built-in · on disk · download (Zenodo) · build/train from taxonomy + FASTA&lt;br&gt;&lt;i&gt;resolveCrestParams() · resolveRdpParams()&lt;/i&gt;&lt;br&gt;needs_download / needs_training" vertex="1">
+          <mxGeometry x="960" y="40" width="290" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="P5" parent="L1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;" value="&lt;b&gt;nextflow.config&lt;/b&gt;&lt;br&gt;profiles: docker (default) · podman · singularity · apptainer · slurm · reports&lt;br&gt;retry once on exit 104/134/137/139/143&lt;br&gt;-resume reuses work/" vertex="1">
+          <mxGeometry x="1275" y="40" width="270" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="L2" parent="1" style="swimlane;html=1;startSize=26;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;rounded=1;" value="2 · Reads → amplicons  (one task per sample, run in parallel; .collect() gathers all samples)" vertex="1">
+          <mxGeometry x="20" y="240" width="1560" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="A1" parent="L2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;dashed=1;" value="&lt;b&gt;&lt;i&gt;CUTADAPT&lt;/i&gt;&lt;/b&gt; (ITS only)&lt;br&gt;-g FWD -a rc(REV) -G REV -A rc(FWD) -n 2&lt;br&gt;cutadapt 5.2&lt;br&gt;→ trimmed_reads · cutadapt/&amp;lt;s&amp;gt;.cutadapt.json" vertex="1">
+          <mxGeometry x="15" y="45" width="230" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="A2" parent="L2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;&lt;i&gt;FASTP&lt;/i&gt;&lt;/b&gt;&lt;br&gt;QC + merging of each pair (--merge)&lt;br&gt;DADA2: filtering only, pairs kept&lt;br&gt;fastp 1.0.1&lt;br&gt;→ merged_reads (fastp/merged/) or filtered_reads (fastp/filtered/) · fastp/qc/" vertex="1">
+          <mxGeometry x="275" y="45" width="280" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="A3" parent="L2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;&lt;i&gt;VSEARCH_DEREP&lt;/i&gt;&lt;/b&gt;&lt;br&gt;--fastx_uniques --sizeout&lt;br&gt;VSEARCH 2.30.4&lt;br&gt;→ derep_samples/&amp;lt;s&amp;gt;.fasta" vertex="1">
+          <mxGeometry x="585" y="45" width="220" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="A4" parent="L2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;&lt;i&gt;LINEARIZE&lt;/i&gt;&lt;/b&gt;&lt;br&gt;one line per sequence (awk)&lt;br&gt;pema-nf&lt;br&gt;→ linearized/&amp;lt;s&amp;gt;.fa" vertex="1">
+          <mxGeometry x="835" y="45" width="200" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="A5" parent="L2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;&lt;i&gt;HASH_DEREP_FASTA&lt;/i&gt;&lt;/b&gt;&lt;br&gt;hash_fasta.py: header = SHA1(sequence)_abundance&lt;br&gt;pema-nf&lt;br&gt;→ hashing/&amp;lt;s&amp;gt;.hash" vertex="1">
+          <mxGeometry x="1065" y="45" width="230" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="A6" parent="L2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;dashed=1;" value="&lt;b&gt;&lt;i&gt;HASH_MAP&lt;/i&gt;&lt;/b&gt; (side output)&lt;br&gt;.hash joined with .fa by sample&lt;br&gt;pema-nf&lt;br&gt;→ hashing/&amp;lt;s&amp;gt;.tsv (not used further)" vertex="1">
+          <mxGeometry x="1325" y="45" width="220" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="N2" parent="L2" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#555555;" value="Swarm / VSEARCH path. With clustering_algo: dada2 these steps are skipped and DADA2 takes fastp's filtered pairs (dashed arrow)." vertex="1">
+          <mxGeometry x="15" y="190" width="250" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="B1" parent="L2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;&lt;i&gt;CONCATENATE_FASTA&lt;/i&gt;&lt;/b&gt;&lt;br&gt;all .hash (.collect) → unique amplicons, total abundance, sorted&lt;br&gt;→ all_samples: hash_all_samples.fa" vertex="1">
+          <mxGeometry x="285" y="185" width="250" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="B2" parent="L2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;&lt;i&gt;CONTINGENCY_TABLE&lt;/i&gt;&lt;/b&gt;&lt;br&gt;contingency_table.sh (gawk)&lt;br&gt;→ amplicon_contingency_table.tsv" vertex="1">
+          <mxGeometry x="560" y="185" width="250" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="L3" parent="1" style="swimlane;html=1;startSize=26;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;rounded=1;" value="3 · ASVs / OTUs  (clustering_algo: swarm | vsearch | dada2)" vertex="1">
+          <mxGeometry x="20" y="540" width="1560" height="370" as="geometry" />
+        </mxCell>
+        <mxCell id="S1" parent="L3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" value="&lt;b&gt;&lt;i&gt;SWARM&lt;/i&gt;&lt;/b&gt; (default)&lt;br&gt;swarm --threads --statistics-file --seeds [swarm.*]&lt;br&gt;d = 1, fastidious, boundary 2, bloom-bits 16 · Swarm 3.1.6&lt;br&gt;→ swarm/asvs.stats · asvs.swarms · asvs_representatives_hash.fa" vertex="1">
+          <mxGeometry x="15" y="40" width="480" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="S2" parent="L3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;dashed=1;" value="&lt;b&gt;&lt;i&gt;REMOVE_OLIGOS_SWARM&lt;/i&gt;&lt;/b&gt; (if min_oligotons &amp;gt; 0)&lt;br&gt;remove_oligotons.py: drop ASVs with total abundance &amp;lt; min_oligotons (default 5) · pema-nf → oligos/filtered_*" vertex="1">
+          <mxGeometry x="15" y="145" width="480" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="S3" parent="L3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" value="&lt;b&gt;&lt;i&gt;ASVS_CONTINGENCY_TABLE&lt;/i&gt;&lt;/b&gt;&lt;br&gt;asv_contingency_table.sh: sum amplicons per swarm → asvs_contingency_hash.tsv · asvs_contingency_table.tsv · asvs_representatives.fa" vertex="1">
+          <mxGeometry x="15" y="235" width="480" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="V1" parent="L3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" value="&lt;b&gt;VSEARCH_OTUS&lt;/b&gt; sub-workflow (OTUs)&lt;br&gt;&lt;i&gt;VSEARCH_DEREP_ALL&lt;/i&gt; (--derep_fulllength, --minuniquesize vsearch.min_oligotons)&lt;br&gt;→ &lt;i&gt;VSEARCH_PRECLUSTER&lt;/i&gt; (--cluster_size --id threshold, default 0.97) → &lt;i&gt;VSEARCH_CHIMERAS&lt;/i&gt; (--uchime_denovo)" vertex="1">
+          <mxGeometry x="540" y="40" width="480" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="V2" parent="L3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" value="&lt;b&gt;&lt;i&gt;VSEARCH_MAP_BACK_DEREP&lt;/i&gt;&lt;/b&gt; → &lt;b&gt;&lt;i&gt;VSEARCH_MAP_BACK_ALL&lt;/i&gt;&lt;/b&gt;&lt;br&gt;map_vsearch.py: keep the amplicons of non-chimeric preclusters · pema-nf → vsearch/nonchimeras.fasta" vertex="1">
+          <mxGeometry x="540" y="145" width="480" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="V3" parent="L3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" value="&lt;b&gt;&lt;i&gt;VSEARCH_CLUSTER_OTUS&lt;/i&gt;&lt;/b&gt; → &lt;b&gt;&lt;i&gt;OTUS_CONTINGENCY_TABLE&lt;/i&gt;&lt;/b&gt;&lt;br&gt;OTU_1.. by abundance → otus_contingency_hash.tsv · otus_contingency_table.tsv · otus_representatives.fa" vertex="1">
+          <mxGeometry x="540" y="235" width="480" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="D1" parent="L3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" value="&lt;b&gt;&lt;i&gt;DADA2&lt;/i&gt;&lt;/b&gt; (one task, all samples)&lt;br&gt;dada2_denoise.R, DADA2 1.38.0 (BioContainers)&lt;br&gt;&lt;br&gt;learnErrors (F, R; nbases 1e8) → dada (pool false) → mergePairs (min_overlap 12, max_mismatch 0) → removeBimeraDenovo (consensus) → drop ASVs &amp;lt; min_oligotons&lt;br&gt;&lt;br&gt;bash: ASV_1.. by abundance, Seed = sha1sum(sequence)&lt;br&gt;→ dada2/dada2_seqtab.tsv · dada2_read_tracking.tsv · dada2_errors.pdf&lt;br&gt;→ asvs_contingency_hash.tsv · asvs_contingency_table.tsv · asvs_representatives.fa" vertex="1">
+          <mxGeometry x="1065" y="40" width="480" height="255" as="geometry" />
+        </mxCell>
+        <mxCell id="C4" parent="L3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" value="&lt;b&gt;Common interface of every branch&lt;/b&gt;:  clusters_hash = *_contingency_hash.tsv (ID, Seed = SHA1 of the representative, reads per sample) → BUILD_*_TAXONOMY_TABLE  ·  representatives = *_representatives.fa (named by hash) → classifier" vertex="1">
+          <mxGeometry x="15" y="315" width="1530" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="L4" parent="1" style="swimlane;html=1;startSize=26;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;rounded=1;align=right;spacingRight=12;" value="4 · Taxonomy of each ASV/OTU representative  (classifier: crest | rdp)" vertex="1">
+          <mxGeometry x="20" y="940" width="1170" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="T1" parent="L4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" value="&lt;b&gt;&lt;i&gt;CREST_TAXONOMY_ASSIGNMENT&lt;/i&gt;&lt;/b&gt; (default)&lt;br&gt;crest4 Python API: BLAST (default) or VSEARCH search, LCA of hits within score_drop 2 %, min_score 155 / 0.75, min_smlrty&lt;br&gt;hariszaf/crest4:4.4.5 → crest_assignment/assignments.txt · search.hits" vertex="1">
+          <mxGeometry x="15" y="45" width="370" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="T2" parent="L4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;dashed=1;" value="&lt;b&gt;crest4 database&lt;/b&gt; (if needed)&lt;br&gt;&lt;i&gt;DOWNLOAD_CREST_DB&lt;/i&gt; (unite2025) or&lt;br&gt;&lt;i&gt;PREPARE_CREST_TRAINING&lt;/i&gt; → &lt;i&gt;TRAIN_CREST_DB&lt;/i&gt;&lt;br&gt;→ built_crest_db" vertex="1">
+          <mxGeometry x="15" y="145" width="175" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="T3" parent="L4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" value="&lt;b&gt;&lt;i&gt;BUILD_TAXONOMY_TABLE&lt;/i&gt;&lt;/b&gt;&lt;br&gt;crest_tax_table.py: join on Seed&lt;br&gt;+ clusters_hash&lt;br&gt;→ crest_assignment/ tax_assigned_table.tsv" vertex="1">
+          <mxGeometry x="210" y="145" width="175" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="R1" parent="L4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" value="&lt;b&gt;&lt;i&gt;RDP_CLASSIFY&lt;/i&gt;&lt;/b&gt;&lt;br&gt;rdp_classifier -Xmx(0.9 × memory, 8 GB) classify -t &amp;lt;db&amp;gt;/rRNAClassifier.properties&lt;br&gt;RDPClassifier 2.13 (BioContainers) → rdp_assignment/rdp_assignments.txt" vertex="1">
+          <mxGeometry x="420" y="45" width="370" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="R2" parent="L4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;dashed=1;" value="&lt;b&gt;RDP database&lt;/b&gt; (if needed)&lt;br&gt;&lt;i&gt;DOWNLOAD_RDP_DB&lt;/i&gt; (12S_v200, midori_1/2) or&lt;br&gt;&lt;i&gt;PREPARE_RDP_TRAINING&lt;/i&gt; → &lt;i&gt;TRAIN_RDP_DB&lt;/i&gt;&lt;br&gt;→ rdp_database" vertex="1">
+          <mxGeometry x="420" y="145" width="175" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="R3" parent="L4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" value="&lt;b&gt;&lt;i&gt;BUILD_RDP_TAXONOMY_TABLE&lt;/i&gt;&lt;/b&gt;&lt;br&gt;rdp_tax_table.py: ranks with confidence ≥ 0.8&lt;br&gt;+ clusters_hash&lt;br&gt;→ rdp_assignment/ tax_assigned_table.tsv" vertex="1">
+          <mxGeometry x="615" y="145" width="175" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="T9" parent="L4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=10;" value="&lt;b&gt;Usual databases per marker&lt;/b&gt;&lt;br&gt;(marker_gene does not choose one)&lt;br&gt;16S/18S: crest silvamod138pr2 or ssuome&lt;br&gt;12S: crest mitofish · rdp 12S_v200&lt;br&gt;COI: crest midori253darn · rdp midori_1/2&lt;br&gt;ITS: crest unite2025 (+ cutadapt)&lt;br&gt;any: custom (crest.train / rdp.train)&lt;br&gt;&lt;br&gt;Taxonomy: ';'-separated lineage, No hits (crest4) or Unassigned (rdp)" vertex="1">
+          <mxGeometry x="825" y="45" width="330" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="L5" parent="1" style="swimlane;html=1;startSize=26;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;rounded=1;" value="5 · NCBI Taxonomy (optional, get_ncbi_taxonomy: true)" vertex="1">
+          <mxGeometry x="1210" y="940" width="370" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="U1" parent="L5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d79b00;fontSize=11;dashed=1;" value="&lt;b&gt;&lt;i&gt;UNIQUE_TAXA&lt;/i&gt;&lt;/b&gt;: lowest name of each lineage (pema-nf) → unique_taxa.tsv" vertex="1">
+          <mxGeometry x="15" y="40" width="340" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="U2" parent="L5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d79b00;fontSize=11;dashed=1;" value="&lt;b&gt;&lt;i&gt;NCBI_TAXONOMY_QUERY&lt;/i&gt;&lt;/b&gt; × taxon (.splitText)&lt;br&gt;datasets summary taxonomy taxon · staphb/ncbi-datasets:18.36.0&lt;br&gt;maxForks 2 (4 with API key) · sleep 0.4 s" vertex="1">
+          <mxGeometry x="15" y="95" width="340" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="U3" parent="L5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d79b00;fontSize=11;dashed=1;" value="&lt;b&gt;&lt;i&gt;MERGE_NCBI_TAXONOMIES&lt;/i&gt;&lt;/b&gt; (.collect) → &lt;b&gt;&lt;i&gt;MERGE_NCBI_TAXONOMY_TABLE&lt;/i&gt;&lt;/b&gt;&lt;br&gt;ncbi_taxonomy_table.py → ncbi_taxonomy/" vertex="1">
+          <mxGeometry x="15" y="175" width="340" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="L6" parent="1" style="swimlane;html=1;startSize=26;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;rounded=1;align=left;spacingLeft=12;" value="6 · Outputs  (publishDir → outdir, mode copy)" vertex="1">
+          <mxGeometry x="20" y="1220" width="1170" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="O1" parent="L6" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" value="&lt;b&gt;Output folder&lt;/b&gt;&lt;br&gt;cutadapt/ · fastp/{qc,merged,filtered}/ · derep_samples/ · linearized/ · hashing/ · hash_all_samples.fa · amplicon_contingency_table.tsv · swarm/ · oligos/ · vsearch/ · dada2/ · asvs_* / otus_* · crest_assignment/ · rdp_assignment/ · ncbi_taxonomy/&lt;br&gt;(output_descr.md)" vertex="1">
+          <mxGeometry x="15" y="45" width="400" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="O2" parent="L6" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" value="&lt;b&gt;Main result&lt;/b&gt;&lt;br&gt;&amp;lt;crest|rdp&amp;gt;_assignment/tax_assigned_table.tsv&lt;br&gt;ASV/OTU · reads per sample · Taxonomy&lt;br&gt;&lt;br&gt;with NCBI: ncbi_taxonomy/tax_assigned_with_ncbi.tsv (+ last_taxon, ncbi_taxonomy, ncbi_taxonomy_ids, ncbi_taxid)" vertex="1">
+          <mxGeometry x="450" y="45" width="330" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="O3" parent="L6" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" value="&lt;b&gt;Run records (Nextflow)&lt;/b&gt;&lt;br&gt;work/ (every task) · .nextflow/ · .nextflow.log&lt;br&gt;-profile reports → pipeline_info/ timeline.html · report.html · trace.txt&lt;br&gt;&lt;br&gt;No PEMA summary file: read counts per step are in the fastp / DADA2 reports" vertex="1">
+          <mxGeometry x="815" y="45" width="330" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="L7" parent="1" style="swimlane;html=1;startSize=26;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;rounded=1;" value="Containers (pulled on first run)" vertex="1">
+          <mxGeometry x="1210" y="1220" width="370" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="X1" parent="L7" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;fontSize=10;" value="hariszaf/pema-nf:0.3.0 (scripts/, Python, gawk)&lt;br&gt;quay.io/biocontainers/cutadapt:5.2&lt;br&gt;quay.io/biocontainers/fastp:1.0.1&lt;br&gt;quay.io/biocontainers/vsearch:2.30.4&lt;br&gt;quay.io/biocontainers/swarm:3.1.6&lt;br&gt;quay.io/biocontainers/bioconductor-dada2:1.38.0&lt;br&gt;hariszaf/crest4:4.4.5&lt;br&gt;quay.io/biocontainers/rdp_classifier:2.13&lt;br&gt;staphb/ncbi-datasets:18.36.0" vertex="1">
+          <mxGeometry x="15" y="40" width="340" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="N9" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#555555;" value="Sources: src/BIO-PEMA/pema.nf (workflow, lines 326-532), modules/*.nf, scripts/, nextflow.config, pema.yaml, output_descr.md. Reference: DOCS-PEMA.md. Defaults shown are those of the code. PEMA: Zafeiropoulos et al. (2020), GigaScience 9(3): giaa022." vertex="1">
+          <mxGeometry x="20" y="1425" width="1500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.3783;entryY=0;entryDx=0;entryDy=0;dashed=1;" value="marker_gene: ITS" edge="1" source="P1" target="A1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.85;exitY=1;exitDx=0;exitDy=0;entryX=0.15;entryY=0;entryDx=0;entryDy=0;" value="other markers" edge="1" source="P1" target="A2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="281.5" y="225" />
+              <mxPoint x="337.0" y="225" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="" edge="1" source="A1" target="A2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="" edge="1" source="A2" target="A3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="" edge="1" source="A3" target="A4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="" edge="1" source="A4" target="A5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" value="" edge="1" source="A5" target="A6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="A5" target="B1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1154.0" y="402" />
+              <mxPoint x="430.0" y="402" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.6;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="A5" target="B2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1223.0" y="412" />
+              <mxPoint x="705.0" y="412" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.8;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.12;entryDx=0;entryDy=0;dashed=1;" value="filtered_reads (dada2)" edge="1" source="A2" target="D1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="519.0" y="276" />
+              <mxPoint x="1592" y="276" />
+              <mxPoint x="1592" y="610.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.8229;entryY=0;entryDx=0;entryDy=0;" value="all_samples" edge="1" source="B1" target="S1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.9;exitY=1;exitDx=0;exitDy=0;entryX=0.05;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="B1" target="V1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="530.0" y="515" />
+              <mxPoint x="584.0" y="515" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.1;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="" edge="1" source="B2" target="S3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="605.0" y="532" />
+              <mxPoint x="537" y="532" />
+              <mxPoint x="537" y="805.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="contingency_table" edge="1" source="B2" target="V3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1062" y="460.0" />
+              <mxPoint x="1062" y="805.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;dashed=1;" value="" edge="1" source="S1" target="S2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="S2" target="S3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="V1" target="V2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="V2" target="V3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.1569;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="S3" target="C4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="V3" target="C4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.8431;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="D1" target="C4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.1209;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="representatives" edge="1" source="C4" target="T1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.3856;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="representatives" edge="1" source="C4" target="R1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e24" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.2365;entryY=1;entryDx=0;entryDy=0;dashed=1;" value="" edge="1" source="T2" target="T1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e25" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.2365;entryY=1;entryDx=0;entryDy=0;dashed=1;" value="" edge="1" source="R2" target="R1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e26" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.7635;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="assignments" edge="1" source="T1" target="T3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e27" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.7635;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="assignments" edge="1" source="R1" target="R3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e28" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" value="" edge="1" source="T3" target="U1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="317.5" y="1183" />
+              <mxPoint x="1200" y="1183" />
+              <mxPoint x="1200" y="1002.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e29" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" value="tax_assigned_table" edge="1" source="R3" target="U1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="722.5" y="1183" />
+              <mxPoint x="1200" y="1183" />
+              <mxPoint x="1200" y="1002.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e30" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;dashed=1;" value="" edge="1" source="U1" target="U2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e31" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;dashed=1;" value="" edge="1" source="U2" target="U3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e32" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.27;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="T3" target="O2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="317.5" y="1205" />
+              <mxPoint x="559.1" y="1205" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e33" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.7652;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="R3" target="O2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e34" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.94;entryY=0;entryDx=0;entryDy=0;dashed=1;" value="" edge="1" source="U3" target="O2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1395.0" y="1212" />
+              <mxPoint x="780.2" y="1212" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

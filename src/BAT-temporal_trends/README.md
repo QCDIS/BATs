@@ -306,6 +306,7 @@ and Jaccard / Bray-Curtis with `scipy.spatial.distance`. Results are in [VALIDAT
 
 | File | Purpose |
 |---|---|
+| `DESCRIPTION.md` | One-page description: overview, status, features, inputs, methods, outputs, planned updates, policy relevance |
 | `temporal_trends_analysis.py` | The tool |
 | `temporal_trends_analysis.drawio`, `.drawio.png` | Data-flow diagram of the tool (draw.io source and PNG export) |
 | `data/eu_protected_marine_species.csv` | Copy of `src/BAT-LIST-Species_Habitats/eu_protected_marine_species.csv` (406 species, with WoRMS, GBIF, OBIS and Catalogue of Life ids; copied 2026-12-01); copy it again after rebuilding that list |

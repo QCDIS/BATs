@@ -5,101 +5,74 @@ Details: [README](README.md) · [REPORT](REPORT.md) · [VALIDATION](VALIDATION.m
 
 ## Overview
 
-This tool tracks long-term change in marine biodiversity for any area and period. For each taxonomic group and for
-the whole community, it shows changes in species composition, community structure and species occurrence or
-abundance. It works from a local site up to European scale, and its data can come from OBIS, GBIF or a monitoring
-dataset supplied by the user in Darwin Core format.
+BAT-temporal_trends tracks long-term change in marine biodiversity. For any area and period, it shows how species
+composition, community structure and species occurrence or abundance have changed, both for each taxonomic group
+and for the community as a whole. It works at any scale, from a single site to all of Europe. Its data come from
+OBIS, GBIF or a monitoring dataset supplied in Darwin Core format.
 
 ## Current status
 
-- **Version 1.0.0, validated** (2026-12-01, fix on 2026-12-09):
-  - 36 offline unit tests pass;
-  - 6 real runs (CSV, DwC-A, OBIS records, OBIS checklist, GBIF, environment variables only) and 7 error cases give
-    the expected exit codes;
-  - an independent checker that recomputes the results without the tool passes 122 of 122 checks.
-- **Run over all 476 EU marine areas of interest** (OBIS, 1990–2024): 474 completed, 2 had no data
-  ([aoi_runs](../../aoi_runs/README.md)).
-- **Chained into [BAT-Policy](../BAT-Policy/README.md)**: its area briefs show observed trends and protected
-  winners and losers next to the modelled future change. The BAT-Policy Argo workflow includes this tool, but that
-  workflow has not yet been run on a BMD cluster.
+Version 1.0.0 was validated on 1 December 2026 and corrected on 9 December 2026. All 36 offline tests pass. Six real
+runs covering every data source completed. An independent checker that recomputes the results without the tool's
+code passed all 122 of its checks. The tool has since been run with OBIS data for 1990–2024 over all 476 EU marine
+areas of interest: 474 runs completed and 2 areas had no data. It also feeds [BAT-Policy](../BAT-Policy/README.md),
+whose area briefs set observed trends next to modelled future change. That chain is part of an Argo workflow that
+has not yet been run on a BMD cluster.
 
 ## Features
 
-- Three data sources, all mapped to one record table: OBIS, GBIF, or the user's own Darwin Core files.
-- Areas can be Europe, the whole globe, a bounding box, a WKT polygon or a GeoJSON file.
-- OBIS checklist mode handles queries of millions of records, such as 4 M fish records in the North Sea.
-- Sampling effort is taken into account, so that more sampling does not look like more species.
-- Optional flags for EU-protected species, or analysis of only those species.
-- Every parameter is a CLI flag or a `TT_*` environment variable; documented exit codes; machine-readable
-  `summary.json`.
+All data sources are converted to one record table, so the analysis is the same whatever the source. The area can
+be Europe, the globe, a bounding box, a WKT polygon or a GeoJSON file. For very large OBIS queries, such as the
+4 million fish records for the North Sea, the tool downloads species counts per period instead of single records.
+Results are corrected for sampling effort throughout, so that more sampling is not mistaken for more species.
+EU-protected species can be flagged, or the analysis can be limited to them. Every parameter can be set as a
+command-line option or an environment variable. Documented exit codes and a machine-readable `summary.json` let the
+tool run in automated workflows.
 
 ## User inputs
 
-| Input | Default |
-|---|---|
-| Data source: OBIS, GBIF or a CSV/TSV/DwC-A file (optionally with an event table) | OBIS |
-| Area of interest | Europe |
-| Taxa: WoRMS AphiaIDs, GBIF keys or scientific names | all taxa |
-| Period and width of the time bins | 1990–2019, 5-year bins |
-| Rank that defines the groups, and which groups to keep | class, all groups |
-| Diversity weights (records or abundance); effort correction (rarefaction or none) | records, rarefaction |
-| Minimum records per bin, minimum bins per trend test, significance level | 50 records, 4 bins, α = 0.05 |
-| Protected species only | no |
+The user chooses the data source (OBIS by default, GBIF, or a local Darwin Core file), the area of interest (Europe
+by default) and, optionally, the taxa, given as WoRMS AphiaIDs, GBIF keys or scientific names. The default period is
+1990–2019 in five-year bins, with species grouped by class. Diversity is weighted by records or by abundance.
+Richness is rarefied to a common sample size unless the user switches this off. A bin needs 50 records to be used,
+a trend test needs four usable bins and significance is judged at α = 0.05; all three can be changed.
 
 ## Methods
 
-1. **Clean the records.** Remove absences, records not identified to species, records outside the period or area,
-   records without coordinates, and duplicates. Every removal is counted.
-2. **Group and bin.** Assign records to time bins and taxonomic groups. An extra group, `ALL`, holds the whole
-   community.
-3. **Compute metrics per bin:**
-   - records, sampling events and datasets;
-   - observed species and **rarefied richness** (Hurlbert);
-   - **Chao1**, **Shannon**, **Gini-Simpson** and **Pielou evenness**;
-   - total abundance;
-   - each group's share of all records (community structure).
-
-   Bins with too few records are flagged and left out of the tests.
-4. **Test for trends.** Apply the **Mann-Kendall** test and **Sen's slope** to each metric, with an OLS slope for
-   comparison.
-5. **Measure turnover.** Between consecutive bins, and between the first and last bin, compute Jaccard, Sørensen
-   split into **turnover and nestedness** (Baselga), and **Bray-Curtis**.
-6. **Classify species.** List species gained and lost, and classify each species as a **winner, loser or stable**
-   from the trend in its reporting rate (its share of its group's records).
+The tool first cleans the records. It removes absences, records not identified to species, records outside the
+period or area, records without coordinates and duplicates, counting each removal. It then assigns records to time
+bins and taxonomic groups, plus an `ALL` group for the whole community. For each group and bin it computes the
+numbers of records, sampling events and datasets; observed richness and richness rarefied to a common number of
+records (Hurlbert); the Chao1 estimate; Shannon and Gini-Simpson diversity; Pielou's evenness; total abundance; and
+the group's share of all records, which describes community structure. Bins with too few records are excluded from
+the tests. Each metric is tested for a monotonic trend with the Mann-Kendall test and Sen's slope. Turnover between
+bins is measured with the Jaccard index, Sørensen split into turnover and nestedness (Baselga), and Bray-Curtis.
+Finally, the tool lists species gained and lost. It classifies each species as a winner, loser or stable from the
+trend in its reporting rate, its share of its group's records.
 
 ## Outputs
 
-- **Tables:**
-  - `bin_metrics.csv`: metrics per group and time bin;
-  - `trends.csv`: trend tests;
-  - `species_trends.csv` and `species_by_bin.csv`: species status and reporting rates;
-  - `turnover.csv`: compositional turnover;
-  - `species_changes.csv`: species gained and lost;
-  - `records.csv`: the filtered records.
-- **Summaries:** `summary.json` and `summary.csv` with the run parameters, data sources, filtering counts, headline
-  trends, the 10 strongest winners and losers, and the first-to-last turnover.
-- **Plots:** `timeseries.png` and `species_trends.png`.
+Each run writes tidy tables with the metrics per group and bin (`bin_metrics.csv`), the trend tests (`trends.csv`),
+the status and reporting rates of each species (`species_trends.csv`, `species_by_bin.csv`), turnover
+(`turnover.csv`), species gained and lost (`species_changes.csv`) and the filtered records (`records.csv`). A summary
+in `summary.json` and `summary.csv` gives the parameters, data sources, filtering counts, headline trends and the
+ten strongest winners and losers. Two figures, `timeseries.png` and `species_trends.png`, show the main results at a
+glance.
 
 ## Planned future updates
 
-- A modified Mann-Kendall test that allows for autocorrelation (Hamed & Rao), and a multiple-testing correction for
-  species trends.
-- Coverage-based rarefaction (Chao & Jost) as an alternative to rarefying to a fixed number of records.
-- Spatial stratification within the area (for example grid cells), to separate shifts in where sampling happens from
-  real change.
-- The GBIF download API for queries over the 100,000-record limit of the search API.
-- A stand-alone Argo manifest and RO-Crate for BMD and NaaVRE workflows.
+A modified Mann-Kendall test (Hamed and Rao) will allow for autocorrelation between bins, and a multiple-testing
+correction will make species results more robust. Coverage-based rarefaction (Chao and Jost) will be offered as an
+alternative to a fixed sample size. Splitting the area into grid cells will separate real change from shifts in
+where sampling takes place. The GBIF download service will lift the 100,000-record limit of GBIF searches. A
+stand-alone Argo manifest and RO-Crate will let the tool run directly in BMD and NaaVRE workflows.
 
 ## Policy relevance
 
-- **MSFD** (2008/56/EC; Decision (EU) 2017/848): status and trends of species groups under Descriptor 1, Art. 8
-  assessments and Art. 11 monitoring.
-- **Habitats and Birds Directives**: observed change in listed species, which can support Art. 17 reporting on
-  species' future prospects.
-- **Regional assessments**: OSPAR Quality Status Report and HELCOM HOLAS.
-- **Natura 2000 and the Common Fisheries Policy**: following the effect of site measures, such as the Dogger Bank
-  bottom-gear ban.
-
-**Limitations.** Most of the data are presence-only records. Rarefaction and reporting rates reduce the effect of
-changing sampling effort but do not remove it. Treat the results as screening evidence of change, not as stock or
-population assessments.
+The tool gives evidence on the status and trends of species groups. The Marine Strategy Framework Directive
+(2008/56/EC; Decision (EU) 2017/848) needs this evidence for Descriptor 1 (biodiversity), in its Article 8
+assessments and Article 11 monitoring. Observed change in species listed under the Habitats and Birds Directives can
+support Article 17 reporting. The results can also feed the OSPAR Quality Status Report and HELCOM HOLAS, and help
+follow measures in Natura 2000 sites and under the Common Fisheries Policy, such as the Dogger Bank bottom-gear ban.
+Because most data are presence-only records, changes in sampling effort are reduced but not removed. The results are
+screening evidence of change, not stock or population assessments.

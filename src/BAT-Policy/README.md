@@ -181,6 +181,7 @@ run on a cluster.
 
 | Path | Purpose |
 |---|---|
+| `DESCRIPTION.md` | One-page description: overview, status, features, inputs, methods, outputs, planned updates, policy relevance |
 | `PLAN-BATs_for_policy.md` | The plan this folder implements (all BAT outputs → policy uses, use cases, gaps, roadmap) |
 | `policy_aggregator.py` | The aggregator |
 | `policy_aggregator.drawio`, `.drawio.png` | Data-flow diagram of the aggregator (draw.io source and PNG export) |

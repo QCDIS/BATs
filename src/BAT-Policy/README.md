@@ -25,7 +25,7 @@ run_sdm_batch.py   BAT-marine_habitat_      BAT-temporal_trends       BAT-eDNA_P
 
 ![Data flow of policy_aggregator.py](policy_aggregator.drawio-1.%20Run%20flow.png)
 
-The full diagram, with the function behind every step, is [policy_aggregator.drawio](policy_aggregator.drawio) (open it in draw.io / diagrams.net; the PNG above is its export).
+The full diagram, with the function behind every step, is [policy_aggregator.drawio](policy_aggregator.drawio) (open it in draw.io / diagrams.net; the PNG above is its export of page 1). Page 3 is a simplified overview for reports: [policy_aggregator.drawio-3. Overview (report).png](policy_aggregator.drawio-3.%20Overview%20(report).png).
 
 The EU legal and policy framework these outputs can feed (Habitats/Birds Directives, MSFD, Nature Restoration Regulation, 30x30, CFP, regional seas, …), with a sourced findings table (status Dec 2026), is in [docs/DOCS-policy_eu_marine_biodiversity.md](../../docs/DOCS-policy_eu_marine_biodiversity.md) ([single-page HTML](../../docs/DOCS-policy_eu_marine_biodiversity.html)).
 
@@ -184,7 +184,7 @@ run on a cluster.
 | `DESCRIPTION.md` | One-page description: overview, status, features, inputs, methods, outputs, planned updates, policy relevance |
 | `PLAN.md` | The plan this folder implements (all BAT outputs → policy uses, use cases, gaps, roadmap) |
 | `policy_aggregator.py` | The aggregator |
-| `policy_aggregator.drawio`, `policy_aggregator.drawio-1. Run flow.png` | Data-flow diagram of the aggregator (draw.io source and PNG export) |
+| `policy_aggregator.drawio`, `policy_aggregator.drawio-1. Run flow.png`, `policy_aggregator.drawio-3. Overview (report).png` | draw.io diagram of the aggregator: run flow (page 1), simplified overview for reports (page 3), with their PNG exports |
 | `fetch_aois.py`, `aoi/` | AOI library and its builder |
 | `run_sdm_batch.py` | SDM batch over the protected list |
 | `run_pilot.sh`, `pilot_runs/`, `policy_output/` | Pilot reproduction script, BAT runs, aggregated outputs |

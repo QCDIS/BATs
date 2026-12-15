@@ -1,0 +1,5 @@
+validation_runs*/
+scenario_runs*/
+**/__pycache__/
+*.pyc
+data/integration/

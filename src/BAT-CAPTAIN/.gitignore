@@ -1,0 +1,4 @@
+# simulated systems (~50 MB each) are re-created from the seed by run_validation.sh
+validation_runs*/**/inputs/sim/pickles/*.pkl
+# the pretrained CAPTAIN models are training logs (.log): keep them despite the root *.log rule
+!data/models/*.log

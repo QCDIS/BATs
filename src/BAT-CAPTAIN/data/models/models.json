@@ -1,0 +1,81 @@
+{
+  "source": "Zenodo record 5643665, trained_models.zip (md5 dec55065a390e8024bc909955192dcde), CC BY 4.0",
+  "models": {
+    "full_species_monitoring": {
+      "file": "full_species_monitoring_n4-2.log",
+      "obs_mode": 1,
+      "n_nodes": [
+        4,
+        2
+      ],
+      "observe_policy": 1,
+      "reward_mode": 0,
+      "trained_for": [
+        "species_loss"
+      ],
+      "description": "full species monitoring every step, one unit per step; minimise species loss",
+      "sha256": "158e3ed7e31877a1512acdd9636b2f4904dcc9f6964a6d49f21bcc878918da6d"
+    },
+    "citizen_science": {
+      "file": "citizen_science_d4_n4-2.log",
+      "obs_mode": 2,
+      "n_nodes": [
+        4,
+        2
+      ],
+      "observe_policy": 1,
+      "reward_mode": 0,
+      "trained_for": [
+        "species_loss"
+      ],
+      "description": "citizen-science monitoring (species counts only), one unit per step; minimise species loss",
+      "sha256": "ecec9506ec66573450f839657703bc2a7e281a0606ee7724df9c63f9d4bf54f9"
+    },
+    "value_monitoring": {
+      "file": "value_d4_n4-2.log",
+      "obs_mode": 4,
+      "n_nodes": [
+        4,
+        2
+      ],
+      "observe_policy": 1,
+      "reward_mode": 1,
+      "trained_for": [
+        "value_loss"
+      ],
+      "description": "species-value monitoring, one unit per step; minimise value loss",
+      "sha256": "a02adf573edb82b6ab5d79dafa6bc7c0ef33b14204200a34362aa55aabff4073"
+    },
+    "area_monitoring": {
+      "file": "area_d4_n4-0.log",
+      "obs_mode": 5,
+      "n_nodes": [
+        4,
+        0
+      ],
+      "observe_policy": 1,
+      "reward_mode": 2,
+      "trained_for": [
+        "area",
+        "area_target"
+      ],
+      "description": "cost/area monitoring, one unit per step; maximise protected area",
+      "sha256": "2c416aa9f2e323ef22cde567c7f73d7e04a000e779f241c046ef0f273d3c0ddd"
+    },
+    "full_monitor_protect_at_once": {
+      "file": "full_monitor_protect_at_once_d4_n8-0.log",
+      "obs_mode": 1,
+      "n_nodes": [
+        8,
+        0
+      ],
+      "observe_policy": 2,
+      "reward_mode": 0,
+      "trained_for": [
+        "species_target"
+      ],
+      "description": "full monitoring, whole budget spent at once after monitoring; minimise species loss (the model CAPTAIN's empirical notebook uses)",
+      "sha256": "72627df4d45eb51856ef2698f0f1113a69425253be27d64bdc286bfa1cd18235"
+    }
+  }
+}

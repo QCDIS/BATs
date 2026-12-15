@@ -1,0 +1,59 @@
+### docker build
+build exit=0
+bmd-bat-captain:1.0.0 1.11GB
+### pytest offline (--network none)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+35 passed, 2 skipped, 2 warnings in 5.35s
+### pytest integration (network, CAPTAIN_RUN_INTEGRATION=1)
+tests/test_integration.py::test_bundled_models_match_zenodo PASSED       [ 50%]
+tests/test_integration.py::test_madagascar_subset PASSED                 [100%]
+============================== 2 passed in 50.76s ==============================
+### simulated runs (CAPTAIN system 50x50 cells, 100 species, 5x5-cell units, 20 steps)
+sim_species_loss exit=0  (204 s)  args: 
+sim_value_loss exit=0  (127 s)  args: --objective value_loss --replicates 3
+sim_area_target exit=0  (147 s)  args: --objective area_target --target 0.08 --replicates 3
+### empirical runs on the bundled synthetic sample (144 PUs, 30 species, 9 locked in)
+emp_sample_species_target exit=0  (5 s)  args: --mode empirical --species-input /app/data/sample_empirical/puvsp.csv --planning-units /app/data/sample_empirical/planning_units.csv --cost /app/data/sample_empirical/pu.csv --locked-in /app/data/sample_empirical/locked_in.geojson --replicates 10
+emp_sample_species_target2 exit=0  (6 s)  args: --mode empirical --species-input /app/data/sample_empirical/puvsp.csv --planning-units /app/data/sample_empirical/planning_units.csv --cost /app/data/sample_empirical/pu.csv --locked-in /app/data/sample_empirical/locked_in.geojson --replicates 10
+reproducibility: identical selections.csv for the same seed
+emp_sample_stop_target exit=0  (5 s)  args: --mode empirical --species-input /app/data/sample_empirical/puvsp.csv --planning-units /app/data/sample_empirical/planning_units.csv --cost /app/data/sample_empirical/pu.csv --locked-in /app/data/sample_empirical/locked_in.geojson --stop target --budget 0.5 --replicates 3
+emp_sample_area_target exit=0  (5 s)  args: --mode empirical --species-input /app/data/sample_empirical/puvsp.csv --planning-units /app/data/sample_empirical/planning_units.csv --cost /app/data/sample_empirical/pu.csv --locked-in /app/data/sample_empirical/locked_in.geojson --objective area_target --target 0.3 --budget 0.5 --replicates 3
+emp_sample_area exit=0  (6 s)  args: --mode empirical --species-input /app/data/sample_empirical/puvsp.csv --planning-units /app/data/sample_empirical/planning_units.csv --cost /app/data/sample_empirical/pu.csv --locked-in /app/data/sample_empirical/locked_in.geojson --objective area --replicates 3 --cost uniform
+### env-only run (Argo style)
+env_only_sample exit=0
+### real data: BAT-SDM_MPAEU current habitat suitability for 33 protected taxa over 2.26,53.88,4.76,56.15 (network)
+SDM runs ok: 30 / 33
+### CAPTAIN on the SDM outputs: 0.1 deg PUs, cost = area, Doggersbank (NL2008001) locked in
+sdm_doggersbank_species_target exit=0  (10 s)  args: --mode empirical --species-input /sdm --aoi=2.26,53.88,4.76,56.15 --pu-size 0.1 --locked-in /aoi/NL2008001.geojson --target 0.3 --budget 0.1 --replicates 5
+sdm_doggersbank_area_target exit=0  (9 s)  args: --mode empirical --species-input /sdm --aoi=2.26,53.88,4.76,56.15 --pu-size 0.1 --locked-in /aoi/NL2008001.geojson --objective area_target --target 0.3 --budget 0.3 --replicates 3
+### error handling
+err_budget_zero exit=2  (2 s)  args: --budget 0
+err_objective exit=2  (2 s)  args: --objective nonsense
+err_mode_objective exit=2  (2 s)  args: --objective species_target
+err_missing_model exit=3  (3 s)  args: --model /app/data/models/missing.log
+err_missing_input exit=3  (6 s)  args: --mode empirical --species-input /app/data/none.csv
+err_aoi_no_units exit=3  (5 s)  args: --mode empirical --species-input /app/data/sample_empirical/puvsp.csv --planning-units /app/data/sample_empirical/planning_units.csv --cost /app/data/sample_empirical/pu.csv --locked-in /app/data/sample_empirical/locked_in.geojson --aoi 10,40,11,41
+err_budget_too_low exit=2  (5 s)  args: --mode empirical --species-input /app/data/sample_empirical/puvsp.csv --planning-units /app/data/sample_empirical/planning_units.csv --cost /app/data/sample_empirical/pu.csv --locked-in /app/data/sample_empirical/locked_in.geojson --budget 0.00001
+  err_budget_zero: ERROR invalid input: budget must be > 0, got 0.0
+  err_objective:                       [--log-level {DEBUG,INFO,WARNING,ERROR}] [--version]
+  err_mode_objective: ERROR invalid input: objective 'species_target' is not available in simulated mode (only empirical)
+  err_missing_model: ERROR not found: model '/app/data/models/missing.log' is neither a registry key (['area_monitoring', 'citizen_science', 'full_monitor_protect_at_once', 'full_species_monitoring', 'value_monitoring']) nor an existing file
+  err_missing_input: ERROR not found: species input not found: /app/data/none.csv
+  err_aoi_no_units: ERROR not found: no planning units with species inside the AOI
+  err_budget_too_low: ERROR invalid input: budget 0.1981 is below the cheapest planning unit (85.61)
+### independent validation (tests/validate_outputs.py)
+validate exit=0  229 PASS, 0 FAIL
+229 PASS, 0 FAIL
+### results (objective metric: captain vs best baseline)
+  sim_species_loss: units=100 species=100 budget=55  species_lost(min): {'captain': 19.8, 'random': 21.8, 'greedy': 20.0}  target_met=None  runtime=201.21s
+  sim_value_loss: units=100 species=100 budget=55  value_lost_fraction(min): {'captain': 0.327, 'random': 0.4314, 'greedy': 0.3448}  target_met=None  runtime=125.53s
+  sim_area_target: units=100 species=100 budget=55  cost_spent(min): {'captain': 41.4457, 'random': 54.0766, 'greedy': 41.4457}  target_met=True  runtime=145.35s
+  emp_sample_species_target: units=144 species=30 budget=2180  species_target_met(max): {'captain': 16.1, 'random': 14.2, 'greedy': 17.8, 'greedy_complementarity': 22.6}  target_met=False  runtime=3.15s
+  emp_sample_stop_target: units=144 species=30 budget=9907  species_target_met(max): {'captain': 27.6667, 'random': 26.3333, 'greedy': 27.6667, 'greedy_complementarity': 22.3333}  target_met=False  runtime=2.66s
+  emp_sample_area_target: units=144 species=30 budget=9907  cost_spent(min): {'captain': 3552.442, 'random': 5329.6917, 'greedy': 3557.916, 'greedy_complementarity': 3557.916}  target_met=True  runtime=2.8s
+  emp_sample_area: units=144 species=30 budget=14.85  area_protected_fraction(max): {'captain': 0.1603, 'random': 0.1592, 'greedy': 0.1603, 'greedy_complementarity': 0.1603}  target_met=None  runtime=3.08s
+  env_only_sample: units=144 species=30 budget=4135  species_target_met(max): {'captain': 22.0, 'random': 21.0, 'greedy': 15.3333, 'greedy_complementarity': 25.6667}  target_met=False  runtime=3.36s
+  sdm_doggersbank_species_target: units=598 species=21 budget=3521  species_target_met(max): {'captain': 0.0, 'random': 0.4, 'greedy': 1.0, 'greedy_complementarity': 1.0}  target_met=False  runtime=8.66s
+  sdm_doggersbank_area_target: units=598 species=21 budget=1.056e+04  cost_spent(min): {'captain': 7283.6542, 'random': 7277.8263, 'greedy': 7266.3955, 'greedy_complementarity': 7266.3955}  target_met=True  runtime=7.12s
+### leftover containers: 0

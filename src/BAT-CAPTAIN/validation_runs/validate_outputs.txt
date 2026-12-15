@@ -1,0 +1,231 @@
+PASS sim_species_loss: summary.json has all required keys
+PASS sim_species_loss: schema_version 1
+PASS sim_species_loss: all listed outputs exist 
+PASS sim_species_loss: objective metric species_lost has direction min
+PASS sim_species_loss: best baseline value recomputed (greedy)
+PASS sim_species_loss: improvement vs best baseline recomputed
+PASS sim_species_loss: every policy/replicate - budget
+PASS sim_species_loss: every policy/replicate - cost
+PASS sim_species_loss: every policy/replicate - units
+PASS sim_species_loss: every policy/replicate - start
+PASS sim_species_loss: every policy/replicate - unique
+PASS sim_species_loss: every policy/replicate - traj_len
+PASS sim_species_loss: every policy/replicate - traj_mono
+PASS sim_species_loss: every policy/replicate - species
+PASS sim_species_loss: every policy/replicate - extant_end
+PASS sim_species_loss: captain has one row per replicate
+PASS sim_species_loss: random has one row per replicate
+PASS sim_species_loss: greedy has one row per replicate
+PASS sim_species_loss: summary.json results are the replicate means of policy_comparison.csv
+PASS sim_value_loss: summary.json has all required keys
+PASS sim_value_loss: schema_version 1
+PASS sim_value_loss: all listed outputs exist 
+PASS sim_value_loss: objective metric value_lost_fraction has direction min
+PASS sim_value_loss: best baseline value recomputed (greedy)
+PASS sim_value_loss: improvement vs best baseline recomputed
+PASS sim_value_loss: every policy/replicate - budget
+PASS sim_value_loss: every policy/replicate - cost
+PASS sim_value_loss: every policy/replicate - units
+PASS sim_value_loss: every policy/replicate - start
+PASS sim_value_loss: every policy/replicate - unique
+PASS sim_value_loss: every policy/replicate - traj_len
+PASS sim_value_loss: every policy/replicate - traj_mono
+PASS sim_value_loss: every policy/replicate - species
+PASS sim_value_loss: every policy/replicate - extant_end
+PASS sim_value_loss: captain has one row per replicate
+PASS sim_value_loss: random has one row per replicate
+PASS sim_value_loss: greedy has one row per replicate
+PASS sim_value_loss: summary.json results are the replicate means of policy_comparison.csv
+PASS sim_area_target: summary.json has all required keys
+PASS sim_area_target: schema_version 1
+PASS sim_area_target: all listed outputs exist 
+PASS sim_area_target: objective metric cost_spent has direction min
+PASS sim_area_target: best baseline value recomputed (greedy)
+PASS sim_area_target: improvement vs best baseline recomputed
+PASS sim_area_target: every policy/replicate - budget
+PASS sim_area_target: every policy/replicate - cost
+PASS sim_area_target: every policy/replicate - units
+PASS sim_area_target: every policy/replicate - start
+PASS sim_area_target: every policy/replicate - unique
+PASS sim_area_target: every policy/replicate - traj_len
+PASS sim_area_target: every policy/replicate - traj_mono
+PASS sim_area_target: every policy/replicate - species
+PASS sim_area_target: every policy/replicate - extant_end
+PASS sim_area_target: captain has one row per replicate
+PASS sim_area_target: random has one row per replicate
+PASS sim_area_target: greedy has one row per replicate
+PASS sim_area_target: summary.json results are the replicate means of policy_comparison.csv
+PASS emp_sample_species_target: summary.json has all required keys
+PASS emp_sample_species_target: schema_version 1
+PASS emp_sample_species_target: all listed outputs exist 
+PASS emp_sample_species_target: objective metric species_target_met has direction max
+PASS emp_sample_species_target: best baseline value recomputed (greedy_complementarity)
+PASS emp_sample_species_target: improvement vs best baseline recomputed
+PASS emp_sample_species_target: locked-in units agree in pu.csv
+PASS emp_sample_species_target: n_locked_in = 9
+PASS emp_sample_species_target: n_species = 30
+PASS emp_sample_species_target: budget = fraction x cost of unlocked units
+PASS emp_sample_species_target: every policy/replicate - budget
+PASS emp_sample_species_target: every policy/replicate - unique
+PASS emp_sample_species_target: every policy/replicate - locked
+PASS emp_sample_species_target: every policy/replicate - cost
+PASS emp_sample_species_target: every policy/replicate - units
+PASS emp_sample_species_target: every policy/replicate - area
+PASS emp_sample_species_target: every policy/replicate - species
+PASS emp_sample_species_target: every policy/replicate - rank
+PASS emp_sample_species_target: captain has one row per replicate
+PASS emp_sample_species_target: random has one row per replicate
+PASS emp_sample_species_target: greedy has one row per replicate
+PASS emp_sample_species_target: greedy_complementarity has one row per replicate
+PASS emp_sample_species_target: summary.json results are the replicate means of policy_comparison.csv
+PASS emp_sample_species_target: selection frequencies = count / replicates (captain)
+PASS emp_sample_stop_target: summary.json has all required keys
+PASS emp_sample_stop_target: schema_version 1
+PASS emp_sample_stop_target: all listed outputs exist 
+PASS emp_sample_stop_target: objective metric species_target_met has direction max
+PASS emp_sample_stop_target: best baseline value recomputed (greedy)
+PASS emp_sample_stop_target: improvement vs best baseline recomputed
+PASS emp_sample_stop_target: locked-in units agree in pu.csv
+PASS emp_sample_stop_target: n_locked_in = 9
+PASS emp_sample_stop_target: n_species = 30
+PASS emp_sample_stop_target: budget = fraction x cost of unlocked units
+PASS emp_sample_stop_target: every policy/replicate - budget
+PASS emp_sample_stop_target: every policy/replicate - unique
+PASS emp_sample_stop_target: every policy/replicate - locked
+PASS emp_sample_stop_target: every policy/replicate - cost
+PASS emp_sample_stop_target: every policy/replicate - units
+PASS emp_sample_stop_target: every policy/replicate - area
+PASS emp_sample_stop_target: every policy/replicate - species
+PASS emp_sample_stop_target: every policy/replicate - rank
+PASS emp_sample_stop_target: captain has one row per replicate
+PASS emp_sample_stop_target: random has one row per replicate
+PASS emp_sample_stop_target: greedy has one row per replicate
+PASS emp_sample_stop_target: greedy_complementarity has one row per replicate
+PASS emp_sample_stop_target: summary.json results are the replicate means of policy_comparison.csv
+PASS emp_sample_stop_target: selection frequencies = count / replicates (captain)
+PASS emp_sample_area_target: summary.json has all required keys
+PASS emp_sample_area_target: schema_version 1
+PASS emp_sample_area_target: all listed outputs exist 
+PASS emp_sample_area_target: objective metric cost_spent has direction min
+PASS emp_sample_area_target: best baseline value recomputed (greedy)
+PASS emp_sample_area_target: improvement vs best baseline recomputed
+PASS emp_sample_area_target: locked-in units agree in pu.csv
+PASS emp_sample_area_target: n_locked_in = 9
+PASS emp_sample_area_target: n_species = 30
+PASS emp_sample_area_target: budget = fraction x cost of unlocked units
+PASS emp_sample_area_target: every policy/replicate - budget
+PASS emp_sample_area_target: every policy/replicate - unique
+PASS emp_sample_area_target: every policy/replicate - locked
+PASS emp_sample_area_target: every policy/replicate - cost
+PASS emp_sample_area_target: every policy/replicate - units
+PASS emp_sample_area_target: every policy/replicate - area
+PASS emp_sample_area_target: every policy/replicate - species
+PASS emp_sample_area_target: every policy/replicate - rank
+PASS emp_sample_area_target: area target_met consistent
+PASS emp_sample_area_target: captain has one row per replicate
+PASS emp_sample_area_target: random has one row per replicate
+PASS emp_sample_area_target: greedy has one row per replicate
+PASS emp_sample_area_target: greedy_complementarity has one row per replicate
+PASS emp_sample_area_target: summary.json results are the replicate means of policy_comparison.csv
+PASS emp_sample_area_target: selection frequencies = count / replicates (captain)
+PASS emp_sample_area: summary.json has all required keys
+PASS emp_sample_area: schema_version 1
+PASS emp_sample_area: all listed outputs exist 
+PASS emp_sample_area: objective metric area_protected_fraction has direction max
+PASS emp_sample_area: best baseline value recomputed (greedy)
+PASS emp_sample_area: improvement vs best baseline recomputed
+PASS emp_sample_area: locked-in units agree in pu.csv
+PASS emp_sample_area: n_locked_in = 9
+PASS emp_sample_area: n_species = 30
+PASS emp_sample_area: budget = fraction x cost of unlocked units
+PASS emp_sample_area: every policy/replicate - budget
+PASS emp_sample_area: every policy/replicate - unique
+PASS emp_sample_area: every policy/replicate - locked
+PASS emp_sample_area: every policy/replicate - cost
+PASS emp_sample_area: every policy/replicate - units
+PASS emp_sample_area: every policy/replicate - area
+PASS emp_sample_area: every policy/replicate - species
+PASS emp_sample_area: every policy/replicate - rank
+PASS emp_sample_area: captain has one row per replicate
+PASS emp_sample_area: random has one row per replicate
+PASS emp_sample_area: greedy has one row per replicate
+PASS emp_sample_area: greedy_complementarity has one row per replicate
+PASS emp_sample_area: summary.json results are the replicate means of policy_comparison.csv
+PASS emp_sample_area: selection frequencies = count / replicates (captain)
+PASS env_only_sample: summary.json has all required keys
+PASS env_only_sample: schema_version 1
+PASS env_only_sample: all listed outputs exist 
+PASS env_only_sample: objective metric species_target_met has direction max
+PASS env_only_sample: best baseline value recomputed (greedy_complementarity)
+PASS env_only_sample: improvement vs best baseline recomputed
+PASS env_only_sample: locked-in units agree in pu.csv
+PASS env_only_sample: n_locked_in = 0
+PASS env_only_sample: n_species = 30
+PASS env_only_sample: budget = fraction x cost of unlocked units
+PASS env_only_sample: every policy/replicate - budget
+PASS env_only_sample: every policy/replicate - unique
+PASS env_only_sample: every policy/replicate - locked
+PASS env_only_sample: every policy/replicate - cost
+PASS env_only_sample: every policy/replicate - units
+PASS env_only_sample: every policy/replicate - area
+PASS env_only_sample: every policy/replicate - species
+PASS env_only_sample: every policy/replicate - rank
+PASS env_only_sample: captain has one row per replicate
+PASS env_only_sample: random has one row per replicate
+PASS env_only_sample: greedy has one row per replicate
+PASS env_only_sample: greedy_complementarity has one row per replicate
+PASS env_only_sample: summary.json results are the replicate means of policy_comparison.csv
+PASS env_only_sample: selection frequencies = count / replicates (captain)
+PASS sdm_doggersbank_species_target: summary.json has all required keys
+PASS sdm_doggersbank_species_target: schema_version 1
+PASS sdm_doggersbank_species_target: all listed outputs exist 
+PASS sdm_doggersbank_species_target: objective metric species_target_met has direction max
+PASS sdm_doggersbank_species_target: best baseline value recomputed (greedy)
+PASS sdm_doggersbank_species_target: improvement vs best baseline recomputed
+PASS sdm_doggersbank_species_target: locked-in units agree in pu.csv
+PASS sdm_doggersbank_species_target: n_locked_in = 67
+PASS sdm_doggersbank_species_target: n_species = 21
+PASS sdm_doggersbank_species_target: budget = fraction x cost of unlocked units
+PASS sdm_doggersbank_species_target: every policy/replicate - budget
+PASS sdm_doggersbank_species_target: every policy/replicate - unique
+PASS sdm_doggersbank_species_target: every policy/replicate - locked
+PASS sdm_doggersbank_species_target: every policy/replicate - cost
+PASS sdm_doggersbank_species_target: every policy/replicate - units
+PASS sdm_doggersbank_species_target: every policy/replicate - area
+PASS sdm_doggersbank_species_target: every policy/replicate - species
+PASS sdm_doggersbank_species_target: every policy/replicate - rank
+PASS sdm_doggersbank_species_target: captain has one row per replicate
+PASS sdm_doggersbank_species_target: random has one row per replicate
+PASS sdm_doggersbank_species_target: greedy has one row per replicate
+PASS sdm_doggersbank_species_target: greedy_complementarity has one row per replicate
+PASS sdm_doggersbank_species_target: summary.json results are the replicate means of policy_comparison.csv
+PASS sdm_doggersbank_species_target: selection frequencies = count / replicates (captain)
+PASS sdm_doggersbank_species_target: priority_cog.tif = selection frequency x 100 at every PU
+PASS sdm_doggersbank_area_target: summary.json has all required keys
+PASS sdm_doggersbank_area_target: schema_version 1
+PASS sdm_doggersbank_area_target: all listed outputs exist 
+PASS sdm_doggersbank_area_target: objective metric cost_spent has direction min
+PASS sdm_doggersbank_area_target: best baseline value recomputed (greedy)
+PASS sdm_doggersbank_area_target: improvement vs best baseline recomputed
+PASS sdm_doggersbank_area_target: locked-in units agree in pu.csv
+PASS sdm_doggersbank_area_target: n_locked_in = 67
+PASS sdm_doggersbank_area_target: n_species = 21
+PASS sdm_doggersbank_area_target: budget = fraction x cost of unlocked units
+PASS sdm_doggersbank_area_target: every policy/replicate - budget
+PASS sdm_doggersbank_area_target: every policy/replicate - unique
+PASS sdm_doggersbank_area_target: every policy/replicate - locked
+PASS sdm_doggersbank_area_target: every policy/replicate - cost
+PASS sdm_doggersbank_area_target: every policy/replicate - units
+PASS sdm_doggersbank_area_target: every policy/replicate - area
+PASS sdm_doggersbank_area_target: every policy/replicate - species
+PASS sdm_doggersbank_area_target: every policy/replicate - rank
+PASS sdm_doggersbank_area_target: area target_met consistent
+PASS sdm_doggersbank_area_target: captain has one row per replicate
+PASS sdm_doggersbank_area_target: random has one row per replicate
+PASS sdm_doggersbank_area_target: greedy has one row per replicate
+PASS sdm_doggersbank_area_target: greedy_complementarity has one row per replicate
+PASS sdm_doggersbank_area_target: summary.json results are the replicate means of policy_comparison.csv
+PASS sdm_doggersbank_area_target: selection frequencies = count / replicates (captain)
+PASS sdm_doggersbank_area_target: priority_cog.tif = selection frequency x 100 at every PU
+
+229 PASS, 0 FAIL

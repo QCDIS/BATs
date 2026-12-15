@@ -436,6 +436,21 @@ optimiser are plain numpy. numba accelerates the cell initialisation and the dis
 - `rewardMode=3` (PD) is labelled untested.
 - `OBSERVE_COST` / `NOOBSERVE_COST` are marked "currently not used".
 
+Found while implementing BAT-CAPTAIN. Each is confirmed by a test in `tests/test_unit.py`; the workarounds are in
+the wrapper, see [REPORT.md](REPORT.md) §4:
+
+- `load_policy_empirical` (`empirical_env_setup.py:105`) takes every column from the first `coeff_` onwards,
+  which includes `threshold_0`, and then appends the threshold again. The empirical policy's last-layer weights are
+  therefore shifted by one column. The simulation loader `_run_policy_init` does this correctly.
+- `EmpiricalGrid.update_protection_matrix` uses `if indx:`, which is false for PU index 0. In
+  `run_policy_empirical`, PU 0 is then "protected" and paid for again and again until the budget runs out.
+- `PolicyNN.probs` returns a flat distribution when all probability underflows on already protected units. The
+  runners also add 1e-20 before masking unaffordable units. In both cases argmax then picks units in index order.
+- `simulate_biodiv_env` passes `observePolicy` as an int to `BioDivEnv`. `BioDivEnv` compares it with the
+  `RunMode` enum, so none of the ORACLE / PROTECTATONCE branches run.
+- `runOptimPolicy` does not mask unaffordable units. A deterministic policy whose top unit is too expensive wastes
+  its steps.
+
 **Notebooks vs code**
 
 - `Analysis_empirical_data.ipynb` uses `summarize_policy_empirical`, `FractionConservationTarget`,

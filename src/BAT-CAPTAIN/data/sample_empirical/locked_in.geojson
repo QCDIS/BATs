@@ -1,0 +1,1 @@
+{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"name": "MPA"}, "geometry": {"type": "Polygon", "coordinates": [[[3.0, 54.85], [3.32, 54.85], [3.32, 55.2], [3.0, 55.2], [3.0, 54.85]]]}}]}

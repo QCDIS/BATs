@@ -1,8 +1,9 @@
 # BAT-CAPTAIN: implementation plan
 
-**Status:** plan only, for review. Nothing is implemented yet. Written on 2026-12-15 from the upstream trees
-`src/BIO-captain-project-main` (CAPTAIN 0.1.15, `captain/__init__.py`) and `src/BIO-captain-notebooks-main`.
-Neither tree is edited by this plan or by the BAT.
+**Status:** implemented on 2026-12-15 as `captain_planning.py` (see [README.md](README.md), the deviations from this
+plan in [REPORT.md](REPORT.md) §3, and the results in [VALIDATION.md](VALIDATION.md)). The plan below is kept as
+written. It was written on 2026-12-15 from the upstream trees `src/BIO-captain-project-main` (CAPTAIN 0.1.15,
+`captain/__init__.py`) and `src/BIO-captain-notebooks-main`. Neither tree is edited by this plan or by the BAT.
 
 ---
 

@@ -1,0 +1,270 @@
+{
+  "tool": "bmd-bat-captain",
+  "version": "1.0.0",
+  "schema_version": 1,
+  "run": {
+    "started_utc": "2026-12-15T13:52:06+00:00",
+    "runtime_s": 3.08,
+    "seed": 1234,
+    "captain_version": "0.1.15",
+    "python": "3.10.22",
+    "numpy": "1.21.6"
+  },
+  "parameters": {
+    "mode": "empirical",
+    "objective": "area",
+    "budget": 0.11,
+    "budget_mode": "fraction",
+    "target": null,
+    "stop": "budget",
+    "aoi": null,
+    "pu_size": 0.1,
+    "species_input": "/app/data/sample_empirical/puvsp.csv",
+    "planning_units": "/app/data/sample_empirical/planning_units.csv",
+    "scenario": "current",
+    "species_list": "/app/data/eu_protected_marine_species.csv",
+    "amount": "suitability",
+    "suit_threshold": 50.0,
+    "cost": "uniform",
+    "locked_in": "/app/data/sample_empirical/locked_in.geojson",
+    "lock_overlap": 0.5,
+    "uncertainty": 0.95,
+    "update_features": 10,
+    "time_steps": 20,
+    "start_protecting": 3,
+    "model": "auto",
+    "model_dir": "/app/data/models",
+    "deterministic": true,
+    "replicates": 3,
+    "baselines": [
+      "random",
+      "greedy",
+      "greedy_complementarity"
+    ],
+    "seed": 1234,
+    "sim_file": null,
+    "sim_grid": 50,
+    "sim_species": 100,
+    "sim_capacity": 200,
+    "sim_resolution": 5,
+    "disturbance_mode": 4,
+    "climate_mode": 3,
+    "quicklook": true,
+    "output_dir": "/output",
+    "log_level": "INFO"
+  },
+  "inputs": {
+    "n_planning_units": 144,
+    "n_species": 30,
+    "n_locked_in": 9,
+    "total_cost": 144.0,
+    "total_cost_unlocked": 135.0,
+    "total_area": 10336.896,
+    "area_unit": "km2",
+    "aoi": null,
+    "pu_grid": null,
+    "sources": [
+      {
+        "name": "species amounts (puvsp)",
+        "path": "/app/data/sample_empirical/puvsp.csv"
+      },
+      {
+        "name": "planning units",
+        "path": "/app/data/sample_empirical/planning_units.csv"
+      },
+      {
+        "name": "cost = 1 per planning unit",
+        "path": "uniform"
+      }
+    ],
+    "locked_in_only": {
+      "cost_spent": 0.0,
+      "units_protected": 0,
+      "area_protected_km2": 638.907,
+      "area_protected_fraction": 0.06180839973624577,
+      "species_target_met": 2,
+      "species_target_met_fraction": 0.06666666666666667,
+      "mean_species_share_protected": 0.02678185169670563,
+      "species_lost": null,
+      "value_lost_fraction": null
+    }
+  },
+  "budget": {
+    "requested": 0.11,
+    "mode": "fraction",
+    "absolute": 14.85,
+    "captain_internal": 14.85,
+    "total_cost_of_all_units": 135.0,
+    "unit": "cost-layer units"
+  },
+  "model": {
+    "key": "area_monitoring",
+    "file": "area_d4_n4-0.log",
+    "obs_mode": 5,
+    "n_nodes": [
+      4,
+      0
+    ],
+    "n_features": 2,
+    "n_parameters": 12,
+    "epochs": 1000,
+    "last_epoch_reward": 8.0,
+    "trained_for": [
+      "area",
+      "area_target"
+    ],
+    "observe_policy": 1,
+    "reward_mode": 2,
+    "sha256": "2c416aa9f2e323ef22cde567c7f73d7e04a000e779f241c046ef0f273d3c0ddd",
+    "source": "Zenodo 10.5281/zenodo.5643665 (trained_models.zip), CC BY 4.0"
+  },
+  "results": {
+    "captain": {
+      "replicates": 3,
+      "cost_spent": 14.0,
+      "budget_left": 0.8499999999999996,
+      "units_protected": 14.0,
+      "area_protected_km2": 1657.0829999999994,
+      "area_protected_fraction": 0.1603076010438723,
+      "species_target_met": 11.0,
+      "species_target_met_fraction": 0.36666666666666664,
+      "mean_species_share_protected": 0.19036572621409267,
+      "species_lost": null,
+      "value_lost_fraction": null,
+      "pd_lost_fraction": null,
+      "budget_used_fraction": 0.9427609427609428,
+      "replicate_sd": {
+        "cost_spent": 0.0,
+        "budget_left": 0.0,
+        "units_protected": 0.0,
+        "area_protected_km2": 0.0,
+        "area_protected_fraction": 0.0,
+        "species_target_met": 0.0,
+        "species_target_met_fraction": 0.0,
+        "mean_species_share_protected": 2.7755575615628914e-17,
+        "species_lost": null,
+        "value_lost_fraction": null,
+        "pd_lost_fraction": null
+      }
+    },
+    "random": {
+      "replicates": 3,
+      "cost_spent": 14.0,
+      "budget_left": 0.8499999999999996,
+      "units_protected": 14.0,
+      "area_protected_km2": 1645.233333333333,
+      "area_protected_fraction": 0.15916125433914907,
+      "species_target_met": 14.666666666666666,
+      "species_target_met_fraction": 0.48888888888888893,
+      "mean_species_share_protected": 0.12550226136642204,
+      "species_lost": null,
+      "value_lost_fraction": null,
+      "pd_lost_fraction": null,
+      "budget_used_fraction": 0.9427609427609428,
+      "replicate_sd": {
+        "cost_spent": 0.0,
+        "budget_left": 0.0,
+        "units_protected": 0.0,
+        "area_protected_km2": 1.6193130916807998,
+        "area_protected_fraction": 0.0001566537083937752,
+        "species_target_met": 1.247219128924647,
+        "species_target_met_fraction": 0.0415739709641549,
+        "mean_species_share_protected": 0.030234178413711194,
+        "species_lost": null,
+        "value_lost_fraction": null,
+        "pd_lost_fraction": null
+      }
+    },
+    "greedy": {
+      "replicates": 3,
+      "cost_spent": 14.0,
+      "budget_left": 0.8499999999999996,
+      "units_protected": 14.0,
+      "area_protected_km2": 1657.0829999999994,
+      "area_protected_fraction": 0.1603076010438723,
+      "species_target_met": 11.0,
+      "species_target_met_fraction": 0.36666666666666664,
+      "mean_species_share_protected": 0.19036572621409267,
+      "species_lost": null,
+      "value_lost_fraction": null,
+      "pd_lost_fraction": null,
+      "budget_used_fraction": 0.9427609427609428,
+      "replicate_sd": {
+        "cost_spent": 0.0,
+        "budget_left": 0.0,
+        "units_protected": 0.0,
+        "area_protected_km2": 0.0,
+        "area_protected_fraction": 0.0,
+        "species_target_met": 0.0,
+        "species_target_met_fraction": 0.0,
+        "mean_species_share_protected": 2.7755575615628914e-17,
+        "species_lost": null,
+        "value_lost_fraction": null,
+        "pd_lost_fraction": null
+      }
+    },
+    "greedy_complementarity": {
+      "replicates": 3,
+      "cost_spent": 14.0,
+      "budget_left": 0.8499999999999996,
+      "units_protected": 14.0,
+      "area_protected_km2": 1657.0829999999994,
+      "area_protected_fraction": 0.1603076010438723,
+      "species_target_met": 11.0,
+      "species_target_met_fraction": 0.36666666666666664,
+      "mean_species_share_protected": 0.19036572621409267,
+      "species_lost": null,
+      "value_lost_fraction": null,
+      "pd_lost_fraction": null,
+      "budget_used_fraction": 0.9427609427609428,
+      "replicate_sd": {
+        "cost_spent": 0.0,
+        "budget_left": 0.0,
+        "units_protected": 0.0,
+        "area_protected_km2": 0.0,
+        "area_protected_fraction": 0.0,
+        "species_target_met": 0.0,
+        "species_target_met_fraction": 0.0,
+        "mean_species_share_protected": 2.7755575615628914e-17,
+        "species_lost": null,
+        "value_lost_fraction": null,
+        "pd_lost_fraction": null
+      }
+    }
+  },
+  "objective": {
+    "name": "area",
+    "metric": "area_protected_fraction",
+    "direction": "max",
+    "target": null,
+    "captain_value": 0.1603076010438723,
+    "best_baseline": "greedy",
+    "best_baseline_value": 0.1603076010438723,
+    "improvement_vs_best_baseline": 0.0,
+    "target_met": null,
+    "extra_budget_needed": null
+  },
+  "warnings": [],
+  "outputs": [
+    "summary.json",
+    "summary.csv",
+    "selected_units.csv",
+    "selections.csv",
+    "policy_comparison.csv",
+    "species_outcomes.csv",
+    "captain_stdout.log",
+    "selected_units.geojson",
+    "inputs/",
+    "quicklook.png"
+  ],
+  "licence": {
+    "tool": "Apache-2.0",
+    "captain": "CC BY-NC-ND 4.0 (used unmodified)",
+    "models": "CC BY 4.0 (Zenodo 5643665)",
+    "inputs": "see inputs.sources"
+  },
+  "citation": [
+    "Silvestro D, Goria S, Sterner T, Antonelli A (2022). Improving biodiversity protection through artificial intelligence. Nature Sustainability 5, 415-424. https://doi.org/10.1038/s41893-022-00851-6",
+    "Silvestro D et al. (2021). Supplementary data for: Improving biodiversity protection through artificial intelligence. Zenodo. https://doi.org/10.5281/zenodo.5643665"
+  ]
+}

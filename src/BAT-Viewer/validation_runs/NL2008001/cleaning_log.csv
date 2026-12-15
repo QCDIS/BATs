@@ -1,0 +1,22 @@
+step,source,removed,remaining,rule
+downloaded,GBIF,0,58860,records returned by the service
+downloaded,OBIS,0,50035,records returned by the service
+absence records,GBIF,0,58860,occurrenceStatus absent / absence
+absence records,OBIS,0,50035,occurrenceStatus absent / absence
+no coordinates,GBIF,0,58860,missing decimal latitude/longitude
+no coordinates,OBIS,0,50035,missing decimal latitude/longitude
+coordinate issues,GBIF,0,58860,"GBIF issues: COORDINATE_INVALID, COORDINATE_OUT_OF_RANGE, PRESUMED_NEGATED_LATITUDE, PRESUMED_NEGATED_LONGITUDE, PRESUMED_SWAPPED_COORDINATE, ZERO_COORDINATE"
+coordinate issues,OBIS,0,50035,"GBIF issues: COORDINATE_INVALID, COORDINATE_OUT_OF_RANGE, PRESUMED_NEGATED_LATITUDE, PRESUMED_NEGATED_LONGITUDE, PRESUMED_SWAPPED_COORDINATE, ZERO_COORDINATE"
+outside period,GBIF,0,58860,year outside 2000-2025
+outside period,OBIS,0,50035,year outside 2000-2025
+outside site,GBIF,86,58774,point not inside the site polygon (exact clip)
+outside site,OBIS,71,49964,point not inside the site polygon (exact clip)
+fossil / living specimen,GBIF,2,58772,basisOfRecord FossilSpecimen or LivingSpecimen
+fossil / living specimen,OBIS,0,49964,basisOfRecord FossilSpecimen or LivingSpecimen
+not identified to species,GBIF,13780,44992,no species-level name
+not identified to species,OBIS,13473,36491,no species-level name
+duplicates within source,GBIF,18760,26232,"same species, date, coordinates (4 decimals) and dataset"
+duplicates within source,OBIS,11544,24947,"same species, date, coordinates (4 decimals) and dataset"
+duplicates between sources,GBIF,23790,2442,"GBIF record with the occurrenceID, or the species/date/coordinates, of an OBIS record"
+not marine / not in WoRMS,GBIF,155,2287,"taxon not in WoRMS, or WoRMS flags it neither marine nor brackish (listed separately); species on the EU/regional protected list are always kept"
+not marine / not in WoRMS,OBIS,2,24945,"taxon not in WoRMS, or WoRMS flags it neither marine nor brackish (listed separately); species on the EU/regional protected list are always kept"

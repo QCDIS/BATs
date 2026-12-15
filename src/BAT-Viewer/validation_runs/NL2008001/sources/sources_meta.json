@@ -1,0 +1,41 @@
+{
+  "site": {
+    "source": "bundled marine Natura 2000 catalogue (EEA Natura 2000 via EMODnet WFS)",
+    "path": "data/sites/natura2000/NL2008001.geojson",
+    "release": "EEA Natura 2000 end 2024"
+  },
+  "obis": {
+    "source": "OBIS API v3",
+    "url": "https://api.obis.org/v3/occurrence",
+    "query": {
+      "geometry": "POLYGON ((2.89669 54.62126, 2.75754 54.37271, 4.26424 55.36553, 3.63582 55.64728, 3.25067 55.48242, 3.08155 55.08136, 2.89669 54.62126))",
+      "startdate": "2000-01-01",
+      "enddate": "2025-12-31"
+    },
+    "matched": 50035,
+    "licence": "per dataset (CC0 / CC BY / CC BY-NC)"
+  },
+  "gbif": {
+    "source": "GBIF occurrence search API",
+    "url": "https://api.gbif.org/v1/occurrence/search",
+    "query": {
+      "geometry": "POLYGON ((2.89669 54.62126, 2.75754 54.37271, 4.26424 55.36553, 3.63582 55.64728, 3.25067 55.48242, 3.08155 55.08136, 2.89669 54.62126))",
+      "hasCoordinate": "true",
+      "hasGeospatialIssue": "false",
+      "occurrenceStatus": "PRESENT",
+      "year": "2000,2025"
+    },
+    "matched": 58860,
+    "licence": "per dataset (CC0 / CC BY / CC BY-NC)",
+    "download_doi": null
+  },
+  "habitats": {
+    "source": "EMODnet Seabed Habitats EUSeaMap 2025",
+    "layer": "emodnet_view:eusm2025_eunis2019_200",
+    "url": "https://ows.emodnet-seabedhabitats.eu/geoserver/emodnet_view/wfs",
+    "features": 764,
+    "number_matched": 764,
+    "pages": 1,
+    "licence": "CC BY 4.0"
+  }
+}

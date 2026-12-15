@@ -1,0 +1,55 @@
+---
+title: "BAT-Viewer · marine Natura 2000 sites"
+format:
+  dashboard:
+    logo: assets/bmd_logo.svg
+    theme: [cosmo, assets/theme.scss]
+    embed-resources: true
+    nav-buttons: []
+params:
+  sites: "natura2000_marine_sites.csv"
+  outlines: "natura2000_marine_sites.geojson"
+  rendered: ""
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+# Site picker (PLAN.md 8.1). A static page cannot start a run (PLAN.md Q11): sites with a rendered dashboard link
+# to it; for the others the page shows the site code and the run command to copy.
+suppressPackageStartupMessages({ library(DT); library(htmltools) })
+source("site_map.R")
+sites <- read.csv(params$sites, colClasses = "character", encoding = "UTF-8")
+outlines <- if (file.exists(params$outlines)) st_read(params$outlines, quiet = TRUE) else NULL
+rendered <- strsplit(params$rendered, ",", fixed = TRUE)[[1]]
+rendered <- rendered[nzchar(rendered)]
+```
+
+## Row {height=58%}
+
+```{r}
+#| title: !expr sprintf("%d marine Natura 2000 sites (green = dashboard available)", nrow(sites))
+picker_map(sites, outlines, rendered)
+```
+
+## Row {height=42%}
+
+```{r}
+#| title: Search a site
+sites <- sites[order(!(sites$site_code %in% rendered), sites$site_code), ]   # sites with a dashboard first
+has <- sites$site_code %in% rendered
+cmd <- sprintf("docker run --rm --name bmd-bat-viewer -v ${PWD}/output:/output bmd-bat-viewer:0.1.0 --site %s --start-year 2000 --end-year 2025",
+               sites$site_code)
+action <- ifelse(has, sprintf("<a href='%s_dashboard.html'><b>Open dashboard</b></a>", htmlEscape(sites$site_code)),
+                 sprintf("<code style='user-select:all'>%s</code>", htmlEscape(cmd)))
+datatable(data.frame(Code = sites$site_code, Name = htmlEscape(sites$site_name), Country = sites$country,
+                     `MSFD region` = sites$msfd_region, Subregion = sites$msfd_subregion,
+                     `Area (km²)` = round(as.numeric(sites$area_km2), 1), Seas = gsub(";", ", ", sites$iho_seas),
+                     `Dashboard / run command` = action, check.names = FALSE),
+          rownames = FALSE, escape = FALSE, class = "metrics compact", fillContainer = TRUE, filter = "top",
+          options = list(dom = "frtip", paging = TRUE, pageLength = 15, scrollX = TRUE,
+                         ordering = TRUE, order = list()))
+```

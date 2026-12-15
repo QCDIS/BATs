@@ -1,0 +1,10 @@
+eunis,eunis_habitat,area_km2,share_pct,via_code,match,annex1_candidates,not_inferable
+MD52,Atlantic offshore circalittoral sand,1984.221045,41.86786211,,unresolved,,
+MC52,Atlantic circalittoral sand,1627.539232,34.3417324,,ambiguous,1110;1160,1160: large shallow inlet or bay (coastal landform)
+MC32,Atlantic circalittoral coarse sediment,735.9194464,15.52819631,,ambiguous,1110;1160,1160: large shallow inlet or bay (coastal landform)
+MB52,Atlantic infralittoral sand,161.9128776,3.416426838,,ambiguous,1110;1130;1150;1160,1130: estuary (coastal landform);1150: coastal lagoon (coastal landform);1160: large shallow inlet or bay (coastal landform)
+MD32,Atlantic offshore circalittoral coarse sediment,97.94886661,2.066760481,,unresolved,,
+MD62,Atlantic offshore circalittoral mud,73.71222698,1.555357636,,unresolved,,
+MB32,Atlantic infralittoral coarse sediment,33.89268258,0.7151492341,,ambiguous,1110;1130;1160,1130: estuary (coastal landform);1160: large shallow inlet or bay (coastal landform)
+MC62,Atlantic circalittoral mud,13.70738723,0.2892313836,,single candidate,1160,1160: large shallow inlet or bay (coastal landform)
+MB62,Atlantic infralittoral mud,2.543973373,0.05367886137,,ambiguous,1110;1130;1160,1130: estuary (coastal landform);1160: large shallow inlet or bay (coastal landform)

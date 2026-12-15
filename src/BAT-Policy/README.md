@@ -68,6 +68,7 @@ Every parameter is a CLI flag or an environment variable (CLI > env > default), 
 | `--habitat-runs` | `POL_HABITAT_RUNS` | `pilot_runs/habitat` | Habitat diversity runs `<aoi_id>/` |
 | `--edna` | `POL_EDNA` | – | `AOI_ID=FOLDER,...`: `edna_biodiversity.py` output folders |
 | `--trends` | `POL_TRENDS` | – | `AOI_ID=FOLDER,...`: temporal-trends output folders |
+| `--viewer` | `POL_VIEWER` | – | `SITE=FOLDER,...`: BAT-Viewer `site_viewer.py` output folders. Writes only the BAT-Viewer site briefs (below) and skips the SDM-based pilot report |
 | `--key-scenarios` | `POL_KEY_SCENARIOS` | `ssp245_dec50,ssp585_dec100` | Scenarios mapped in the brief |
 | `--output-dir` | `POL_OUTPUT_DIR` | `output/` (`/output` in the image) | Output folder |
 | `--log-level` | `POL_LOG_LEVEL` | `INFO` | Logging (stderr) |
@@ -79,6 +80,28 @@ Exit codes: `0` ok · `1` other error · `2` invalid input (unknown area, bad sc
 context), name, file, bbox, area_ha_official, reference_aoi, context_aoi, source_url, licence, retrieved, note`.
 Each reported area names its **reference region** (for "% of regional habitat") and optionally a **context box**
 (for the habitat-heterogeneity ratio).
+
+### BAT-Viewer site briefs (`--viewer`)
+
+[BAT-Viewer](../BAT-Viewer/README.md) feeds the policy briefs (its PLAN.md, decision D9). With
+`--viewer SITE=FOLDER,...` the aggregator reads each `site_viewer.py` output folder and writes
+`<output-dir>/viewer/<SITE>/brief.json` (structured; the BAT-Viewer UI renders it as a dashboard tab and a PDF) and
+`brief.md`. The brief has:
+
+- key messages;
+- one section per BMD policy milestone: MS24 IAS Regulation; MS25 MSFD/WFD (planned); MS26 Habitats and Birds
+  Directives; MS27 Nature Restoration Regulation, Biodiversity Strategy and GBF (planned);
+- findings, tables and confidence notes in each section;
+- data gaps and data credits.
+
+This mode needs no AOI library or SDM runs.
+
+```powershell
+docker run --rm --network none --name bmd-bat-policy -v ${PWD}/runs:/runs bmd-bat-policy:1.0.0 --viewer NL2008001=/runs/NL2008001 --output-dir /runs/policy
+```
+
+Exit codes as above: `2` for a malformed `--viewer` item or a folder that holds another site, `3` for a missing
+folder or BAT-Viewer output file. Tests: `tests/test_viewer_brief.py`.
 
 ## Outputs
 

@@ -1,0 +1,7 @@
+validation_runs*/
+prototype_runs*/
+output*/
+**/__pycache__/
+.pytest_cache/
+.env
+data/build_cache/

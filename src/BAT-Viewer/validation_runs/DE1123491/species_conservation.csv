@@ -1,0 +1,53 @@
+aphiaid,species,class,listing,hd_annex,bd_annex_i,ospar,barcelona_annex,helcom_category,records,first_year,last_year,recent,common_name
+416684,Anser erythropus,Aves,BD I,,True,False,,,12,2018,2021,True,lesser white-fronted goose
+416686,Aythya nyroca,Aves,BD I,,True,False,,,1,2017,2017,False,ferruginous duck
+137137,Chlidonias niger,Aves,BD I,,True,False,,,3,2015,2018,False,black tern
+159115,Egretta garzetta,Aves,BD I,,True,False,,,2,2021,2021,True,little egret
+137186,Gavia arctica,Aves,BD I,,True,False,,,5,2009,2023,True,black-throated diver
+137188,Gavia stellata,Aves,BD I,,True,False,,,25,2009,2025,True,red-throated diver
+232053,Haliaeetus albicilla,Aves,BD I,,True,False,,,269,2004,2025,True,white-tailed eagle
+212609,Himantopus himantopus,Aves,BD I,,True,False,,,1,2017,2017,False,black-winged stilt
+567449,Hydrocoloeus minutus,Aves,BD I,,True,False,,,16,2003,2025,True,little gull
+159034,Limosa lapponica,Aves,BD I,,True,False,,,46,2004,2025,True,bar-tailed godwit
+137169,Phalaropus lobatus,Aves,BD I,,True,False,,,2,2015,2018,False,northern phalarope
+416678,Platalea leucorodia,Aves,BD I,,True,False,,,40,2011,2025,True,Eurasian spoonbill
+159135,Pluvialis apricaria,Aves,BD I,,True,False,,,149,2009,2025,True,Eurasian golden plover
+137181,Podiceps auritus,Aves,BD I,,True,False,,,80,2008,2025,True,horned grebe
+416693,Porzana porzana,Aves,BD I,,True,False,,,2,2011,2020,True,spotted crake
+212721,Recurvirostra avosetta,Aves,BD I,,True,False,,,50,2009,2025,True,avocet
+137162,Sterna hirundo,Aves,BD I,,True,False,,,90,2010,2025,True,common tern
+137165,Sterna paradisaea,Aves,BD I,,True,False,,,28,2001,2025,True,Arctic tern
+416689,Tadorna ferruginea,Aves,BD I,,True,False,,,6,2023,2024,True,ruddy shelduck
+148798,Gelochelidon nilotica,Aves,BD I; Barcelona II,,True,False,II,,1,2024,2024,True,gull-billed tern
+567825,Hydroprogne caspia,Aves,BD I; Barcelona II,,True,False,II,,6,2009,2025,True,Caspian tern
+159377,Pandion haliaetus,Aves,BD I; Barcelona II,,True,False,II,,22,2009,2025,True,osprey
+567480,Sternula albifrons,Aves,BD I; Barcelona II,,True,False,II,,29,2004,2025,True,little tern
+413044,Thalasseus sandvicensis,Aves,BD I; Barcelona II,,True,False,II,,86,2004,2025,True,Sandwich tern
+1584284,Ichthyaetus melanocephalus,Aves,BD I; Barcelona II; HELCOM EN,,True,False,II,EN,1,2010,2010,False,Mediterranean gull
+159047,Calidris alpina,Aves,BD I; HELCOM CR,,True,False,,CR,260,2004,2025,True,Dunlin (Short-billed)
+159046,Philomachus pugnax,Aves,BD I; HELCOM CR,,True,False,,CR,31,2004,2025,True,Ruff
+137133,Uria aalge,Aves,BD I; OSPAR,,True,True,,,2,2021,2022,True,Iberian guillemot
+232041,Polysticta stelleri,Aves,BD I; OSPAR; HELCOM CR,,True,True,,CR,9,2013,2013,False,Steller's eider
+137117,Phocoena phocoena,Mammalia,HD II;IV; OSPAR; Barcelona II; HELCOM CR,II;IV,False,True,II,CR,384,2001,2025,True,Harbour porpoise
+137084,Phoca vitulina,Mammalia,HD II;V,II;V,False,False,,,35,2005,2025,True,common seal
+137115,Delphinapterus leucas,Mammalia,HD IV,IV,False,False,,,1,2012,2012,False,beluga
+137087,Balaenoptera acutorostrata,Mammalia,HD IV; Barcelona II,IV,False,False,II,,1,2000,2000,False,bagwhale
+137091,Balaenoptera physalus,Mammalia,HD IV; Barcelona II,IV,False,False,II,,1,2004,2004,False,big finner
+137092,Megaptera novaeangliae,Mammalia,HD IV; Barcelona II,IV,False,False,II,,2,2014,2024,True,bunch whale
+366591,Calidris temminckii,Aves,HELCOM CR,,False,False,,CR,4,2009,2025,True,Temminck's stint
+137074,Somateria mollissima,Aves,HELCOM CR,,False,False,,CR,536,2000,2025,True,Common eider
+147431,Arenaria interpres,Aves,HELCOM EN,,False,False,,EN,15,2009,2023,True,Ruddy turnstone
+159172,Aythya marila,Aves,HELCOM EN,,False,False,,EN,66,2004,2025,True,Greater scaup
+212603,Actitis hypoleucos,Aves,HELCOM VU,,False,False,,VU,177,2004,2025,True,Common sandpiper
+137071,Clangula hyemalis,Aves,HELCOM VU,,False,False,,VU,70,2000,2025,True,Long-tailed duck
+137138,Larus argentatus,Aves,HELCOM VU,,False,False,,VU,483,2002,2025,True,European herring gull
+137141,Larus canus,Aves,HELCOM VU,,False,False,,VU,269,2000,2025,True,Common gull
+137146,Larus marinus,Aves,HELCOM VU,,False,False,,VU,327,2002,2025,True,Great black-backed gull
+141580,Macoma calcarea,Bivalvia,HELCOM VU,,False,False,,VU,1,2009,2009,False,Chalky macoma
+137072,Melanitta fusca,Aves,HELCOM VU,,False,False,,VU,79,2009,2025,True,Velvet scoter
+140431,Mya truncata,Bivalvia,HELCOM VU,,False,False,,VU,2,2002,2005,False,Blunt gaper
+141424,Scrobicularia plana,Bivalvia,HELCOM VU,,False,False,,VU,1,2003,2003,False,Peppery furrow clam
+127187,Salmo trutta,Teleostei,HELCOM VU; EU 2019/1241 Annex I (prohibited),,False,False,,VU,1,2019,2019,False,Trout
+138802,Arctica islandica,Bivalvia,OSPAR,,False,True,,,17,2000,2015,False,Ocean quahog
+137142,Larus fuscus,Aves,OSPAR; HELCOM EN,,False,True,,EN,18,2009,2025,True,Lesser black-backed gull (fuscus sub-species)
+137156,Rissa tridactyla,Aves,OSPAR; HELCOM EN,,False,True,,EN,1,2025,2025,True,Black-legged kittiwake

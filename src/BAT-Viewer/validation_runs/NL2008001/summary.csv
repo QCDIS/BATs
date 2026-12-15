@@ -1,0 +1,2 @@
+site_code,site_name,start_year,end_year,site_area_km2,records,species,eunis_classes,mapped_share_pct,annex1_candidates,listed_species,listed_species_recent,ias_union_species,nis_species,nis_new_in_last_cycle,characteristic_expected,characteristic_recorded,warnings,runtime_s
+NL2008001,Doggersbank (NL),2000,2025,4739.246155,27232,774,9,99.834395,4,43,21,0,21,2,0,0,1,675.5

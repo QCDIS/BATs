@@ -1,0 +1,37 @@
+aphiaid,species,class,listing,hd_annex,bd_annex_i,ospar,barcelona_annex,helcom_category,records,first_year,last_year,recent,common_name
+416684,Anser erythropus,Aves,BD I,,True,False,,,9,2021,2021,True,lesser white-fronted goose
+159115,Egretta garzetta,Aves,BD I,,True,False,,,2,2021,2021,True,little egret
+137186,Gavia arctica,Aves,BD I,,True,False,,,1,2023,2023,True,black-throated diver
+137188,Gavia stellata,Aves,BD I,,True,False,,,15,2021,2023,True,red-throated diver
+232053,Haliaeetus albicilla,Aves,BD I,,True,False,,,89,2020,2024,True,white-tailed eagle
+567449,Hydrocoloeus minutus,Aves,BD I,,True,False,,,5,2023,2024,True,little gull
+159034,Limosa lapponica,Aves,BD I,,True,False,,,18,2020,2024,True,bar-tailed godwit
+416678,Platalea leucorodia,Aves,BD I,,True,False,,,19,2020,2024,True,Eurasian spoonbill
+159135,Pluvialis apricaria,Aves,BD I,,True,False,,,64,2020,2024,True,Eurasian golden plover
+137181,Podiceps auritus,Aves,BD I,,True,False,,,26,2020,2024,True,horned grebe
+416693,Porzana porzana,Aves,BD I,,True,False,,,1,2020,2020,True,spotted crake
+212721,Recurvirostra avosetta,Aves,BD I,,True,False,,,27,2020,2024,True,avocet
+137162,Sterna hirundo,Aves,BD I,,True,False,,,49,2020,2024,True,common tern
+137165,Sterna paradisaea,Aves,BD I,,True,False,,,9,2021,2024,True,Arctic tern
+416689,Tadorna ferruginea,Aves,BD I,,True,False,,,6,2023,2024,True,ruddy shelduck
+148798,Gelochelidon nilotica,Aves,BD I; Barcelona II,,True,False,II,,1,2024,2024,True,gull-billed tern
+567825,Hydroprogne caspia,Aves,BD I; Barcelona II,,True,False,II,,3,2023,2023,True,Caspian tern
+159377,Pandion haliaetus,Aves,BD I; Barcelona II,,True,False,II,,3,2020,2023,True,osprey
+567480,Sternula albifrons,Aves,BD I; Barcelona II,,True,False,II,,6,2021,2023,True,little tern
+413044,Thalasseus sandvicensis,Aves,BD I; Barcelona II,,True,False,II,,36,2020,2024,True,Sandwich tern
+159047,Calidris alpina,Aves,BD I; HELCOM CR,,True,False,,CR,102,2020,2024,True,Dunlin (Short-billed)
+159046,Philomachus pugnax,Aves,BD I; HELCOM CR,,True,False,,CR,13,2020,2024,True,Ruff
+137133,Uria aalge,Aves,BD I; OSPAR,,True,True,,,2,2021,2022,True,Iberian guillemot
+137117,Phocoena phocoena,Mammalia,HD II;IV; OSPAR; Barcelona II; HELCOM CR,II;IV,False,True,II,CR,66,2021,2024,True,Harbour porpoise
+137084,Phoca vitulina,Mammalia,HD II;V,II;V,False,False,,,17,2022,2024,True,common seal
+137092,Megaptera novaeangliae,Mammalia,HD IV; Barcelona II,IV,False,False,II,,1,2024,2024,True,bunch whale
+137074,Somateria mollissima,Aves,HELCOM CR,,False,False,,CR,182,2020,2024,True,Common eider
+147431,Arenaria interpres,Aves,HELCOM EN,,False,False,,EN,5,2023,2023,True,Ruddy turnstone
+159172,Aythya marila,Aves,HELCOM EN,,False,False,,EN,23,2020,2024,True,Greater scaup
+212603,Actitis hypoleucos,Aves,HELCOM VU,,False,False,,VU,57,2020,2024,True,Common sandpiper
+137071,Clangula hyemalis,Aves,HELCOM VU,,False,False,,VU,15,2020,2024,True,Long-tailed duck
+137138,Larus argentatus,Aves,HELCOM VU,,False,False,,VU,198,2020,2024,True,European herring gull
+137141,Larus canus,Aves,HELCOM VU,,False,False,,VU,98,2020,2024,True,Common gull
+137146,Larus marinus,Aves,HELCOM VU,,False,False,,VU,124,2020,2024,True,Great black-backed gull
+137072,Melanitta fusca,Aves,HELCOM VU,,False,False,,VU,41,2020,2024,True,Velvet scoter
+137142,Larus fuscus,Aves,OSPAR; HELCOM EN,,False,True,,EN,10,2020,2024,True,Lesser black-backed gull (fuscus sub-species)

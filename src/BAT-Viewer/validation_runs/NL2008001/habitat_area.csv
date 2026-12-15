@@ -1,0 +1,11 @@
+code,habitat,area_km2,share_pct,biozone,substrate,n_polygons,color,species,occurrences
+MD52,Atlantic offshore circalittoral sand,1984.221045,41.86786211,Deep circalittoral,Sand,10,#2a78d6,7,139
+MC52,Atlantic circalittoral sand,1627.539232,34.3417324,Shallow circalittoral,Sand,25,#eb6834,4,66
+MC32,Atlantic circalittoral coarse sediment,735.9194464,15.52819631,Shallow circalittoral,Coarse substrate,23,#1baf7a,13,33
+MB52,Atlantic infralittoral sand,161.9128776,3.416426838,Infralittoral,Sand,62,#eda100,7,17
+MD32,Atlantic offshore circalittoral coarse sediment,97.94886661,2.066760481,Deep circalittoral,Coarse substrate,5,#e87ba4,0,0
+MD62,Atlantic offshore circalittoral mud,73.71222698,1.555357636,Deep circalittoral,Muddy sand,3,#008300,0,0
+MB32,Atlantic infralittoral coarse sediment,33.89268258,0.7151492341,Infralittoral,Coarse substrate,27,#6250d6,0,0
+MC62,Atlantic circalittoral mud,13.70738723,0.2892313836,Shallow circalittoral,Muddy sand,2,#8c564b,1,2
+MB62,Atlantic infralittoral mud,2.543973373,0.05367886137,Infralittoral,Muddy sand,1,#17becf,0,0
+unmapped,Not covered by EUSeaMap,7.848416903,0.1656047533,,,0,#d9d9d9,0,0

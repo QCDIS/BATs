@@ -1,0 +1,12 @@
+code,habitat,area_km2,share_pct,biozone,substrate,n_polygons,color,species,occurrences
+MB53,Baltic infralittoral sand,44.92263534,36.46395192,Infralittoral,Sand,62,#2a78d6,54,180
+MC63,Baltic circalittoral mud,31.18306796,25.31146898,Shallow circalittoral,Sandy mud,26,#eb6834,7,12
+MC53,Baltic circalittoral sand,21.12361894,17.14615849,Shallow circalittoral,Sand,40,#1baf7a,8,9
+MB63,Baltic infralittoral mud,5.504160867,4.467757861,Infralittoral,Sandy mud,23,#eda100,34,78
+MC33,Baltic circalittoral coarse sediment,4.137526576,3.358453238,Shallow circalittoral,Coarse substrate,7,#e87ba4,1,1
+MB33,Baltic infralittoral coarse sediment,3.361516347,2.728561437,Infralittoral,Coarse substrate,9,#008300,11,17
+MD63,Baltic offshore circalittoral mud,0.9272525852,0.7526560592,Deep circalittoral,Sandy mud,1,#6250d6,0,0
+MD53,Baltic offshore circalittoral sand,0.1940096897,0.1574787397,Deep circalittoral,Muddy sand,1,#8c564b,0,0
+unclassified,Not classified in EUSeaMap,0.1031635118,0.0837383939,Infralittoral,Seabed,6,#d9d9d9,12,19
+MD33,Baltic offshore circalittoral coarse sediment,0.07063046632,0.05733114071,Deep circalittoral,Coarse substrate,1,#bcbd22,0,0
+unmapped,Not covered by EUSeaMap,11.66980302,9.472443745,,,0,#d9d9d9,0,0

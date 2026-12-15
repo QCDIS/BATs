@@ -1,0 +1,450 @@
+{
+  "site": {
+    "code": "DE1123491",
+    "name": "Flensburger Förde (DE)",
+    "area_km2": 123.197385,
+    "msfd_region": "Baltic Sea",
+    "msfd_subregion": ""
+  },
+  "period": [
+    2000,
+    2025
+  ],
+  "generated": "2026-12-15T19:35:26+00:00",
+  "source_run": {
+    "folder": "/runs/DE1123491",
+    "tool": {
+      "name": "BAT-Viewer site_viewer",
+      "version": "0.1.0",
+      "stage": "prototype (PLAN.md Phase P)",
+      "run_utc": "2026-12-15T19:23:51+00:00"
+    }
+  },
+  "headline": [
+    "224 marine species in 10,503 cleaned OBIS/GBIF records, 2000–2025.",
+    "52 species on an EU or regional list (6 Habitats Directive, 29 Birds Directive Annex I); 38 recorded in the last 6 years.",
+    "1 Union-list invasive alien species and 6 marine non-indigenous species recorded; 4 of them have their first record of the period in the last 6 years (first record after 2000, not the arrival year).",
+    "EUSeaMap maps 9 EUNIS habitat types over 91 % of the site; 5 Annex I types are possible by the EEA crosswalk (0 as single candidates)."
+  ],
+  "sections": [
+    {
+      "id": "ias",
+      "milestone": "MS24",
+      "title": "Invasive alien species (Regulation (EU) 1143/2014)",
+      "status": "done",
+      "findings": [
+        "Union-list species recorded: Alopochen aegyptiaca (first 2004).",
+        "Marine non-indigenous species (alien in the site's region according to WoRMS/WRiMS): 6; first record of the period in the last 6 years (after 2000): Hemigrapsus takanoi, Amphibalanus improvisus, Mnemiopsis leidyi, Hemigrapsus sanguineus."
+      ],
+      "tables": [
+        {
+          "title": "Non-indigenous species",
+          "columns": [
+            "species",
+            "class",
+            "records",
+            "first_year",
+            "last_year",
+            "union_list"
+          ],
+          "rows": [
+            {
+              "aphiaid": "140430",
+              "species": "Mya arenaria",
+              "class": "Bivalvia",
+              "nis_status": "alien in region",
+              "localities": "Baltic sea; Belt Sea; German part of the Baltic Sea; Latvian part of the Gulf of Riga; Lithuanian part of the Baltic Sea; Polish Exclusive Economic Zone; Polish part of the Baltic Sea; Swedish part of the Baltic Sea; Swedish part of the Kattegat",
+              "records": "27",
+              "first_year": "2000",
+              "last_year": "2025",
+              "new_in_period": "False",
+              "union_list": "False"
+            },
+            {
+              "aphiaid": "389288",
+              "species": "Hemigrapsus takanoi",
+              "class": "Malacostraca",
+              "nis_status": "alien in region",
+              "localities": "German part of the Baltic Sea; Swedish part of the Kattegat",
+              "records": "6",
+              "first_year": "2022",
+              "last_year": "2024",
+              "new_in_period": "True",
+              "union_list": "False"
+            },
+            {
+              "aphiaid": "421139",
+              "species": "Amphibalanus improvisus",
+              "class": "Thecostraca",
+              "nis_status": "alien in region",
+              "localities": "Baltic sea; Finnish part of the Gulf of Bothnia; Finnish part of the Gulf of Finland; Gulf of Bothnia; Gulf of Finland; Gulf of Riga; Polish part of the Baltic Sea; Russian part of the Baltic Sea; Swedish part of the Baltic Sea",
+              "records": "2",
+              "first_year": "2023",
+              "last_year": "2025",
+              "new_in_period": "True",
+              "union_list": "False"
+            },
+            {
+              "aphiaid": "106401",
+              "species": "Mnemiopsis leidyi",
+              "class": "Tentaculata",
+              "nis_status": "alien in region",
+              "localities": "Baltic sea; Belt Sea; Danish part of the Baltic Sea; Danish part of the Kattegat; German part of the Baltic Sea; Swedish part of the Baltic Sea; Swedish part of the Kattegat",
+              "records": "1",
+              "first_year": "2020",
+              "last_year": "2020",
+              "new_in_period": "True",
+              "union_list": "False"
+            },
+            {
+              "aphiaid": "158417",
+              "species": "Hemigrapsus sanguineus",
+              "class": "Malacostraca",
+              "nis_status": "alien in region",
+              "localities": "Swedish part of the Kattegat",
+              "records": "1",
+              "first_year": "2024",
+              "last_year": "2024",
+              "new_in_period": "True",
+              "union_list": "False"
+            },
+            {
+              "aphiaid": "141607",
+              "species": "Teredo navalis",
+              "class": "Bivalvia",
+              "nis_status": "alien in region",
+              "localities": "Belt Sea; German part of the Baltic Sea; Swedish part of the Baltic Sea; Swedish part of the Kattegat",
+              "records": "1",
+              "first_year": "2011",
+              "last_year": "2011",
+              "new_in_period": "False",
+              "union_list": "False"
+            }
+          ]
+        }
+      ],
+      "confidence": "A 'first record' is the first record in the downloaded period, not the year of arrival; detection depends on sampling effort."
+    },
+    {
+      "id": "msfd_wfd",
+      "milestone": "MS25",
+      "title": "Marine Strategy Framework Directive and Water Framework Directive",
+      "status": "planned",
+      "findings": [
+        "Planned (PLAN.md Phase 4): MSFD D1 species groups, D2 non-indigenous species per 6-year cycle, D6 broad habitat types, and WFD water bodies with their status."
+      ],
+      "tables": [],
+      "confidence": ""
+    },
+    {
+      "id": "hd_bd",
+      "milestone": "MS26",
+      "title": "Habitats Directive and Birds Directive",
+      "status": "done",
+      "findings": [
+        "6 Habitats Directive species and 29 Birds Directive Annex I species recorded; 38 of all listed species have records in the last 6 years.",
+        "Annex I candidates from the EUNIS map: 1110 Sandbanks which are slightly covered by sea water all the time (single 0.0 km², max 73.5 km²); 1130 Estuaries (single 0.0 km², max 50.4 km²); 1150 Coastal lagoons (single 0.0 km², max 53.8 km²); 1160 Large shallow inlets and bays (single 0.0 km², max 110.2 km²); 1650 Boreal Baltic narrow inlets (single 0.0 km², max 36.7 km²).",
+        "Comparison with the Standard Data Form of the site: planned (PLAN.md Phase 5)."
+      ],
+      "tables": [
+        {
+          "title": "Listed species",
+          "columns": [
+            "species",
+            "listing",
+            "records",
+            "last_year"
+          ],
+          "rows": [
+            {
+              "aphiaid": "416684",
+              "species": "Anser erythropus",
+              "class": "Aves",
+              "listing": "BD I",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "",
+              "helcom_category": "",
+              "records": "12",
+              "first_year": "2018",
+              "last_year": "2021",
+              "recent": "True",
+              "common_name": "lesser white-fronted goose"
+            },
+            {
+              "aphiaid": "416686",
+              "species": "Aythya nyroca",
+              "class": "Aves",
+              "listing": "BD I",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "",
+              "helcom_category": "",
+              "records": "1",
+              "first_year": "2017",
+              "last_year": "2017",
+              "recent": "False",
+              "common_name": "ferruginous duck"
+            },
+            {
+              "aphiaid": "137137",
+              "species": "Chlidonias niger",
+              "class": "Aves",
+              "listing": "BD I",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "",
+              "helcom_category": "",
+              "records": "3",
+              "first_year": "2015",
+              "last_year": "2018",
+              "recent": "False",
+              "common_name": "black tern"
+            },
+            {
+              "aphiaid": "159115",
+              "species": "Egretta garzetta",
+              "class": "Aves",
+              "listing": "BD I",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "",
+              "helcom_category": "",
+              "records": "2",
+              "first_year": "2021",
+              "last_year": "2021",
+              "recent": "True",
+              "common_name": "little egret"
+            },
+            {
+              "aphiaid": "137186",
+              "species": "Gavia arctica",
+              "class": "Aves",
+              "listing": "BD I",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "",
+              "helcom_category": "",
+              "records": "5",
+              "first_year": "2009",
+              "last_year": "2023",
+              "recent": "True",
+              "common_name": "black-throated diver"
+            },
+            {
+              "aphiaid": "137188",
+              "species": "Gavia stellata",
+              "class": "Aves",
+              "listing": "BD I",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "",
+              "helcom_category": "",
+              "records": "25",
+              "first_year": "2009",
+              "last_year": "2025",
+              "recent": "True",
+              "common_name": "red-throated diver"
+            },
+            {
+              "aphiaid": "232053",
+              "species": "Haliaeetus albicilla",
+              "class": "Aves",
+              "listing": "BD I",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "",
+              "helcom_category": "",
+              "records": "269",
+              "first_year": "2004",
+              "last_year": "2025",
+              "recent": "True",
+              "common_name": "white-tailed eagle"
+            },
+            {
+              "aphiaid": "212609",
+              "species": "Himantopus himantopus",
+              "class": "Aves",
+              "listing": "BD I",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "",
+              "helcom_category": "",
+              "records": "1",
+              "first_year": "2017",
+              "last_year": "2017",
+              "recent": "False",
+              "common_name": "black-winged stilt"
+            },
+            {
+              "aphiaid": "567449",
+              "species": "Hydrocoloeus minutus",
+              "class": "Aves",
+              "listing": "BD I",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "",
+              "helcom_category": "",
+              "records": "16",
+              "first_year": "2003",
+              "last_year": "2025",
+              "recent": "True",
+              "common_name": "little gull"
+            },
+            {
+              "aphiaid": "159034",
+              "species": "Limosa lapponica",
+              "class": "Aves",
+              "listing": "BD I",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "",
+              "helcom_category": "",
+              "records": "46",
+              "first_year": "2004",
+              "last_year": "2025",
+              "recent": "True",
+              "common_name": "bar-tailed godwit"
+            },
+            {
+              "aphiaid": "137169",
+              "species": "Phalaropus lobatus",
+              "class": "Aves",
+              "listing": "BD I",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "",
+              "helcom_category": "",
+              "records": "2",
+              "first_year": "2015",
+              "last_year": "2018",
+              "recent": "False",
+              "common_name": "northern phalarope"
+            },
+            {
+              "aphiaid": "416678",
+              "species": "Platalea leucorodia",
+              "class": "Aves",
+              "listing": "BD I",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "",
+              "helcom_category": "",
+              "records": "40",
+              "first_year": "2011",
+              "last_year": "2025",
+              "recent": "True",
+              "common_name": "Eurasian spoonbill"
+            }
+          ]
+        }
+      ],
+      "confidence": "Annex I types are candidates from a crosswalk without relationship types, not confirmed occurrences; landform-defined types (1130, 1150, 1160, 8330) cannot be inferred from EUNIS."
+    },
+    {
+      "id": "nrl_gbf",
+      "milestone": "MS27",
+      "title": "Nature Restoration Regulation, EU Biodiversity Strategy 2030 and Kunming-Montreal GBF",
+      "status": "planned",
+      "findings": [
+        "Planned (PLAN.md Phase 6): area per Nature Restoration Regulation Annex II habitat group, Annex III species, contribution to the 30 %/10 % targets and GBF indicators."
+      ],
+      "tables": [],
+      "confidence": ""
+    }
+  ],
+  "data_gaps": [
+    "Records with coordinate uncertainty below 100.0 m: 10 %; records linked to a habitat polygon: 3 %.",
+    "Characteristic species: 0 of 0 expected species recorded (sources available to the prototype cover mainly the Mediterranean).",
+    "no characteristic / key species are listed for the EUNIS classes of this site in the sources available to the prototype (PLAN.md 3.5.1, Phase 1)"
+  ],
+  "habitats": [
+    {
+      "code": "MB53",
+      "habitat": "Baltic infralittoral sand",
+      "area_km2": 44.922635,
+      "share_pct": 36.463952
+    },
+    {
+      "code": "MC63",
+      "habitat": "Baltic circalittoral mud",
+      "area_km2": 31.183068,
+      "share_pct": 25.311469
+    },
+    {
+      "code": "MC53",
+      "habitat": "Baltic circalittoral sand",
+      "area_km2": 21.123619,
+      "share_pct": 17.146158
+    },
+    {
+      "code": "MB63",
+      "habitat": "Baltic infralittoral mud",
+      "area_km2": 5.504161,
+      "share_pct": 4.467758
+    },
+    {
+      "code": "MC33",
+      "habitat": "Baltic circalittoral coarse sediment",
+      "area_km2": 4.137527,
+      "share_pct": 3.358453
+    },
+    {
+      "code": "MB33",
+      "habitat": "Baltic infralittoral coarse sediment",
+      "area_km2": 3.361516,
+      "share_pct": 2.728561
+    },
+    {
+      "code": "MD63",
+      "habitat": "Baltic offshore circalittoral mud",
+      "area_km2": 0.927253,
+      "share_pct": 0.752656
+    },
+    {
+      "code": "MD53",
+      "habitat": "Baltic offshore circalittoral sand",
+      "area_km2": 0.19401,
+      "share_pct": 0.157479
+    },
+    {
+      "code": "unclassified",
+      "habitat": "Not classified in EUSeaMap",
+      "area_km2": 0.103164,
+      "share_pct": 0.083738
+    },
+    {
+      "code": "MD33",
+      "habitat": "Baltic offshore circalittoral coarse sediment",
+      "area_km2": 0.07063,
+      "share_pct": 0.057331
+    },
+    {
+      "code": "unmapped",
+      "habitat": "Not covered by EUSeaMap",
+      "area_km2": 11.669803,
+      "share_pct": 9.472444
+    }
+  ],
+  "caveat": "Occurrence data are presence-only and unevenly sampled; habitat maps are modelled. The brief reports evidence of presence and mapped extent, not conservation status.",
+  "credits": [
+    "Occurrence records: OBIS (IOC-UNESCO) and GBIF.org; licences per dataset (CC0, CC BY, CC BY-NC), see the dashboard's Data quality tab.",
+    "Taxonomy and non-indigenous status: WoRMS / WRiMS (World Register of (Introduced) Marine Species), CC BY 4.0.",
+    "Seabed habitats: EMODnet Seabed Habitats EUSeaMap 2025, CC BY 4.0; EUNIS 2022 <-> Annex I crosswalk: EEA (R package eunis.habitats, CC0).",
+    "Natura 2000 boundaries: EEA Natura 2000 data via EMODnet Human Activities.",
+    "Lists: Habitats and Birds Directives (EUR-Lex), OSPAR, Barcelona Convention, HELCOM; Union list of invasive alien species (Regulation (EU) 1143/2014) via the INBO/TrIAS GBIF checklist."
+  ],
+  "aggregator_version": "1.0.0"
+}

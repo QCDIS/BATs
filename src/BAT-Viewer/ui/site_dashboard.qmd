@@ -1,0 +1,450 @@
+---
+title: "BAT-Viewer"
+format:
+  dashboard:
+    logo: assets/bmd_logo.svg
+    theme: [cosmo, assets/theme.scss]
+    embed-resources: true
+    nav-buttons: []
+params:
+  data: "dashboard.json"
+  brief: ""
+  pdf: ""
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+# Every value on this page comes from dashboard.json (written by site_viewer.py) and, for the Policy brief tab,
+# brief.json (BAT-Policy policy_aggregator.py --viewer). Both are read once, at render time; the HTML file
+# (embed-resources: true) holds the data, the maps and the brief PDF, and loads no dataset when opened.
+suppressPackageStartupMessages({
+  library(jsonlite); library(DT); library(ggplot2); library(htmltools)
+})
+source("site_map.R")
+
+TEAL <- "#0e7aa8"; GREEN <- "#2fb36b"
+SOURCE_COLOURS <- c(OBIS = "#2a78d6", GBIF = "#1baf7a")
+d   <- fromJSON(params$data, simplifyVector = TRUE)
+raw <- fromJSON(params$data, simplifyVector = FALSE)
+br  <- if (nzchar(params$brief) && file.exists(params$brief)) fromJSON(params$brief, simplifyVector = FALSE) else NULL
+fmt <- function(x, digits = 0) format(round(as.numeric(x), digits), big.mark = ",", scientific = FALSE, trim = TRUE)
+tbl <- function(x) if (is.null(x) || length(x) == 0) data.frame() else as.data.frame(x)
+kpi <- d$kpis
+vbox <- function(i) list(icon = kpi$icon[i], color = kpi$color[i],
+                         value = trimws(paste(fmt(kpi$value[i], ifelse(kpi$unit[i] == "km²" && kpi$value[i] < 100, 1, 0)),
+                                              kpi$unit[i])))   # areas >= 100 km² without decimals (fits the box)
+theme_dash <- theme_minimal(base_size = 12) +
+  theme(panel.grid.minor = element_blank(), plot.title.position = "plot", legend.position = "top")
+
+# One block per card: Quarto dashboard cards split their height between top-level elements, so a note above a table
+# made them overlap (browser check 2026-12-15). box() keeps the card content in one scrolling block.
+box <- function(...) tags$div(class = "card-box", ...)
+dt <- function(df, order_col = NULL, escape = TRUE, page = FALSE) {
+  if (!nrow(df)) return(tags$p(class = "text-muted", "No rows."))
+  opts <- list(dom = "Bfrtip", paging = page, pageLength = 25, info = FALSE, buttons = list("csv", "excel"),
+               scrollX = TRUE)
+  if (!is.null(order_col)) opts$order <- list(list(order_col, "desc"))
+  datatable(df, rownames = FALSE, escape = escape, class = "metrics compact", fillContainer = FALSE,
+            extensions = "Buttons", options = opts)
+}
+italic <- function(x) sprintf("<i>%s</i>", htmlEscape(x))
+planned <- function(...) tags$div(class = "planned", tags$b("Planned module. "), ...)
+note <- function(...) tags$div(class = "confidence", ...)
+```
+
+# Overview
+
+## Row {height=20%}
+
+```{r}
+#| content: valuebox
+#| title: !expr kpi$title[1]
+vbox(1)
+```
+
+```{r}
+#| content: valuebox
+#| title: !expr kpi$title[2]
+vbox(2)
+```
+
+```{r}
+#| content: valuebox
+#| title: !expr kpi$title[3]
+vbox(3)
+```
+
+```{r}
+#| content: valuebox
+#| title: !expr kpi$title[4]
+vbox(4)
+```
+
+```{r}
+#| content: valuebox
+#| title: !expr kpi$title[5]
+vbox(5)
+```
+
+```{r}
+#| content: valuebox
+#| title: !expr kpi$title[6]
+vbox(6)
+```
+
+## Row {height=80%}
+
+### Column {width=65%}
+
+```{r}
+#| title: !expr sprintf("%s — habitats and records %s–%s", d$meta$title, d$meta$start_year, d$meta$end_year)
+site_map(d, raw)
+```
+
+### Column {width=35%}
+
+```{r}
+#| title: Site at a glance
+m <- d$meta
+box(
+  tags$p(tags$b(m$site_name), sprintf("(%s), %s", m$site_code, m$country)),
+  tags$ul(
+    tags$li(sprintf("Area %s km²; MSFD %s%s", fmt(m$site_area_km2, 1), m$msfd_region,
+                    ifelse(nzchar(m$msfd_subregion), paste0(" / ", m$msfd_subregion), ""))),
+    tags$li(sprintf("Seas (IHO): %s", paste(unlist(m$iho_seas), collapse = ", "))),
+    tags$li(sprintf("Period %s–%s; OBIS and GBIF records, cleaned and deduplicated", m$start_year, m$end_year)),
+    tags$li(sprintf("EUSeaMap 2025 covers %s %% of the site", fmt(sum(d$eunis$table$share_pct[d$eunis$table$code != "unmapped"]), 0)))),
+  if (isTRUE(m$map_points_aggregated))
+    note("The map shows one point per species and ~100 m cell (many records); the tables keep every record."),
+  if (length(d$warnings)) tags$div(class = "warning-box", tags$b("Warnings"),
+                                   tags$ul(lapply(d$warnings, tags$li))),
+  tags$p(class = "text-muted small", sprintf("%s · generated %s", m$stage, m$generated))
+)
+```
+
+# Habitats
+
+## Row {height=58%}
+
+### Column {width=55%}
+
+```{r}
+#| title: EUSeaMap EUNIS habitat types (Annex I candidates as a switchable layer)
+site_map(d, raw, show = c("habitats", "annex"))
+```
+
+### Column {.tabset width=45%}
+
+```{r}
+#| title: EUNIS area
+h <- tbl(d$eunis$table)
+if (nrow(h)) {
+  show <- data.frame(Code = sprintf('<span class="swatch" style="background:%s"></span>%s', h$color, htmlEscape(h$code)),
+                     Habitat = htmlEscape(h$habitat), `Area (km²)` = round(h$area_km2, 2),
+                     `Share (%)` = round(h$share_pct, 1), Biozone = h$biozone, Substrate = h$substrate,
+                     Species = h$species, Records = h$occurrences, check.names = FALSE)
+  dt(show, order_col = 2, escape = FALSE)
+} else tags$p("No EUSeaMap polygons for this site.")
+```
+
+```{r}
+#| title: Annex I candidates
+a <- tbl(d$annex1$types)
+box(
+  note("From the EEA EUNIS 2022 ↔ Annex I crosswalk, which has no relationship types. 'Single' area: EUNIS classes",
+       "with this type as their only Annex I candidate; 'max' area: all classes that list it. Candidates are not",
+       "confirmed occurrences."),
+  if (nrow(a)) dt(data.frame(Code = a$code, `Annex I habitat type` = a$habitat,
+                             Priority = ifelse(a$priority, "*", ""), `Single (km²)` = round(a$area_single_km2, 2),
+                             `Max (km²)` = round(a$area_max_km2, 2), EUNIS = a$eunis, Match = a$match,
+                             `Not inferable` = a$not_inferable, check.names = FALSE), order_col = 4)
+  else tags$p("The crosswalk gives no Annex I type for the EUNIS classes mapped in this site."))
+```
+
+```{r}
+#| title: Crosswalk per EUNIS class
+b <- tbl(d$annex1$by_class)
+if (nrow(b)) dt(data.frame(EUNIS = b$eunis, Habitat = b$eunis_habitat, `Area (km²)` = round(b$area_km2, 2),
+                           Match = b$match, `Annex I` = b$annex1_candidates, `Via parent` = b$via_code,
+                           check.names = FALSE), order_col = 2)
+```
+
+## Row {height=42%}
+
+```{r}
+#| title: Characteristic / key species per EUNIS class
+cs <- tbl(d$characteristic$summary)
+sp <- tbl(d$characteristic$species)
+if (nrow(sp)) {
+  box(
+    note("Merged list without duplicate species (PLAN.md 3.5.1). Sources available to the prototype: key species of",
+         "protected habitat types in BAT-LIST (mostly Mediterranean). 'In class' uses records linked to the habitat",
+         sprintf("(coordinate uncertainty < %s m).", d$meta$max_uncertainty_m)),
+    dt(data.frame(Class = sp$class_code, `Listed at` = sp$eunis_code, Species = italic(sp$scientific_name),
+                  Role = sp$roles, Sources = sp$sources, `Recorded in site` = ifelse(sp$recorded_site, "yes", ""),
+                  `In class` = ifelse(sp$recorded_in_class, "yes", ""), Records = sp$records_site,
+                  `Last year` = sp$last_year, check.names = FALSE), escape = FALSE))
+} else planned("No characteristic or key species are listed for the EUNIS classes of this site in the sources",
+               "available to the prototype. EUNIS 2022 habitat descriptions, HELCOM HUB and OSPAR definitions are",
+               "added in PLAN.md Phase 1.")
+```
+
+# Species
+
+## Row {height=35%}
+
+```{r}
+#| title: Species by class (top 12)
+#| fig-width: 8
+#| fig-height: 3.6
+s <- tbl(d$species)
+if (nrow(s)) {
+  g <- aggregate(cbind(species = 1, records = s$records) ~ class, data = transform(s, class = ifelse(is.na(class), "unknown", class)), FUN = sum)
+  g <- head(g[order(-g$species), ], 12)
+  g$class <- reorder(g$class, g$species)
+  ggplot(g, aes(species, class)) + geom_col(fill = TEAL, width = .7) +
+    geom_text(aes(label = species), hjust = -0.3, size = 3.3) +
+    scale_x_continuous(expand = expansion(mult = c(0, .15))) + labs(x = "Species", y = NULL) + theme_dash
+}
+```
+
+```{r}
+#| title: Records per year and source
+#| fig-width: 8
+#| fig-height: 3.6
+y <- tbl(d$sampling$by_year)
+if (nrow(y)) ggplot(y, aes(year, records, fill = source)) + geom_col(width = .8) +
+  scale_fill_manual(values = SOURCE_COLOURS) + scale_y_continuous(labels = function(x) fmt(x)) +
+  labs(x = NULL, y = "Records", fill = NULL) + theme_dash
+```
+
+## Row {height=65%}
+
+### Column {.tabset}
+
+```{r}
+#| title: Species inventory
+s <- tbl(d$species)
+if (nrow(s)) dt(data.frame(Species = italic(s$species), AphiaID = s$aphiaid, Class = s$class, Family = s$family,
+                           Records = s$records, OBIS = s$records_obis, GBIF = s$records_gbif,
+                           `First year` = s$first_year, `Last year` = s$last_year,
+                           `Linked to habitat` = s$records_linked, check.names = FALSE),
+                order_col = 4, escape = FALSE, page = TRUE)
+```
+
+```{r}
+#| title: Not marine / not in WoRMS
+n <- tbl(d$non_marine)
+box(note("Records of taxa that WoRMS does not flag as marine or brackish (e.g. land birds), or that are not in",
+             "WoRMS. They are kept out of the marine results and listed here."),
+        if (nrow(n)) dt(data.frame(Species = italic(n$species), Reason = n$reason, Records = n$records,
+                                   check.names = FALSE), order_col = 2, escape = FALSE))
+```
+
+# Invasive & non-indigenous
+
+## Row {height=45%}
+
+### Column {width=40%}
+
+```{r}
+#| title: Union-list invasive alien species (Reg. (EU) 1143/2014) — MS24
+u <- tbl(d$ias$union)
+box(
+  if (nrow(u)) dt(data.frame(Species = italic(u$species), Records = u$records, `First year` = u$first_year,
+                             `Last year` = u$last_year, `New in last 6 years` = ifelse(u$new_in_period, "yes", ""),
+                             check.names = FALSE), escape = FALSE)
+  else tags$p(tags$b("No species of the Union list was recorded in the site in the period.")),
+  note("The Union list holds only a few marine and brackish species, so the wider list of marine non-indigenous",
+       "species (right) is always shown as well."))
+```
+
+### Column {width=60%}
+
+```{r}
+#| title: Marine non-indigenous species first recorded per year (alien in the site's region)
+#| fig-width: 8
+#| fig-height: 3.6
+tl <- tbl(d$ias$timeline)
+if (nrow(tl) && sum(tl$new_nis) > 0) ggplot(tl, aes(year, new_nis)) + geom_col(fill = "#eda100", width = .8) +
+  labs(x = NULL, y = "NIS first recorded in the site") + theme_dash else
+  tags$p("No non-indigenous species recorded.")
+```
+
+## Row {height=55%}
+
+```{r}
+#| title: Marine non-indigenous species (WoRMS / WRiMS distribution status)
+ni <- tbl(d$ias$nis)
+box(
+  note("'Alien in region': WoRMS lists the species as Alien in a locality of the site's region (IHO sea, MSFD",
+       "region, or the country's EEZ). 'Alien elsewhere': alien somewhere else only. 'First year' is the first",
+       "record in the downloaded period, not the arrival year."),
+  if (nrow(ni)) dt(data.frame(Species = italic(ni$species), Status = ni$nis_status, Class = ni$class,
+                              Localities = ni$localities, Records = ni$records, `First year` = ni$first_year,
+                              `Last year` = ni$last_year, `New in last 6 years` = ifelse(ni$new_in_period, "yes", ""),
+                              `Union list` = ifelse(ni$union_list, "yes", ""), check.names = FALSE), escape = FALSE))
+```
+
+# MSFD & WFD
+
+```{r}
+#| title: MSFD and WFD (MS25)
+planned(
+  tags$p("This tab will report, for the site (PLAN.md section 2, Phase 4):"),
+  tags$ul(tags$li("MSFD D1: species per species group (birds, mammals, reptiles, fish, cephalopods) and listed",
+                  "species per group;"),
+          tags$li("MSFD D2: non-indigenous species first recorded per 6-year assessment cycle (D2C1 analogue);"),
+          tags$li("MSFD D6: extent per broad habitat type, optionally with ICES fishing abrasion as context;"),
+          tags$li("WFD: coastal and transitional water bodies overlapping the site, with ecological and chemical",
+                  "status and the status of the biological quality elements.")),
+  tags$p("Already available in this prototype: the non-indigenous species list (Invasive & non-indigenous tab)."))
+```
+
+# Habitats & Birds Directives
+
+## Row {height=60%}
+
+```{r}
+#| title: Species on an EU or regional list (MS26)
+c <- tbl(d$conservation)
+box(
+  note(sprintf("'Recent' = recorded in the last 6 years (%s–%s), one Habitats Directive reporting cycle.",
+               d$meta$end_year - 5, d$meta$end_year)),
+  if (nrow(c)) dt(data.frame(Species = italic(c$species), `Common name` = c$common_name, Class = c$class,
+                             Listing = c$listing, Records = c$records, `First year` = c$first_year,
+                             `Last year` = c$last_year, Recent = ifelse(c$recent, "yes", "no"), check.names = FALSE),
+                  order_col = 4, escape = FALSE)
+  else tags$p("No listed species recorded."))
+```
+
+## Row {height=40%}
+
+```{r}
+#| title: Annex I habitat types and the Standard Data Form
+a <- tbl(d$annex1$types)
+box(
+  if (nrow(a)) tags$p(sprintf("Annex I candidates from the EUNIS map: %s.",
+                              paste(sprintf("%s %s", a$code, a$habitat), collapse = "; ")))
+  else tags$p("The EEA crosswalk gives no Annex I type for the EUNIS classes mapped in this site."),
+  planned("Comparison with the site's Standard Data Form (species and habitat types reported by the Member",
+          "State: reported and recorded / reported, not recorded / recorded, not reported) and Art. 17",
+          "conservation-status context (PLAN.md Phase 5)."))
+```
+
+# Restoration & targets
+
+```{r}
+#| title: Nature Restoration Regulation, Biodiversity Strategy and GBF (MS27)
+planned(
+  tags$p("This tab will report (PLAN.md section 2, Phase 6):"),
+  tags$ul(tags$li("area per Nature Restoration Regulation Annex II habitat group (seagrass beds, macroalgal forests,",
+                  "shellfish beds, maerl beds, sponge/coral/coralligenous beds, vents and seeps, soft sediments ≤ 1000 m),",
+                  "from the EUNIS map and from EMODnet habitat-specific maps;"),
+          tags$li("Annex III species recorded;"),
+          tags$li("the site's share of the national 30 % / 10 % protection targets;"),
+          tags$li("site-level GBF indicators (Targets 2, 3, 4, 6, 21) with confidence notes.")))
+```
+
+# Policy brief
+
+```{r}
+#| title: Policy brief (from BAT-Policy)
+if (is.null(br)) {
+  tags$p("No brief was supplied when this page was rendered (run BAT-Policy policy_aggregator.py --viewer).")
+} else {
+  pdf_link <- if (nzchar(params$pdf) && file.exists(params$pdf))
+    tags$a(class = "btn-pdf", href = base64enc::dataURI(file = params$pdf, mime = "application/pdf"),
+           download = basename(params$pdf), "⬇ Download PDF") else tags$p(class = "text-muted", "PDF not available.")
+  sec_html <- lapply(br$sections, function(s) tagList(
+    tags$h3(sprintf("%s (%s)%s", s$title, s$milestone, ifelse(s$status == "planned", " — planned", ""))),
+    tags$ul(lapply(s$findings, tags$li)),
+    lapply(s$tables, function(t) if (length(t$rows)) {
+      rows <- t$rows
+      tags$table(class = "table table-sm",
+                 tags$thead(tags$tr(lapply(t$columns, tags$th))),
+                 tags$tbody(lapply(rows, function(r) tags$tr(lapply(t$columns, function(c) tags$td(r[[c]] %||% ""))))))
+    }),
+    if (nzchar(s$confidence %||% "")) note(tags$b("Confidence: "), s$confidence)))
+  tags$div(class = "brief card-box",
+           pdf_link,
+           tags$h3("Key messages"), tags$ul(lapply(br$headline, tags$li)),
+           sec_html,
+           tags$h3("Data gaps and caveats"), tags$ul(lapply(br$data_gaps, tags$li)), tags$p(tags$i(br$caveat)),
+           tags$p(class = "text-muted small", sprintf("Brief generated %s by BAT-Policy policy_aggregator %s.",
+                                                      br$generated, br$aggregator_version)))
+}
+```
+
+# Data quality
+
+## Row {height=45%}
+
+```{r}
+#| title: Cleaning steps (records removed per step)
+cl <- tbl(d$sampling$cleaning_log)
+if (nrow(cl)) dt(data.frame(Step = cl$step, Source = cl$source, Removed = cl$removed, Remaining = cl$remaining,
+                            Rule = cl$rule, check.names = FALSE))
+```
+
+```{r}
+#| title: Data quality indicators
+q <- tbl(d$sampling$quality)
+if (nrow(q)) dt(data.frame(Indicator = q$indicator,
+                           Value = ifelse(q$unit == "%", sprintf("%.1f %%", q$value), paste(fmt(q$value), q$unit))))
+```
+
+## Row {height=55%}
+
+```{r}
+#| title: Coordinate uncertainty
+#| fig-width: 8
+#| fig-height: 3.6
+u <- tbl(d$sampling$uncertainty)
+if (nrow(u)) { u$class <- factor(u$class, levels = u$class)
+  ggplot(u, aes(class, records)) + geom_col(fill = TEAL, width = .7) +
+    scale_y_continuous(labels = function(x) fmt(x)) + labs(x = NULL, y = "Records") + theme_dash }
+```
+
+```{r}
+#| title: Basis of record
+#| fig-width: 8
+#| fig-height: 3.6
+b <- tbl(d$sampling$basis_of_record)
+if (nrow(b)) { b$basis <- reorder(b$basis, b$records)
+  ggplot(b, aes(records, basis)) + geom_col(fill = GREEN, width = .7) +
+    scale_x_continuous(labels = function(x) fmt(x)) + labs(x = "Records", y = NULL) + theme_dash }
+```
+
+```{r}
+#| title: Largest datasets and licences
+ds <- tbl(d$sampling$datasets); li <- tbl(d$sampling$licences)
+box(if (nrow(ds)) dt(data.frame(Source = ds$source, Dataset = ds$dataset, Records = ds$records)),
+        if (nrow(li)) tags$p(tags$b("Licences: "), paste(sprintf("%s (%s)", li$license, fmt(li$records)), collapse = "; ")))
+```
+
+# About
+
+```{r}
+#| title: About this dashboard
+src <- tbl(d$about$sources)
+s <- raw$sources
+query_line <- function(k) if (!is.null(s[[k]])) tags$li(sprintf("%s: %s records matched; %s", k,
+                                                                 s[[k]]$matched %||% "?", s[[k]]$url %||% s[[k]]$read_from %||% ""))
+box(
+  lapply(d$about$paragraphs, tags$p),
+  tags$h5("Data sources"),
+  tags$ul(lapply(seq_len(nrow(src)), function(i) tags$li(tags$a(href = src$url[i], target = "_blank", src$name[i])))),
+  tags$h5("This run"),
+  tags$ul(query_line("obis"), query_line("gbif"),
+          if (!is.null(s$habitats)) tags$li(sprintf("EUSeaMap: %s features, layer %s", s$habitats$features %||% "?",
+                                                    s$habitats$layer %||% ""))),
+  tags$h5("Modules"),
+  tags$ul(lapply(names(d$modules), function(k) tags$li(sprintf("%s: %s", k, d$modules[[k]])))),
+  tags$p(class = "text-muted small", sprintf("BAT-Viewer %s (%s); generated %s.", d$meta$tool_version,
+                                             d$meta$stage, d$meta$generated)))
+```

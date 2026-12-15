@@ -1,0 +1,2 @@
+site_code,site_name,start_year,end_year,site_area_km2,records,species,eunis_classes,mapped_share_pct,annex1_candidates,listed_species,listed_species_recent,ias_union_species,nis_species,nis_new_in_last_cycle,characteristic_expected,characteristic_recorded,warnings,runtime_s
+DE1123491,Flensburger Förde (DE),2000,2025,123.197385,10503,224,9,90.527556,5,52,38,1,6,4,0,0,1,709.5

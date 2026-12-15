@@ -1,0 +1,10 @@
+eunis,eunis_habitat,area_km2,share_pct,via_code,match,annex1_candidates,not_inferable
+MB53,Baltic infralittoral sand,44.92263534,36.46395192,,ambiguous,1110;1130;1150;1160,1130: estuary (coastal landform);1150: coastal lagoon (coastal landform);1160: large shallow inlet or bay (coastal landform)
+MC63,Baltic circalittoral mud,31.18306796,25.31146898,,ambiguous,1160;1650,1160: large shallow inlet or bay (coastal landform)
+MC53,Baltic circalittoral sand,21.12361894,17.14615849,,ambiguous,1110;1160,1160: large shallow inlet or bay (coastal landform)
+MB63,Baltic infralittoral mud,5.504160867,4.467757861,,ambiguous,1130;1150;1160;1650,1130: estuary (coastal landform);1150: coastal lagoon (coastal landform);1160: large shallow inlet or bay (coastal landform)
+MC33,Baltic circalittoral coarse sediment,4.137526576,3.358453238,,ambiguous,1110;1160,1160: large shallow inlet or bay (coastal landform)
+MB33,Baltic infralittoral coarse sediment,3.361516347,2.728561437,,ambiguous,1110;1150;1160,1150: coastal lagoon (coastal landform);1160: large shallow inlet or bay (coastal landform)
+MD63,Baltic offshore circalittoral mud,0.9272525852,0.7526560592,,unresolved,,
+MD53,Baltic offshore circalittoral sand,0.1940096897,0.1574787397,,unresolved,,
+MD33,Baltic offshore circalittoral coarse sediment,0.07063046632,0.05733114071,,unresolved,,

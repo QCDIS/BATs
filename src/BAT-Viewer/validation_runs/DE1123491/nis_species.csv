@@ -1,0 +1,32 @@
+aphiaid,species,class,nis_status,localities,records,first_year,last_year,new_in_period,union_list
+140430,Mya arenaria,Bivalvia,alien in region,Baltic sea; Belt Sea; German part of the Baltic Sea; Latvian part of the Gulf of Riga; Lithuanian part of the Baltic Sea; Polish Exclusive Economic Zone; Polish part of the Baltic Sea; Swedish part of the Baltic Sea; Swedish part of the Kattegat,27,2000,2025,False,False
+389288,Hemigrapsus takanoi,Malacostraca,alien in region,German part of the Baltic Sea; Swedish part of the Kattegat,6,2022,2024,True,False
+421139,Amphibalanus improvisus,Thecostraca,alien in region,Baltic sea; Finnish part of the Gulf of Bothnia; Finnish part of the Gulf of Finland; Gulf of Bothnia; Gulf of Finland; Gulf of Riga; Polish part of the Baltic Sea; Russian part of the Baltic Sea; Swedish part of the Baltic Sea,2,2023,2025,True,False
+106401,Mnemiopsis leidyi,Tentaculata,alien in region,Baltic sea; Belt Sea; Danish part of the Baltic Sea; Danish part of the Kattegat; German part of the Baltic Sea; Swedish part of the Baltic Sea; Swedish part of the Kattegat,1,2020,2020,True,False
+158417,Hemigrapsus sanguineus,Malacostraca,alien in region,Swedish part of the Kattegat,1,2024,2024,True,False
+141607,Teredo navalis,Bivalvia,alien in region,Belt Sea; German part of the Baltic Sea; Swedish part of the Baltic Sea; Swedish part of the Kattegat,1,2011,2011,False,False
+148791,Anas platyrhynchos,Aves,alien elsewhere,Macquarie Island,525,2003,2025,False,False
+140480,Mytilus edulis,Bivalvia,alien elsewhere,Argentinean part of the South Atlantic Ocean; Canadian part of the Coastal Waters of Southeast Alaska and British Columbia; Italian part of the Tyrrhenian Sea; Ukrainian part of the Black Sea,74,2000,2025,False,False
+123776,Asterias rubens,Asteroidea,alien elsewhere,Bosporus; Marmara Sea; Turkish part of the Black Sea,23,2000,2025,False,False
+140262,Littorina littorea,Gastropoda,alien elsewhere,California; Canadian part of the Coastal Waters of Southeast Alaska and British Columbia; Canadian part of the Gulf of St. Lawrence; Canadian part of the North Atlantic Ocean; Coastal Waters of Southeast Alaska and British Columbia,20,2014,2025,False,False
+426075,Cakile maritima,Magnoliopsida,alien elsewhere,Argentinean part of the South Atlantic Ocean; Uruguayan part of the South Atlantic Ocean,18,2019,2025,False,False
+107381,Carcinus maenas,Malacostraca,alien elsewhere,Argentinean Exclusive Economic Zone; Argentinean part of the South Atlantic Ocean; Australian Exclusive Economic Zone; Australian part of the Bass Strait; Australian part of the Great Australian Bight,17,2000,2025,False,False
+138998,Cerastoderma edule,Bivalvia,alien elsewhere,Bermudian Exclusive Economic Zone,17,2004,2025,False,False
+129884,Heteromastus filiformis,Polychaeta,alien elsewhere,California; Coastal Waters of Southeast Alaska and British Columbia; Elkhorn Slough; United States (Alaska) part of the Gulf of Alaska; United States part of the North Pacific Ocean,16,2003,2016,False,False
+137571,Tubificoides benedii,Clitellata,alien elsewhere,Ukrainian part of the Black Sea,14,2003,2016,False,False
+234850,Alitta succinea,Polychaeta,alien elsewhere,Australian Exclusive Economic Zone; Caribbean Sea; South African Coast; United States part of the North Pacific Ocean,14,2000,2016,False,False
+234047,Cotula coronopifolia,Magnoliopsida,alien elsewhere,Alaska; Algeria; Andorra; Antofagasta; Argentina Northeast,13,2020,2025,True,False
+131121,Dipolydora quadrilobata,Polychaeta,alien elsewhere,Bulgarian part of the Black Sea,10,2003,2015,False,False
+131143,Polydora cornuta,Polychaeta,alien elsewhere,Aegean Sea; Australian Exclusive Economic Zone; Brazilian part of the South Atlantic Ocean; Canadian part of the Coastal Waters of Southeast Alaska and British Columbia; China Sea,9,2002,2016,False,False
+131141,Polydora ciliata,Polychaeta,alien elsewhere,Adriatic Sea; Black Sea; Canadian part of the North Atlantic Ocean; Gulf of Aden; United States part of the North Atlantic Ocean,6,2001,2014,False,False
+876640,Ensis leei,Bivalvia,alien elsewhere,Belgian part of the North Sea,5,2015,2025,False,False
+130356,Nephtys ciliata,Polychaeta,alien elsewhere,Turkey,3,2009,2009,False,False
+101864,Phtisica marina,Malacostraca,alien elsewhere,Indian part of the Arabian Sea,3,2003,2014,False,False
+148592,Monocorophium insidiosum,Malacostraca,alien elsewhere,Argentinean part of the South Atlantic Ocean; Australian Exclusive Economic Zone; Australian part of the Bass Strait; Canadian part of the Coastal Waters of Southeast Alaska and British Columbia; Caribbean Sea,3,2013,2016,False,False
+418663,Salsola kali,Magnoliopsida,alien elsewhere,South West Atlantic,3,2019,2025,False,False
+130644,Eumida sanguinea,Polychaeta,alien elsewhere,Canadian part of the Coastal Waters of Southeast Alaska and British Columbia,2,2013,2014,False,False
+140264,Littorina saxatilis,Gastropoda,alien elsewhere,Berg Rivier; Knysna; Langebaan Bay; Langebaan Lagoon; Namibian part of the South Atlantic Ocean,2,2014,2016,False,False
+103732,Ciona intestinalis,Ascidiacea,alien elsewhere,Argentinean Exclusive Economic Zone; Argentinean part of the South Atlantic Ocean; Australian Exclusive Economic Zone; Australian part of the Bass Strait; Australian part of the Indian Ocean,1,2009,2009,False,False
+131147,Polydora limicola,Polychaeta,alien elsewhere,Russian part of the Japan Sea; Ukrainian part of the Black Sea,1,2003,2003,False,False
+127187,Salmo trutta,Teleostei,alien elsewhere,Argentinean part of the South Atlantic Ocean; Crozet Islands Exclusive Economic Zone; Kerguelen Exclusive Economic Zone; Uruguayan part of the South Atlantic Ocean,1,2019,2019,False,False
+126505,Gasterosteus aculeatus,Teleostei,alien elsewhere,Ukrainian part of the Black Sea,1,2021,2021,True,False

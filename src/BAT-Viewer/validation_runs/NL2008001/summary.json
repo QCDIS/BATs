@@ -1,0 +1,288 @@
+{
+  "tool": {
+    "name": "BAT-Viewer site_viewer",
+    "version": "0.1.0",
+    "stage": "prototype (PLAN.md Phase P)",
+    "run_utc": "2026-12-15T19:35:09+00:00"
+  },
+  "parameters": {
+    "site": "NL2008001",
+    "start_year": 2000,
+    "end_year": 2025,
+    "sources": "obis,gbif",
+    "modules": "hd_bd,ias",
+    "eusm_level": "200",
+    "max_uncertainty_m": 100.0,
+    "missing_uncertainty": "exclude",
+    "depth_check": true,
+    "max_records": 200000,
+    "site_geometry": "",
+    "sources_dir": "",
+    "save_sources": true,
+    "cache_dir": "",
+    "timeout": 120,
+    "output_dir": "/output/NL2008001",
+    "obis_url": "https://api.obis.org/v3",
+    "gbif_url": "https://api.gbif.org/v1",
+    "worms_url": "https://www.marinespecies.org/rest",
+    "wfs_url": "https://ows.emodnet-seabedhabitats.eu/geoserver/emodnet_view/wfs",
+    "log_level": "INFO"
+  },
+  "gbif_credentials": false,
+  "site": {
+    "code": "NL2008001",
+    "name": "Doggersbank (NL)",
+    "area_km2": 4739.246155,
+    "country": "NL",
+    "msfd_region": "North-east Atlantic Ocean",
+    "msfd_subregion": "Greater North Sea",
+    "iho_seas": [
+      "North Sea"
+    ],
+    "bbox": [
+      2.7633,
+      54.3789,
+      4.2601,
+      55.6451
+    ]
+  },
+  "sources": {
+    "site": {
+      "source": "bundled marine Natura 2000 catalogue (EEA Natura 2000 via EMODnet WFS)",
+      "path": "data/sites/natura2000/NL2008001.geojson",
+      "release": "EEA Natura 2000 end 2024"
+    },
+    "obis": {
+      "source": "OBIS API v3",
+      "url": "https://api.obis.org/v3/occurrence",
+      "query": {
+        "geometry": "POLYGON ((2.89669 54.62126, 2.75754 54.37271, 4.26424 55.36553, 3.63582 55.64728, 3.25067 55.48242, 3.08155 55.08136, 2.89669 54.62126))",
+        "startdate": "2000-01-01",
+        "enddate": "2025-12-31"
+      },
+      "matched": 50035,
+      "licence": "per dataset (CC0 / CC BY / CC BY-NC)"
+    },
+    "gbif": {
+      "source": "GBIF occurrence search API",
+      "url": "https://api.gbif.org/v1/occurrence/search",
+      "query": {
+        "geometry": "POLYGON ((2.89669 54.62126, 2.75754 54.37271, 4.26424 55.36553, 3.63582 55.64728, 3.25067 55.48242, 3.08155 55.08136, 2.89669 54.62126))",
+        "hasCoordinate": "true",
+        "hasGeospatialIssue": "false",
+        "occurrenceStatus": "PRESENT",
+        "year": "2000,2025"
+      },
+      "matched": 58860,
+      "licence": "per dataset (CC0 / CC BY / CC BY-NC)",
+      "download_doi": null
+    },
+    "habitats": {
+      "source": "EMODnet Seabed Habitats EUSeaMap 2025",
+      "layer": "emodnet_view:eusm2025_eunis2019_200",
+      "url": "https://ows.emodnet-seabedhabitats.eu/geoserver/emodnet_view/wfs",
+      "features": 764,
+      "number_matched": 764,
+      "pages": 1,
+      "licence": "CC BY 4.0"
+    }
+  },
+  "kpis": {
+    "site_area_km2": 4739.246155,
+    "records": 27232,
+    "species": 774,
+    "eunis_classes": 9,
+    "mapped_share_pct": 99.834395,
+    "annex1_candidates": 4,
+    "listed_species": 43,
+    "listed_species_recent": 21,
+    "ias_union_species": 0,
+    "nis_species": 21,
+    "nis_new_in_last_cycle": 2,
+    "characteristic_expected": 0,
+    "characteristic_recorded": 0
+  },
+  "cleaning_log": [
+    {
+      "step": "downloaded",
+      "source": "GBIF",
+      "removed": 0,
+      "remaining": 58860,
+      "rule": "records returned by the service"
+    },
+    {
+      "step": "downloaded",
+      "source": "OBIS",
+      "removed": 0,
+      "remaining": 50035,
+      "rule": "records returned by the service"
+    },
+    {
+      "step": "absence records",
+      "source": "GBIF",
+      "removed": 0,
+      "remaining": 58860,
+      "rule": "occurrenceStatus absent / absence"
+    },
+    {
+      "step": "absence records",
+      "source": "OBIS",
+      "removed": 0,
+      "remaining": 50035,
+      "rule": "occurrenceStatus absent / absence"
+    },
+    {
+      "step": "no coordinates",
+      "source": "GBIF",
+      "removed": 0,
+      "remaining": 58860,
+      "rule": "missing decimal latitude/longitude"
+    },
+    {
+      "step": "no coordinates",
+      "source": "OBIS",
+      "removed": 0,
+      "remaining": 50035,
+      "rule": "missing decimal latitude/longitude"
+    },
+    {
+      "step": "coordinate issues",
+      "source": "GBIF",
+      "removed": 0,
+      "remaining": 58860,
+      "rule": "GBIF issues: COORDINATE_INVALID, COORDINATE_OUT_OF_RANGE, PRESUMED_NEGATED_LATITUDE, PRESUMED_NEGATED_LONGITUDE, PRESUMED_SWAPPED_COORDINATE, ZERO_COORDINATE"
+    },
+    {
+      "step": "coordinate issues",
+      "source": "OBIS",
+      "removed": 0,
+      "remaining": 50035,
+      "rule": "GBIF issues: COORDINATE_INVALID, COORDINATE_OUT_OF_RANGE, PRESUMED_NEGATED_LATITUDE, PRESUMED_NEGATED_LONGITUDE, PRESUMED_SWAPPED_COORDINATE, ZERO_COORDINATE"
+    },
+    {
+      "step": "outside period",
+      "source": "GBIF",
+      "removed": 0,
+      "remaining": 58860,
+      "rule": "year outside 2000-2025"
+    },
+    {
+      "step": "outside period",
+      "source": "OBIS",
+      "removed": 0,
+      "remaining": 50035,
+      "rule": "year outside 2000-2025"
+    },
+    {
+      "step": "outside site",
+      "source": "GBIF",
+      "removed": 86,
+      "remaining": 58774,
+      "rule": "point not inside the site polygon (exact clip)"
+    },
+    {
+      "step": "outside site",
+      "source": "OBIS",
+      "removed": 71,
+      "remaining": 49964,
+      "rule": "point not inside the site polygon (exact clip)"
+    },
+    {
+      "step": "fossil / living specimen",
+      "source": "GBIF",
+      "removed": 2,
+      "remaining": 58772,
+      "rule": "basisOfRecord FossilSpecimen or LivingSpecimen"
+    },
+    {
+      "step": "fossil / living specimen",
+      "source": "OBIS",
+      "removed": 0,
+      "remaining": 49964,
+      "rule": "basisOfRecord FossilSpecimen or LivingSpecimen"
+    },
+    {
+      "step": "not identified to species",
+      "source": "GBIF",
+      "removed": 13780,
+      "remaining": 44992,
+      "rule": "no species-level name"
+    },
+    {
+      "step": "not identified to species",
+      "source": "OBIS",
+      "removed": 13473,
+      "remaining": 36491,
+      "rule": "no species-level name"
+    },
+    {
+      "step": "duplicates within source",
+      "source": "GBIF",
+      "removed": 18760,
+      "remaining": 26232,
+      "rule": "same species, date, coordinates (4 decimals) and dataset"
+    },
+    {
+      "step": "duplicates within source",
+      "source": "OBIS",
+      "removed": 11544,
+      "remaining": 24947,
+      "rule": "same species, date, coordinates (4 decimals) and dataset"
+    },
+    {
+      "step": "duplicates between sources",
+      "source": "GBIF",
+      "removed": 23790,
+      "remaining": 2442,
+      "rule": "GBIF record with the occurrenceID, or the species/date/coordinates, of an OBIS record"
+    },
+    {
+      "step": "not marine / not in WoRMS",
+      "source": "GBIF",
+      "removed": 155,
+      "remaining": 2287,
+      "rule": "taxon not in WoRMS, or WoRMS flags it neither marine nor brackish (listed separately); species on the EU/regional protected list are always kept"
+    },
+    {
+      "step": "not marine / not in WoRMS",
+      "source": "OBIS",
+      "removed": 2,
+      "remaining": 24945,
+      "rule": "taxon not in WoRMS, or WoRMS flags it neither marine nor brackish (listed separately); species on the EU/regional protected list are always kept"
+    }
+  ],
+  "modules": {
+    "hd_bd": "done",
+    "ias": "done",
+    "msfd": "planned",
+    "wfd": "planned",
+    "nrl": "planned",
+    "gbf": "planned"
+  },
+  "outputs": {
+    "inventory": "species_inventory.csv",
+    "conservation": "species_conservation.csv",
+    "non_marine": "taxa_not_marine.csv",
+    "habitat_area": "habitat_area.csv",
+    "annex1": "habitat_annex1.csv",
+    "habitat_species": "habitat_species.csv",
+    "characteristic": "characteristic_species.csv",
+    "characteristic_summary": "characteristic_summary.csv",
+    "coverage": "coverage.csv",
+    "cleaning_log": "cleaning_log.csv",
+    "occurrences": "occurrences.csv",
+    "ias": "ias_species.csv",
+    "nis": "nis_species.csv",
+    "dashboard": "dashboard.json",
+    "summary_json": "summary.json",
+    "summary_csv": "summary.csv",
+    "overview": "overview.png",
+    "layers": "layers"
+  },
+  "map_points_aggregated": true,
+  "worms_requests": 798,
+  "warnings": [
+    "no characteristic / key species are listed for the EUNIS classes of this site in the sources available to the prototype (PLAN.md 3.5.1, Phase 1)"
+  ],
+  "runtime_s": 675.5
+}

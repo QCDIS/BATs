@@ -1696,6 +1696,158 @@ same table.</p></section>
 
 
 # --------------------------------------------------------------------------------------------- CLI
+# --------------------------------------------------------------------------------------- BAT-Viewer site brief
+# BAT-Viewer (src/BAT-Viewer, PLAN.md D9) feeds the policy briefs: for each "--viewer SITE=FOLDER" the site_viewer.py
+# outputs are turned into brief.json (structured, read by the BAT-Viewer UI, which renders it as HTML and PDF) and
+# brief.md. This mode does not need the SDM / habitat runs of the pilot; it is the prototype of the integration.
+OUT_VIEWER_DIR = "viewer"                     # <output-dir>/viewer/<SITE>/brief.json, brief.md
+VIEWER_BRIEF_MAX_ROWS = 12                    # rows per table in the brief
+VIEWER_CREDITS = [                            # data credits of a BAT-Viewer brief (not the SDM pilot's LICENCE_LINES)
+    "Occurrence records: OBIS (IOC-UNESCO) and GBIF.org; licences per dataset (CC0, CC BY, CC BY-NC), see the "
+    "dashboard's Data quality tab.",
+    "Taxonomy and non-indigenous status: WoRMS / WRiMS (World Register of (Introduced) Marine Species), CC BY 4.0.",
+    "Seabed habitats: EMODnet Seabed Habitats EUSeaMap 2025, CC BY 4.0; EUNIS 2022 <-> Annex I crosswalk: EEA "
+    "(R package eunis.habitats, CC0).",
+    "Natura 2000 boundaries: EEA Natura 2000 data via EMODnet Human Activities.",
+    "Lists: Habitats and Birds Directives (EUR-Lex), OSPAR, Barcelona Convention, HELCOM; Union list of invasive "
+    "alien species (Regulation (EU) 1143/2014) via the INBO/TrIAS GBIF checklist.",
+]
+VIEWER_REQUIRED = ("summary.json", "species_conservation.csv", "annex1_types.csv", "ias_species.csv",
+                   "nis_species.csv", "habitat_area.csv")
+# Policy frameworks of the brief, in milestone order (PLAN.md section 2)
+VIEWER_FRAMEWORKS = [
+    ("ias", "MS24", "Invasive alien species (Regulation (EU) 1143/2014)"),
+    ("msfd_wfd", "MS25", "Marine Strategy Framework Directive and Water Framework Directive"),
+    ("hd_bd", "MS26", "Habitats Directive and Birds Directive"),
+    ("nrl_gbf", "MS27", "Nature Restoration Regulation, EU Biodiversity Strategy 2030 and Kunming-Montreal GBF"),
+]
+
+
+def _rows(path: str, n: int | None = None) -> list[dict]:
+    rows = read_csv(path) if os.path.exists(path) else []
+    return rows[:n] if n else rows
+
+
+def viewer_brief(site: str, folder: str, outdir: str) -> dict:
+    """Write <outdir>/viewer/<site>/brief.json and brief.md from one BAT-Viewer run folder; return the brief."""
+    miss = [f for f in VIEWER_REQUIRED if not os.path.exists(os.path.join(folder, f))]
+    if miss:
+        raise NotFound(f"{folder} is not a BAT-Viewer output folder (missing {', '.join(miss)})")
+    s = load_json(os.path.join(folder, "summary.json"))
+    if s.get("site", {}).get("code") != site:
+        raise InputError(f"--viewer {site}={folder}: the folder holds site {s.get('site', {}).get('code')}")
+    k, p, st = s.get("kpis", {}), s.get("parameters", {}), s.get("site", {})
+    y0, y1 = p.get("start_year"), p.get("end_year")
+    f = lambda name: os.path.join(folder, name)  # noqa: E731
+    cons = _rows(f("species_conservation.csv"))
+    a1 = _rows(f("annex1_types.csv"))
+    ias = _rows(f("ias_species.csv"))
+    nis = [r for r in _rows(f("nis_species.csv")) if r.get("nis_status") == "alien in region"]
+    hab = _rows(f("habitat_area.csv"))
+    quality = {}
+    for r in _rows(f("cleaning_log.csv")):
+        quality.setdefault(r["source"], []).append(r)
+    recent = [r for r in cons if truthy(r.get("recent"))]
+    hd = [r for r in cons if (r.get("hd_annex") or "").strip()]
+    bd = [r for r in cons if truthy(r.get("bd_annex_i"))]
+    new_nis = [r for r in nis if truthy(r.get("new_in_period"))]
+    a1_single = [r for r in a1 if (fnum(r.get("area_single_km2")) or 0) > 0]
+    mapped = fnum(k.get("mapped_share_pct")) or 0.0
+    dash = load_json(f("dashboard.json")) if os.path.exists(f("dashboard.json")) else {}
+    qual = {q["indicator"]: q["value"] for q in dash.get("sampling", {}).get("quality", [])}
+    linked = next((v for kk, v in qual.items() if kk.startswith("Records linked")), None)
+    unc = next((v for kk, v in qual.items() if kk.startswith("Records with uncertainty <")), None)
+
+    def sp(r):
+        return r.get("species", "")
+    headline = [
+        f"{k.get('species', 0)} marine species in {k.get('records', 0):,} cleaned OBIS/GBIF records, {y0}–{y1}.",
+        f"{len(cons)} species on an EU or regional list ({len(hd)} Habitats Directive, {len(bd)} Birds Directive "
+        f"Annex I); {len(recent)} recorded in the last {6} years.",
+        f"{len(ias)} Union-list invasive alien species and {len(nis)} marine non-indigenous species recorded"
+        + (f"; {len(new_nis)} of them have their first record of the period in the last 6 years (first record "
+           f"after {y0}, not the arrival year)." if nis else "."),
+        f"EUSeaMap maps {k.get('eunis_classes', 0)} EUNIS habitat types over {mapped:.0f} % of the site; "
+        f"{len(a1)} Annex I types are possible by the EEA crosswalk ({len(a1_single)} as single candidates).",
+    ]
+    sections = []
+    for fid, ms, title in VIEWER_FRAMEWORKS:
+        sec = {"id": fid, "milestone": ms, "title": title, "status": "done", "findings": [], "tables": [],
+               "confidence": ""}
+        if fid == "ias":
+            sec["findings"] = [
+                (f"Union-list species recorded: {', '.join(sp(r) + ' (first ' + r['first_year'] + ')' for r in ias)}."
+                 if ias else "No species of the Union list was recorded in the site in the period."),
+                f"Marine non-indigenous species (alien in the site's region according to WoRMS/WRiMS): {len(nis)}; "
+                f"first record of the period in the last 6 years (after {y0}): "
+                f"{', '.join(sp(r) for r in new_nis) if new_nis else 'none'}."]
+            sec["tables"] = [{"title": "Non-indigenous species", "columns": ["species", "class", "records",
+                                                                             "first_year", "last_year", "union_list"],
+                              "rows": nis[:VIEWER_BRIEF_MAX_ROWS]}]
+            sec["confidence"] = ("A 'first record' is the first record in the downloaded period, not the year of "
+                                 "arrival; detection depends on sampling effort.")
+        elif fid == "hd_bd":
+            sec["findings"] = [
+                f"{len(hd)} Habitats Directive species and {len(bd)} Birds Directive Annex I species recorded; "
+                f"{len(recent)} of all listed species have records in the last 6 years.",
+                ("Annex I candidates from the EUNIS map: " + "; ".join(
+                    f"{r['code']} {r['habitat']} (single {float(r['area_single_km2']):.1f} km², max "
+                    f"{float(r['area_max_km2']):.1f} km²)" for r in a1) + ".") if a1 else
+                "The EEA crosswalk gives no Annex I type for the EUNIS classes mapped in this site.",
+                "Comparison with the Standard Data Form of the site: planned (PLAN.md Phase 5)."]
+            sec["tables"] = [{"title": "Listed species", "columns": ["species", "listing", "records", "last_year"],
+                              "rows": cons[:VIEWER_BRIEF_MAX_ROWS]}]
+            sec["confidence"] = ("Annex I types are candidates from a crosswalk without relationship types, not "
+                                 "confirmed occurrences; landform-defined types (1130, 1150, 1160, 8330) cannot be "
+                                 "inferred from EUNIS.")
+        else:
+            sec["status"] = "planned"
+            sec["findings"] = [{
+                "msfd_wfd": "Planned (PLAN.md Phase 4): MSFD D1 species groups, D2 non-indigenous species per "
+                            "6-year cycle, D6 broad habitat types, and WFD water bodies with their status.",
+                "nrl_gbf": "Planned (PLAN.md Phase 6): area per Nature Restoration Regulation Annex II habitat "
+                           "group, Annex III species, contribution to the 30 %/10 % targets and GBF indicators."}[fid]]
+        sections.append(sec)
+    gaps = [f"Records with coordinate uncertainty below {p.get('max_uncertainty_m')} m: "
+            f"{unc:.0f} %; records linked to a habitat polygon: {linked:.0f} %." if unc is not None and linked
+            is not None else "Uncertainty statistics not available.",
+            f"Characteristic species: {k.get('characteristic_recorded', 0)} of {k.get('characteristic_expected', 0)} "
+            "expected species recorded (sources available to the prototype cover mainly the Mediterranean)."]
+    gaps += s.get("warnings", [])
+    brief = {"site": {"code": site, "name": st.get("name"), "area_km2": st.get("area_km2"),
+                      "msfd_region": st.get("msfd_region"), "msfd_subregion": st.get("msfd_subregion")},
+             "period": [y0, y1], "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+             "source_run": {"folder": os.path.abspath(folder), "tool": s.get("tool")},
+             "headline": headline, "sections": sections, "data_gaps": gaps,
+             "habitats": [{"code": r["code"], "habitat": r["habitat"], "area_km2": fnum(r["area_km2"]),
+                           "share_pct": fnum(r["share_pct"])} for r in hab[:VIEWER_BRIEF_MAX_ROWS]],
+             "caveat": "Occurrence data are presence-only and unevenly sampled; habitat maps are modelled. The brief "
+                       "reports evidence of presence and mapped extent, not conservation status.",
+             "credits": VIEWER_CREDITS, "aggregator_version": VERSION}
+    odir = os.path.join(outdir, OUT_VIEWER_DIR, site)
+    os.makedirs(odir, exist_ok=True)
+    with open(os.path.join(odir, "brief.json"), "w", encoding="utf-8") as fh:
+        json.dump(jsonable(brief), fh, indent=2, ensure_ascii=False)
+    md = [f"# Site brief: {brief['site']['name']} ({site})", "",
+          f"Period {y0}–{y1} · generated {brief['generated']} · BAT-Viewer prototype", "", "## Key messages", ""]
+    md += [f"- {h}" for h in headline] + [""]
+    for sec in sections:
+        md += [f"## {sec['title']} ({sec['milestone']})", ""] + [f"- {x}" for x in sec["findings"]] + [""]
+        for t in sec["tables"]:
+            if t["rows"]:
+                md += [f"**{t['title']}**", "", "| " + " | ".join(t["columns"]) + " |",
+                       "|" + "---|" * len(t["columns"])]
+                md += ["| " + " | ".join(str(r.get(c, "")) for c in t["columns"]) + " |" for r in t["rows"]] + [""]
+        if sec["confidence"]:
+            md += [f"*Confidence:* {sec['confidence']}", ""]
+    md += ["## Data gaps and caveats", ""] + [f"- {g}" for g in gaps] + ["", brief["caveat"], ""]
+    md += ["## Data credits", ""] + [f"- {c}" for c in VIEWER_CREDITS] + [""]
+    with open(os.path.join(odir, "brief.md"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(md))
+    LOG.info("viewer brief %s -> %s", site, odir)
+    return brief
+
+
 def parse_specs(spec: str, name: str) -> list[tuple[str, str]]:
     """"NL2008001=/runs/a,ESZZ16001=/runs/b" -> [("NL2008001", "/runs/a"), ("ESZZ16001", "/runs/b")]."""
     out = []
@@ -1729,6 +1881,9 @@ def build_parser():
     ap.add_argument("--habitat-runs", default=env("POL_HABITAT_RUNS", os.path.join(here, DEFAULT_HABITAT_RUNS)))
     ap.add_argument("--edna", default=env("POL_EDNA", ""), help="AOI_ID=FOLDER,... edna_biodiversity.py outputs")
     ap.add_argument("--trends", default=env("POL_TRENDS", ""), help="AOI_ID=FOLDER,... temporal_trends outputs")
+    ap.add_argument("--viewer", default=env("POL_VIEWER", ""),
+                    help="SITE=FOLDER,... BAT-Viewer site_viewer.py outputs: write only the BAT-Viewer site briefs "
+                         "(viewer/<SITE>/brief.json, brief.md) and skip the SDM-based pilot report")
     ap.add_argument("--key-scenarios", default=env("POL_KEY_SCENARIOS", DEFAULT_KEY_SCENARIOS),
                     help="scenarios shown as maps in the brief")
     ap.add_argument("--output-dir", default=env("POL_OUTPUT_DIR", os.path.join(here, DEFAULT_OUTPUT_DIR)))
@@ -1743,8 +1898,25 @@ def main(argv=None) -> int:
     t0 = datetime.now(timezone.utc)
     # Errors map to exit codes: InputError -> 2, NotFound -> 3, anything else -> 1 (with a traceback in the log).
     try:
+        # ---- BAT-Viewer site briefs only (no SDM / habitat pilot inputs needed)
+        if a.viewer:
+            specs = parse_specs(a.viewer, "--viewer")
+            for site, folder in specs:
+                if not os.path.isdir(folder):
+                    raise NotFound(f"folder not found: {folder}")
+            os.makedirs(a.output_dir, exist_ok=True)
+            for site, folder in specs:
+                viewer_brief(site, folder, a.output_dir)
+            manifest = {"tool": {"name": "policy_aggregator", "version": VERSION,
+                                 "run_utc": t0.isoformat(timespec="seconds")}, "mode": "viewer",
+                        "parameters": {"viewer": a.viewer, "output_dir": a.output_dir},
+                        "sites": [s for s, _ in specs],
+                        "runtime_s": round((datetime.now(timezone.utc) - t0).total_seconds(), 2)}
+            with open(os.path.join(a.output_dir, OUT_MANIFEST_JSON), "w", encoding="utf-8") as fh:
+                json.dump(manifest, fh, indent=2)
+            return 0
         # ---- validate the parameters before reading anything large
-        key_scen = [s.strip() for s in a.key_scenarios.split(",") if s.strip()]
+        key_scen =[s.strip() for s in a.key_scenarios.split(",") if s.strip()]
         for s in key_scen:
             ssp, _, dec = s.partition("_")
             if ssp not in SSPS or dec not in DECADES:

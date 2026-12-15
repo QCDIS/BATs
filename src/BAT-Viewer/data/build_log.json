@@ -1,0 +1,59 @@
+{
+  "regions": {
+    "region_files": 41
+  },
+  "sites": {
+    "sites": 356,
+    "sites_per_region": {
+      "North-east Atlantic Ocean": 141,
+      "Mediterranean Sea": 115,
+      "Baltic Sea": 92,
+      "Black Sea": 8
+    }
+  },
+  "lists": {
+    "eu_protected_marine_species.csv": 406,
+    "eu_protected_marine_habitats.csv": 314,
+    "eunis_marine_2022_codes.csv": 1942,
+    "eunis_annex1_crosswalk.csv": 2923
+  },
+  "annex1": {
+    "annex1_types": 23,
+    "without_name": []
+  },
+  "union": {
+    "union_species": 113,
+    "with_aphiaid": 58,
+    "marine_or_brackish": [
+      "Asterias amurensis",
+      "Baccharis halimifolia",
+      "Eriocheir sinensis",
+      "Fundulus heteroclitus",
+      "Gambusia affinis",
+      "Gambusia holbrooki",
+      "Lepomis gibbosus",
+      "Limnoperna fortunei",
+      "Misgurnus anguillicaudatus",
+      "Morone americana",
+      "Mulinia lateralis",
+      "Nanozostera japonica",
+      "Perccottus glenii",
+      "Plotosus lineatus",
+      "Procambarus clarkii",
+      "Pseudorasbora parva",
+      "Rugulopteryx okamurae",
+      "Threskiornis aethiopicus"
+    ],
+    "checklist_modified": "2025-09-30"
+  },
+  "characteristic": {
+    "input_rows": 278,
+    "merged_rows": 214,
+    "eunis_codes": 30,
+    "species": 92,
+    "by_region": {
+      "Mediterranean Sea": 213,
+      "all": 1
+    }
+  }
+}

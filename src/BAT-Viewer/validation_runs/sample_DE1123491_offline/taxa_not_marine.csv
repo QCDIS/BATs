@@ -1,0 +1,567 @@
+species,reason,records,aphiaid,class
+Cygnus olor,not marine or brackish (WoRMS environment flags),226,159090,Aves
+Vanellus vanellus,not marine or brackish (WoRMS environment flags),215,159142,Aves
+Ardea cinerea,not marine or brackish (WoRMS environment flags),190,212668,Aves
+Motacilla alba,not marine or brackish (WoRMS environment flags),152,232066,Aves
+Hirundo rustica,not marine or brackish (WoRMS environment flags),140,212750,Aves
+Turdus merula,not marine or brackish (WoRMS environment flags),137,558602,Aves
+Sturnus vulgaris,not marine or brackish (WoRMS environment flags),136,558591,Aves
+Bucephala clangula,not marine or brackish (WoRMS environment flags),136,159197,Aves
+Tadorna tadorna,not marine or brackish (WoRMS environment flags),135,232042,Aves
+Branta canadensis,not marine or brackish (WoRMS environment flags),130,159176,Aves
+Parus major,not marine or brackish (WoRMS environment flags),121,558568,Aves
+Columba palumbus,not marine or brackish (WoRMS environment flags),118,558546,Aves
+Cyanistes caeruleus,not found in WoRMS,110,,Aves
+Corvus corone,not marine or brackish (WoRMS environment flags),110,232057,Aves
+Carduelis carduelis,not marine or brackish (WoRMS environment flags),103,558536,Aves
+Fringilla coelebs,not marine or brackish (WoRMS environment flags),101,558558,Aves
+Ardea alba,not marine or brackish (WoRMS environment flags),100,159381,Aves
+Phylloscopus collybita,not marine or brackish (WoRMS environment flags),100,558578,Aves
+Troglodytes troglodytes,not marine or brackish (WoRMS environment flags),96,558598,Aves
+Aythya fuligula,not marine or brackish (WoRMS environment flags),95,159164,Aves
+Mareca penelope,not marine or brackish (WoRMS environment flags),92,1464521,Aves
+Linaria cannabina,not found in WoRMS,84,,Aves
+Falco tinnunculus,not marine or brackish (WoRMS environment flags),79,345751,Aves
+Phasianus colchicus,not marine or brackish (WoRMS environment flags),77,1484516,Aves
+Mareca strepera,not marine or brackish (WoRMS environment flags),77,1751790,Aves
+Alauda arvensis,not marine or brackish (WoRMS environment flags),72,558531,Aves
+Turdus philomelos,not marine or brackish (WoRMS environment flags),70,558603,Aves
+Erithacus rubecula,not marine or brackish (WoRMS environment flags),70,558552,Aves
+Chloris chloris,not marine or brackish (WoRMS environment flags),69,558540,Aves
+Emberiza citrinella,not marine or brackish (WoRMS environment flags),68,1534790,Aves
+Delichon urbicum,not marine or brackish (WoRMS environment flags),67,212752,Aves
+Branta leucopsis,not marine or brackish (WoRMS environment flags),67,159177,Aves
+Emberiza schoeniclus,not marine or brackish (WoRMS environment flags),65,558549,Aves
+Sylvia communis,not marine or brackish (WoRMS environment flags),63,558595,Aves
+Dendrocopos major,not marine or brackish (WoRMS environment flags),60,1459903,Aves
+Passer montanus,not marine or brackish (WoRMS environment flags),57,558571,Aves
+Sylvia atricapilla,not marine or brackish (WoRMS environment flags),56,558593,Aves
+Buteo buteo,not marine or brackish (WoRMS environment flags),54,558534,Aves
+Coloeus monedula,not marine or brackish (WoRMS environment flags),53,1461962,Aves
+Anthus pratensis,not marine or brackish (WoRMS environment flags),51,426233,Aves
+Capreolus capreolus,not found in WoRMS,51,,Mammalia
+Passer domesticus,not marine or brackish (WoRMS environment flags),51,1451658,Aves
+Corvus corax,not marine or brackish (WoRMS environment flags),50,159389,Aves
+Sitta europaea,not marine or brackish (WoRMS environment flags),49,1562671,Aves
+Grus grus,not marine or brackish (WoRMS environment flags),47,1037310,Aves
+Rosa rugosa,not found in WoRMS,47,,Magnoliopsida
+Pica pica,not marine or brackish (WoRMS environment flags),44,1458156,Aves
+Gallinago gallinago,not marine or brackish (WoRMS environment flags),43,158949,Aves
+Sylvia curruca,not marine or brackish (WoRMS environment flags),39,1534886,Aves
+Tanacetum vulgare,not marine or brackish (WoRMS environment flags),39,993749,Magnoliopsida
+Prunella modularis,not marine or brackish (WoRMS environment flags),37,1534864,Aves
+Corvus cornix,not marine or brackish (WoRMS environment flags),37,567860,Aves
+Certhia brachydactyla,not found in WoRMS,36,,Aves
+Cygnus cygnus,not marine or brackish (WoRMS environment flags),36,159089,Aves
+Anser albifrons,not marine or brackish (WoRMS environment flags),36,159159,Aves
+Cuculus canorus,not marine or brackish (WoRMS environment flags),35,212682,Aves
+Alcedo atthis,not marine or brackish (WoRMS environment flags),34,1037300,Aves
+Accipiter nisus,not marine or brackish (WoRMS environment flags),33,558525,Aves
+Fulica atra,not marine or brackish (WoRMS environment flags),33,232054,Aves
+Pyrrhula pyrrhula,not marine or brackish (WoRMS environment flags),31,1461958,Aves
+Spatula clypeata,not marine or brackish (WoRMS environment flags),30,1461476,Aves
+Spinus spinus,not found in WoRMS,28,,Aves
+Rallus aquaticus,not marine or brackish (WoRMS environment flags),27,416695,Aves
+Poecile palustris,not found in WoRMS,27,,Aves
+Acrocephalus scirpaceus,not marine or brackish (WoRMS environment flags),26,558528,Aves
+Anas acuta,not marine or brackish (WoRMS environment flags),26,158939,Aves
+Turdus iliacus,not marine or brackish (WoRMS environment flags),25,558600,Aves
+Regulus regulus,not marine or brackish (WoRMS environment flags),25,558583,Aves
+Lanius collurio,not marine or brackish (WoRMS environment flags),25,1534817,Aves
+Circus aeruginosus,not marine or brackish (WoRMS environment flags),24,558541,Aves
+Aythya ferina,not marine or brackish (WoRMS environment flags),24,232037,Aves
+Cichorium intybus,not marine or brackish (WoRMS environment flags),23,1091675,Magnoliopsida
+Saxicola rubicola,not marine or brackish (WoRMS environment flags),23,1534874,Aves
+Corvus frugilegus,not marine or brackish (WoRMS environment flags),22,558547,Aves
+Motacilla flava,not marine or brackish (WoRMS environment flags),22,212754,Aves
+Garrulus glandarius,not marine or brackish (WoRMS environment flags),21,1464523,Aves
+Prunus spinosa,not found in WoRMS,20,,Magnoliopsida
+Lepus europaeus,not marine or brackish (WoRMS environment flags),19,1603294,Mammalia
+Lycaena phlaeas,not found in WoRMS,18,,Insecta
+Hippolais icterina,not marine or brackish (WoRMS environment flags),18,1459896,Aves
+Turdus pilaris,not marine or brackish (WoRMS environment flags),17,558604,Aves
+Picus viridis,not found in WoRMS,17,,Aves
+Petasites hybridus,not marine or brackish (WoRMS environment flags),16,1114946,Magnoliopsida
+Oenanthe oenanthe,not marine or brackish (WoRMS environment flags),16,426237,Aves
+Aegithalos caudatus,not marine or brackish (WoRMS environment flags),16,1562957,Aves
+Muscicapa striata,not marine or brackish (WoRMS environment flags),15,558563,Aves
+Mergellus albellus,not marine or brackish (WoRMS environment flags),15,232039,Aves
+Vanessa atalanta,not marine or brackish (WoRMS environment flags),15,1488789,Insecta
+Tussilago farfara,not marine or brackish (WoRMS environment flags),14,594804,Magnoliopsida
+Tringa ochropus,not marine or brackish (WoRMS environment flags),14,212622,Aves
+Acrocephalus palustris,not marine or brackish (WoRMS environment flags),14,558526,Aves
+Populus alba,not found in WoRMS,14,,Magnoliopsida
+Tripolium pannonicum,not marine or brackish (WoRMS environment flags),13,1104085,Magnoliopsida
+Fringilla montifringilla,not marine or brackish (WoRMS environment flags),13,558559,Aves
+Riparia riparia,not marine or brackish (WoRMS environment flags),13,225984,Aves
+Luscinia svecica,not marine or brackish (WoRMS environment flags),12,1037315,Aves
+Anthus petrosus,not marine or brackish (WoRMS environment flags),12,232063,Aves
+Phylloscopus trochilus,not marine or brackish (WoRMS environment flags),12,558579,Aves
+Phoenicurus phoenicurus,not marine or brackish (WoRMS environment flags),12,558576,Aves
+Linaria vulgaris,not found in WoRMS,12,,Magnoliopsida
+Pholidoptera griseoaptera,not found in WoRMS,11,,Insecta
+Glechoma hederacea,not found in WoRMS,11,,Magnoliopsida
+Bombus terrestris,not marine or brackish (WoRMS environment flags),11,1490239,Insecta
+Apus apus,not marine or brackish (WoRMS environment flags),11,212734,Aves
+Cirsium arvense,not marine or brackish (WoRMS environment flags),11,993737,Magnoliopsida
+Columba livia,not marine or brackish (WoRMS environment flags),11,1464527,Aves
+Artemisia vulgaris,not marine or brackish (WoRMS environment flags),11,1095970,Magnoliopsida
+Aglais urticae,not found in WoRMS,11,,Insecta
+Eupatorium cannabinum,not marine or brackish (WoRMS environment flags),10,1112124,Magnoliopsida
+Polyommatus icarus,not found in WoRMS,10,,Insecta
+Maniola jurtina,not found in WoRMS,10,,Insecta
+Geranium sanguineum,not found in WoRMS,10,,Magnoliopsida
+Equus caballus,not marine or brackish (WoRMS environment flags),10,1603282,Mammalia
+Oryctolagus cuniculus,not marine or brackish (WoRMS environment flags),9,993620,Mammalia
+Aglais io,not found in WoRMS,9,,Insecta
+Sympetrum sanguineum,not found in WoRMS,9,,Insecta
+Zootoca vivipara,not marine or brackish (WoRMS environment flags),9,1832341,Squamata
+Coccinella septempunctata,not marine or brackish (WoRMS environment flags),9,150817,Insecta
+Circus cyaneus,not marine or brackish (WoRMS environment flags),9,159372,Aves
+Dipsacus fullonum,not found in WoRMS,9,,Magnoliopsida
+Corydalis cava,not found in WoRMS,9,,Magnoliopsida
+Sylvia borin,not marine or brackish (WoRMS environment flags),8,558594,Aves
+Eristalis pertinax,not found in WoRMS,8,,Insecta
+Macrothylacia rubi,not found in WoRMS,8,,Insecta
+Convolvulus arvensis,not found in WoRMS,8,,Magnoliopsida
+Acanthis flammea,not found in WoRMS,8,,Aves
+Gallinula chloropus,not marine or brackish (WoRMS environment flags),8,159009,Aves
+Saxicola rubetra,not marine or brackish (WoRMS environment flags),8,558585,Aves
+Allium scorodoprasum,not found in WoRMS,8,,Liliopsida
+Euonymus europaeus,not found in WoRMS,8,,Magnoliopsida
+Panurus biarmicus,not marine or brackish (WoRMS environment flags),8,1037323,Aves
+Bufo bufo,not marine or brackish (WoRMS environment flags),8,1350162,Amphibia
+Tyria jacobaeae,not marine or brackish (WoRMS environment flags),7,989104,Insecta
+Stachys palustris,not found in WoRMS,7,,Magnoliopsida
+Anser indicus,not marine or brackish (WoRMS environment flags),7,1037301,Aves
+Argentina anserina,not found in WoRMS,7,,Magnoliopsida
+Anthus trivialis,not marine or brackish (WoRMS environment flags),7,558533,Aves
+Bombus lapidarius,not found in WoRMS,7,,Insecta
+Bos taurus,not marine or brackish (WoRMS environment flags),7,1506698,Mammalia
+Vicia cracca,not marine or brackish (WoRMS environment flags),7,1492127,Magnoliopsida
+Eristalis tenax,not marine or brackish (WoRMS environment flags),7,987918,Insecta
+Meloe proscarabaeus,not found in WoRMS,7,,Insecta
+Falco columbarius,not marine or brackish (WoRMS environment flags),7,159152,Aves
+Loxia curvirostra,not marine or brackish (WoRMS environment flags),7,1484470,Aves
+Jacobaea vulgaris,not marine or brackish (WoRMS environment flags),7,1111153,Magnoliopsida
+Lamium album,not found in WoRMS,6,,Magnoliopsida
+Tettigonia viridissima,not found in WoRMS,6,,Insecta
+Natrix natrix,not marine or brackish (WoRMS environment flags),6,1498233,Squamata
+Primula vulgaris,not found in WoRMS,6,,Magnoliopsida
+Episyrphus balteatus,not found in WoRMS,6,,Insecta
+Epilobium hirsutum,not found in WoRMS,6,,Magnoliopsida
+Lamium purpureum,not found in WoRMS,6,,Magnoliopsida
+Rabelera holostea,not found in WoRMS,6,,Magnoliopsida
+Quercus robur,not found in WoRMS,6,,Magnoliopsida
+Sedum acre,not found in WoRMS,6,,Magnoliopsida
+Fagus sylvatica,not found in WoRMS,5,,Magnoliopsida
+Anthocharis cardamines,not found in WoRMS,5,,Insecta
+Thymelicus lineola,not found in WoRMS,5,,Insecta
+Sonchus arvensis,not marine or brackish (WoRMS environment flags),5,1094481,Magnoliopsida
+Senecio jacobaea,not marine or brackish (WoRMS environment flags),5,1111153,Magnoliopsida
+Bombus pascuorum,not found in WoRMS,5,,Insecta
+Lissotriton vulgaris,not marine or brackish (WoRMS environment flags),5,1488289,Amphibia
+Cepaea nemoralis,not marine or brackish (WoRMS environment flags),5,235792,Gastropoda
+Limosa limosa,not marine or brackish (WoRMS environment flags),5,159035,Aves
+Helix pomatia,not marine or brackish (WoRMS environment flags),5,1050286,Gastropoda
+Pararge aegeria,not found in WoRMS,5,,Insecta
+Chorthippus albomarginatus,not marine or brackish (WoRMS environment flags),5,426341,Insecta
+Campanula rotundifolia,not found in WoRMS,5,,Magnoliopsida
+Pulicaria dysenterica,not marine or brackish (WoRMS environment flags),4,1101373,Magnoliopsida
+Streptopelia decaocto,not marine or brackish (WoRMS environment flags),4,558586,Aves
+Turdus viscivorus,not marine or brackish (WoRMS environment flags),4,558606,Aves
+Ribes sanguineum,not found in WoRMS,4,,Magnoliopsida
+Apis mellifera,not marine or brackish (WoRMS environment flags),4,1490237,Insecta
+Anthus spinoletta,not found in WoRMS,4,,Aves
+Aeshna cyanea,not found in WoRMS,4,,Insecta
+Alliaria petiolata,not found in WoRMS,4,,Magnoliopsida
+Trifolium arvense,not found in WoRMS,4,,Magnoliopsida
+Phoenicurus ochruros,not marine or brackish (WoRMS environment flags),4,558575,Aves
+Malus sylvestris,not found in WoRMS,4,,Magnoliopsida
+Meloe violaceus,not found in WoRMS,4,,Insecta
+Columba oenas,not marine or brackish (WoRMS environment flags),4,558545,Aves
+Milvus milvus,not marine or brackish (WoRMS environment flags),4,1037320,Aves
+Noctua pronuba,not found in WoRMS,4,,Insecta
+Myrmeleotettix maculatus,not marine or brackish (WoRMS environment flags),4,426339,Insecta
+Petasites albus,not marine or brackish (WoRMS environment flags),4,1096520,Magnoliopsida
+Pernis apivorus,not marine or brackish (WoRMS environment flags),4,558573,Aves
+Centaurea jacea,not marine or brackish (WoRMS environment flags),4,1095109,Magnoliopsida
+Celastrina argiolus,not found in WoRMS,4,,Insecta
+Bibio marci,not marine or brackish (WoRMS environment flags),4,151040,Insecta
+Impatiens glandulifera,not marine or brackish (WoRMS environment flags),4,594783,Magnoliopsida
+Heracleum sphondylium,not found in WoRMS,4,,Magnoliopsida
+Galium verum,not found in WoRMS,4,,Magnoliopsida
+Eristalis intricaria,not found in WoRMS,4,,Insecta
+Achillea millefolium,not marine or brackish (WoRMS environment flags),4,993723,Magnoliopsida
+Ficaria verna,not found in WoRMS,3,,Magnoliopsida
+Humulus lupulus,not found in WoRMS,3,,Magnoliopsida
+Harmonia axyridis,not found in WoRMS,3,,Insecta
+Lacerta agilis,not marine or brackish (WoRMS environment flags),3,1506598,Squamata
+Sambucus nigra,not marine or brackish (WoRMS environment flags),3,1491750,Magnoliopsida
+Urtica dioica,not marine or brackish (WoRMS environment flags),3,1492583,Magnoliopsida
+Hedera helix,not marine or brackish (WoRMS environment flags),3,594778,Magnoliopsida
+Vespa crabro,not found in WoRMS,3,,Insecta
+Lathyrus pratensis,not found in WoRMS,3,,Magnoliopsida
+Pyrochroa serraticornis,not found in WoRMS,3,,Insecta
+Populus tremula,not found in WoRMS,3,,Magnoliopsida
+Leymus arenarius,not marine or brackish (WoRMS environment flags),3,426063,Magnoliopsida
+Pieris napi,not found in WoRMS,3,,Insecta
+Pieris brassicae,not found in WoRMS,3,,Insecta
+Polistes dominula,not found in WoRMS,3,,Insecta
+Chamaenerion angustifolium,not found in WoRMS,3,,Magnoliopsida
+Linaria flavirostris,not marine or brackish (WoRMS environment flags),3,1566283,Aves
+Rhagonycha fulva,not found in WoRMS,3,,Insecta
+Falco subbuteo,not marine or brackish (WoRMS environment flags),3,558553,Aves
+Cercopis vulnerata,not found in WoRMS,3,,Insecta
+Siona lineata,not found in WoRMS,3,,Insecta
+Auricularia auricula-judae,not marine or brackish (WoRMS environment flags),3,1485428,Agaricomycetes
+Sympetrum striolatum,not found in WoRMS,3,,Insecta
+Arion ater,not marine or brackish (WoRMS environment flags),3,875546,Gastropoda
+Locustella naevia,not marine or brackish (WoRMS environment flags),3,1534819,Aves
+Lonicera periclymenum,not found in WoRMS,3,,Magnoliopsida
+Trifolium incarnatum,not found in WoRMS,3,,Magnoliopsida
+Motacilla cinerea,not marine or brackish (WoRMS environment flags),3,558560,Aves
+Calluna vulgaris,not marine or brackish (WoRMS environment flags),3,993794,Magnoliopsida
+Tringa glareola,not marine or brackish (WoRMS environment flags),3,225916,Aves
+Tulipa sylvestris,not found in WoRMS,3,,Liliopsida
+Pteridium aquilinum,not marine or brackish (WoRMS environment flags),3,1492636,Polypodiopsida
+Triturus cristatus,not marine or brackish (WoRMS environment flags),3,1035197,Amphibia
+Coenonympha pamphilus,not found in WoRMS,3,,Insecta
+Plantago major,not marine or brackish (WoRMS environment flags),3,1492339,Magnoliopsida
+Aeshna mixta,not found in WoRMS,3,,Insecta
+Agrimonia eupatoria,not found in WoRMS,3,,Magnoliopsida
+Hyla arborea,not marine or brackish (WoRMS environment flags),3,1506631,Amphibia
+Persicaria amphibia,not found in WoRMS,3,,Magnoliopsida
+Luscinia luscinia,not marine or brackish (WoRMS environment flags),3,212693,Aves
+Sympetrum vulgatum,not found in WoRMS,2,,Insecta
+Hordeum vulgare,not found in WoRMS,2,,Liliopsida
+Anthriscus sylvestris,not marine or brackish (WoRMS environment flags),2,993721,Magnoliopsida
+Hyles gallii,not found in WoRMS,2,,Insecta
+Crex crex,not marine or brackish (WoRMS environment flags),2,416690,Aves
+Crataegus laevigata,not found in WoRMS,2,,Magnoliopsida
+Stachys sylvatica,not found in WoRMS,2,,Magnoliopsida
+Symphoricarpos albus,not found in WoRMS,2,,Magnoliopsida
+Aromia moschata,not found in WoRMS,2,,Insecta
+Convolvulus sepium,not found in WoRMS,2,,Magnoliopsida
+Lonicera xylosteum,not found in WoRMS,2,,Magnoliopsida
+Lotus corniculatus,not marine or brackish (WoRMS environment flags),2,426010,Magnoliopsida
+Coenagrion puella,not found in WoRMS,2,,Insecta
+Lysimachia punctata,not found in WoRMS,2,,Magnoliopsida
+Pyrochroa coccinea,not found in WoRMS,2,,Insecta
+Scolopax rusticola,not marine or brackish (WoRMS environment flags),2,159028,Aves
+Coccothraustes coccothraustes,not marine or brackish (WoRMS environment flags),2,558543,Aves
+Strix aluco,not marine or brackish (WoRMS environment flags),2,558588,Aves
+Lasiocampa trifolii,not found in WoRMS,2,,Insecta
+Rana arvalis,not marine or brackish (WoRMS environment flags),2,1507478,Amphibia
+Ranunculus sceleratus,not found in WoRMS,2,,Magnoliopsida
+Libellula quadrimaculata,not marine or brackish (WoRMS environment flags),2,1562946,Insecta
+Rumex acetosella,not marine or brackish (WoRMS environment flags),2,993887,Magnoliopsida
+Sorbus aucuparia,not found in WoRMS,2,,Magnoliopsida
+Melilotus albus,not found in WoRMS,2,,Magnoliopsida
+Issoria lathonia,not found in WoRMS,2,,Insecta
+Jynx torquilla,not marine or brackish (WoRMS environment flags),2,1534814,Aves
+Arctium lappa,not marine or brackish (WoRMS environment flags),2,1095203,Magnoliopsida
+Saxifraga granulata,not found in WoRMS,2,,Magnoliopsida
+Fraxinus excelsior,not found in WoRMS,2,,Magnoliopsida
+Daucus carota,not marine or brackish (WoRMS environment flags),2,1491600,Magnoliopsida
+Phragmatobia fuliginosa,not found in WoRMS,2,,Insecta
+Taraxacum officinale,not marine or brackish (WoRMS environment flags),2,1094678,Magnoliopsida
+Orthetrum cancellatum,not found in WoRMS,2,,Insecta
+Carpodacus erythrinus,not marine or brackish (WoRMS environment flags),2,1534774,Aves
+Pieris rapae,not marine or brackish (WoRMS environment flags),2,1488672,Insecta
+Camptogramma bilineata,not found in WoRMS,2,,Insecta
+Vespula germanica,not found in WoRMS,2,,Insecta
+Vanessa cardui,not marine or brackish (WoRMS environment flags),2,989272,Insecta
+Urophora cardui,not found in WoRMS,2,,Insecta
+Adela viridella,not found in WoRMS,2,,Insecta
+Falco peregrinus,not marine or brackish (WoRMS environment flags),2,159153,Aves
+Acrocephalus schoenobaenus,not marine or brackish (WoRMS environment flags),2,1037298,Aves
+Persicaria hydropiper,not found in WoRMS,2,,Magnoliopsida
+Plantago lanceolata,not marine or brackish (WoRMS environment flags),2,993830,Magnoliopsida
+Alisma plantago-aquatica,not marine or brackish (WoRMS environment flags),2,1263646,Magnoliopsida
+Triticum aestivum,not found in WoRMS,2,,Liliopsida
+Tropidia scita,not found in WoRMS,2,,Insecta
+Trifolium repens,not marine or brackish (WoRMS environment flags),2,993805,Magnoliopsida
+Trifolium pratense,not found in WoRMS,2,,Magnoliopsida
+Trifolium medium,not found in WoRMS,2,,Magnoliopsida
+Trifolium fragiferum,not found in WoRMS,2,,Magnoliopsida
+Accipiter gentilis,not marine or brackish (WoRMS environment flags),2,159104,Aves
+Tremella mesenterica,not found in WoRMS,2,,Tremellomycetes
+Calystegia sepium,not found in WoRMS,2,,Magnoliopsida
+Geranium robertianum,not found in WoRMS,2,,Magnoliopsida
+Circaea lutetiana,not found in WoRMS,2,,Magnoliopsida
+Ischnura elegans,not found in WoRMS,2,,Insecta
+Spatula querquedula,not marine or brackish (WoRMS environment flags),2,1459928,Aves
+Poecile montanus,not found in WoRMS,2,,Aves
+Andrena flavipes,not found in WoRMS,2,,Insecta
+Chorthippus brunneus,not found in WoRMS,2,,Insecta
+Centaurea scabiosa,not marine or brackish (WoRMS environment flags),2,993733,Magnoliopsida
+Anser serrirostris,not marine or brackish (WoRMS environment flags),2,1488266,Aves
+Puccinia urticata,not found in WoRMS,1,,Pucciniomycetes
+Cacopsylla peregrina,not found in WoRMS,1,,Insecta
+Psyllopsis fraxini,not found in WoRMS,1,,Insecta
+Bibio lanigerus,not found in WoRMS,1,,Insecta
+Psylla alni,not found in WoRMS,1,,Insecta
+Bombycilla garrulus,not marine or brackish (WoRMS environment flags),1,1484312,Aves
+Psammotettix confinis,not found in WoRMS,1,,Insecta
+Bubo bubo,not marine or brackish (WoRMS environment flags),1,1506637,Aves
+Cacopsylla ambigua,not found in WoRMS,1,,Insecta
+Rubus idaeus,not found in WoRMS,1,,Magnoliopsida
+Rubus caesius,not found in WoRMS,1,,Magnoliopsida
+Plantago maritima,not marine or brackish (WoRMS environment flags),1,426080,Magnoliopsida
+Plutella xylostella,not marine or brackish (WoRMS environment flags),1,989286,Insecta
+Baeopelma foersteri,not found in WoRMS,1,,Insecta
+Autographa gamma,not found in WoRMS,1,,Insecta
+Asio flammeus,not marine or brackish (WoRMS environment flags),1,212685,Aves
+Cacopsylla hippophaes,not found in WoRMS,1,,Insecta
+Rhingia campestris,not found in WoRMS,1,,Insecta
+Rhagium mordax,not found in WoRMS,1,,Insecta
+Rhizedra lutosa,not found in WoRMS,1,,Insecta
+Rhytidiadelphus squarrosus,not found in WoRMS,1,,Bryopsida
+Philaenus spumarius,not found in WoRMS,1,,Insecta
+Philhelius pedissequum,not found in WoRMS,1,,Insecta
+Phylloscopus sibillatrix,not found in WoRMS,1,,Aves
+Centaurium erythraea,not found in WoRMS,1,,Magnoliopsida
+Regulus ignicapilla,not marine or brackish (WoRMS environment flags),1,558582,Aves
+Pisaura mirabilis,not found in WoRMS,1,,Arachnida
+Rattus norvegicus,not marine or brackish (WoRMS environment flags),1,993634,Mammalia
+Polydrusus cervinus,not found in WoRMS,1,,Insecta
+Polygonia c-album,not found in WoRMS,1,,Insecta
+Polyporus squamosus,not found in WoRMS,1,,Agaricomycetes
+Quercus petraea,not found in WoRMS,1,,Magnoliopsida
+Psectrotanypus varius,not found in WoRMS,1,,Insecta
+Pimpla rufipes,not found in WoRMS,1,,Insecta
+Propylaea quatuordecimpunctata,not found in WoRMS,1,,Insecta
+Psammotettix nodosus,not found in WoRMS,1,,Insecta
+Pseudochorthippus parallelus,not found in WoRMS,1,,Insecta
+Althaea rosea,not found in WoRMS,1,,Magnoliopsida
+Ammophila sabulosa,not found in WoRMS,1,,Insecta
+Anax imperator,not found in WoRMS,1,,Insecta
+Andrena cineraria,not found in WoRMS,1,,Insecta
+Andrena nigroaenea,not found in WoRMS,1,,Insecta
+Andrena nitida,not found in WoRMS,1,,Insecta
+Andricus kollari,not found in WoRMS,1,,Insecta
+Rumex crispus,not marine or brackish (WoRMS environment flags),1,535790,Magnoliopsida
+Anthophora plumipes,not found in WoRMS,1,,Insecta
+Tetrix subulata,not found in WoRMS,1,,Insecta
+Spergularia media,not marine or brackish (WoRMS environment flags),1,425804,Magnoliopsida
+Spermodea lamellata,not marine or brackish (WoRMS environment flags),1,1002829,Gastropoda
+Sphaerophoria scripta,not found in WoRMS,1,,Insecta
+Sphecodes albilabris,not found in WoRMS,1,,Insecta
+Spilarctia lutea,not found in WoRMS,1,,Insecta
+Spilosoma lubricipeda,not found in WoRMS,1,,Insecta
+Anemone nemorosa,not found in WoRMS,1,,Magnoliopsida
+Thereva nobilitata,not found in WoRMS,1,,Insecta
+Tortrix viridana,not found in WoRMS,1,,Insecta
+Trifolium dubium,not found in WoRMS,1,,Magnoliopsida
+Aegopodium podagraria,not found in WoRMS,1,,Magnoliopsida
+Agriopis leucophaearia,not found in WoRMS,1,,Insecta
+Zyginidia scutellaris,not found in WoRMS,1,,Insecta
+Acanthosoma haemorrhoidale,not found in WoRMS,1,,Insecta
+Acronicta aceris,not found in WoRMS,1,,Insecta
+Alnus glutinosa,not found in WoRMS,1,,Magnoliopsida
+Acronicta rumicis,not found in WoRMS,1,,Insecta
+Adela croesella,not found in WoRMS,1,,Insecta
+Viburnum opulus,not found in WoRMS,1,,Magnoliopsida
+Vicia faba,not found in WoRMS,1,,Magnoliopsida
+Vicia hirsuta,not found in WoRMS,1,,Magnoliopsida
+Agriphila straminella,not found in WoRMS,1,,Insecta
+Synanthedon formicaeformis,not found in WoRMS,1,,Insecta
+Syringa vulgaris,not found in WoRMS,1,,Magnoliopsida
+Acronicta psi,not found in WoRMS,1,,Insecta
+Salix cinerea,not found in WoRMS,1,,Magnoliopsida
+Salix pentandra,not found in WoRMS,1,,Magnoliopsida
+Schizophyllum commune,not marine or brackish (WoRMS environment flags),1,437835,Agaricomycetes
+Selatosomus aeneus,not found in WoRMS,1,,Insecta
+Sericomyia silentis,not found in WoRMS,1,,Insecta
+Silene dioica,not found in WoRMS,1,,Magnoliopsida
+Silene latifolia,not found in WoRMS,1,,Magnoliopsida
+Silene nutans,not marine or brackish (WoRMS environment flags),1,425981,Magnoliopsida
+Stenichneumon culpator,not found in WoRMS,1,,Insecta
+Rhytisma acerinum,not found in WoRMS,1,,Leotiomycetes
+Rosa canina,not found in WoRMS,1,,Magnoliopsida
+Argiope bruennichi,not found in WoRMS,1,,Arachnida
+Arianta arbustorum,not marine or brackish (WoRMS environment flags),1,1003358,Gastropoda
+Armoracia rusticana,not found in WoRMS,1,,Magnoliopsida
+Artemisia verlotiorum,not marine or brackish (WoRMS environment flags),1,1107132,Magnoliopsida
+Arthaldeus pascuellus,not found in WoRMS,1,,Insecta
+Asilus crabroniformis,not found in WoRMS,1,,Insecta
+Silpha tristis,not found in WoRMS,1,,Insecta
+Streptanus aemulans,not found in WoRMS,1,,Insecta
+Sus scrofa,not marine or brackish (WoRMS environment flags),1,1469456,Mammalia
+Sympetrum fonscolombii,not found in WoRMS,1,,Insecta
+Sinodendron cylindricum,not found in WoRMS,1,,Insecta
+Sisymbrium officinale,not marine or brackish (WoRMS environment flags),1,1491824,Magnoliopsida
+Sitona lineatus,not marine or brackish (WoRMS environment flags),1,1489577,Insecta
+Solanum dulcamara,not found in WoRMS,1,,Magnoliopsida
+Solanum nigrum,not found in WoRMS,1,,Magnoliopsida
+Salix caprea,not found in WoRMS,1,,Magnoliopsida
+Anthus cervinus,not marine or brackish (WoRMS environment flags),1,212689,Aves
+Aphantopus hyperantus,not found in WoRMS,1,,Insecta
+Araneus diadematus,not found in WoRMS,1,,Arachnida
+Araschnia levana,not found in WoRMS,1,,Insecta
+Arctia caja,not found in WoRMS,1,,Insecta
+Arctium minus,not marine or brackish (WoRMS environment flags),1,1083635,Magnoliopsida
+Papaver rhoeas,not found in WoRMS,1,,Magnoliopsida
+Salix alba,not found in WoRMS,1,,Magnoliopsida
+Sonchus palustris,not marine or brackish (WoRMS environment flags),1,1090116,Magnoliopsida
+Iassus lanio,not found in WoRMS,1,,Insecta
+Ilex aquifolium,not found in WoRMS,1,,Magnoliopsida
+Inula britannica,not marine or brackish (WoRMS environment flags),1,1085201,Magnoliopsida
+Inula helenium,not marine or brackish (WoRMS environment flags),1,1097210,Magnoliopsida
+Iris pseudacorus,not marine or brackish (WoRMS environment flags),1,1416223,Magnoliopsida
+Fruticicola fruticum,not marine or brackish (WoRMS environment flags),1,1001797,Gastropoda
+Gagea lutea,not found in WoRMS,1,,Liliopsida
+Galium odoratum,not found in WoRMS,1,,Magnoliopsida
+Gastrophysa viridula,not found in WoRMS,1,,Insecta
+Chorthippus biguttulus,not found in WoRMS,1,,Insecta
+Geranium pyrenaicum,not found in WoRMS,1,,Magnoliopsida
+Gonepteryx rhamni,not found in WoRMS,1,,Insecta
+Harpocera thoracica,not found in WoRMS,1,,Insecta
+Hedya nubiferana,not found in WoRMS,1,,Insecta
+Hedya pruniana,not found in WoRMS,1,,Insecta
+Helophilus trivittatus,not found in WoRMS,1,,Insecta
+Heracleum mantegazzianum,not marine or brackish (WoRMS environment flags),1,594780,Magnoliopsida
+Hippodamia tredecimpunctata,not marine or brackish (WoRMS environment flags),1,1489522,Insecta
+Exidia glandulosa,not found in WoRMS,1,,Agaricomycetes
+Geranium molle,not found in WoRMS,1,,Magnoliopsida
+Limax maximus,not marine or brackish (WoRMS environment flags),1,819992,Gastropoda
+Lixus iridis,not found in WoRMS,1,,Insecta
+Cosmos bipinnatus,not marine or brackish (WoRMS environment flags),1,1088512,Magnoliopsida
+Cossus cossus,not found in WoRMS,1,,Insecta
+Cota tinctoria,not marine or brackish (WoRMS environment flags),1,1090871,Magnoliopsida
+Crabro cribrarius,not found in WoRMS,1,,Insecta
+Craspedolepta latior,not found in WoRMS,1,,Insecta
+Craspedolepta nervosa,not found in WoRMS,1,,Insecta
+Crocothemis erythraea,not found in WoRMS,1,,Insecta
+Hypochaeris radicata,not marine or brackish (WoRMS environment flags),1,993739,Magnoliopsida
+Cygnus columbianus,not marine or brackish (WoRMS environment flags),1,159088,Aves
+Dactylis glomerata,not marine or brackish (WoRMS environment flags),1,993854,Magnoliopsida
+Kleidocerys resedae,not found in WoRMS,1,,Insecta
+Kybos smaragdula,not found in WoRMS,1,,Insecta
+Holcus lanatus,not marine or brackish (WoRMS environment flags),1,993869,Magnoliopsida
+Hyacinthoides non-scripta,not found in WoRMS,1,,Liliopsida
+Hygrocybe conica,not marine or brackish (WoRMS environment flags),1,1485862,Agaricomycetes
+Hylotelephium maximum,not found in WoRMS,1,,Magnoliopsida
+Hypericum maculatum,not found in WoRMS,1,,Magnoliopsida
+Cucullia artemisiae,not found in WoRMS,1,,Insecta
+Eupteryx aurata,not found in WoRMS,1,,Insecta
+Eurhadina pulchella,not found in WoRMS,1,,Insecta
+Euscelis incisa,not found in WoRMS,1,,Insecta
+Euthrix potatoria,not found in WoRMS,1,,Insecta
+Euxoa tritici,not found in WoRMS,1,,Insecta
+Acrocephalus arundinaceus,not marine or brackish (WoRMS environment flags),1,1037294,Aves
+Alnetoidia alneti,not found in WoRMS,1,,Insecta
+Trioza urticae,not found in WoRMS,1,,Insecta
+Tripleurospermum maritimum,not marine or brackish (WoRMS environment flags),1,1087726,Magnoliopsida
+Fagocyba cruenta,not found in WoRMS,1,,Insecta
+Typhlocyba quercus,not found in WoRMS,1,,Insecta
+Xanthia togata,not found in WoRMS,1,,Insecta
+Yponomeuta padella,not found in WoRMS,1,,Insecta
+Abraxas grossulariata,not found in WoRMS,1,,Insecta
+Zygaena filipendulae,not found in WoRMS,1,,Insecta
+Agrius convolvuli,not found in WoRMS,1,,Insecta
+Viola tricolor,not found in WoRMS,1,,Magnoliopsida
+Thecla betulae,not found in WoRMS,1,,Insecta
+Achillea nobilis,not marine or brackish (WoRMS environment flags),1,1094272,Magnoliopsida
+Turdus torquatus,not marine or brackish (WoRMS environment flags),1,558605,Aves
+Ficedula hypoleuca,not marine or brackish (WoRMS environment flags),1,1534793,Aves
+Deltocephalus pulicaris,not found in WoRMS,1,,Insecta
+Dipsacus pilosus,not found in WoRMS,1,,Magnoliopsida
+Dolycoris baccarum,not found in WoRMS,1,,Insecta
+Dryobates minor,not found in WoRMS,1,,Aves
+Dysmachus trigonus,not found in WoRMS,1,,Insecta
+Edwardsiana geometrica,not found in WoRMS,1,,Insecta
+Epilobium montanum,not found in WoRMS,1,,Magnoliopsida
+Equisetum telmateia,not marine or brackish (WoRMS environment flags),1,1523512,Polypodiopsida
+Euphydryas aurinia,not found in WoRMS,1,,Insecta
+Volvariella bombycina,not found in WoRMS,1,,Agaricomycetes
+Vulpes vulpes,not marine or brackish (WoRMS environment flags),1,1457401,Mammalia
+Erigone dentipalpis,not found in WoRMS,1,,Arachnida
+Eristalinus sepulchralis,not found in WoRMS,1,,Insecta
+Errastunus ocellaris,not found in WoRMS,1,,Insecta
+Erythromma viridulum,not found in WoRMS,1,,Insecta
+Eulithis pyraliata,not found in WoRMS,1,,Insecta
+Eupeodes latifasciatus,not found in WoRMS,1,,Insecta
+Euphorbia lathyris,not found in WoRMS,1,,Magnoliopsida
+Volucella pellucens,not found in WoRMS,1,,Insecta
+Mustela nivalis,not marine or brackish (WoRMS environment flags),1,1506693,Mammalia
+Myathropa florea,not found in WoRMS,1,,Insecta
+Nacerdes melanura,not marine or brackish (WoRMS environment flags),1,150802,Insecta
+Nedyus quadrimaculatus,not found in WoRMS,1,,Insecta
+Neophilaenus lineatus,not found in WoRMS,1,,Insecta
+Nimbus contaminatus,not found in WoRMS,1,,Insecta
+Nomada striata,not found in WoRMS,1,,Insecta
+Odontites vernus,not found in WoRMS,1,,Magnoliopsida
+Oiceoptoma thoracicum,not found in WoRMS,1,,Insecta
+Ligustrum vulgare,not found in WoRMS,1,,Magnoliopsida
+Ondatra zibethicus,not marine or brackish (WoRMS environment flags),1,1451012,Mammalia
+Ononis spinosa,not found in WoRMS,1,,Magnoliopsida
+Opilio canestrinii,not found in WoRMS,1,,Arachnida
+Orchis mascula,not found in WoRMS,1,,Liliopsida
+Origanum vulgare,not found in WoRMS,1,,Magnoliopsida
+Melampyrum pratense,not found in WoRMS,1,,Magnoliopsida
+Melanchra persicariae,not found in WoRMS,1,,Insecta
+Melitaea athalia,not found in WoRMS,1,,Insecta
+Melitaea cinxia,not found in WoRMS,1,,Insecta
+Oncocera semirubella,not found in WoRMS,1,,Insecta
+Pelophylax lessonae,not marine or brackish (WoRMS environment flags),1,1035199,Amphibia
+Peltigera neckeri,not found in WoRMS,1,,Lecanoromycetes
+Perapion violaceum,not found in WoRMS,1,,Insecta
+Perdix perdix,not marine or brackish (WoRMS environment flags),1,1562661,Aves
+Periparus ater,not found in WoRMS,1,,Aves
+Calvatia gigantea,not found in WoRMS,1,,Agaricomycetes
+Campaea margaritaria,not found in WoRMS,1,,Insecta
+Carlina vulgaris,not marine or brackish (WoRMS environment flags),1,425749,Magnoliopsida
+Catocala nupta,not found in WoRMS,1,,Insecta
+Ciconia ciconia,not marine or brackish (WoRMS environment flags),1,1037305,Aves
+Orthosia cruda,not found in WoRMS,1,,Insecta
+Palomena prasina,not found in WoRMS,1,,Insecta
+Panaeolus papilionaceus,not marine or brackish (WoRMS environment flags),1,1487030,Agaricomycetes
+Cerceris arenaria,not found in WoRMS,1,,Insecta
+Certhia familiaris,not found in WoRMS,1,,Aves
+Chorosoma schillingii,not found in WoRMS,1,,Insecta
+Acer pseudoplatanus,not found in WoRMS,1,,Magnoliopsida
+Chrysis ignita,not found in WoRMS,1,,Insecta
+Chrysoperla carnea,not found in WoRMS,1,,Insecta
+Oriolus oriolus,not found in WoRMS,1,,Aves
+Medicago sativa,not marine or brackish (WoRMS environment flags),1,993802,Magnoliopsida
+Megadelphax sordidula,not found in WoRMS,1,,Insecta
+Lullula arborea,not marine or brackish (WoRMS environment flags),1,1534829,Aves
+Lycopsis arvensis,not found in WoRMS,1,,Magnoliopsida
+Lycopus europaeus,not found in WoRMS,1,,Magnoliopsida
+Lymnocryptes minimus,not marine or brackish (WoRMS environment flags),1,558755,Aves
+Lysimachia europaea,not found in WoRMS,1,,Magnoliopsida
+Lysimachia maritima,not found in WoRMS,1,,Magnoliopsida
+Lythrum salicaria,not marine or brackish (WoRMS environment flags),1,594786,Magnoliopsida
+Circus pygargus,not marine or brackish (WoRMS environment flags),1,1037307,Aves
+Macropsis viridinervis,not found in WoRMS,1,,Insecta
+Macrosteles sexnotatus,not found in WoRMS,1,,Insecta
+Laetiporus sulphureus,not marine or brackish (WoRMS environment flags),1,1485914,Agaricomycetes
+Lamium galeobdolon,not found in WoRMS,1,,Magnoliopsida
+Lathyrus japonicus,not marine or brackish (WoRMS environment flags),1,426073,Magnoliopsida
+Lathyrus sylvestris,not found in WoRMS,1,,Magnoliopsida
+Leptinotarsa decemlineata,not marine or brackish (WoRMS environment flags),1,1489492,Insecta
+Leptoglossus occidentalis,not found in WoRMS,1,,Insecta
+Libellula depressa,not found in WoRMS,1,,Insecta
+Macropsis infuscata,not found in WoRMS,1,,Insecta
+Clytus arietis,not found in WoRMS,1,,Insecta
+Coccinella undecimpunctata,not marine or brackish (WoRMS environment flags),1,989613,Insecta
+Cochlearia danica,not marine or brackish (WoRMS environment flags),1,425743,Magnoliopsida
+Coeliodes transversealbofasciatus,not found in WoRMS,1,,Insecta
+Conocephalus dorsalis,not found in WoRMS,1,,Insecta
+Mesembrina meridiana,not found in WoRMS,1,,Insecta
+Mimas tiliae,not found in WoRMS,1,,Insecta
+Macrosteles viridigriseus,not found in WoRMS,1,,Insecta
+Malus domestica,not found in WoRMS,1,,Magnoliopsida
+Matricaria discoidea,not marine or brackish (WoRMS environment flags),1,1110169,Magnoliopsida
+Coprinellus disseminatus,not found in WoRMS,1,,Agaricomycetes
+Coprinus comatus,not found in WoRMS,1,,Agaricomycetes
+Cordylepherus viridis,not found in WoRMS,1,,Insecta
+Coreus marginatus,not found in WoRMS,1,,Insecta
+Cornus mas,not found in WoRMS,1,,Magnoliopsida
+Cornus sanguinea,not found in WoRMS,1,,Magnoliopsida
+Corydalis intermedia,not found in WoRMS,1,,Magnoliopsida
+Corylus avellana,not found in WoRMS,1,,Magnoliopsida
+Marpissa muscosa,not found in WoRMS,1,,Arachnida
+Conosanus obsoletus,not found in WoRMS,1,,Insecta

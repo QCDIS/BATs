@@ -1,0 +1,24 @@
+code,name,priority,in_crosswalk
+1110,Sandbanks which are slightly covered by sea water all the time,False,True
+1120,Posidonia beds (Posidonion oceanicae),True,True
+1130,Estuaries,False,True
+1140,Mudflats and sandflats not covered by seawater at low tide,False,True
+1150,Coastal lagoons,True,True
+1160,Large shallow inlets and bays,False,True
+1170,Reefs,False,True
+1180,Submarine structures made by leaking gases,False,True
+1210,Annual vegetation of drift lines,False,False
+1220,Perennial vegetation of stony banks,False,False
+1230,Vegetated sea cliffs of the Atlantic and Baltic Coasts,False,False
+1240,Vegetated sea cliffs of the Mediterranean coasts with endemic Limonium spp.,False,False
+1250,Vegetated sea cliffs with endemic flora of the Macaronesian coasts,False,False
+1310,Salicornia and other annuals colonising mud and sand,False,True
+1320,Spartina swards (Spartinion maritimae),False,True
+1330,Atlantic salt meadows (Glauco-Puccinellietalia maritimae),False,True
+1410,Mediterranean salt meadows (Juncetalia maritimi),False,True
+1420,Mediterranean and thermo-Atlantic halophilous scrubs (Sarcocornetea fruticosi),False,True
+1610,"Baltic esker islands with sandy, rocky and shingle beach vegetation and sublittoral vegetation",False,True
+1620,Boreal Baltic islets and small islands,False,True
+1630,Boreal Baltic coastal meadows,True,True
+1650,Boreal Baltic narrow inlets,False,True
+8330,Submerged or partially submerged sea caves,False,True

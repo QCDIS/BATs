@@ -1,0 +1,71 @@
+---
+title: "Site brief"
+format:
+  typst:
+    papersize: a4
+    margin:
+      x: 1.8cm
+      y: 1.6cm
+    fontsize: 10pt
+    columns: 1
+params:
+  brief: "brief.json"
+  overview: ""
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+# The policy brief written by BAT-Policy (policy_aggregator.py --viewer) as a print-ready PDF (Quarto -> Typst;
+# no LaTeX needed). Every value comes from brief.json; the map is site_viewer.py's overview.png.
+suppressPackageStartupMessages(library(jsonlite))
+b <- fromJSON(params$brief, simplifyVector = FALSE)
+esc <- function(x) gsub("([*_#<>@$`\\\\])", "\\\\\\1", as.character(x %||% ""))
+pipe_table <- function(t) {
+  if (!length(t$rows)) return("")
+  head <- paste0("| ", paste(t$columns, collapse = " | "), " |\n|", strrep("---|", length(t$columns)), "\n")
+  body <- vapply(t$rows, function(r) paste0("| ", paste(vapply(t$columns, function(c) esc(r[[c]] %||% ""), ""),
+                                                        collapse = " | "), " |"), "")
+  paste0("**", esc(t$title), "**\n\n", head, paste(body, collapse = "\n"), "\n\n")
+}
+```
+
+```{r}
+#| results: asis
+s <- b$site
+cat(sprintf("## %s (%s)\n\n", esc(s$name), esc(s$code)))
+cat(sprintf("Marine Natura 2000 site, %.1f km²; MSFD %s%s. Records %s–%s. Generated %s (BAT-Viewer prototype).\n\n",
+            as.numeric(s$area_km2), esc(s$msfd_region),
+            ifelse(nzchar(s$msfd_subregion %||% ""), paste0(" / ", esc(s$msfd_subregion)), ""),
+            b$period[[1]], b$period[[2]], substr(b$generated, 1, 10)))
+cat("### Key messages\n\n")
+cat(paste0("- ", vapply(b$headline, esc, ""), collapse = "\n"), "\n\n")
+```
+
+```{r}
+#| results: asis
+if (nzchar(params$overview) && file.exists(params$overview))
+  cat(sprintf("![EUSeaMap habitat types and record positions](%s){width=80%%}\n\n", params$overview))
+```
+
+```{r}
+#| results: asis
+for (sec in b$sections) {
+  cat(sprintf("### %s (%s)%s\n\n", esc(sec$title), sec$milestone, ifelse(sec$status == "planned", " — planned", "")))
+  cat(paste0("- ", vapply(sec$findings, esc, ""), collapse = "\n"), "\n\n")
+  for (t in sec$tables) cat(pipe_table(t))
+  if (nzchar(sec$confidence %||% "")) cat(sprintf("*Confidence:* %s\n\n", esc(sec$confidence)))
+}
+cat("### Main EUNIS habitat types\n\n")
+cat(pipe_table(list(title = "EUSeaMap 2025", columns = c("code", "habitat", "area_km2", "share_pct"),
+                    rows = lapply(b$habitats, function(h) { h$area_km2 <- sprintf("%.2f", h$area_km2)
+                                                            h$share_pct <- sprintf("%.1f", h$share_pct); h }))))
+cat("### Data gaps and caveats\n\n")
+cat(paste0("- ", vapply(b$data_gaps, esc, ""), collapse = "\n"), "\n\n")
+cat(sprintf("*%s*\n\n", esc(b$caveat)))
+cat("### Data credits\n\n")
+cat(paste0("- ", vapply(b$credits, function(x) esc(gsub("<[^>]+>", "", x)), ""), collapse = "\n"), "\n")
+```

@@ -1,0 +1,6 @@
+code,habitat,priority,area_single_km2,area_max_km2,share_max_pct,eunis,match,not_inferable
+1110,Sandbanks which are slightly covered by sea water all the time,False,0,73.54529721,59.69712508,MB53;MC53;MC33;MB33,ambiguous,
+1130,Estuaries,False,0,50.42679621,40.93170978,MB53;MB63,ambiguous,estuary (coastal landform)
+1150,Coastal lagoons,True,0,53.78831256,43.66027122,MB53;MB63;MB33,ambiguous,coastal lagoon (coastal landform)
+1160,Large shallow inlets and bays,False,0,110.232526,89.47635192,MB53;MC63;MC53;MB63;MC33;MB33,ambiguous,large shallow inlet or bay (coastal landform)
+1650,Boreal Baltic narrow inlets,False,0,36.68722883,29.77922684,MC63;MB63,ambiguous,

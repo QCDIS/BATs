@@ -1,0 +1,44 @@
+aphiaid,species,class,listing,hd_annex,bd_annex_i,ospar,barcelona_annex,helcom_category,records,first_year,last_year,recent,common_name
+137186,Gavia arctica,Aves,BD I,,True,False,,,1,2021,2021,True,black-throated diver
+137187,Gavia immer,Aves,BD I,,True,False,,,1,2025,2025,True,common loon
+567449,Hydrocoloeus minutus,Aves,BD I,,True,False,,,2,2010,2010,False,little gull
+137192,Oceanodroma leucorhoa,Aves,BD I,,True,False,,,1,2008,2008,False,Leach's petrel
+137162,Sterna hirundo,Aves,BD I,,True,False,,,1,2010,2010,False,common tern
+137165,Sterna paradisaea,Aves,BD I,,True,False,,,4,2005,2012,False,Arctic tern
+159047,Calidris alpina,Aves,BD I; HELCOM CR,,True,False,,CR,1,2002,2002,False,Dunlin (Short-billed)
+137133,Uria aalge,Aves,BD I; OSPAR,,True,True,,,78,2002,2025,True,Iberian guillemot
+105820,Galeorhinus galeus,Elasmobranchii,Barcelona II,,False,False,II,,4,2006,2007,False,sweet william
+105821,Mustelus asterias,Elasmobranchii,Barcelona III,,False,False,III,,4,2007,2025,True,starry smooth hound
+105822,Mustelus mustelus,Elasmobranchii,Barcelona III,,False,False,III,,1,2002,2002,False,smooth hound
+137111,Tursiops truncatus,Mammalia,HD II;IV; Barcelona II,II;IV,False,False,II,,1,2010,2010,False,black porpoise
+137117,Phocoena phocoena,Mammalia,HD II;IV; OSPAR; Barcelona II; HELCOM CR,II;IV,False,True,II,CR,60,2005,2016,False,Harbour porpoise
+137080,Halichoerus grypus,Mammalia,HD II;V,II;V,False,False,,,234,2012,2017,False,gray seal
+137087,Balaenoptera acutorostrata,Mammalia,HD IV; Barcelona II,IV,False,False,II,,11,2011,2019,False,bagwhale
+134121,Cliona celata,Demospongiae,HELCOM EN,,False,False,,EN,1,2018,2018,False,Boring sponge
+127136,Glyptocephalus cynoglossus,Teleostei,HELCOM EN,,False,False,,EN,5,2004,2019,False,Witch
+127219,Liparis liparis,Teleostei,HELCOM EN,,False,False,,EN,3,2006,2012,False,Sea-snail
+126461,Molva molva,Teleostei,HELCOM EN,,False,False,,EN,3,2009,2022,True,Ling
+105865,Amblyraja radiata,Elasmobranchii,HELCOM VU,,False,False,,VU,88,2000,2024,True,Starry ray /Thorny skate
+125064,Amphipholis squamata,Ophiuroidea,HELCOM VU,,False,False,,VU,2,2012,2012,False,Brooding snake star
+107277,Corystes cassivelaunus,Malacostraca,HELCOM VU,,False,False,,VU,351,2000,2025,True,Helmet crab
+127214,Cyclopterus lumpus,Teleostei,HELCOM VU,,False,False,,VU,13,2001,2018,False,Lumpsucker
+126450,Enchelyopus cimbrius,Teleostei,HELCOM VU,,False,False,,VU,5,2000,2024,True,Four-bearded rockling
+137138,Larus argentatus,Aves,HELCOM VU,,False,False,,VU,4,2010,2023,True,European herring gull
+137141,Larus canus,Aves,HELCOM VU,,False,False,,VU,9,2005,2025,True,Common gull
+137146,Larus marinus,Aves,HELCOM VU,,False,False,,VU,10,2010,2025,True,Great black-backed gull
+126438,Merlangius merlangus,Teleostei,HELCOM VU,,False,False,,VU,232,2000,2025,True,Whiting
+140467,Modiolus modiolus,Bivalvia,HELCOM VU,,False,False,,VU,3,2005,2012,False,Horse mussel
+140431,Mya truncata,Bivalvia,HELCOM VU,,False,False,,VU,13,2007,2022,True,Blunt gaper
+127203,Myoxocephalus scorpius,Teleostei,HELCOM VU,,False,False,,VU,7,2007,2023,True,Bull-rout
+140590,Nucula nucleus,Bivalvia,HELCOM VU,,False,False,,VU,2,2005,2005,False,Common nut clam
+103894,Pelonaia corrugata,Ascidiacea,HELCOM VU,,False,False,,VU,2,2015,2015,False,
+107473,Pinnotheres pisum,Malacostraca,HELCOM VU,,False,False,,VU,30,2015,2022,True,Linnaeus's pea crab
+138802,Arctica islandica,Bivalvia,OSPAR,,False,True,,,122,2000,2022,True,Ocean quahog
+140658,Ostrea edulis,Bivalvia,OSPAR,,False,True,,,2,2007,2010,False,Flat oyster
+105887,Raja montagui,Elasmobranchii,OSPAR,,False,True,,,7,2019,2025,True,Spotted ray
+105837,Cetorhinus maximus,Elasmobranchii,OSPAR; Barcelona II; EU 2019/1241 Annex I (prohibited),,False,True,II,,1,2020,2020,True,Basking shark
+105923,Squalus acanthias,Elasmobranchii,OSPAR; Barcelona III; HELCOM CR,,False,True,III,CR,13,2002,2019,False,[Northeast Atlantic] spurdog
+126436,Gadus morhua,Teleostei,OSPAR; HELCOM EN,,False,True,,EN,94,2000,2025,True,Cod
+137142,Larus fuscus,Aves,OSPAR; HELCOM EN,,False,True,,EN,20,2005,2019,False,Lesser black-backed gull (fuscus sub-species)
+137156,Rissa tridactyla,Aves,OSPAR; HELCOM EN,,False,True,,EN,49,2002,2025,True,Black-legged kittiwake
+105883,Raja clavata,Elasmobranchii,OSPAR; HELCOM VU,,False,True,,VU,2,2004,2022,True,Thornback skate / ray

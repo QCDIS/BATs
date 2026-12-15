@@ -17,6 +17,7 @@ Each BAT has a `VALIDATION.md` that records what was actually run. Never edit nu
 | `src/BAT-marine_habitat_diversity` | `bash run_validation.sh validation_runs_<UTC>` | Docker, internet (EMODnet WCS/WFS, Bio-ORACLE ERDDAP) | ~1 h (Europe extent ~45 min); EUSeaMap WFS and EMODnet WCS can be slow |
 | `src/BAT-eDNA_PEMA` (`edna_biodiversity.py`) | `bash run_biodiversity_validation.sh [--build] [OUT_DIR]` | the image; `validation_runs/` of `run_validation.sh` (PEMA results to analyse) | minutes |
 | `src/BAT-temporal_trends` | `bash run_validation.sh [OUT_DIR]` | Docker, internet (OBIS, GBIF APIs; GBIF paging is slow) | tens of minutes |
+| `src/BAT-Viewer` (prototype) | `bash run_validation.sh [OUT_DIR]` (builds bmd-bat-viewer, bmd-bat-viewer-ui and bmd-bat-policy; GBIF credentials from `.env` if present) | Docker, internet (OBIS, GBIF, WoRMS, EUSeaMap WFS) | ~30–60 min (GBIF paging, WoRMS matching) |
 | `src/BAT-Policy` | `bash run_pilot.sh [OUT_DIR]` (pilot of 4 Natura 2000 sites; reuses `pilot_runs/`), then `tests/validate_outputs.py` | the SDM, habitat, trends and eDNA images built; internet | ~1 h first time (9,660 SDM runs), minutes on reruns |
 | `src/BAT-LIST-Species_Habitats` | `python -m pytest -q tests` then `python validate_lists.py` (rewrites `VALIDATION.md`; `--no-s3` skips the S3 spot check) | pandas, pytest; AWS CLI for the S3 spot check | short |
 

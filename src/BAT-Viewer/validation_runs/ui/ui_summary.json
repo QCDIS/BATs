@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "rendered": "2026-12-15T19:40:40+0000",
+  "sites": {
+    "DE1123491": {
+      "dashboard": "/runs/ui/DE1123491_dashboard.html",
+      "brief_pdf": "/runs/ui/DE1123491_brief.pdf",
+      "brief_json": "/runs/policy/viewer/DE1123491/brief.json",
+      "dashboard_bytes": 5328326,
+      "pdf_bytes": 138099
+    },
+    "NL2008001": {
+      "dashboard": "/runs/ui/NL2008001_dashboard.html",
+      "brief_pdf": "/runs/ui/NL2008001_brief.pdf",
+      "brief_json": "/runs/policy/viewer/NL2008001/brief.json",
+      "dashboard_bytes": 5569225,
+      "pdf_bytes": 126585
+    }
+  },
+  "site_picker": "/runs/ui/site_picker.html",
+  "pages": ["dashboard", "brief", "picker"],
+  "self_contained": true
+}

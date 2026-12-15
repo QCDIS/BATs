@@ -1,0 +1,516 @@
+{
+  "site": {
+    "code": "NL2008001",
+    "name": "Doggersbank (NL)",
+    "area_km2": 4739.246155,
+    "msfd_region": "North-east Atlantic Ocean",
+    "msfd_subregion": "Greater North Sea"
+  },
+  "period": [
+    2000,
+    2025
+  ],
+  "generated": "2026-12-15T19:35:26+00:00",
+  "source_run": {
+    "folder": "/runs/NL2008001",
+    "tool": {
+      "name": "BAT-Viewer site_viewer",
+      "version": "0.1.0",
+      "stage": "prototype (PLAN.md Phase P)",
+      "run_utc": "2026-12-15T19:35:09+00:00"
+    }
+  },
+  "headline": [
+    "774 marine species in 27,232 cleaned OBIS/GBIF records, 2000–2025.",
+    "43 species on an EU or regional list (4 Habitats Directive, 8 Birds Directive Annex I); 21 recorded in the last 6 years.",
+    "0 Union-list invasive alien species and 21 marine non-indigenous species recorded; 2 of them have their first record of the period in the last 6 years (first record after 2000, not the arrival year).",
+    "EUSeaMap maps 9 EUNIS habitat types over 100 % of the site; 4 Annex I types are possible by the EEA crosswalk (1 as single candidates)."
+  ],
+  "sections": [
+    {
+      "id": "ias",
+      "milestone": "MS24",
+      "title": "Invasive alien species (Regulation (EU) 1143/2014)",
+      "status": "done",
+      "findings": [
+        "No species of the Union list was recorded in the site in the period.",
+        "Marine non-indigenous species (alien in the site's region according to WoRMS/WRiMS): 21; first record of the period in the last 6 years (after 2000): Caprella mutica, Caprella equilibra."
+      ],
+      "tables": [
+        {
+          "title": "Non-indigenous species",
+          "columns": [
+            "species",
+            "class",
+            "records",
+            "first_year",
+            "last_year",
+            "union_list"
+          ],
+          "rows": [
+            {
+              "aphiaid": "233024",
+              "species": "Karenia mikimotoi",
+              "class": "Dinophyceae",
+              "nis_status": "alien in region",
+              "localities": "German Bight; Norwegian part of the Skagerrak; Swedish part of the Kattegat; Swedish part of the Skagerrak",
+              "records": "40",
+              "first_year": "2000",
+              "last_year": "2019",
+              "new_in_period": "False",
+              "union_list": "False"
+            },
+            {
+              "aphiaid": "231884",
+              "species": "Pleurosigma simonsenii",
+              "class": "Bacillariophyceae",
+              "nis_status": "alien in region",
+              "localities": "English Channel; North Sea",
+              "records": "18",
+              "first_year": "2000",
+              "last_year": "2012",
+              "new_in_period": "False",
+              "union_list": "False"
+            },
+            {
+              "aphiaid": "109711",
+              "species": "Alexandrium minutum",
+              "class": "Dinophyceae",
+              "nis_status": "alien in region",
+              "localities": "North Sea; Swedish part of the Kattegat; Swedish part of the Skagerrak",
+              "records": "16",
+              "first_year": "2000",
+              "last_year": "2018",
+              "new_in_period": "False",
+              "union_list": "False"
+            },
+            {
+              "aphiaid": "156611",
+              "species": "Chaetoceros convolutus",
+              "class": "Bacillariophyceae",
+              "nis_status": "alien in region",
+              "localities": "Swedish part of the Kattegat; Swedish part of the Skagerrak",
+              "records": "13",
+              "first_year": "2001",
+              "last_year": "2008",
+              "new_in_period": "False",
+              "union_list": "False"
+            },
+            {
+              "aphiaid": "232110",
+              "species": "Dicroerisma psilonereiella",
+              "class": "Dinophyceae",
+              "nis_status": "alien in region",
+              "localities": "Swedish part of the Kattegat; Swedish part of the Skagerrak",
+              "records": "13",
+              "first_year": "2000",
+              "last_year": "2013",
+              "new_in_period": "False",
+              "union_list": "False"
+            },
+            {
+              "aphiaid": "156632",
+              "species": "Coscinodiscus wailesii",
+              "class": "Bacillariophyceae",
+              "nis_status": "alien in region",
+              "localities": "Belgian part of the North Sea; English Channel; German Bight; North Sea; Swedish part of the Kattegat; Swedish part of the Skagerrak; United Kingdom part of the English Channel",
+              "records": "10",
+              "first_year": "2002",
+              "last_year": "2018",
+              "new_in_period": "False",
+              "union_list": "False"
+            },
+            {
+              "aphiaid": "109710",
+              "species": "Alexandrium leei",
+              "class": "Dinophyceae",
+              "nis_status": "alien in region",
+              "localities": "Danish part of the North Sea; Dutch part of the North Sea; North Sea",
+              "records": "7",
+              "first_year": "2000",
+              "last_year": "2008",
+              "new_in_period": "False",
+              "union_list": "False"
+            },
+            {
+              "aphiaid": "107292",
+              "species": "Goneplax rhomboides",
+              "class": "Malacostraca",
+              "nis_status": "alien in region",
+              "localities": "North Sea",
+              "records": "6",
+              "first_year": "2007",
+              "last_year": "2021",
+              "new_in_period": "False",
+              "union_list": "False"
+            },
+            {
+              "aphiaid": "156607",
+              "species": "Chaetoceros concavicornis",
+              "class": "Bacillariophyceae",
+              "nis_status": "alien in region",
+              "localities": "Swedish part of the Kattegat; Swedish part of the Skagerrak",
+              "records": "5",
+              "first_year": "2000",
+              "last_year": "2003",
+              "new_in_period": "False",
+              "union_list": "False"
+            },
+            {
+              "aphiaid": "233761",
+              "species": "Fibrocapsa japonica",
+              "class": "Raphidophyceae",
+              "nis_status": "alien in region",
+              "localities": "Dutch part of the North Sea; French part of the English Channel; German Bight; German part of the North Sea; North Sea; Swedish part of the Kattegat; Swedish part of the Skagerrak",
+              "records": "4",
+              "first_year": "2003",
+              "last_year": "2007",
+              "new_in_period": "False",
+              "union_list": "False"
+            },
+            {
+              "aphiaid": "233780",
+              "species": "Chattonella marina",
+              "class": "Raphidophyceae",
+              "nis_status": "alien in region",
+              "localities": "German Bight; North Sea",
+              "records": "4",
+              "first_year": "2009",
+              "last_year": "2011",
+              "new_in_period": "False",
+              "union_list": "False"
+            },
+            {
+              "aphiaid": "233447",
+              "species": "Alexandrium margalefii",
+              "class": "Dinophyceae",
+              "nis_status": "alien in region",
+              "localities": "Danish part of the North Sea",
+              "records": "3",
+              "first_year": "2001",
+              "last_year": "2006",
+              "new_in_period": "False",
+              "union_list": "False"
+            }
+          ]
+        }
+      ],
+      "confidence": "A 'first record' is the first record in the downloaded period, not the year of arrival; detection depends on sampling effort."
+    },
+    {
+      "id": "msfd_wfd",
+      "milestone": "MS25",
+      "title": "Marine Strategy Framework Directive and Water Framework Directive",
+      "status": "planned",
+      "findings": [
+        "Planned (PLAN.md Phase 4): MSFD D1 species groups, D2 non-indigenous species per 6-year cycle, D6 broad habitat types, and WFD water bodies with their status."
+      ],
+      "tables": [],
+      "confidence": ""
+    },
+    {
+      "id": "hd_bd",
+      "milestone": "MS26",
+      "title": "Habitats Directive and Birds Directive",
+      "status": "done",
+      "findings": [
+        "4 Habitats Directive species and 8 Birds Directive Annex I species recorded; 21 of all listed species have records in the last 6 years.",
+        "Annex I candidates from the EUNIS map: 1110 Sandbanks which are slightly covered by sea water all the time (single 0.0 km², max 2561.8 km²); 1130 Estuaries (single 0.0 km², max 198.3 km²); 1150 Coastal lagoons (single 0.0 km², max 161.9 km²); 1160 Large shallow inlets and bays (single 13.7 km², max 2575.5 km²).",
+        "Comparison with the Standard Data Form of the site: planned (PLAN.md Phase 5)."
+      ],
+      "tables": [
+        {
+          "title": "Listed species",
+          "columns": [
+            "species",
+            "listing",
+            "records",
+            "last_year"
+          ],
+          "rows": [
+            {
+              "aphiaid": "137186",
+              "species": "Gavia arctica",
+              "class": "Aves",
+              "listing": "BD I",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "",
+              "helcom_category": "",
+              "records": "1",
+              "first_year": "2021",
+              "last_year": "2021",
+              "recent": "True",
+              "common_name": "black-throated diver"
+            },
+            {
+              "aphiaid": "137187",
+              "species": "Gavia immer",
+              "class": "Aves",
+              "listing": "BD I",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "",
+              "helcom_category": "",
+              "records": "1",
+              "first_year": "2025",
+              "last_year": "2025",
+              "recent": "True",
+              "common_name": "common loon"
+            },
+            {
+              "aphiaid": "567449",
+              "species": "Hydrocoloeus minutus",
+              "class": "Aves",
+              "listing": "BD I",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "",
+              "helcom_category": "",
+              "records": "2",
+              "first_year": "2010",
+              "last_year": "2010",
+              "recent": "False",
+              "common_name": "little gull"
+            },
+            {
+              "aphiaid": "137192",
+              "species": "Oceanodroma leucorhoa",
+              "class": "Aves",
+              "listing": "BD I",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "",
+              "helcom_category": "",
+              "records": "1",
+              "first_year": "2008",
+              "last_year": "2008",
+              "recent": "False",
+              "common_name": "Leach's petrel"
+            },
+            {
+              "aphiaid": "137162",
+              "species": "Sterna hirundo",
+              "class": "Aves",
+              "listing": "BD I",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "",
+              "helcom_category": "",
+              "records": "1",
+              "first_year": "2010",
+              "last_year": "2010",
+              "recent": "False",
+              "common_name": "common tern"
+            },
+            {
+              "aphiaid": "137165",
+              "species": "Sterna paradisaea",
+              "class": "Aves",
+              "listing": "BD I",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "",
+              "helcom_category": "",
+              "records": "4",
+              "first_year": "2005",
+              "last_year": "2012",
+              "recent": "False",
+              "common_name": "Arctic tern"
+            },
+            {
+              "aphiaid": "159047",
+              "species": "Calidris alpina",
+              "class": "Aves",
+              "listing": "BD I; HELCOM CR",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "",
+              "helcom_category": "CR",
+              "records": "1",
+              "first_year": "2002",
+              "last_year": "2002",
+              "recent": "False",
+              "common_name": "Dunlin (Short-billed)"
+            },
+            {
+              "aphiaid": "137133",
+              "species": "Uria aalge",
+              "class": "Aves",
+              "listing": "BD I; OSPAR",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "True",
+              "barcelona_annex": "",
+              "helcom_category": "",
+              "records": "78",
+              "first_year": "2002",
+              "last_year": "2025",
+              "recent": "True",
+              "common_name": "Iberian guillemot"
+            },
+            {
+              "aphiaid": "105820",
+              "species": "Galeorhinus galeus",
+              "class": "Elasmobranchii",
+              "listing": "Barcelona II",
+              "hd_annex": "",
+              "bd_annex_i": "False",
+              "ospar": "False",
+              "barcelona_annex": "II",
+              "helcom_category": "",
+              "records": "4",
+              "first_year": "2006",
+              "last_year": "2007",
+              "recent": "False",
+              "common_name": "sweet william"
+            },
+            {
+              "aphiaid": "105821",
+              "species": "Mustelus asterias",
+              "class": "Elasmobranchii",
+              "listing": "Barcelona III",
+              "hd_annex": "",
+              "bd_annex_i": "False",
+              "ospar": "False",
+              "barcelona_annex": "III",
+              "helcom_category": "",
+              "records": "4",
+              "first_year": "2007",
+              "last_year": "2025",
+              "recent": "True",
+              "common_name": "starry smooth hound"
+            },
+            {
+              "aphiaid": "105822",
+              "species": "Mustelus mustelus",
+              "class": "Elasmobranchii",
+              "listing": "Barcelona III",
+              "hd_annex": "",
+              "bd_annex_i": "False",
+              "ospar": "False",
+              "barcelona_annex": "III",
+              "helcom_category": "",
+              "records": "1",
+              "first_year": "2002",
+              "last_year": "2002",
+              "recent": "False",
+              "common_name": "smooth hound"
+            },
+            {
+              "aphiaid": "137111",
+              "species": "Tursiops truncatus",
+              "class": "Mammalia",
+              "listing": "HD II;IV; Barcelona II",
+              "hd_annex": "II;IV",
+              "bd_annex_i": "False",
+              "ospar": "False",
+              "barcelona_annex": "II",
+              "helcom_category": "",
+              "records": "1",
+              "first_year": "2010",
+              "last_year": "2010",
+              "recent": "False",
+              "common_name": "black porpoise"
+            }
+          ]
+        }
+      ],
+      "confidence": "Annex I types are candidates from a crosswalk without relationship types, not confirmed occurrences; landform-defined types (1130, 1150, 1160, 8330) cannot be inferred from EUNIS."
+    },
+    {
+      "id": "nrl_gbf",
+      "milestone": "MS27",
+      "title": "Nature Restoration Regulation, EU Biodiversity Strategy 2030 and Kunming-Montreal GBF",
+      "status": "planned",
+      "findings": [
+        "Planned (PLAN.md Phase 6): area per Nature Restoration Regulation Annex II habitat group, Annex III species, contribution to the 30 %/10 % targets and GBF indicators."
+      ],
+      "tables": [],
+      "confidence": ""
+    }
+  ],
+  "data_gaps": [
+    "Records with coordinate uncertainty below 100.0 m: 1 %; records linked to a habitat polygon: 1 %.",
+    "Characteristic species: 0 of 0 expected species recorded (sources available to the prototype cover mainly the Mediterranean).",
+    "no characteristic / key species are listed for the EUNIS classes of this site in the sources available to the prototype (PLAN.md 3.5.1, Phase 1)"
+  ],
+  "habitats": [
+    {
+      "code": "MD52",
+      "habitat": "Atlantic offshore circalittoral sand",
+      "area_km2": 1984.221045,
+      "share_pct": 41.867862
+    },
+    {
+      "code": "MC52",
+      "habitat": "Atlantic circalittoral sand",
+      "area_km2": 1627.539232,
+      "share_pct": 34.341732
+    },
+    {
+      "code": "MC32",
+      "habitat": "Atlantic circalittoral coarse sediment",
+      "area_km2": 735.919446,
+      "share_pct": 15.528196
+    },
+    {
+      "code": "MB52",
+      "habitat": "Atlantic infralittoral sand",
+      "area_km2": 161.912878,
+      "share_pct": 3.416427
+    },
+    {
+      "code": "MD32",
+      "habitat": "Atlantic offshore circalittoral coarse sediment",
+      "area_km2": 97.948867,
+      "share_pct": 2.06676
+    },
+    {
+      "code": "MD62",
+      "habitat": "Atlantic offshore circalittoral mud",
+      "area_km2": 73.712227,
+      "share_pct": 1.555358
+    },
+    {
+      "code": "MB32",
+      "habitat": "Atlantic infralittoral coarse sediment",
+      "area_km2": 33.892683,
+      "share_pct": 0.715149
+    },
+    {
+      "code": "MC62",
+      "habitat": "Atlantic circalittoral mud",
+      "area_km2": 13.707387,
+      "share_pct": 0.289231
+    },
+    {
+      "code": "MB62",
+      "habitat": "Atlantic infralittoral mud",
+      "area_km2": 2.543973,
+      "share_pct": 0.053679
+    },
+    {
+      "code": "unmapped",
+      "habitat": "Not covered by EUSeaMap",
+      "area_km2": 7.848417,
+      "share_pct": 0.165605
+    }
+  ],
+  "caveat": "Occurrence data are presence-only and unevenly sampled; habitat maps are modelled. The brief reports evidence of presence and mapped extent, not conservation status.",
+  "credits": [
+    "Occurrence records: OBIS (IOC-UNESCO) and GBIF.org; licences per dataset (CC0, CC BY, CC BY-NC), see the dashboard's Data quality tab.",
+    "Taxonomy and non-indigenous status: WoRMS / WRiMS (World Register of (Introduced) Marine Species), CC BY 4.0.",
+    "Seabed habitats: EMODnet Seabed Habitats EUSeaMap 2025, CC BY 4.0; EUNIS 2022 <-> Annex I crosswalk: EEA (R package eunis.habitats, CC0).",
+    "Natura 2000 boundaries: EEA Natura 2000 data via EMODnet Human Activities.",
+    "Lists: Habitats and Birds Directives (EUR-Lex), OSPAR, Barcelona Convention, HELCOM; Union list of invasive alien species (Regulation (EU) 1143/2014) via the INBO/TrIAS GBIF checklist."
+  ],
+  "aggregator_version": "1.0.0"
+}

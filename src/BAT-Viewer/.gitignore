@@ -1,0 +1,4 @@
+# WoRMS response caches of the runs (the same answers are kept in each run's sources/worms.json)
+validation_runs*/*/cache/
+**/__pycache__/
+.pytest_cache/

@@ -1,0 +1,1022 @@
+BAT-Viewer validation 2026-12-15T19:11:36Z on Thinkpad-X1-Carbon-Gen13
+$ docker build -t bmd-bat-viewer:0.1.0 .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.0s
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.03kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 138B done
+#3 DONE 0.0s
+
+#4 [1/8] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#4 resolve docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 150.53kB 0.0s done
+#5 DONE 0.0s
+
+#6 [2/8] WORKDIR /app
+#6 CACHED
+
+#7 [3/8] COPY requirements.txt .
+#7 CACHED
+
+#8 [4/8] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 [5/8] COPY site_viewer.py build_reference_data.py ./
+#9 DONE 0.0s
+
+#10 [6/8] COPY data/ ./data/
+#10 DONE 0.1s
+
+#11 [7/8] COPY tests/ ./tests/
+#11 DONE 0.0s
+
+#12 [8/8] RUN useradd --uid 1000 --create-home viewer && mkdir -p /output && chown viewer /output
+#12 DONE 0.2s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 0.5s done
+#13 exporting manifest sha256:d941df4d703f3e5f254e646b6119b404b506c31d7fdbdf231a4100901fd31119 done
+#13 exporting config sha256:31db283b84b551e2dac5e0651f2c98e0f4b20fc3feb7c12379bdb051a1b114f7 0.0s done
+#13 exporting attestation manifest sha256:648a567ed4911937642410f10f2e71c01f1a7f6b28a88b1f157b6d35e3197d4f 0.0s done
+#13 exporting manifest list sha256:7f8d629739fefc1ce66c14a5000e270a3a49f5ccf7cec1610754fa3d71872f6a 0.0s done
+#13 naming to docker.io/library/bmd-bat-viewer:0.1.0 done
+#13 unpacking to docker.io/library/bmd-bat-viewer:0.1.0
+#13 unpacking to docker.io/library/bmd-bat-viewer:0.1.0 0.2s done
+#13 DONE 0.8s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/c7souskp5oftn1gvu4rvpx27l
+exit 0
+$ docker build -f ui/Dockerfile -t bmd-bat-viewer-ui:0.1.0 .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.07kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/geospatial:4.5.1
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 138B done
+#3 DONE 0.0s
+
+#4 [1/6] FROM docker.io/rocker/geospatial:4.5.1@sha256:6483198da9a67f6d940a291b33786a156ddceab9df9e7c617728974a0e939227
+#4 resolve docker.io/rocker/geospatial:4.5.1@sha256:6483198da9a67f6d940a291b33786a156ddceab9df9e7c617728974a0e939227 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 48.47kB 0.0s done
+#5 DONE 0.0s
+
+#6 [4/6] COPY ui/ /app/ui/
+#6 CACHED
+
+#7 [5/6] COPY data/sites/natura2000_marine_sites.csv data/sites/natura2000_marine_sites.geojson /app/data/sites/
+#7 CACHED
+
+#8 [2/6] RUN install2.r --error --skipinstalled DT     && rm -rf /tmp/downloaded_packages
+#8 CACHED
+
+#9 [3/6] WORKDIR /app/ui
+#9 CACHED
+
+#10 [6/6] RUN useradd --uid 1000 --create-home --shell /bin/bash viewer 2>/dev/null || true     && mkdir -p /out && chown 1000 /out
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers 0.0s done
+#11 exporting manifest sha256:4226036a77bd2f9161086a5508be9d13a04f183691f9f777043bb68338f22abf done
+#11 exporting config sha256:5b0404ccc60ac9ec64ebcc107fb0361ca5c18d923c06310bb9345c5c56918db9 done
+#11 exporting attestation manifest sha256:8bc9d04bea1e4b29a965bffa2cbc1f0053ea5885a5dd28a57184b1426877d096 0.0s done
+#11 exporting manifest list sha256:430008b8cb5e5154e0d3e0cfa4d8e4e5809790921225d4f2d3dc5553156b1f56 done
+#11 naming to docker.io/library/bmd-bat-viewer-ui:0.1.0 done
+#11 unpacking to docker.io/library/bmd-bat-viewer-ui:0.1.0 0.0s done
+#11 DONE 0.2s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/tt21k86j0a6tu7iclno6beojp
+exit 0
+$ docker build -t bmd-bat-policy:1.0.0 ../BAT-Policy
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.05kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 120B done
+#3 DONE 0.0s
+
+#4 [ 1/10] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#4 resolve docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 917B done
+#5 DONE 0.0s
+
+#6 [ 4/10] COPY requirements.txt .
+#6 CACHED
+
+#7 [ 2/10] RUN apt-get update && apt-get install -y --no-install-recommends libexpat1 && rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [ 7/10] COPY aoi/ ./aoi/
+#8 CACHED
+
+#9 [ 3/10] WORKDIR /app
+#9 CACHED
+
+#10 [ 6/10] COPY policy_aggregator.py fetch_aois.py run_sdm_batch.py pytest.ini ./
+#10 CACHED
+
+#11 [ 8/10] COPY data/ ./data/
+#11 CACHED
+
+#12 [ 9/10] COPY tests/ ./tests/
+#12 CACHED
+
+#13 [ 5/10] RUN pip install --no-cache-dir -r requirements.txt
+#13 CACHED
+
+#14 [10/10] RUN useradd -m -u 1000 bat && mkdir -p /output /work && chown bat /output /work
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:b4a99e47bc5bbad07f81720d380304fe68b56b3340c0ac4d9f388ff435e2eace
+#15 exporting manifest sha256:b4a99e47bc5bbad07f81720d380304fe68b56b3340c0ac4d9f388ff435e2eace done
+#15 exporting config sha256:b477ad5e872e78e109b0eb6706afad6c57217442eb53af108e6d4d0d212978d9 done
+#15 exporting attestation manifest sha256:34eaada79edcfbf670c11c40b899a2e1acd86df6a3d240d23f670ed63dc64909 0.0s done
+#15 exporting manifest list sha256:8a1021d296518a70079555fb97d281cbaddf8c920ad6791377262de407fc1885 done
+#15 naming to docker.io/library/bmd-bat-policy:1.0.0 done
+#15 unpacking to docker.io/library/bmd-bat-policy:1.0.0 0.0s done
+#15 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/w8el2a9n5khdbcr7bjesk80hc
+exit 0
+bmd-bat-viewer:0.1.0 618MB
+bmd-bat-policy:1.0.0 531MB
+bmd-bat-viewer-ui:0.1.0 6.98GB
+$ docker run --rm --network none --name bmd-bat-viewer-test --entrypoint python bmd-bat-viewer:0.1.0 -m pytest -q /app/tests/test_unit.py
+..........................                                               [100%]
+=============================== warnings summary ===============================
+tests/test_unit.py::test_link_records_threshold_and_missing
+tests/test_unit.py::test_link_records_threshold_and_missing
+  /usr/local/lib/python3.12/site-packages/pyproj/transformer.py:817: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+    return self._transformer._transform_point(
+
+../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:475
+  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:475: PytestCacheWarning: could not create cache path /app/.pytest_cache/v/cache/nodeids: [Errno 13] Permission denied: '/app/pytest-cache-files-akbn4lei'
+    config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+26 passed, 3 warnings in 0.64s
+exit 0
+$ docker run --rm --network none --name bmd-bat-policy-test --entrypoint python bmd-bat-policy:1.0.0 -m pytest -q /app/tests
+.................ssss...                                                 [100%]
+=============================== warnings summary ===============================
+tests/test_unit.py::test_cell_area_matches_globe
+  /usr/local/lib/python3.12/site-packages/rasterio/transform.py:178: PendingDeprecationWarning: Use `@` matmul instead of `*` mul operator for matrix multiplication
+    return Affine.translation(west, north) * Affine.scale(xsize, -ysize)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+20 passed, 4 skipped, 1 warning in 0.35s
+exit 0
+$ docker run --rm --network none --name bmd-bat-viewer -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/output bmd-bat-viewer:0.1.0 --site DE1123491 --start-year 2020 --end-year 2024 --sources-dir /app/data/sample/DE1123491 --save-sources true --output-dir /output/sample_DE1123491_offline
+2026-12-15 19:11:54,633 INFO site DE1123491 Flensburger Förde (DE): 123.2 km², Baltic Sea / Kattegat
+2026-12-15 19:11:59,550 INFO generated new fontManager
+2026-12-15 19:12:00,025 INFO done in 5.4 s: 3823 records, 107 species, 9 EUNIS classes -> /output/sample_DE1123491_offline
+exit 0
+$ docker run --rm --name bmd-bat-viewer -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/output --env-file .env bmd-bat-viewer:0.1.0 --site DE1123491 --start-year 2000 --end-year 2025 --save-sources true --output-dir /output/DE1123491
+2026-12-15 19:12:02,566 INFO site DE1123491 Flensburger Förde (DE): 123.2 km², Baltic Sea / Kattegat
+2026-12-15 19:12:02,984 INFO OBIS: 25036 records match
+2026-12-15 19:12:05,250 INFO OBIS: 5000 / 25036
+2026-12-15 19:12:08,145 INFO OBIS: 10000 / 25036
+2026-12-15 19:12:10,776 INFO OBIS: 15000 / 25036
+2026-12-15 19:12:11,864 INFO OBIS: 20000 / 25036
+2026-12-15 19:12:13,600 INFO OBIS: 25000 / 25036
+2026-12-15 19:12:15,635 INFO OBIS: 25036 / 25036
+2026-12-15 19:12:16,233 INFO GBIF: 54786 records match
+2026-12-15 19:12:16,806 INFO GBIF 2000: 121 records (total 121 / 54786)
+2026-12-15 19:12:16,806 INFO GBIF 2001: 66 records (total 187 / 54786)
+2026-12-15 19:12:17,226 INFO GBIF 2002: 182 records (total 369 / 54786)
+2026-12-15 19:12:18,756 INFO GBIF 2003: 836 records (total 1205 / 54786)
+2026-12-15 19:12:18,756 INFO GBIF 2004: 448 records (total 1653 / 54786)
+2026-12-15 19:12:18,844 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:12:19,290 INFO GBIF 2005: 264 records (total 1917 / 54786)
+2026-12-15 19:12:19,394 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:12:22,228 INFO GBIF 2006: 171 records (total 2088 / 54786)
+2026-12-15 19:12:23,044 INFO GBIF 2007: 269 records (total 2357 / 54786)
+2026-12-15 19:12:23,220 INFO GBIF 2008: 505 records (total 2862 / 54786)
+2026-12-15 19:12:24,184 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:12:24,428 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:12:29,817 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:12:30,124 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:12:34,059 INFO GBIF 2009: 2694 records (total 5556 / 54786)
+2026-12-15 19:12:35,988 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:12:36,474 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:12:41,194 INFO GBIF 2010: 4314 records (total 9870 / 54786)
+2026-12-15 19:12:41,439 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:12:41,830 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:12:47,131 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:12:50,769 INFO GBIF 2011: 3542 records (total 13412 / 54786)
+2026-12-15 19:12:50,770 INFO GBIF 2012: 2009 records (total 15421 / 54786)
+2026-12-15 19:12:50,867 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:12:53,973 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:12:55,154 INFO GBIF 2013: 2476 records (total 17897 / 54786)
+2026-12-15 19:12:57,177 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:12:57,628 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:13:02,881 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:13:03,149 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:13:07,693 INFO GBIF 2014: 2268 records (total 20165 / 54786)
+2026-12-15 19:13:07,693 INFO GBIF 2015: 2239 records (total 22404 / 54786)
+2026-12-15 19:13:09,276 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:13:09,741 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:13:15,186 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:13:15,707 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:13:19,095 INFO GBIF 2016: 2801 records (total 25205 / 54786)
+2026-12-15 19:13:19,239 INFO GBIF 2017: 2266 records (total 27471 / 54786)
+2026-12-15 19:13:20,548 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:13:20,915 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:14:36,565 INFO GBIF 2018: 2595 records (total 30066 / 54786)
+2026-12-15 19:14:37,752 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:14:39,762 INFO GBIF 2019: 3974 records (total 34040 / 54786)
+2026-12-15 19:14:40,331 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:14:43,428 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:14:44,719 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:14:49,593 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:14:50,839 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:14:53,945 INFO GBIF 2020: 3890 records (total 37930 / 54786)
+2026-12-15 19:14:53,945 INFO GBIF 2021: 2143 records (total 40073 / 54786)
+2026-12-15 19:14:55,152 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:14:56,309 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:15:00,512 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:15:00,894 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:15:05,818 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:15:06,170 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:15:11,239 INFO GBIF 2022: 3634 records (total 43707 / 54786)
+2026-12-15 19:15:11,346 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:15:11,408 INFO GBIF 2023: 4432 records (total 48139 / 54786)
+2026-12-15 19:15:11,509 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:15:16,667 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:15:17,100 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:15:21,834 INFO GBIF 2024: 2213 records (total 50352 / 54786)
+2026-12-15 19:15:22,379 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-15 19:15:28,358 INFO GBIF 2025: 4434 records (total 54786 / 54786)
+2026-12-15 19:15:32,418 INFO WoRMS: matching 1110 names in 23 batches
+2026-12-15 19:15:46,362 INFO WoRMS: name batch 1 / 23
+2026-12-15 19:16:09,428 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Sphinx+ligustri&scientificnames%5B%5D=Apoda+limacodes&scientificnames%5B%5D=Apamea+
+2026-12-15 19:16:22,207 INFO WoRMS: name batch 2 / 23
+2026-12-15 19:16:22,207 INFO WoRMS: name batch 3 / 23
+2026-12-15 19:16:23,110 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aythya+marila&scientificnames%5B%5D=Tringa+glareola&scientificnames%5B%5D=Limosa+la
+2026-12-15 19:16:26,297 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Agrotis+puta&scientificnames%5B%5D=Abrostola+triplasia&scientificnames%5B%5D=Eustro
+2026-12-15 19:16:49,801 INFO WoRMS: name batch 4 / 23
+2026-12-15 19:16:53,060 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coenobia+rufa&scientificnames%5B%5D=Anser+indicus&scientificnames%5B%5D=Pseudochort
+2026-12-15 19:17:01,624 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Agrotis+puta&scientificnames%5B%5D=Abrostola+triplasia&scientificnames%5B%5D=Eustro
+2026-12-15 19:17:18,929 INFO WoRMS: name batch 5 / 23
+2026-12-15 19:17:22,636 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bombus+lapidarius&scientificnames%5B%5D=Gagea+lutea&scientificnames%5B%5D=Meloe+pro
+2026-12-15 19:17:28,337 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coenobia+rufa&scientificnames%5B%5D=Anser+indicus&scientificnames%5B%5D=Pseudochort
+2026-12-15 19:17:54,604 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lotus+corniculatus&scientificnames%5B%5D=Vanessa+atalanta&scientificnames%5B%5D=Lam
+2026-12-15 19:18:03,585 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coenobia+rufa&scientificnames%5B%5D=Anser+indicus&scientificnames%5B%5D=Pseudochort
+2026-12-15 19:18:09,048 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bombus+lapidarius&scientificnames%5B%5D=Gagea+lutea&scientificnames%5B%5D=Meloe+pro
+2026-12-15 19:18:36,506 INFO WoRMS: name batch 6 / 23
+2026-12-15 19:18:36,506 INFO WoRMS: name batch 7 / 23
+2026-12-15 19:18:36,506 INFO WoRMS: name batch 8 / 23
+2026-12-15 19:18:38,719 INFO WoRMS: name batch 9 / 23
+2026-12-15 19:18:50,473 INFO WoRMS: name batch 10 / 23
+2026-12-15 19:19:10,077 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Viola+riviniana&scientificnames%5B%5D=Helix+pomatia&scientificnames%5B%5D=Tulipa+sy
+2026-12-15 19:19:12,847 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gonepteryx+rhamni&scientificnames%5B%5D=Belone+belone&scientificnames%5B%5D=Aromia+
+2026-12-15 19:19:20,865 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aeshna+mixta&scientificnames%5B%5D=Perdix+perdix&scientificnames%5B%5D=Nemastoma+lu
+2026-12-15 19:19:45,200 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gonepteryx+rhamni&scientificnames%5B%5D=Belone+belone&scientificnames%5B%5D=Aromia+
+2026-12-15 19:19:49,633 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Viola+riviniana&scientificnames%5B%5D=Helix+pomatia&scientificnames%5B%5D=Tulipa+sy
+2026-12-15 19:19:54,858 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aeshna+mixta&scientificnames%5B%5D=Perdix+perdix&scientificnames%5B%5D=Nemastoma+lu
+2026-12-15 19:20:18,908 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gonepteryx+rhamni&scientificnames%5B%5D=Belone+belone&scientificnames%5B%5D=Aromia+
+2026-12-15 19:20:23,143 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Viola+riviniana&scientificnames%5B%5D=Helix+pomatia&scientificnames%5B%5D=Tulipa+sy
+2026-12-15 19:20:27,184 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aeshna+mixta&scientificnames%5B%5D=Perdix+perdix&scientificnames%5B%5D=Nemastoma+lu
+2026-12-15 19:20:59,442 WARNING request failed (HTTP Error 500: Internal Server Error), retry 4/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gonepteryx+rhamni&scientificnames%5B%5D=Belone+belone&scientificnames%5B%5D=Aromia+
+2026-12-15 19:21:02,431 WARNING request failed (HTTP Error 500: Internal Server Error), retry 4/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aeshna+mixta&scientificnames%5B%5D=Perdix+perdix&scientificnames%5B%5D=Nemastoma+lu
+2026-12-15 19:21:05,649 WARNING request failed (HTTP Error 500: Internal Server Error), retry 4/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Viola+riviniana&scientificnames%5B%5D=Helix+pomatia&scientificnames%5B%5D=Tulipa+sy
+2026-12-15 19:21:36,078 INFO WoRMS: name batch 11 / 23
+2026-12-15 19:21:37,564 WARNING request failed (HTTP Error 500: Internal Server Error), retry 5/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gonepteryx+rhamni&scientificnames%5B%5D=Belone+belone&scientificnames%5B%5D=Aromia+
+2026-12-15 19:22:11,385 INFO WoRMS: name batch 12 / 23
+2026-12-15 19:22:11,385 INFO WoRMS: name batch 13 / 23
+2026-12-15 19:22:11,386 INFO WoRMS: name batch 14 / 23
+2026-12-15 19:22:11,386 INFO WoRMS: name batch 15 / 23
+2026-12-15 19:22:18,453 INFO WoRMS: name batch 16 / 23
+2026-12-15 19:22:21,652 INFO WoRMS: name batch 17 / 23
+2026-12-15 19:22:25,029 INFO WoRMS: name batch 18 / 23
+2026-12-15 19:22:28,859 INFO WoRMS: name batch 19 / 23
+2026-12-15 19:22:28,860 INFO WoRMS: name batch 20 / 23
+2026-12-15 19:22:31,946 INFO WoRMS: name batch 21 / 23
+2026-12-15 19:22:33,188 INFO WoRMS: name batch 22 / 23
+2026-12-15 19:22:33,189 INFO WoRMS: name batch 23 / 23
+2026-12-15 19:22:33,198 INFO WoRMS: 536 taxon records
+2026-12-15 19:23:31,377 INFO EUSeaMap: 372 features (emodnet_view:eusm2025_eunis2019_200)
+2026-12-15 19:23:34,409 INFO WoRMS: distributions of 224 species
+2026-12-15 19:23:51,552 INFO generated new fontManager
+2026-12-15 19:23:51,982 INFO done in 709.5 s: 10503 records, 224 species, 9 EUNIS classes -> /output/DE1123491
+exit 0
+$ docker run --rm --name bmd-bat-viewer -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/output --env-file .env bmd-bat-viewer:0.1.0 --site NL2008001 --start-year 2000 --end-year 2025 --save-sources true --output-dir /output/NL2008001
+2026-12-15 19:23:54,599 INFO site NL2008001 Doggersbank (NL): 4739.2 km², North-east Atlantic Ocean / North Sea
+2026-12-15 19:23:54,930 INFO OBIS: 50035 records match
+2026-12-15 19:23:58,082 INFO OBIS: 5000 / 50035
+2026-12-15 19:24:02,486 INFO OBIS: 10000 / 50035
+2026-12-15 19:24:04,723 INFO OBIS: 15000 / 50035
+2026-12-15 19:24:06,741 INFO OBIS: 20000 / 50035
+2026-12-15 19:24:08,280 INFO OBIS: 25000 / 50035
+2026-12-15 19:24:09,815 INFO OBIS: 30000 / 50035
+2026-12-15 19:24:11,424 INFO OBIS: 35000 / 50035
+2026-12-15 19:24:12,989 INFO OBIS: 40000 / 50035
+2026-12-15 19:24:14,413 INFO OBIS: 45000 / 50035
+2026-12-15 19:24:15,758 INFO OBIS: 50000 / 50035
+2026-12-15 19:24:15,945 INFO OBIS: 50035 / 50035
+2026-12-15 19:24:17,275 INFO GBIF: 58860 records match
+2026-12-15 19:24:21,003 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:24:21,006 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:24:27,964 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:24:28,121 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:24:33,364 INFO GBIF 2000: 4351 records (total 4351 / 58860)
+2026-12-15 19:24:33,365 INFO GBIF 2001: 3035 records (total 7386 / 58860)
+2026-12-15 19:24:34,686 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:24:35,123 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:24:41,153 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:24:41,588 INFO GBIF 2002: 3128 records (total 10514 / 58860)
+2026-12-15 19:24:41,679 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:24:45,216 INFO GBIF 2003: 2466 records (total 12980 / 58860)
+2026-12-15 19:24:46,969 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:24:51,907 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:24:52,092 INFO GBIF 2004: 2901 records (total 15881 / 58860)
+2026-12-15 19:24:52,186 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:24:57,257 INFO GBIF 2005: 2518 records (total 18399 / 58860)
+2026-12-15 19:24:57,873 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:24:57,984 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:25:02,822 INFO GBIF 2006: 2004 records (total 20403 / 58860)
+2026-12-15 19:25:05,179 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:25:05,460 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:25:08,645 INFO GBIF 2007: 2404 records (total 22807 / 58860)
+2026-12-15 19:25:11,675 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:25:15,600 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:25:15,768 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:25:19,363 INFO GBIF 2008: 2887 records (total 25694 / 58860)
+2026-12-15 19:25:19,363 INFO GBIF 2009: 2744 records (total 28438 / 58860)
+2026-12-15 19:25:21,579 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:25:26,180 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:25:27,358 INFO GBIF 2010: 2216 records (total 30654 / 58860)
+2026-12-15 19:25:27,358 INFO GBIF 2011: 1338 records (total 31992 / 58860)
+2026-12-15 19:25:28,653 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:25:30,388 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:25:34,234 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:25:37,335 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:25:37,425 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:25:40,816 INFO GBIF 2012: 2380 records (total 34372 / 58860)
+2026-12-15 19:25:40,816 INFO GBIF 2013: 1216 records (total 35588 / 58860)
+2026-12-15 19:25:40,816 INFO GBIF 2014: 1510 records (total 37098 / 58860)
+2026-12-15 19:25:43,262 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:25:49,955 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:25:49,957 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:25:57,077 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:25:57,379 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:26:00,852 INFO GBIF 2015: 5388 records (total 42486 / 58860)
+2026-12-15 19:26:00,852 INFO GBIF 2016: 1431 records (total 43917 / 58860)
+2026-12-15 19:26:00,852 INFO GBIF 2017: 1264 records (total 45181 / 58860)
+2026-12-15 19:26:01,953 INFO GBIF 2018: 1893 records (total 47074 / 58860)
+2026-12-15 19:26:03,830 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:26:05,476 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:26:11,682 INFO GBIF 2019: 2993 records (total 50067 / 58860)
+2026-12-15 19:26:11,682 INFO GBIF 2020: 854 records (total 50921 / 58860)
+2026-12-15 19:26:11,794 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:26:11,882 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:26:15,265 INFO GBIF 2021: 2185 records (total 53106 / 58860)
+2026-12-15 19:26:17,379 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:26:21,805 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:26:21,841 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-15 19:26:26,684 INFO GBIF 2022: 2406 records (total 55512 / 58860)
+2026-12-15 19:26:26,684 INFO GBIF 2023: 885 records (total 56397 / 58860)
+2026-12-15 19:26:26,684 INFO GBIF 2024: 1353 records (total 57750 / 58860)
+2026-12-15 19:26:26,684 INFO GBIF 2025: 1110 records (total 58860 / 58860)
+2026-12-15 19:26:31,043 INFO WoRMS: matching 311 names in 7 batches
+2026-12-15 19:26:44,960 INFO WoRMS: name batch 1 / 7
+2026-12-15 19:26:54,516 INFO WoRMS: name batch 2 / 7
+2026-12-15 19:26:54,516 INFO WoRMS: name batch 3 / 7
+2026-12-15 19:27:00,272 INFO WoRMS: name batch 4 / 7
+2026-12-15 19:27:06,159 INFO WoRMS: name batch 5 / 7
+2026-12-15 19:27:13,680 INFO WoRMS: name batch 6 / 7
+2026-12-15 19:27:13,680 INFO WoRMS: name batch 7 / 7
+2026-12-15 19:27:13,685 INFO WoRMS: 785 taxon records
+2026-12-15 19:30:07,098 INFO WoRMS: 8 taxon records
+2026-12-15 19:30:23,509 INFO EUSeaMap: 764 features (emodnet_view:eusm2025_eunis2019_200)
+2026-12-15 19:30:27,698 INFO WoRMS: distributions of 774 species
+2026-12-15 19:31:03,389 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/141908
+2026-12-15 19:31:20,182 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/140737
+2026-12-15 19:31:41,860 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/107232
+2026-12-15 19:31:55,361 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/141908
+2026-12-15 19:32:08,791 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/138992
+2026-12-15 19:32:12,012 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/123776
+2026-12-15 19:32:24,301 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/104499
+2026-12-15 19:32:32,210 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/146952
+2026-12-15 19:35:09,488 INFO generated new fontManager
+2026-12-15 19:35:10,041 INFO done in 675.5 s: 27232 records, 774 species, 9 EUNIS classes -> /output/NL2008001
+exit 0
+$ docker run --rm --network none --name bmd-bat-viewer bmd-bat-viewer:0.1.0 (expect exit 2)
+2026-12-15 19:35:12,576 ERROR ERROR invalid input: --site (VIEWER_SITE) is required, e.g. --site NL2008001
+PASS exit 2
+$ docker run --rm --network none --name bmd-bat-viewer bmd-bat-viewer:0.1.0 --site NL2008001 --start-year 2020 --end-year 2010 (expect exit 2)
+2026-12-15 19:35:14,671 ERROR ERROR invalid input: start-year 2020 is after end-year 2010
+PASS exit 2
+$ docker run --rm --network none --name bmd-bat-viewer bmd-bat-viewer:0.1.0 --site NL2008001 --modules hd_bd,foo (expect exit 2)
+2026-12-15 19:35:16,779 ERROR ERROR invalid input: unknown module(s) ['foo']; known: ['hd_bd', 'ias', 'msfd', 'wfd', 'nrl', 'gbf']
+PASS exit 2
+$ docker run --rm --network none --name bmd-bat-viewer -e VIEWER_START_YEAR=abc bmd-bat-viewer:0.1.0 --site NL2008001 (expect exit 2)
+2026-12-15 19:35:18,973 ERROR ERROR invalid input: bad value for VIEWER_START_YEAR='abc': invalid literal for int() with base 10: 'abc'
+PASS exit 2
+$ docker run --rm --network none --name bmd-bat-viewer bmd-bat-viewer:0.1.0 --site NL2008001 --sources-dir /nonexistent (expect exit 3)
+2026-12-15 19:35:21,335 ERROR ERROR not found: sources dir not found: /nonexistent
+PASS exit 3
+$ docker run --rm --name bmd-bat-viewer bmd-bat-viewer:0.1.0 --site NL1000001 --start-year 2000 --end-year 2025 --sources gbif --max-records 20000000 (expect exit 2)
+2026-12-15 19:35:23,710 INFO site NL1000001 Waddenzee (NL): 2644.7 km², North-east Atlantic Ocean / North Sea
+2026-12-15 19:35:24,150 INFO GBIF: 4531986 records match
+2026-12-15 19:35:24,150 ERROR ERROR invalid input: GBIF query matches 4531986 records, above the 100,000 records the search API can return. Set GBIF_USER, GBIF_PWD and GBIF_EMAIL (see .env.example) to use the GBIF download API, or use a shorter period.
+PASS exit 2
+$ docker run --rm --network none --name bmd-bat-policy -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/runs bmd-bat-policy:1.0.0 --viewer DE1123491=/runs/DE1123491,NL2008001=/runs/NL2008001 --output-dir /runs/policy
+2026-12-15 19:35:26,180 INFO viewer brief DE1123491 -> /runs/policy/viewer/DE1123491
+2026-12-15 19:35:26,353 INFO viewer brief NL2008001 -> /runs/policy/viewer/NL2008001
+exit 0
+$ docker run --rm --network none --name bmd-bat-viewer-ui -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/runs bmd-bat-viewer-ui:0.1.0 --viewer=DE1123491=/runs/DE1123491,NL2008001=/runs/NL2008001 --briefs=/runs/policy --output=/runs/ui
+[1] TRUE TRUE TRUE TRUE
+[1] TRUE TRUE
+Rendering brief.qmd -> DE1123491_brief.pdf
+[31m
+
+processing file: brief.qmd
+[39m1/9                  
+2/9 [setup]          
+3/9                  
+4/9 [unnamed-chunk-1]
+5/9                  
+6/9 [unnamed-chunk-2]
+7/9                  
+8/9 [unnamed-chunk-3]
+9/9                  
+[31moutput file: brief.knit.md
+
+[39m[1mpandoc --output brief.typ[22m
+  to: typst
+  standalone: true
+  shift-heading-level-by: -1
+  default-image-extension: svg
+  wrap: none
+  citeproc: false
+  variables: {}
+  
+[1mmetadata[22m
+  columns: 1
+  title: Site brief
+  papersize: a4
+  margin:
+    x: 1.8cm
+    'y': 1.6cm
+  fontsize: 10pt
+  
+[typst]: Compiling brief.typ to brief.pdf...DONE
+
+Output created: DE1123491_brief.pdf
+
+Rendering site_dashboard.qmd -> DE1123491_dashboard.html
+[31m
+
+processing file: site_dashboard.qmd
+[39m1/65                   
+2/65 [setup]           
+3/65                   
+4/65 [unnamed-chunk-1] 
+5/65                   
+6/65 [unnamed-chunk-2] 
+7/65                   
+8/65 [unnamed-chunk-3] 
+9/65                   
+10/65 [unnamed-chunk-4] 
+11/65                   
+12/65 [unnamed-chunk-5] 
+13/65                   
+14/65 [unnamed-chunk-6] 
+15/65                   
+16/65 [unnamed-chunk-7] 
+17/65                   
+18/65 [unnamed-chunk-8] 
+19/65                   
+20/65 [unnamed-chunk-9] 
+21/65                   
+22/65 [unnamed-chunk-10]
+23/65                   
+24/65 [unnamed-chunk-11]
+25/65                   
+26/65 [unnamed-chunk-12]
+27/65                   
+28/65 [unnamed-chunk-13]
+29/65                   
+30/65 [unnamed-chunk-14]
+31/65                   
+32/65 [unnamed-chunk-15]
+33/65                   
+34/65 [unnamed-chunk-16]
+35/65                   
+36/65 [unnamed-chunk-17]
+37/65                   
+38/65 [unnamed-chunk-18]
+39/65                   
+40/65 [unnamed-chunk-19]
+41/65                   
+42/65 [unnamed-chunk-20]
+43/65                   
+44/65 [unnamed-chunk-21]
+45/65                   
+46/65 [unnamed-chunk-22]
+47/65                   
+48/65 [unnamed-chunk-23]
+49/65                   
+50/65 [unnamed-chunk-24]
+51/65                   
+52/65 [unnamed-chunk-25]
+53/65                   
+54/65 [unnamed-chunk-26]
+55/65                   
+56/65 [unnamed-chunk-27]
+57/65                   
+58/65 [unnamed-chunk-28]
+59/65                   
+60/65 [unnamed-chunk-29]
+61/65                   
+62/65 [unnamed-chunk-30]
+63/65                   
+64/65 [unnamed-chunk-31]
+65/65                   
+[31moutput file: site_dashboard.knit.md
+
+[39m[1mpandoc --output DE1123491_dashboard.html[22m
+  to: html
+  template: /usr/lib/rstudio-server/bin/quarto/share/formats/dashboard/template.html
+  standalone: true
+  embed-resources: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  variables: {}
+  
+[1mmetadata[22m
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  page-layout: custom
+  title: BAT-Viewer
+  logo: assets/bmd_logo.svg
+  theme:
+    - cosmo
+    - assets/theme.scss
+  nav-buttons: []
+  
+Output created: DE1123491_dashboard.html
+
+Rendering brief.qmd -> NL2008001_brief.pdf
+[31m
+
+processing file: brief.qmd
+[39m1/9                  
+2/9 [setup]          
+3/9                  
+4/9 [unnamed-chunk-1]
+5/9                  
+6/9 [unnamed-chunk-2]
+7/9                  
+8/9 [unnamed-chunk-3]
+9/9                  
+[31moutput file: brief.knit.md
+
+[39m[1mpandoc --output brief.typ[22m
+  to: typst
+  standalone: true
+  shift-heading-level-by: -1
+  default-image-extension: svg
+  wrap: none
+  citeproc: false
+  variables: {}
+  
+[1mmetadata[22m
+  columns: 1
+  title: Site brief
+  papersize: a4
+  margin:
+    x: 1.8cm
+    'y': 1.6cm
+  fontsize: 10pt
+  
+[typst]: Compiling brief.typ to brief.pdf...DONE
+
+Output created: NL2008001_brief.pdf
+
+Rendering site_dashboard.qmd -> NL2008001_dashboard.html
+[31m
+
+processing file: site_dashboard.qmd
+[39m1/65                   
+2/65 [setup]           
+3/65                   
+4/65 [unnamed-chunk-1] 
+5/65                   
+6/65 [unnamed-chunk-2] 
+7/65                   
+8/65 [unnamed-chunk-3] 
+9/65                   
+10/65 [unnamed-chunk-4] 
+11/65                   
+12/65 [unnamed-chunk-5] 
+13/65                   
+14/65 [unnamed-chunk-6] 
+15/65                   
+16/65 [unnamed-chunk-7] 
+17/65                   
+18/65 [unnamed-chunk-8] 
+19/65                   
+20/65 [unnamed-chunk-9] 
+21/65                   
+22/65 [unnamed-chunk-10]
+23/65                   
+24/65 [unnamed-chunk-11]
+25/65                   
+26/65 [unnamed-chunk-12]
+27/65                   
+28/65 [unnamed-chunk-13]
+29/65                   
+30/65 [unnamed-chunk-14]
+31/65                   
+32/65 [unnamed-chunk-15]
+33/65                   
+34/65 [unnamed-chunk-16]
+35/65                   
+36/65 [unnamed-chunk-17]
+37/65                   
+38/65 [unnamed-chunk-18]
+39/65                   
+40/65 [unnamed-chunk-19]
+41/65                   
+42/65 [unnamed-chunk-20]
+43/65                   
+44/65 [unnamed-chunk-21]
+45/65                   
+46/65 [unnamed-chunk-22]
+47/65                   
+48/65 [unnamed-chunk-23]
+49/65                   
+50/65 [unnamed-chunk-24]
+51/65                   
+52/65 [unnamed-chunk-25]
+53/65                   
+54/65 [unnamed-chunk-26]
+55/65                   
+56/65 [unnamed-chunk-27]
+57/65                   
+58/65 [unnamed-chunk-28]
+59/65                   
+60/65 [unnamed-chunk-29]
+61/65                   
+62/65 [unnamed-chunk-30]
+63/65                   
+64/65 [unnamed-chunk-31]
+65/65                   
+[31moutput file: site_dashboard.knit.md
+
+[39m[1mpandoc --output NL2008001_dashboard.html[22m
+  to: html
+  template: /usr/lib/rstudio-server/bin/quarto/share/formats/dashboard/template.html
+  standalone: true
+  embed-resources: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  variables: {}
+  
+[1mmetadata[22m
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  page-layout: custom
+  title: BAT-Viewer
+  logo: assets/bmd_logo.svg
+  theme:
+    - cosmo
+    - assets/theme.scss
+  nav-buttons: []
+  
+Output created: NL2008001_dashboard.html
+
+Rendering site_picker.qmd -> site_picker.html
+[31m
+
+processing file: site_picker.qmd
+[39m1/7                  
+2/7 [setup]          
+3/7                  
+4/7 [unnamed-chunk-1]
+5/7                  
+6/7 [unnamed-chunk-2]
+7/7                  
+[31moutput file: site_picker.knit.md
+
+[39m[1mpandoc --output site_picker.html[22m
+  to: html
+  template: /usr/lib/rstudio-server/bin/quarto/share/formats/dashboard/template.html
+  standalone: true
+  embed-resources: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  variables: {}
+  
+[1mmetadata[22m
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  page-layout: custom
+  title: BAT-Viewer · marine Natura 2000 sites
+  logo: assets/bmd_logo.svg
+  theme:
+    - cosmo
+    - assets/theme.scss
+  nav-buttons: []
+  
+Output created: site_picker.html
+
+Wrote 2 site page(s) and the site picker to /runs/ui
+exit 0
+$ docker run --rm --name bmd-bat-viewer-check -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/runs --entrypoint python bmd-bat-viewer:0.1.0 /app/tests/validate_outputs.py /runs/DE1123491 /runs/NL2008001 /runs/sample_DE1123491_offline --briefs /runs/policy --ui /runs/ui --online
+PASS characteristic list: no duplicate (EUNIS, AphiaID, region): 214 rows
+PASS characteristic list: no species repeated below a parent code: 0
+PASS [DE1123491] site area: 123.198 vs 123.197 km2
+PASS [DE1123491] habitat shares add up to 100 %: 100.000000
+PASS [DE1123491] mapped habitat area (union, local LAEA): 111.505 vs 111.528 km2
+PASS [DE1123491] species = unique AphiaIDs in occurrences: 224 vs 224
+PASS [DE1123491] records = inventory total: 10503
+PASS [DE1123491] first/last year and records per species
+PASS [DE1123491] records inside the period
+PASS [DE1123491] records inside the site: 0 outside
+PASS [DE1123491] only records with uncertainty < 100.0 m are linked
+PASS [DE1123491] listed species are in the inventory
+PASS [DE1123491] every inventory species with a listed AphiaID is in the conservation table: 52 by id, 52 listed
+PASS [DE1123491] NIS are in the inventory
+PASS [DE1123491] cleaning log ends with the records written: 10503 vs 10503
+PASS [DE1123491] cleaning log GBIF: downloaded - removed = kept
+PASS [DE1123491] cleaning log OBIS: downloaded - removed = kept
+PASS [DE1123491] dashboard KPIs match summary
+PASS [DE1123491] obis matched count still current (±2 %): 25036 at run time, 25036 now
+PASS [DE1123491] gbif matched count still current (±2 %): 54786 at run time, 54786 now
+PASS [NL2008001] site area: 4736.824 vs 4739.246 km2
+PASS [NL2008001] habitat shares add up to 100 %: 100.000000
+PASS [NL2008001] mapped habitat area (union, local LAEA): 4727.487 vs 4731.398 km2
+PASS [NL2008001] species = unique AphiaIDs in occurrences: 774 vs 774
+PASS [NL2008001] records = inventory total: 27232
+PASS [NL2008001] first/last year and records per species
+PASS [NL2008001] records inside the period
+PASS [NL2008001] records inside the site: 0 outside
+PASS [NL2008001] only records with uncertainty < 100.0 m are linked
+PASS [NL2008001] listed species are in the inventory
+PASS [NL2008001] every inventory species with a listed AphiaID is in the conservation table: 43 by id, 43 listed
+PASS [NL2008001] NIS are in the inventory
+PASS [NL2008001] cleaning log ends with the records written: 27232 vs 27232
+PASS [NL2008001] cleaning log GBIF: downloaded - removed = kept
+PASS [NL2008001] cleaning log OBIS: downloaded - removed = kept
+PASS [NL2008001] dashboard KPIs match summary
+PASS [NL2008001] obis matched count still current (±2 %): 50035 at run time, 50035 now
+PASS [NL2008001] gbif matched count still current (±2 %): 58860 at run time, 58860 now
+PASS [sample_DE1123491_offline] site area: 123.198 vs 123.197 km2
+PASS [sample_DE1123491_offline] habitat shares add up to 100 %: 100.000000
+PASS [sample_DE1123491_offline] mapped habitat area (union, local LAEA): 111.505 vs 111.528 km2
+PASS [sample_DE1123491_offline] species = unique AphiaIDs in occurrences: 107 vs 107
+PASS [sample_DE1123491_offline] records = inventory total: 3823
+PASS [sample_DE1123491_offline] first/last year and records per species
+PASS [sample_DE1123491_offline] records inside the period
+PASS [sample_DE1123491_offline] records inside the site: 0 outside
+PASS [sample_DE1123491_offline] only records with uncertainty < 100.0 m are linked
+PASS [sample_DE1123491_offline] listed species are in the inventory
+PASS [sample_DE1123491_offline] every inventory species with a listed AphiaID is in the conservation table: 36 by id, 36 listed
+PASS [sample_DE1123491_offline] NIS are in the inventory
+PASS [sample_DE1123491_offline] cleaning log ends with the records written: 3823 vs 3823
+PASS [sample_DE1123491_offline] cleaning log GBIF: downloaded - removed = kept
+PASS [sample_DE1123491_offline] cleaning log OBIS: downloaded - removed = kept
+PASS [sample_DE1123491_offline] dashboard KPIs match summary
+PASS [DE1123491] brief.json written
+PASS [DE1123491] brief has the four milestone sections
+PASS [NL2008001] brief.json written
+PASS [NL2008001] brief has the four milestone sections
+PASS [DE1123491] brief.json written
+PASS [DE1123491] brief has the four milestone sections
+PASS [DE1123491] dashboard HTML rendered: 5343343 bytes
+PASS [DE1123491] dashboard has all 10 tabs
+PASS [DE1123491] brief PDF embedded in the dashboard
+PASS [DE1123491] dashboard self-contained (no external JS/CSS): 0 external
+PASS [DE1123491] brief PDF rendered
+PASS [NL2008001] dashboard HTML rendered: 5584392 bytes
+PASS [NL2008001] dashboard has all 10 tabs
+PASS [NL2008001] brief PDF embedded in the dashboard
+PASS [NL2008001] dashboard self-contained (no external JS/CSS): 0 external
+PASS [NL2008001] brief PDF rendered
+PASS [DE1123491] dashboard HTML rendered: 5343343 bytes
+PASS [DE1123491] dashboard has all 10 tabs
+PASS [DE1123491] brief PDF embedded in the dashboard
+PASS [DE1123491] dashboard self-contained (no external JS/CSS): 0 external
+PASS [DE1123491] brief PDF rendered
+PASS site picker rendered
+
+76/76 checks passed
+exit 0
+done: 2026-12-15T19:36:34Z
+
+# UI layout fix after the browser check (card overflow, chart sizes, value-box font); UI step 7 and checks step 8 re-run, 2026-12-15T19:38:43Z
+$ docker run --rm --network none --name bmd-bat-viewer-ui -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/runs bmd-bat-viewer-ui:0.1.0 --viewer=DE1123491=/runs/DE1123491,NL2008001=/runs/NL2008001 --briefs=/runs/policy --output=/runs/ui
+Wrote 2 site page(s) and the site picker to /runs/ui
+exit 0
+$ docker run --rm --name bmd-bat-viewer-check -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/runs --entrypoint python bmd-bat-viewer:0.1.0 /app/tests/validate_outputs.py /runs/DE1123491 /runs/NL2008001 /runs/sample_DE1123491_offline --briefs /runs/policy --ui /runs/ui --online
+PASS characteristic list: no duplicate (EUNIS, AphiaID, region): 214 rows
+PASS characteristic list: no species repeated below a parent code: 0
+PASS [DE1123491] site area: 123.198 vs 123.197 km2
+PASS [DE1123491] habitat shares add up to 100 %: 100.000000
+PASS [DE1123491] mapped habitat area (union, local LAEA): 111.505 vs 111.528 km2
+PASS [DE1123491] species = unique AphiaIDs in occurrences: 224 vs 224
+PASS [DE1123491] records = inventory total: 10503
+PASS [DE1123491] first/last year and records per species
+PASS [DE1123491] records inside the period
+PASS [DE1123491] records inside the site: 0 outside
+PASS [DE1123491] only records with uncertainty < 100.0 m are linked
+PASS [DE1123491] listed species are in the inventory
+PASS [DE1123491] every inventory species with a listed AphiaID is in the conservation table: 52 by id, 52 listed
+PASS [DE1123491] NIS are in the inventory
+PASS [DE1123491] cleaning log ends with the records written: 10503 vs 10503
+PASS [DE1123491] cleaning log GBIF: downloaded - removed = kept
+PASS [DE1123491] cleaning log OBIS: downloaded - removed = kept
+PASS [DE1123491] dashboard KPIs match summary
+PASS [DE1123491] obis matched count still current (±2 %): 25036 at run time, 25036 now
+PASS [DE1123491] gbif matched count still current (±2 %): 54786 at run time, 54786 now
+PASS [NL2008001] site area: 4736.824 vs 4739.246 km2
+PASS [NL2008001] habitat shares add up to 100 %: 100.000000
+PASS [NL2008001] mapped habitat area (union, local LAEA): 4727.487 vs 4731.398 km2
+PASS [NL2008001] species = unique AphiaIDs in occurrences: 774 vs 774
+PASS [NL2008001] records = inventory total: 27232
+PASS [NL2008001] first/last year and records per species
+PASS [NL2008001] records inside the period
+PASS [NL2008001] records inside the site: 0 outside
+PASS [NL2008001] only records with uncertainty < 100.0 m are linked
+PASS [NL2008001] listed species are in the inventory
+PASS [NL2008001] every inventory species with a listed AphiaID is in the conservation table: 43 by id, 43 listed
+PASS [NL2008001] NIS are in the inventory
+PASS [NL2008001] cleaning log ends with the records written: 27232 vs 27232
+PASS [NL2008001] cleaning log GBIF: downloaded - removed = kept
+PASS [NL2008001] cleaning log OBIS: downloaded - removed = kept
+PASS [NL2008001] dashboard KPIs match summary
+PASS [NL2008001] obis matched count still current (±2 %): 50035 at run time, 50035 now
+PASS [NL2008001] gbif matched count still current (±2 %): 58860 at run time, 58860 now
+PASS [sample_DE1123491_offline] site area: 123.198 vs 123.197 km2
+PASS [sample_DE1123491_offline] habitat shares add up to 100 %: 100.000000
+PASS [sample_DE1123491_offline] mapped habitat area (union, local LAEA): 111.505 vs 111.528 km2
+PASS [sample_DE1123491_offline] species = unique AphiaIDs in occurrences: 107 vs 107
+PASS [sample_DE1123491_offline] records = inventory total: 3823
+PASS [sample_DE1123491_offline] first/last year and records per species
+PASS [sample_DE1123491_offline] records inside the period
+PASS [sample_DE1123491_offline] records inside the site: 0 outside
+PASS [sample_DE1123491_offline] only records with uncertainty < 100.0 m are linked
+PASS [sample_DE1123491_offline] listed species are in the inventory
+PASS [sample_DE1123491_offline] every inventory species with a listed AphiaID is in the conservation table: 36 by id, 36 listed
+PASS [sample_DE1123491_offline] NIS are in the inventory
+PASS [sample_DE1123491_offline] cleaning log ends with the records written: 3823 vs 3823
+PASS [sample_DE1123491_offline] cleaning log GBIF: downloaded - removed = kept
+PASS [sample_DE1123491_offline] cleaning log OBIS: downloaded - removed = kept
+PASS [sample_DE1123491_offline] dashboard KPIs match summary
+PASS [DE1123491] brief.json written
+PASS [DE1123491] brief has the four milestone sections
+PASS [NL2008001] brief.json written
+PASS [NL2008001] brief has the four milestone sections
+PASS [DE1123491] brief.json written
+PASS [DE1123491] brief has the four milestone sections
+PASS [DE1123491] dashboard HTML rendered: 5328328 bytes
+PASS [DE1123491] dashboard has all 10 tabs
+PASS [DE1123491] brief PDF embedded in the dashboard
+PASS [DE1123491] dashboard self-contained (no external JS/CSS): 0 external
+PASS [DE1123491] brief PDF rendered
+PASS [NL2008001] dashboard HTML rendered: 5569227 bytes
+PASS [NL2008001] dashboard has all 10 tabs
+PASS [NL2008001] brief PDF embedded in the dashboard
+PASS [NL2008001] dashboard self-contained (no external JS/CSS): 0 external
+PASS [NL2008001] brief PDF rendered
+PASS [DE1123491] dashboard HTML rendered: 5328328 bytes
+PASS [DE1123491] dashboard has all 10 tabs
+PASS [DE1123491] brief PDF embedded in the dashboard
+PASS [DE1123491] dashboard self-contained (no external JS/CSS): 0 external
+PASS [DE1123491] brief PDF rendered
+PASS site picker rendered
+
+76/76 checks passed
+exit 0
+
+# value-box area format (no decimals >= 100 km2); UI step 7 and checks step 8 re-run, 2026-12-15T19:40:05Z
+$ docker run --rm --network none --name bmd-bat-viewer-ui -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/runs bmd-bat-viewer-ui:0.1.0 --viewer=DE1123491=/runs/DE1123491,NL2008001=/runs/NL2008001 --briefs=/runs/policy --output=/runs/ui
+Wrote 2 site page(s) and the site picker to /runs/ui
+exit 0
+$ docker run --rm --name bmd-bat-viewer-check -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/runs --entrypoint python bmd-bat-viewer:0.1.0 /app/tests/validate_outputs.py /runs/DE1123491 /runs/NL2008001 /runs/sample_DE1123491_offline --briefs /runs/policy --ui /runs/ui --online
+PASS characteristic list: no duplicate (EUNIS, AphiaID, region): 214 rows
+PASS characteristic list: no species repeated below a parent code: 0
+PASS [DE1123491] site area: 123.198 vs 123.197 km2
+PASS [DE1123491] habitat shares add up to 100 %: 100.000000
+PASS [DE1123491] mapped habitat area (union, local LAEA): 111.505 vs 111.528 km2
+PASS [DE1123491] species = unique AphiaIDs in occurrences: 224 vs 224
+PASS [DE1123491] records = inventory total: 10503
+PASS [DE1123491] first/last year and records per species
+PASS [DE1123491] records inside the period
+PASS [DE1123491] records inside the site: 0 outside
+PASS [DE1123491] only records with uncertainty < 100.0 m are linked
+PASS [DE1123491] listed species are in the inventory
+PASS [DE1123491] every inventory species with a listed AphiaID is in the conservation table: 52 by id, 52 listed
+PASS [DE1123491] NIS are in the inventory
+PASS [DE1123491] cleaning log ends with the records written: 10503 vs 10503
+PASS [DE1123491] cleaning log GBIF: downloaded - removed = kept
+PASS [DE1123491] cleaning log OBIS: downloaded - removed = kept
+PASS [DE1123491] dashboard KPIs match summary
+PASS [DE1123491] obis matched count still current (±2 %): 25036 at run time, 25036 now
+PASS [DE1123491] gbif matched count still current (±2 %): 54786 at run time, 54786 now
+PASS [NL2008001] site area: 4736.824 vs 4739.246 km2
+PASS [NL2008001] habitat shares add up to 100 %: 100.000000
+PASS [NL2008001] mapped habitat area (union, local LAEA): 4727.487 vs 4731.398 km2
+PASS [NL2008001] species = unique AphiaIDs in occurrences: 774 vs 774
+PASS [NL2008001] records = inventory total: 27232
+PASS [NL2008001] first/last year and records per species
+PASS [NL2008001] records inside the period
+PASS [NL2008001] records inside the site: 0 outside
+PASS [NL2008001] only records with uncertainty < 100.0 m are linked
+PASS [NL2008001] listed species are in the inventory
+PASS [NL2008001] every inventory species with a listed AphiaID is in the conservation table: 43 by id, 43 listed
+PASS [NL2008001] NIS are in the inventory
+PASS [NL2008001] cleaning log ends with the records written: 27232 vs 27232
+PASS [NL2008001] cleaning log GBIF: downloaded - removed = kept
+PASS [NL2008001] cleaning log OBIS: downloaded - removed = kept
+PASS [NL2008001] dashboard KPIs match summary
+PASS [NL2008001] obis matched count still current (±2 %): 50035 at run time, 50035 now
+PASS [NL2008001] gbif matched count still current (±2 %): 58860 at run time, 58860 now
+PASS [sample_DE1123491_offline] site area: 123.198 vs 123.197 km2
+PASS [sample_DE1123491_offline] habitat shares add up to 100 %: 100.000000
+PASS [sample_DE1123491_offline] mapped habitat area (union, local LAEA): 111.505 vs 111.528 km2
+PASS [sample_DE1123491_offline] species = unique AphiaIDs in occurrences: 107 vs 107
+PASS [sample_DE1123491_offline] records = inventory total: 3823
+PASS [sample_DE1123491_offline] first/last year and records per species
+PASS [sample_DE1123491_offline] records inside the period
+PASS [sample_DE1123491_offline] records inside the site: 0 outside
+PASS [sample_DE1123491_offline] only records with uncertainty < 100.0 m are linked
+PASS [sample_DE1123491_offline] listed species are in the inventory
+PASS [sample_DE1123491_offline] every inventory species with a listed AphiaID is in the conservation table: 36 by id, 36 listed
+PASS [sample_DE1123491_offline] NIS are in the inventory
+PASS [sample_DE1123491_offline] cleaning log ends with the records written: 3823 vs 3823
+PASS [sample_DE1123491_offline] cleaning log GBIF: downloaded - removed = kept
+PASS [sample_DE1123491_offline] cleaning log OBIS: downloaded - removed = kept
+PASS [sample_DE1123491_offline] dashboard KPIs match summary
+PASS [DE1123491] brief.json written
+PASS [DE1123491] brief has the four milestone sections
+PASS [NL2008001] brief.json written
+PASS [NL2008001] brief has the four milestone sections
+PASS [DE1123491] brief.json written
+PASS [DE1123491] brief has the four milestone sections
+PASS [DE1123491] dashboard HTML rendered: 5328326 bytes
+PASS [DE1123491] dashboard has all 10 tabs
+PASS [DE1123491] brief PDF embedded in the dashboard
+PASS [DE1123491] dashboard self-contained (no external JS/CSS): 0 external
+PASS [DE1123491] brief PDF rendered
+PASS [NL2008001] dashboard HTML rendered: 5569225 bytes
+PASS [NL2008001] dashboard has all 10 tabs
+PASS [NL2008001] brief PDF embedded in the dashboard
+PASS [NL2008001] dashboard self-contained (no external JS/CSS): 0 external
+PASS [NL2008001] brief PDF rendered
+PASS [DE1123491] dashboard HTML rendered: 5328326 bytes
+PASS [DE1123491] dashboard has all 10 tabs
+PASS [DE1123491] brief PDF embedded in the dashboard
+PASS [DE1123491] dashboard self-contained (no external JS/CSS): 0 external
+PASS [DE1123491] brief PDF rendered
+PASS site picker rendered
+
+76/76 checks passed
+exit 0

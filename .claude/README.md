@@ -18,6 +18,7 @@ The skills point to each BAT's `README.md`, `REPORT.md` and `VALIDATION.md` rath
 | [sdm-mpaeu-run](skills/sdm-mpaeu-run/SKILL.md) | `src/BAT-SDM_MPAEU` | Read the published MPA Europe SDMs for one or many species, one or all SSP scenarios (`mpa_sdm_ssp_analysis.py`) and an area of interest. Check which species and models are published (`data/mpaeu_sdm_species.csv`). Run batches over the protected species list. |
 | [edna-pema-run](skills/edna-pema-run/SKILL.md) | `src/BAT-eDNA_PEMA` | Turn amplicon reads (16S/18S, COI, ITS, 12S) into an ASV/OTU table with `pema_edna.py`. Then get composition, diversity, protected-species detections and Darwin Core occurrences with `edna_biodiversity.py`. |
 | [habitat-diversity-run](skills/habitat-diversity-run/SKILL.md) | `src/BAT-marine_habitat_diversity` | Map seabed morphology, EUSeaMap habitats and seafloor conditions for an area. Compute habitat richness, Shannon and Simpson diversity. Compare areas. |
+| [viewer-run](skills/viewer-run/SKILL.md) | `src/BAT-Viewer` | Species records, habitat types, listed and non-indigenous species of a marine Natura 2000 site; site brief, dashboard and PDF (prototype). |
 | [temporal-trends-run](skills/temporal-trends-run/SKILL.md) | `src/BAT-temporal_trends` | Analyse change over time from OBIS, GBIF or Darwin Core data: richness corrected for sampling effort, trend tests, turnover, and species winners and losers. |
 | [protected-lists](skills/protected-lists/SKILL.md) | `src/BAT-LIST-Species_Habitats` | Query the EU protected marine species and habitat lists, with WoRMS, GBIF, OBIS and Catalogue of Life ids. Rebuild or extend them. |
 | [policy-brief](skills/policy-brief/SKILL.md) | `src/BAT-Policy` | Combine the BAT outputs for Natura 2000 sites into area briefs, indicators, Art. 17 and MSFD support tables and GIS layers. Add a site to the pilot. |
@@ -37,7 +38,7 @@ The skills point to each BAT's `README.md`, `REPORT.md` and `VALIDATION.md` rath
 protected-lists ──(rebuild)──► bundled-data-sync ──► bat-validate
       │
       ▼ ids (AphiaID, GBIF, OBIS)
-sdm-mpaeu-run   habitat-diversity-run   temporal-trends-run   edna-pema-run
+sdm-mpaeu-run   habitat-diversity-run   temporal-trends-run   edna-pema-run   viewer-run
       └───────────────┴──────────────────────┴───────────────────────┘
                                    ▼
                              policy-brief ──► argo-manifest (BAT-Policy/argo)

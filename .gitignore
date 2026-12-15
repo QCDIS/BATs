@@ -81,6 +81,7 @@ work/
 *.log
 *.tmp
 *.bak
+*.bkp
 Rplots.pdf
 # GDAL statistics sidecars written by QGIS/GDAL when a GeoTIFF is opened
 *.aux.xml

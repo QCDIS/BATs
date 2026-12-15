@@ -23,7 +23,7 @@ run_sdm_batch.py   BAT-marine_habitat_      BAT-temporal_trends       BAT-eDNA_P
 
 **Everything it writes is supporting information, not an official assessment.** Every brief and table says so.
 
-![Data flow of policy_aggregator.py](policy_aggregator.drawio.png)
+![Data flow of policy_aggregator.py](policy_aggregator.drawio-1.%20Run%20flow.png)
 
 The full diagram, with the function behind every step, is [policy_aggregator.drawio](policy_aggregator.drawio) (open it in draw.io / diagrams.net; the PNG above is its export).
 
@@ -184,7 +184,7 @@ run on a cluster.
 | `DESCRIPTION.md` | One-page description: overview, status, features, inputs, methods, outputs, planned updates, policy relevance |
 | `PLAN.md` | The plan this folder implements (all BAT outputs → policy uses, use cases, gaps, roadmap) |
 | `policy_aggregator.py` | The aggregator |
-| `policy_aggregator.drawio`, `.drawio.png` | Data-flow diagram of the aggregator (draw.io source and PNG export) |
+| `policy_aggregator.drawio`, `policy_aggregator.drawio-1. Run flow.png` | Data-flow diagram of the aggregator (draw.io source and PNG export) |
 | `fetch_aois.py`, `aoi/` | AOI library and its builder |
 | `run_sdm_batch.py` | SDM batch over the protected list |
 | `run_pilot.sh`, `pilot_runs/`, `policy_output/` | Pilot reproduction script, BAT runs, aggregated outputs |

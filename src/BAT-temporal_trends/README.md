@@ -54,9 +54,9 @@ changed per run (see [Input parameters](#input-parameters)).
 
 ### 1. Workflow
 
-![Data flow of temporal_trends_analysis.py](temporal_trends_analysis.drawio.png)
+![Overview of temporal_trends_analysis.py](temporal_trends_analysis.drawio-2.%20Overview%20(report).png)
 
-The full diagram, with the function behind every step, is [temporal_trends_analysis.drawio](temporal_trends_analysis.drawio) (open it in draw.io / diagrams.net; the PNG above is its export). In short:
+[temporal_trends_analysis.drawio](temporal_trends_analysis.drawio) opens in draw.io / diagrams.net and has two tabs. Tab 2 (*Overview (report)*, shown above) is a simplified version for reports: inputs, the seven analysis steps and their output files. Tab 1 (*Run flow*, exported as [temporal_trends_analysis.drawio.png](temporal_trends_analysis.drawio.png)) is the full data flow with the function behind every step. In short:
 
 ```
 OBIS / GBIF / Darwin Core file
@@ -308,7 +308,8 @@ and Jaccard / Bray-Curtis with `scipy.spatial.distance`. Results are in [VALIDAT
 |---|---|
 | `DESCRIPTION.md` | One-page description: overview, status, features, inputs, methods, outputs, planned updates, policy relevance |
 | `temporal_trends_analysis.py` | The tool |
-| `temporal_trends_analysis.drawio`, `.drawio.png` | Data-flow diagram of the tool (draw.io source and PNG export) |
+| `temporal_trends_analysis.drawio` | Diagram of the tool (draw.io): tab 1 *Run flow* (full data flow with function names), tab 2 *Overview (report)* (simplified, for reports) |
+| `temporal_trends_analysis.drawio.png`, `temporal_trends_analysis.drawio-2. Overview (report).png` | PNG exports of tab 1 and tab 2 |
 | `data/eu_protected_marine_species.csv` | Copy of `src/BAT-LIST-Species_Habitats/eu_protected_marine_species.csv` (406 species, with WoRMS, GBIF, OBIS and Catalogue of Life ids; copied 2026-12-01); copy it again after rebuilding that list |
 | `Dockerfile`, `requirements.txt`, `.dockerignore` | Image `bmd-bat-temporal-trends:1.0.0` (python:3.12-slim-bookworm, pinned packages) |
 | `tests/test_unit.py`, `tests/conftest.py` | Offline unit tests and the synthetic community |

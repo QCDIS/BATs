@@ -59,7 +59,7 @@ tables are plain CSV or JSON, so they can be read by reporting systems and sprea
 
 ## Planned future updates
 
-The roadmap in [PLAN-BATs_for_policy.md](PLAN-BATs_for_policy.md) and [REPORT.md](REPORT.md) starts with a review of
+The roadmap in [PLAN.md](PLAN.md) and [REPORT.md](REPORT.md) starts with a review of
 the briefs and indicators by three to five policy users. They range from an Art. 17 reporting team to an MPA manager
 and a maritime spatial planner. The workflow will then be run on the BMD cluster and offered in NaaVRE.
 

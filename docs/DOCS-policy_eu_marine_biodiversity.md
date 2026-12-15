@@ -4,7 +4,7 @@ The marine Biodiversity Analysis Tools (BATs) give the most direct support to ob
 
 ## 1. Purpose and scope
 
-This document maps the outputs of the BMD marine BATs onto the EU legal acts, strategies, action plans and reporting obligations that concern marine biodiversity. It also covers the related regional sea conventions (OSPAR, HELCOM, Barcelona, Bucharest), the Bern Convention and the CBD Kunming-Montreal Global Biodiversity Framework (GBF). For each instrument it describes what the text says, by when, and which BAT outputs can help. It names the outputs as `src/BAT-Policy` writes them (README and PLAN-BATs_for_policy.md, sections 2, 3, 6 and 8). The pilot sites are NL2008001 Doggersbank and ESZZ16001 (Gulf of Lion canyon system), with comparison sites DE1003301 Doggerbank and NL2008002 Klaverbank.
+This document maps the outputs of the BMD marine BATs onto the EU legal acts, strategies, action plans and reporting obligations that concern marine biodiversity. It also covers the related regional sea conventions (OSPAR, HELCOM, Barcelona, Bucharest), the Bern Convention and the CBD Kunming-Montreal Global Biodiversity Framework (GBF). For each instrument it describes what the text says, by when, and which BAT outputs can help. It names the outputs as `src/BAT-Policy` writes them (README and src/BAT-Policy/PLAN.md, sections 2, 3, 6 and 8). The pilot sites are NL2008001 Doggersbank and ESZZ16001 (Gulf of Lion canyon system), with comparison sites DE1003301 Doggerbank and NL2008002 Klaverbank.
 
 **Status: as of December 2026. Access date for every source: 2026-12-02.** Everything the BATs and `policy_aggregator.py` produce is **supporting information, not an official assessment**. This document describes what the instruments say and how outputs can help. It is not legal advice, and it does not say what any authority has to do.
 
@@ -423,7 +423,7 @@ The Bucharest Convention (in force 1994) is implemented through the Strategic Ac
 
 ## 5. Gaps: obligations the BATs cannot support yet
 
-These are candidate future work items. They come from the instrument texts above and from PLAN-BATs_for_policy.md section 8.
+These are candidate future work items. They come from the instrument texts above and from src/BAT-Policy/PLAN.md section 8.
 
 | Gap | Instruments affected | Candidate work |
 |---|---|---|

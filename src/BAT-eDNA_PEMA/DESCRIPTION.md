@@ -91,4 +91,4 @@ abundances. A missing detection does not prove a species is absent, and species-
 marker and the reference database.
 
 Details: [README.md](README.md) · [VALIDATION.md](VALIDATION.md) · [REPORT.md](REPORT.md) ·
-[BAT-Policy plan](../BAT-Policy/PLAN-BATs_for_policy.md)
+[BAT-Policy plan](../BAT-Policy/PLAN.md)

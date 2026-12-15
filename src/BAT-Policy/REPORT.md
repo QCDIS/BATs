@@ -2,7 +2,7 @@
 
 This document records **what was asked**, **how it was planned**, **how it was implemented** and **each step that was
 actually carried out** to build `BAT-Policy` (2026-12-01). For usage, parameters and outputs, see
-[README.md](README.md). For the plan itself, see [PLAN-BATs_for_policy.md](PLAN-BATs_for_policy.md). For the check
+[README.md](README.md). For the plan itself, see [PLAN.md](PLAN.md). For the check
 results, see [VALIDATION.md](VALIDATION.md).
 
 ---
@@ -62,7 +62,7 @@ The implementation plan derived from it:
   - BAT chaining and three use cases;
   - indicators, caveats and delivery;
   - gaps and a phased roadmap.
-- At the user's request the plan was moved to `src/BAT-Policy/PLAN-BATs_for_policy.md` and pushed to `main`.
+- At the user's request the plan was moved to `src/BAT-Policy/PLAN-BATs_for_policy.md` (renamed `PLAN.md` on 2026-12-15) and pushed to `main`.
 
 ### Step 2: Synchronisation
 

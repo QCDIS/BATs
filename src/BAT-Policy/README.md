@@ -2,7 +2,7 @@
 
 Turns the outputs of the five marine BATs into what a marine manager or reporting team can use: indicators, a
 one-page **area brief**, **Habitats Directive Art. 17** and **MSFD** support tables, GIS layers and a small
-**dashboard**. It implements [PLAN-BATs_for_policy.md](PLAN-BATs_for_policy.md).
+**dashboard**. It implements [PLAN.md](PLAN.md).
 
 It does not change or re-run any BAT. `policy_aggregator.py` reads what the BATs wrote and joins it on WoRMS
 AphiaID (species) and EUNIS codes (habitats). Two helpers produce the inputs for an area: `fetch_aois.py` builds the
@@ -182,7 +182,7 @@ run on a cluster.
 | Path | Purpose |
 |---|---|
 | `DESCRIPTION.md` | One-page description: overview, status, features, inputs, methods, outputs, planned updates, policy relevance |
-| `PLAN-BATs_for_policy.md` | The plan this folder implements (all BAT outputs → policy uses, use cases, gaps, roadmap) |
+| `PLAN.md` | The plan this folder implements (all BAT outputs → policy uses, use cases, gaps, roadmap) |
 | `policy_aggregator.py` | The aggregator |
 | `policy_aggregator.drawio`, `.drawio.png` | Data-flow diagram of the aggregator (draw.io source and PNG export) |
 | `fetch_aois.py`, `aoi/` | AOI library and its builder |

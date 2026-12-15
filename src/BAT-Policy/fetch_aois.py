@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the standard AOI library in aoi/ (Phase 1 of PLAN-BATs_for_policy.md).
+"""Build the standard AOI library in aoi/ (Phase 1 of PLAN.md).
 
 An AOI (area of interest) is the area a policy question is about. Every BAT in the chain runs on the same AOIs, so
 they are fetched once and stored as GeoJSON files plus one index table, ``aoi/aois.csv``.

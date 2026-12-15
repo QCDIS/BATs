@@ -1,4 +1,4 @@
-# BMD Argo workflow: BAT outputs for policy makers (PLAN-BATs_for_policy.md, use cases A, B and D).
+# BMD Argo workflow: BAT outputs for policy makers (PLAN.md, use cases A, B and D).
 #
 #   fetch-aoi (bmd-bat-policy)          Natura 2000 site polygon + reference region + context box
 #     -> sdm-batch (bmd-bat-sdm-mpaeu)    protected taxa x scenarios on the site, current on the reference region

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reproduce the BAT-Policy pilot (PLAN-BATs_for_policy.md, Phase 1) in Docker, from Git Bash or Linux.
+# Reproduce the BAT-Policy pilot (PLAN.md, Phase 1) in Docker, from Git Bash or Linux.
 #
 #   ./run_pilot.sh [OUT_DIR]          default OUT_DIR = policy_output (rewritten); pilot_runs/ is reused
 #   ./run_pilot.sh --refresh-aois     also re-download the Natura 2000 polygons

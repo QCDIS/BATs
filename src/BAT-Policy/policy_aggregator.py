@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """BAT-Policy: turn the outputs of the marine BATs into indicators, maps and reporting tables for policy makers.
 
-This is the "policy aggregator" of PLAN-BATs_for_policy.md (Phase 1, step 3). It does not change or re-run any BAT:
+This is the "policy aggregator" of PLAN.md (Phase 1, step 3). It does not change or re-run any BAT:
 it reads what the BATs already wrote and joins it on WoRMS AphiaID (species) and EUNIS codes (habitats).
 
 Inputs (all optional except the AOI library and the protected lists):

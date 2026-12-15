@@ -5,7 +5,7 @@ description: Produce policy outputs from the BATs with src/BAT-Policy - area bri
 
 # BAT outputs for policy makers
 
-References: `src/BAT-Policy/README.md` (parameters, outputs, rules), `PLAN-BATs_for_policy.md` (use cases, indicators, roadmap) and `VALIDATION.md` (pilot results). Everything it produces is **supporting information, not an official assessment**. Keep that sentence in anything you write from it.
+References: `src/BAT-Policy/README.md` (parameters, outputs, rules), `src/BAT-Policy/PLAN.md` (use cases, indicators, roadmap) and `VALIDATION.md` (pilot results). Everything it produces is **supporting information, not an official assessment**. Keep that sentence in anything you write from it.
 
 ## The chain
 

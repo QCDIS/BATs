@@ -31,6 +31,14 @@ site code + years ─► site_viewer.py ─► tables, layers, dashboard.json �
                                                                             └─ site_picker.html
 ```
 
+![BAT-Viewer overview](site_viewer.drawio-3.%20Overview%20(report).png)
+
+Diagrams: [site_viewer.drawio](site_viewer.drawio) (open it in draw.io / diagrams.net). It has two tabs:
+
+- *1. Run flow*: the function-level data flow of all three steps (analysis, brief, UI)
+  ([PNG](site_viewer.drawio-1.%20Run%20flow.png));
+- *3. Overview (report)*: the simplified picture above, for reports.
+
 ## Data sources
 
 Checked on 2026-12-15.
@@ -176,6 +184,8 @@ docker run --rm --network none --name bmd-bat-viewer-ui -v ${PWD}/output:/runs b
 | `build_reference_data.py` | Builds `data/` (site catalogue, regions, list copies, Annex I names, Union list, characteristic species) |
 | `ui/render_ui.R`, `ui/site_dashboard.qmd`, `ui/brief.qmd`, `ui/site_picker.qmd`, `ui/site_map.R`, `ui/assets/` | The UI (R, leaflet, Quarto; modelled on BAT-Output; the map behaviour comes from `docs/DOCS-marine_natura2000_extents_summary.html`) |
 | `Dockerfile`, `ui/Dockerfile`, `requirements.txt`, `.dockerignore` | Images |
+| `site_viewer.drawio` (+ PNG per tab) | Run-flow diagram (tab 1) and simplified overview for reports (tab 3) |
+| `PLAN.md`, `PROTOTYPE.md`, `REPORT.md`, `VALIDATION.md`, `DESCRIPTION.md` | Documentation |
 | `tests/`, `run_validation.sh` | Tests and validation |
 | `data/` | Bundled reference data and the offline sample ([data/SOURCE.md](data/SOURCE.md)) |
 | `.env.example` | Credentials template (copy to the git-ignored `.env`) |

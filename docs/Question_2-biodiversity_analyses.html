@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Research synthesis of biodiversity monitoring, ecological analysis, automated sensor workflows, marine genetics, restoration assessment and an integrated biodiversity research platform.">
+<title>Question 2 – Biodiversity Analyses</title>
+<style>
+:root{
+  --ink:#18312d;--muted:#5d716b;--green:#176b55;--green2:#dcefe7;
+  --blue:#245b78;--blue2:#e4f0f6;--sand:#f5f2e9;--paper:#fff;
+  --line:#dce5df;--accent:#d28a35;--shadow:0 10px 28px rgba(20,50,40,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f4f7f4;color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:#176b8a;text-decoration:none}a:hover{text-decoration:underline}
+header{background:linear-gradient(125deg,#123e35,#176b55 58%,#397f75);color:white;padding:64px 24px 54px}
+.hero{max-width:1180px;margin:auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:700;color:#c5e8d9}
+h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.08;max-width:850px;margin:12px 0}
+header p{max-width:850px;color:#e3f2eb;font-size:1.12rem}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.pill{border:1px solid #ffffff55;border-radius:99px;padding:5px 12px;font-size:.82rem;color:#effaf5}
+.layout{max-width:1240px;margin:28px auto;padding:0 20px;display:grid;grid-template-columns:255px minmax(0,1fr);gap:24px}
+nav{position:sticky;top:18px;align-self:start;background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);max-height:calc(100vh - 36px);overflow:auto}
+nav strong{display:block;margin:0 0 10px;font-size:.88rem;text-transform:uppercase;letter-spacing:.08em;color:var(--green)}
+nav a{display:block;padding:6px 8px;border-radius:7px;color:#425b53;font-size:.88rem}
+nav a:hover{background:var(--green2);text-decoration:none;color:var(--green)}
+main{min-width:0}
+section,.intro-card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:28px;margin-bottom:20px;box-shadow:var(--shadow);scroll-margin-top:20px}
+h2{font-size:1.65rem;line-height:1.2;margin:0 0 18px;color:#174d3f}
+h3{font-size:1.15rem;color:#205c4c;margin:24px 0 10px}
+h4{margin:18px 0 7px;color:#294c43}
+p{margin:9px 0 13px}
+.lead{font-size:1.08rem;color:#435d54}
+.callout{border-left:4px solid var(--accent);background:#fff8ec;padding:14px 17px;border-radius:0 10px 10px 0;margin:18px 0}
+.note{background:var(--blue2);border-left:4px solid var(--blue);padding:13px 16px;border-radius:0 10px 10px 0;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:#f8fbf8;border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3,.card h4{margin-top:0}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:10px 11px;border-bottom:1px solid var(--line)}
+th{background:#edf5f0;color:#204e41;font-weight:700}
+tr:nth-child(even) td{background:#fbfcfb}
+ul,ol{padding-left:22px}
+li{margin:4px 0}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#edf2ef;padding:2px 5px;border-radius:4px;font-size:.9em}
+.flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:16px 0}
+.flow span{background:#e8f3ed;border:1px solid #cfe2d7;border-radius:8px;padding:9px 12px;font-size:.88rem;font-weight:600}
+.flow b{align-self:center;color:#8aa69a}
+.diagram{background:#f8fbf9;border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0;overflow:auto}
+.diagram svg{display:block;max-width:100%;height:auto;margin:auto}
+.small{font-size:.87rem;color:var(--muted)}
+.badge{display:inline-block;background:var(--green2);color:#175b46;padding:3px 9px;border-radius:99px;font-size:.78rem;font-weight:700;margin:2px}
+.priority{font-weight:700;color:#a35e14}
+footer{max-width:1240px;margin:0 auto 40px;padding:0 20px;color:var(--muted);font-size:.88rem}
+@media(max-width:900px){.layout{grid-template-columns:1fr}nav{position:relative;top:auto;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}nav strong{grid-column:1/-1}}
+@media(max-width:600px){header{padding:42px 20px}.layout{padding:0 12px;margin:14px auto}section,.intro-card{padding:20px}.grid{grid-template-columns:1fr}nav{grid-template-columns:1fr 1fr}table{font-size:.82rem}th,td{padding:8px}}
+@media print{body{background:white}header{padding:28px;background:#176b55!important;print-color-adjust:exact}nav{display:none}.layout{display:block;max-width:none;margin:0;padding:0}section,.intro-card{box-shadow:none;break-inside:avoid;border:1px solid #ccc}a{color:inherit;text-decoration:none}footer{margin-top:20px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="hero">
+  <div class="eyebrow">Biodiversity research • Question 2</div>
+  <h1>Biodiversity Analyses</h1>
+  <p>An integrated research and technology blueprint for population monitoring, species trends, automated sensors, marine genetics, restoration effectiveness, landscape change and biodiversity intelligence.</p>
+  <div class="meta"><span class="pill">Research synthesis</span><span class="pill">Scientific methods & tools</span><span class="pill">VRE platform architecture</span></div>
+ </div>
+</header>
+
+<div class="layout">
+<nav aria-label="Page contents">
+ <strong>On this page</strong>
+ <a href="#overview">Executive summary</a>
+ <a href="#population">1. Population monitoring</a>
+ <a href="#species">2. Species abundance & behaviour</a>
+ <a href="#sensors">3. Plug-and-play sensors</a>
+ <a href="#genetics">4. Marine genetics</a>
+ <a href="#restoration">5. Restoration comparison</a>
+ <a href="#landuse">6. Past land use</a>
+ <a href="#butterflies">7. Butterfly flight curves</a>
+ <a href="#impacts">8. Environmental impacts</a>
+ <a href="#quality">9. Reference data quality</a>
+ <a href="#citizen">10. Citizen science</a>
+ <a href="#radar">11. Bird radar</a>
+ <a href="#thermal">12. Thermal devices</a>
+ <a href="#matrix">Consolidated solution matrix</a>
+ <a href="#architecture">Integrated architecture</a>
+ <a href="#roadmap">Priority projects</a>
+ <a href="#knowledge">Knowledge graph</a>
+ <a href="#references">References</a>
+</nav>
+
+<main>
+<div class="intro-card" id="overview">
+ <h2>Executive summary</h2>
+ <p class="lead">The research questions can be addressed through an integrated <strong>Biodiversity Monitoring and Assessment Platform</strong>, rather than a collection of disconnected analytical applications.</p>
+ <div class="grid">
+  <div class="card"><h3>Ecological monitoring</h3><p>Population trends, abundance, richness, diversity, viability, invasive species and species behaviour.</p></div>
+  <div class="card"><h3>Automated monitoring</h3><p>Camera traps, environmental DNA (eDNA), AudioMoth/acoustic sensors, bird radar and thermal imaging.</p></div>
+  <div class="card"><h3>Genetics & restoration</h3><p>Marine population genetics, genetic connectivity and measurement of biodiversity gains and losses.</p></div>
+  <div class="card"><h3>Landscape & data intelligence</h3><p>Historical land use, agricultural and hydrological impacts, citizen science and reference-data quality.</p></div>
+ </div>
+ <div class="callout"><strong>Core design principle:</strong> use shared data models, taxonomic references, geospatial infrastructure, reproducible workflows and indicator definitions. Outputs from each monitoring method should feed common ecological analyses.</div>
+</div>
+
+<section id="population">
+ <h2>1. Population monitoring</h2>
+ <p><strong>Research questions:</strong> What is the current state of populations? Are they increasing or declining? Which species are at risk? What is population viability? How are genetic diversity, richness and invasive-species presence changing?</p>
+ <h3>Scientific methods</h3>
+ <table><thead><tr><th>Objective</th><th>Method</th><th>Outputs</th></tr></thead><tbody>
+ <tr><td>Population trends</td><td>Long-term monitoring, GLM/GAM, Bayesian time series</td><td>Annual indices and trends</td></tr>
+ <tr><td>Abundance and density</td><td>Distance sampling, spatial capture-recapture, N-mixture models</td><td>Individuals per area; abundance estimates</td></tr>
+ <tr><td>Population viability</td><td>Population Viability Analysis (PVA), Integrated Population Models (IPM)</td><td>Persistence and extinction-risk scenarios</td></tr>
+ <tr><td>Population structure</td><td>Age/sex structure, survival and recruitment models</td><td>Demographic composition</td></tr>
+ <tr><td>Genetic diversity</td><td>Population genetics</td><td>Heterozygosity, allelic richness</td></tr>
+ <tr><td>Species richness and diversity</td><td>Species accumulation, rarefaction, Shannon and Simpson</td><td>Richness and diversity indices</td></tr>
+ <tr><td>Invasive species</td><td>Occupancy, trend analysis and SDMs</td><td>Occurrence and expansion maps</td></tr>
+ </tbody></table>
+ <h3>Key modelling approaches</h3>
+ <ul>
+  <li><strong>GLM:</strong> relationships between abundance/occurrence and explanatory variables.</li>
+  <li><strong>GAM:</strong> nonlinear and seasonal ecological responses.</li>
+  <li><strong>Occupancy models:</strong> estimate occurrence while accounting for imperfect detection; non-detection does not necessarily mean absence.</li>
+  <li><strong>Integrated Population Models:</strong> combine counts, reproduction, survival, recruitment and capture-recapture data.</li>
+  <li><strong>PVA:</strong> compare population persistence under habitat restoration, drought, fragmentation or invasive-species scenarios.</li>
+ </ul>
+ <h3>Useful software</h3>
+ <p><span class="badge">RMark</span><span class="badge">unmarked</span><span class="badge">NIMBLE</span><span class="badge">Vortex</span><span class="badge">PopGenome</span><span class="badge">vegan</span><span class="badge">Biodiverse</span></p>
+ <p><strong>Deliverables:</strong> population trends, viability estimates, species richness/diversity maps, invasive-species maps and conservation-priority layers.</p>
+</section>
+
+<section id="species">
+ <h2>2. Species abundance, distribution, trends and behaviour</h2>
+ <table><thead><tr><th>Component</th><th>Question</th><th>Methods</th></tr></thead><tbody>
+ <tr><td>Distribution</td><td>Where does a species occur?</td><td>Species Distribution Models (SDMs), occupancy</td></tr>
+ <tr><td>Abundance</td><td>How many individuals are present?</td><td>Distance sampling, N-mixture, capture-recapture</td></tr>
+ <tr><td>Trends</td><td>Is abundance changing?</td><td>GLM, GAM, Bayesian models</td></tr>
+ <tr><td>Behaviour</td><td>How do animals behave?</td><td>Computer vision, acoustic classification, tracking</td></tr>
+ <tr><td>Habitat preference</td><td>Which habitats are selected?</td><td>Habitat-selection and resource-selection models</td></tr>
+ <tr><td>Migration and activity</td><td>Where and when are animals active?</td><td>GPS/telemetry, time-series and movement analysis</td></tr>
+ <tr><td>Species interactions</td><td>How do species influence one another?</td><td>Co-occurrence and ecological network analysis</td></tr>
+ </tbody></table>
+ <h3>Species Distribution Modelling</h3>
+ <p><strong>Occurrence data:</strong> GBIF, OBIS, national biodiversity databases, field monitoring and citizen science.</p>
+ <p><strong>Environmental predictors:</strong> CHELSA, WorldClim, Bio-ORACLE (marine), Copernicus, Sentinel-2, SoilGrids and hydrological datasets.</p>
+ <table><thead><tr><th>Model</th><th>Typical application</th></tr></thead><tbody>
+ <tr><td>MaxEnt</td><td>Presence-background modelling</td></tr><tr><td>Random Forest / XGBoost</td><td>Nonlinear habitat suitability relationships</td></tr><tr><td>GAM</td><td>Interpretable nonlinear ecological responses</td></tr><tr><td>Ensemble SDM</td><td>Combining multiple model predictions</td></tr><tr><td>Bayesian SDM</td><td>Uncertainty and hierarchical structure</td></tr><tr><td>Joint Species Distribution Models</td><td>Community-level patterns and species associations</td></tr>
+ </tbody></table>
+ <p><strong>Behavioural indicators:</strong> feeding, breeding, activity periods, migration, predator-prey interactions, habitat use and disturbance responses.</p>
+ <p><strong>Useful tools:</strong> Movebank, CamtrapR, SDMtune and biomod2.</p>
+</section>
+
+<section id="sensors">
+ <h2>3. Plug-and-play biodiversity monitoring devices</h2>
+ <p>A shared sensor-ingestion framework can automatically receive files and metadata, validate them, run modality-specific AI/sequence workflows and publish standardized ecological observations.</p>
+ <h3>3.1 Camera traps</h3>
+ <div class="flow"><span>Camera images/video</span><b>→</b><span>Quality control</span><b>→</b><span>Animal detection</span><b>→</b><span>Species classification</span><b>→</b><span>Ecological analysis</span></div>
+ <p><strong>Research:</strong> species detection, activity patterns, occupancy, behaviour, rare/invasive species and co-occurrence.</p>
+ <table><thead><tr><th>Tool</th><th>Function</th></tr></thead><tbody><tr><td>MegaDetector</td><td>Detects animals, people and vehicles to filter images</td></tr><tr><td>Wildlife Insights</td><td>Camera-trap data management and AI-supported identification</td></tr><tr><td>DeepFaune</td><td>Wildlife species identification, particularly European fauna</td></tr><tr><td>CamtrapR</td><td>Ecological analysis, activity and occupancy workflows</td></tr><tr><td>Timelapse</td><td>Image annotation and review</td></tr></tbody></table>
+ <p><strong>Outputs:</strong> detections per species, relative detection rates, occupancy, activity patterns, richness and co-occurrence.</p>
+ <div class="note"><strong>Interpretation caution:</strong> detection counts are not automatically population abundance. Density estimation needs appropriate sampling design and statistical models.</div>
+ <h3>3.2 Environmental DNA (eDNA)</h3>
+ <div class="flow"><span>Water/soil/sediment sample</span><b>→</b><span>DNA extraction</span><b>→</b><span>PCR & sequencing</span><b>→</b><span>Sequence QC</span><b>→</b><span>Taxonomic assignment</span><b>→</b><span>Species/community analysis</span></div>
+ <p><strong>Applications:</strong> fish, amphibians, aquatic invertebrates, marine organisms, invasive species and rare/cryptic species.</p>
+ <table><thead><tr><th>Tool</th><th>Function</th></tr></thead><tbody><tr><td>QIIME 2</td><td>Sequence analysis framework</td></tr><tr><td>OBITools</td><td>DNA metabarcoding workflows</td></tr><tr><td>DADA2</td><td>Sequence denoising and amplicon processing</td></tr><tr><td>VSEARCH</td><td>Sequence search and clustering</td></tr><tr><td>BLAST</td><td>Sequence similarity search</td></tr><tr><td>MitoFish / BOLD</td><td>Reference sequence resources</td></tr></tbody></table>
+ <p><strong>Outputs:</strong> species inventories, occurrence/detection matrices, richness, community composition and invasive-species detections.</p>
+ <div class="note"><strong>Interpretation caution:</strong> eDNA detection and concentration are not direct measures of organism abundance. DNA shedding, transport, degradation, flow, temperature and sampling design all affect results.</div>
+ <h3>3.3 AudioMoth and passive acoustic monitoring</h3>
+ <div class="flow"><span>AudioMoth WAV files</span><b>→</b><span>Preprocessing</span><b>→</b><span>Segmentation/spectrogram</span><b>→</b><span>AI classification</span><b>→</b><span>Validation</span><b>→</b><span>Ecological indicators</span></div>
+ <p><strong>Targets:</strong> birds, bats, amphibians, insects, vocalizing mammals and broader soundscapes.</p>
+ <table><thead><tr><th>Tool</th><th>Application</th></tr></thead><tbody><tr><td>BirdNET / BirdNET Analyzer</td><td>Bird-call classification and batch analysis</td></tr><tr><td>Kaleidoscope Pro</td><td>Acoustic identification and review</td></tr><tr><td>PAMGuard</td><td>Passive acoustic monitoring</td></tr><tr><td>Raven Pro</td><td>Acoustic signal analysis</td></tr><tr><td>OpenSoundscape</td><td>Machine-learning workflows for soundscapes</td></tr></tbody></table>
+ <p><strong>Soundscape indices:</strong> Acoustic Complexity Index (ACI), Acoustic Diversity Index (ADI), Acoustic Evenness Index (AEI) and Bioacoustic Index (BI).</p>
+ <div class="note">Acoustic indices are not direct biodiversity measures. Wind, rain, insects, traffic and other sound sources can affect them; interpret them alongside species-level detections and field context.</div>
+ <p><strong>Cross-sensor opportunity:</strong> combine eDNA, camera traps and acoustics to improve detection coverage and compare taxonomic, functional and trophic patterns.</p>
+</section>
+
+<section id="genetics">
+ <h2>4. Marine genetics</h2>
+ <p>Marine genetics adds information that occurrence records alone cannot provide: genetic diversity, population structure, gene flow, connectivity and adaptive variation.</p>
+ <table><thead><tr><th>Research question</th><th>Approach</th><th>Output</th></tr></thead><tbody>
+ <tr><td>How diverse is a population?</td><td>Population genetics</td><td>Heterozygosity, allelic richness, nucleotide diversity</td></tr>
+ <tr><td>Are populations isolated?</td><td>Population structure</td><td>FST, genetic clusters</td></tr>
+ <tr><td>Are MPAs connected?</td><td>Connectivity and assignment analysis</td><td>Gene-flow/connectivity estimates</td></tr>
+ <tr><td>Are populations genetically declining?</td><td>Temporal genomic analysis</td><td>Genetic trends and effective population size</td></tr>
+ <tr><td>Are populations adapting?</td><td>Landscape/seascape genomics</td><td>Adaptive variation and environmental associations</td></tr>
+ <tr><td>Where did an invasive population originate?</td><td>Genetic assignment and phylogeography</td><td>Potential invasion pathways</td></tr>
+ </tbody></table>
+ <h3>Core indicators</h3>
+ <ul><li><strong>Allelic richness:</strong> number of alleles, usually standardized for sample size.</li><li><strong>Expected/observed heterozygosity:</strong> measures of genetic variation.</li><li><strong>Nucleotide diversity (π):</strong> average sequence differences.</li><li><strong>FST:</strong> genetic differentiation among populations.</li><li><strong>Effective population size (Ne):</strong> genetic-drift-equivalent population size.</li><li><strong>FIS:</strong> inbreeding coefficient.</li><li><strong>Genetic connectivity:</strong> gene exchange among populations.</li></ul>
+ <p><strong>Tools:</strong> Stacks, PLINK, ADMIXTURE, STRUCTURE and PopGenome.</p>
+ <p><strong>Data resources:</strong> OBIS (marine occurrences), WoRMS (marine taxonomy), GenBank and ENA (sequences), BOLD Systems (DNA barcodes).</p>
+ <div class="callout"><strong>Marine Protected Area application:</strong> assess whether protected areas conserve genetically distinct populations, maintain diversity, support connectivity and protect adaptive potential under climate change.</div>
+</section>
+
+<section id="restoration">
+ <h2>5. Compare biodiversity gains and declines between plots</h2>
+ <p><strong>Core question:</strong> does a conservation or restoration action improve biodiversity compared with baseline conditions, a control plot or an alternative intervention?</p>
+ <h3>Recommended design: Before-After-Control-Impact (BACI)</h3>
+ <div class="diagram">
+  <svg viewBox="0 0 760 260" role="img" aria-label="BACI design showing treatment and control plots before and after intervention">
+   <rect x="18" y="18" width="724" height="224" rx="14" fill="#f7fbf8" stroke="#cbded2"/>
+   <text x="380" y="47" text-anchor="middle" font-size="17" font-weight="700" fill="#205c4c">Monitoring design</text>
+   <text x="220" y="82" text-anchor="middle" font-size="14" fill="#425d53">BEFORE</text><text x="555" y="82" text-anchor="middle" font-size="14" fill="#425d53">AFTER</text>
+   <rect x="85" y="96" width="270" height="52" rx="8" fill="#dcefe7" stroke="#8ebba4"/><rect x="405" y="96" width="270" height="52" rx="8" fill="#dcefe7" stroke="#8ebba4"/>
+   <text x="220" y="127" text-anchor="middle" font-size="14" fill="#183f33">Impact / restoration plots</text><text x="540" y="127" text-anchor="middle" font-size="14" fill="#183f33">Measure intervention response</text>
+   <rect x="85" y="166" width="270" height="52" rx="8" fill="#e4f0f6" stroke="#9bbdce"/><rect x="405" y="166" width="270" height="52" rx="8" fill="#e4f0f6" stroke="#9bbdce"/>
+   <text x="220" y="197" text-anchor="middle" font-size="14" fill="#214d63">Control plots</text><text x="540" y="197" text-anchor="middle" font-size="14" fill="#214d63">Measure background change</text>
+   <path d="M365 122 H395 M388 116 L395 122 L388 128 M365 192 H395 M388 186 L395 192 L388 198" stroke="#78958a" stroke-width="2" fill="none"/>
+  </svg>
+ </div>
+ <p>Example treatments include natural regeneration, active planting, wetland restoration, altered agricultural management and an untreated control. Use replicated plots and repeated observations before and after interventions.</p>
+ <h3>Indicators</h3>
+ <table><thead><tr><th>Category</th><th>Indicators</th></tr></thead><tbody>
+ <tr><td>Taxonomic diversity</td><td>Species richness, Shannon, Simpson</td></tr><tr><td>Population</td><td>Abundance, density, occupancy</td></tr><tr><td>Community composition</td><td>Species turnover, beta diversity</td></tr><tr><td>Functional diversity</td><td>Functional richness, evenness, dispersion</td></tr><tr><td>Phylogenetic diversity</td><td>Phylogenetic diversity, evolutionary distinctiveness</td></tr><tr><td>Habitat</td><td>Extent, condition, fragmentation, connectivity</td></tr><tr><td>Conservation</td><td>Threatened/native species, invasive species</td></tr><tr><td>Ecosystem function</td><td>Pollination, decomposition, productivity</td></tr>
+ </tbody></table>
+ <p><strong>Methods:</strong> BACI, Difference-in-Differences, mixed-effects models, PERMANOVA, NMDS, beta-diversity analysis and Structural Equation Modelling.</p>
+ <p><strong>Tools:</strong> R packages <code>vegan</code>, <code>lme4</code>, <code>glmmTMB</code>, <code>brms</code>, <code>iNEXT</code>; Python <code>scikit-bio</code>.</p>
+ <div class="note">Higher species richness does not necessarily mean a better ecological outcome: invasive species can increase observed richness while native biodiversity or ecosystem integrity declines. Account for sampling effort, detectability, baseline condition and uncertainty.</div>
+</section>
+
+<section id="landuse">
+ <h2>6. Past land-use analysis</h2>
+ <p><strong>Questions:</strong> What was historical land use? Which habitats disappeared or expanded? Has agricultural expansion affected biodiversity? How have fragmentation and connectivity changed? Does past land use explain current species distributions?</p>
+ <table><thead><tr><th>Data source</th><th>Information</th><th>Use</th></tr></thead><tbody>
+ <tr><td>CORINE Land Cover</td><td>European land cover over time</td><td>Land-use change</td></tr><tr><td>Copernicus</td><td>Satellite observations and land products</td><td>Habitat mapping</td></tr><tr><td>Sentinel-2</td><td>Multispectral imagery</td><td>Vegetation and habitat changes</td></tr><tr><td>Landsat</td><td>Long historical satellite archive</td><td>Long-term change detection</td></tr><tr><td>Historical cadastral maps</td><td>Land parcels and historical land use</td><td>Landscape reconstruction</td></tr><tr><td>National aerial imagery</td><td>Historical orthophotos</td><td>Habitat change</td></tr><tr><td>SoilGrids</td><td>Soil properties</td><td>Habitat/environmental predictors</td></tr>
+ </tbody></table>
+ <p><strong>Methods:</strong> georeferencing, land-cover classification, multi-temporal image analysis, change detection, fragmentation metrics, connectivity modelling and spatial correlation with biodiversity records.</p>
+ <p><strong>Tools:</strong> QGIS, Google Earth Engine, ESA SNAP, GDAL, GRASS GIS, Rasterio and R <code>landscapemetrics</code>.</p>
+ <p><strong>Outputs:</strong> land-use change maps, habitat-loss maps, fragmentation/connectivity indicators and historical pressure layers.</p>
+</section>
+
+<section id="butterflies">
+ <h2>7. Butterfly flight curves</h2>
+ <p>Flight curves describe seasonal variation in adult butterfly abundance. They help identify emergence, peak flight, flight duration, number of generations and possible climate-related shifts in phenology.</p>
+ <h3>Data requirements</h3>
+ <table><thead><tr><th>Variable</th><th>Description</th></tr></thead><tbody><tr><td>Species</td><td>Scientific name</td></tr><tr><td>Date</td><td>Observation or survey date</td></tr><tr><td>Location / transect</td><td>Monitoring site and standardized route</td></tr><tr><td>Count</td><td>Individuals observed</td></tr><tr><td>Weather</td><td>Temperature, wind, cloud, rainfall</td></tr><tr><td>Habitat</td><td>Habitat classification and management</td></tr></tbody></table>
+ <h3>Analysis workflow</h3>
+ <ol><li>Prepare weekly counts by species, site and year.</li><li>Model seasonal abundance, for example with Generalized Additive Models (GAMs).</li><li>Estimate start, peak and end of flight period, duration and number of generations.</li><li>Compare curves and annual indices across years and sites.</li><li>Relate phenological shifts to temperature, weather and habitat change.</li></ol>
+ <p><strong>Tools:</strong> R packages <code>rbms</code> and <code>mgcv</code>, <code>brms</code>, Python <code>scipy</code> and <code>statsmodels</code>.</p>
+ <p><strong>Useful example:</strong> the Catalan Butterfly Monitoring Scheme uses monitoring data and GAM-based approaches to estimate flight curves and annual abundance indices.</p>
+</section>
+
+<section id="impacts">
+ <h2>8. Impacts on biodiversity and habitats</h2>
+ <h3>8.1 Agriculture and biodiversity</h3>
+ <p><strong>Questions:</strong> Does agricultural intensification reduce richness? How do pesticides affect pollinators? Do farming practices alter soil biodiversity, farmland birds, vegetation and habitat connectivity?</p>
+ <table><thead><tr><th>Category</th><th>Potential indicators</th></tr></thead><tbody><tr><td>Landscape</td><td>Agricultural land percentage, field size, landscape heterogeneity</td></tr><tr><td>Habitat</td><td>Semi-natural habitat coverage and connectivity</td></tr><tr><td>Vegetation</td><td>Plant richness and composition</td></tr><tr><td>Pollinators</td><td>Abundance, richness and visitation</td></tr><tr><td>Birds</td><td>Farmland bird abundance and trends</td></tr><tr><td>Soil and water</td><td>Soil biodiversity, nutrient concentrations, pesticide pressure</td></tr></tbody></table>
+ <h3>8.2 Hydrological availability and biodiversity</h3>
+ <p><strong>Questions:</strong> How does drought affect distribution? How does discharge influence aquatic biodiversity? How does groundwater affect wetlands? How do water quality and hydrological connectivity influence aquatic species?</p>
+ <p><strong>Predictors:</strong> precipitation, temperature, soil moisture, river discharge, groundwater level, water temperature, dissolved oxygen, water quality, flood frequency and drought duration.</p>
+ <h3>Modelling approaches</h3>
+ <ul><li>SDMs for habitat suitability and species responses.</li><li>Hydrological models for water availability and flow regimes.</li><li>Random Forest and GAM for ecological responses.</li><li>Structural Equation Models for hypothesized impact pathways.</li><li>Bayesian networks for environmental risk assessment.</li><li>Landscape connectivity models for fragmentation and movement.</li></ul>
+ <p><strong>Potential datasets:</strong> Copernicus Climate Change Service, European Environment Agency, European Soil Data Centre, EMODnet and FAO.</p>
+</section>
+
+<section id="quality">
+ <h2>9. Reference database quality assessment</h2>
+ <p>Assess whether reference databases are accurate, complete, consistent, traceable and suitable for ecological modelling.</p>
+ <h3>Relevant databases</h3>
+ <table><thead><tr><th>Database</th><th>Content</th></tr></thead><tbody><tr><td>GBIF</td><td>Global species occurrence records</td></tr><tr><td>OBIS</td><td>Marine biodiversity occurrences</td></tr><tr><td>WoRMS</td><td>Marine taxonomic reference</td></tr><tr><td>Catalogue of Life</td><td>Global taxonomic reference</td></tr><tr><td>GenBank / ENA</td><td>Genetic sequence data</td></tr><tr><td>BOLD Systems</td><td>DNA barcode reference data</td></tr><tr><td>iNaturalist / eBird</td><td>Citizen science observations</td></tr><tr><td>PlutoF</td><td>Biodiversity, molecular and related research data</td></tr></tbody></table>
+ <h3>Quality dimensions</h3>
+ <ul><li>Taxonomic accuracy and consistency.</li><li>Geographic accuracy and coordinate uncertainty.</li><li>Temporal accuracy and completeness.</li><li>Missing fields, duplicates and anomalous records.</li><li>Sampling bias and representativeness.</li><li>Provenance, licensing and permitted reuse.</li></ul>
+ <h3>Automated quality-control pipeline</h3>
+ <div class="flow"><span>Ingest</span><b>→</b><span>Schema validation</span><b>→</b><span>Taxonomic validation</span><b>→</b><span>Spatial/temporal checks</span><b>→</b><span>Duplicates & bias</span><b>→</b><span>Quality report</span></div>
+ <p><strong>Tools:</strong> GBIF Species and Occurrence APIs, WoRMS API, OBIS API, Darwin Core, R <code>CoordinateCleaner</code> and <code>rgbif</code>, Python <code>pygbif</code>, pandas and Great Expectations.</p>
+ <h3>Taxonomic harmonization</h3>
+ <p>Preserve original names and identifiers while maintaining cross-references to accepted taxonomic concepts. For marine data, link GBIF taxon keys, WoRMS AphiaIDs, OBIS identifiers and Catalogue of Life identifiers where valid. Do not silently overwrite source identifiers.</p>
+ <div class="diagram">
+  <svg viewBox="0 0 700 190" role="img" aria-label="Taxonomic harmonization linking original records to multiple taxonomic identifiers">
+   <rect x="12" y="65" width="145" height="58" rx="9" fill="#e4f0f6" stroke="#9bbdce"/><text x="84" y="89" text-anchor="middle" font-size="13" fill="#214d63">Original</text><text x="84" y="106" text-anchor="middle" font-size="13" fill="#214d63">observation</text>
+   <rect x="205" y="65" width="145" height="58" rx="9" fill="#dcefe7" stroke="#8ebba4"/><text x="277" y="89" text-anchor="middle" font-size="13" fill="#183f33">Name resolution</text><text x="277" y="106" text-anchor="middle" font-size="13" fill="#183f33">and validation</text>
+   <rect x="402" y="12" width="130" height="42" rx="8" fill="#fff3df" stroke="#e4c28e"/><text x="467" y="38" text-anchor="middle" font-size="13" fill="#76501f">GBIF key</text>
+   <rect x="402" y="74" width="130" height="42" rx="8" fill="#fff3df" stroke="#e4c28e"/><text x="467" y="100" text-anchor="middle" font-size="13" fill="#76501f">WoRMS AphiaID</text>
+   <rect x="402" y="136" width="130" height="42" rx="8" fill="#fff3df" stroke="#e4c28e"/><text x="467" y="162" text-anchor="middle" font-size="13" fill="#76501f">Other identifiers</text>
+   <rect x="570" y="65" width="118" height="58" rx="9" fill="#dcefe7" stroke="#8ebba4"/><text x="629" y="89" text-anchor="middle" font-size="13" fill="#183f33">Harmonized</text><text x="629" y="106" text-anchor="middle" font-size="13" fill="#183f33">taxon concept</text>
+   <g stroke="#78958a" stroke-width="2" fill="none"><path d="M157 94 H205 M350 94 H380 V33 H402 M380 94 H402 M380 94 V157 H402 M532 33 H550 V94 H570 M532 95 H570 M532 157 H550 V94"/></g>
+  </svg>
+ </div>
+</section>
+
+<section id="citizen">
+ <h2>10. Citizen science data analysis</h2>
+ <p>Citizen science can greatly expand spatial and temporal coverage through platforms such as iNaturalist, eBird, Observation.org and datasets published through GBIF.</p>
+ <p><strong>Questions:</strong> Can these data identify biodiversity hotspots, overlooked taxa, invasive-species expansion or improve SDMs? How do results compare with structured monitoring?</p>
+ <table><thead><tr><th>Challenge</th><th>Possible response</th></tr></thead><tbody><tr><td>Uneven spatial sampling</td><td>Spatial thinning, target-group background, effort surfaces</td></tr><tr><td>Uneven temporal sampling</td><td>Temporal effort modelling and stratification</td></tr><tr><td>Misidentification</td><td>Expert validation and taxonomic verification</td></tr><tr><td>Observer bias</td><td>Observer-level or hierarchical models</td></tr><tr><td>Duplicates</td><td>Duplicate detection and record linkage</td></tr><tr><td>Opportunistic observations</td><td>Presence-background methods and explicit observation-process models</td></tr></tbody></table>
+ <p><strong>Methods:</strong> target-group background sampling, spatial bias correction, occupancy modelling where repeat-survey data exist, hierarchical models, spatial thinning and SDMs.</p>
+ <div class="note">Opportunistic observations should not be treated as standardized population counts. Survey effort, observer behaviour and detectability need to be considered.</div>
+</section>
+
+<section id="radar">
+ <h2>11. Bird-radar data analysis</h2>
+ <p>Bird radar can support movement research at spatial and temporal scales that are difficult to cover with conventional field surveys.</p>
+ <p><strong>Questions:</strong> How many birds pass through an area? What are the migration routes, directions and altitudes? How does weather influence migration? Where may collision risks occur?</p>
+ <table><thead><tr><th>Variable</th><th>Description</th></tr></thead><tbody><tr><td>Timestamp</td><td>Observation time</td></tr><tr><td>Position</td><td>Radar coordinates</td></tr><tr><td>Flight altitude</td><td>Estimated flight height</td></tr><tr><td>Direction and speed</td><td>Movement vector</td></tr><tr><td>Target density</td><td>Detected targets per area/time</td></tr><tr><td>Weather and season</td><td>Wind, precipitation and migration period</td></tr></tbody></table>
+ <div class="flow"><span>Radar data</span><b>→</b><span>Signal processing</span><b>→</b><span>Target detection</span><b>→</b><span>Bird/non-bird classification</span><b>→</b><span>Track reconstruction</span><b>→</b><span>Movement & risk maps</span></div>
+ <p><strong>Analyses:</strong> migration intensity, direction and altitude distributions, seasonal trends, weather responses, movement corridors and collision-risk assessment.</p>
+ <p><strong>Technologies:</strong> Python NumPy, SciPy, pandas, scikit-learn, PyTorch, PostGIS and QGIS.</p>
+ <div class="note">Weather radar and dedicated ornithological radar have different detection characteristics and target-classification capabilities. The platform should retain radar type, calibration and detection metadata.</div>
+</section>
+
+<section id="thermal">
+ <h2>12. Thermal device data analysis</h2>
+ <p>Thermal imaging can help detect wildlife that is difficult to observe using conventional cameras, particularly at night or in low-light conditions.</p>
+ <p><strong>Applications:</strong> nocturnal mammal surveys, wildlife detection, roost and nest monitoring, activity patterns, movement, habitat use and disturbance assessment.</p>
+ <div class="flow"><span>Thermal camera/drone</span><b>→</b><span>Image collection</span><b>→</b><span>Calibration & QC</span><b>→</b><span>Object detection</span><b>→</b><span>Classification/tracking</span><b>→</b><span>Ecological indicators</span></div>
+ <table><thead><tr><th>Tool</th><th>Application</th></tr></thead><tbody><tr><td>YOLO</td><td>Object detection</td></tr><tr><td>Detectron2</td><td>Computer vision and instance segmentation</td></tr><tr><td>OpenCV</td><td>Image processing</td></tr><tr><td>PyTorch / TensorFlow</td><td>Deep-learning model development</td></tr><tr><td>QGIS</td><td>Geospatial analysis</td></tr></tbody></table>
+ <p><strong>Limitations:</strong> detection depends on ambient temperature, vegetation, animal-surface temperature, distance, sensor resolution and weather. Validate detections with field observations or complementary sensors.</p>
+</section>
+
+<section id="matrix">
+ <h2>13. Consolidated research solution matrix</h2>
+ <table><thead><tr><th>No.</th><th>Research activity</th><th>Methods</th><th>Example technologies</th><th>Main outputs</th></tr></thead><tbody>
+ <tr><td>1</td><td>Population monitoring</td><td>PVA, IPM, occupancy</td><td>R, Python, NIMBLE</td><td>Population trends and viability</td></tr>
+ <tr><td>2</td><td>Species abundance</td><td>Distance sampling, N-mixture</td><td>R, Python</td><td>Abundance estimates</td></tr>
+ <tr><td>3</td><td>Species distribution</td><td>SDM, ensemble models</td><td>biomod2, MaxEnt</td><td>Distribution and suitability maps</td></tr>
+ <tr><td>4</td><td>Species behaviour</td><td>Classification, tracking</td><td>PyTorch, OpenCV</td><td>Behaviour indicators</td></tr>
+ <tr><td>5</td><td>Camera traps</td><td>Detection, classification, occupancy</td><td>MegaDetector, CamtrapR</td><td>Species detections</td></tr>
+ <tr><td>6</td><td>eDNA</td><td>Metabarcoding, sequence matching</td><td>QIIME 2, DADA2, OBITools</td><td>Species inventories</td></tr>
+ <tr><td>7</td><td>AudioMoth</td><td>Acoustic classification</td><td>BirdNET, OpenSoundscape</td><td>Acoustic biodiversity</td></tr>
+ <tr><td>8</td><td>Marine genetics</td><td>Population genomics</td><td>Stacks, PLINK, PopGenome</td><td>Genetic diversity/connectivity</td></tr>
+ <tr><td>9</td><td>Restoration comparison</td><td>BACI, PERMANOVA, GLMM</td><td>R, Python</td><td>Restoration effectiveness</td></tr>
+ <tr><td>10</td><td>Historical land use</td><td>Remote sensing, change detection</td><td>QGIS, GEE</td><td>Historical habitat maps</td></tr>
+ <tr><td>11</td><td>Butterfly flight curves</td><td>GAM, phenology</td><td>rbms, mgcv</td><td>Seasonal abundance curves</td></tr>
+ <tr><td>12</td><td>Agricultural impacts</td><td>SDM, causal models</td><td>R, Python, GIS</td><td>Biodiversity impact indicators</td></tr>
+ <tr><td>13</td><td>Hydrological impacts</td><td>Hydrological/ecological models</td><td>Python, GIS</td><td>Water-biodiversity relationships</td></tr>
+ <tr><td>14</td><td>Database quality</td><td>Taxonomic/spatial validation</td><td>GBIF, WoRMS APIs</td><td>Quality indicators</td></tr>
+ <tr><td>15</td><td>Citizen science</td><td>Bias correction, SDM</td><td>Python, R</td><td>Distribution and trend insights</td></tr>
+ <tr><td>16</td><td>Bird radar</td><td>Signal processing, tracking</td><td>Python, PostGIS</td><td>Migration maps</td></tr>
+ <tr><td>17</td><td>Thermal imaging</td><td>Computer vision</td><td>YOLO, OpenCV</td><td>Wildlife detections</td></tr>
+ </tbody></table>
+</section>
+
+<section id="architecture">
+ <h2>14. Integrated biodiversity monitoring architecture</h2>
+ <p>The platform can be organized into six connected layers. Each analytical module should be reusable and expose documented inputs, outputs, parameters, provenance and uncertainty.</p>
+ <div class="diagram">
+  <svg viewBox="0 0 820 570" role="img" aria-label="Layered biodiversity research platform architecture">
+   <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#6d8d80"/></marker></defs>
+   <g font-family="system-ui,sans-serif">
+    <rect x="75" y="15" width="670" height="65" rx="10" fill="#dcefe7" stroke="#8ebba4"/><text x="410" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#174d3f">1. Data acquisition</text><text x="410" y="62" text-anchor="middle" font-size="12" fill="#365b4e">GBIF / OBIS • field surveys • camera • eDNA • audio • radar • thermal • satellite</text>
+    <path d="M410 80 V101" stroke="#6d8d80" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="75" y="105" width="670" height="65" rx="10" fill="#e4f0f6" stroke="#9bbdce"/><text x="410" y="130" text-anchor="middle" font-size="17" font-weight="700" fill="#214d63">2. Ingestion & harmonization</text><text x="410" y="152" text-anchor="middle" font-size="12" fill="#365b70">APIs • validation • Darwin Core • MIxS • STAC • taxonomic reconciliation</text>
+    <path d="M410 170 V191" stroke="#6d8d80" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="75" y="195" width="670" height="65" rx="10" fill="#fff3df" stroke="#e4c28e"/><text x="410" y="220" text-anchor="middle" font-size="17" font-weight="700" fill="#76501f">3. Data storage & catalogue</text><text x="410" y="242" text-anchor="middle" font-size="12" fill="#765b32">S3/MinIO • PostgreSQL/PostGIS • STAC • OpenMetadata • graph • time series</text>
+    <path d="M410 260 V281" stroke="#6d8d80" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="75" y="285" width="670" height="65" rx="10" fill="#e9e7f5" stroke="#b8b0d7"/><text x="410" y="310" text-anchor="middle" font-size="17" font-weight="700" fill="#4a426f">4. Scientific analysis & AI</text><text x="410" y="332" text-anchor="middle" font-size="12" fill="#57516f">Population • SDM • sensor AI • genetics • restoration • landscape • impact models</text>
+    <path d="M410 350 V371" stroke="#6d8d80" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="75" y="375" width="670" height="65" rx="10" fill="#f8e9e7" stroke="#e0b5ae"/><text x="410" y="400" text-anchor="middle" font-size="17" font-weight="700" fill="#7c4138">5. Indicators & reporting</text><text x="410" y="422" text-anchor="middle" font-size="12" fill="#78544e">Population • diversity • genetics • habitat • restoration • pressure • uncertainty</text>
+    <path d="M410 440 V461" stroke="#6d8d80" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="75" y="465" width="670" height="65" rx="10" fill="#dcefe7" stroke="#8ebba4"/><text x="410" y="490" text-anchor="middle" font-size="17" font-weight="700" fill="#174d3f">6. Researcher portal & decision support</text><text x="410" y="512" text-anchor="middle" font-size="12" fill="#365b4e">Interactive maps • dashboards • workflows • comparison • reproducible reports</text>
+   </g>
+  </svg>
+ </div>
+ <h3>Layer responsibilities and technology choices</h3>
+ <table><thead><tr><th>Layer</th><th>Responsibilities</th><th>Suggested technologies / standards</th></tr></thead><tbody>
+ <tr><td>1. Acquisition</td><td>Connect field, sensor, genomic, remote-sensing and external occurrence sources</td><td>APIs, device gateways, file upload, scheduled harvests</td></tr>
+ <tr><td>2. Ingestion</td><td>Validate, harmonize, preserve source data and metadata</td><td>Python, Argo Workflows, Nextflow, Darwin Core, MIxS, STAC, RO-Crate</td></tr>
+ <tr><td>3. Storage</td><td>Store files, structured records, spatial layers, metadata and time series</td><td>S3/MinIO, PostgreSQL, PostGIS, OpenMetadata, graph database</td></tr>
+ <tr><td>4. Analysis</td><td>Execute ecological statistics, bioinformatics, GIS and AI workflows</td><td>Python, R, JupyterHub, Nextflow, Argo, Slurm, GPU workloads</td></tr>
+ <tr><td>5. Indicators</td><td>Calculate standardized metrics and report uncertainty and provenance</td><td>Versioned indicator definitions and validated pipelines</td></tr>
+ <tr><td>6. Portal</td><td>Explore maps, compare sites, run workflows and report results</td><td>Researcher portal, GIS viewer, dashboards and workflow UI</td></tr>
+ </tbody></table>
+ <h3>Recommended data-management principles</h3>
+ <ul><li>Store large images, audio, video, raster and genomic files in object storage; store metadata and references in databases.</li><li>Use PostGIS for spatial observations, sampling locations, plots and derived spatial indicators.</li><li>Use STAC for Earth-observation assets and Darwin Core for biodiversity occurrence records.</li><li>Preserve original source identifiers, licenses, methods, timestamps and coordinate uncertainty.</li><li>Record workflow versions, parameters, software environments, input datasets and outputs for reproducibility.</li><li>Attach uncertainty and sampling-effort information to indicators, not just point estimates.</li></ul>
+</section>
+
+<section id="roadmap">
+ <h2>15. Priority research projects and implementation sequence</h2>
+ <table><thead><tr><th>Project</th><th>Scope</th><th>Priority</th><th>Expected outcome</th></tr></thead><tbody>
+ <tr><td>P1. Population and Species Monitoring</td><td>Population dynamics, abundance, distribution, trends and behaviour</td><td class="priority">Very high</td><td>Integrated species monitoring</td></tr>
+ <tr><td>P2. Automated Biodiversity Monitoring</td><td>Camera traps, eDNA, AudioMoth, bird radar and thermal imaging</td><td class="priority">Very high</td><td>Reusable sensor analytics</td></tr>
+ <tr><td>P3. Genetic Biodiversity</td><td>Marine genetics, population structure and connectivity</td><td>High</td><td>Genetic conservation indicators</td></tr>
+ <tr><td>P4. Restoration Effectiveness</td><td>Plot comparisons, biodiversity gains and declines</td><td class="priority">Very high</td><td>Evidence-based restoration assessment</td></tr>
+ <tr><td>P5. Landscape and Environmental Impacts</td><td>Historical land use, agriculture, hydrology and habitat change</td><td>High</td><td>Environmental impact assessment</td></tr>
+ <tr><td>P6. Data Quality and Integration</td><td>Reference data, citizen science and taxonomic harmonization</td><td class="priority">Very high</td><td>Trusted biodiversity data foundation</td></tr>
+ </tbody></table>
+ <h3>Suggested implementation phases</h3>
+ <ol><li><strong>Data foundations:</strong> biodiversity data models, GBIF/OBIS/WoRMS integration, taxonomic reconciliation, quality checks and spatial database.</li><li><strong>Core ecological analysis:</strong> SDMs, population trends, richness/diversity, habitat suitability and historical land use.</li><li><strong>Automated monitoring:</strong> camera-trap AI, acoustic analysis, eDNA pipelines, thermal imagery and radar.</li><li><strong>Advanced research:</strong> marine genetics, population viability, restoration effectiveness and agricultural/hydrological impacts.</li><li><strong>Research integration:</strong> cross-project analysis, reproducible workflows, knowledge graph, dashboards and reporting.</li></ol>
+</section>
+
+<section id="knowledge">
+ <h2>16. Biodiversity Research Knowledge Graph</h2>
+ <p>A longer-term opportunity is a knowledge graph connecting observations, species, populations, habitats, environmental conditions, ecological processes, interventions and policy. This enables researchers to move from isolated datasets towards linked ecological explanations.</p>
+ <div class="diagram">
+  <svg viewBox="0 0 760 390" role="img" aria-label="Conceptual biodiversity knowledge graph linking climate, species, habitat, restoration, indicators and policy">
+   <defs><marker id="kgarr" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#78958a"/></marker></defs>
+   <g font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">
+    <rect x="280" y="10" width="200" height="46" rx="9" fill="#dcefe7" stroke="#8ebba4"/><text x="380" y="38" fill="#174d3f" font-weight="700">Climate change</text>
+    <rect x="35" y="105" width="190" height="50" rx="9" fill="#e4f0f6" stroke="#9bbdce"/><text x="130" y="135" fill="#214d63">Temperature / drought</text>
+    <rect x="285" y="105" width="190" height="50" rx="9" fill="#e4f0f6" stroke="#9bbdce"/><text x="380" y="135" fill="#214d63">Species population</text>
+    <rect x="535" y="105" width="190" height="50" rx="9" fill="#e4f0f6" stroke="#9bbdce"/><text x="630" y="135" fill="#214d63">Water availability</text>
+    <rect x="285" y="205" width="190" height="50" rx="9" fill="#fff3df" stroke="#e4c28e"/><text x="380" y="235" fill="#76501f">Habitat condition</text>
+    <rect x="35" y="205" width="190" height="50" rx="9" fill="#fff3df" stroke="#e4c28e"/><text x="130" y="235" fill="#76501f">Restoration action</text>
+    <rect x="285" y="305" width="190" height="50" rx="9" fill="#e9e7f5" stroke="#b8b0d7"/><text x="380" y="335" fill="#4a426f">Biodiversity indicators</text>
+    <rect x="535" y="305" width="190" height="50" rx="9" fill="#f8e9e7" stroke="#e0b5ae"/><text x="630" y="335" fill="#7c4138">Conservation policy</text>
+   </g>
+   <g stroke="#78958a" stroke-width="2" fill="none" marker-end="url(#kgarr)"><path d="M330 56 L150 105"/><path d="M380 56 V105"/><path d="M430 56 L610 105"/><path d="M225 130 H285"/><path d="M475 130 H535"/><path d="M380 155 V205"/><path d="M130 155 V205"/><path d="M225 230 H285"/><path d="M380 255 V305"/><path d="M475 330 H535"/></g>
+  </svg>
+ </div>
+ <h3>Example entities</h3>
+ <table><thead><tr><th>Entity type</th><th>Example</th></tr></thead><tbody><tr><td>Species</td><td><em>Lutra lutra</em></td></tr><tr><td>Population</td><td>Otter population in the Congost river</td></tr><tr><td>Habitat</td><td>Riparian habitat</td></tr><tr><td>Environmental variable</td><td>Water availability</td></tr><tr><td>Monitoring device</td><td>Camera trap</td></tr><tr><td>Observation</td><td>Otter detection</td></tr><tr><td>Genetic sample</td><td>DNA sample</td></tr><tr><td>Indicator</td><td>Population trend</td></tr><tr><td>Intervention</td><td>River restoration</td></tr><tr><td>Workflow</td><td>Population viability analysis</td></tr><tr><td>Policy</td><td>Habitats Directive / Birds Directive</td></tr></tbody></table>
+ <h3>Example cross-domain questions</h3>
+ <ul><li>Does drought influence otter population viability?</li><li>Does riparian restoration improve otter occupancy?</li><li>Is habitat connectivity associated with genetic connectivity?</li><li>Which restoration interventions generate the greatest biodiversity gains?</li><li>Are butterfly flight-period shifts associated with temperature changes?</li><li>Do agricultural land-use changes correlate with pollinator declines?</li><li>Does water availability explain freshwater species richness?</li></ul>
+</section>
+
+<section id="references">
+ <h2>17. Selected scientific references and resources</h2>
+ <p class="small">References below are starting points for method selection and platform design. Check each paper's scope, publication details and applicability before adopting a method in a specific study.</p>
+ <table><thead><tr><th>Topic</th><th>Reference / resource</th></tr></thead><tbody>
+ <tr><td>Population monitoring</td><td><a href="https://doi.org/10.1111/cobi.13721" target="_blank" rel="noopener">Quantitative global review of species population monitoring</a></td></tr>
+ <tr><td>Monitoring technologies</td><td><a href="https://doi.org/10.1016/j.cosust.2020.08.005" target="_blank" rel="noopener">Technological advances in biodiversity monitoring</a></td></tr>
+ <tr><td>Camera-trap data</td><td><a href="https://docs.gbif.org/camera-trap-guide/en/" target="_blank" rel="noopener">GBIF: Best Practices for Managing and Publishing Camera Trap Data</a></td></tr>
+ <tr><td>Camera-trap research</td><td><a href="https://doi.org/10.1111/brv.13152" target="_blank" rel="noopener">Large-scale and long-term wildlife research and monitoring using camera traps</a></td></tr>
+ <tr><td>Passive acoustics</td><td><a href="https://doi.org/10.1111/csp2.13132" target="_blank" rel="noopener">Effective ecological monitoring using passive acoustic sensors</a></td></tr>
+ <tr><td>eDNA</td><td><a href="https://doi.org/10.1111/mec.16659" target="_blank" rel="noopener">Environmental DNA and fish monitoring</a></td></tr>
+ <tr><td>eDNA genetics</td><td><a href="https://doi.org/10.1111/mec.17031" target="_blank" rel="noopener">Detecting and analysing intraspecific genetic variation with eDNA</a></td></tr>
+ <tr><td>Marine genetics / MPAs</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/35812740/" target="_blank" rel="noopener">Application of Omics Tools in Designing and Monitoring Marine Protected Areas</a></td></tr>
+ <tr><td>Butterfly flight curves</td><td><a href="https://doi.org/10.1111/j.2041-210X.2012.00227.x" target="_blank" rel="noopener">Insect population curves: modelling and application to butterfly transect data</a></td></tr>
+ <tr><td>Butterfly phenology</td><td><a href="https://doi.org/10.1002/eap.2196" target="_blank" rel="noopener">Analysis of monitoring data where butterflies fly year-round</a></td></tr>
+ <tr><td>Historical land use</td><td><a href="https://www.geogsci.com/EN/10.1007/s11442-014-1082-z" target="_blank" rel="noopener">Historical reconstruction methods of land use/land cover</a></td></tr>
+ <tr><td>Integrated monitoring</td><td><a href="https://doi.org/10.1002/2688-8319.70308" target="_blank" rel="noopener">Multi-tool biodiversity monitoring</a></td></tr>
+ <tr><td>Nature technology data</td><td><a href="https://doi.org/10.1002/rse2.70100" target="_blank" rel="noopener">Paradigms and Principles for Integrating Nature Technology Data (2026)</a></td></tr>
+ <tr><td>GBIF data quality</td><td><a href="https://www.gbif.org/data-quality-requirements-occurrences" target="_blank" rel="noopener">GBIF Data Quality Requirements</a></td></tr>
+ <tr><td>GBIF quality checklist</td><td><a href="https://ipt.gbif.org/manual/en/ipt/latest/data-quality-checklist" target="_blank" rel="noopener">GBIF Data Quality Checklist</a></td></tr>
+ <tr><td>Butterfly monitoring example</td><td><a href="https://www.catalanbms.org/en/analisi/" target="_blank" rel="noopener">Catalan Butterfly Monitoring Scheme – analysis</a></td></tr>
+ </tbody></table>
+</section>
+
+<section>
+ <h2>Conclusion and recommendations</h2>
+ <p class="lead">Develop an integrated Biodiversity Research and Monitoring Environment with three complementary capabilities.</p>
+ <div class="grid">
+  <div class="card"><h3>A. Observation and monitoring</h3><p>Unified collection and analysis of species observations, population surveys, camera traps, eDNA, acoustic sensors, marine genetic data, bird radar and thermal imaging.</p></div>
+  <div class="card"><h3>B. Modelling and assessment</h3><p>SDMs, population viability, biodiversity indicators, restoration effectiveness, historical land-use analysis, environmental impacts and genetic connectivity.</p></div>
+  <div class="card"><h3>C. Biodiversity intelligence</h3><p>Translate analyses into evidence about declining species, biodiversity hotspots, deteriorating habitats, restoration performance and conservation priorities.</p></div>
+  <div class="card"><h3>Platform principle</h3><p>Separate data acquisition, scientific processing, ecological modelling and indicators into reusable, versioned and reproducible components.</p></div>
+ </div>
+ <div class="callout"><strong>Most important architectural decision:</strong> camera-trap analysis, acoustic analysis, eDNA and other sensor pipelines should not become isolated applications. Their validated outputs should feed shared population-monitoring, species-distribution, biodiversity-indicator and restoration-assessment modules.</div>
+ <p>This creates a foundation for combining field surveys, automated sensors, remote sensing, genetics and citizen science in one research environment—and for linking species distributions, environmental change, ecosystem functions and conservation policy through a biodiversity knowledge graph.</p>
+</section>
+</main>
+</div>
+<footer>
+ <p>Question 2 – Biodiversity Analyses • Research synthesis and proposed solution architecture.</p>
+ <p>Designed as a self-contained HTML page. Styles and diagrams are embedded; external references open only when selected. Use your browser's Print function to save a PDF.</p>
+</footer>
+</body>
+</html>

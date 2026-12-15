@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Biodiversity data research: terrestrial, freshwater and marine realms, eDNA, species, habitats, citizen science, human-wildlife interactions and agricultural impacts.">
+<title>Question 1 – Biodiversity Data</title>
+<style>
+:root{--ink:#20312d;--muted:#60716b;--green:#176b52;--green2:#e8f3ed;--blue:#eaf2f8;--sand:#f7f5ef;--line:#dce5df;--white:#fff;--accent:#d18b35}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f7f5;color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:#176b52;text-decoration:none}a:hover{text-decoration:underline}
+header{background:linear-gradient(120deg,#123f35,#176b52 60%,#438b70);color:white;padding:58px 24px 46px}
+.hero{max-width:1180px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:700;opacity:.82}
+h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.08;max-width:850px;margin:12px 0 18px}
+header p{max-width:850px;font-size:1.12rem;color:#e4f1eb;margin:0}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.pill{border:1px solid #ffffff55;border-radius:99px;padding:5px 12px;font-size:.82rem}
+.layout{max-width:1400px;margin:28px auto;padding:0 22px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px}
+nav{position:sticky;top:18px;align-self:start;background:white;border:1px solid var(--line);border-radius:16px;padding:18px;max-height:calc(100vh - 36px);overflow:auto}
+nav strong{display:block;margin:0 0 10px;color:var(--green)}nav a{display:block;padding:5px 8px;border-radius:7px;color:#42564e;font-size:.9rem}nav a:hover{background:var(--green2);text-decoration:none}
+main{min-width:0}.intro,.section{background:white;border:1px solid var(--line);border-radius:16px;padding:28px;margin-bottom:20px;box-shadow:0 4px 16px #173c2c08}
+h2{font-size:1.7rem;line-height:1.25;margin:0 0 16px;color:#174e3d}h3{font-size:1.17rem;margin:25px 0 9px;color:#245d49}h4{margin:18px 0 6px;color:#315b4b}
+p{margin:9px 0}ul,ol{padding-left:22px}li{margin:5px 0}
+.callout{background:var(--green2);border-left:4px solid var(--green);padding:15px 18px;border-radius:8px;margin:18px 0}
+.note{background:var(--blue);border-left:4px solid #4d86ad;padding:13px 16px;border-radius:8px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:#fbfcfb;border:1px solid var(--line);border-radius:12px;padding:17px}.card h3{margin:0 0 8px}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.93rem;display:table}th,td{text-align:left;vertical-align:top;padding:10px 11px;border-bottom:1px solid var(--line)}th{background:#edf4ef;color:#254d3d;font-weight:700}tr:last-child td{border-bottom:0}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:14px 0 20px}
+.tag{display:inline-block;background:#edf5ef;color:#276148;border-radius:6px;padding:2px 7px;font-size:.78rem;margin:2px}
+.diagram{background:#f8faf8;border:1px solid var(--line);border-radius:12px;padding:18px;overflow-x:auto}
+.flow{min-width:560px;display:grid;gap:8px;text-align:center}.flowbox{border:1px solid #b9d1c3;background:#edf6f0;border-radius:9px;padding:12px;font-weight:650}.arrow{color:var(--green);font-size:1.25rem;line-height:1}
+footer{max-width:1180px;margin:10px auto 45px;padding:0 22px;color:var(--muted);font-size:.88rem}
+.small{font-size:.88rem;color:var(--muted)}.check{color:var(--green);font-weight:700}
+@media(max-width:900px){.layout{grid-template-columns:1fr}nav{position:relative;top:auto;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}nav strong{grid-column:1/-1}.grid{grid-template-columns:1fr}}
+@media(max-width:560px){header{padding:42px 18px}.layout{padding:0 12px;margin:16px auto}.intro,.section{padding:20px}nav{grid-template-columns:1fr 1fr}table{font-size:.85rem}}
+@media print{body{background:white}.layout{display:block;max-width:none;margin:0;padding:0}nav{display:none}.section,.intro{box-shadow:none;break-inside:avoid;border:0;padding:12px 0}header{padding:25px;background:#176b52!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}a{color:inherit}footer{margin:0}}
+</style>
+</head>
+<body>
+<header>
+ <div class="hero">
+  <div class="eyebrow">Biodiversity research platform · Data & analytics</div>
+  <h1>Question 1: Biodiversity Data</h1>
+  <p>An integrated research blueprint for biodiversity information across terrestrial, freshwater and marine realms—covering species, eDNA, habitats, environmental conditions, citizen science and human pressures.</p>
+  <div class="meta"><span class="pill">Deep research synthesis</span><span class="pill">European & global data sources</span><span class="pill">Platform architecture</span></div>
+ </div>
+</header>
+<div class="layout">
+<nav aria-label="Contents">
+ <strong>On this page</strong>
+ <a href="#summary">Executive summary</a><a href="#realms">1. Three ecological realms</a>
+ <a href="#edna">2. eDNA</a><a href="#biotic">3. Biotic & abiotic data</a>
+ <a href="#local">4. Local biodiversity</a><a href="#species">5. Species data</a>
+ <a href="#groups">6. Species groups</a><a href="#ias">7. Invasive alien species</a>
+ <a href="#habitats">8. Habitat data</a><a href="#citizen">9. Citizen science</a>
+ <a href="#human">10. Human-wildlife interactions</a><a href="#agriculture">11. Agriculture</a>
+ <a href="#catalogue">12. Data-source catalogue</a><a href="#architecture">13. Data architecture</a>
+ <a href="#standards">14. Standards & interoperability</a><a href="#mapping">15. Requirements mapping</a>
+ <a href="#workflows">16. Research workflows</a><a href="#roadmap">17. Implementation roadmap</a>
+ <a href="#recommendations">18. Recommendations</a><a href="#references">References</a>
+</nav>
+<main>
+<section class="intro" id="summary">
+ <h2>Executive summary</h2>
+ <p>The requirements describe a biodiversity information and monitoring environment spanning three ecological realms:</p>
+ <div class="grid">
+  <div class="card"><h3>Terrestrial</h3><p>Forests, grasslands, agricultural landscapes, soils, wetlands and terrestrial species.</p></div>
+  <div class="card"><h3>Freshwater</h3><p>Rivers, lakes, streams, wetlands, freshwater species and aquatic ecosystems.</p></div>
+  <div class="card"><h3>Marine</h3><p>Coastal ecosystems, seabeds, pelagic environments, marine species and genetic diversity.</p></div>
+  <div class="card"><h3>Cross-cutting</h3><p>Species, genetics, habitats, environmental conditions, ecosystem processes and human pressures.</p></div>
+ </div>
+ <div class="callout"><strong>Central recommendation:</strong> Build a federated biodiversity data and analytics platform that connects existing European and global infrastructures rather than creating another isolated biodiversity database.</div>
+ <h3>Five questions the platform should answer</h3>
+ <div class="table-wrap"><table><thead><tr><th>Question</th><th>Information needed</th><th>Expected output</th></tr></thead><tbody>
+ <tr><td>What biodiversity exists?</td><td>Species observations, inventories, habitat records, eDNA</td><td>Species lists, biodiversity inventories, habitat maps</td></tr>
+ <tr><td>Where is biodiversity located?</td><td>Occurrence records, remote sensing, spatial surveys</td><td>Species and habitat distribution maps</td></tr>
+ <tr><td>How is biodiversity changing?</td><td>Historical observations, abundance, monitoring surveys</td><td>Population and biodiversity trends</td></tr>
+ <tr><td>What influences biodiversity?</td><td>Climate, soil, water, land use, agriculture, pollution</td><td>Pressure-impact assessments and environmental relationships</td></tr>
+ <tr><td>How can biodiversity be protected?</td><td>Conservation status, invasive species, habitat condition</td><td>Conservation priorities and restoration recommendations</td></tr>
+ </tbody></table></div>
+</section>
+
+<section class="section" id="realms">
+<h2>1. Biodiversity information across the three realms</h2>
+<h3>Terrestrial biodiversity</h3>
+<p>Key datasets include terrestrial mammals, birds, reptiles, amphibians, pollinators, insects, flora, soil organisms and forest or grassland habitats.</p>
+<div class="table-wrap"><table><thead><tr><th>Requirement</th><th>Potential data sources</th><th>Information</th></tr></thead><tbody>
+<tr><td>Species occurrences</td><td><a href="https://www.gbif.org/">GBIF</a></td><td>Species observations, locations and dates</td></tr>
+<tr><td>Mammals and threatened species</td><td><a href="https://www.iucnredlist.org/">IUCN Red List</a>, GBIF</td><td>Distribution and conservation status</td></tr>
+<tr><td>Birds</td><td><a href="https://ebcc.info/">EBCC</a>, <a href="https://ebird.org/">eBird</a>, GBIF</td><td>Observations, abundance and migration</td></tr>
+<tr><td>Pollinators and insects</td><td><a href="https://www.gbif.org/">GBIF</a>, <a href="https://www.inaturalist.org/">iNaturalist</a>, EU pollinator monitoring</td><td>Bees, butterflies and other insects</td></tr>
+<tr><td>Flora</td><td><a href="https://europlusmed.org/">Euro+Med PlantBase</a>, GBIF</td><td>Plant taxonomy and distribution</td></tr>
+<tr><td>Soil biodiversity</td><td><a href="https://soilbonfoodweb.org/">SoilBON</a>, <a href="https://esdac.jrc.ec.europa.eu/">ESDAC</a></td><td>Soil organisms and soil characteristics</td></tr>
+<tr><td>Habitats and land cover</td><td><a href="https://eunis.eea.europa.eu/">EUNIS</a>, <a href="https://land.copernicus.eu/">Copernicus Land Monitoring</a></td><td>Habitat classification and land cover</td></tr>
+</tbody></table></div>
+<h3>Freshwater biodiversity</h3>
+<p>Freshwater information should combine species data with hydrology, water quality, river morphology and habitat condition.</p>
+<div class="table-wrap"><table><thead><tr><th>Requirement</th><th>Potential sources</th><th>Information</th></tr></thead><tbody>
+<tr><td>Freshwater species</td><td><a href="https://freshwaterplatform.eu/">Freshwater Information Platform</a>, GBIF</td><td>Occurrence, taxonomy and traits</td></tr>
+<tr><td>Fish</td><td><a href="https://www.fishbase.org/">FishBase</a>, GBIF</td><td>Taxonomy, distribution and biology</td></tr>
+<tr><td>Macroinvertebrates</td><td>Freshwater Information Platform, GBIF</td><td>Taxa and ecological traits</td></tr>
+<tr><td>Water quality</td><td><a href="https://water.europa.eu/freshwater">WISE Freshwater</a></td><td>Nutrients, pollutants and chemical status</td></tr>
+<tr><td>Hydrology and river networks</td><td>Copernicus and national hydrological services, EU-Hydro</td><td>Discharge, water levels, flow and river networks</td></tr>
+<tr><td>Freshwater habitats</td><td>EUNIS, Natura 2000, national inventories</td><td>Habitat types and distribution</td></tr>
+</tbody></table></div>
+<h3>Marine biodiversity</h3>
+<p>Marine data often originate from biological sampling campaigns, fisheries surveys, oceanographic observations and underwater monitoring.</p>
+<div class="table-wrap"><table><thead><tr><th>Requirement</th><th>Potential sources</th><th>Information</th></tr></thead><tbody>
+<tr><td>Marine species occurrences</td><td><a href="https://obis.org/">OBIS</a>, GBIF</td><td>Marine observations and taxonomy</td></tr>
+<tr><td>Marine biological observations</td><td><a href="https://emodnet.ec.europa.eu/en/biology">EMODnet Biology</a></td><td>Species, benthic records and time series</td></tr>
+<tr><td>Seabed habitats</td><td><a href="https://emodnet.ec.europa.eu/en/seabed-habitats">EMODnet Seabed Habitats</a></td><td>EUSeaMap, seagrass and benthic habitat maps</td></tr>
+<tr><td>Marine environment</td><td><a href="https://marine.copernicus.eu/">Copernicus Marine</a></td><td>Temperature, salinity, currents and chlorophyll</td></tr>
+<tr><td>Marine mammals and fish</td><td>OBIS, IUCN, FishBase and national programmes</td><td>Distribution, population and biological information</td></tr>
+<tr><td>Marine genetics</td><td>ENA, GenBank, BOLD, OBIS</td><td>Sequences and molecular observations</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" id="edna">
+<h2>2. eDNA data for freshwater and marine realms</h2>
+<p>Environmental DNA is genetic material collected from environmental samples such as water, sediment, soil, air or other biological material. Water samples are particularly relevant to freshwater and marine monitoring.</p>
+<h3>Two complementary approaches</h3>
+<div class="grid"><div class="card"><h3>Species-specific eDNA</h3><p>Targets DNA from a particular species. Useful for detecting rare, threatened, cryptic or invasive species.</p></div><div class="card"><h3>eDNA metabarcoding</h3><p>Uses genetic markers to detect multiple taxa from one sample, supporting community-level biodiversity inventories.</p></div></div>
+<h3>Reference and sequence resources</h3>
+<ul><li><a href="https://www.ncbi.nlm.nih.gov/genbank/">NCBI GenBank</a> – nucleotide sequences.</li><li><a href="https://www.ebi.ac.uk/ena/browser/home">European Nucleotide Archive (ENA)</a> – sequences, studies and environmental samples.</li><li><a href="https://boldsystems.org/">BOLD Systems</a> – DNA barcode records.</li><li><a href="https://www.gbif.org/">GBIF</a> and <a href="https://obis.org/">OBIS</a> – biodiversity occurrence integration, including eligible DNA-derived records.</li></ul>
+<div class="note"><strong>Important distinction:</strong> A sequence repository and a biodiversity occurrence database are not interchangeable. A sequence record does not automatically constitute a validated species occurrence.</div>
+<h3>Recommended eDNA workflow</h3>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>Activity</th><th>Tools / considerations</th></tr></thead><tbody>
+<tr><td>1</td><td>Sample registration and metadata</td><td>LIMS; sample IDs, location, date and protocol</td></tr>
+<tr><td>2–3</td><td>DNA extraction and amplification</td><td>Laboratory protocols, PCR and controls</td></tr>
+<tr><td>4–5</td><td>Sequencing and quality control</td><td>Illumina or Oxford Nanopore; FastQC, MultiQC</td></tr>
+<tr><td>6</td><td>Sequence processing</td><td><a href="https://qiime2.org/">QIIME 2</a>, <a href="https://benjjneb.github.io/dada2/">DADA2</a>, <a href="https://git.metabarcoding.org/obitools/obitools3">OBITools</a></td></tr>
+<tr><td>7</td><td>Taxonomic assignment</td><td>BLAST, BOLD and curated reference databases</td></tr>
+<tr><td>8</td><td>Contamination and confidence assessment</td><td>Negative/positive controls, assignment confidence</td></tr>
+<tr><td>9–12</td><td>Ecological analysis and publication</td><td>R, Python, scikit-bio, PostGIS; GBIF, OBIS or ENA as appropriate</td></tr>
+</tbody></table></div>
+<div class="callout"><strong>Interpretation caution:</strong> eDNA read abundance should not automatically be interpreted as organism abundance. Extraction efficiency, primer bias, PCR, DNA degradation, transport and sequencing depth all affect read counts. Quantitative population estimates require calibration and validation.</div>
+</section>
+
+<section class="section" id="biotic">
+<h2>3. Biotic and abiotic data integration</h2>
+<h3>Biotic information</h3>
+<p>Species presence, abundance, richness, genetic diversity, community composition, functional traits, species interactions and invasive species status.</p>
+<h3>Abiotic information</h3>
+<div class="table-wrap"><table><thead><tr><th>Environmental category</th><th>Variables</th><th>Potential sources</th></tr></thead><tbody>
+<tr><td>Climate</td><td>Temperature, precipitation, humidity</td><td><a href="https://cds.climate.copernicus.eu/">ERA5</a>, <a href="https://chelsa-climate.org/">CHELSA</a></td></tr>
+<tr><td>Soil</td><td>pH, organic carbon, texture</td><td><a href="https://soilgrids.org/">SoilGrids</a>, ESDAC</td></tr>
+<tr><td>Water</td><td>Nutrients, oxygen, pollutants</td><td>WISE Freshwater, national agencies</td></tr>
+<tr><td>Hydrology</td><td>Discharge, flow velocity, water level</td><td>National hydrological services</td></tr>
+<tr><td>Marine conditions</td><td>Salinity, temperature, currents</td><td>Copernicus Marine</td></tr>
+<tr><td>Topography</td><td>Elevation, slope, aspect</td><td>Copernicus DEM</td></tr>
+<tr><td>Land cover</td><td>Forest, grassland, crops, wetlands</td><td>Copernicus Land Monitoring</td></tr>
+<tr><td>Pollution and pressures</td><td>Nitrogen, pesticides, heavy metals</td><td>EEA and national datasets</td></tr>
+</tbody></table></div>
+<h3>Analytical methods</h3>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Application</th></tr></thead><tbody>
+<tr><td>GLM</td><td>Model relationships between ecological responses and predictors</td></tr><tr><td>GAM</td><td>Model nonlinear environmental relationships</td></tr><tr><td>Random Forest / Gradient Boosting</td><td>Prediction and variable importance</td></tr><tr><td>Structural Equation Modelling</td><td>Direct and indirect environmental effects</td></tr><tr><td>SDM / community models</td><td>Species or community responses to environmental conditions</td></tr></tbody></table></div>
+<p><strong>Example:</strong> Explain freshwater macroinvertebrate diversity using abundance and taxa records alongside water temperature, dissolved oxygen, nutrients, discharge, sediment, land use and agricultural pressure.</p>
+</section>
+
+<section class="section" id="local">
+<h2>4. Evaluation of local biodiversity</h2>
+<p>Assess biodiversity at sampling locations, research plots, agricultural fields, restoration sites, protected areas, catchments, marine protected areas and administrative regions.</p>
+<h3>Recommended indicators</h3>
+<div class="table-wrap"><table><thead><tr><th>Indicator</th><th>Meaning / use</th></tr></thead><tbody>
+<tr><td>Species richness</td><td>Number of species recorded</td></tr><tr><td>Shannon diversity</td><td>Richness and relative abundance</td></tr><tr><td>Simpson diversity</td><td>Community dominance and diversity</td></tr><tr><td>Evenness</td><td>How evenly individuals are distributed among species</td></tr><tr><td>Functional diversity</td><td>Diversity of ecological traits</td></tr><tr><td>Phylogenetic diversity</td><td>Evolutionary breadth of a community</td></tr><tr><td>Beta diversity / turnover</td><td>Differences in composition between sites</td></tr><tr><td>Native species proportion</td><td>Contribution of native species</td></tr><tr><td>Invasive species proportion</td><td>Contribution of invasive species</td></tr><tr><td>Threatened species richness</td><td>Number of threatened species recorded</td></tr></tbody></table></div>
+<h3>Assessment workflow</h3>
+<ol><li>Define the study area and assessment period.</li><li>Collect species occurrence and abundance information.</li><li>Integrate habitat and environmental information.</li><li>Standardize taxonomy and validate records.</li><li>Evaluate sampling completeness and spatial bias.</li><li>Calculate biodiversity indicators.</li><li>Compare against reference ecosystems or earlier surveys.</li><li>Identify threatened and invasive species.</li><li>Generate maps and an assessment report.</li></ol>
+<div class="note">Occurrence-only datasets do not automatically support abundance-based Shannon or Simpson indices. Use incidence-based estimators or explicitly state the limitations. Comparisons also require attention to sampling effort and detectability.</div>
+<p>Useful tools: Python packages <span class="tag">scikit-bio</span> <span class="tag">pandas</span> <span class="tag">GeoPandas</span> <span class="tag">rasterio</span> <span class="tag">statsmodels</span>; R packages <span class="tag">vegan</span> <span class="tag">iNEXT</span> <span class="tag">betapart</span> <span class="tag">BiodiversityR</span>.</p>
+</section>
+
+<section class="section" id="species">
+<h2>5. Species data: presence, trends, abundance, distribution and populations</h2>
+<div class="table-wrap"><table><thead><tr><th>Information</th><th>Description</th><th>Example</th></tr></thead><tbody>
+<tr><td>Presence</td><td>Species detected at a location</td><td>Otter detected at a river site</td></tr><tr><td>Non-detection</td><td>Species not detected during a defined survey</td><td>No detection during a survey visit</td></tr><tr><td>Abundance</td><td>Number of individuals or biomass</td><td>Fish count per sampling unit</td></tr><tr><td>Distribution</td><td>Geographic range</td><td>Occurrence or suitability map</td></tr><tr><td>Population</td><td>Population size or density estimate</td><td>Estimated individuals per km²</td></tr><tr><td>Population trends</td><td>Change over time</td><td>Increasing or decreasing index</td></tr><tr><td>Demography</td><td>Reproduction, recruitment and survival</td><td>Juvenile survival probability</td></tr><tr><td>Movement</td><td>Migration and dispersal</td><td>Seasonal movement routes</td></tr><tr><td>Genetics</td><td>Genetic variation and structure</td><td>Population differentiation</td></tr></tbody></table></div>
+<div class="callout"><strong>Critical data-model distinction:</strong> No observation is not the same as confirmed absence. Store at least four states: confirmed presence; surveyed but not detected; not surveyed; and unknown. This is essential for occupancy and distribution modelling.</div>
+<h3>Useful platforms</h3>
+<ul><li><a href="https://www.gbif.org/">GBIF</a> – global occurrences across taxonomic groups and realms.</li><li><a href="https://obis.org/">OBIS</a> – marine occurrences.</li><li><a href="https://biotime.st-andrews.ac.uk/">BioTIME</a> – repeated ecological community surveys and biodiversity time series.</li><li><a href="https://www.iucnredlist.org/">IUCN Red List</a> and European Red Lists – conservation status.</li><li><a href="https://ebird.org/">eBird</a> and <a href="https://www.inaturalist.org/">iNaturalist</a> – citizen observations.</li><li><a href="https://www.movebank.org/">Movebank</a> – animal tracking and movement data.</li></ul>
+<p>BioTIME is especially relevant for historical biodiversity trend analysis because it brings together repeated ecological assemblage surveys with species identities, abundances, locations and sampling information.</p>
+</section>
+
+<section class="section" id="groups">
+<h2>6. Species-specific data and monitoring solutions</h2>
+<div class="table-wrap"><table><thead><tr><th>Species group</th><th>Data sources</th><th>Monitoring methods</th><th>Potential analyses</th></tr></thead><tbody>
+<tr><td>Terrestrial mammals</td><td>GBIF, IUCN, Movebank</td><td>Camera traps, GPS, field surveys</td><td>Density, occupancy, movement</td></tr>
+<tr><td>Freshwater macroinvertebrates</td><td>GBIF, Freshwater Information Platform</td><td>Kick/Surber sampling, eDNA</td><td>Richness, ecological quality, traits</td></tr>
+<tr><td>Fish</td><td>GBIF, OBIS, FishBase</td><td>Electrofishing, nets, acoustics, eDNA</td><td>Abundance, recruitment, distribution</td></tr>
+<tr><td>Reptiles</td><td>GBIF, IUCN</td><td>Transects, visual surveys, cameras</td><td>Distribution, occupancy</td></tr>
+<tr><td>Amphibians</td><td>GBIF, IUCN</td><td>Acoustic surveys, egg surveys, eDNA</td><td>Breeding success, occupancy</td></tr>
+<tr><td>Pollinators</td><td>GBIF, iNaturalist, monitoring schemes</td><td>Transects, pan traps, observations</td><td>Diversity, abundance and trends</td></tr>
+<tr><td>Insects</td><td>GBIF, iNaturalist</td><td>Light, pitfall and Malaise traps</td><td>Richness and abundance</td></tr>
+<tr><td>Flora</td><td>GBIF, Euro+Med</td><td>Vegetation surveys, remote sensing</td><td>Composition and vegetation change</td></tr>
+<tr><td>Soil organisms</td><td>SoilBON, GBIF, research repositories</td><td>Soil cores, metabarcoding</td><td>Soil biodiversity and traits</td></tr>
+<tr><td>Birds</td><td>eBird, EBCC, GBIF</td><td>Point counts, acoustic sensors</td><td>Population trends and migration</td></tr>
+<tr><td>Bats</td><td>EUROBATS, GBIF, national databases</td><td>Acoustic detectors, roost surveys</td><td>Activity, richness and distribution</td></tr>
+</tbody></table></div>
+<h3>Specialized tools</h3>
+<ul><li><a href="https://www.wildlifeinsights.org/">Wildlife Insights</a> and <a href="https://camelotproject.org/">Camelot</a> – camera-trap data and image-based wildlife monitoring.</li><li><a href="https://www.movebank.org/">Movebank</a> – animal tracking and movement.</li><li><a href="https://birdnet.cornell.edu/">BirdNET</a> – automated bird sound identification.</li><li><a href="https://www.wildlifeacoustics.com/">Wildlife Acoustics</a> – acoustic monitoring tools.</li></ul>
+<p>Methods should be selected by taxon and research question. For example, EPT richness and BMWP/ASPT can support freshwater macroinvertebrate assessment; camera-trap occupancy models can support mammal monitoring; and acoustic classification can support bird and bat activity analysis.</p>
+</section>
+
+<section class="section" id="ias">
+<h2>7. Invasive Alien Species (IAS)</h2>
+<p>IAS should be treated as a dedicated information and monitoring category, distinguishing current distribution, potential future distribution, areas vulnerable to invasion and management priority areas.</p>
+<h3>Data sources</h3>
+<ul><li><a href="https://easin.jrc.ec.europa.eu/">EASIN</a> – European Alien Species Information Network.</li><li><a href="https://gd.eppo.int/">EPPO Global Database</a> – pest and organism information.</li><li><a href="https://www.cabi.org/isc/">CABI Invasive Species Compendium</a> – species profiles and impacts.</li><li><a href="https://www.gbif.org/">GBIF</a> – occurrence records.</li><li><a href="https://www.iucn.org/">IUCN</a> and EEA – invasive species and environmental information.</li></ul>
+<div class="table-wrap"><table><thead><tr><th>Analysis</th><th>Method</th><th>Output</th></tr></thead><tbody>
+<tr><td>Detection</td><td>Occurrence and eDNA analysis</td><td>Detection maps</td></tr><tr><td>Distribution</td><td>Spatial analysis</td><td>Current distribution</td></tr><tr><td>Spread trends</td><td>Historical occurrence analysis</td><td>Expansion maps</td></tr><tr><td>Invasion risk</td><td>SDM, MaxEnt, Random Forest</td><td>Potential invasion risk</td></tr><tr><td>Habitat vulnerability</td><td>Habitat suitability analysis</td><td>Vulnerable habitats</td></tr><tr><td>Impact</td><td>Before-after/control-impact and ecological analysis</td><td>Biodiversity impact estimates</td></tr></tbody></table></div>
+</section>
+
+<section class="section" id="habitats">
+<h2>8. Habitat data: inventories and habitat types</h2>
+<h3>Habitat information requirements</h3>
+<ul><li>Habitat inventory and field-survey records.</li><li>Standardized habitat classification and codes.</li><li>Habitat distribution, extent and condition.</li><li>Fragmentation, connectivity and historical change.</li><li>Restoration activities, outcomes and habitat suitability.</li></ul>
+<h3>Core European resources</h3>
+<div class="table-wrap"><table><thead><tr><th>Resource</th><th>Role</th><th>Coverage / products</th></tr></thead><tbody>
+<tr><td><a href="https://eunis.eea.europa.eu/">EUNIS</a></td><td>Common habitat classification</td><td>Terrestrial, freshwater, marine and artificial habitats</td></tr>
+<tr><td><a href="https://www.eea.europa.eu/en/datahub">Natura 2000 / EEA</a></td><td>Protected habitats and species</td><td>Site boundaries and conservation information</td></tr>
+<tr><td><a href="https://land.copernicus.eu/">Copernicus Land Monitoring</a></td><td>Land-cover and land-change products</td><td>CORINE, high-resolution layers, forest, grassland and wetlands</td></tr>
+<tr><td><a href="https://emodnet.ec.europa.eu/en/seabed-habitats">EMODnet Seabed Habitats</a></td><td>Marine habitat inventory</td><td>EUSeaMap and seabed habitat products</td></tr>
+</tbody></table></div>
+<h3>Habitat analytics</h3>
+<div class="table-wrap"><table><thead><tr><th>Question</th><th>Method</th><th>Output</th></tr></thead><tbody>
+<tr><td>Where are habitats?</td><td>Classification and remote sensing</td><td>Habitat maps</td></tr><tr><td>How much habitat exists?</td><td>Area calculation</td><td>Habitat extent</td></tr><tr><td>How has habitat changed?</td><td>Time-series remote sensing</td><td>Change maps</td></tr><tr><td>Is habitat fragmented?</td><td>Landscape metrics</td><td>Fragmentation indicators</td></tr><tr><td>Is habitat suitable?</td><td>Habitat suitability modelling</td><td>Suitability maps</td></tr><tr><td>Where should restoration occur?</td><td>Multi-criteria spatial analysis</td><td>Restoration priority maps</td></tr></tbody></table></div>
+<p>Potential software: QGIS, ArcGIS Pro, Google Earth Engine, GDAL, Rasterio, PostGIS, GRASS GIS and R <code>landscapemetrics</code>.</p>
+</section>
+
+<section class="section" id="citizen">
+<h2>9. Citizen science data</h2>
+<p>Citizen science can expand geographic coverage and observation frequency, especially for readily observable species. It can also support phenology and early detection of invasive species.</p>
+<div class="table-wrap"><table><thead><tr><th>Platform</th><th>Focus</th><th>Data</th></tr></thead><tbody>
+<tr><td><a href="https://www.inaturalist.org/">iNaturalist</a></td><td>General biodiversity</td><td>Observations and photographs</td></tr>
+<tr><td><a href="https://ebird.org/">eBird</a></td><td>Birds</td><td>Checklists, observations and counts</td></tr>
+<tr><td><a href="https://observation.org/">Observation.org</a></td><td>General biodiversity</td><td>Species observations</td></tr>
+<tr><td><a href="https://irecord.org.uk/">iRecord</a></td><td>Biodiversity recording</td><td>Species records and structured surveys</td></tr>
+<tr><td><a href="https://www.butterfly-monitoring.net/">European Butterfly Monitoring Scheme</a></td><td>Butterflies</td><td>Standardized monitoring and trends</td></tr>
+<tr><td><a href="https://plantnet.org/">Pl@ntNet</a></td><td>Plants</td><td>Plant identification and observations</td></tr>
+</tbody></table></div>
+<p>For research in the Netherlands, Observation.org is a particularly relevant citizen-science resource.</p>
+<h3>Potential analyses</h3>
+<ul><li>Species occurrence and seasonal activity.</li><li>Distribution change and invasive species detection.</li><li>Phenology, flowering and migration.</li><li>Pollinator occurrence and spatial monitoring gaps.</li></ul>
+<div class="note"><strong>Sampling-bias warning:</strong> Citizen observations overrepresent accessible areas, popular species and active observers. Address this through sampling-effort correction, spatial thinning, target-group background sampling, observer-level modelling and occupancy approaches where suitable.</div>
+</section>
+
+<section class="section" id="human">
+<h2>10. Human-wildlife interactions</h2>
+<p>This topic connects wildlife ecology with human activities, land use, infrastructure and management.</p>
+<div class="table-wrap"><table><thead><tr><th>Interaction category</th><th>Example data</th><th>Possible analysis</th></tr></thead><tbody>
+<tr><td>Wildlife conflicts</td><td>Livestock predation, crop damage</td><td>Spatial hotspots and risk models</td></tr>
+<tr><td>Wildlife mortality</td><td>Roadkill and railway collisions</td><td>Collision hotspot analysis</td></tr>
+<tr><td>Wildlife movement</td><td>Migration and crossing locations</td><td>Movement and connectivity modelling</td></tr>
+<tr><td>Human disturbance</td><td>Recreation, tourism and noise</td><td>Disturbance-response analysis</td></tr>
+<tr><td>Wildlife disease</td><td>Disease observations and outbreaks</td><td>Spatiotemporal surveillance</td></tr>
+<tr><td>Wildlife management</td><td>Culling, relocation and interventions</td><td>Intervention evaluation</td></tr>
+</tbody></table></div>
+<p>Potential sources include GBIF, Movebank, national wildlife agencies, roadkill databases, agricultural damage-compensation records, wildlife rehabilitation centres and disease surveillance systems.</p>
+<p>Potential tools include QGIS, PostGIS, R packages <code>adehabitatHR</code> and <code>amt</code>, Python <code>movingpandas</code>, Circuitscape and Linkage Mapper.</p>
+</section>
+
+<section class="section" id="agriculture">
+<h2>11. Agricultural production and biodiversity impacts</h2>
+<p>Agricultural land use can influence biodiversity through habitat loss and fragmentation, nutrient inputs, pesticides, water abstraction and other pressures. The platform should connect production and pressure data to ecological observations.</p>
+<h3>Agricultural data requirements and sources</h3>
+<div class="table-wrap"><table><thead><tr><th>Category</th><th>Variables</th><th>Potential source</th></tr></thead><tbody>
+<tr><td>Land use</td><td>Crop type, field boundaries</td><td>IACS/LPIS and national agricultural databases</td></tr>
+<tr><td>Crop production</td><td>Crop type and production volume</td><td><a href="https://ec.europa.eu/eurostat/web/agriculture/database">Eurostat</a></td></tr>
+<tr><td>Livestock</td><td>Livestock numbers and density</td><td>Eurostat and national statistics</td></tr>
+<tr><td>Fertilizers</td><td>Nitrogen and phosphorus inputs</td><td>Eurostat and national datasets</td></tr>
+<tr><td>Pesticides</td><td>Active substances and quantities</td><td>Eurostat and national databases</td></tr>
+<tr><td>Irrigation</td><td>Irrigated area and water consumption</td><td>Eurostat and water authorities</td></tr>
+<tr><td>Landscape structure</td><td>Field size, hedgerows and margins</td><td>Copernicus and national spatial data</td></tr>
+<tr><td>Organic farming</td><td>Organic agricultural area</td><td>Eurostat</td></tr>
+<tr><td>Agricultural interventions</td><td>CAP payments and measures</td><td>European Commission CAP datasets</td></tr>
+</tbody></table></div>
+<p>Field-level IACS/LPIS information can be particularly valuable, although access is often controlled by national authorities.</p>
+<h3>Example: agricultural intensity and pollinator diversity</h3>
+<p><strong>Inputs:</strong> pollinator observations and abundance, field boundaries, crop types, pesticide use, fertilizer inputs, grassland, hedgerows and climate.</p>
+<ol><li>Aggregate agricultural information to a common spatial grid.</li><li>Calculate pollinator richness and abundance.</li><li>Calculate landscape composition and fragmentation.</li><li>Extract environmental predictors and account for sampling effort.</li><li>Fit and validate statistical models.</li><li>Generate biodiversity response and pressure maps.</li></ol>
+<h3>Methods</h3>
+<ul><li>GLM/GAM and correlation analysis – ecological relationships.</li><li>Random Forest – nonlinear prediction and variable importance.</li><li>BACI and Difference-in-Differences – intervention evaluation.</li><li>Spatial regression – spatially structured relationships.</li><li>SDM – species suitability under land-use scenarios.</li><li>Landscape metrics – fragmentation and landscape complexity.</li></ul>
+</section>
+
+<section class="section" id="catalogue">
+<h2>12. Integrated biodiversity data-source catalogue</h2>
+<div class="table-wrap"><table><thead><tr><th>Source</th><th>Terrestrial</th><th>Freshwater</th><th>Marine</th><th>Primary purpose</th></tr></thead><tbody>
+<tr><td>GBIF</td><td>✓</td><td>✓</td><td>✓</td><td>Species occurrences</td></tr>
+<tr><td>OBIS</td><td>—</td><td>—</td><td>✓</td><td>Marine biodiversity</td></tr>
+<tr><td>BioTIME</td><td>✓</td><td>✓</td><td>✓</td><td>Biodiversity time series</td></tr>
+<tr><td>IUCN Red List</td><td>✓</td><td>✓</td><td>✓</td><td>Conservation status</td></tr>
+<tr><td>EUNIS</td><td>✓</td><td>✓</td><td>✓</td><td>Habitat classification</td></tr>
+<tr><td>Natura 2000</td><td>✓</td><td>✓</td><td>✓</td><td>Protected habitats and species</td></tr>
+<tr><td>EMODnet Biology</td><td>—</td><td>—</td><td>✓</td><td>Marine biological observations</td></tr>
+<tr><td>EMODnet Seabed Habitats</td><td>—</td><td>—</td><td>✓</td><td>Marine habitat mapping</td></tr>
+<tr><td>Freshwater Information Platform</td><td>—</td><td>✓</td><td>—</td><td>Freshwater biodiversity</td></tr>
+<tr><td>FishBase</td><td>—</td><td>✓</td><td>✓</td><td>Fish information</td></tr>
+<tr><td>ENA / GenBank / BOLD</td><td>✓</td><td>✓</td><td>✓</td><td>Genetic sequences and barcodes</td></tr>
+<tr><td>iNaturalist / Observation.org</td><td>✓</td><td>✓</td><td>✓</td><td>Citizen science</td></tr>
+<tr><td>Movebank</td><td>✓</td><td>✓</td><td>✓</td><td>Animal tracking</td></tr>
+<tr><td>Copernicus Land Monitoring</td><td>✓</td><td>—</td><td>—</td><td>Land cover and land use</td></tr>
+<tr><td>Copernicus Marine</td><td>—</td><td>—</td><td>✓</td><td>Marine environmental conditions</td></tr>
+<tr><td>WISE Freshwater</td><td>—</td><td>✓</td><td>—</td><td>Water quality</td></tr>
+<tr><td>ERA5</td><td>✓</td><td>✓</td><td>✓</td><td>Climate</td></tr>
+<tr><td>SoilGrids</td><td>✓</td><td>—</td><td>—</td><td>Soil properties</td></tr>
+<tr><td>Eurostat</td><td>✓</td><td>✓</td><td>✓</td><td>Agricultural and environmental statistics</td></tr>
+</tbody></table></div>
+<p class="small">Coverage symbols indicate the main relevance of each source, not exclusive data coverage. Verify dataset-level scope, licensing, resolution, access conditions and update frequency before integration.</p>
+</section>
+
+<section class="section" id="architecture">
+<h2>13. Recommended biodiversity data architecture</h2>
+<p>A federated architecture should connect external data providers, harmonize metadata and observations, retain original data, and expose reusable analytical workflows and products.</p>
+<div class="diagram">
+ <div class="flow">
+  <div class="flowbox"><strong>DATA SOURCES</strong><br>Terrestrial · Freshwater · Marine · eDNA · Citizen science · Sensors · Agriculture</div><div class="arrow">↓</div>
+  <div class="flowbox"><strong>INGESTION & INTEGRATION</strong><br>APIs · OGC services · STAC · ETL · Metadata harvesting · Taxonomy · Validation · Provenance</div><div class="arrow">↓</div>
+  <div class="flowbox"><strong>BIODIVERSITY DATA LAKE</strong><br>S3/MinIO object storage · PostGIS spatial data · Metadata catalogue · Knowledge graph</div><div class="arrow">↓</div>
+  <div class="flowbox"><strong>ANALYTICAL WORKFLOWS</strong><br>eDNA · SDM/MSDM · Indicators · Population trends · Habitat mapping · IAS · Impact assessment</div><div class="arrow">↓</div>
+  <div class="flowbox"><strong>RESEARCH APPLICATIONS</strong><br>Dashboards · Maps · Inventories · Monitoring · Assessment reports · Decision support</div>
+ </div>
+</div>
+<h3>Suggested technology stack</h3>
+<div class="table-wrap"><table><thead><tr><th>Component</th><th>Technology</th><th>Responsibility</th></tr></thead><tbody>
+<tr><td>Data ingestion</td><td>Python, Airflow</td><td>Data acquisition and ETL</td></tr>
+<tr><td>Workflow orchestration</td><td>Nextflow, Argo Workflows</td><td>Reproducible scientific workflows</td></tr>
+<tr><td>HPC execution</td><td>Slurm</td><td>Computationally intensive analysis</td></tr>
+<tr><td>Object storage</td><td>S3, MinIO</td><td>Sequences, images, audio and raster data</td></tr>
+<tr><td>Spatial database</td><td>PostgreSQL, PostGIS</td><td>Species, habitat and monitoring geodata</td></tr>
+<tr><td>Metadata catalogue</td><td>OpenMetadata</td><td>Data discovery, metadata and lineage</td></tr>
+<tr><td>Geospatial catalogue</td><td>STAC</td><td>Earth-observation asset discovery</td></tr>
+<tr><td>Knowledge graph</td><td>GraphDB, Neo4j</td><td>Species, habitats, ecosystems and pressures</td></tr>
+<tr><td>API</td><td>FastAPI</td><td>Programmatic data access</td></tr>
+<tr><td>Identity and access</td><td>Keycloak</td><td>User and organization access</td></tr>
+<tr><td>Research notebooks</td><td>JupyterHub</td><td>Interactive analysis</td></tr>
+<tr><td>GIS and visualization</td><td>QGIS, GeoServer</td><td>Spatial analysis and map services</td></tr>
+<tr><td>Monitoring</td><td>Prometheus, Grafana</td><td>Platform monitoring</td></tr>
+<tr><td>Portal</td><td>React or Vue</td><td>Researcher interface</td></tr>
+</tbody></table></div>
+<div class="callout"><strong>Architecture principle:</strong> Keep original source datasets, harmonized datasets, analytical outputs, derived indicators and research products distinct. Preserve provenance so derived results never obscure or replace source observations.</div>
+</section>
+
+<section class="section" id="standards">
+<h2>14. Data standards and interoperability</h2>
+<div class="table-wrap"><table><thead><tr><th>Standard</th><th>Purpose</th><th>Application</th></tr></thead><tbody>
+<tr><td>Darwin Core</td><td>Biodiversity information exchange</td><td>Species occurrence and sampling events</td></tr>
+<tr><td>EML</td><td>Ecological metadata</td><td>Research dataset descriptions</td></tr>
+<tr><td>MIxS</td><td>Sequence metadata</td><td>eDNA and genomics</td></tr>
+<tr><td>ABCD</td><td>Biological collection data</td><td>Museum and collection records</td></tr>
+<tr><td>DwC-A</td><td>Biodiversity data exchange package</td><td>GBIF publishing</td></tr>
+<tr><td>INSPIRE</td><td>European spatial interoperability</td><td>Environmental spatial datasets</td></tr>
+<tr><td>OGC API Features</td><td>Geospatial feature access</td><td>Species and habitat APIs</td></tr>
+<tr><td>STAC</td><td>Geospatial asset cataloguing</td><td>Satellite imagery and derived products</td></tr>
+<tr><td>SensorThings API</td><td>Sensor observations</td><td>Acoustic and environmental sensors</td></tr>
+<tr><td>PROV-O</td><td>Data provenance</td><td>Research reproducibility</td></tr>
+<tr><td>RO-Crate</td><td>Research object packaging</td><td>Workflows, datasets and outputs</td></tr>
+</tbody></table></div>
+<h3>Minimum species observation data model</h3>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Description</th></tr></thead><tbody>
+<tr><td>occurrenceID</td><td>Unique observation identifier</td></tr><tr><td>scientificName / taxonID</td><td>Species name and taxonomic identifier</td></tr><tr><td>eventDate</td><td>Observation or sampling date</td></tr><tr><td>decimalLatitude / decimalLongitude</td><td>Coordinates</td></tr><tr><td>coordinateUncertaintyInMeters</td><td>Location uncertainty</td></tr><tr><td>basisOfRecord</td><td>Human observation, specimen, machine observation, etc.</td></tr><tr><td>occurrenceStatus</td><td>Present or absent, with survey context</td></tr><tr><td>organismQuantity / organismQuantityType</td><td>Count, biomass, percentage and unit</td></tr><tr><td>samplingProtocol</td><td>Survey or observation method</td></tr><tr><td>datasetID / institutionCode</td><td>Source and data provider</td></tr><tr><td>identificationVerificationStatus</td><td>Identification confidence or validation state</td></tr><tr><td>associatedMedia / associatedSequences</td><td>Image, audio or sequence references</td></tr>
+</tbody></table></div>
+<p>For eDNA, add sample ID, sample material, collection method, genetic marker, primer, sequencing platform, laboratory, pipeline and reference-database versions, taxonomic assignment confidence, and control results.</p>
+</section>
+
+<section class="section" id="mapping">
+<h2>15. Requirements mapped to analytical solutions</h2>
+<div class="table-wrap"><table><thead><tr><th>Requirement</th><th>Required data</th><th>Analytical solution</th><th>Expected output</th></tr></thead><tbody>
+<tr><td>Three-realm biodiversity</td><td>Species, habitats, environment</td><td>Integrated biodiversity analysis</td><td>Realm-based inventory</td></tr>
+<tr><td>Freshwater/marine eDNA</td><td>Sequences, samples, metadata</td><td>Metabarcoding</td><td>Molecular species inventory</td></tr>
+<tr><td>Biotic and abiotic data</td><td>Species and environmental variables</td><td>Ecological modelling</td><td>Environmental relationships</td></tr>
+<tr><td>Local biodiversity</td><td>Species and abundance</td><td>Diversity indicators</td><td>Local assessment</td></tr>
+<tr><td>Presence and distribution</td><td>Occurrence records</td><td>Spatial analysis and SDM</td><td>Distribution maps</td></tr>
+<tr><td>Species trends and populations</td><td>Repeated surveys and counts</td><td>Time-series and population models</td><td>Trend and population indicators</td></tr>
+<tr><td>Invasive species</td><td>IAS records and predictors</td><td>Spread and risk modelling</td><td>Detection and risk maps</td></tr>
+<tr><td>Taxonomic groups</td><td>Group-specific observations</td><td>Occupancy, abundance and trait analysis</td><td>Taxon-specific indicators</td></tr>
+<tr><td>Habitat inventory</td><td>Field surveys and spatial layers</td><td>Classification and change detection</td><td>Habitat maps</td></tr>
+<tr><td>Citizen science</td><td>Observations and metadata</td><td>Validation and bias correction</td><td>Expanded coverage</td></tr>
+<tr><td>Human-wildlife interactions</td><td>Tracking and conflict records</td><td>Movement and hotspot analysis</td><td>Interaction maps</td></tr>
+<tr><td>Agricultural impact</td><td>Production, pressure and biodiversity data</td><td>Statistical and spatial modelling</td><td>Pressure-impact assessment</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" id="workflows">
+<h2>16. Reusable research workflows</h2>
+<p>Develop reusable workflows that can be configured for different taxa, ecosystems, regions and research questions instead of building a separate pipeline for every species group.</p>
+<div class="table-wrap"><table><thead><tr><th>Workflow</th><th>Main input</th><th>Processing</th><th>Output</th></tr></thead><tbody>
+<tr><td>WF01 Biodiversity integration</td><td>GBIF, OBIS, national data</td><td>Taxonomic and spatial harmonization</td><td>Integrated occurrence database</td></tr>
+<tr><td>WF02 eDNA analysis</td><td>Sequences and sample metadata</td><td>QC, ASV generation, taxonomic assignment</td><td>eDNA inventory</td></tr>
+<tr><td>WF03 Species distribution</td><td>Occurrences and environment</td><td>SDM/MSDM and validation</td><td>Distribution maps</td></tr>
+<tr><td>WF04 Population monitoring</td><td>Repeated surveys</td><td>Trend and population estimation</td><td>Population indicators</td></tr>
+<tr><td>WF05 Biodiversity assessment</td><td>Species and abundance</td><td>Richness, diversity and functional analysis</td><td>Biodiversity indicators</td></tr>
+<tr><td>WF06 Invasive species</td><td>IAS observations and predictors</td><td>Distribution and invasion risk</td><td>Risk maps</td></tr>
+<tr><td>WF07 Habitat mapping</td><td>Imagery and field observations</td><td>Classification and change detection</td><td>Habitat inventory</td></tr>
+<tr><td>WF08 Citizen science</td><td>Observations and metadata</td><td>Validation and bias correction</td><td>Harmonized observations</td></tr>
+<tr><td>WF09 Agricultural impact</td><td>Agriculture and biodiversity</td><td>Statistical and spatial modelling</td><td>Pressure-impact assessment</td></tr>
+<tr><td>WF10 Human-wildlife interaction</td><td>Tracking and conflict records</td><td>Movement and hotspot analysis</td><td>Interaction maps</td></tr>
+</tbody></table></div>
+<h3>Example: species distribution modelling workflow</h3>
+<div class="diagram"><div class="flow">
+<div class="flowbox">Species occurrence data</div><div class="arrow">↓</div><div class="flowbox">Taxonomic harmonization and quality control</div><div class="arrow">↓</div><div class="flowbox">Sampling-bias assessment</div><div class="arrow">↓</div><div class="flowbox">Environmental predictor preparation and alignment</div><div class="arrow">↓</div><div class="flowbox">Model training and spatial validation</div><div class="arrow">↓</div><div class="flowbox">Spatial prediction and uncertainty assessment</div><div class="arrow">↓</div><div class="flowbox">Suitability maps, indicators and research outputs</div>
+</div></div>
+<p>Candidate algorithms include MaxEnt, Random Forest, GAM, boosted regression trees, ensemble SDMs and Bayesian hierarchical models. A suitability prediction should not be presented as a population abundance estimate.</p>
+</section>
+
+<section class="section" id="roadmap">
+<h2>17. Suggested implementation priorities</h2>
+<div class="table-wrap"><table><thead><tr><th>Phase</th><th>Objective</th><th>Core capabilities</th></tr></thead><tbody>
+<tr><td><strong>1. Data integration</strong></td><td>Establish a searchable catalogue</td><td>GBIF, OBIS, EUNIS, IUCN, environmental data and metadata harmonization</td></tr>
+<tr><td><strong>2. Biodiversity assessment</strong></td><td>Deliver core analytical products</td><td>Species distribution, richness, Shannon, Simpson, habitat inventory, IAS</td></tr>
+<tr><td><strong>3. Advanced monitoring</strong></td><td>Integrate automated and molecular monitoring</td><td>eDNA, acoustic sensors, camera traps, genetics and population trends</td></tr>
+<tr><td><strong>4. Integrated assessment</strong></td><td>Support decision and impact assessment</td><td>Agricultural impacts, human-wildlife interactions, climate, restoration and scenarios</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" id="recommendations">
+<h2>18. Final recommendations: what the platform should deliver</h2>
+<h3>Eight functional modules</h3>
+<div class="table-wrap"><table><thead><tr><th>Module</th><th>Functionality</th><th>Priority</th></tr></thead><tbody>
+<tr><td>1. Biodiversity Data Catalogue</td><td>Search, discover and integrate biodiversity datasets</td><td>Very high</td></tr>
+<tr><td>2. Species Information System</td><td>Taxonomy, presence, distribution, abundance and trends</td><td>Very high</td></tr>
+<tr><td>3. Habitat Information System</td><td>Inventories, classification, condition and mapping</td><td>Very high</td></tr>
+<tr><td>4. Environmental Information System</td><td>Climate, soil, water and marine conditions</td><td>Very high</td></tr>
+<tr><td>5. Molecular Biodiversity System</td><td>eDNA, metabarcoding and genetic information</td><td>High</td></tr>
+<tr><td>6. Biodiversity Monitoring System</td><td>Camera traps, acoustic sensors, citizen science and field surveys</td><td>High</td></tr>
+<tr><td>7. Biodiversity Analytics</td><td>SDM, MSDM, indicators, population trends and IAS modelling</td><td>Very high</td></tr>
+<tr><td>8. Ecological Impact Assessment</td><td>Agriculture, human-wildlife interactions and ecosystem pressures</td><td>High</td></tr>
+</tbody></table></div>
+<h3>Researcher-facing functionality</h3>
+<ul><li>Interactive biodiversity map and dataset discovery.</li><li>Species taxonomy, occurrence and trend search.</li><li>Habitat inventories and distribution layers.</li><li>Climate, soil, water and marine environmental exploration.</li><li>Historical biodiversity monitoring and local indicators.</li><li>eDNA processing and molecular biodiversity workflows.</li><li>SDM/MSDM, invasive species and impact-analysis workflows.</li><li>Spatial and temporal comparison between research locations.</li><li>Workflow registry and reproducible research outputs.</li></ul>
+<h3>Three complementary dimensions for platform design</h3>
+<div class="grid">
+<div class="card"><h3>Dimension 1 · Ecological realm</h3><p>Terrestrial · Freshwater · Marine · Transitional ecosystems such as coasts, wetlands and estuaries.</p></div>
+<div class="card"><h3>Dimension 2 · Information type</h3><p>Species · Genetics · Habitats · Ecosystems · Environmental conditions · Human pressures.</p></div>
+<div class="card"><h3>Dimension 3 · Research activity</h3><p>Discovery · Monitoring · SDM · Population analysis · Habitat assessment · Indicators · Impact assessment · Conservation and restoration.</p></div>
+</div>
+<div class="callout"><strong>Overall conclusion:</strong> The most valuable outcome is not simply a biodiversity database. It is an integrated biodiversity research environment connecting observations, genetics, habitats, environmental conditions, human pressures and reproducible analytical workflows to support biodiversity assessment, monitoring, prediction and conservation decisions.</div>
+</section>
+
+<section class="section" id="references">
+<h2>Further reading and key resources</h2>
+<ul>
+<li><a href="https://www.gbif.org/standards">GBIF data standards</a> – biodiversity interoperability and publishing.</li>
+<li><a href="https://docs.gbif.org/publishing-dna-derived-data/en/">GBIF guide to publishing DNA-derived data</a> – eDNA and biodiversity data integration.</li>
+<li><a href="https://doi.org/10.1111/geb.70003">BioTIME 2.0 (2025)</a> – expanded biodiversity time-series database.</li>
+<li><a href="https://eunis.eea.europa.eu/">EUNIS</a> – European habitat classification.</li>
+<li><a href="https://emodnet.ec.europa.eu/en/biology">EMODnet Biology</a> – marine biological observations.</li>
+<li><a href="https://emodnet.ec.europa.eu/en/seabed-habitats">EMODnet Seabed Habitats</a> – marine habitat mapping.</li>
+<li><a href="https://freshwaterplatform.eu/index.php/biodiversity-related-data-sources.html">Freshwater Information Platform data sources</a> – freshwater biodiversity resources.</li>
+<li><a href="https://www.eea.europa.eu/">European Environment Agency</a> – European environment and biodiversity data.</li>
+<li><a href="https://rdmkit.elixir-europe.org/biodiversity">ELIXIR RDMkit: Biodiversity</a> – biodiversity research data management.</li>
+<li><a href="https://www.biodiversa.eu/">Biodiversa+</a> – biodiversity research and monitoring resources.</li>
+</ul>
+<p class="small">This page is a research and architecture synthesis. Dataset availability, licensing, geographic coverage, update frequency, taxonomic scope and access restrictions should be checked at the individual source before operational use.</p>
+</section>
+</main>
+</div>
+<footer>Question 1 · Biodiversity Data Research · Single-page reference document</footer>
+</body>
+</html>

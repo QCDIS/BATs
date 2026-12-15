@@ -1,0 +1,10 @@
+<script>
+// Open the "Habitat Type Maps" page first (as in the mock-up) unless the URL already names a page.
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.location.hash) return;
+  var links = document.querySelectorAll(".navbar .nav-link");
+  for (var i = 0; i < links.length; i++) {
+    if (links[i].textContent.trim() === "Habitat Type Maps") { links[i].click(); break; }
+  }
+});
+</script>

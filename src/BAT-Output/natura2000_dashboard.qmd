@@ -1,0 +1,266 @@
+---
+title: "Natura2000"
+format:
+  dashboard:
+    logo: assets/bmd_logo.svg
+    theme: [cosmo, assets/theme.scss]
+    embed-resources: true
+    nav-buttons: []
+    include-after-body: assets/default_page.html
+params:
+  data: "data/natura2000_dashboard.json"
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+# Every value on this page comes from the JSON file in params$data. It is read once, at
+# render time; the rendered HTML (embed-resources: true) holds the data itself and does
+# not load the JSON or any other dataset when opened.
+suppressPackageStartupMessages({
+  library(jsonlite)
+  library(sf)
+  library(leaflet)
+  library(DT)
+  library(ggplot2)
+  library(htmltools)
+})
+
+# ---- settings ---------------------------------------------------------------
+TEAL        <- "#0e7aa8"
+BASEMAPS    <- c("Administrative Boundaries" = "Esri.WorldGrayCanvas",
+                 "Satellite Imagery"         = "Esri.WorldImagery")
+FILL_ALPHA  <- 0.85
+CHART_FONT  <- 12
+# -----------------------------------------------------------------------------
+
+d    <- fromJSON(params$data, simplifyVector = TRUE)
+raw  <- fromJSON(params$data, simplifyVector = FALSE)   # geometry kept as GeoJSON lists
+kpi  <- d$kpis
+fmt  <- function(x) format(x, big.mark = ",", scientific = FALSE, trim = TRUE)
+kval <- function(i) trimws(paste(fmt(kpi$value[i]), kpi$unit[i]))
+vbox <- function(i) list(icon = kpi$icon[i], color = kpi$color[i], value = kval(i))
+
+as_sf <- function(geojson) {
+  st_read(toJSON(geojson, auto_unbox = TRUE, digits = NA), quiet = TRUE)
+}
+
+habitat_map <- function(geojson, tbl, overlay) {
+  shp <- as_sf(geojson)
+  shp <- merge(shp, tbl[, c("code", "habitat", "color", "area_km2", "share_pct")], by = "code")
+  boundary <- as_sf(raw$site_boundary)
+  popup <- sprintf("<b>%s</b> %s<br>%s km&sup2; (%s %%)",
+                   htmlEscape(shp$code), htmlEscape(shp$habitat),
+                   fmt(shp$area_km2), fmt(shp$share_pct))
+  m <- leaflet(options = leafletOptions(zoomSnap = 0.25))
+  for (nm in names(BASEMAPS)) m <- addProviderTiles(m, BASEMAPS[[nm]], group = nm)
+  m |>
+    addPolygons(data = shp, group = overlay, fillColor = ~color, fillOpacity = FILL_ALPHA,
+                color = "#ffffff", weight = 0.3, popup = popup,
+                label = ~paste(code, habitat),
+                highlightOptions = highlightOptions(weight = 2, color = "#222222",
+                                                    bringToFront = TRUE)) |>
+    addPolylines(data = boundary, color = "#555555", weight = 1.2, group = overlay) |>
+    addLayersControl(baseGroups = names(BASEMAPS), overlayGroups = overlay,
+                     options = layersControlOptions(collapsed = FALSE)) |>
+    addScaleBar(position = "bottomleft",
+                options = scaleBarOptions(imperial = TRUE, maxWidth = 70))
+}
+
+metrics_table <- function(tbl, extra = NULL) {
+  show <- data.frame(
+    Code = tbl$code,
+    Habitat = tbl$habitat,
+    `Area (km²)` = sprintf("%.1f", tbl$area_km2),
+    `Share (%)` = sprintf("%.1f", tbl$share_pct),
+    Species = tbl$species,
+    Occurrences = tbl$occurrences,
+    check.names = FALSE)
+  if (!is.null(extra)) show <- cbind(show, extra)
+  swatch <- sprintf('<span class="swatch" style="background:%s"></span>%s',
+                    tbl$color, htmlEscape(show$Code))
+  show$Code <- swatch
+  datatable(show, rownames = FALSE, escape = FALSE, class = "metrics compact",
+            fillContainer = TRUE,
+            options = list(dom = "t", paging = FALSE, ordering = TRUE, info = FALSE,
+                           columnDefs = list(list(className = "dt-right", targets = 2:5))))
+}
+
+theme_dash <- theme_minimal(base_size = CHART_FONT) +
+  theme(panel.grid.major.x = element_blank(), panel.grid.minor = element_blank(),
+        plot.title.position = "plot")
+```
+
+# Species Lists
+
+## Row {height=30%}
+
+```{r}
+#| title: Species by group
+#| fig-width: 6
+#| fig-height: 2.4
+grp <- aggregate(cbind(species = 1, occurrences = d$species$occurrences) ~ d$species$group,
+                 FUN = sum)
+names(grp)[1] <- "group"
+grp$group <- reorder(grp$group, grp$species)
+ggplot(grp, aes(species, group)) +
+  geom_col(fill = TEAL, width = 0.7) +
+  geom_text(aes(label = species), hjust = -0.3, size = 3.5) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.15))) +
+  labs(x = "Species in list", y = NULL) +
+  theme_dash + theme(panel.grid.major.y = element_blank())
+```
+
+```{r}
+#| title: Occurrence records by group
+#| fig-width: 6
+#| fig-height: 2.4
+grp$group <- reorder(grp$group, grp$occurrences)
+ggplot(grp, aes(occurrences, group)) +
+  geom_col(fill = "#2fb36b", width = 0.7) +
+  geom_text(aes(label = fmt(occurrences)), hjust = -0.15, size = 3.5) +
+  scale_x_continuous(labels = fmt, expand = expansion(mult = c(0, 0.2))) +
+  labs(x = "Occurrence records", y = NULL) +
+  theme_dash + theme(panel.grid.major.y = element_blank())
+```
+
+## Row
+
+```{r}
+#| title: Species list
+sp <- d$species
+datatable(
+  data.frame(`Scientific name` = sprintf("<i>%s</i>", htmlEscape(sp$scientific_name)),
+             `Common name` = sp$vernacular_name, Group = sp$group,
+             Occurrences = sp$occurrences, Habitats = sp$habitats,
+             `EU annex` = sp$eu_annex, IUCN = sp$iucn_category, check.names = FALSE),
+  rownames = FALSE, escape = FALSE, class = "metrics compact", fillContainer = TRUE,
+  filter = "top",
+  options = list(dom = "ft", paging = FALSE, info = FALSE,
+                 order = list(list(3, "desc"))))
+```
+
+# Habitat Type Maps
+
+## Row {height=25%}
+
+```{r}
+#| content: valuebox
+#| title: !expr kpi$title[1]
+vbox(1)
+```
+
+```{r}
+#| content: valuebox
+#| title: !expr kpi$title[2]
+vbox(2)
+```
+
+```{r}
+#| content: valuebox
+#| title: !expr kpi$title[3]
+vbox(3)
+```
+
+```{r}
+#| content: valuebox
+#| title: !expr kpi$title[4]
+vbox(4)
+```
+
+## Row {height=75%}
+
+### Column {.tabset width=50%}
+
+```{r}
+#| title: EUNIS Map
+habitat_map(raw$eunis$geometry, d$eunis$table, "EUNIS Habitats")
+```
+
+```{r}
+#| title: Annex I Map
+habitat_map(raw$annex1$geometry, d$annex1$table, "Annex I Habitats")
+```
+
+### Column {.tabset width=50%}
+
+```{r}
+#| title: EUNIS Metrics
+metrics_table(d$eunis$table)
+```
+
+```{r}
+#| title: Annex I Metrics
+a1 <- d$annex1$table
+metrics_table(a1, data.frame(EUNIS = a1$eunis, Priority = ifelse(a1$priority, "Yes", "")))
+```
+
+# Sampling and Data Quality
+
+## Row {height=55%}
+
+### Column {width=60%}
+
+```{r}
+#| title: GBIF occurrence records per year
+#| fig-width: 8
+#| fig-height: 3.6
+yr <- d$sampling$occurrences_by_year
+ggplot(yr, aes(year, occurrences)) +
+  geom_col(fill = TEAL, width = 0.75) +
+  scale_y_continuous(labels = fmt, expand = expansion(mult = c(0, 0.05))) +
+  labs(x = NULL, y = "Occurrence records") +
+  theme_dash
+```
+
+### Column {width=40%}
+
+```{r}
+#| title: Basis of record
+#| fig-width: 5
+#| fig-height: 3.6
+br <- d$sampling$basis_of_record
+br$basis <- reorder(br$basis, br$occurrences)
+ggplot(br, aes(occurrences, basis)) +
+  geom_col(fill = "#2fb36b", width = 0.7) +
+  geom_text(aes(label = fmt(occurrences)), hjust = -0.15, size = 3.5) +
+  scale_x_continuous(labels = fmt, expand = expansion(mult = c(0, 0.25))) +
+  labs(x = "Occurrence records", y = NULL) +
+  theme_dash + theme(panel.grid.major.y = element_blank())
+```
+
+## Row {height=45%}
+
+```{r}
+#| title: Data quality indicators
+q <- d$sampling$quality
+datatable(
+  data.frame(Indicator = q$indicator,
+             Value = ifelse(q$unit == "%", sprintf("%.1f %%", q$value),
+                            paste(vapply(q$value, fmt, ""), q$unit))),
+  rownames = FALSE, class = "metrics compact", fillContainer = TRUE,
+  options = list(dom = "t", paging = FALSE, ordering = FALSE, info = FALSE,
+                 columnDefs = list(list(className = "dt-right", targets = 1))))
+```
+
+# About
+
+## Row
+
+```{r}
+#| title: About
+src <- d$about$sources
+tagList(
+  tags$p(tags$b(d$meta$site_name), sprintf("(%s)", d$meta$site_code), "—",
+         d$meta$provider),
+  lapply(d$about$paragraphs, tags$p),
+  tags$h5("Data sources"),
+  tags$ul(lapply(seq_len(nrow(src)), function(i)
+    tags$li(tags$a(href = src$url[i], target = "_blank", src$name[i])))),
+  tags$p(class = "text-muted small",
+         sprintf("%s Data file generated %s.", d$meta$note, d$meta$generated))
+)
+```

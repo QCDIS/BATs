@@ -1,0 +1,75 @@
+/*-- scss:defaults --*/
+$web-font-path: false;
+$primary: #0e7aa8;
+$success: #2fb36b;
+$body-bg: #f4f6f7;
+$navbar-bg: #ffffff;
+$navbar-fg: #4a4a4a;
+$navbar-hl: #0e7aa8;
+$font-family-sans-serif: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+/*-- scss:rules --*/
+// Navbar: white bar, teal title, active page underlined
+.navbar {
+  border-bottom: 2px solid #0e7aa8;
+  box-shadow: none;
+}
+.navbar .navbar-title,
+.navbar-brand { color: #1a8a9a !important; font-size: 1.35rem; }
+.navbar img.navbar-logo { max-height: 34px; }
+.navbar .nav-link { color: #4a4a4a; font-size: 1.02rem; padding: .9rem 1rem !important; }
+.navbar .nav-link.active {
+  color: #0e7aa8 !important;
+  background: #eef6f8;
+  border-bottom: 3px solid #0e7aa8;
+}
+
+// Value boxes: uppercase caption, bold number
+.bslib-value-box .value-box-title {
+  text-transform: uppercase;
+  font-size: .78rem;
+  letter-spacing: .03em;
+}
+.bslib-value-box .value-box-value { font-weight: 700; }
+.bslib-value-box { border-radius: 4px; }
+
+// Tabset cards: light blue header strip, uppercase tab labels
+.card.tabset .card-header,
+.tabset > .card-header {
+  background: #dfeef3;
+}
+.card .nav-tabs .nav-link {
+  text-transform: uppercase;
+  font-weight: 600;
+  font-size: .85rem;
+  letter-spacing: .03em;
+  color: #1a8a9a;
+}
+.card .nav-tabs .nav-link.active { color: #222; background: #fff; }
+.card-header { font-weight: 600; }
+
+// Metrics tables
+table.dataTable.metrics thead th {
+  color: #1a8a9a;
+  text-transform: uppercase;
+  font-size: .78rem;
+  font-weight: 700;
+  border-bottom: 1px solid #cfdfe5;
+}
+table.dataTable.metrics tbody td { font-size: .9rem; vertical-align: middle; }
+table.dataTable.metrics tbody tr:nth-child(even) { background: #f3f5f6; }
+.swatch {
+  display: inline-block;
+  width: .8em; height: .8em;
+  margin-right: .4em;
+  border: 1px solid rgba(0, 0, 0, .25);
+  vertical-align: baseline;
+}
+
+// Value boxes take their background from the JSON (hex colour); keep text and icon white
+.bslib-value-box,
+.bslib-value-box .value-box-title,
+.bslib-value-box .value-box-value,
+.bslib-value-box .value-box-showcase,
+.bslib-value-box .bi { color: #ffffff !important; }
+.bslib-value-box .value-box-showcase { padding-top: .75rem; }

@@ -52,7 +52,8 @@ and each can be changed per run (see [Input parameters](#input-parameters)). Oth
 
 The same flow is drawn in [`habitat_diversity_analysis.drawio`](habitat_diversity_analysis.drawio), which opens in
 draw.io / diagrams.net. Page 1 shows the run flow, with its inputs, error exits and outputs; page 2 maps every
-function by code section.
+function by code section. Page 3, "Run flow (simplified)", is a one-line summary for reports: inputs → prepare →
+seabed morphology → habitat classes → habitat diversity → outputs. It has a white background and no function names.
 
 ```
 AOI (bbox or GeoJSON, EPSG:4326)
@@ -398,7 +399,7 @@ docker run --rm --name bmd-bat-marine-habitat-diversity --network none --entrypo
 | File | Purpose |
 |---|---|
 | `habitat_diversity_analysis.py` | the tool |
-| `habitat_diversity_analysis.drawio` | draw.io diagram of the tool: run flow (page 1) and function map (page 2) |
+| `habitat_diversity_analysis.drawio` | draw.io diagram of the tool: run flow (page 1), function map (page 2), simplified run flow for reports (page 3) |
 | `Dockerfile`, `requirements.txt`, `.dockerignore` | image `bmd-bat-marine-habitat-diversity:1.0.0` (python:3.12-slim-bookworm, non-root uid 1000) |
 | `data/sample_iroise/` | offline sample (EMODnet bathymetry, EUSeaMap polygons, Bio-ORACLE layers) for the Iroise Sea; provenance in `SOURCE.md` |
 | `tests/` | unit, integration and independent output checks |

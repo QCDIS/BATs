@@ -42,7 +42,7 @@ parameter is listed under [Parameters](#parameters) and in the
 
 ### Part 1: from reads to an ASV/OTU table with taxonomy (`pema_edna.py`)
 
-![Data flow of pema_edna.py](pema_edna.drawio.png)
+![Data flow of pema_edna.py](pema_edna.drawio-1.%20Run%20flow.png)
 
 The diagram, with the function behind every step, is [pema_edna.drawio](pema_edna.drawio). Open it in draw.io /
 diagrams.net; the PNG above is its export.
@@ -526,7 +526,7 @@ attached, 2 x 250 bp reads, 0.3 % substitution errors, two samples of known comp
 | `tests/validate_outputs.py` | independent checks of the outputs -> `validation_report.md` |
 | `validation_runs/` | `<run>/` outputs, `<run>.log`, `build.log`, `validate.log`, `validation_report.md`, `commands_and_results.txt` |
 | `edna_biodiversity.py` | composition, diversity, detections and occurrences from the results (single file; numpy, matplotlib) |
-| `pema_edna.drawio`, `edna_biodiversity.drawio` (+ `.drawio.png`) | data-flow diagrams of the two scripts (draw.io source and PNG export) |
+| `pema_edna.drawio` (+ `-1. Run flow.png`, `-3. Overview (report).png`), `edna_biodiversity.drawio` (+ `.drawio.png`) | data-flow diagrams of the two scripts (draw.io source and PNG exports; `pema_edna.drawio` also has a simplified overview tab for reports) |
 | [`DOCS-PEMA.md`](DOCS-PEMA.md), [`DOCS-PEMA.drawio`](DOCS-PEMA.drawio) (+ `.drawio.png`) | reference to the original PEMA v3.0.0 Nextflow pipeline (`../BIO-PEMA`) and its workflow diagram, with a mapping to `pema_edna.py` |
 | `run_biodiversity_validation.sh` | its in-Docker validation -> `biodiversity_runs/` |
 | `REPORT.md` | its task, plan, implementation and the steps carried out |

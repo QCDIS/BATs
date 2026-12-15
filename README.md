@@ -26,7 +26,7 @@ Every BAT folder also has a `REPORT.md` (plan, design decisions and implementati
 The analysis BATs also have a one-page `DESCRIPTION.md` (overview, current status, methods, inputs and outputs, policy relevance and planned updates) for readers who
 want the tool in brief: [BAT-SDM_MPAEU](./src/BAT-SDM_MPAEU/DESCRIPTION.md), [BAT-eDNA_PEMA](./src/BAT-eDNA_PEMA/DESCRIPTION.md),
 [BAT-marine_habitat_diversity](./src/BAT-marine_habitat_diversity/DESCRIPTION.md), [BAT-temporal_trends](./src/BAT-temporal_trends/DESCRIPTION.md),
-[BAT-Policy](./src/BAT-Policy/DESCRIPTION.md) and [BAT-CAPTAIN](./src/BAT-CAPTAIN/DESCRIPTION.md).
+[BAT-Policy](./src/BAT-Policy/DESCRIPTION.md), [BAT-CAPTAIN](./src/BAT-CAPTAIN/DESCRIPTION.md) and [BAT-Viewer](./src/BAT-Viewer/DESCRIPTION.md).
 Tunable values (thresholds, defaults, file names, map styling) are named constants in a settings block near the
 top of each script, so they can be changed in one place.
 

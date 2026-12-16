@@ -340,3 +340,67 @@ def test_region_words_exclude_ocean_wide_localities():
     assert not hit("Dutch part of the Caribbean Sea")
     b = sv.region_words({"msfd_region": "Baltic Sea", "msfd_subregion": "", "iho_seas": ["Kattegat"]}, "DE")
     assert any(x in "german part of the baltic sea" for x in b) and any(x in "kiel bay" for x in b)
+
+
+def test_msfd_bht_and_cycles():
+    assert sv.msfd_bht("MD52") == "Offshore circalittoral sand"
+    assert sv.msfd_bht("MB12") == "Infralittoral rock and biogenic reef"
+    assert sv.msfd_bht("ME65") == "Upper bathyal sediment"
+    assert sv.msfd_bht("MH") == "" and sv.msfd_bht("X12") == ""
+    assert sv.msfd_cycle(2011) == "before 2012" and sv.msfd_cycle(2012) == "2012-2017"
+    assert sv.msfd_cycle(2023) == "2018-2023" and sv.msfd_cycle(2025) == "2024-2029"
+
+
+def test_msfd_module_tables():
+    inv = pd.DataFrame({"aphiaid": pd.array([1, 2, 3, 4], dtype="Int64"),
+                        "class": ["Aves", "Teleostei", "Bivalvia", "Mammalia"], "records": [5, 3, 2, 1]})
+    cons = pd.DataFrame({"aphiaid": [1, 4]})
+    nis = pd.DataFrame({"aphiaid": [3], "species": ["Ensis leei"], "nis_status": ["alien in region"],
+                        "first_year": [2019]})
+    rec = pd.DataFrame({"year": [2010, 2015, 2019, 2019]})
+    hab = pd.DataFrame({"code": ["MD52", "MC52", "unmapped"], "area_km2": [6.0, 3.0, 1.0],
+                        "share_pct": [60.0, 30.0, 10.0]})
+    m = sv.msfd_module(inv, cons, nis, rec, hab)
+    g = m["tables"]["msfd_species_groups"].set_index("msfd_group")
+    assert g.loc["birds", "listed_species"] == 1 and g.loc["other", "nis_species"] == 1
+    assert list(g.index) == sv.MSFD_GROUP_ORDER
+    c = m["tables"]["nis_per_cycle"].set_index("cycle")
+    assert c.loc["2018-2023", "nis_first_recorded"] == 1 and c.loc["2018-2023", "records_all_species"] == 2
+    assert c.loc["before 2012", "records_all_species"] == 1
+    b = m["tables"]["msfd_broad_habitats"].set_index("bht")
+    assert b.loc["Offshore circalittoral sand", "area_km2"] == 6.0 and "unmapped" not in b.index
+
+
+def test_characteristic_subtypes_reported_separately():
+    char = pd.DataFrame([dict(eunis_code="MB5", aphiaid=1, scientific_name="A a", rank="species", roles="key",
+                              sources="S", n_sources=1, region="all"),
+                         dict(eunis_code="MB5311", aphiaid=2, scientific_name="B b", rank="species",
+                              roles="characteristic", sources="S", n_sources=1, region="Baltic Sea"),
+                         dict(eunis_code="MB5312", aphiaid=1, scientific_name="A a", rank="species",
+                              roles="characteristic", sources="S", n_sources=1, region="Baltic Sea")])
+    cs = sv.characteristic_for_site(char, ["MB53"], ["Baltic Sea", ""])
+    lv = dict(zip(cs["aphiaid"], cs["match_level"]))
+    assert lv == {1: "class or parent", 2: "sub-type"}        # species 1 is not repeated as a sub-type
+    inv = pd.DataFrame({"aphiaid": pd.array([2], dtype="Int64"), "genus": ["B"], "records": [4], "last_year": [2020]})
+    out, summ = sv.characteristic_match(cs, inv, pd.DataFrame({"accepted_aphiaid": []}), pd.Series([], dtype=object))
+    r = summ.iloc[0]
+    assert (r["n_expected"], r["n_recorded_site"], r["n_subtype_species"], r["n_subtype_recorded"]) == (1, 0, 1, 1)
+
+
+def test_worms_distribution_failure_does_not_stop_the_run(tmp_path, monkeypatch):
+    w = sv.Worms("http://invalid", tmp_path / "w.json", 5)
+
+    def fake_get(path, params=None):
+        if path.endswith("/2"):
+            raise RuntimeError("request failed after 6 attempts: HTTP Error 500")
+        return [{"locality": "North Sea", "establishmentMeans": "Alien"}]
+    monkeypatch.setattr(w, "_get", fake_get)
+    d = w.distributions([1, 2])
+    assert d["1"] and d["2"] is None and w.failed == {"2"} and "2" not in w.c["dist"]
+
+
+def test_geom_json_survives_invalid_polygon():
+    from shapely.geometry import Polygon
+    bow = Polygon([(0, 0), (1, 1), (1, 0), (0, 1), (0, 0)])       # self-intersecting
+    gj = sv.geom_json(bow)
+    assert gj["type"] in ("Polygon", "MultiPolygon", "GeometryCollection")

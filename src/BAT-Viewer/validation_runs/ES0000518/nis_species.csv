@@ -1,0 +1,36 @@
+aphiaid,species,class,nis_status,localities,records,first_year,last_year,new_in_period,union_list,jrc_status,easin_status,easin_first_eu
+103732,Ciona intestinalis,Ascidiacea,alien in region,Spanish part of the Balearic Sea,34,2002,2008,False,False,not listed,A,
+145634,Hypnea musciformis,Florideophyceae,alien in region,French part of the Mediterranean Sea - Western Basin; Mediterranean Sea - Western Basin,4,2001,2004,False,False,not listed,not listed,
+135479,Physalia physalis,Hydrozoa,alien in region,Algerian part of the Mediterranean Sea - Western Basin; Italian part of the Mediterranean Sea - Western Basin,1,2018,2018,False,False,not listed,not listed,
+144472,Caulerpa racemosa,Ulvophyceae,alien in region,Algerian part of the Mediterranean Sea - Western Basin; Italian part of the Mediterranean Sea - Western Basin; Mediterranean Sea - Western Basin; Spanish part of the Balearic Sea,1,2008,2008,False,False,not listed,A,
+145079,Codium bursa,Ulvophyceae,alien elsewhere,Mediterranean Sea Area,93,2001,2010,False,False,not listed,not listed,
+126761,Blennius ocellaris,Teleostei,alien elsewhere,Ukrainian part of the Black Sea,89,2001,2016,False,False,not listed,not listed,
+149898,Parastichopus regalis,Holothuroidea,alien elsewhere,Portuguese part of the North Atlantic Ocean,53,2001,2010,False,False,not listed,not listed,
+103717,Ascidia virginea,Ascidiacea,alien elsewhere,Israeli part of the Gulf of Aqaba; Israeli part of the Mediterranean Sea - Eastern Basin,29,2004,2008,False,False,not listed,not listed,
+103862,Botryllus schlosseri,Ascidiacea,alien elsewhere,Alaskan part of the The Coastal Waters of Southeast Alaska and British Columbia; Alexander Bay; Arafura Sea; Argentinean Exclusive Economic Zone; Argentinean part of the South Atlantic Ocean,28,2002,2008,False,False,not listed,C,PT:1970
+127232,Dactylopterus volitans,Teleostei,alien elsewhere,Ukrainian part of the Black Sea,19,2001,2008,False,False,not listed,not listed,
+107420,Pilumnus spinifer,Malacostraca,alien elsewhere,Sweden,17,2005,2008,False,False,not listed,A,SE:2005
+135305,Pelagia noctiluca,Scyphozoa,alien elsewhere,Syrian part of the Mediterranean Sea - Eastern Basin,16,2004,2007,False,False,not listed,not listed,
+127233,Peristedion cataphractum,Teleostei,alien elsewhere,Yemeni part of the Arabian Sea,8,2001,2010,False,False,not listed,not listed,
+103719,Ascidiella scabra,Ascidiacea,alien elsewhere,Argentinean part of the South Atlantic Ocean,7,2004,2005,False,False,not listed,not listed,
+127160,Solea solea,Teleostei,alien elsewhere,Chinese part of the Yellow Sea,6,2001,2007,False,False,not listed,not listed,
+126285,Conger conger,Teleostei,alien elsewhere,Ukrainian part of the Black Sea,6,2001,2008,False,False,not listed,not listed,
+103926,Styela canopus,Ascidiacea,alien elsewhere,Adriatic Sea; Angolan part of the South Atlantic Ocean; Belizean part of the Caribbean Sea; Bermudian part of the North Atlantic Ocean; Brazilian part of the South Atlantic Ocean,6,2004,2005,False,False,not listed,A,
+126888,Gobius cruentatus,Teleostei,alien elsewhere,Ukrainian part of the Black Sea,5,2002,2005,False,False,not listed,A,
+126422,Sardinella aurita,Teleostei,alien elsewhere,Ukrainian part of the Black Sea,5,2002,2005,False,False,not listed,A,
+145285,Peyssonnelia rosa-marina,Florideophyceae,alien elsewhere,Turkey,4,2004,2007,False,False,not listed,not listed,
+130969,Sabella spallanzanii,Polychaeta,alien elsewhere,Australian Exclusive Economic Zone; Australian part of the Bass Strait; Australian part of the Great Australian Bight; Banda Sea; New Zealand part of the South Pacific Ocean,2,2006,2008,False,False,not listed,A,ES:2005
+140389,Bolinus brandaris,Gastropoda,alien elsewhere,Spain - Demarcación Marina Noratlántica,2,2005,2006,False,False,not listed,A,ES:1981
+145093,Codium vermilara,Ulvophyceae,alien elsewhere,Europe,2,2004,2006,False,False,not listed,not listed,
+103718,Ascidiella aspersa,Ascidiacea,alien elsewhere,Angolan part of the South Atlantic Ocean; Argentinean part of the South Atlantic Ocean; Australian Exclusive Economic Zone; Australian part of the Bass Strait; Australian part of the Great Australian Bight,2,2004,2004,False,False,not listed,A,IT:1828
+145908,Sphaerococcus coronopifolius,Florideophyceae,alien elsewhere,North Sea,2,2004,2007,False,False,not listed,C,SE:1990
+126975,Dicentrarchus labrax,Teleostei,alien elsewhere,Black Sea,1,2021,2021,True,False,not listed,not listed,
+140396,Hexaplex trunculus,Gastropoda,alien elsewhere,Azores Exclusive Economic Zone; Spain - Demarcación Marina Noratlántica,1,2001,2001,False,False,not listed,A,PT:1919
+138961,Calyptraea chinensis,Gastropoda,alien elsewhere,Atlantic Europe; North Sea; United Kingdom; United Kingdom part of the Celtic Sea,1,2002,2002,False,False,not listed,A,UK:1957
+145369,Dictyota fasciola,Phaeophyceae,alien elsewhere,Mediterranean Sea Area,1,2001,2001,False,False,not listed,not listed,
+145782,Plocamium cartilagineum,Florideophyceae,alien elsewhere,Mediterranean Sea Area,1,2004,2004,False,False,not listed,not listed,
+148791,Anas platyrhynchos,Aves,alien elsewhere,Macquarie Island,1,2014,2014,False,False,not listed,not listed,
+106272,Penilia avirostris,Branchiopoda,alien elsewhere,Canadian part of the Gulf of St. Lawrence; Swedish part of the Kattegat; Swedish part of the Skagerrak,1,2024,2024,True,False,not listed,A,
+426075,Cakile maritima,Magnoliopsida,alien elsewhere,Argentinean part of the South Atlantic Ocean; Uruguayan part of the South Atlantic Ocean,1,2021,2021,True,False,not listed,not listed,
+626059,Pyropia leucosticta,Bangiophyceae,alien elsewhere,Mediterranean Sea Area,1,2001,2001,False,False,not listed,C,UK:1813
+840627,Tripos furca,Dinophyceae,alien elsewhere,Chinese part of the Yellow Sea,1,2024,2024,True,False,not listed,not listed,

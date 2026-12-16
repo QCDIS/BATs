@@ -1,0 +1,12 @@
+code,habitat,member_state,region,status_ms,site_country
+1110,Sandbanks which are slightly covered by sea water all the time,ES,MED,U1+,True
+1110,Sandbanks which are slightly covered by sea water all the time,ES,MMED,U1+,True
+1120,Posidonia beds (Posidonion oceanicae),ES,MED,U1=,True
+1120,Posidonia beds (Posidonion oceanicae),ES,MMED,U1=,True
+1130,Estuaries,ES,MED,U1x,True
+1150,Coastal lagoons,ES,MED,U1x,True
+1150,Coastal lagoons,ES,MMED,U1x,True
+1160,Large shallow inlets and bays,ES,MED,XX,True
+1160,Large shallow inlets and bays,ES,MMED,XX,True
+1170,Reefs,ES,MED,XX,True
+1170,Reefs,ES,MMED,XX,True

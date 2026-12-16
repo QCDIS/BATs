@@ -1,0 +1,127 @@
+# BMD Argo workflow: BAT-Viewer for one marine Natura 2000 site (PLAN.md section 1.1, decision D9).
+#
+#   viewer (bmd-bat-viewer)     site_viewer.py: OBIS/GBIF records, EUSeaMap habitats, Annex I, listed and
+#                               non-indigenous species, policy modules -> tables, layers, dashboard.json
+#   -> brief (bmd-bat-policy)   policy_aggregator.py --viewer: site brief (brief.json, brief.md)
+#   -> ui (bmd-bat-viewer-ui)   render_ui.R: <SITE>_dashboard.html, <SITE>_brief.pdf, site_picker.html
+#
+# Images: the local tags of this repository. Replace them with the BMD registry tags before submitting.
+# Egress needed (viewer step only; brief and ui run offline): api.obis.org, api.gbif.org, www.marinespecies.org
+# (WoRMS), ows.emodnet-seabedhabitats.eu (EUSeaMap WFS), ows.emodnet-humanactivities.eu (Natura 2000 WFS, only for
+# sites outside the bundled catalogue). The rendered pages load basemap tiles (Esri, OpenStreetMap, EMODnet) when
+# they are opened, not during the run.
+# GBIF credentials (only for sites with > 100,000 GBIF records): an optional Kubernetes Secret named
+# "bat-viewer-gbif" with keys GBIF_USER, GBIF_PWD, GBIF_EMAIL. Without it the GBIF search API is used.
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  generateName: bmd-bat-viewer-
+spec:
+  arguments:
+    parameters:
+      - name: site
+        description: Marine Natura 2000 site code (356 bundled; others are looked up in the EEA Natura 2000 WFS)
+        value: "DE1123491"
+      - name: start_year
+        description: First year of occurrence records (inclusive)
+        value: "2000"
+      - name: end_year
+        description: Last year of occurrence records (inclusive)
+        value: "2025"
+      - name: modules
+        description: Policy modules (hd_bd, ias, msfd, wfd, nrl, gbf)
+        value: "hd_bd,ias,msfd,wfd,nrl,gbf"
+      - name: max_uncertainty_m
+        description: Records with a smaller coordinate uncertainty (m) are linked to a habitat polygon
+        value: "100"
+
+  artifactGC:
+    forceFinalizerRemoval: true
+  podGC:
+    strategy: OnWorkflowSuccess
+
+  entrypoint: main-workflow
+
+  templates:
+    - name: main-workflow
+      steps:
+        - - name: viewer
+            template: viewer
+        - - name: brief
+            template: brief
+            arguments:
+              artifacts:
+                - name: viewer
+                  from: "{{steps.viewer.outputs.artifacts.viewer}}"
+        - - name: ui
+            template: ui
+            arguments:
+              artifacts:
+                - name: viewer
+                  from: "{{steps.viewer.outputs.artifacts.viewer}}"
+                - name: policy
+                  from: "{{steps.brief.outputs.artifacts.policy}}"
+
+    # 1. Analysis for the site (network)
+    - name: viewer
+      container:
+        image: "bmd-bat-viewer:0.2.0"
+        env:
+          - {name: VIEWER_SITE, value: "{{workflow.parameters.site}}"}
+          - {name: VIEWER_START_YEAR, value: "{{workflow.parameters.start_year}}"}
+          - {name: VIEWER_END_YEAR, value: "{{workflow.parameters.end_year}}"}
+          - {name: VIEWER_MODULES, value: "{{workflow.parameters.modules}}"}
+          - {name: VIEWER_MAX_UNCERTAINTY_M, value: "{{workflow.parameters.max_uncertainty_m}}"}
+          - {name: VIEWER_SAVE_SOURCES, value: "true"}
+          - {name: VIEWER_OUTPUT_DIR, value: "/output"}
+          - name: GBIF_USER
+            valueFrom: {secretKeyRef: {name: bat-viewer-gbif, key: GBIF_USER, optional: true}}
+          - name: GBIF_PWD
+            valueFrom: {secretKeyRef: {name: bat-viewer-gbif, key: GBIF_PWD, optional: true}}
+          - name: GBIF_EMAIL
+            valueFrom: {secretKeyRef: {name: bat-viewer-gbif, key: GBIF_EMAIL, optional: true}}
+      outputs:
+        artifacts:
+          - name: viewer
+            path: /output
+            archive:
+              none: {}
+
+    # 2. Site brief (offline)
+    - name: brief
+      inputs:
+        artifacts:
+          - name: viewer
+            path: "/runs/{{workflow.parameters.site}}"
+      container:
+        image: "bmd-bat-policy:1.0.0"
+        env:
+          - {name: POL_VIEWER, value: "{{workflow.parameters.site}}=/runs/{{workflow.parameters.site}}"}
+          - {name: POL_OUTPUT_DIR, value: "/output"}
+      outputs:
+        artifacts:
+          - name: policy
+            path: /output
+            archive:
+              none: {}
+
+    # 3. Dashboard, brief PDF and site picker (offline)
+    - name: ui
+      inputs:
+        artifacts:
+          - name: viewer
+            path: "/runs/{{workflow.parameters.site}}"
+          - name: policy
+            path: /runs/policy
+      container:
+        image: "bmd-bat-viewer-ui:0.2.0"
+        env:
+          - {name: UI_VIEWER, value: "{{workflow.parameters.site}}=/runs/{{workflow.parameters.site}}"}
+          - {name: UI_BRIEFS, value: "/runs/policy"}
+          - {name: UI_OUTPUT, value: "/out"}
+      outputs:
+        artifacts:
+          - name: dashboard
+            path: /out
+            archive:
+              none: {}

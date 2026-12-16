@@ -1,0 +1,4 @@
+pressure,layer,features,area_km2,length_km,share_pct,examples,geometry
+Dredge spoil dumping,emodnet:dredgespoilpoly,7,0.212,0,0.17,,Polygon
+Dredging,emodnet:dredging,4,0,0,0,,Point
+Munition dump sites,emodnet:munitionspoly,2,28.405,0,23.06,,Polygon

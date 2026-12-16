@@ -1,0 +1,6 @@
+code,habitat,member_state,region,status_ms,site_country
+1110,Sandbanks which are slightly covered by sea water all the time,NL,MATL,U1+,True
+1110,Sandbanks which are slightly covered by sea water all the time,UK,MATL,U1+,False
+1110,Sandbanks which are slightly covered by sea water all the time,UK,MATL,U1=,False
+1110,Sandbanks which are slightly covered by sea water all the time,DE,MATL,U2=,False
+1110,Sandbanks which are slightly covered by sea water all the time,DK,MATL,U2=,False

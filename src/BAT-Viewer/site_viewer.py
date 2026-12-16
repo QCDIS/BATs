@@ -48,7 +48,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-__version__ = "0.1.0"   # prototype
+__version__ = "0.2.0"   # Phases 1-7 (after the approved prototype 0.1.0)
 LOG = logging.getLogger("site_viewer")
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
@@ -71,10 +71,10 @@ EQUAL_AREA = "EPSG:3035"                                       # ETRS89-LAEA, us
 # ---- defaults of the user parameters --------------------------------------------------------------------------------
 DEFAULT_START_YEAR = 2000
 DEFAULT_SOURCES = "obis,gbif"
-DEFAULT_MODULES = "hd_bd,ias"                  # prototype modules; msfd, wfd, nrl, gbf are planned (PLAN.md)
+DEFAULT_MODULES = "hd_bd,ias,msfd,wfd,nrl,gbf"   # PLAN.md section 2 (MS24-MS27)
 ALL_MODULES = ["hd_bd", "ias", "msfd", "wfd", "nrl", "gbf"]
-IMPLEMENTED_MODULES = ["hd_bd", "ias"]
-DEFAULT_MAX_UNCERTAINTY_M = 100.0              # PLAN.md Q5: becomes 'auto' (map resolution) once known
+IMPLEMENTED_MODULES = ["hd_bd", "ias", "msfd", "wfd", "nrl", "gbf"]
+DEFAULT_MAX_UNCERTAINTY_M = 100.0              # = EUSeaMap 2025 model grid, 0.00104 deg ~ 100 m (PLAN.md Q5)
 DEFAULT_MISSING_UNCERTAINTY = "exclude"
 DEFAULT_MAX_RECORDS = 200_000
 DEFAULT_TIMEOUT_S = 120
@@ -90,6 +90,17 @@ EUNIS_CODES_CSV = DATA / "eunis_marine_2022_codes.csv"
 CROSSWALK_CSV = DATA / "eunis_annex1_crosswalk.csv"
 ANNEX1_CSV = DATA / "annex1_habitat_types.csv"
 CHARACTERISTIC_CSV = DATA / "characteristic_species.csv"
+NRR_GROUPS_CSV = DATA / "nrr_habitat_groups.csv"          # Nature Restoration Regulation Annex II (marine)
+NRR_SPECIES_CSV = DATA / "nrr_annex3_species.csv"         # Nature Restoration Regulation Annex III
+RL_HABITATS_CSV = DATA / "red_list_habitats_marine.csv"   # European Red List of Habitats <-> EUNIS 2022
+RL_SPECIES_CSV = DATA / "red_list_species_europe.csv"     # European Red Lists of species 2006-2017
+NIS_JRC_CSV = DATA / "nis_baseline_jrc.csv"               # JRC MSFD-NIS lists per subregion
+EASIN_CSV = DATA / "easin_marine.csv"                     # EASIN marine catalogue
+NATIONAL_AREAS_CSV = DATA / "national_marine_areas.csv"   # EEZ and marine Natura 2000 network per Member State
+SDF_SPECIES_CSV = DATA / "sdf_species.csv"                # Standard Data Forms: species of the bundled sites
+SDF_HABITATS_CSV = DATA / "sdf_habitats.csv"              # Standard Data Forms: habitat types (when available)
+ART17_SPECIES_CSV = DATA / "art17_species_regions.csv"    # Art. 17 assessments per Member State and region (when available)
+ART17_HABITATS_CSV = DATA / "art17_habitats_regions.csv"
 
 # ---- algorithm settings ---------------------------------------------------------------------------------------------
 GBIF_SEARCH_CAP = 100_000             # GBIF search API: offset + limit <= 100,000
@@ -146,6 +157,19 @@ REGION_LOCALITIES = {
     "Macaronesia": ["Azores", "Madeira", "Canary"],
 }
 ROLE_ORDER = ["characteristic", "key", "typical"]
+# ---- MSFD (Commission Decision (EU) 2017/848) --------------------------------------------------------------------------
+# Species groups of D1 (Annex, Table 1), from the WoRMS class of each species
+MSFD_GROUPS = {"Aves": "birds", "Mammalia": "mammals", "Reptilia": "reptiles", "Cephalopoda": "cephalopods",
+               **{c: "fish" for c in ("Teleostei", "Actinopteri", "Actinopterygii", "Elasmobranchii", "Holocephali",
+                                      "Myxini", "Petromyzonti", "Cladistii", "Coelacanthi")}}
+MSFD_GROUP_ORDER = ["birds", "mammals", "reptiles", "fish", "cephalopods", "other"]
+MSFD_CYCLE_START, MSFD_CYCLE_YEARS = 2012, 6     # assessment cycles 2012-2017, 2018-2023, 2024-2029 (D2C1)
+# Broad habitat types (Annex, Table 2) from the EUNIS 2019 zone letter and substrate digit (same rule as BAT-Policy)
+EUNIS_ZONE = {"A": "Littoral", "B": "Infralittoral", "C": "Circalittoral", "D": "Offshore circalittoral",
+              "E": "Upper bathyal", "F": "Lower bathyal", "G": "Abyssal"}
+EUNIS_SUBSTRATE = {"1": "rock and biogenic reef", "2": "rock and biogenic reef", "3": "coarse sediment",
+                   "4": "mixed sediment", "5": "sand", "6": "mud"}
+EUNIS_DEEP_ZONES, EUNIS_ROCK_SUBSTRATES = "EFG", "12"
 WORMS_MATCH_TYPES = ("exact",)        # WoRMS name matches accepted (no phonetic / near matches)
 WORMS_KEEP = ("AphiaID", "valid_AphiaID", "valid_name", "scientificname", "rank", "status", "match_type",
               "isMarine", "isBrackish", "isFreshwater", "isTerrestrial")
@@ -162,7 +186,8 @@ OUT = {
 }
 SOURCES_DIR = "sources"                       # --save-sources writes the raw inputs here
 SOURCE_FILES = {"site": "site.geojson", "obis": "obis_records.csv", "gbif": "gbif_records.csv",
-                "habitats": "euseamap.geojson", "worms": "worms.json", "meta": "sources_meta.json"}
+                "habitats": "euseamap.geojson", "worms": "worms.json", "meta": "sources_meta.json",
+                "extras": "extras.json"}
 
 EXIT_OK, EXIT_ERROR, EXIT_INPUT, EXIT_NOTFOUND = 0, 1, 2, 3
 USER_AGENT = f"bmd-bat-viewer/{__version__}"
@@ -192,7 +217,7 @@ def str2bool(v) -> bool:
 
 
 def uncertainty_value(v):
-    """--max-uncertainty-m: a positive number of metres (or 'auto' = the default until PLAN.md Q5 is answered)."""
+    """--max-uncertainty-m: a positive number of metres, or 'auto' = the EUSeaMap 2025 grid (~100 m)."""
     if str(v).strip().lower() == "auto":
         return DEFAULT_MAX_UNCERTAINTY_M
     x = float(v)
@@ -212,6 +237,8 @@ PARAMS = [
      f"Policy modules (implemented: {', '.join(IMPLEMENTED_MODULES)}; planned: msfd, wfd, nrl, gbf)", None),
     ("eusm_level", "--eusm-level", "VIEWER_EUSM_LEVEL", str, DEFAULT_EUSM_LEVEL,
      "EUSeaMap WFS generalisation level", ["full", "200", "400", "800"]),
+    ("habitat_maps", "--habitat-maps", "VIEWER_HABITAT_MAPS", str, "euseamap,annex1,survey",
+     "Habitat sources: euseamap (always), annex1 (EMODnet Annex I maps), survey (EMODnet survey maps)", None),
     ("max_uncertainty_m", "--max-uncertainty-m", "VIEWER_MAX_UNCERTAINTY_M", uncertainty_value,
      DEFAULT_MAX_UNCERTAINTY_M, "Records with a smaller coordinate uncertainty are linked to a habitat", None),
     ("missing_uncertainty", "--missing-uncertainty", "VIEWER_MISSING_UNCERTAINTY", str, DEFAULT_MISSING_UNCERTAINTY,
@@ -804,6 +831,7 @@ def deduplicate(rec: pd.DataFrame, log: list) -> pd.DataFrame:
 # =====================================================================================================================
 class Worms:
     """WoRMS REST client with a JSON cache (names -> records, ids -> records, ids -> distributions)."""
+    FAILED = object()
 
     def __init__(self, url, cache_file: Path | None, timeout, offline=False):
         self.url, self.cache_file, self.timeout, self.offline = url, cache_file, timeout, offline
@@ -814,6 +842,7 @@ class Worms:
             except ValueError:
                 LOG.warning("WoRMS cache %s unreadable; starting empty", cache_file)
         self.calls = 0
+        self.failed = set()          # AphiaIDs whose distribution could not be fetched in this run
 
     def save(self, path: Path | None = None):
         """Write the cache to `path`, or back to the cache file. An offline cache (read from a saved sources folder,
@@ -886,9 +915,21 @@ class Worms:
         todo = [i for i in ids if i not in self.c["dist"]]
         if todo and not self.offline:
             LOG.info("WoRMS: distributions of %d species", len(todo))
+
+            def one(x):
+                # a taxon whose distribution WoRMS cannot serve (e.g. HTTP 500 on every retry, seen for AphiaID
+                # 127246 on 2026-12-16) must not stop the run: it is reported and not cached, so it is retried later
+                try:
+                    return self._get(f"AphiaDistributionsByAphiaID/{x}")
+                except RuntimeError as exc:
+                    LOG.warning("WoRMS distribution of AphiaID %s unavailable: %s", x, str(exc)[:120])
+                    return self.FAILED
             with ThreadPoolExecutor(WORMS_WORKERS) as ex:
-                for i, res in zip(todo, ex.map(lambda x: self._get(f"AphiaDistributionsByAphiaID/{x}"), todo)):
-                    self.c["dist"][i] = res or []
+                for i, res in zip(todo, ex.map(one, todo)):
+                    if res is self.FAILED:
+                        self.failed.add(i)
+                    else:
+                        self.c["dist"][i] = res or []
         return {i: self.c["dist"].get(i) for i in ids}
 
 
@@ -1248,17 +1289,23 @@ def merge_characteristic(rows: pd.DataFrame, accepted: dict | None = None) -> pd
 
 
 def characteristic_for_site(char: pd.DataFrame, site_codes: list[str], regions: list[str]) -> pd.DataFrame:
-    """Rows of the merged list that apply to the site: code is the class or one of its parents, and the row's region
-    is 'all' or the site's MSFD region or subregion."""
+    """Rows of the merged list that apply to the site, for regions 'all' or the site's MSFD region / subregion.
+
+    match_level 'class or parent': listed for the mapped class or one of its parents (expected in the class);
+    'sub-type': listed for a finer code below the mapped class (e.g. HELCOM HUB biotopes MB5311 under a EUSeaMap
+    class MB53), so characteristic of a habitat the class may contain. Both are reported, separately."""
     if char.empty:
-        return char.assign(class_code="")
+        return char.assign(class_code="", match_level="")
     reg_ok = char["region"].isin(["all"] + [r for r in regions if r])
     rows = []
     for code in site_codes:
         anc = set(eunis_ancestors(code))
-        sub = char[reg_ok & char["eunis_code"].isin(anc)]
-        rows.append(sub.assign(class_code=code))
-    return pd.concat(rows, ignore_index=True) if rows else char.iloc[0:0].assign(class_code="")
+        up = char[reg_ok & char["eunis_code"].isin(anc)]
+        down = char[reg_ok & char["eunis_code"].str.startswith(code) & (char["eunis_code"] != code)]
+        down = down[~down["aphiaid"].isin(set(up["aphiaid"]))].drop_duplicates("aphiaid")
+        rows.append(up.assign(class_code=code, match_level="class or parent"))
+        rows.append(down.assign(class_code=code, match_level="sub-type"))
+    return pd.concat(rows, ignore_index=True) if rows else char.iloc[0:0].assign(class_code="", match_level="")
 
 
 def characteristic_match(cs: pd.DataFrame, inv: pd.DataFrame, rec: pd.DataFrame, hab_link: pd.Series):
@@ -1267,7 +1314,7 @@ def characteristic_match(cs: pd.DataFrame, inv: pd.DataFrame, rec: pd.DataFrame,
         return cs.assign(recorded_site=pd.Series(dtype=bool), records_site=pd.Series(dtype=int),
                          last_year=pd.Series(dtype=float), recorded_in_class=pd.Series(dtype=bool)), \
             pd.DataFrame(columns=["class_code", "n_expected", "n_recorded_site", "n_recorded_in_class",
-                                  "share_recorded_pct"])
+                                  "n_subtype_species", "n_subtype_recorded", "share_recorded_pct"])
     recorded = set(inv["aphiaid"].dropna().astype(int))
     genera = set(inv["genus"].dropna().astype(str))
     n_by = inv.set_index(inv["aphiaid"].astype("Int64"))["records"].to_dict()
@@ -1286,9 +1333,14 @@ def characteristic_match(cs: pd.DataFrame, inv: pd.DataFrame, rec: pd.DataFrame,
     in_class = {(c, int(a)) for c, a in linked[["hab", "accepted_aphiaid"]].dropna().itertuples(index=False)}
     out["recorded_in_class"] = out.apply(
         lambda r: pd.notna(r["aphiaid"]) and (r["class_code"], int(r["aphiaid"])) in in_class, axis=1)
-    summ = (out.groupby("class_code")
-            .agg(n_expected=("aphiaid", "nunique"),
-                 n_recorded_site=("recorded_site", "sum"), n_recorded_in_class=("recorded_in_class", "sum"))
+    if "match_level" not in out.columns:
+        out["match_level"] = "class or parent"
+    lvl = out["match_level"] == "class or parent"
+    g = out.assign(exp=lvl, sub=~lvl, rec_exp=lvl & out["recorded_site"], rec_sub=~lvl & out["recorded_site"],
+                   rec_cls=lvl & out["recorded_in_class"])
+    summ = (g.groupby("class_code")
+            .agg(n_expected=("exp", "sum"), n_recorded_site=("rec_exp", "sum"), n_recorded_in_class=("rec_cls", "sum"),
+                 n_subtype_species=("sub", "sum"), n_subtype_recorded=("rec_sub", "sum"))
             .reset_index())
     summ["share_recorded_pct"] = 100 * summ["n_recorded_site"] / summ["n_expected"].clip(lower=1)
     return out, summ
@@ -1385,6 +1437,11 @@ def ias_tables(inv, rec, union, worms: Worms, regions: dict, site: Site, args):
                      "nis_status": "alien in region" if here else "alien elsewhere",
                      "localities": "; ".join(here) if here else "; ".join(sorted({d.get("locality") or "" for d in alien})[:5]),
                      "records": r.records, "first_year": r.first_year, "last_year": r.last_year})
+    for r in inv.itertuples():                      # distributions WoRMS could not serve: status unknown
+        if pd.notna(r.aphiaid) and str(int(r.aphiaid)) in getattr(worms, "failed", set()):
+            rows.append({"aphiaid": r.aphiaid, "species": r.species, "class": "",
+                         "nis_status": "status unknown (WoRMS error)", "localities": "",
+                         "records": r.records, "first_year": r.first_year, "last_year": r.last_year})
     nis = pd.DataFrame(rows, columns=[c for c in ncols if c not in ("new_in_period", "union_list")])
     if not nis.empty:
         nis["class"] = nis["aphiaid"].map(dict(zip(inv["aphiaid"], inv["class"])))
@@ -1397,6 +1454,63 @@ def ias_tables(inv, rec, union, worms: Worms, regions: dict, site: Site, args):
     tl = (here.groupby("first_year").size().reindex(range(args.start_year, args.end_year + 1), fill_value=0)
           .rename("new_nis").reset_index().rename(columns={"first_year": "year", "index": "year"}))
     return u.reset_index(drop=True), nis, tl
+
+
+def msfd_bht(code: str) -> str:
+    """EUNIS 2019 marine code -> MSFD broad habitat type (Decision 2017/848, Table 2); '' when not derivable.
+
+    Copied from BAT-Policy's policy_aggregator.msfd_bht (BATs stay self-contained)."""
+    code = str(code)
+    if len(code) < 3 or code[0] != "M" or code[1] not in EUNIS_ZONE or not code[2].isdigit():
+        return ""
+    zone, sub = EUNIS_ZONE[code[1]], code[2]
+    if code[1] in EUNIS_DEEP_ZONES:
+        return f"{zone} {'rock and biogenic reef' if sub in EUNIS_ROCK_SUBSTRATES else 'sediment'}"
+    return f"{zone} {EUNIS_SUBSTRATE[sub]}" if sub in EUNIS_SUBSTRATE else ""
+
+
+def msfd_cycle(year) -> str:
+    """Year -> MSFD assessment cycle label, e.g. 2019 -> '2018-2023'; years before 2012 -> 'before 2012'."""
+    y = int(year)
+    if y < MSFD_CYCLE_START:
+        return f"before {MSFD_CYCLE_START}"
+    c0 = MSFD_CYCLE_START + (y - MSFD_CYCLE_START) // MSFD_CYCLE_YEARS * MSFD_CYCLE_YEARS
+    return f"{c0}-{c0 + MSFD_CYCLE_YEARS - 1}"
+
+
+def msfd_module(inv, cons, nis, rec, hab) -> dict:
+    """MSFD tables for the site (MS25): D1 species groups, D2 NIS first recorded per assessment cycle (D2C1
+    analogue, with the records per cycle as an effort column), D6 extent per broad habitat type."""
+    out = {}
+    g = inv.assign(msfd_group=inv["class"].map(MSFD_GROUPS).fillna("other"))
+    listed = set(cons["aphiaid"].dropna().astype(int)) if len(cons) else set()
+    nis_ids = set(nis.loc[nis["nis_status"] == "alien in region", "aphiaid"].dropna().astype(int)) if len(nis) else set()
+    g["listed"] = g["aphiaid"].map(lambda a: pd.notna(a) and int(a) in listed)
+    g["nis"] = g["aphiaid"].map(lambda a: pd.notna(a) and int(a) in nis_ids)
+    grp = (g.groupby("msfd_group").agg(species=("aphiaid", "nunique"), records=("records", "sum"),
+                                       listed_species=("listed", "sum"), nis_species=("nis", "sum"))
+           .reindex(MSFD_GROUP_ORDER).fillna(0).astype(int).reset_index())
+    out["msfd_species_groups"] = grp
+    # D2: NIS (alien in region) by the cycle of their first record in the site; records per cycle = effort
+    here = nis[nis["nis_status"] == "alien in region"] if len(nis) else nis
+    cyc_rec = rec["year"].map(msfd_cycle).value_counts() if len(rec) else pd.Series(dtype=int)
+    cyc_nis = here["first_year"].map(msfd_cycle).value_counts() if len(here) else pd.Series(dtype=int)
+    cycles = sorted(set(cyc_rec.index) | set(cyc_nis.index), key=lambda c: (not c.startswith("before"), c))
+    out["nis_per_cycle"] = pd.DataFrame({"cycle": cycles,
+                                         "nis_first_recorded": [int(cyc_nis.get(c, 0)) for c in cycles],
+                                         "records_all_species": [int(cyc_rec.get(c, 0)) for c in cycles],
+                                         "species": [", ".join(sorted(here.loc[here["first_year"].map(msfd_cycle) == c,
+                                                                               "species"])) for c in cycles]})
+    # D6: extent per broad habitat type
+    h = hab[~hab["code"].isin(["unmapped"])].assign(bht=lambda d: d["code"].map(msfd_bht).replace("", "not derivable"))
+    bht = (h.groupby("bht").agg(area_km2=("area_km2", "sum"), share_pct=("share_pct", "sum"),
+                                eunis=("code", lambda c: ";".join(c))).reset_index()
+           .sort_values("area_km2", ascending=False))
+    out["msfd_broad_habitats"] = bht
+    kpis = {"msfd_groups_with_species": int((grp["species"] > 0).sum()),
+            "msfd_broad_habitat_types": int((bht["bht"] != "not derivable").sum()),
+            "msfd_nis_last_cycle": int(out["nis_per_cycle"]["nis_first_recorded"].iloc[-1]) if len(cycles) else 0}
+    return {"tables": out, "kpis": kpis}
 
 
 def coverage_tables(rec: pd.DataFrame, hab_link: pd.Series, site: Site, args, log: list) -> dict:
@@ -1473,9 +1587,19 @@ def feature_collection(items) -> dict:
 
 
 def geom_json(g):
+    """GeoJSON geometry rounded to GEOJSON_DECIMALS. Rounding can fail on a polygon that simplification left invalid
+    ("unable to assign free hole to a shell", seen for ES0000518 on 2026-12-16): then the geometry is repaired and
+    rounded again, and as a last resort written unrounded (display layers only; areas are computed before this)."""
+    from shapely.errors import GEOSException
     from shapely.geometry import mapping
-    from shapely import set_precision
-    return mapping(set_precision(g, 10 ** -GEOJSON_DECIMALS))
+    from shapely import make_valid, set_precision
+    try:
+        return mapping(set_precision(g, 10 ** -GEOJSON_DECIMALS))
+    except GEOSException:
+        try:
+            return mapping(set_precision(make_valid(g), 10 ** -GEOJSON_DECIMALS))
+        except GEOSException:
+            return mapping(make_valid(g))
 
 
 def habitat_layer(pieces, hab: pd.DataFrame) -> dict:
@@ -1493,6 +1617,31 @@ def habitat_layer(pieces, hab: pd.DataFrame) -> dict:
             "code": code, "habitat": i["habitat"], "color": i["color"], "area_km2": round(i["area_km2"], 3),
             "share_pct": round(i["share_pct"], 2), "biozone": i["biozone"], "substrate": i["substrate"]},
             "geometry": geom_json(to_wgs(g))})
+    return feature_collection(feats)
+
+
+def core_has(path: Path) -> bool:
+    return Path(path).exists()
+
+
+def pieces_layer(pieces) -> dict:
+    """[(geometry EPSG:3035, properties)] -> simplified WGS84 FeatureCollection, dissolved per code."""
+    from shapely.ops import unary_union
+    by = {}
+    for g, p in pieces:
+        by.setdefault((p.get("code"), p.get("confidence")), []).append((g, p))
+    feats = []
+    for (code, conf), items in by.items():
+        g = _polygonal(unary_union([x for x, _ in items]))   # clipping can leave lines/points: keep polygons
+        if g is None:
+            continue
+        g = g.simplify(HABITAT_SIMPLIFY_M, preserve_topology=True)
+        if g.is_empty:
+            continue
+        feats.append({"type": "Feature", "properties": {"code": code, "confidence": conf,
+                                                        "maps": ";".join(sorted({p.get("map", "") for _, p in items})),
+                                                        "area_km2": round(sum(x.area for x, _ in items) / 1e6, 3)},
+                      "geometry": geom_json(to_wgs(g))})
     return feature_collection(feats)
 
 
@@ -1585,6 +1734,14 @@ def run(args, env=None) -> dict:
     if save:
         save.mkdir(exist_ok=True)
 
+    import policy_modules as pm
+    pm.core = sys.modules[__name__]
+    pm.EXTRAS, pm.OFFLINE = {}, False
+    if sdir and (sdir / SOURCE_FILES["extras"]).exists():
+        pm.EXTRAS = json.loads((sdir / SOURCE_FILES["extras"]).read_text(encoding="utf-8"))
+        pm.OFFLINE = True
+    hab_list = [h.strip() for h in args.habitat_maps.split(",") if h.strip()]
+
     # ---- 1. site
     site = load_site(args, meta)
     regions = site_regions(site)
@@ -1668,10 +1825,17 @@ def run(args, env=None) -> dict:
     cross = pd.read_csv(CROSSWALK_CSV, dtype=str, keep_default_na=False)
     annex = pd.read_csv(ANNEX1_CSV, dtype=str)
     a1_class, a1 = annex1_table(hab, cross, annex)
+    hab = pm.red_list_habitats(hab)
+    a1_maps, a1_layer = (pm.annex1_maps(site, args, warnings, meta) if "annex1" in hab_list
+                         else (pd.DataFrame(columns=["code"]), []))
+    a1 = pm.merge_annex1(a1, a1_maps, annex)
+    survey, survey_kpis, survey_layer = (pm.survey_habitats(site, pieces, args, warnings, meta) if "survey" in hab_list
+                                         else (pd.DataFrame(), {}, []))
     hab_link = link_records(rec, pieces, args)
 
     # ---- 5. species tables, characteristic species
     inv = species_inventory(rec, hab_link)
+    inv["red_list_europe"] = pm.red_list_species(inv)
     hs = (rec.assign(hab=hab_link)[hab_link != ""].groupby(["hab", "accepted_aphiaid"])
           .agg(species=("accepted_name", "first"), records=("record_id", "size"), last_year=("year", "max"))
           .reset_index().rename(columns={"hab": "eunis", "accepted_aphiaid": "aphiaid"})) if len(rec) else \
@@ -1696,12 +1860,45 @@ def run(args, env=None) -> dict:
     else:
         ias, nis, nis_tl = (pd.DataFrame(columns=["aphiaid"]), pd.DataFrame(columns=["aphiaid", "nis_status"]),
                             pd.DataFrame(columns=["year", "new_nis"]))
+    if worms.failed:
+        warnings.append(f"WoRMS could not serve the distribution of {len(worms.failed)} species (AphiaID "
+                        f"{', '.join(sorted(worms.failed))}); their non-indigenous status is unknown in this run")
+    if "ias" in args.module_list:
+        nis = pm.nis_baselines(nis, regions, site.country)
+    # policy modules: each returns {"tables": {file stem: DataFrame}, "kpis": {...}}
+    mods = {}
+    if "hd_bd" in args.module_list:
+        t = {"annex1_maps": a1_maps, "art17_habitats": pm.art17_habitats(set(a1["code"]), site, regions, args,
+                                                                         warnings, meta)}
+        t.update(pm.sdf_comparison(site, inv, cons, a1))
+        sdf = t.get("sdf_species", pd.DataFrame(columns=["status"]))
+        mods["hd_bd"] = {"tables": t, "kpis": {
+            "sdf_species_reported": int(sdf["status"].str.startswith("reported").sum()) if len(sdf) else 0,
+            "sdf_species_recorded": int((sdf["status"] == "reported and recorded").sum()) if len(sdf) else 0,
+            "annex1_mapped_types": int((a1["area_mapped_km2"] > 0).sum())}}
+        if not core_has(SDF_HABITATS_CSV):
+            warnings.append("Standard Data Form habitats table not bundled yet (EEA services unavailable when the "
+                            "data were built); habitat comparison pending")
+    if "msfd" in args.module_list:
+        mods["msfd"] = msfd_module(inv, cons, nis, rec, hab)
+        mods["msfd"]["tables"]["pressures"] = pm.pressures(site, args, warnings, meta)
+        mods["msfd"]["kpis"]["pressure_layers_present"] = int(len(mods["msfd"]["tables"]["pressures"]))
+    if "wfd" in args.module_list:
+        mods["wfd"] = pm.wfd_module(site, args, warnings, meta)
+        if mods["wfd"].get("note"):
+            warnings.append("WFD " + mods["wfd"]["note"])
+    if "nrl" in args.module_list:
+        mods["nrl"] = pm.nrl_module(site, regions, hab, inv, args, warnings, meta)
+    if survey_kpis:
+        mods["survey"] = {"tables": {"survey_habitats": survey}, "kpis": survey_kpis}
     for m in args.module_list:
         if m not in IMPLEMENTED_MODULES:
             warnings.append(f"module '{m}' is planned (PLAN.md section 2) and not part of the prototype")
     worms.save(save / SOURCE_FILES["worms"] if save else None)
     worms.save()
     cov = coverage_tables(rec, hab_link, site, args, clog)
+    if "gbf" in args.module_list:
+        mods["gbf"] = pm.gbf_module(site, inv, mods, nis, cov["quality"], hab)
 
     # ---- 7. write tables
     write_csv(inv, out / OUT["inventory"])
@@ -1717,6 +1914,9 @@ def run(args, env=None) -> dict:
     write_csv(cov["by_year"], out / OUT["coverage"])
     write_csv(ias, out / OUT["ias"])
     write_csv(nis, out / OUT["nis"])
+    for m in mods.values():
+        for stem, df in m["tables"].items():
+            write_csv(df, out / f"{stem}.csv")
     write_csv(rec[["source", "record_id", "occurrence_id", "dataset", "license", "accepted_aphiaid", "accepted_name",
                    "year", "event_date", "lat", "lon", "uncertainty_m", "depth_m", "basis", "on_land",
                    "depth_conflict"]].assign(eunis=hab_link.values) if len(rec) else
@@ -1729,11 +1929,13 @@ def run(args, env=None) -> dict:
                                    "geometry": geom_json(site.geom)}])
     hab_fc = habitat_layer(pieces, hab)
     occ_fc, aggregated = occurrence_layer(rec, inv, cons, union_ids, nis_ids)
-    for name, fcx in (("site", site_fc), ("habitats_euseamap", hab_fc), ("occurrences", occ_fc)):
+    extra_fc = {"annex1_maps": pieces_layer(a1_layer), "habitats_survey": pieces_layer(survey_layer)}
+    for name, fcx in (("site", site_fc), ("habitats_euseamap", hab_fc), ("occurrences", occ_fc), *extra_fc.items()):
         (out / OUT["layers"] / f"{name}.geojson").write_text(json.dumps(fcx), encoding="utf-8")
     overview_png(out / OUT["overview"], site, pieces, hab, rec)
     if save:
         (save / SOURCE_FILES["meta"]).write_text(json.dumps(r6(meta), indent=2), encoding="utf-8")
+        (save / SOURCE_FILES["extras"]).write_text(json.dumps(pm.EXTRAS), encoding="utf-8")
 
     n_new_nis = int(nis.loc[(nis["nis_status"] == "alien in region"), "new_in_period"].sum()) if len(nis) else 0
     kpis = {
@@ -1743,12 +1945,20 @@ def run(args, env=None) -> dict:
         "listed_species_recent": int(cons["recent"].sum()) if "recent" in cons else 0,
         "ias_union_species": int(len(ias)), "nis_species": int((nis["nis_status"] == "alien in region").sum())
         if len(nis) else 0, "nis_new_in_last_cycle": n_new_nis,
-        "characteristic_expected": int(cs["aphiaid"].nunique()) if len(cs) else 0,
-        "characteristic_recorded": int(cs.loc[cs["recorded_site"], "aphiaid"].nunique()) if len(cs) else 0,
+        "characteristic_expected": int(cs.loc[cs["match_level"] == "class or parent", "aphiaid"].nunique())
+        if len(cs) else 0,
+        "characteristic_recorded": int(cs.loc[(cs["match_level"] == "class or parent") & cs["recorded_site"],
+                                              "aphiaid"].nunique()) if len(cs) else 0,
+        "characteristic_subtype_species": int(cs.loc[cs["match_level"] == "sub-type", "aphiaid"].nunique())
+        if len(cs) else 0,
+        "characteristic_subtype_recorded": int(cs.loc[(cs["match_level"] == "sub-type") & cs["recorded_site"],
+                                                      "aphiaid"].nunique()) if len(cs) else 0,
     }
+    for m in mods.values():
+        kpis.update(m["kpis"])
     params = {d: getattr(args, d) for d, *_ in PARAMS}
     summary = {
-        "tool": {"name": "BAT-Viewer site_viewer", "version": __version__, "stage": "prototype (PLAN.md Phase P)",
+        "tool": {"name": "BAT-Viewer site_viewer", "version": __version__, "stage": "PLAN.md Phases 1-7 (pre-release)",
                  "run_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")},
         "parameters": params, "gbif_credentials": bool(args.gbif_credentials),
         "site": {"code": site.code, "name": site.name, "area_km2": site.area_km2, "country": site.country,
@@ -1760,7 +1970,7 @@ def run(args, env=None) -> dict:
         "worms_requests": worms.calls, "warnings": warnings,
         "runtime_s": round(time.monotonic() - t0, 1),
     }
-    write_dashboard(out / OUT["dashboard"], summary, site, regions, hab, a1_class, a1, inv, cons, cs, cs_sum,
+    write_dashboard(out / OUT["dashboard"], summary, mods, extra_fc, site, regions, hab, a1_class, a1, inv, cons, cs, cs_sum,
                     ias, nis, nis_tl, cov, clog, site_fc, hab_fc, occ_fc, aggregated, args, non_marine)
     (out / OUT["summary_json"]).write_text(json.dumps(r6(summary), indent=2, ensure_ascii=False), encoding="utf-8")
     flat = {"site_code": site.code, "site_name": site.name, "start_year": args.start_year,
@@ -1772,7 +1982,7 @@ def run(args, env=None) -> dict:
     return summary
 
 
-def write_dashboard(path, summary, site, regions, hab, a1_class, a1, inv, cons, cs, cs_sum, ias, nis, nis_tl, cov,
+def write_dashboard(path, summary, mods, extra_fc, site, regions, hab, a1_class, a1, inv, cons, cs, cs_sum, ias, nis, nis_tl, cov,
                     clog, site_fc, hab_fc, occ_fc, aggregated, args, non_marine):
     """dashboard.json: everything the Quarto UI shows (PLAN.md 8.3); read by ui/render_ui.R."""
     k = summary["kpis"]
@@ -1799,7 +2009,7 @@ def write_dashboard(path, summary, site, regions, hab, a1_class, a1, inv, cons, 
              "icon": "exclamation-triangle", "color": "#eda100"},
         ],
         "site_boundary": site_fc,
-        "layers": {"habitats": hab_fc, "occurrences": occ_fc},
+        "layers": {"habitats": hab_fc, "occurrences": occ_fc, **extra_fc},
         "eunis": {"table": records_json(hab)},
         "annex1": {"by_class": records_json(a1_class), "types": records_json(a1)},
         "species": records_json(inv),
@@ -1812,6 +2022,7 @@ def write_dashboard(path, summary, site, regions, hab, a1_class, a1, inv, cons, 
                      "datasets": records_json(cov["datasets"].head(25)), "licences": records_json(cov["licences"]),
                      "cleaning_log": r6(clog)},
         "modules": summary["modules"],
+        "module_tables": {m: {stem: records_json(df) for stem, df in v["tables"].items()} for m, v in mods.items()},
         "warnings": summary["warnings"],
         "sources": r6(summary["sources"]),
         "about": {"paragraphs": [

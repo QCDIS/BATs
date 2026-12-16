@@ -1,0 +1,12 @@
+eunis,eunis_habitat,area_km2,share_pct,via_code,match,annex1_candidates,not_inferable
+MC35,Mediterranean circalittoral coarse sediment,190.1297806,47.48376395,,ambiguous,1110;1160,1160: large shallow inlet or bay (coastal landform)
+MB55,Mediterranean infralittoral sand,113.3566264,28.31013254,,ambiguous,1110;1130;1150;1160,1130: estuary (coastal landform);1150: coastal lagoon (coastal landform);1160: large shallow inlet or bay (coastal landform)
+MB35,Mediterranean infralittoral coarse sediment,23.18710712,5.790839908,,ambiguous,1110;1160,1160: large shallow inlet or bay (coastal landform)
+MB15,Mediterranean infralittoral rock,17.96865654,4.487563406,,ambiguous,1130;1160;1170,1130: estuary (coastal landform);1160: large shallow inlet or bay (coastal landform)
+MC45,Mediterranean circalittoral mixed sediment,17.8993122,4.470245076,,unresolved,,
+MD451,Biocenosis of Mediterranean open-sea detritic bottoms on shelf-edge,11.23305803,2.805388372,,unresolved,,
+MC651,Biocenosis of Mediterranean circalittoral coastal terrigenous muds,10.51210698,2.625335206,,single candidate,1160,1160: large shallow inlet or bay (coastal landform)
+ME55,Mediterranean upper bathyal sand,10.01373686,2.500870279,,unresolved,,
+MB252,Biocenosis of [Posidonia oceanica],1.322341275,0.3302467439,,single candidate,1120,
+ME65,Mediterranean upper bathyal mud,1.026646068,0.2563986526,,unresolved,,
+MC151,Coralligenous biocenosis,0.4993137612,0.124700595,,ambiguous,1160;1170,1160: large shallow inlet or bay (coastal landform)

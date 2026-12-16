@@ -1,11 +1,11 @@
 # BAT-Viewer UI image: renders the site dashboard, the policy brief PDF and the site picker with R, leaflet and
 # Quarto (modelled on BAT-Output). rocker/geospatial ships R, Quarto (with Typst for the PDF), sf, leaflet, ggplot2.
-# Build from src/BAT-Viewer:  docker build -f ui/Dockerfile -t bmd-bat-viewer-ui:0.1.0 .
+# Build from src/BAT-Viewer:  docker build -f ui/Dockerfile -t bmd-bat-viewer-ui:0.2.0 .
 FROM rocker/geospatial:4.5.1
 
 LABEL org.opencontainers.image.title="bmd-bat-viewer-ui" \
       org.opencontainers.image.description="BAT-Viewer UI: site dashboard, brief PDF and site picker (Quarto)" \
-      org.opencontainers.image.version="0.1.0"
+      org.opencontainers.image.version="0.2.0"
 
 RUN install2.r --error --skipinstalled DT \
     && rm -rf /tmp/downloaded_packages

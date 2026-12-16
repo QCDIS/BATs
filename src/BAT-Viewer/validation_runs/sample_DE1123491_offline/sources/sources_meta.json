@@ -42,5 +42,57 @@
     "retrieved": "2026-12-15",
     "licence": "CC BY 4.0",
     "read_from": "/app/data/sample/DE1123491/euseamap.geojson"
+  },
+  "annex1_maps": {
+    "source": "EMODnet Seabed Habitats map library (Annex I maps)",
+    "index": "emodnet_view:habitat_boxes_n2000",
+    "maps": [
+      "dk003040",
+      "dk003069",
+      "de005001",
+      "de004002"
+    ],
+    "licence": "per map (owners keep ownership)"
+  },
+  "survey_maps": {
+    "source": "EMODnet Seabed Habitats habitat maps from surveys (EUNIS 2019)",
+    "index": "emodnet_view:habitat_boxes_eunis_2019",
+    "maps": [],
+    "licence": "per map (owners keep ownership)"
+  },
+  "art17_habitats": {
+    "source": "EMODnet Seabed Habitats copy of the Habitats Directive Art. 17 habitat distribution with Member-State conservation status",
+    "layers": "emodnet_view:art17_hab_{code}",
+    "licence": "see EEA / EMODnet metadata"
+  },
+  "pressures": {
+    "source": "EMODnet Human Activities WFS",
+    "url": "https://ows.emodnet-humanactivities.eu/wfs",
+    "layers": [
+      "emodnet:windfarmspoly",
+      "emodnet:aggregateareas",
+      "emodnet:dredgespoilpoly",
+      "emodnet:dredging",
+      "emodnet:pipelines",
+      "emodnet:platforms",
+      "emodnet:munitionspoly"
+    ],
+    "licence": "per layer (see EMODnet Human Activities)"
+  },
+  "wfd": {
+    "source": "Umweltbundesamt (UBA) WRRL map service, WasserBLIcK/BfG (2022), assessment 2021",
+    "url": "https://datahub.uba.de/server/rest/services/Wa/WRRL/MapServer/5/query",
+    "licence": "not stated by the service (check before redistribution)"
+  },
+  "nrl": {
+    "annex": "Regulation (EU) 2024/1991 Annex II (marine groups) and Annex III",
+    "habitat_maps": [
+      "emodnet_view:seagrass_eov_poly_2025",
+      "emodnet_view:macroalgae_eov_poly_2025",
+      "emodnet_view:coralligenous_platforms_poly_2025",
+      "emodnet_view:livecoral_eov_poly_2025",
+      "emodnet_view:ospar2025_polygons"
+    ],
+    "region": "Baltic Sea"
   }
 }

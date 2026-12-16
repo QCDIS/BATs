@@ -1,0 +1,12 @@
+target,indicator,value,unit,note
+T3 (30x30),Site area as share of the national EEZ,7.368230962,%,Marine Regions EEZ v12
+T3 (30x30),Site area as share of the national marine Natura 2000 network,29.92137228,%,"union of all sites with a marine part, clipped to the EEZ"
+T3 (30x30),National marine Natura 2000 network as share of the EEZ,24.63,%,Natura 2000 only; other designations (CDDA) not included
+T4 / A.3,Recorded species assessed in the European Red Lists,104,species,EEA European Red Lists 2006-2017
+T4 / A.3,"Recorded species threatened in Europe (CR, EN, VU)",12,species,"Cetorhinus maximus, Fratercula arctica, Fulmarus glacialis, Galeorhinus galeus, Gavia adamsii, Gavia immer, Hippoglossus hippoglossus, Mustelus mustelus, Phocoena phocoena, Rissa tridactyla, Scophthalmus maximus, Squalus acanthias"
+T6,NIS first recorded in the latest assessment cycle,0,species,cycle 2024-2029
+T6,Non-indigenous species recorded (alien in region),21,species,WoRMS/WRiMS
+T2 (restoration),Area of NRR Annex II habitat groups in the site,4731.397738,km²,EUNIS classes or habitat-specific maps; groups can overlap
+T21 (data),Records after cleaning,27232,records,
+T21 (data),Years with records,26,of 26,
+T21 (data),Datasets,61,datasets,

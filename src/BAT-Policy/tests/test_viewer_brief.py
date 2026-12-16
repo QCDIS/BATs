@@ -50,13 +50,14 @@ def viewer_dir(tmp_path):
 def test_viewer_brief_content(viewer_dir, tmp_path):
     b = pa.viewer_brief("XX0000001", str(viewer_dir), str(tmp_path / "out"))
     assert [s["milestone"] for s in b["sections"]] == ["MS24", "MS25", "MS26", "MS27"]
-    assert [s["status"] for s in b["sections"]] == ["done", "planned", "done", "planned"]
+    assert [s["status"] for s in b["sections"]] == ["done", "not run", "done", "not run"]
     ias = b["sections"][0]
     assert "Eriocheir sinensis" in ias["findings"][0]
     assert [r["species"] for r in ias["tables"][0]["rows"]] == ["Eriocheir sinensis"]   # only 'alien in region'
     hd = b["sections"][2]
     assert hd["findings"][0].startswith("1 Habitats Directive species and 1 Birds Directive")
-    assert "1110 Sandbanks (single 2.0 km², max 5.0 km²)" in hd["findings"][1]
+    assert hd["findings"][1] == "No EMODnet Annex I habitat map covers this site."
+    assert "1110 (max 5.0 km²)" in hd["findings"][2]
     assert "a warning" in b["data_gaps"]
     assert b["credits"] == pa.VIEWER_CREDITS
     out = tmp_path / "out" / "viewer" / "XX0000001"
@@ -76,3 +77,23 @@ def test_viewer_cli_exit_codes(viewer_dir, tmp_path):
     assert pa.main(["--viewer", f"XX0000001={viewer_dir}", "--output-dir", str(tmp_path / "o")]) == 0
     assert pa.main(["--viewer", "XX0000001", "--output-dir", str(tmp_path / "o")]) == 2
     assert pa.main(["--viewer", f"XX0000001={tmp_path / 'nope'}", "--output-dir", str(tmp_path / "o")]) == 3
+
+
+def test_viewer_brief_with_module_tables(viewer_dir, tmp_path):
+    write(viewer_dir / "msfd_species_groups.csv", [{"msfd_group": "birds", "species": 3, "records": 9,
+                                                   "listed_species": 2, "nis_species": 0}])
+    write(viewer_dir / "nis_per_cycle.csv", [{"cycle": "2018-2023", "nis_first_recorded": 1,
+                                              "records_all_species": 40, "species": "Eriocheir sinensis"}])
+    write(viewer_dir / "wfd_water_bodies.csv", [{"water_body": "DECW_X", "ecological_status": "poor",
+                                                 "chemical_status": "not good"}])
+    write(viewer_dir / "nrl_habitat_groups.csv", [{"group": "Seagrass beds", "area_eunis_km2": 0,
+                                                   "area_mapped_km2": 3.5}])
+    write(viewer_dir / "gbf_indicators.csv", [{"target": "T3 (30x30)", "indicator": "Site area as share of the "
+                                               "national EEZ", "value": 0.2, "unit": "%"}])
+    b = pa.viewer_brief("XX0000001", str(viewer_dir), str(tmp_path / "out"))
+    assert [s["status"] for s in b["sections"]] == ["done", "done", "done", "done"]
+    msfd, nrl = b["sections"][1], b["sections"][3]
+    assert "birds 3 (2 listed)" in msfd["findings"][0] and "2018-2023: 1" in msfd["findings"][1]
+    assert "DECW_X ecological poor, chemical not good" in msfd["findings"][4]
+    assert "Seagrass beds 3.5 km²" in nrl["findings"][0]
+    assert "Site area as share of the national EEZ 0.20 %" in nrl["findings"][2]

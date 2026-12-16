@@ -1,6 +1,6 @@
 # Site brief: Doggersbank (NL) (NL2008001)
 
-Period 2000–2025 · generated 2026-12-15T19:35:26+00:00 · BAT-Viewer prototype
+Period 2000–2025 · generated 2026-12-16T16:40:10+00:00 · BAT-Viewer prototype
 
 ## Key messages
 
@@ -35,13 +35,30 @@ Period 2000–2025 · generated 2026-12-15T19:35:26+00:00 · BAT-Viewer prototyp
 
 ## Marine Strategy Framework Directive and Water Framework Directive (MS25)
 
-- Planned (PLAN.md Phase 4): MSFD D1 species groups, D2 non-indigenous species per 6-year cycle, D6 broad habitat types, and WFD water bodies with their status.
+- D1 species groups: birds 25 (13 listed), mammals 4 (4 listed), fish 78 (16 listed), cephalopods 9 (0 listed), other 658 (10 listed).
+- D2 non-indigenous species first recorded per assessment cycle: before 2012: 18; 2012-2017: 1; 2018-2023: 2; 2024-2029: 0.
+- D6 broad habitat types: Offshore circalittoral sand 42 %; Circalittoral sand 34 %; Circalittoral coarse sediment 16 %; Infralittoral sand 3 %; Offshore circalittoral coarse sediment 2 %.
+- Human activities overlapping the site: Aggregate extraction areas (1); Pipelines (7); Offshore platforms (5).
+- No WFD water body data for this site (offshore, or the EEA WISE source is not yet available).
+
+**Non-indigenous species per assessment cycle**
+
+| cycle | nis_first_recorded | records_all_species |
+|---|---|---|
+| before 2012 | 18 | 14517 |
+| 2012-2017 | 1 | 6299 |
+| 2018-2023 | 2 | 5911 |
+| 2024-2029 | 0 | 505 |
+
+*Confidence:* D2 counts the first record of each species in the downloaded period and depends on sampling effort; it is not the MSFD D2C1 assessment. Pressures are context only.
 
 ## Habitats Directive and Birds Directive (MS26)
 
 - 4 Habitats Directive species and 8 Birds Directive Annex I species recorded; 21 of all listed species have records in the last 6 years.
-- Annex I candidates from the EUNIS map: 1110 Sandbanks which are slightly covered by sea water all the time (single 0.0 km², max 2561.8 km²); 1130 Estuaries (single 0.0 km², max 198.3 km²); 1150 Coastal lagoons (single 0.0 km², max 161.9 km²); 1160 Large shallow inlets and bays (single 13.7 km², max 2575.5 km²).
-- Comparison with the Standard Data Form of the site: planned (PLAN.md Phase 5).
+- No EMODnet Annex I habitat map covers this site.
+- Annex I candidates from the EUNIS crosswalk only: 1110 (max 2561.8 km²); 1130 (max 198.3 km²); 1150 (max 161.9 km²); 1160 (max 2575.5 km²).
+- Standard Data Form: 2 reported species recorded, 1 reported but not recorded, 9 listed species recorded but not reported.
+- Art. 17 status of these habitat types in the site's country: 1110 MATL U1+.
 
 **Listed species**
 
@@ -60,17 +77,44 @@ Period 2000–2025 · generated 2026-12-15T19:35:26+00:00 · BAT-Viewer prototyp
 | Mustelus mustelus | Barcelona III | 1 | 2002 |
 | Tursiops truncatus | HD II;IV; Barcelona II | 1 | 2010 |
 
-*Confidence:* Annex I types are candidates from a crosswalk without relationship types, not confirmed occurrences; landform-defined types (1130, 1150, 1160, 8330) cannot be inferred from EUNIS.
+**Standard Data Form species not recorded**
+
+| species | group | population_type |
+|---|---|---|
+| Phoca vitulina | Mammals | p |
+
+*Confidence:* Crosswalk candidates are not confirmed occurrences; mapped Annex I areas come from survey-based maps of varying confidence. 'Not recorded' is not 'absent'.
 
 ## Nature Restoration Regulation, EU Biodiversity Strategy 2030 and Kunming-Montreal GBF (MS27)
 
-- Planned (PLAN.md Phase 6): area per Nature Restoration Regulation Annex II habitat group, Annex III species, contribution to the 30 %/10 % targets and GBF indicators.
+- Nature Restoration Regulation Annex II habitat groups: Soft sediments (not deeper than 1 000 metres of depth) 4731.4 km².
+- Annex III species recorded: Cetorhinus maximus.
+- GBF / 30 % context: Site area as share of the national EEZ 7.37 %; Site area as share of the national marine Natura 2000 network 29.92 %; National marine Natura 2000 network as share of the EEZ 24.63 %.
+
+**GBF site indicators**
+
+| target | indicator | value | unit |
+|---|---|---|---|
+| T3 (30x30) | Site area as share of the national EEZ | 7.368230962 | % |
+| T3 (30x30) | Site area as share of the national marine Natura 2000 network | 29.92137228 | % |
+| T3 (30x30) | National marine Natura 2000 network as share of the EEZ | 24.63 | % |
+| T4 / A.3 | Recorded species assessed in the European Red Lists | 104 | species |
+| T4 / A.3 | Recorded species threatened in Europe (CR, EN, VU) | 12 | species |
+| T6 | NIS first recorded in the latest assessment cycle | 0 | species |
+| T6 | Non-indigenous species recorded (alien in region) | 21 | species |
+| T2 (restoration) | Area of NRR Annex II habitat groups in the site | 4731.397738 | km² |
+| T21 (data) | Records after cleaning | 27232 | records |
+| T21 (data) | Years with records | 26 | of 26 |
+| T21 (data) | Datasets | 61 | datasets |
+
+*Confidence:* EUNIS-based group areas are mapped extent, not condition; 'possible' areas include coarser EUNIS classes. National figures use Natura 2000 only (no other designations).
 
 ## Data gaps and caveats
 
 - Records with coordinate uncertainty below 100.0 m: 1 %; records linked to a habitat polygon: 1 %.
-- Characteristic species: 0 of 0 expected species recorded (sources available to the prototype cover mainly the Mediterranean).
-- no characteristic / key species are listed for the EUNIS classes of this site in the sources available to the prototype (PLAN.md 3.5.1, Phase 1)
+- Characteristic species: 0 of 4 expected species recorded; of the species characteristic of finer sub-types of the mapped habitats, 4 of 16 recorded.
+- Standard Data Form habitats table not bundled yet (EEA services unavailable when the data were built); habitat comparison pending
+- WFD pending: EEA WISE WFD source not yet available (EEA services returned 503 on 2026-12-16); only German sites are served (UBA)
 
 Occurrence data are presence-only and unevenly sampled; habitat maps are modelled. The brief reports evidence of presence and mapped extent, not conservation status.
 

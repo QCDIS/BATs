@@ -1,5 +1,5 @@
-code,habitat,priority,area_single_km2,area_max_km2,share_max_pct,eunis,match,not_inferable
-1110,Sandbanks which are slightly covered by sea water all the time,False,0,2561.808212,54.05518364,MC52;MC32;MB52;MB32;MB62,ambiguous,
-1130,Estuaries,False,0,198.3495335,4.185254933,MB52;MB32;MB62,ambiguous,estuary (coastal landform)
-1150,Coastal lagoons,True,0,161.9128776,3.416426838,MB52,ambiguous,coastal lagoon (coastal landform)
-1160,Large shallow inlets and bays,False,13.70738723,2575.515599,54.34441502,MC52;MC32;MB52;MB32;MC62;MB62,single candidate + ambiguous,large shallow inlet or bay (coastal landform)
+code,habitat,priority,area_single_km2,area_max_km2,share_max_pct,eunis,match,not_inferable,area_mapped_km2,area_high_km2,map_confidence,maps,main_source
+1110,Sandbanks which are slightly covered by sea water all the time,False,0,2561.808212,54.05518364,MC52;MC32;MB52;MB32;MB62,ambiguous,,0,0,,,EUNIS crosswalk
+1130,Estuaries,False,0,198.3495335,4.185254933,MB52;MB32;MB62,ambiguous,estuary (coastal landform),0,0,,,EUNIS crosswalk
+1150,Coastal lagoons,True,0,161.9128776,3.416426838,MB52,ambiguous,coastal lagoon (coastal landform),0,0,,,EUNIS crosswalk
+1160,Large shallow inlets and bays,False,13.70738723,2575.515599,54.34441502,MC52;MC32;MB52;MB32;MC62;MB62,single candidate + ambiguous,large shallow inlet or bay (coastal landform),0,0,,,EUNIS crosswalk

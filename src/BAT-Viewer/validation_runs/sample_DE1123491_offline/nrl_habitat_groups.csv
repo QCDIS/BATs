@@ -1,0 +1,6 @@
+group_no,group,area_eunis_km2,area_possible_km2,eunis_classes,possible_classes,area_mapped_km2,mapped_sources,share_pct
+1,Seagrass beds,0,53.78831256,,MB53;MB63;MB33,33.10996402,seagrass_eov_poly_2025,26.87554118
+2,Macroalgal forests,0,3.361516347,,MB33,0,,0
+3,Shellfish beds,0,1.121262275,,MD63;MD53,0,,0
+5,"Sponge, coral and coralligenous beds",0,0,,,0,,0
+7,Soft sediments (not deeper than 1 000 metres of depth),111.4244188,111.4244188,MB53;MC63;MC53;MB63;MC33;MB33;MD63;MD53;MD33,,0,,90.44381786

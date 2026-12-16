@@ -1,1 +1,9 @@
-class_code,n_expected,n_recorded_site,n_recorded_in_class,share_recorded_pct
+class_code,n_expected,n_recorded_site,n_recorded_in_class,n_subtype_species,n_subtype_recorded,share_recorded_pct
+MB33,0,0,0,47,11,0
+MB53,0,0,0,51,14,0
+MB63,1,0,0,48,11,0
+MC33,0,0,0,12,4,0
+MC53,0,0,0,22,10,0
+MC63,1,0,0,31,10,0
+MD53,0,0,0,13,6,0
+MD63,1,0,0,18,6,0

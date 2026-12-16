@@ -1,0 +1,500 @@
+sea	Level	Code	Name	Red List relationship	Red List code	Red List code (for EEA publication)	Red List name	RL status EU 28	RL status EU28+
+ATL	3	MA12	Atlantic littoral rock	>	A1.14	NEAA1.14	Macaronesian communities of lower eulittoral rock very exposed to wave action	DD	DD
+ATL	3	MA12	Atlantic littoral rock	>	A1.16	NEAA1.16	Macaronesian communities of exposed eulittoral rock	DD	DD
+ATL	3	MA12	Atlantic littoral rock	>	A1.24	NEAA1.24	Macaronesian communities of eulittoral rock moderately exposed to wave action	VU	VU
+ATL	3	MA12	Atlantic littoral rock	>	A1.34	NEAA1.34	Macaronesian communities of lower eulittoral rock sheltered from wave action	VU	VU
+ATL	3	MA12	Atlantic littoral rock	>	A1.13	NEAA1.13	Macaronesian communities of upper eulittoral rock	DD	DD
+ATL	4	MA122	Mytilus edulis and/or barnacle communities on wave-exposed Atlantic littoral rock	≈	A1.11	NEAA1.11	Mytilius edulis and/or barnacle communities on wave-exposed Atlantic littoral rock	LC	LC
+ATL	5	MA1221	Mytilus edulis and barnacles on very exposed eulittoral rock	≈	A1.17	NEAA1.17	Low coverage of fauna and flora of mediolittoral rock and boulders	LC	LC
+ATL	4	MA123	Seaweeds communities on full salinity Atlantic littoral rock	>	A1.12	NEAA1.12	Robust fucoid and/or red seaweed communities on wave-exposed Atlantic littoral rock	LC	LC
+ATL	4	MA123	Seaweeds communities on full salinity Atlantic littoral rock	>	A1.15	NEAA1.15	Fucoids on tide-swept Atlantic littoral rock	DD	DD
+ATL	4	MA123	Seaweeds communities on full salinity Atlantic littoral rock	>	A1.31	NEAA1.31	Fucoids on sheltered Atlantic littoral rock	DD	DD
+ATL	4	MA123	Seaweeds communities on full salinity Atlantic littoral rock	>	A1.45	NEAA1.45	Ephemeral green or red seaweeds (freshwater or sand-influenced) on Atlantic littoral non-mobile substrata	DD	DD
+ATL	4	MA123	Seaweeds communities on full salinity Atlantic littoral rock	>	A1.2_PT9	NEAA1.25	Seaweeds on moderately exposed shores	DD	DD
+ATL	4	MA124	Mussel and/or barnacle communities with seaweeds on Atlantic littoral rock	≈	A1.21	NEAA1.21	Barnacles and fucoids on moderately wave-exposed Atlantic littoral rock	DD	DD
+ATL	4	MA124	Mussel and/or barnacle communities with seaweeds on Atlantic littoral rock	≈	A1.22	NEAA1.22	Mytilus edulis and fucoids on moderately wave-exposed Atlantic littoral rock	DD	DD
+ATL	4	MA125	Fucoids on variable salinity Atlantic littoral rock	≈	A1.32	NEAA1.32	Fucoids on variable salinity Atlantic littoral rock	DD	DD
+ATL	4	MA126	Communities of Atlantic littoral rockpools	≈	A1.41	NEAA1.41	Communities of Atlantic littoral rockpools	LC	LC
+ATL	4	MA127	Communities of Atlantic littoral caves and overhangs	≈	A1.44	NEAA1.44	Communities of Atlantic littoral caves and overhangs	LC	LC
+BLS	4	MA141	Black sea supralittoral rock	≈	A1.15	BLSA1.15	Pontic Supralittoral Rock	DD	DD
+BLS	4	MA142	Sheltered Black sea mediolittoral rock	≈	A1.3x	BLSA1.3x	Sheltered Pontic mediolittoral rock	DD	DD
+BLS	4	MA143	Invertebrate dominated exposed Black sea mediolittoral rock	≈	A1.16	BLSA1.16	Invertebrate-dominated exposed Pontic mediolittoral rock	DD	DD
+BLS	4	MA144	Turf algae on Black sea exposed lower mediolittoral rock	≈	A1.1xx	BLSA1.18	Turf algae on Pontic exposed lower mediolittoral rock	DD	DD
+BLS	4	MA145	Black sea exposed lower mediolittoral barren rock	≈	A1.1xx	BLSA1.20	Pontic exposed lower mediolittoral barren rock	DD	DD
+BLS	4	MA146	Invertebrate dominated moderately exposed Black sea mediolittoral rock	≈	A1.1xx	BLSA1.19	Invertebrate-dominated moderately exposed Pontic mediolittoral rock	DD	DD
+BLS	4	MA147	Turf algae on Black sea moderately exposed lower mediolittoral rock	≈	A1.1xx	BLSA1.21	Turf algae on Pontic moderately exposed lower mediolittoral rock.	EN	LC
+BLS	4	MA148	Black sea mediolittoral rock pools	≈	A1.42	BLSA1.42	Pontic mediolittoral rock pools	NT	DD
+BLS	4	MA149	Black sea mediolittoral caves and overhangs	≈	A1.44	BLSA1.44	Pontic mediolittoral caves and overhangs	EN	LC
+BLS	4	MA14A	Communities of Marmara mediolittoral caves and overhangs	≈		BLSA1.4C	Communities of Marmara mediolittoral caves and overhangs		DD
+MED	4	MA153	Biocenosis of Mediterranean upper mediolittoral rock	≈	A1.13	MEDA1.13	Communities of Mediterranean upper mediolittoral rock	LC	DD
+MED	4	MA153	Biocenosis of Mediterranean upper mediolittoral rock	≈	A1.41	MEDA1.41	Communities of Mediterranean mediolittoral rockpools	DD	DD
+MED	4	MA154	Biocenosis of Mediterranean lower mediolittoral rock	>	A1.14	MEDA1.14	Communities of exposed Mediterranean lower mediolittoral rock;	NT	DD
+MED	4	MA154	Biocenosis of Mediterranean lower mediolittoral rock	>	A1.23	MEDA1.23	Communities of moderately exposed Mediterranean lower mediolittoral rock	DD	DD
+MED	4	MA154	Biocenosis of Mediterranean lower mediolittoral rock	>	A1.34	MEDA1.34	Communities of sheltered Mediterranean lower mediolittoral rock	LC	DD
+MED	4	MA154	Biocenosis of Mediterranean lower mediolittoral rock	>	A1.41	MEDA1.41	Communities of Mediterranean mediolittoral rockpools	DD	DD
+MED	4	MA155	Biocenosis of Mediterranean mediolittoral caves and overhangs	≈	A1.44	MEDA1.44	Communities of Mediterranean mediolittoral caves and overhangs	DD	DD
+ARC	4	MA211	Arctic coastal saltmarshes	≈	A2.5a	RLA2.5a	Arctic coastal salt marsh		NT
+ATL	4	MA221	Atlantic saltmarsh driftlines	<	A2.5c	RLA2.5c	Atlantic coastal salt marsh	VU	VU
+ATL	4	MA222	Atlantic upper saltmarshes	<	A2.5c	RLA2.5c	Atlantic coastal salt marsh	VU	VU
+ATL	4	MA223	Atlantic upper-mid saltmarshes and saline and brackish reed, rush and sedge beds	<	A2.5c	RLA2.5c	Atlantic coastal salt marsh	VU	VU
+ATL	4	MA224	Atlantic mid-low saltmarshes	<	A2.5c	RLA2.5c	Atlantic coastal salt marsh	VU	VU
+ATL	4	MA225	Atlantic pioneer saltmarshes	<	A2.5c	RLA2.5c	Atlantic coastal salt marsh	VU	VU
+ATL	4	MA226	Sabellaria reefs in the Atlantic littoral zone	≈	A2.71	NEAA2.71	Worm reefs in the Atlantic littoral zone	NT	NT
+ATL	4	MA227	Bivalve reefs in the Atlantic littoral zone	≈	A2.72	NEAA2.72	Mussel beds in the Atlantic littoral zone	EN	EN
+BAL	4	MA232	Baltic coastal meadow	≈	A2.5b	RLA2.5b	Baltic coastal meadow	EN	EN
+BLS	4	MA241	Black Sea littoral saltmarsh	<	A2.5d	RLA2.5d	Mediterranean and Black Sea coastal salt marsh	NT	NT
+MED	4	MA251	Mediterranean upper saltmarshes	<	A2.5d	RLA2.5d	Mediterranean and Black Sea coastal salt marsh	NT	NT
+MED	4	MA252	Mediterranean upper-mid saltmarshes and saline and brackish reed, rush and sedge beds	<	A2.5d	RLA2.5d	Mediterranean and Black Sea coastal salt marsh	NT	NT
+MED	4	MA253	Mediterranean mid-low saltmarshes	<	A2.5d	RLA2.5d	Mediterranean and Black Sea coastal salt marsh	NT	NT
+MED	4	MA255	Mediterranean biogenic reefs assemblages of the lower mediolittoral rock biocenosis	≈	A2.7x	MEDA2.7x	Biogenic habitats of Mediterranean mediolittoral rock	VU	VU
+ATL	4	MA321	Faunal communities on full salinity Atlantic littoral coarse sediment	≈	A2.11	NEAA2.11	Marine Atlantic littoral shingle (pebble) and gravel	DD	DD
+ATL	4	MA322	Faunal communities on variable salinity Atlantic littoral coarse sediment	≈	A2.12	NEAA2.12	Estuarine Atlantic littoral coarse sediment	DD	DD
+BLS	4	MA341	Black sea mediolittoral cobbles and gravels	≈	A2.132	BLSA2.132	Pontic mediolittoral cobbles and gravels	DD	DD
+MED	3	MA35	Mediterranean littoral coarse sediment	≈	A2.13	MEDA2.13	Communities of Mediterranean mediolittoral coarse sediment	DD	DD
+MED	4	MA353	Communities of estuarine Mediterranean mediolittoral coarse sediment	≈	A2.12	MEDA2.12	Communities of Mediterranean mediolittoral coarse sediment estuarine	DD	DD
+ATL	4	MA421	Seaweed communities on Atlantic littoral mixed sediment	≈	A2.82	NEAA2.82	Vegetated (ephemeral) Atlantic littoral mixed sediment	DD	DD
+ATL	4	MA423	Unvegetated Atlantic littoral mixed sediment	>	A2.42	NEAA2.42	Species-rich Atlantic littoral mixed sediment	DD	DD
+ATL	4	MA423	Unvegetated Atlantic littoral mixed sediment	≈	A2.43	NEAA2.43	Species-poor Atlantic littoral mixed sediment	DD	DD
+ATL	5	MA4232	Hediste diversicolor in Atlantic littoral gravelly muddy sand and gravelly sandy mud	≈	A2.41	NEAA2.41	Hediste diversicolor dominated variable salinity Atlantic littoral gravelly sandy mud	DD	DD
+BLS	4	MA441	Communities of Marmara littoral mixed sediment	≈	A2.42	BLSA2.42	Communities of Marmara littoral mixed sediment		DD
+MED	3	MA45	Mediterranean littoral mixed sediment	≈	A2.42	MEDA2.42	Communities of Mediterranean mediolittoral mixed sediment	DD	DD
+ATL	4	MA522	Seagrass beds on Atlantic littoral sand	<	A2.61	NEAA2.61	Seagrass beds on Atlantic littoral sediments	NT	NT
+ATL	4	MA523	Barren or amphipod-dominated Atlantic littoral mobile sand	≈	A2.22	NEAA2.22	Barren or amphipod-dominated Atlantic littoral mobile sand	DD	DD
+ATL	4	MA524	Polychaete/amphipod-dominated Atlantic littoral fine sand	≈	A2.23	NEAA2.23	Polychaete/amphipod-dominated Atlantic littoral fine sand	DD	DD
+ATL	4	MA525	Polychaete/bivalve-dominated Atlantic littoral muddy sand	≈	A2.24	NEAA2.24	Polychaete/bivalve-dominated Atlantic littoral muddy sand	DD	DD
+BLS	4	MA541	Black sea mediolittoral sands	≈	A2.2x	BLSA2.2x	Pontic mediolittoral sands	DD	DD
+MED	4	MA552	Biocenosis of Mediterranean mediolittoral sands	≈	A2.25	MEDA2.25	Communities of Mediterranean mediolittoral sands	VU	VU
+ATL	4	MA621	Faunal communities of full salinity Atlantic littoral mud	≈	A2.33	NEAA2.33	Marine Atlantic littoral mud with associated communities	EN	EN
+ATL	4	MA622	Faunal communities of variable salinity Atlantic littoral mud	≈	A2.31	NEAA2.31	Polychaete/ bivalve-dominated mid-estuarine Atlantic littoral mud	EN	EN
+ATL	4	MA622	Faunal communities of variable salinity Atlantic littoral mud	≈	A2.32	NEAA2.32	Polychaete/ oligochaete-dominated upper estuarine Atlantic littoral mud	EN	EN
+ATL	4	MA623	Seagrass beds on Atlantic littoral mud	<	A2.61	NEAA2.61	Seagrass beds on Atlantic littoral sediments	NT	NT
+BLS	4	MA641	Polychaete/oligochaete dominated upper estuarine Black Sea littoral mud	≈	A2.32	BLSA2.32	Polychaete/oligochaete-dominated upper estuarine Pontic littoral mud	DD	DD
+MED	3	MA65	Mediterranean littoral mud	≈	A2.33	MEDA2.33	Communities of Mediterranean mediolittoral mud	VU	VU
+MED	4	MA651	Assemblages of Mediterranean littoral muddy sands and muds in lagoons and estuaries biocenosis	>	A2.31	MEDA2.31	Communities of Mediterranean mediolittoral mud estuarine	EN	EN
+ATL	3	MB12	Atlantic infralittoral rock	>	A3.2x	NEAA3.2x	Macaronesian seaweed communities on moderate energy infralittoral rock	DD	DD
+ATL	3	MB12	Atlantic infralittoral rock	>	A3.3x/3.33	NEAA3.33	Macaronesian submerged fucoids, green or red seaweeds on full salinity infralittoral rock	DD	DD
+ATL	3	MB12	Atlantic infralittoral rock	>	A3.23	NEAA3.23	Macaronesian communities of infralittoral algae moderately exposed to wave action	DD	DD
+ATL	4	MB121	Kelp and seaweed communities on Atlantic infralittoral rock	≈	A3.11	NEAA3.11	Kelp with cushion fauna and/or foliose red seaweeds on wave-exposed Atlantic infralittoral rock	DD	DD
+ATL	4	MB121	Kelp and seaweed communities on Atlantic infralittoral rock	>	A3.21	NEAA3.21	Kelp and red seaweeds on moderate energy Atlantic infralittoral rock	DD	DD
+ATL	4	MB121	Kelp and seaweed communities on Atlantic infralittoral rock	>	A3.22	NEAA3.22	Kelp and seaweed communities in tide-swept sheltered Atlantic infralittoral rock	DD	DD
+ATL	4	MB122	Seaweed or faunal communities on Atlantic infralittoral rock	>	A3.15	NEAA3.15	Frondose algal communities (other than kelp) on exposed Atlantic infralittoral rock	DD	DD
+ATL	5	MB1224	Encrusting algal communities on exposed Atlantic infralittoral rock	≈	A3.14	NEAA3.14	Encrusting algal communities on exposed Atlantic infralittoral rock	LC	LC
+ATL	4	MB123	Kelp and seaweed communities on sediment-affected or disturbed Atlantic infralittoral rock	≈	A3.12	NEAA3.12	Kelp and seaweed communities on sediment-affected or disturbed Atlantic infralittoral rock	DD	DD
+ATL	5	MB1239	Mixed Laminaria hyperborea and Laminaria saccharina on sheltered Atlantic infralittoral rock	>	A3.35	NEAA3.35	Faunal communities on low energy marine Atlantic infralittoral rock	DD	DD
+ATL	5	MB123A	Laminaria saccharina on very sheltered Atlantic infralittoral rock	≈	A3.31	NEAA3.31	Atlantic silted kelp on marine low energy infralittoral rock	DD	DD
+ATL	4	MB124	Kelp communities on variable salinity Atlantic infralittoral rock	≈	A3.32	NEAA3.32	Kelp in variable salinity low energy Atlantic infralittoral rock	DD	DD
+ATL	4	MB125	Submerged fucoids, green or red seaweeds on low salinity Atlantic infralittoral rock	≈	A3.34	NEAA3.34	Submerged fucoids, green or red seaweeds on low salinity Atlantic infralittoral rock	DD	DD
+ATL	4	MB126	Faunal communities on variable or reduced salinity Atlantic infralittoral rock	≈	A3.36	NEAA3.36	Faunal communities on variable or reduced salinity Atlantic infralittoral rock	DD	DD
+ATL	4	MB127	Communities of surge gullies and caves on Atlantic infralittoral rock	>	A3.71	NEAA3.71	Robust faunal cushions and crusts in Atlantic infralittoral surge gullies and caves	DD	DD
+ATL	4	MB127	Communities of surge gullies and caves on Atlantic infralittoral rock	<	A3.1 PT14	NEAA3.16	Faunal communities of high energy Atlantic infralittoral rock	DD	DD
+BAL	4	MB131	Perennial algae on Baltic infralittoral rock and boulders	≈	2	BAL2	Perennial algal communities (excluding kelp) on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	5	MB1312	Baltic infralittoral rock and boulders dominated by perennial non-filamentous corticated red algae	<	2	BAL2	Perennial algal communities (excluding kelp) on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	5	MB1313	Baltic infralittoral rock and boulders dominated by perennial foliose red algae	<	2	BAL2	Perennial algal communities (excluding kelp) on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	5	MB1315	Baltic infralittoral rock and boulders dominated by perennial filamentous algae	<	2	BAL2	Perennial algal communities (excluding kelp) on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MB132	Baltic infralittoral rock and boulders dominated by aquatic moss	<	3	BAL3	Aquatic moss communities on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MB133	Baltic infralittoral rock and boulders characterized by  sparse epibentic bivalves	<	7	BAL7	Epifaunal communities on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MB134	Baltic infralittoral rock and boulders characterized by epibenthic chordates	<	7	BAL7	Epifaunal communities on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MB135	Baltic infralittoral rock and boulders characterized by epibenthic cnidarians	<	7	BAL7	Epifaunal communities on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MB136	Baltic infralittoral rock and boulders characterized by epibenthic Bryozoa	<	7	BAL7	Epifaunal communities on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MB137	Baltic infralittoral rock and boulders characterized by epibenthic crustacea	<	7	BAL7	Epifaunal communities on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MB138	Baltic infralittoral rock and boulders characterized by epibenthic sponges	<	7	BAL7	Epifaunal communities on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MB139	Baltic infralittoral rock and boulders characterized by soft crustose algae	<	5	BAL5	Crustose algae communities on Baltic infralittoral rock and mixed substrata	LC	LC
+BAL	4	MB13A	Baltic infralittoral rock and boulders characterized by annual algae	<	6	BAL6	Annual algal communities on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MB13B	Baltic infralittoral rock and boulders characterized by mixed epibenthic macrocommunity	<	7	BAL7	Epifaunal communities on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MB13C	Baltic infralittoral rock and boulders characterized by microphytobenthic organisms and grazing snails	<	8	BAL8	Sparse or absent epifaunal communities on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MB13D	Baltic infralittoral rock and boulders characterized by sparse epibenthic macrocommunity	<	8	BAL8	Sparse or absent epifaunal communities on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MB13E	Baltic infralittoral rock and boulders characterized by no macrocommunity	<	8	BAL8	Sparse or absent epifaunal communities on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MB13G	Baltic infralittoral hard clay characterized by mixed epibenthic macrocommunity	<	9	BAL9	Communities on Baltic infralittoral clay and other hard substrata	NT	NT
+BAL	4	MB13H	Baltic infralittoral hard clay characterized by sparse epibenthic macrocommunity	<	9	BAL9	Communities on Baltic infralittoral clay and other hard substrata	NT	NT
+BAL	4	MB13J	Baltic infralittoral hard clay characterized by no macrocommunity	<	9	BAL9	Communities on Baltic infralittoral clay and other hard substrata	NT	NT
+BAL	4	MB13K	Baltic infralittoral rock characterized by marl (marlstone rock)	<	9	BAL9	Communities on Baltic infralittoral clay and other hard substrata	NT	NT
+BAL	4	MB13L	Baltic infralittoral hard bottoms characterized by  ferromanganese concretion	<	9	BAL9	Communities on Baltic infralittoral clay and other hard substrata	NT	NT
+BAL	4	MB13M	Baltic infralittoral hard anthropogenically created substrates	<	9	BAL9	Communities on Baltic infralittoral clay and other hard substrata	NT	NT
+BLS	4	MB141	Invertebrate dominated Black sea lower infralittoral rock	≈	A3.3w	BLSA3.3w	Invertebrate-dominated Pontic lower infralittoral rock	DD	DD
+BLS	4	MB142	Exposed Black sea upper infralittoral rock with turf of Corallinales	≈	A3.13	BLSA3.13	Exposed Pontic upper infralittoral rock with turf of Corallinales	DD	DD
+BLS	4	MB143	Mytilid dominated Black sea exposed upper infralittoral rock with foliose algae (no fucales)	≈	A3.15	BLSA3.15	Mytilid-dominated Pontic exposed upper infralittoral rock with foliose algae (other than Fucales)	DD	DD
+BLS	4	MB144	Mytilid dominated Black sea exposed upper infralittoral rock with Fucales	≈	A3.1x	BLSA3.17	Mytilid-dominated Pontic exposed upper infralittoral rock with Fucales	DD	DD
+BLS	4	MB145	Foliose algae, other than fucales on Black sea sheltered upper infralittoral rock	≈	A3.3x	BLSA3.3x	Foliose algae, other than Fucales on Pontic sheltered upper infralittoral rock, well illuminated	DD	DD
+BLS	4	MB146	Black sea exposed upper infralittoral rock with rock borers	≈	A3.1x	BLSA3.18	Pontic exposed upper infralittoral rock with rock borers	DD	DD
+BLS	4	MB147	Corallinales on moderately exposed Black sea upper infralittoral rock	≈	A3.23	BLSA3.23	Corallinales on moderately exposed Pontic upper infralittoral rock	DD	DD
+BLS	4	MB148	Mytilid dominated Black sea moderately exposed upper infralittoral rock with foliose algae (other than fucales)	≈	A3.2x	BLSA3.26	Mytilid-dominated Pontic moderately exposed upper infralittoral rock, blocks and boulders, with foliose algae (other than Fucales)	DD	DD
+BLS	4	MB149	Mytilid dominated Black sea moderately exposed upper infralittoral rock with fucales	≈	A3.2x	BLSA3.25	Mytilid-dominated Pontic moderately exposed upper infralittoral rock, blocks and boulders with Fucales	DD	DD
+BLS	4	MB14A	Fucales and other algae on Black sea sheltered upper infralittoral rock, well illuminated	≈	A3.34	BLSA3.34	Fucales and other algae on Pontic sheltered upper infralittoral rock, well illuminated	EN	VU
+BLS	4	MB14B	Black Sea sheltered, shaded upper infralittoral rock, with sciaphilic algae	≈	A3.3y	BLSA3.3y	Pontic sheltered, shaded upper infralittoral rock, with sciaphilic algae	DD	DD
+BLS	4	MB14C	Black Sea lower infralittoral rock, with significant cover of sciaphilic algae	≈	A3.3z	BLSA3.3z	Pontic lower infralittoral rock, with significant cover of sciaphilic algae	DD	DD
+BLS	4	MB14D	Black sea barren lower infralittoral rock	≈	A3.3q	BLSA3.3q	Pontic barren lower infralittoral rock	DD	DD
+BLS	4	MB14E	Caves, overhangs and surge gullys in Black sea infralittoral rock	≈	A3.74	BLSA3.74	Caves, overhangs and surge gullies in Pontic infralittoral rock	DD	DD
+BLS	4	MB14F	Invertebrate-dominated sunken timber in the Black Sea infralittoral	≈	AA.XY	BLSAA.XY	Invertebrate-dominated Pontic other hard substrata	DD	DD
+MED	3	MB15	Mediterranean infralittoral rock	>	A3.36	MEDA3.36	Communities of Mediterranean estuarine rock	VU	VU
+MED	4	MB151	Biocenosis of Mediterranean infralittoral algae	<	A3.13	MEDA3.13	Photophilic communities with canopy-forming algae in Mediterranean infralittoral and upper circalittoral rock	EN	DD
+MED	4	MB151	Biocenosis of Mediterranean infralittoral algae	<	A3.1x	MEDA3.1x	Photophilic communities without canopy-forming algae in Mediterranean infralittoral and upper circalittoral rock	DD	DD
+MED	4	MB151	Biocenosis of Mediterranean infralittoral algae	≈	A3.23	MEDA3.23	Photophilic communities dominated by calcareous, habitat-forming algae	VU	VU
+ATL	4	MB221	Worm reefs in the Atlantic infralittoral zone	≈	A5.61	NEAA5.61	Polychaete worm reefs on Atlantic sublittoral sediment	DD	DD
+ATL	5	MB2223	Mussel beds on Atlantic infralittoral sediment	<	A5.62	NEAA5.62	Mussel beds (Mytilis edulis) on Atlantic sublittoral sediment	NT	NT
+BAL	4	MB231	Baltic infralittoral  bottoms dominated by epibentic bivalves	<	7	BAL7	Epifaunal communities on Baltic infralittoral rock and mixed substrata (predominantly hard);	LC	LC
+BAL	4	MB231	Baltic infralittoral  bottoms dominated by epibentic bivalves	≈	38	BAL38	Epifaunal communities on Baltic infralittoral muddy sediment	LC	LC
+BAL	5	MB2311	Baltic infralittoral bottoms habitat dominated by Mytilidae	<	7	BAL7	Epifaunal communities on Baltic infralittoral rock and mixed substrata (predominantly hard);	LC	LC
+BAL	5	MB2311	Baltic infralittoral bottoms habitat dominated by Mytilidae	<	9	BAL9	Communities on Baltic infralittoral clay and other hard substrata	NT	NT
+BAL	5	MB2311	Baltic infralittoral bottoms habitat dominated by Mytilidae	<	17	BAL17	Unvegetated epifaunal communities on Baltic infralittoral coarse sediment	LC	LC
+BAL	5	MB2311	Baltic infralittoral bottoms habitat dominated by Mytilidae	<	20	BAL20	Unvegetated communities on Baltic infralittoral shell gravel	NT	NT
+BAL	5	MB2311	Baltic infralittoral bottoms habitat dominated by Mytilidae	<	38	BAL38	Epifaunal communities on Baltic infralittoral muddy sediment	LC	LC
+BAL	5	MB2312	Baltic infralittoral bottoms dominated by Dreissena polymorpha	<	7	BAL7	Epifaunal communities on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	5	MB2312	Baltic infralittoral bottoms dominated by Dreissena polymorpha	<	38	BAL38	Epifaunal communities on Baltic infralittoral muddy sediment	LC	LC
+BAL	5	MB2313	Baltic infralittoral bottoms habitat dominated by valve snails	<	38	BAL38	Epifaunal communities on Baltic infralittoral muddy sediment	LC	LC
+BAL	5	MB2321	Baltic infralittoral shell gravel dominated by kelp	<	10	BAL10	Kelp communities on Baltic infralittoral coarse sediment/shell gravel	NT	NT
+BAL	5	MB2323	Baltic infralittoral shell gravel dominated by epibenthic chordates	<	20	BAL20	Unvegetated communities on Baltic infralittoral shell gravel	NT	NT
+BAL	5	MB2324	Baltic infralittoral shell gravel dominated by mixed epibenthic macrocommunity	<	20	BAL20	Unvegetated communities on Baltic infralittoral shell gravel	NT	NT
+BAL	5	MB2325	Baltic infralittoral shell gravel dominated by sparse epibenthic macrocommunity	<	20	BAL20	Unvegetated communities on Baltic infralittoral shell gravel	NT	NT
+BAL	5	MB2327	Baltic infralittoral shell gravel dominated by  mixed infaunal macrocommunity in fine sand-like shell fragments	<	21	BAL21	Infaunal communities on Baltic infralittoral shell gravel	EN	EN
+BAL	5	MB2328	Baltic infralittoral shell gravel without characteristic epibenthic communities	<	22	BAL22	Sparse or no communities on Baltic infralittoral shell gravel	DD	DD
+BAL	4	MB233	Baltic infralittoral biogenic peat bottoms	<	9	BAL9	Communities on Baltic infralittoral clay and other hard substrata	NT	NT
+BLS	4	MB241	Polychaete worm reefs in the Black sea infralittoral zone	≈	A5.61	BLSA5.61	Polychaete worm reefs in the Pontic infralittoral zone	DD	DD
+BLS	4	MB242	Mussel beds in the Black sea infralittoral zone	≈	A5.62	BLSA5.66	Mussel beds in the Pontic infralittoral zone	DD	DD
+BLS	4	MB243	Oyster reefs on Black sea lower infralittoral rock	≈	A5.64	BLSA5.64	Oyster reefs on Pontic lower infralittoral rock	DD	DD
+MED	3	MB25	Mediterranean infralittoral biogenic habitat	>	A5.6v	MEDA5.6v	Mediterranean infralittoral mussel beds	EN	EN
+MED	3	MB25	Mediterranean infralittoral biogenic habitat	>	A5.6w	MEDA5.6w	Mediterranean infralittoral oyster beds	EN	EN
+MED	3	MB25	Mediterranean infralittoral biogenic habitat	>	A5.6x	MEDA5.6x	Infralittoral biogenic habitats in the Mediterranean - corralligenous bioconcretions	DD	NT
+MED	4	MB252	Biocenosis of Posidonia oceanica	≈	A5.535	MEDA5.535	Posidonia beds in the Mediterranean infralittoral zone	VU	VU
+MED	4	MB253	Mediterranean biogenic reefs assemblages of the euryhaline and/or eurythermal lagoon biocenosis	<	A5.61	MEDA5.61	Polychaete worm reefs in the Mediterranean infralittoral zone	DD	DD
+MED	4	MB254	Mediterranean biogenic reefs assemblages of the fine sands in very shallow waters biocenosis	<	A5.61	MEDA5.61	Polychaete worm reefs in the Mediterranean infralittoral zone	DD	DD
+ATL	4	MB321	Kelp and seaweed communities on Atlantic infralittoral coarse sediment	≈	A5.52	NEAA5.52	Kelp and seaweed communities on Atlantic infralittoral mixed sediment	DD	DD
+ATL	4	MB322	Maerl beds on Atlantic infralittoral coarse sediment	<	A5.51	NEAA5.51	Atlantic maerl beds	VU	VU
+ATL	4	MB323	Faunal communities in full salinity Atlantic infralittoral coarse sediment	≈	A5.13	NEAA5.13	Faunal communities in marine Atlantic infralittoral coarse sediment	VU	VU
+ATL	5	MB3238	Faunal communities in variable salinity Atlantic sublittoral coarse sediment	≈	A5.12	NEAA5.12	Faunal communities in estuarine Atlantic sublittoral coarse sediment	DD	DD
+BAL	4	MB331	Baltic infralittoral coarse sediment characterized by emergent vegetation	≈	16	BAL16	Emergent vegetation communities on Baltic infralittoral coarse sediment	LC	LC
+BAL	5	MB3311	Baltic infralittoral coarse sediment dominated by Phragmites australis	<	16	BAL16	Emergent vegetation communities on Baltic infralittoral coarse sediment	LC	LC
+BAL	5	MB3312	Baltic infralittoral coarse sediment dominated by sedges	<	16	BAL16	Emergent vegetation communities on Baltic infralittoral coarse sediment	LC	LC
+BAL	5	MB3321	Baltic infralittoral coarse sediment dominated by Potamogeton perfoliatus and/or Stuckenia pectinata	<	15	BAL15	Submerged rooted plant communities on Baltic infralittoral coarse sediment	NT	NT
+BAL	5	MB3322	Baltic infralittoral coarse sediment dominated by Zannichellia spp. and/or Ruppia spp. and/or Zostera noltii	<	15	BAL15	Submerged rooted plant communities on Baltic infralittoral coarse sediment	NT	NT
+BAL	5	MB3323	Baltic infralittoral coarse sediment dominated dominated by Charales	<	15	BAL15	Submerged rooted plant communities on Baltic infralittoral coarse sediment	NT	NT
+BAL	5	MB3324	Baltic infralittoral coarse sediment dominated  by Ranunculus spp.	<	15	BAL15	Submerged rooted plant communities on Baltic infralittoral coarse sediment	NT	NT
+BAL	5	MB3325	Baltic infralittoral coarse sediment dominated dominated by Zostera marina.	<	15	BAL15	Submerged rooted plant communities on Baltic infralittoral coarse sediment	NT	NT
+BAL	4	MB333	Baltic infralittoral coarse sediment characterized by perennial algae	>	10	BAL10	Kelp communities on Baltic infralittoral coarse sedimentshell gravel	NT	NT
+BAL	4	MB333	Baltic infralittoral coarse sediment characterized by perennial algae	<	11	BAL11	Perennial algal communities (excluding kelp) on Baltic infralittoral	LC	LC
+BAL	5	MB3332	Baltic infralittoral coarse sediment dominated by perennial non-filamentous corticated red algae	<	11	BAL11	Perennial algal communities (excluding kelp) on Baltic infralittoral coarse sediment	LC	LC
+BAL	5	MB3333	Baltic infralittoral coarse sediment dominated by perennial foliose red algae	<	11	BAL11	Perennial algal communities (excluding kelp) on Baltic infralittoral coarse sediment	LC	LC
+BAL	5	MB3334	Baltic infralittoral coarse sediment dominated  by kelp	≈	10	BAL10	Kelp communities on Baltic infralittoral coarse sediment/shell gravel	NT	NT
+BAL	4	MB334	Baltic infralittoral coarse sediment characterized by aquatic moss	≈	12	BAL12	Aquatic moss communities on Baltic infralittoral coarse sediment	LC	LC
+BAL	4	MB336	Baltic infralittoral coarse sedimentcharacterized by stable aggregations of unattached perennial vegetation	≈	13	BAL13	Stable aggregations of unattached perennial vegetation on Baltic infralittoral coarse sediment	LC	LC
+BAL	5	MB3361	Baltic infralittoral coarse sediment dominated by stable aggregations of unattached Fucus spp. (typical form)	<	13	BAL13	Stable aggregations of unattached perennial vegetation on Baltic infralittoral coarse sediment	LC	LC
+BAL	5	MB3362	Baltic infralittoral coarse sediment dominated by stable aggregations of unattached Fucus spp. (dwarf form)	<	13	BAL13	Stable aggregations of unattached perennial vegetation on Baltic infralittoral coarse sediment	LC	LC
+BAL	5	MB3363	Baltic infralittoral coarse sediment dominated by s stable aggregations of unattached Furcellaria lumbricalis	<	13	BAL13	Stable aggregations of unattached perennial vegetation on Baltic infralittoral coarse sediment	LC	LC
+BAL	4	MB337	Baltic infralittoral coarse sediment characterized by annual algae	≈	14	BAL14	Annual algae communities on Baltic infralittoral coarse sediment	LC	LC
+BAL	5	MB3371	Baltic infralittoral coarse sediment dominated by Chorda filum and/or Halosiphon tomentosus	<	14	BAL14	Annual algae communities on Baltic infralittoral coarse sediment	LC	LC
+BAL	4	MB338	Baltic infralittoral coarse sediment characterized by mixed epibenthic macrocommunity	<	17	BAL17	Unvegetated epifaunal communities on Baltic infralittoral coarse sediment	LC	LC
+BAL	5	MB3391	Baltic infralittoral coarse sediment characterized characterized by microphytobenthic organisms and grazing snails	<	17	BAL17	Unvegetated epifaunal communities on Baltic infralittoral coarse sediment	LC	LC
+BAL	5	MB3392	Baltic infralittoral coarse sediment characterized characterized by sparse epibenthic macrocommunity	<	19	BAL19	Sparse or no macrofaunal community on Baltic infralittoral coarse sediment	LC	LC
+BAL	4	MB33A	Baltic infralittoral coarse sediment characterized by infaunal bivalves	<	18	BAL18	Infaunal communities of Baltic infralittoral coarse sediment	NT	NT
+BAL	5	MB33A1	Baltic infralittoral coarse sediment dominated by multiple infaunal bivalve species: Macoma calcarea, Mya truncata, Astarte spp., Spisula spp.	<	18	BAL18	Infaunal communities of Baltic infralittoral coarse sediment	NT	NT
+BAL	4	MB33B	Baltic infralittoral coarse sediment characterized by infaunal polychaetes	<	18	BAL18	Infaunal communities of Baltic infralittoral coarse sediment	NT	NT
+BAL	4	MB33C	Baltic infralittoral coarse sediment characterized by infaunal crustaceans	<	18	BAL18	Infaunal communities of Baltic infralittoral coarse sediment	NT	NT
+BAL	5	MB33C1	Baltic infralittoral coarse sediment dominated by multiple infaunal crustaceans	<	18	BAL18	Infaunal communities of Baltic infralittoral coarse sediment	NT	NT
+BAL	4	MB33D	Baltic infralittoral coarse sediment dominated by infaunal insect larvae	<	18	BAL18	Infaunal communities of Baltic infralittoral coarse sediment	NT	NT
+BAL	5	MB33E1	Baltic infralittoral coarse sediment dominated by  dominated by meiofauna	<	19	BAL19	Sparse or no macrofaunal community on Baltic infralittoral coarse sediment	LC	LC
+BLS	4	MB341	Fauna-dominated Black Sea  infralittoral cobbles and gravels	≈	A5.a	BLSA5.a	Fauna-dominated Pontic infralittoral cobbles and gravels	DD	DD
+MED	3	MB35	Mediterranean infralittoral coarse sediment	≈	A5.13	MEDA5.13	Faunal communities in Mediterranean infralittoral coarse sediment	DD	DD
+ATL	4	MB421	Maerl beds on Atlantic infralittoral mixed sediment	<	A5.51	NEAA5.51	Atlantic maerl beds	VU	VU
+ATL	4	MB422	Vegetated communities on low salinity Atlantic infralittoral mixed sediment	<	A5.52	NEAA5.52	Kelp and seaweed communities on Atlantic infralittoral mixed sediment	DD	DD
+ATL	4	MB423	Faunal communities on full salinity Atlantic infralittoral mixed sediments	≈	A5.43	NEAA5.43	Marine Atlantic infralittoral mixed sediments	DD	DD
+ATL	4	MB424	Faunal communities on variable salinity Atlantic infralittoral mixed sediment	<	A5.42	NEAA5.42	Estuarine Atlantic sublittoral mixed sediment	DD	DD
+BAL	4	MB431	Baltic infralittoral mixed sediment characterized by emergent vegetation	≈	23	BAL23	Emergent vegetation communities on Baltic infralittoral mixed substrata (predominantly soft)	LC	LC
+BAL	5	MB4311	Baltic infralittoral mixed sediment dominated by Phragmites australis	<	23	BAL23	Emergent vegetation communities on Baltic infralittoral mixed substrata (predominantly soft)	LC	LC
+BAL	5	MB4312	Baltic infralittoral mixed sediment dominated by sedges	<	23	BAL23	Emergent vegetation communities on Baltic infralittoral mixed substrata (predominantly soft)	LC	LC
+BAL	4	MB432	Baltic infralittoral mixed sediment characterized by submerged rooted plants	≈	24	BAL24	Submerged rooted plant communities on Baltic infralittoral mixed substrata (predominantly soft)	NT	NT
+BAL	5	MB4321	Baltic infralittoral mixed sediment dominated by Potamogeton perfoliatus and/or Stuckenia pectinata	<	24	BAL24	Submerged rooted plant communities on Baltic infralittoral mixed substrata (predominantly soft)	NT	NT
+BAL	5	MB4322	Baltic infralittoral mixed sediment dominated by Zannichellia spp. and/or Ruppia spp.and/or Zostera noltii	<	24	BAL24	Submerged rooted plant communities on Baltic infralittoral mixed substrata (predominantly soft)	NT	NT
+BAL	5	MB4323	Baltic infralittoral mixed sediment dominated by Myriophyllum spp	<	24	BAL24	Submerged rooted plant communities on Baltic infralittoral mixed substrata (predominantly soft)	NT	NT
+BAL	5	MB4324	Baltic infralittoral mixed sediment dominated by Charales	<	24	BAL24	Submerged rooted plant communities on Baltic infralittoral mixed substrata (predominantly soft)	NT	NT
+BAL	5	MB4325	Baltic infralittoral mixed sediment dominated  by Zostera marina	<	24	BAL24	Submerged rooted plant communities on Baltic infralittoral mixed substrata (predominantly soft)	NT	NT
+BAL	5	MB4331	Baltic infralittoral mixed sediment dominated by Fucus spp.	<	2	BAL2	Perennial algal communities (excluding kelp) on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	5	MB4332	Baltic photic mixed substrate dominated by perennial non-filamentous corticated red algae	<	2	BAL2	Perennial algal communities (excluding kelp) on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	5	MB4333	Baltic infralittoral mixed sediment dominated  by foliose red algae	<	2	BAL2	Perennial algal communities (excluding kelp) on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	5	MB4334	Baltic infralittoral mixed sediment dominated by kelp	<	1	BAL1	Kelp communities on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	5	MB4334	Baltic infralittoral mixed sediment dominated by kelp	<	10	BAL10	Kelp communities on Baltic infralittoral coarse sediment/shell gravel	NT	NT
+BAL	5	MB4335	Baltic infralittoral mixed sediment dominated by perennial filamentous algae	<	2	BAL2	Perennial algal communities (excluding kelp) on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MB434	Baltic infralittoral mixed sediment characterized by aquatic moss	<	3	BAL3	Aquatic moss communities on Baltic infralit rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MB435	Baltic infralittoral mixed sediment characterized by sparse  epibenthic bivalves	<	7	BAL7	Epifaunal communities on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MB436	Baltic infralittoral mixed sediment characterized by epibenthic chordates	<	7	BAL7	Epifaunal communities on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MB437	Baltic infralittoral mixed sediment characterized by epibenthic cnidarians	<	7	BAL7	Epifaunal communities on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MB438	Baltic infralittoral mixed sediment characterized by epibenthic Bryozoa	<	7	BAL7	Epifaunal communities on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MB439	Baltic infralittoral mixed sedimen characterized by epibenthic crustacea	<	7	BAL7	Epifaunal communities on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MB43A	Baltic infralittoral mixed sediment characterized by epibenthic sponges (Porifera)	<	7	BAL7	Epifaunal communities on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MB43B	Baltic infralittoral mixed sediment characterized by stable aggregations of unattached perennial vegetation	≈	4	BAL4	Stable aggregations of unattached perennial vegetation on Baltic infralittoral mixed substrata (predominantly hard)	LC	LC
+BAL	5	MB43B1	Baltic infralittoral mixed sedimentdominated by stable aggregations of unattached Fucus spp. (typical form)	<	4	BAL4	Stable aggregations of unattached perennial vegetation on Baltic infralittoral mixed substrata (predominantly hard)	LC	LC
+BAL	5	MB43B2	Baltic infralittoral mixed sediment dominated by stable aggregations of unattached Fucus spp. (dwarf form)	<	4	BAL4	Stable aggregations of unattached perennial vegetation on Baltic infralittoral mixed substrata (predominantly hard)	LC	LC
+BAL	5	MB43B3	Baltic infralittoral mixed sediment dominated by stable aggregations of unattached Furcellaria lumbricalis	<	4	BAL4	Stable aggregations of unattached perennial vegetation on Baltic infralittoral mixed substrata (predominantly hard)	LC	LC
+BAL	5	MB43B4	Baltic infralittoral mixed sediment dominated by stable aggregations of unattached Ceratophyllum demersum	<	4	BAL4	Stable aggregations of unattached perennial vegetation on Baltic infralittoral mixed substrata (predominantly hard)	LC	LC
+BAL	4	MB43C	Baltic infralittoral mixed sediment characterized by soft crustose algae	<	5	BAL5	Crustose algae communities on Baltic infralittoral rock and mixed substrata	LC	LC
+BAL	4	MB43D	Baltic infralittoral mixed sediment characterized by annual algae	<	6	BAL6	Annual algal communities on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	5	MB43D1	Baltic infralittoral mixed sediment dominated by filamentous annual algae	<	6	BAL6	Annual algal communities on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	5	MB43D2	Baltic infralittoral mixed sediment dominated by Chorda filum and/o rHalosiphon tomentosus algae	<	6	BAL6	Annual algal communities on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MB43E	Baltic infralittoral mixed sediment characterized by mixed epibenthic macrocommunity	<	7	BAL7	Epifaunal communities on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MB43F	Baltic infralittoral mixed sediment characterized by microphytobenthic organisms and grazing snails	<	8	BAL8	Sparse or absent epifaunal communities on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MB43F	Baltic infralittoral mixed sediment characterized by microphytobenthic organisms and grazing snails	<	25	BAL25	Unvegetated Baltic infralittoral mixed sediment (hard and soft) with sparse or no macrofaunal community	LC	LC
+BAL	4	MB43G	Baltic infralittoral mixed sediment characterized  by sparse epibenthic macrocommunity	<	8	BAL8	Sparse or absent epifaunal communities on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MB43G	Baltic infralittoral mixed sediment characterized  by sparse epibenthic macrocommunity	<	25	BAL25	Unvegetated Baltic infralittoral mixed sediment (hard and soft) with sparse or no macrofaunal community	LC	LC
+BAL	4	MB43H	Baltic infralittoral mixed sediment characterized by no macrocommunity	<	8	BAL8	Sparse or absent epifaunal communities on Baltic infralittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MB43H	Baltic infralittoral mixed sediment characterized by no macrocommunity	<	25	BAL25	Unvegetated Baltic infralittoral mixed sediment (hard and soft) with sparse or no macrofaunal community	LC	LC
+BLS	3	MB44	Black Sea infralittoral mixed sediment	≈	A5.13	BLSA5.13	Pontic infralittoral mixed substrata	DD	DD
+BLS	4	MB441	Communities of Marmara infralittoral (coastal) detritic bottoms	≈	A5.46	BLSA5.46	Communities of Marmara infralittoral (coastal) detritic bottoms		DD
+MED	3	MB45	Mediterranean infralittoral mixed sediment	>	A5.5x	MEDA5.5x	Communities of Mediterranean infralittoral coastal detritic bottoms	NT	NT
+ATL	4	MB521	Kelp and seaweed communities on Atlantic infralittoral sand	<	A5.52	NEAA5.52	Kelp and seaweed communities on Atlantic infralittoral mixed sediment	DD	DD
+ATL	4	MB522	Seagrass beds on Atlantic infralittoral sand	>	A5.53	NEAA5.53A	Seagrass beds on Atlantic infralittoral sand (Macaronesian)	VU	VU
+ATL	4	MB522	Seagrass beds on Atlantic infralittoral sand	>	A5.53	NEAA5.53	Seagrass beds on Atlantic infralittoral sand (non-Macaronesian)	CR	CR
+ATL	4	MB523	Faunal communities of full salinity Atlantic infralittoral sand	>	A5.23	NEAA5.23	Marine Atlantic infralittoral fine sand	DD	DD
+ATL	4	MB523	Faunal communities of full salinity Atlantic infralittoral sand	>	A5.24	NEAA5.24	Marine Atlantic infralittoral muddy sand	NT	NT
+ATL	4	MB524	Faunal communities on variable salinity Atlantic infralittoral sand	>	A5.22	NEAA5.22	Estuarine Atlantic sublittoral sand	DD	DD
+BAL	4	MB531	Baltic infralittoral sand characterized by emergent vegetation	≈	29	BAL29	Emergent vegetation communities on Baltic infralittoral sand	LC	LC
+BAL	5	MB5311	Baltic infralittoral sand dominated by Phragmites australis	<	29	BAL29	Emergent vegetation communities on Baltic infralittoral sand	LC	LC
+BAL	5	MB5312	Baltic infralittoral sand dominated by Cyperaceae	<	29	BAL29	Emergent vegetation communities on Baltic infralittoral sand	LC	LC
+BAL	4	MB532	Baltic infralittoral sand characterized by submerged rooted plants	≈	28	BAL28	Submerged rooted plant communities on Baltic infralittoral sand	NT	NT
+BAL	5	MB5321	Baltic infralittoral sand dominated by Potamogeton perfoliatus and/or Stuckenia pectinata	<	28	BAL28	Submerged rooted plant communities on Baltic infralittoral sand	NT	NT
+BAL	5	MB5322	Baltic infralittoral sand dominated by Zannichellia spp. and/or Ruppia spp. and/or Zostera noltii	<	28	BAL28	Submerged rooted plant communities on Baltic infralittoral sand	NT	NT
+BAL	5	MB5323	Baltic infralittoral sand dominated by Myriophyllum spp	<	28	BAL28	Submerged rooted plant communities on Baltic infralittoral sand	NT	NT
+BAL	5	MB5324	Baltic infralittoral sand dominated by Charales	<	28	BAL28	Submerged rooted plant communities on Baltic infralittoral sand	NT	NT
+BAL	5	MB5325	Baltic infralittoral sand dominated by Najas marina	<	28	BAL28	Submerged rooted plant communities on Baltic infralittoral sand	NT	NT
+BAL	5	MB5326	Baltic infralittoral sand dominated by Ranunculus spp.	<	28	BAL28	Submerged rooted plant communities on Baltic infralittoral sand	NT	NT
+BAL	5	MB5327	Baltic infralittoral sand dominated by Zostera marina	<	28	BAL28	Submerged rooted plant communities on Baltic infralittoral sand	NT	NT
+BAL	5	MB5328	Baltic infralittoral sand dominated by Eleocharis spp	<	28	BAL28	Submerged rooted plant communities on Baltic infralittoral sand	NT	NT
+BAL	4	MB534	Baltic infralittoral sand characterized by stable aggregations of unattached perennial vegetation	≈	26	BAL26	Stable aggregations of unattached perennial vegetation on Baltic infralittoral sand	LC	LC
+BAL	5	MB5341	Baltic infralittoral sand dominated by stable aggregations of unattached Fucus spp. (typical form)	<	26	BAL26	Stable aggregations of unattached perennial vegetation on Baltic infralittoral sand	LC	LC
+BAL	5	MB5342	Baltic infralittoral sand dominated by stable aggregations of unattached Fucus spp. (dwarf form)	<	26	BAL26	Stable aggregations of unattached perennial vegetation on Baltic infralittoral sand	LC	LC
+BAL	5	MB5343	Baltic infralittoral sand dominated by stable aggregations of unattached Furcellaria lumbricalis	<	26	BAL26	Stable aggregations of unattached perennial vegetation on Baltic infralittoral sand	LC	LC
+BAL	4	MB535	Baltic infralittoral sand  characterized by annual algae	≈	27	BAL27	Annual algal communities on Baltic infralittoral sand	LC	LC
+BAL	5	MB5351	Baltic infralittoral sand  dominated by Chorda filum and/or Halosiphon tomentosus	<	27	BAL27	Annual algal communities on Baltic infralittoral sand	LC	LC
+BAL	5	MB5352	Baltic infralittoral sand  dominated by Vaucheria spp.	<	27	BAL27	Annual algal communities on Baltic infralittoral sand	LC	LC
+BAL	4	MB536	Baltic infralittoral sand characterized by mixed epibenthic macrocommunity	≈	30	BAL30	Epibenthic macrocommunity on Baltic infralittoral sand	DD	DD
+BAL	5	MB5373	Baltic infralittoral sand dominated by Arctica islandica	<	31	BAL31	Infaunal communities in Baltic infralittoral sand - bivalves	NT	NT
+BAL	5	MB5376	Baltic infralittoral sand dominated by multiple infaunal bivalve species: Macoma calcarea, Mya truncata, Astarte spp., Spisula spp.	<	31	BAL31	Infaunal communities in Baltic infralittoral sand - bivalves	NT	NT
+BAL	4	MB538	Baltic infralittoral sand characterized by infaunal polychaetes	<	32	BAL32	Infaunal communities in Baltic infralittoral sand not dominated by bivalves	LC	LC
+BAL	5	MB5381	Baltic infralittoral sand dominated by multiple infaunal polychaete species including Ophelia spp. and Travisia forbesii	<	31	BAL31	Infaunal communities in Baltic infralittoral sand - bivalves	NT	NT
+BAL	5	MB5382	Baltic infralittoral sand dominated by Arenicola marina	<	32	BAL32	Infaunal communities in Baltic infralittoral sand not dominated by bivalves	LC	LC
+BAL	5	MB5383	Baltic infralittoral sand dominated by multiple infaunal polychaete species: Pygiospio elegans, Marenzelleria spp. and Hediste diversicolor	<	32	BAL32	Infaunal communities in Baltic infralittoral sand not dominated by bivalves	LC	LC
+BAL	4	MB539	Baltic infralittoral sand characterized by infaunal crustacea	<	32	BAL32	Infaunal communities in Baltic infralittoral sand not dominated by bivalves	LC	LC
+BAL	4	MB53A	Baltic infralittoral sand characterized by infaunal insect larvae	<	32	BAL32	Infaunal communities in Baltic infralittoral sand not dominated by bivalves	LC	LC
+BAL	4	MB53B	Baltic infralittoral sand characterized by no macrocommunity	<	33	BAL33	Sparse or no macrofauna communities on Baltic infralittoral sand	LC	LC
+BLS	4	MB541	Estuarine Black sea infralittoral sand	≈	A5.22	BLSA5.22	Estuarine Pontic infralittoral sand	DD	DD
+BLS	4	MB542	Black Sea infralittoral sands and muddy sands without macroalgae	≈	A5.237	BLSA5.237	Pontic infralittoral sands and muddy sands without macroalgae	DD	DD
+BLS	4	MB543	Black sea infralittoral muddy sand	≈	A5.24	BLSA5.24	Pontic infralittoral muddy sand	DD	DD
+BLS	4	MB544	Black sea infralittoral sands and muddy sands with annual algae	≈	A5.bb	BLSA5.bb	Pontic infralittoral sands and muddy sands with annual algae	DD	DD
+BLS	4	MB545	Black sea infralittoral sands and muddy sands with stable aggregations of perennial unattached macroalgae	≈	A5.aa	BLSA5.aa	Pontic infralittoral sands and muddy sands with stable aggregations of perennial unattached macroalgae		EN
+BLS	4	MB546	Seagrass and rhizomatous algal meadows in Black Sea freshwater influenced infralittoral muddy sands	≈	A5.53	BLSA5.53	Seagrass and rhizomatous algal meadows in Pontic freshwater-influenced sheltered infralittoral muddy sands and sandy muds	LC	NT
+BLS	4	MB547	Black sea seagrass meadows on moderately exposed upper infralittoral clean sands	≈	A5.5z	BLSA5.5z	Seagrass meadows in Pontic moderately exposed upper infralittoral clean sands	DD	DD
+BLS	4	MB548	Black sea seagrass meadows on lower infralittoral sands	≈	A5.5w	BLSA5.5w	Seagrass meadows in Pontic lower infralittoral sands	EN	VU
+MED	4	MB551	Biocenosis of Mediterranean fine surface sands	<	A5.23	MEDA5.23	Faunal communities in Mediterranean infralittoral fine sand	DD	DD
+MED	4	MB552	Biocenosis of Mediterranean well sorted fine sands	<	A5.23	MEDA5.23	Faunal communities in Mediterranean infralittoral fine sand	DD	DD
+MED	4	MB552	Biocenosis of Mediterranean well sorted fine sands	>	A5.53	MEDA5.53	Seagrass beds (other than Posidonia) on Mediterranean infralittoral sand	LC	LC
+MED	4	MB553	Biocenosis of Mediterranean superficial muddy sands in sheltered waters	≈	A5.28	MEDA5.28	Faunal communities of sheltered Mediterranean infralittoral muddy sands	DD	DD
+MED	4	MB553	Biocenosis of Mediterranean superficial muddy sands in sheltered waters	>	A5.53	MEDA5.53	Seagrass beds (other than Posidonia) on Mediterranean infralittoral sand	LC	LC
+MED	4	MB553	Biocenosis of Mediterranean superficial muddy sands in sheltered waters	>	A5.52B	MEDA5.52B	Algal dominated communities in the Mediterranean infralittoral sediment	EN	EN
+ARC	4	MB611	Marine Arctic infralittoral fine mud	≈	A5.34	NEAA5.34	Marine Atlantic infralittoral fine mud	NT	NT
+ATL	4	MB621	Vegetated communities on Atlantic infralittoral mud	<	A5.52	NEAA5.52	Kelp and seaweed communities on Atlantic infralittoral mixed sediment	DD	DD
+ATL	4	MB622	Maerl beds on Atlantic infralittoral muddy sediment	<	A5.51	NEAA5.51	Atlantic maerl beds	VU	VU
+ATL	4	MB624	Faunal communities on full salinity Atlantic infralittoral mud	>	A5.33	NEAA5.33	Marine Atlantic infralittoral sandy mud	NT	NT
+ATL	4	MB625	Faunal communities on variable or reduced salinity Atlantic sublittoral mud	≈	A5.32	NEAA5.32	Estuarine Atlantic sublittoral mud	NT	NT
+BAL	4	MB631	Baltic infralittoral mud characterized by emergent vegetation	≈	37	BAL37	Emergent vegetation communities on Baltic infralittoral muddy sediment	LC	LC
+BAL	5	MB6311	Baltic infralittoral mud sediment dominated by Phragmites australis	<	37	BAL37	Emergent vegetation communities on Baltic infralittoral muddy sediment	LC	LC
+BAL	5	MB6312	Baltic infralittoral mud sediment dominated by  Cyperaceae	<	37	BAL37	Emergent vegetation communities on Baltic infralittoral muddy sediment	LC	LC
+BAL	4	MB632	Baltic infralittoral mud sediment characterized by submerged rooted plants	≈	36	BAL36	Submerged rooted plant communities on Baltic infralittoral muddy sediment	NT	NT
+BAL	5	MB6321	Baltic infralittoral mud sediment dominated by Potamogeton perfoliatus and/or Stuckenia pectinata	<	36	BAL36	Submerged rooted plant communities on Baltic infralittoral muddy sediment	NT	NT
+BAL	5	MB6322	Baltic infralittoral mud sediment dominated by Zannichellia spp. and/o rRuppia spp. and /or Zostera noltii	<	36	BAL36	Submerged rooted plant communities on Baltic infralittoral muddy sediment	NT	NT
+BAL	5	MB6323	Baltic infralittoral mud sediment dominated  by Myriophyllum spp	<	36	BAL36	Submerged rooted plant communities on Baltic infralittoral muddy sediment	NT	NT
+BAL	5	MB6324	Baltic infralittoral mud sediment dominated by Charales	<	36	BAL36	Submerged rooted plant communities on Baltic infralittoral muddy sediment	NT	NT
+BAL	5	MB6325	Baltic infralittoral mud sediment dominated by Najas marina	<	36	BAL36	Submerged rooted plant communities on Baltic infralittoral muddy sediment	NT	NT
+BAL	5	MB6326	Baltic infralittoral mud sediment dominated by Ranunculus spp.	<	36	BAL36	Submerged rooted plant communities on Baltic infralittoral muddy sediment	NT	NT
+BAL	5	MB6327	Baltic infralittoral mud sediment dominated by Zostera marina	<	36	BAL36	Submerged rooted plant communities on Baltic infralittoral muddy sediment	NT	NT
+BAL	5	MB6328	Baltic infralittoral mud sediment dominated   by Eleocharis spp	<	36	BAL36	Submerged rooted plant communities on Baltic infralittoral muddy sediment	NT	NT
+BAL	5	MB6333	Baltic infralittoral mud characterized by sparse  valve snails	<	38	BAL38	Epifaunal communities on Baltic infralittoral muddy sediment	LC	LC
+BAL	4	MB635	Baltic infralittoral mud characterized by stable aggregations of unattached perennial vegetation	≈	34	BAL34	Stable aggregations of unattached perennial vegetation on Baltic infralittoral muddy sediment	LC	LC
+BAL	5	MB6351	Baltic infralittoral mud dominated by stable aggregations of unattached Fucus spp. (typical form)	<	34	BAL34	Stable aggregations of unattached perennial vegetation on Baltic infralittoral muddy sediment	LC	LC
+BAL	5	MB6352	Baltic infralittoral mud  dominated by stable aggregations of unattached Fucus spp. (dwarf form)	<	34	BAL34	Stable aggregations of unattached perennial vegetation on Baltic infralittoral muddy sediment	LC	LC
+BAL	5	MB6353	Baltic infralittoral mud dominated by stable aggregations of unattached Furcellaria lumbricalis	<	34	BAL34	Stable aggregations of unattached perennial vegetation on Baltic infralittoral muddy sediment	LC	LC
+BAL	5	MB6354	Baltic infralittoral mud dominated by stable aggregations of unattached Ceratophyllum demersum	<	34	BAL34	Stable aggregations of unattached perennial vegetation on Baltic infralittoral muddy sediment	LC	LC
+BAL	5	MB6355	Baltic infralittoral mud dominated by stable aggregations of unattached Aegagropila linnaei	<	34	BAL34	Stable aggregations of unattached perennial vegetation on Baltic infralittoral muddy sediment	LC	LC
+BAL	4	MB636	Baltic infralittoral mud characterized by annual algae	≈	35	BAL35	Annual algal communities on Baltic infralittoral muddy sediment	LC	LC
+BAL	4	MB638	Baltic infralittoral mud characterized by infaunal bivalves	≈	39	BAL39	Infaunal communities in Baltic infralittoral muddy sediment - bivalves	NT	NT
+BAL	5	MB6381	Baltic infralittoral mud dominated by Limecola  balthica	<	39	BAL39	Infaunal communities in Baltic infralittoral muddy sediment - bivalves	NT	NT
+BAL	5	MB6382	Baltic infralittoral mud dominated by Arctica islandica	<	39	BAL39	Infaunal communities in Baltic infralittoral muddy sediment - bivalves	NT	NT
+BAL	4	MB639	Baltic infralittoral mud characterized by infaunal polychaetes	<	40	BAL40	Infaunal communities in Baltic infralittoral muddy sediment not dominated by bivalves	LC	LC
+BAL	5	MB6391	Baltic infralittoral mud dominated by Marenzelleria spp.	<	40	BAL40	Infaunal communities in Baltic infralittoral muddy sediment not dominated by bivalves	LC	LC
+BAL	5	MB6392	Baltic infralittoral mud dominated by various opportunistic polychaetes.	<	40	BAL40	Infaunal communities in Baltic infralittoral muddy sediment not dominated by bivalves	LC	LC
+BAL	4	MB63A	Baltic infralittoral mud characterized by infaunal crustacea	<	40	BAL40	Infaunal communities in Baltic infralittoral muddy sediment not dominated by bivalves	LC	LC
+BAL	5	MB63A1	Baltic infralittoral mud dominated by Monoporeia affinis	<	40	BAL40	Infaunal communities in Baltic infralittoral muddy sediment not dominated by bivalves	LC	LC
+BAL	5	MB63A2	Baltic infralittoral mud dominated by mud shrimps	<	40	BAL40	Infaunal communities in Baltic infralittoral muddy sediment not dominated by bivalves	LC	LC
+BAL	4	MB63B	Baltic infralittoral mud characterized by infaunal echinoderms	<	40	BAL40	Infaunal communities in Baltic infralittoral muddy sediment not dominated by bivalves	LC	LC
+BAL	4	MB63C	Baltic infralittoral mud characterized by infaunal insect larvae	<	40	BAL40	Infaunal communities in Baltic infralittoral muddy sediment not dominated by bivalves	LC	LC
+BAL	4	MB63D	Baltic infralittoral mud  without characteristic macroscopic communities	≈	41	BAL41	Sparse or no macrofaunal communities on Baltic infralittoral muddy sediment	LC	LC
+BAL	5	MB63D1	Baltic infralittoral mud dominated by meiofauna	<	41	BAL41	Sparse or no macrofaunal communities on Baltic infralittoral muddy sediment	LC	LC
+BLS	4	MB641	Black sea infralittoral fine mud	≈	A5.34	BLSA5.34	Pontic infralittoral fine mud	DD	DD
+BLS	4	MB642	Black sea infralittoral terrigenous muds	≈	A5.33	BLSA5.33	Pontic infralittoral terrigenous muds	DD	DD
+BLS	4	MB643	Communities of Marmara infralittoral coastal terrigenous muds	≈	A5.39	BLSA5.39	Communities of Marmara infralittoral (coastal) terrigenous muds		DD
+BLS	4	MB644	Communities of Marmara infralittoral estuarine mud	≈	A5.32	BLSA5.32	Communities of Marmara infralittoral mud estuarine		DD
+MED	4	MB652	Assemblages of the euryhaline and/or eurythermal lagoon biocenosis on mud	≈	A5.32	MEDA5.32	Communities of Mediterranean sublittoral estuarine sediments	VU	VU
+ATL	4	MC121	Faunal turf communities on Atlantic circalittoral rock	>	A4.11	NEAA4.11	Faunal communities on very tide-swept Atlantic upper circalittoral rock	DD	DD
+ATL	4	MC121	Faunal turf communities on Atlantic circalittoral rock	>	A4.13	NEAA4.13	Mixed faunal turf communities on high energy Atlantic upper circalittoral rock	DD	DD
+ATL	4	MC122	Echinoderms and crustose communities on Atlantic circalittoral rock	≈	A4.21	NEAA4.21	Echinoderms and crustose communities on moderate energy Atlantic upper circalittoral rock	DD	DD
+ATL	4	MC123	Brachiopod and ascidian communities on Atlantic circalittoral rock	≈	A4.31	NEAA4.31	Ascidian/Brachiopod communities on Atlantic sheltered upper circalittoral rock	DD	DD
+ATL	4	MC124	Faunal communities on variable salinity Atlantic circalittoral rock	≈	A4.25	NEAA4.25	Faunal communities on variable salinity Atlantic circalittoral rock	DD	DD
+ATL	4	MC125	Communities on Atlantic circalittoral soft rock	≈	A4.23	NEAA4.23	Communities on Atlantic soft circalittoral rock	DD	DD
+ATL	4	MC126	Communities of Atlantic circalittoral caves and overhangs	≈	A4.71	NEAA4.71	Communities of Atlantic circalittoral caves and overhangs	DD	DD
+ATL	4	MC128	Sabellaria on Atlantic circalittoral rock	>	A4.22	NEAA4.22	Sabellaria reefs on moderate energy Atlantic circalittoral rock	DD	DD
+ATL	5	MC1281	Sabellaria spinulosa encrusted Atlantic circalittoral rock	≈	A4.22	NEAA4.22	Sabellaria reefs on moderate energy Atlantic circalittoral rock	DD	DD
+BAL	4	MC132	Baltic ciralittoral rock and boulders characterized by epibenthic chordates	<	42	BAL42	Epifaunal communities on Baltic circalittoral rock and mixed substrata (predominantly hard)	NT	NT
+BAL	5	MC1321	Baltic ciralittoral rock and boulders dominated by sea squirts (Ascidiacea)	<	42	BAL42	Epifaunal communities on Baltic circalittoral rock and mixed substrata (predominantly hard)	NT	NT
+BAL	4	MC133	Baltic ciralittoral rock and boulders characterized by epibenthic cnidarians	<	42	BAL42	Epifaunal communities on Baltic circalittoral rock and mixed substrata (predominantly hard)	NT	NT
+BAL	5	MC1331	Baltic ciralittoral rock and boulders dominated hydroids (Hydrozoa)	<	42	BAL42	Epifaunal communities on Baltic circalittoral rock and mixed substrata (predominantly hard)	NT	NT
+BAL	5	MC1332	Baltic ciralittoral rock and boulders dominated by sea anemones (Actiniarida)	<	42	BAL42	Epifaunal communities on Baltic circalittoral rock and mixed substrata (predominantly hard)	NT	NT
+BAL	4	MC134	Baltic ciralittoral rock and boulders characterized by epibenthic Bryozoa	<	42	BAL42	Epifaunal communities on Baltic circalittoral rock and mixed substrata (predominantly hard)	NT	NT
+BAL	5	MC1341	Baltic ciralittoral rock and boulders dominated by crustose Bryozoa	<	42	BAL42	Epifaunal communities on Baltic circalittoral rock and mixed substrata (predominantly hard)	NT	NT
+BAL	5	MC1342	Baltic ciralittoral rock and boulders dominated by erect Bryozoa (Flustra foliaceae)	<	42	BAL42	Epifaunal communities on Baltic circalittoral rock and mixed substrata (predominantly hard)	NT	NT
+BAL	4	MC135	Baltic ciralittoral rock and boulders characterized by epibenthic crustacea	<	42	BAL42	Epifaunal communities on Baltic circalittoral rock and mixed substrata (predominantly hard)	NT	NT
+BAL	5	MC1351	Baltic ciralittoral rock and boulders dominated by barnacles (Balanidae)	<	42	BAL42	Epifaunal communities on Baltic circalittoral rock and mixed substrata (predominantly hard)	NT	NT
+BAL	4	MC136	Baltic ciralittoral rock and boulders characterized by epibenthic sponges	<	42	BAL42	Epifaunal communities on Baltic circalittoral rock and mixed substrata (predominantly hard)	NT	NT
+BAL	4	MC137	Baltic ciralittoral rock and boulderscharacterized by mixed epibenthic macrocommunity	<	42	BAL42	Epifaunal communities on Baltic circalittoral rock and mixed substrata (predominantly hard)	NT	NT
+BAL	4	MC138	Baltic ciralittoral rock and boulders characterized by characterized by sparse epibenthic macrocommunity.	<	43	BAL43	Sparse or no macrofaunal communities on Baltic circalittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MC139	Baltic ciralittoral rock and boulders characterized by no macrocommunity	<	43	BAL43	Sparse or no macrofaunal communities on Baltic circalittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MC13B	Baltic ciralittoral hard clay characterized by mixed epibenthic macrocommunity	<	44	BAL44	Communities on Baltic circalittoral clay and other hard substrata	LC	LC
+BAL	4	MC13C	Baltic ciralittoral hard clay characterized by sparse epibenthic macrocommunity	<	44	BAL44	Communities on Baltic circalittoral clay and other hard substrata	LC	LC
+BAL	4	MC13D	Baltic ciralittoral hard clay characterized by  no macrocommunity	<	44	BAL44	Communities on Baltic circalittoral clay and other hard substrata	LC	LC
+BAL	4	MC13E	Baltic ciralittoral hard bottoms characterized by  marl (marlstone rock)	<	44	BAL44	Communities on Baltic circalittoral clay and other hard substrata	LC	LC
+BAL	4	MC13F	Baltic ciralittoral hard bottoms characterized by ferromanganese concretion bottoms	<	44	BAL44	Communities on Baltic circalittoral clay and other hard substrata	LC	LC
+BLS	4	MC141	Invertebrate dominated Black sea circalittoral rock	≈	A4.24	BLSA4.24	Invertebrate-dominated Pontic circalittoral rock	VU	VU
+BLS	4	MC142	Invertebrate dominated Marmara circalittoral rock	≈	A4.AA	BLSA4.AA	Invertebrate-dominated Marmara circalittoral rock		DD
+BLS	4	MC143	Marmara coralligenous communities on moderately exposed circalittoral rock	≈	A4.26	BLSA4.26	Marmara coralligenous communities moderately exposed circalittoral rock		DD
+BLS	4	MC144	Black sea barren circalittoral rock	≈	A4.2x	BLSA4.28	Pontic barren circalittoral rock	DD	DD
+BLS	4	MC145	Black sea circalittoral rock affected by sedimentation	≈	A4.2x	BLSA4.29	Pontic circalittoral rock affected by sedimentation	DD	DD
+BLS	4	MC146	Black sea circalittoral dark caves and tunnels	≈	A4.71	BLSA4.71	Pontic circalittoral dark caves and tunnels	DD	DD
+MED	3	MC15	Mediterranean circalittoral rock	<	A3.1x	MEDA3.1x	Photophilic communities without canopy-forming algae in Mediterranean infralittoral and upper circalittoral rock	DD	DD
+MED	3	MC15	Mediterranean circalittoral rock	>	A4.23	MEDA4.23	Communities of Mediterranean soft circalittoral rock	VU	VU
+MED	4	MC152	Biocoenosis of Mediterranean semi-dark caves and overhangs	≈	A4.71	MEDA4.71	Communities of Mediterranean circalittoral caves and overhangs	LC	LC
+ATL	3	MC22	Atlantic circalittoral biogenic habitat	>	A5.6 PT01	NEAA5.65	Neopycnodonte cochlear beds on exposed and tide-swept circalittoral rocks and cobbles	DD	DD
+ATL	4	MC223	Bivalve reefs in the Atlantic circalittoral zone	>	A5.62	NEAA5.62	Mussel beds (Mytilis edulis) on Atlantic sublittoral sediment	NT	NT
+ATL	4	MC223	Bivalve reefs in the Atlantic circalittoral zone	>	A5.67	NEAA5.67	Mussel beds Modiolus modiolus on Atlantic sublittoral sediment	NT	NT
+ATL	4	MC223	Bivalve reefs in the Atlantic circalittoral zone	>	A4.24	NEAA4.24	Mussel beds on moderate energy Atlantic circalittoral rock	DD	DD
+BAL	4	MC231	Baltic circalittoral bottoms dominated by epibentic bivalves	<	42	BAL42	Epifaunal communities on Baltic circalittoral rock and mixed substrata (predominantly hard)	NT	NT
+BAL	4	MC231	Baltic circalittoral bottoms dominated by epibentic bivalves	<	44	BAL44	Communities on Baltic circalittoral clay and other hard substrata	LC	LC
+BAL	4	MC231	Baltic circalittoral bottoms dominated by epibentic bivalves	<	45	BAL45	Epifaunal communities on Baltic upper circalittoral coarse sediment and shell gravel	NT	NT
+BAL	4	MC231	Baltic circalittoral bottoms dominated by epibentic bivalves	<	49	BAL49	Epibenthic communities in Baltic upper circalittoral mixed sediment	NT	NT
+BAL	4	MC231	Baltic circalittoral bottoms dominated by epibentic bivalves	<	56	BAL56	Epifaunal communities of Baltic upper circalittoral muddy sediment	NT	NT
+BAL	5	MC2311	Baltic circalittoral bottoms dominated by Mytilidae	<	42	BAL42	Epifaunal communities on Baltic circalittoral rock and mixed sunstrata (predominantly hard)	NT	NT
+BAL	5	MC2311	Baltic circalittoral bottoms dominated by Mytilidae	<	45	BAL45	Epifaunal communities on Baltic upper circalittoral coarse sediment and shell gravel	NT	NT
+BAL	5	MC2311	Baltic circalittoral bottoms dominated by Mytilidae	<	49	BAL49	Epibenthic communities in Baltic upper circalittoral mixed sediment	NT	NT
+BAL	5	MC2311	Baltic circalittoral bottoms dominated by Mytilidae	<	56	BAL56	Epifaunal communities of Baltic upper circalittoral muddy sediment	NT	NT
+BAL	5	MC2311	Baltic circalittoral bottoms dominated by Mytilidae	<	44	BAL44	Communities on Baltic circalittoral clay and other hard substrata	LC	LC
+BAL	5	MC2312	Baltic circalittoral bottoms dominated by Astarte spp	<	44	BAL44	Communities on Baltic circalittoral clay and other hard substrata	LC	LC
+BAL	5	MC2332	Baltic circalittoral shell gravel characterized by epibenthic chordates	<	45	BAL45	Epifaunal communities on Baltic upper circalittoral coarse sediment and shell gravel	NT	NT
+BAL	5	MC2333	Baltic circalittoral shell gravel characterized by mixed epibenthic macrocommuntiy	<	45	BAL45	Epifaunal communities on Baltic upper circalittoral coarse sediment and shell gravel	NT	NT
+BAL	5	MC2334	Baltic circalittoral shell gravel characterized by sparse epibenthic macrocommuntiy	<	45	BAL45	Epifaunal communities on Baltic upper circalittoral coarse sediment and shell gravel	NT	NT
+BAL	5	MC2335	Baltic circalittoral shell gravel characterized by macroscopic infaunal biotic structures	<	47	BAL47	Infaunal communities in Baltic upper circalittoral coarse sediment and shell gravel not dominated by bivalves	LC	LC
+BAL	5	MC2336	Baltic circalittoral shell gravel characterized by no macrocommunity	<	48	BAL48	Sparse or no macrofaunal community on Baltic upper circalittoral coarse sediment and shell gravel	LC	LC
+BLS	4	MC241	Mussel beds on Black sea circalittoral terrigenous muds	≈	A5.62	BLSA5.62	Mussel beds on Pontic circalittoral terrigenous muds	EN	EN
+BLS	4	MC242	Black sea circalittoral biogenic detritic bottoms dead or alive mussel beds with encrusting corallines and attached foliose sciaphilic macroalgae	≈	A5.xx	BLSA5.xx	Pontic circalittoral biogenic detritic bottoms with dead or alive mussel beds, shell deposits, with encrusting corallines (Phymatolithon, Lithothamnion) and attached foliose sciaphilic macroalgae	CR	CR
+BLS	4	MC243	Black sea circalittoral biogenic detritic bottoms with unattached Phyllophora crispa	≈	A5.xy	BLSA5.xy	Pontic circalittoral biogenic detritic bottoms with unattached form of Phyllophora crispa	DD	DD
+BLS	4	MC244	Marmara circalittoral worm reefs	≈	A4.2x	BLSA4.2A	Marmara circalittoral biogenic habitats- worm reefs		DD
+MED	3	MC25	Mediterranean circalittoral biogenic habitat	>	A4.2x	MEDA4.2x	Circalittoral biogenic habitats in the Mediterranean - worm reefs	DD	DD
+MED	3	MC25	Mediterranean circalittoral biogenic habitat	>	A5.6z	MEDA5.6z	Circalittoral biogenic habitats in the Mediterranean - oyster beds	DD	DD
+MED	4	MC251	Coralligenous platforms	≈	A5.6y	MEDA5.6y	Circalittoral biogenic habitats in the Mediterranean - corralligenous bioconcretions	DD	DD
+ATL	4	MC321	Faunal communities of Atlantic circalittoral coarse sediment	>	A5.14	NEAA5.14	Atlantic upper circalittoral coarse sediment	VU	VU
+BAL	4	MC332	Baltic circalittoral coarse sediment characterized  by mixed epibenthic macrocommuntiy	<	45	BAL45	Epifaunal communities on Baltic upper circalittoral coarse sediment and shell gravel	NT	NT
+BAL	4	MC333	Baltic circalittoral coarse sediment   characterized by infaunal bivalves	<	46	BAL46	Infaunal communities in Baltic upper circalittoral coarse sediment and shell gravel dominated by bivalves	VU	VU
+BAL	5	MC3331	Baltic circalittoral coarse sediment  dominated by multiple infaunal bivalve species: Macoma calcarea, Mya truncata, Astarte spp., Spisula spp	<	46	BAL46	Infaunal communities in Baltic upper circalittoral coarse sediment and shell gravel dominated by bivalves	VU	VU
+BAL	5	MC3332	Baltic circalittoral coarse sediment dominated by multiple infaunal polychaete species including Ophelia spp. and Travisia forbesii	<	46	BAL46	Infaunal communities in Baltic upper circalittoral coarse sediment and shell gravel dominated by bivalves	VU	VU
+BAL	4	MC334	Baltic circalittoral coarse sediment characterized by infaunal polychaetes	<	47	BAL47	Infaunal communities in Baltic upper circalittoral coarse sediment and shell gravel not dominated by bivalves	LC	LC
+BAL	4	MC335	Baltic circalittoral coarse sedimentcharacterized by infaunal crustaceans	<	47	BAL47	Infaunal communities in Baltic upper circalittoral coarse sediment and shell gravel not dominated by bivalves	LC	LC
+BAL	4	MC336	Baltic circalittoral coarse sediment characterized by no macrocommunity	<	48	BAL48	Sparse or no macrofaunal community on Baltic upper circalittoral coarse sediment and shell gravel	LC	LC
+BAL	5	MC3361	Baltic circalittoral coarse sediment dominated by meiofauna	<	48	BAL48	Sparse or no macrofaunal community on Baltic upper circalittoral coarse sediment and shell gravel	LC	LC
+MED	3	MC35	Mediterranean circalittoral coarse sediment	≈	A5.14	MEDA5.14	Communities of mediterranean upper circalilttoral coarse sediment	DD	DD
+MED	4	MC351	Biocenosis of Mediterranean coastal detritic bottoms (without rodolithes)	<	A5.52A	MEDA5.52A	Algal dominated communities in the Mediterranean circalittoral sediment	NT	NT
+MED	4	MC351	Biocenosis of Mediterranean coastal detritic bottoms (without rodolithes)	<	A5.46	MEDA5.46	Communities of Mediterranean upper circalittoral, coastal, detritic bottoms	DD	DD
+MED	4	MC352	Assemblages of Mediterranean coastal detritic bottoms biocenosis with rhodolithes	<	A5.51	MEDA5.51	Rhodolith beds in the Mediterranean	DD	DD
+All	2	MC4	Circalittoral mixed sediments	>	A5.52A	MEDA5.52A	Algal dominated communities in the Mediterranean circalittoral sediment	DD	DD
+ATL	4	MC421	Faunal communities of Atlantic circalittoral mixed sediment	≈	A5.44	NEAA5.44	Atlantic upper circalittoral mixed sediments	VU	VU
+BAL	4	MC432	Baltic circalittoral mixed sediment characterized by epibenthic chordates	<	42	BAL42	Epifaunal communities on Baltic circalittoral rock and mixed substrata (predominantly hard)	NT	NT
+BAL	5	MC4321	Baltic circalittoral mixed sediment   dominated by Ascidiacea	<	42	BAL42	Epifaunal communities on Baltic circalittoral rock and mixed substrata (predominantly hard)	NT	NT
+BAL	5	MC4321	Baltic circalittoral mixed sediment   dominated by Ascidiacea	<	49	BAL49	Epibenthic communities in Baltic upper circalittoral mixed sediment	NT	NT
+BAL	4	MC433	Baltic circalittoral mixed sediment  characterized by epibenthic cnidarians	<	42	BAL42	Epifaunal communities on Baltic circalittoral rock and mixed substrata (predominantly hard)	NT	NT
+BAL	4	MC433	Baltic circalittoral mixed sediment  characterized by epibenthic cnidarians	<	49	BAL49	Epibenthic communities in Baltic upper circalittoral mixed sediment	NT	NT
+BAL	5	MC4331	Baltic circalittoral mixed sediment dominated by hydroids (Hydrozoa)	<	42	BAL42	Epifaunal communities on Baltic circalittoral rock and mixed substrata (predominantly hard)	NT	NT
+BAL	5	MC4332	Baltic circalittoral mixed sediment dominated  by sea anemones (Actiniaria)	<	42	BAL42	Epifaunal communities on Baltic circalittoral rock and mixed substrata (predominantly hard)	NT	NT
+BAL	5	MC4333	Baltic circalittoral mixed sediment dominated by soft corals (Alcyonacea)	<	49	BAL49	Epibenthic communities in Baltic upper circalittoral mixed sediment	NT	NT
+BAL	4	MC434	Baltic circalittoral mixed sediment characterized by epibenthic Bryozoa	<	42	BAL42	Epifaunal communities on Baltic circalittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MC434	Baltic circalittoral mixed sediment characterized by epibenthic Bryozoa	<	49	BAL49	Epibenthic communities in Baltic upper circalittoral mixed sediment	NT	NT
+BAL	5	MC4341	Baltic circalittoral mixed sediment dominated  by corticated Bryozoa	<	49	BAL49	Epibenthic communities in Baltic upper circalittoral mixed sediment	NT	NT
+BAL	5	MC4342	Baltic circalittoral mixed sediment  dominated by erect Bryozoa	<	49	BAL49	Epibenthic communities in Baltic upper circalittoral mixed sediment	NT	NT
+BAL	4	MC435	Baltic circalittoral mixed sediment  characterized by epibenthic crustacea	<	49	BAL49	Epibenthic communities in Baltic upper circalittoral mixed sediment	NT	NT
+BAL	4	MC436	Baltic circalittoral mixed sediment characterized by epibenthic sponges	<	42	BAL42	Epifaunal communities on Baltic circalittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MC436	Baltic circalittoral mixed sediment characterized by epibenthic sponges	<	49	BAL49	Epibenthic communities in Baltic upper circalittoral mixed sediment	NT	NT
+BAL	4	MC437	Baltic circalittoral mixed sediment characterized by mixed epibenthic macrocommunity	<	42	BAL42	Epifaunal communities on Baltic circalittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MC437	Baltic circalittoral mixed sediment characterized by mixed epibenthic macrocommunity	<	49	BAL49	Epibenthic communities in Baltic upper circalittoral mixed sediment	NT	NT
+BAL	4	MC438	Baltic circalittoral mixed sediment  characterized by sparse epibenthic fauna (not  epibentic bivalves)	<	43	BAL43	Sparse or no macrofaunal communities on Baltic circalittoral rock and mixed substrata (predominantly hard)	LC	LC
+BAL	4	MC438	Baltic circalittoral mixed sediment  characterized by sparse epibenthic fauna (not  epibentic bivalves)	<	51	BAL51	Sparse or no macrofaunal community in Baltic upper circalittoral mixed sediment	LC	LC
+BAL	4	MC439	Baltic circalittoral mixed sediment characterized by infaunal communities	≈	50	BAL50	Infaunal communities in Baltic upper circalittoral mixed sediment	DD	DD
+BAL	4	MC43A	Baltic circalittoral mixed sediment characterized by no macrocommunity	<	43	BAL43	Sparse or no macrofaunal communities on Baltic circalittoral rock and mixed substrata (predominantly hard);	LC	LC
+BAL	4	MC43A	Baltic circalittoral mixed sediment characterized by no macrocommunity	<	51	BAL51	Sparse or no macrofaunal community in Baltic upper circalittoral mixed sediment	LC	LC
+MED	4	MC451	Biocenosis of Mediterranean muddy detritic bottoms	>	A5.38	MEDA5.38	Communities of Mediterranean infralittoral muddy detritic bottoms	VU	VU
+MED	4	MC451	Biocenosis of Mediterranean muddy detritic bottoms	>	A5.38x	MEDA5.38x	Communities of Mediterranean circalittoral muddy detritic bottoms	DD	DD
+MED	4	MC451	Biocenosis of Mediterranean muddy detritic bottoms	>	A5.39	MEDA5.39	Communities of Mediterranean infralittoral (coastal) terrigenous muds	NT	NT
+ATL	4	MC521	Faunal communities of Atlantic circalittoral sand	>	A5.25	NEAA5.25	Atlantic upper circalittoral fine sand	EN	EN
+ATL	5	MC5214	Abra alba and Nucula nitidosa in circalittoral muddy sand or slightly mixed sediment	>	A5.26	NEAA5.26	Atlantic upper circalittoral muddy sand	EN	EN
+BAL	4	MC531	Baltic circalittoral sand characterized by sparse epibenthic bivalves	<	52	BAL52	Epifaunal communities of Baltic upper circalittoral sand	LC	LC
+BAL	5	MC5311	Baltic circalittoral sand characterized by sparse Mytilidae	<	52	BAL52	Epifaunal communities of Baltic upper circalittoral sand	LC	LC
+BAL	4	MC532	Baltic circalittoral sand characterized by mixed epibenthic macrocommuntiy	<	52	BAL52	Epifaunal communities of Baltic upper circalittoral sand	LC	LC
+BAL	4	MC533	Baltic circalittoral sand characterized by infaunal bivalves	≈	53	BAL53	Infaunal communities of Baltic upper circalittoral sand dominated by bivalves	NT	NT
+BAL	5	MC5331	Baltic circalittoral sand dominated by Limecola  balthica	<	53	BAL53	Infaunal communities of Baltic upper circalittoral sand dominated by bivalves	NT	NT
+BAL	5	MC5332	Baltic circalittoral sand dominated by Arctica islandica	<	53	BAL53	Infaunal communities of Baltic upper circalittoral sand dominated by bivalves	NT	NT
+BAL	5	MC5333	Baltic circalittoral sand dominated by Mya arenaria	<	53	BAL53	Infaunal communities of Baltic upper circalittoral sand dominated by bivalves	NT	NT
+BAL	5	MC5334	Baltic circalittoral sand dominated by multiple infaunal bivalve species: Cerastoderma spp., Mya arenaria, Astarte borealis, Arctica islandica, Limecola  balthica	<	53	BAL53	Infaunal communities of Baltic upper circalittoral sand dominated by bivalves	NT	NT
+BAL	5	MC5335	Baltic circalittoral sand dominated by multiple infaunal bivalve species: Macoma calcarea, Mya truncata, Astarte spp., Spisula spp.	<	53	BAL53	Infaunal communities of Baltic upper circalittoral sand dominated by bivalves	NT	NT
+BAL	4	MC534	Baltic circalittoral sand characterized by infaunal polychaetes	<	54	BAL54	Infaunal communities of Baltic upper circalittoral sand not dominated by bivalves	LC	LC
+BAL	5	MC5341	Baltic circalittoral sand dominated by multiple infaunal polychaete species: Pygospio elegans, Marenzelleria spp. and Hediste diversicolor	<	54	BAL54	Infaunal communities of Baltic upper circalittoral sand not dominated by bivalves	LC	LC
+BAL	4	MC535	Baltic circalittoral sand characterized by infaunal crustacea	<	54	BAL54	Infaunal communities of Baltic upper circalittoral sand not dominated by bivalves	LC	LC
+BAL	5	MC5351	Baltic circalittoral sand dominated by Monoporeia affinis and Saduria entomon	<	54	BAL54	Infaunal communities of Baltic upper circalittoral sand not dominated by bivalves	LC	LC
+BAL	4	MC536	Baltic circalittoral sand characterized by infaunal insect larvae	<	54	BAL54	Infaunal communities of Baltic upper circalittoral sand not dominated by bivalves	LC	LC
+BAL	4	MC537	Baltic circalittoral sand characterized by no macrocommunity	<	55	BAL55	Sparse or no macrofaunal communities in Baltic upper circalittoral sand	LC	LC
+BAL	5	MC5371	Baltic circalittoral sand dominated by meiofauna	<	55	BAL55	Sparse or no macrofaunal communities in Baltic upper circalittoral sand	LC	LC
+BLS	4	MC541	Black sea circalittoral muddy sand	≈	A5.26	BLSA5.26	Pontic circalittoral muddy sand	DD	DD
+MED	3	MC55	Mediterranean circalittoral sand	>	A5.25	MEDA5.25	Communities of Mediterranean circalittoral well-sorted fine sands	DD	DD
+MED	3	MC55	Mediterranean circalittoral sand	>	A5.25x	MEDA5.25x	Communities of Mediterranean very shallow circalittoral fine sand	NT	NT
+ARC	4	MC611	Arctic circalittoral fine mud	≈	A5.36	NEAA5.36	Atlantic upper circalittoral fine mud	EN	EN
+ATL	4	MC621	Faunal communities of Atlantic circalittoral mud	>	A5.35	NEAA5.35	Atlantic upper circalittoral sandy mud	EN	EN
+ATL	4	MC621	Faunal communities of Atlantic circalittoral mud	>	A5.36	NEAA5.36	Atlantic upper circalittoral fine mud	EN	EN
+BAL	4	MC632	Baltic circalittoral mud characterized by epibenthic cnidarians	<	56	BAL56	Epifaunal communities of Baltic upper circalittoral muddy sediment	NT	NT
+BAL	4	MC634	Baltic circalittoral mud characterized by epibenthic polychaetes	<	56	BAL56	Epifaunal communities of Baltic upper circalittoral muddy sediment	NT	NT
+BAL	5	MC6341	Baltic circalittoral mud dominated by various tube-building polychaetes	<	56	BAL56	Epifaunal communities of Baltic upper circalittoral muddy sediment	NT	NT
+BAL	4	MC635	Baltic circalittoral mud characterized by mixed epibenthic macrocommuntiy	<	56	BAL56	Epifaunal communities of Baltic upper circalittoral muddy sediment	NT	NT
+BAL	4	MC636	Baltic circalittoral mud characterized by sparse epibenthic macrocommuntiy	<	56	BAL56	Epifaunal communities of Baltic upper circalittoral muddy sediment;	NT	NT
+BAL	4	MC636	Baltic circalittoral mud characterized by sparse epibenthic macrocommuntiy	≈	59	BAL59	Sparse epibenthic community of Baltic upper circalittoral muddy sediment	EN	EN
+BAL	5	MC6361	Baltic circalittoral mud dominated by seapens	<	56	BAL56	Epifaunal communities of Baltic upper circalittoral muddy sediment	NT	NT
+BAL	5	MC6361	Baltic circalittoral mud dominated by seapens	<	59	BAL59	Sparse epibenthic community of Baltic upper circalittoral muddy sediment	EN	EN
+BAL	4	MC637	Baltic circalittoral muds characterized by infaunal bivalves	≈	57	BAL57	Infaunal communities of Baltic upper circalittoral muddy sediment dominated by bivalves	VU	VU
+BAL	5	MC6371	Baltic circalittoral mud dominated by Limecola balthica	<	57	BAL57	Infaunal communities of Baltic upper circalittoral muddy sediment dominated by bivalves	VU	VU
+BAL	5	MC6372	Baltic circalittoral mud dominated by Arctica islandica	<	57	BAL57	Infaunal communities of Baltic upper circalittoral muddy sediment dominated by bivalves	VU	VU
+BAL	5	MC6373	Baltic circalittoral mud dominated by Astarte spp.	<	57	BAL57	Infaunal communities of Baltic upper circalittoral muddy sediment dominated by bivalves	VU	VU
+BAL	4	MC638	Baltic circalittoral mud characterized by infaunal polychaetes	<	58	BAL58	Infaunal communities of Baltic upper circalittoral muddy sediment not dominated by bivalves	LC	LC
+BAL	5	MC6381	Baltic circalittoral mud dominated by Scoloplos armiger	<	58	BAL58	Infaunal communities of Baltic upper circalittoral muddy sediment not dominated by bivalves	LC	LC
+BAL	5	MC6382	Baltic circalittoral mud dominated by Marenzelleria spp	<	58	BAL58	Infaunal communities of Baltic upper circalittoral muddy sediment not dominated by bivalves	LC	LC
+BAL	5	MC6383	Baltic circalittoral mud dominated by various opportunistic polychaetes	<	58	BAL58	Infaunal communities of Baltic upper circalittoral muddy sediment not dominated by bivalves	LC	LC
+BAL	4	MC639	Baltic circalittoral mud characterized by infaunal crustaceans	<	58	BAL58	Infaunal communities of Baltic upper circalittoral muddy sediment not dominated by bivalves	LC	LC
+BAL	5	MC6391	Baltic circalittoral mud dominated by Monoporeia affinis and/or Pontoporeia femorata	<	58	BAL58	Infaunal communities of Baltic upper circalittoral muddy sediment not dominated by bivalves	LC	LC
+BAL	4	MC63A	Baltic circalittoral mud characterized by infaunal echinoderms	<	58	BAL58	Infaunal communities of Baltic upper circalittoral muddy sediment not dominated by bivalves	LC	LC
+BAL	5	MC63A1	Baltic circalittoral mud dominated by Amphiura filiformis	<	58	BAL58	Infaunal communities of Baltic upper circalittoral muddy sediment not dominated by bivalves	LC	LC
+BAL	5	MC63A2	Baltic circalittoral mud dominated by Brissopsis lyrifera and Amphiura chiajei	<	58	BAL58	Infaunal communities of Baltic upper circalittoral muddy sediment not dominated by bivalves	LC	LC
+BAL	4	MC63B	Baltic circalittoral mud characterized by infaunal insect larva	<	58	BAL58	Infaunal communities of Baltic upper circalittoral muddy sediment not dominated by bivalves	LC	LC
+BAL	5	MC63C1	Baltic circalittoral mud dominated by meiofauna	≈	60	BAL60	Sparse or no macrocommunities of Baltic upper circalittoral muddy sediment	NT	NT
+BLS	4	MC641	Black sea circalittoral terrigenous muds	≈	A5.xZ	BLSA5.xZ	Pontic circalittoral terrigenous muds	DD	DD
+BLS	4	MC642	Communities of Marmara circalittoral muddy detritic bottoms	≈	A5.38	BLSA5.38	Communities of Marmara circalittoral muddy detritic bottoms		DD
+BLS	4	MC643	Black sea upper circalittoral sandy mud	≈	A5.35	BLSA5.35	Pontic upper circalittoral sandy mud	DD	DD
+BLS	4	MC644	Black sea upper circalittoral fine mud	≈	A5.36	BLSA5.36	Pontic upper circalittoral fine mud	DD	DD
+BLS	4	MC645	Black sea lower circalittoral mud	≈	A5.37	BLSA5.37	Pontic lower circalittoral mud	DD	DD
+ATL	4	MD121	Sponge communities on Atlantic offshore circalittoral rock	≈	A4.12	NEAA4.12	Sponge communities on Atlantic lower circalittoral rock	DD	DD
+MED	3	MD15	Mediterranean offshore circalittoral rock	≈	A4.27	MEDA4.27	Communities of Mediterranean lower circalittoral rock	DD	DD
+ATL	4	MD321	Faunal communities in Atlantic offshore circalittoral coarse sediment	>	A5.15	NEAA5.15	Atlantic lower circalittoral coarse sediment	VU	VU
+MED	3	MD35	Mediterranean offshore circalittoral coarse sediment	≈	A5.15	MEDA5.15	Communities of Mediterranean lower circalittoral coarse sediments	DD	DD
+ATL	4	MD421	Faunal communitites in Atlantic offshore circalittoral mixed sediment	≈	A5.45	NEAA5.45	Atlantic lower circalittoral mixed sediment	VU	VU
+MED	4	MD451	Biocenosis of Mediterranean open-sea detritic bottoms on shelf-edge	≈	A5.47	MEDA5.47	Communities of Mediterranean lower circalittoral (shelf-edge) detritic bottoms or open-sea detritic bottoms	DD	DD
+ATL	4	MD521	Faunal communities in Atlantic offshore circalittoral sand	≈	A5.27	NEAA5.27	Atlantic lower circalittoral sand	EN	EN
+MED	3	MD55	Mediterranean offshore circalittoral sand	≈	A5.27	MEDA5.27	Communities of Mediterranean lower circalittoral sand	VU	VU
+ATL	3	MD62	Atlantic offshore circalittoral mud	≈	A5.37	NEAA5.37	Atlantic lower circalittoral mud	EN	EN
+ATL	4	MD621	Faunal communities on Atlantic offshore circalittoral mud	<	A5.37	NEAA5.37	Atlantic lower circalittoral mud	EN	EN
+BAL	5	MD6331	Baltic offshore circalittoral mud  characterized  by Copepods (Harpacticoida)	<	61	BAL61	Communities of Baltic lower circalittoral soft sediments (mud and sand)	VU	VU
+BAL	5	MD6341	Baltic offshore circalittoral mud characterized  by  the polychaetes Scoloplos arminger and where the substrate is predominantly clay Pontoporeia femorata and Terebellides stroemi.	<	61	BAL61	Communities of Baltic lower circalittoral soft sediments (mud and sand)	VU	VU

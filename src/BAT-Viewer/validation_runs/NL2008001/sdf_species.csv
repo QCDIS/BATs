@@ -1,0 +1,13 @@
+species,sdf_code,group,population_type,population_grade,data_quality,abundance,status,records,last_year
+Halichoerus grypus,1364,Mammals,p,C,M,C,reported and recorded,234,2017
+Phoca vitulina,1365,Mammals,p,C,M,R,"reported, not recorded",0,
+Phocoena phocoena,1351,Mammals,p,B,M,C,reported and recorded,60,2016
+Gavia arctica,,,,,,,"recorded, not reported",1,2021
+Gavia immer,,,,,,,"recorded, not reported",1,2025
+Hydrocoloeus minutus,,,,,,,"recorded, not reported",2,2010
+Oceanodroma leucorhoa,,,,,,,"recorded, not reported",1,2008
+Sterna hirundo,,,,,,,"recorded, not reported",1,2010
+Sterna paradisaea,,,,,,,"recorded, not reported",4,2012
+Calidris alpina,,,,,,,"recorded, not reported",1,2002
+Uria aalge,,,,,,,"recorded, not reported",78,2025
+Tursiops truncatus,,,,,,,"recorded, not reported",1,2010

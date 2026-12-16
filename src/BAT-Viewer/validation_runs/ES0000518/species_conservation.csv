@@ -1,0 +1,52 @@
+aphiaid,species,class,listing,hd_annex,bd_annex_i,ospar,barcelona_annex,helcom_category,records,first_year,last_year,recent,common_name
+416696,Burhinus oedicnemus,Aves,BD I,,True,False,,,3,2004,2017,False,Eurasian stone-curlew
+137137,Chlidonias niger,Aves,BD I,,True,False,,,5,2016,2025,True,black tern
+159115,Egretta garzetta,Aves,BD I,,True,False,,,6,2004,2025,True,little egret
+159135,Pluvialis apricaria,Aves,BD I,,True,False,,,1,2020,2020,True,Eurasian golden plover
+137162,Sterna hirundo,Aves,BD I,,True,False,,,1,2025,2025,True,common tern
+137194,Calonectris diomedea,Aves,BD I; Barcelona II,,True,False,II,,84,2000,2025,True,Cory's shearwater
+1704278,Gulosus aristotelis,Aves,BD I; Barcelona II,,True,False,II,,59,2004,2025,True,
+137189,Hydrobates pelagicus,Aves,BD I; Barcelona II,,True,False,II,,2,2019,2025,True,British storm-petrel
+159377,Pandion haliaetus,Aves,BD I; Barcelona II,,True,False,II,,9,2020,2025,True,osprey
+137204,Puffinus yelkouan,Aves,BD I; Barcelona II,,True,False,II,,5,2014,2025,True,Mediterranean shearwater
+413044,Thalasseus sandvicensis,Aves,BD I; Barcelona II,,True,False,II,,1,2022,2022,True,Sandwich tern
+212611,Charadrius alexandrinus,Aves,BD I; Barcelona II; HELCOM CR,,True,False,II,CR,5,2019,2023,True,Kentish plover
+1584284,Ichthyaetus melanocephalus,Aves,BD I; Barcelona II; HELCOM EN,,True,False,II,EN,1,2019,2019,False,Mediterranean gull
+159047,Calidris alpina,Aves,BD I; HELCOM CR,,True,False,,CR,1,2022,2022,True,Dunlin (Short-billed)
+445503,Puffinus mauretanicus,Aves,BD I; OSPAR; Barcelona II,,True,True,II,,59,2000,2025,True,Balearic shearwater
+132487,Axinella polypoides,Demospongiae,Barcelona II,,False,False,II,,4,2002,2006,False,common antler sponge
+125405,Callogorgia verticillata,Octocorallia,Barcelona II,,False,False,II,,1,2004,2004,False,whorled tree coral
+141101,Charonia lampas,Gastropoda,Barcelona II,,False,False,II,,1,2001,2001,False,knobbed triton
+135146,Cladocora caespitosa,Hexacorallia,Barcelona II,,False,False,II,,1,2004,2004,False,Caespitose tube coral
+145793,Cymodocea nodosa,Magnoliopsida,Barcelona II,,False,False,II,,1,2002,2002,False,little Neptune seagrass
+105851,Dasyatis pastinaca,Elasmobranchii,Barcelona II,,False,False,II,,8,2001,2009,False,common stingray
+134025,Geodia cydonium,Demospongiae,Barcelona II,,False,False,II,,2,2005,2005,False,giant sponge
+145729,Laminaria rodriguezii,Phaeophyceae,Barcelona II,,False,False,II,,4,2004,2007,False,
+105860,Myliobatis aquila,Elasmobranchii,Barcelona II,,False,False,II,,19,2001,2009,False,common eagle ray
+140781,Pinna rudis,Bivalvia,Barcelona II,,False,False,II,,1,2020,2020,True,rough penshell
+145794,Posidonia oceanica,Magnoliopsida,Barcelona II,,False,False,II,,9,2003,2016,False,Neptune grass
+145909,Sphaerococcus rhizophylloides,Florideophyceae,Barcelona II,,False,False,II,,1,2007,2007,False,
+127036,Epinephelus marginatus,Teleostei,Barcelona III,,False,False,III,,5,2001,2023,True,dusky grouper
+132377,Hippospongia communis,Demospongiae,Barcelona III,,False,False,III,,1,2003,2003,False,horse sponge
+105822,Mustelus mustelus,Elasmobranchii,Barcelona III,,False,False,III,,7,2003,2008,False,smooth hound
+127010,Sciaena umbra,Teleostei,Barcelona III,,False,False,III,,1,2025,2025,True,brown meagre
+107709,Scyllarus arctus,Malacostraca,Barcelona III,,False,False,III,,2,2013,2013,False,broad lobster
+107712,Scyllarus pygmaeus,Malacostraca,Barcelona III,,False,False,III,,1,2022,2022,True,pygmy locust lobster
+165220,Spongia (Spongia) officinalis,Demospongiae,Barcelona III,,False,False,III,,3,2004,2007,False,fine Levant sponge
+107703,Palinurus elephas,Malacostraca,Barcelona III; EU 2019/1241 Annex I (prohibited),,False,False,III,,1,2007,2007,False,crawfish (berried females only)
+137111,Tursiops truncatus,Mammalia,HD II;IV; Barcelona II,II;IV,False,False,II,,2,2004,2019,False,black porpoise
+137205,Caretta caretta,Testudines,HD II;IV; OSPAR; Barcelona II,II;IV,False,True,II,,1,2016,2016,False,Loggerhead turtle
+124331,Centrostephanus longispinus,Echinoidea,HD IV; Barcelona II; EU 2019/1241 Annex I (prohibited),IV,False,False,II,,6,2003,2005,False,hatpin urchin
+140780,Pinna nobilis,Bivalvia,HD IV; Barcelona II; EU 2019/1241 Annex I (prohibited),IV,False,False,II,,1,2019,2019,False,fan mussel
+1871796,Boreolithothamnion corallioides,Florideophyceae,HD V,V,False,False,,,2,2007,2008,False,
+145199,Phymatolithon calcareum,Florideophyceae,HD V,V,False,False,,,5,2004,2008,False,common maërl
+107708,Scyllarides latus,Malacostraca,HD V; Barcelona III,V,False,False,III,,1,2006,2006,False,Mediterranean slipper lobster
+147431,Arenaria interpres,Aves,HELCOM EN,,False,False,,EN,2,2021,2024,True,Ruddy turnstone
+134121,Cliona celata,Demospongiae,HELCOM EN,,False,False,,EN,5,2002,2004,False,Boring sponge
+107273,Atelecyclus rotundatus,Malacostraca,HELCOM VU,,False,False,,VU,2,2005,2005,False,Circular crab
+107318,Eurynome aspera,Malacostraca,HELCOM VU,,False,False,,VU,1,2013,2013,False,Strawberry crab
+107319,Eurynome spinosa,Malacostraca,HELCOM VU,,False,False,,VU,2,2022,2022,True,
+140708,Palliolum incomparabile,Bivalvia,HELCOM VU,,False,False,,VU,1,2019,2019,False,
+105887,Raja montagui,Elasmobranchii,OSPAR,,False,True,,,21,2003,2009,False,Spotted ray
+137142,Larus fuscus,Aves,OSPAR; HELCOM EN,,False,True,,EN,1,2021,2021,True,Lesser black-backed gull (fuscus sub-species)
+105883,Raja clavata,Elasmobranchii,OSPAR; HELCOM VU,,False,True,,VU,29,2003,2009,False,Thornback skate / ray

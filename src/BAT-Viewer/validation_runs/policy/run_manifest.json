@@ -2,16 +2,17 @@
   "tool": {
     "name": "policy_aggregator",
     "version": "1.0.0",
-    "run_utc": "2026-12-15T19:35:26+00:00"
+    "run_utc": "2026-12-16T16:40:09+00:00"
   },
   "mode": "viewer",
   "parameters": {
-    "viewer": "DE1123491=/runs/DE1123491,NL2008001=/runs/NL2008001",
+    "viewer": "DE1123491=/runs/DE1123491,NL2008001=/runs/NL2008001,ES0000518=/runs/ES0000518",
     "output_dir": "/runs/policy"
   },
   "sites": [
     "DE1123491",
-    "NL2008001"
+    "NL2008001",
+    "ES0000518"
   ],
-  "runtime_s": 0.34
+  "runtime_s": 0.53
 }

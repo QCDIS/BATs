@@ -1,0 +1,241 @@
+{
+  "@context": [
+    "https://w3id.org/ro/crate/1.1/context"
+  ],
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": [
+        {
+          "@id": "https://w3id.org/ro/crate/1.1"
+        },
+        {
+          "@id": "https://w3id.org/workflowhub/workflow-ro-crate/1.0"
+        }
+      ]
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "BAT-Viewer: species records and habitat types of a marine Natura 2000 site",
+      "description": "Argo workflow for one marine Natura 2000 site. site_viewer.py downloads OBIS and GBIF records, cleans and deduplicates them, resolves them to WoRMS, maps EUSeaMap 2025 EUNIS habitats with their area and Annex I candidates, and runs the policy modules for the BMD milestones MS24-MS27 (invasive and non-indigenous species, MSFD and WFD, Habitats and Birds Directives, Nature Restoration Regulation and GBF). BAT-Policy writes the site brief, and render_ui.R (R, leaflet, Quarto) renders a self-contained dashboard, the brief as a PDF and a site picker. Outputs are evidence of presence and mapped extent, not official assessments.",
+      "version": "0.2.0",
+      "dateCreated": "2026-12-16",
+      "conformsTo": [
+        {
+          "@id": "https://w3id.org/workflowhub/workflow-ro-crate/1.0"
+        }
+      ],
+      "hasPart": [
+        {
+          "@id": "workflow.yaml"
+        }
+      ],
+      "mainEntity": {
+        "@id": "workflow.yaml"
+      },
+      "keywords": [
+        "BMD",
+        "Biodiversity Meets Data",
+        "marine",
+        "Natura 2000",
+        "invasive alien species",
+        "non-indigenous species",
+        "MSFD",
+        "Water Framework Directive",
+        "Habitats Directive",
+        "Birds Directive",
+        "Nature Restoration Regulation",
+        "EUNIS",
+        "Workflow"
+      ],
+      "license": {
+        "@id": "https://spdx.org/licenses/Apache-2.0"
+      },
+      "creator": {
+        "@id": "#bmd-marine-bats"
+      },
+      "isBasedOn": [
+        {
+          "@id": "https://obis.org"
+        },
+        {
+          "@id": "https://www.gbif.org"
+        },
+        {
+          "@id": "https://doi.org/10.14284/170"
+        },
+        {
+          "@id": "https://emodnet.ec.europa.eu/en/seabed-habitats"
+        },
+        {
+          "@id": "https://ows.emodnet-humanactivities.eu/wfs?typeNames=emodnet:natura2000areas"
+        },
+        {
+          "@id": "https://cran.r-project.org/package=eunis.habitats"
+        },
+        {
+          "@id": "https://www.gbif.org/dataset/79d65658-526c-4c78-9d24-1870d67f8439"
+        }
+      ]
+    },
+    {
+      "@id": "#bmd-marine-bats",
+      "@type": "Organization",
+      "name": "Biodiversity Meets Data (BMD) project, marine BATs (WP5)"
+    },
+    {
+      "@id": "workflow.yaml",
+      "@type": [
+        "File",
+        "ComputationalWorkflow",
+        "SoftwareSourceCode"
+      ],
+      "name": "workflow.yaml",
+      "description": "Argo workflow: viewer (bmd-bat-viewer) -> brief (bmd-bat-policy --viewer) -> ui (bmd-bat-viewer-ui)",
+      "encodingFormat": "text/yaml",
+      "programmingLanguage": {
+        "@id": "https://argoproj.github.io/workflows"
+      },
+      "input": [
+        {
+          "@id": "#site"
+        },
+        {
+          "@id": "#start_year"
+        },
+        {
+          "@id": "#end_year"
+        },
+        {
+          "@id": "#modules"
+        },
+        {
+          "@id": "#max_uncertainty_m"
+        }
+      ],
+      "output": [
+        {
+          "@id": "#viewer"
+        },
+        {
+          "@id": "#policy"
+        },
+        {
+          "@id": "#dashboard"
+        }
+      ]
+    },
+    {
+      "@id": "https://argoproj.github.io/workflows",
+      "@type": "ComputerLanguage",
+      "name": "Argo",
+      "url": "https://argoproj.github.io/workflows"
+    },
+    {
+      "@id": "#site",
+      "@type": "FormalParameter",
+      "additionalType": "Text",
+      "name": "site",
+      "description": "Marine Natura 2000 site code (356 bundled; others looked up in the EEA Natura 2000 WFS)",
+      "defaultValue": "DE1123491",
+      "valueRequired": "true"
+    },
+    {
+      "@id": "#start_year",
+      "@type": "FormalParameter",
+      "additionalType": "Integer",
+      "name": "start_year",
+      "description": "First year of occurrence records (inclusive)",
+      "defaultValue": "2000",
+      "valueRequired": "false"
+    },
+    {
+      "@id": "#end_year",
+      "@type": "FormalParameter",
+      "additionalType": "Integer",
+      "name": "end_year",
+      "description": "Last year of occurrence records (inclusive)",
+      "defaultValue": "2025",
+      "valueRequired": "false"
+    },
+    {
+      "@id": "#modules",
+      "@type": "FormalParameter",
+      "additionalType": "Text",
+      "name": "modules",
+      "description": "Policy modules: hd_bd, ias, msfd, wfd, nrl, gbf",
+      "defaultValue": "hd_bd,ias,msfd,wfd,nrl,gbf",
+      "valueRequired": "false"
+    },
+    {
+      "@id": "#max_uncertainty_m",
+      "@type": "FormalParameter",
+      "additionalType": "Float",
+      "name": "max_uncertainty_m",
+      "description": "Coordinate uncertainty (m) below which records are linked to a habitat polygon",
+      "defaultValue": "100",
+      "valueRequired": "false"
+    },
+    {
+      "@id": "#viewer",
+      "@type": "FormalParameter",
+      "additionalType": "Dataset",
+      "name": "viewer",
+      "description": "site_viewer.py outputs: species_inventory.csv, species_conservation.csv, ias_species.csv, nis_species.csv, habitat_area.csv, habitat_annex1.csv, annex1_types.csv, characteristic_species.csv, coverage.csv, cleaning_log.csv, occurrences.csv, module tables, layers/*.geojson, overview.png, dashboard.json, summary.json/csv, sources/"
+    },
+    {
+      "@id": "#policy",
+      "@type": "FormalParameter",
+      "additionalType": "Dataset",
+      "name": "policy",
+      "description": "viewer/<SITE>/brief.json and brief.md (BAT-Policy policy_aggregator.py --viewer), run_manifest.json"
+    },
+    {
+      "@id": "#dashboard",
+      "@type": "FormalParameter",
+      "additionalType": "Dataset",
+      "name": "dashboard",
+      "description": "<SITE>_dashboard.html (self-contained, brief PDF embedded), <SITE>_brief.pdf, site_picker.html, ui_summary.json"
+    },
+    {
+      "@id": "https://obis.org",
+      "@type": "Dataset",
+      "name": "Ocean Biodiversity Information System (OBIS) occurrence records"
+    },
+    {
+      "@id": "https://www.gbif.org",
+      "@type": "Dataset",
+      "name": "GBIF.org occurrence data (cite the download DOI when the download API is used)"
+    },
+    {
+      "@id": "https://doi.org/10.14284/170",
+      "@type": "Dataset",
+      "name": "World Register of Marine Species (WoRMS), incl. WRiMS alien status"
+    },
+    {
+      "@id": "https://emodnet.ec.europa.eu/en/seabed-habitats",
+      "@type": "Dataset",
+      "name": "EMODnet Seabed Habitats EUSeaMap 2025 and habitat maps (CC BY 4.0)"
+    },
+    {
+      "@id": "https://ows.emodnet-humanactivities.eu/wfs?typeNames=emodnet:natura2000areas",
+      "@type": "Dataset",
+      "name": "EEA Natura 2000 sites via EMODnet Human Activities"
+    },
+    {
+      "@id": "https://cran.r-project.org/package=eunis.habitats",
+      "@type": "Dataset",
+      "name": "EEA EUNIS 2022 marine classification and Annex I crosswalk (CC0)"
+    },
+    {
+      "@id": "https://www.gbif.org/dataset/79d65658-526c-4c78-9d24-1870d67f8439",
+      "@type": "Dataset",
+      "name": "List of Invasive Alien Species of Union concern (INBO/TrIAS checklist)"
+    }
+  ]
+}

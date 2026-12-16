@@ -1,0 +1,11 @@
+class_code,n_expected,n_recorded_site,n_recorded_in_class,n_subtype_species,n_subtype_recorded,share_recorded_pct
+MB15,23,6,0,0,0,26.08695652
+MB252,7,5,0,0,0,71.42857143
+MB35,4,3,0,1,0,75
+MB55,5,3,0,0,0,60
+MC151,25,2,0,0,0,8
+MC35,34,11,0,0,0,32.35294118
+MC45,3,1,0,0,0,33.33333333
+MC651,4,3,0,0,0,75
+ME55,5,2,0,0,0,40
+ME65,9,1,0,0,0,11.11111111

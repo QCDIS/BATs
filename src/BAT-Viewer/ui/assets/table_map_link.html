@@ -1,0 +1,24 @@
+<script>
+// Map <-> table link (PLAN.md 8.2, "show on map" from table rows): a click on a table row whose first cell
+// is a EUNIS code (dashboard) or a site code (site picker) zooms the map on the same page to that feature and
+// opens its popup. Leaflet's R binding keeps the shapes in map.layerManager under their layerId.
+document.addEventListener('click', function (e) {
+  var tr = e.target.closest && e.target.closest('table.dataTable tbody tr');
+  if (!tr || !tr.cells.length || (e.target.closest && e.target.closest('a'))) return;
+  var key = tr.cells[0].innerText.trim();
+  if (!key || !window.HTMLWidgets) return;
+  var page = tr.closest('.tab-pane') || document;
+  var els = page.querySelectorAll('.leaflet.html-widget');
+  for (var i = 0; i < els.length; i++) {
+    var w = HTMLWidgets.find('#' + els[i].id); if (!w) continue;
+    var map = w.getMap(); if (!map || !map.layerManager) continue;
+    var lyr = map.layerManager.getLayer('shape', key) || map.layerManager.getLayer('marker', key);
+    if (!lyr) continue;
+    if (lyr.getBounds) map.fitBounds(lyr.getBounds(), {padding: [20, 20], maxZoom: 12});
+    else if (lyr.getLatLng) map.setView(lyr.getLatLng(), Math.max(map.getZoom(), 9));
+    if (lyr.openPopup) lyr.openPopup();
+    els[i].scrollIntoView({behavior: 'smooth', block: 'nearest'});
+    return;
+  }
+});
+</script>

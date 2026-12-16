@@ -99,6 +99,9 @@ base_map <- function() {
 
 base_groups <- c("Ocean basemap (Esri)", "OpenStreetMap", "Satellite (Esri)", "EMODnet Bathymetry")
 
+# Map <-> table link: see assets/table_map_link.html (loaded by both pages with include-after-body).
+
+
 finish_map <- function(m, overlays, hide = character()) {
   m <- addLayersControl(m, baseGroups = base_groups, overlayGroups = overlays,
                         options = layersControlOptions(collapsed = TRUE))
@@ -115,7 +118,9 @@ site_map <- function(d, raw, show = c("habitats", "annex", "records")) {
     pop <- sprintf("<b>%s</b> %s<br>%s km&sup2; (%s %% of the site)<br>%s, %s",
                    esc(hab$code), esc(hab$habitat), format(round(hab$area_km2, 2), big.mark = ","),
                    round(hab$share_pct, 1), esc(hab$biozone), esc(hab$substrate))
-    m <- addPolygons(m, data = hab, group = "EUSeaMap EUNIS habitats", fillColor = ~color, fillOpacity = 0.78,
+    # layerId = EUNIS code: a click on a table row with that code zooms the map to it (TABLE_LINK_JS)
+    m <- addPolygons(m, data = hab, group = "EUSeaMap EUNIS habitats", layerId = ~code, fillColor = ~color,
+                     fillOpacity = 0.78,
                      color = "#ffffff", weight = 0.4, popup = pop, label = ~paste(code, habitat),
                      highlightOptions = SELECTED_STYLE, options = pathOptions(pane = "habitats"))
     overlays <- c(overlays, "EUSeaMap EUNIS habitats")
@@ -128,12 +133,32 @@ site_map <- function(d, raw, show = c("habitats", "annex", "records")) {
       col <- ifelse(ah$match == "single candidate", "#1b7837", "#b35806")
       pop <- sprintf("<b>%s</b> %s<br>Annex I: <b>%s</b> (%s)", esc(ah$code), esc(ah$habitat),
                      esc(ah$annex1_candidates), esc(ah$match))
-      m <- addPolygons(m, data = ah, group = "Annex I candidates", fill = TRUE, fillColor = col,
+      m <- addPolygons(m, data = ah, group = "Annex I candidates", layerId = paste0("annex:", ah$code), fill = TRUE,
+                       fillColor = col,
                        fillOpacity = 0.25, color = col, weight = 2,
                        dashArray = ifelse(ah$match == "single candidate", NA, "6 4"), popup = pop,
                        highlightOptions = SELECTED_STYLE, options = pathOptions(pane = "annex"))
       overlays <- c(overlays, "Annex I candidates")
     }
+  }
+  am <- as_sf(raw$layers$annex1_maps)
+  if ("annex1maps" %in% show && !is.null(am)) {
+    pal <- colorFactor("Set1", domain = am$code)
+    pop <- sprintf("<b>Annex I %s</b> (EMODnet map)<br>confidence: %s<br>maps: %s", esc(am$code), esc(am$confidence),
+                   esc(am$maps))
+    m <- addPolygons(m, data = am, group = "Annex I maps (EMODnet)", layerId = paste0("map:", seq_len(nrow(am))),
+                     fillColor = ~pal(code), fillOpacity = 0.45, color = ~pal(code), weight = 1, popup = pop,
+                     label = ~paste("Annex I", code), highlightOptions = SELECTED_STYLE,
+                     options = pathOptions(pane = "annex"))
+    overlays <- c(overlays, "Annex I maps (EMODnet)")
+  }
+  sv <- as_sf(raw$layers$habitats_survey)
+  if ("survey" %in% show && !is.null(sv)) {
+    pop <- sprintf("<b>%s</b> (survey map)<br>confidence score: %s<br>maps: %s", esc(sv$code), esc(sv$confidence),
+                   esc(sv$maps))
+    m <- addPolygons(m, data = sv, group = "Survey habitat maps", fill = FALSE, color = "#000000", weight = 1.5,
+                     dashArray = "4 3", popup = pop, label = ~code, options = pathOptions(pane = "annex"))
+    overlays <- c(overlays, "Survey habitat maps")
   }
   occ <- as_sf(raw$layers$occurrences)
   if ("records" %in% show && !is.null(occ)) {
@@ -169,7 +194,7 @@ site_map <- function(d, raw, show = c("habitats", "annex", "records")) {
     bb <- st_bbox(b)
     m <- fitBounds(m, bb[["xmin"]], bb[["ymin"]], bb[["xmax"]], bb[["ymax"]])
   }
-  finish_map(m, overlays, hide = intersect("Annex I candidates", overlays))
+  finish_map(m, overlays, hide = intersect(c("Annex I candidates", "Survey habitat maps"), overlays))
 }
 
 # Site picker map: clustered site points; outlines from DETAIL_ZOOM (groupOptions zoomLevels), as in the HTML file.
@@ -190,7 +215,7 @@ picker_map <- function(sites, outlines, rendered) {
                         options = pathOptions(pane = "records", scaleWithZoom = TRUE))
   if (!is.null(outlines)) {
     outlines$has <- outlines$site_code %in% rendered
-    m <- addPolygons(m, data = outlines, group = "Site outlines", color = ifelse(outlines$has, "#2fb36b", "#4c78a8"),
+    m <- addPolygons(m, data = outlines, group = "Site outlines", layerId = ~site_code, color = ifelse(outlines$has, "#2fb36b", "#4c78a8"),
                      weight = 1.2, fillOpacity = 0.15, label = ~paste(site_code, site_name),
                      highlightOptions = SELECTED_STYLE, options = pathOptions(pane = "habitats")) |>
       groupOptions("Site outlines", zoomLevels = DETAIL_ZOOM:MAX_ZOOM)

@@ -6,6 +6,7 @@ format:
     theme: [cosmo, assets/theme.scss]
     embed-resources: true
     nav-buttons: []
+    include-after-body: assets/table_map_link.html
 params:
   sites: "natura2000_marine_sites.csv"
   outlines: "natura2000_marine_sites.geojson"
@@ -37,14 +38,17 @@ picker_map(sites, outlines, rendered)
 
 ## Row {height=42%}
 
+### Column {width=70%}
+
 ```{r}
 #| title: Search a site
 sites <- sites[order(!(sites$site_code %in% rendered), sites$site_code), ]   # sites with a dashboard first
 has <- sites$site_code %in% rendered
-cmd <- sprintf("docker run --rm --name bmd-bat-viewer -v ${PWD}/output:/output bmd-bat-viewer:0.1.0 --site %s --start-year 2000 --end-year 2025",
-               sites$site_code)
-action <- ifelse(has, sprintf("<a href='%s_dashboard.html'><b>Open dashboard</b></a>", htmlEscape(sites$site_code)),
-                 sprintf("<code style='user-select:all'>%s</code>", htmlEscape(cmd)))
+# The run command is filled in by the page script from the Run settings card (years); it always reads .env, which
+# the card can build (decision C: users enter their own GBIF account; nothing leaves the browser).
+cmd <- sprintf("<code class='run-cmd' data-site='%s' style='user-select:all'></code>", htmlEscape(sites$site_code))
+action <- ifelse(has, sprintf("<a href='%s_dashboard.html'><b>Open dashboard</b></a><br>%s",
+                              htmlEscape(sites$site_code), cmd), cmd)
 datatable(data.frame(Code = sites$site_code, Name = htmlEscape(sites$site_name), Country = sites$country,
                      `MSFD region` = sites$msfd_region, Subregion = sites$msfd_subregion,
                      `Area (km²)` = round(as.numeric(sites$area_km2), 1), Seas = gsub(";", ", ", sites$iho_seas),
@@ -52,4 +56,71 @@ datatable(data.frame(Code = sites$site_code, Name = htmlEscape(sites$site_name),
           rownames = FALSE, escape = FALSE, class = "metrics compact", fillContainer = TRUE, filter = "top",
           options = list(dom = "frtip", paging = TRUE, pageLength = 15, scrollX = TRUE,
                          ordering = TRUE, order = list()))
+```
+
+### Column {width=30%}
+
+```{r}
+#| title: Run settings
+# Decision C (PROTOTYPE.md): no BMD GBIF account, so users can enter their own. The form only builds a .env file in
+# the browser (Blob download); no field is sent anywhere or stored. GBIF credentials are needed only for sites with
+# more than 100,000 GBIF records (the GBIF download API).
+this_year <- as.integer(format(Sys.Date(), "%Y"))
+tags$div(class = "card-box run-settings",
+  tags$div(class = "row g-2",
+    tags$div(class = "col-6", tags$label("First year", `for` = "rs-start", class = "form-label small"),
+             tags$input(id = "rs-start", type = "number", value = 2000, min = 1700, max = this_year,
+                        class = "form-control form-control-sm")),
+    tags$div(class = "col-6", tags$label("Last year", `for` = "rs-end", class = "form-label small"),
+             tags$input(id = "rs-end", type = "number", value = this_year - 1, min = 1700, max = this_year,
+                        class = "form-control form-control-sm"))),
+  tags$hr(class = "my-2"),
+  tags$p(class = "small mb-1", tags$b("GBIF account (optional)."),
+         "Only needed for sites with more than 100,000 GBIF records. A free account is made at",
+         tags$a(href = "https://www.gbif.org/user/profile", target = "_blank", "gbif.org"), "."),
+  tags$form(id = "rs-form", autocomplete = "off", onsubmit = "return false;",
+    tags$label("GBIF user name", `for` = "rs-user", class = "form-label small mb-0"),
+    tags$input(id = "rs-user", type = "text", class = "form-control form-control-sm mb-1", autocomplete = "off"),
+    tags$label("GBIF password", `for` = "rs-pwd", class = "form-label small mb-0"),
+    tags$input(id = "rs-pwd", type = "password", class = "form-control form-control-sm mb-1",
+               autocomplete = "new-password"),
+    tags$label("E-mail for GBIF notifications", `for` = "rs-email", class = "form-label small mb-0"),
+    tags$input(id = "rs-email", type = "email", class = "form-control form-control-sm mb-2", autocomplete = "off"),
+    tags$button(id = "rs-download", type = "button", class = "btn btn-sm btn-primary", "Download .env")),
+  tags$p(class = "small text-muted mt-2 mb-1",
+         "The file is made in your browser and saved to your computer; nothing is sent or stored. Save it as",
+         tags$code(".env"), "in the folder where you run the command, and do not share or commit it.",
+         "Without GBIF details the file is still valid and the GBIF search API is used."),
+  tags$script(HTML(r"---(
+(function () {
+  function cmdFor(site) {
+    var y0 = document.getElementById('rs-start').value || '2000';
+    var y1 = document.getElementById('rs-end').value || '2025';
+    return 'docker run --rm --name bmd-bat-viewer --env-file .env -v ${PWD}/output:/output ' +
+           'bmd-bat-viewer:0.2.0 --site ' + site + ' --start-year ' + y0 + ' --end-year ' + y1 +
+           ' --save-sources true --output-dir /output/' + site;
+  }
+  function fillCommands() {
+    document.querySelectorAll('code.run-cmd').forEach(function (c) { c.textContent = cmdFor(c.dataset.site); });
+  }
+  function envText() {
+    var v = function (id) { return (document.getElementById(id).value || '').replace(/[\r\n]/g, ''); };
+    return '# BAT-Viewer credentials, made in the site picker. Do not share or commit this file.\n' +
+           'GBIF_USER=' + v('rs-user') + '\nGBIF_PWD=' + v('rs-pwd') + '\nGBIF_EMAIL=' + v('rs-email') +
+           '\nWDPA_API_TOKEN=\n';
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    ['rs-start', 'rs-end'].forEach(function (id) { document.getElementById(id).addEventListener('input', fillCommands); });
+    document.getElementById('rs-download').addEventListener('click', function () {
+      var url = URL.createObjectURL(new Blob([envText()], {type: 'text/plain'}));
+      var a = document.createElement('a'); a.href = url; a.download = '.env';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    });
+    fillCommands();
+    // DataTables redraws rows on paging, search and sort: fill the new rows' commands each time
+    if (window.jQuery) jQuery(document).on('draw.dt', fillCommands);
+  });
+})();)---"))
+)
 ```

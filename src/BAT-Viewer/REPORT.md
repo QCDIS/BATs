@@ -122,3 +122,88 @@ Habitats and Birds Directives; Nature Restoration Regulation, Biodiversity Strat
    - `render_ui.R`.
 7. **Wrote both Dockerfiles and `run_validation.sh`**, then ran the validation. The results are in
    [VALIDATION.md](VALIDATION.md).
+
+## Phases 1–7 (version 0.2.0, 2026-12-16)
+
+The prototype was approved on 2026-12-16 with decisions A–G (PROTOTYPE.md): go on with Phases 1–7, a static site
+picker, a GBIF account form instead of a BMD account, all characteristic-species sources, EMODnet Annex I maps as the
+main source where they exist, milestone dates from the concept documents in `docs/Project-BMD/`, and all WRiMS
+records kept.
+
+### Data situation
+
+Three parallel investigations checked the data sources on 2026-12-16.
+
+- **EEA.** Every EEA data service (discodata, SDI, natura2000, WISE, Art. 17 tools) returned HTTP 503 all day.
+  Usable EEA files came from the Internet Archive's copies of the EEA's own downloads: the Standard Data Form
+  species table (end 2023), the European Red Lists of species, and the EUNIS 2022 ↔ Red List of Habitats crosswalk.
+  The Standard Data Form habitat table, the Art. 17 tables and the WISE WFD database could not be obtained. The code
+  reads them as soon as the build can download them.
+- **EUR-Lex** returned a bot challenge. The Nature Restoration Regulation text was taken from the Publications
+  Office (XHTML), and its Annex II (231 rows) and Annex III (23 species) were transcribed cell by cell.
+- **EMODnet.** The collated Annex I and survey layers time out, but a two-step route works: the map-library box
+  index, queried with an EPSG:3857 bbox, then each map's own layer. Several layers have no primary key and refuse
+  paged requests, so the tool requests them unpaged and pages only when needed. EUSeaMap 2025 was modelled on a
+  0.00104° (~100 m) grid, which answers Q5.
+- **WFD.** The only working water-body source was the German UBA service (status 2021, licence not stated), so the
+  `wfd` module serves German sites until the EEA source is available.
+
+### Design decisions
+
+1. **`policy_modules.py`.** The new modules and layers live in a second file, as PLAN.md section 7.2 allows.
+   `site_viewer.run()` hands it the core module, so there is no circular import or duplicate module state. Each
+   module returns named tables and KPIs, which are written as CSVs, added to `dashboard.json` and summarised in
+   `summary.json`.
+2. **Offline reproduction covers every layer.** All extra requests go through one cache that `--save-sources`
+   writes as `sources/extras.json` and `--sources-dir` reads back. An offline re-run of the sample reproduces every
+   result table byte for byte.
+3. **Annex I (decision E).** Where EMODnet Annex I maps overlap the site, their union per type (overlaps between maps
+   counted once) is the main figure, with the high-confidence area next to it. The crosswalk stays as a second
+   column.
+4. **Restoration groups.** A EUSeaMap class counts fully for an Annex II group when it equals or is finer than a
+   listed code. It counts only as "possible" when the listed code is finer than the map class (e.g. seagrass MB522
+   inside infralittoral sand MB52). Habitat-specific EMODnet maps (seagrass, macroalgae, coralligenous, live coral,
+   OSPAR habitats) give a separate "mapped" area.
+5. **30 % context.** National marine Natura 2000 areas are the union of all 2,801 sites with a marine part, clipped
+   to the Marine Regions EEZ (EU total 9.66 % of the EEZ area). Summing the sites' areas would double-count
+   overlapping SPA/SCI sites.
+6. **Red Lists.** The European Red List CSV leaves `scientificName` empty for every group except mammals. Names are
+   built from genus and species, which raised the share of species with a category at Flensburger Förde from 3 of
+   107 to 74 of 107.
+7. **Characteristic species.** The merged list has 1,032 rows for 341 EUNIS codes and 380 species: Baltic 484 rows,
+   Mediterranean 243, Atlantic 181, all regions 124. The 70 names WoRMS cannot match exactly are kept for review.
+
+### Steps carried out
+
+1. Recorded decisions A–G in PROTOTYPE.md and PLAN.md.
+2. Extended `build_reference_data.py`:
+   - NRR annexes;
+   - Red Lists;
+   - JRC/EASIN NIS baselines;
+   - three-source characteristic species;
+   - Standard Data Form species;
+   - national marine areas.
+3. Wrote `policy_modules.py`:
+   - Annex I maps;
+   - Art. 17 habitat context;
+   - SDF comparison;
+   - Red List and NIS columns;
+   - pressures;
+   - `wfd`, `nrl` and `gbf`;
+   - survey maps with agreement.
+4. Added the `msfd` module to `site_viewer.py`, wired all modules into `run()`, and set the version to 0.2.0.
+5. UI:
+   - module tables in every policy tab;
+   - Annex I and survey map layers;
+   - map–table links;
+   - the GBIF `.env` form in the site picker.
+6. BAT-Policy: the brief's MS25 and MS27 sections now report the module results, and MS26 adds the SDF comparison,
+   the mapped Annex I area and the Art. 17 status.
+7. Tests: 38 offline unit tests (7 for the modules), BAT-Policy brief tests for the module sections, and new
+   independent checks in `validate_outputs.py`.
+8. Argo `workflow.yaml` + RO-Crate (`argo lint --offline`: no errors).
+9. Added the Mediterranean test site ES0000518 and ran `run_validation.sh` (VALIDATION.md): 153/153 checks.
+   Three robustness fixes came out of the run:
+   - a WoRMS distribution that fails on every retry is now a warning, and the species' NIS status is "unknown";
+   - rounding a display polygon repairs it first;
+   - survey-map agreement also counts finer EUSeaMap classes below a coarse survey code.

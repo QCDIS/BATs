@@ -1,0 +1,7 @@
+code,habitat,priority,area_single_km2,area_max_km2,share_max_pct,eunis,match,not_inferable,area_mapped_km2,area_high_km2,map_confidence,maps,main_source
+1110,Sandbanks which are slightly covered by sea water all the time,False,0,326.6735141,81.5847364,MC35;MB55;MB35,ambiguous,,0,0,,,EUNIS crosswalk
+1120,Posidonia beds (Posidonion oceanicae),True,1.322341275,1.322341275,0.3302467439,MB252,single candidate,,0,0,,,EUNIS crosswalk
+1130,Estuaries,False,0,131.3252829,32.79769595,MB55;MB15,ambiguous,estuary (coastal landform),0,0,,,EUNIS crosswalk
+1150,Coastal lagoons,True,0,113.3566264,28.31013254,MB55,ambiguous,coastal lagoon (coastal landform),0,0,,,EUNIS crosswalk
+1160,Large shallow inlets and bays,False,10.51210698,355.6535914,88.82233561,MC35;MB55;MB35;MB15;MC651;MC151,single candidate + ambiguous,large shallow inlet or bay (coastal landform),0,0,,,EUNIS crosswalk
+1170,Reefs,False,0,18.46797031,4.612264001,MB15;MC151,ambiguous,,0,0,,,EUNIS crosswalk

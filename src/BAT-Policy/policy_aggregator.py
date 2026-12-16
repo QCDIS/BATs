@@ -107,7 +107,7 @@ CAVEATS = {
 }
 # Data credits and licences printed at the bottom of every brief and of the dashboard.
 LICENCE_LINES = [
-    "Species distribution models: MPA Europe (OBIS, IOC-UNESCO), Principe et al. 2025, "
+    "Species distribution models: MPA Europe (OBIS, IOC-UNESCO), Principe et al. 2026, "
     "doi:10.5281/zenodo.23018410, CC BY-NC 4.0 (some species CC BY 4.0).",
     "Bathymetry and seabed habitats: EMODnet Bathymetry DTM and EMODnet Seabed Habitats EUSeaMap 2025, CC BY 4.0.",
     "Seafloor environment: Bio-ORACLE v3, Assis et al. 2024, CC BY 4.0.",
@@ -1713,7 +1713,7 @@ VIEWER_CREDITS = [                            # data credits of a BAT-Viewer bri
     "alien species (Regulation (EU) 1143/2014) via the INBO/TrIAS GBIF checklist.",
 ]
 VIEWER_REQUIRED = ("summary.json", "species_conservation.csv", "annex1_types.csv", "ias_species.csv",
-                   "nis_species.csv", "habitat_area.csv")
+                   "nis_species.csv", "habitat_area.csv")   # module tables (msfd, wfd, nrl, gbf) are optional
 # Policy frameworks of the brief, in milestone order (PLAN.md section 2)
 VIEWER_FRAMEWORKS = [
     ("ias", "MS24", "Invasive alien species (Regulation (EU) 1143/2014)"),
@@ -1787,32 +1787,87 @@ def viewer_brief(site: str, folder: str, outdir: str) -> dict:
             sec["confidence"] = ("A 'first record' is the first record in the downloaded period, not the year of "
                                  "arrival; detection depends on sampling effort.")
         elif fid == "hd_bd":
+            sdf = _rows(f("sdf_species.csv"))
+            a17 = [r for r in _rows(f("art17_habitats.csv")) if truthy(r.get("site_country"))]
+            mapped = [r for r in a1 if (fnum(r.get("area_mapped_km2")) or 0) > 0]
             sec["findings"] = [
                 f"{len(hd)} Habitats Directive species and {len(bd)} Birds Directive Annex I species recorded; "
                 f"{len(recent)} of all listed species have records in the last 6 years.",
-                ("Annex I candidates from the EUNIS map: " + "; ".join(
-                    f"{r['code']} {r['habitat']} (single {float(r['area_single_km2']):.1f} km², max "
-                    f"{float(r['area_max_km2']):.1f} km²)" for r in a1) + ".") if a1 else
-                "The EEA crosswalk gives no Annex I type for the EUNIS classes mapped in this site.",
-                "Comparison with the Standard Data Form of the site: planned (PLAN.md Phase 5)."]
+                ("Annex I types mapped by EMODnet Annex I maps (main source where a map exists): " + "; ".join(
+                    f"{r['code']} {r['habitat']} {float(r['area_mapped_km2']):.1f} km²" for r in mapped) + ".")
+                if mapped else "No EMODnet Annex I habitat map covers this site.",
+                ("Annex I candidates from the EUNIS crosswalk only: " + "; ".join(
+                    f"{r['code']} (max {float(r['area_max_km2']):.1f} km²)" for r in a1
+                    if r not in mapped and (fnum(r.get("area_max_km2")) or 0) > 0) + ".")
+                if [r for r in a1 if r not in mapped and (fnum(r.get("area_max_km2")) or 0) > 0] else
+                "No further Annex I candidates from the crosswalk.",
+                (f"Standard Data Form: {sum(r['status'] == 'reported and recorded' for r in sdf)} reported species "
+                 f"recorded, {sum(r['status'] == 'reported, not recorded' for r in sdf)} reported but not recorded, "
+                 f"{sum(r['status'] == 'recorded, not reported' for r in sdf)} listed species recorded but not "
+                 "reported.") if sdf else "Standard Data Form species not in the bundled extract.",
+                ("Art. 17 status of these habitat types in the site's country: " + "; ".join(
+                    sorted({f"{r['code']} {r['region']} {r['status_ms']}" for r in a17 if r.get("status_ms")})) + ".")
+                if a17 else "No Art. 17 habitat status for the site's country in the EMODnet layers."]
             sec["tables"] = [{"title": "Listed species", "columns": ["species", "listing", "records", "last_year"],
-                              "rows": cons[:VIEWER_BRIEF_MAX_ROWS]}]
-            sec["confidence"] = ("Annex I types are candidates from a crosswalk without relationship types, not "
-                                 "confirmed occurrences; landform-defined types (1130, 1150, 1160, 8330) cannot be "
-                                 "inferred from EUNIS.")
-        else:
-            sec["status"] = "planned"
-            sec["findings"] = [{
-                "msfd_wfd": "Planned (PLAN.md Phase 4): MSFD D1 species groups, D2 non-indigenous species per "
-                            "6-year cycle, D6 broad habitat types, and WFD water bodies with their status.",
-                "nrl_gbf": "Planned (PLAN.md Phase 6): area per Nature Restoration Regulation Annex II habitat "
-                           "group, Annex III species, contribution to the 30 %/10 % targets and GBF indicators."}[fid]]
+                              "rows": cons[:VIEWER_BRIEF_MAX_ROWS]},
+                             {"title": "Standard Data Form species not recorded", "columns": ["species", "group",
+                                                                                              "population_type"],
+                              "rows": [r for r in sdf if r["status"] == "reported, not recorded"][:VIEWER_BRIEF_MAX_ROWS]}]
+            sec["confidence"] = ("Crosswalk candidates are not confirmed occurrences; mapped Annex I areas come from "
+                                 "survey-based maps of varying confidence. 'Not recorded' is not 'absent'.")
+        elif fid == "msfd_wfd":
+            grp = _rows(f("msfd_species_groups.csv"))
+            cyc = _rows(f("nis_per_cycle.csv"))
+            bht = _rows(f("msfd_broad_habitats.csv"))
+            prs = _rows(f("pressures.csv"))
+            wfd = _rows(f("wfd_water_bodies.csv"))
+            if not (grp or wfd):
+                sec["status"] = "not run"
+            sec["findings"] = [
+                "D1 species groups: " + ", ".join(f"{r['msfd_group']} {r['species']} ({r['listed_species']} listed)"
+                                                 for r in grp if int(r["species"]) > 0) + "." if grp else
+                "D1 species groups not computed.",
+                ("D2 non-indigenous species first recorded per assessment cycle: " + "; ".join(
+                    f"{r['cycle']}: {r['nis_first_recorded']}" for r in cyc) + ".") if cyc else "D2 not computed.",
+                ("D6 broad habitat types: " + "; ".join(f"{r['bht']} {float(r['share_pct']):.0f} %"
+                                                        for r in bht[:5]) + ".") if bht else "D6 not computed.",
+                ("Human activities overlapping the site: " + "; ".join(
+                    f"{r['pressure']} ({r['features']})" for r in prs) + ".") if prs else
+                "No EMODnet human-activity feature overlaps the site.",
+                ("WFD water bodies: " + "; ".join(f"{r['water_body']} ecological {r['ecological_status']}, chemical "
+                                                  f"{r['chemical_status']}" for r in wfd) + ".") if wfd else
+                "No WFD water body data for this site (offshore, or the EEA WISE source is not yet available)."]
+            sec["tables"] = [{"title": "Non-indigenous species per assessment cycle",
+                              "columns": ["cycle", "nis_first_recorded", "records_all_species"], "rows": cyc}]
+            sec["confidence"] = ("D2 counts the first record of each species in the downloaded period and depends on "
+                                 "sampling effort; it is not the MSFD D2C1 assessment. Pressures are context only.")
+        elif fid == "nrl_gbf":
+            grp = _rows(f("nrl_habitat_groups.csv"))
+            spn = [r for r in _rows(f("nrl_species.csv")) if truthy(r.get("recorded"))]
+            gbf = _rows(f("gbf_indicators.csv"))
+            if not (grp or gbf):
+                sec["status"] = "not run"
+            sec["findings"] = [
+                ("Nature Restoration Regulation Annex II habitat groups: " + "; ".join(
+                    f"{r['group']} {max(fnum(r['area_eunis_km2']) or 0, fnum(r['area_mapped_km2']) or 0):.1f} km²"
+                    for r in grp if max(fnum(r['area_eunis_km2']) or 0, fnum(r['area_mapped_km2']) or 0) > 0) + ".")
+                if grp else "NRR habitat groups not computed.",
+                ("Annex III species recorded: " + ", ".join(r["species"] for r in spn) + ".") if spn else
+                "No Annex III species recorded.",
+                ("GBF / 30 % context: " + "; ".join(f"{r['indicator']} {float(r['value']):.2f} {r['unit']}"
+                                                    for r in gbf if r["target"].startswith("T3")) + ".") if gbf else
+                "GBF indicators not computed."]
+            sec["tables"] = [{"title": "GBF site indicators", "columns": ["target", "indicator", "value", "unit"],
+                              "rows": gbf}]
+            sec["confidence"] = ("EUNIS-based group areas are mapped extent, not condition; 'possible' areas include "
+                                 "coarser EUNIS classes. National figures use Natura 2000 only (no other designations).")
         sections.append(sec)
     gaps = [f"Records with coordinate uncertainty below {p.get('max_uncertainty_m')} m: "
             f"{unc:.0f} %; records linked to a habitat polygon: {linked:.0f} %." if unc is not None and linked
             is not None else "Uncertainty statistics not available.",
             f"Characteristic species: {k.get('characteristic_recorded', 0)} of {k.get('characteristic_expected', 0)} "
-            "expected species recorded (sources available to the prototype cover mainly the Mediterranean)."]
+            "expected species recorded; of the species characteristic of finer sub-types of the mapped habitats, "
+            f"{k.get('characteristic_subtype_recorded', 0)} of {k.get('characteristic_subtype_species', 0)} recorded."]
     gaps += s.get("warnings", [])
     brief = {"site": {"code": site, "name": st.get("name"), "area_km2": st.get("area_km2"),
                       "msfd_region": st.get("msfd_region"), "msfd_subregion": st.get("msfd_subregion")},

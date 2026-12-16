@@ -12,8 +12,8 @@ cd "$(dirname "$0")"
 HERE="$(pwd -W 2>/dev/null || pwd)"
 export MSYS_NO_PATHCONV=1
 OUT="${1:-validation_runs}"
-IMG=bmd-bat-viewer:0.1.0
-UI=bmd-bat-viewer-ui:0.1.0
+IMG=bmd-bat-viewer:0.2.0
+UI=bmd-bat-viewer-ui:0.2.0
 POL=bmd-bat-policy:1.0.0
 START=2000
 END=2025
@@ -31,7 +31,7 @@ run docker build -t $POL ../BAT-Policy || exit 1
 docker images --format '{{.Repository}}:{{.Tag}} {{.Size}}' | grep -E "bmd-bat-(viewer|policy)" | tee -a "$LOG"
 
 # 2. unit tests, no network
-run docker run --rm --network none --name bmd-bat-viewer-test --entrypoint python $IMG -m pytest -q /app/tests/test_unit.py
+run docker run --rm --network none --name bmd-bat-viewer-test --entrypoint python $IMG -m pytest -q /app/tests/test_unit.py /app/tests/test_modules.py
 run docker run --rm --network none --name bmd-bat-policy-test --entrypoint python $POL -m pytest -q /app/tests
 
 # 3. offline sample run (bundled saved inputs of DE1123491), no network
@@ -42,7 +42,7 @@ run docker run --rm --network none --name bmd-bat-viewer -v "$HERE/$OUT:/output"
 # 4. real runs (network); --save-sources keeps the inputs for validate_outputs.py.
 #    GBIF credentials, if any, come from .env (git-ignored; see .env.example) and are never printed.
 ENVF=(); [ -f .env ] && ENVF=(--env-file .env)
-for SITE in DE1123491 NL2008001; do
+for SITE in DE1123491 NL2008001 ES0000518; do   # Baltic coast, North Sea offshore, Mediterranean (Posidonia)
   run docker run --rm --name bmd-bat-viewer -v "$HERE/$OUT:/output" "${ENVF[@]}" $IMG \
       --site $SITE --start-year $START --end-year $END --save-sources true --output-dir /output/$SITE
 done
@@ -58,14 +58,14 @@ expect 2 docker run --rm --name bmd-bat-viewer $IMG --site NL1000001 --start-yea
 
 # 6. policy briefs (BAT-Policy --viewer)
 run docker run --rm --network none --name bmd-bat-policy -v "$HERE/$OUT:/runs" $POL \
-    --viewer DE1123491=/runs/DE1123491,NL2008001=/runs/NL2008001 --output-dir /runs/policy
+    --viewer DE1123491=/runs/DE1123491,NL2008001=/runs/NL2008001,ES0000518=/runs/ES0000518 --output-dir /runs/policy
 
 # 7. UI: dashboards + brief PDFs + site picker, no network
 run docker run --rm --network none --name bmd-bat-viewer-ui -v "$HERE/$OUT:/runs" $UI \
-    --viewer=DE1123491=/runs/DE1123491,NL2008001=/runs/NL2008001 --briefs=/runs/policy --output=/runs/ui
+    --viewer=DE1123491=/runs/DE1123491,NL2008001=/runs/NL2008001,ES0000518=/runs/ES0000518 --briefs=/runs/policy --output=/runs/ui
 
 # 8. independent checks (+ fresh service counts)
 run docker run --rm --name bmd-bat-viewer-check -v "$HERE/$OUT:/runs" --entrypoint python $IMG \
-    /app/tests/validate_outputs.py /runs/DE1123491 /runs/NL2008001 /runs/sample_DE1123491_offline \
+    /app/tests/validate_outputs.py /runs/DE1123491 /runs/NL2008001 /runs/ES0000518 /runs/sample_DE1123491_offline \
     --briefs /runs/policy --ui /runs/ui --online
 echo "done: $(date -u +%Y-%m-%dT%H:%M:%SZ)" | tee -a "$LOG"

@@ -1,8 +1,9 @@
 # BAT-Viewer: plan (marine Natura 2000 sites)
 
 **Status:** plan, revised 2026-12-15. It now includes the decisions on the open questions (section 12).
-**Phase P (the prototype) is built** (version 0.1.0): see [PROTOTYPE.md](PROTOTYPE.md) for what works and the
-decisions needed for approval, and [VALIDATION.md](VALIDATION.md) for the results. Phases 1–7 wait for approval.
+**Phase P (the prototype, 0.1.0) was approved on 2026-12-16, and Phases 1–7 are implemented in version 0.2.0**
+(implementation status in section 10). See [PROTOTYPE.md](PROTOTYPE.md) for the review decisions and
+[VALIDATION.md](VALIDATION.md) for the results.
 
 - There is **no earlier version**: BAT-Viewer is designed from scratch here (decision D1).
 - The **first version is marine only** (D2).
@@ -621,6 +622,20 @@ A missing block hides or explains its tab.
 
 ## 10. Work plan: prototype first (D6)
 
+### Implementation status (2026-12-16, version 0.2.0)
+
+| Phase | Status |
+|---|---|
+| P. Prototype | Done (0.1.0), approved 2026-12-16 |
+| 1. Reference data | Done: Union list, JRC MSFD-NIS and EASIN, NRR Annex II/III, European Red Lists (habitats, species), merged characteristic species (EUNIS 2022, HELCOM HUB via EUNIS, OSPAR, BAT-LIST), Standard Data Form species, national marine areas. **Pending (EEA services unavailable on 2026-12-16):** SDF habitat table, Art. 17 species/regional tables, WISE WFD. Q4 answered (no relationship types); Q5 answered (EUSeaMap 2025 grid ~100 m) |
+| 2. Core | Done: EMODnet Annex I maps (decision E), survey maps with agreement, Mediterranean test site (ES0000518), offline extras cache. GBIF download API written, not run (no account) |
+| 3. UI | Done: map–table links, Annex I and survey layers, GBIF `.env` form in the site picker (decision C), static picker (decision B) |
+| 4. msfd + wfd | Done: D1, D2, D6, pressures (EMODnet Human Activities); WFD for German sites (UBA), others pending the EEA source. ICES abrasion not wired in (588 MB download only) |
+| 5. hd_bd | Done: SDF species comparison, Art. 17 habitat context (EMODnet layers), Annex I maps; SDF habitats and Art. 17 species pending |
+| 6. nrl + gbf | Done: Annex II groups (EUNIS, possible, mapped), Annex III species, OSPAR habitats; GBF T2, T3 (30 % context), T4, T6, T21. Strict protection (CDDA) not linked |
+| 7. Validation and docs | Done: `run_validation.sh` on three sites, VALIDATION.md, README, REPORT, DESCRIPTION, skill, Argo workflow + RO-Crate (`argo lint` clean, not run on a cluster) |
+
+
 | Phase | Steps | Milestone | Done when |
 |---|---|---|---|
 | **P. Prototype (for approval)** | <ul><li>Two sites: NL2008001 Doggersbank (offshore) and one Wadden Sea site (coastal, with NIS).</li><li>Core: OBIS + GBIF search API, cleaning, deduplication, EUSeaMap, protected lists, Annex I crosswalk (fallback classes until Q4), the merged characteristic species from the sources available in Phase P, coverage.</li><li>Modules `hd_bd` and `ias` (IAS Union list + WRiMS NIS).</li><li>UI: site picker (static), dashboard with all tabs (tabs 5–7 as planned-content pages), map behaviour of section 8.2, brief tab and PDF.</li><li>Brief: a first `--viewer-dir` reader in `policy_aggregator.py`.</li><li>Both Docker images; offline unit tests; one recorded run per site.</li></ul> | MS24 concept | Rendered HTML + PDF for both sites and a short `PROTOTYPE.md` (what works, what is mocked, what needs a decision) handed over for **approval** |
@@ -663,15 +678,21 @@ A missing block hides or explains its tab.
 | D9 | Relation with BAT-Policy | **BAT-Viewer feeds the policy briefs.** The brief is reviewed in the BAT-Viewer UI and can be downloaded as a PDF. |
 | D10 | Map implementation | **R + leaflet in Quarto**, following BAT-Output (section 8) |
 
+**Prototype review, 2026-12-16** (PROTOTYPE.md): the prototype is approved and Phases 1–7 go ahead (A). The site
+picker stays static (B, answers Q11). There is no GBIF account, so the picker gets a form that builds a `.env`
+file in the browser (C, answers Q7). All three characteristic-species sources are added (D). EMODnet composite
+Annex I maps are the main source where they exist (E). The milestone dates come from the concept documents in
+`docs/Project-BMD/`; all four milestones are submitted (F, answers Q12). All WRiMS "Alien" records are kept (G).
+
 ### 12.2 Open questions
 
 | # | Question | Why it matters | Plan until answered |
 |---|---|---|---|
 | Q4 | ~~Does the crosswalk in `eunis.habitats` carry relationship types?~~ **Answered by the prototype: no** (only `from,to` pairs), and offshore codes (MD…) have no Annex I entry. Open: is there an EEA source with relationship types for marine codes? | The definite/ambiguous rule | Fallback classes (section 6.5) are used; PROTOTYPE.md finding 1 and decision E |
-| Q5 | The native resolution of EUSeaMap 2025 | The threshold for linking records to habitats | 100 m; checked in Phase 1 from the EMODnet documentation and the DTM grid |
-| Q7 | Do the BMD/Argo runs get a GBIF account? Is a WDPA token needed at all? | Large sites; strict-protection data | `.env.example` prepared; prototype sites need neither |
-| Q11 | How does a user start a run from the site picker: a static picker with copy-command (prototype), Quarto with Shiny (needs an R server), or the Argo/NaaVRE form? | "Searchable dropdown → results" needs something that runs the analysis | Static picker in the prototype; decided at the prototype review |
-| Q12 | Calendar dates of M09, M11, M13 and M18 | Timing of Phases 4–6 after approval | Phase order as in section 10 |
+| Q5 | ~~The native resolution of EUSeaMap 2025~~ **Answered:** the model used rasters of 0.00104° (~100 m) (EMODnet layer abstract and ICES catalogue record cec07b5e-3a9c-4492-b115-126a17c08697). The 100 m threshold is kept. | | |
+| Q7 | ~~Do the BMD/Argo runs get a GBIF account?~~ **No** (decision C): users enter their own account in the site picker's `.env` form. Open: is a WDPA token needed at all? | Large sites; strict-protection data | `.env.example` and the picker form |
+| Q11 | ~~How does a user start a run from the site picker?~~ **Static picker for now** (decision B). | | |
+| Q12 | ~~Calendar dates of the milestones~~ **Answered** (decision F): MS24 M9 (24 Nov 2025), MS25 M12 (5 Feb 2026), MS26 M13 (31 Mar 2026), MS27 M16 (26 Jun 2026); all submitted. | | |
 
 ## 13. References
 
@@ -699,11 +720,11 @@ References marked *(verify)* must be checked, with DOIs, before the README is wr
   https://obis.org
 - GBIF.org. Occurrence data (cite the download DOI of each run).
 - WoRMS Editorial Board. World Register of Marine Species. https://doi.org/10.14284/170
-- Costello, M. J. et al. World Register of Introduced Marine Species (WRiMS). https://doi.org/10.14284/347 *(verify)*
+- Costello, M. J. et al. World Register of Introduced Marine Species (WRiMS). https://doi.org/10.14284/347
 - European Commission JRC. European Alien Species Information Network (EASIN). https://easin.jrc.ec.europa.eu
 - Tsiamis, K. et al. (2019). Non-indigenous species refined national baseline inventories: a synthesis in the
   context of the European Union's Marine Strategy Framework Directive. *Marine Pollution Bulletin* 145: 429–435.
-  https://doi.org/10.1016/j.marpolbul.2019.06.012 *(verify)*
+  https://doi.org/10.1016/j.marpolbul.2019.06.012
 - HELCOM. HELCOM Underwater biotope and habitat classification (HUB). *(verify citation)*
 - UNEP/MAP SPA/RAC. Reference list of marine and coastal habitat types in the Mediterranean (2019). *(verify)*
 - Gubbay, S. et al. (2016). European Red List of Habitats. Part 1: Marine habitats. European Commission.

@@ -1,17 +1,17 @@
-aphiaid,species,class,nis_status,localities,records,first_year,last_year,new_in_period,union_list
-389288,Hemigrapsus takanoi,Malacostraca,alien in region,German part of the Baltic Sea; Swedish part of the Kattegat,6,2022,2024,True,False
-140430,Mya arenaria,Bivalvia,alien in region,Baltic sea; Belt Sea; German part of the Baltic Sea; Latvian part of the Gulf of Riga; Lithuanian part of the Baltic Sea; Polish Exclusive Economic Zone; Polish part of the Baltic Sea; Swedish part of the Baltic Sea; Swedish part of the Kattegat,4,2022,2024,True,False
-106401,Mnemiopsis leidyi,Tentaculata,alien in region,Baltic sea; Belt Sea; Danish part of the Baltic Sea; Danish part of the Kattegat; German part of the Baltic Sea; Swedish part of the Baltic Sea; Swedish part of the Kattegat,1,2020,2020,False,False
-158417,Hemigrapsus sanguineus,Malacostraca,alien in region,Swedish part of the Kattegat,1,2024,2024,True,False
-421139,Amphibalanus improvisus,Thecostraca,alien in region,Baltic sea; Finnish part of the Gulf of Bothnia; Finnish part of the Gulf of Finland; Gulf of Bothnia; Gulf of Finland; Gulf of Riga; Polish part of the Baltic Sea; Russian part of the Baltic Sea; Swedish part of the Baltic Sea,1,2023,2023,True,False
-148791,Anas platyrhynchos,Aves,alien elsewhere,Macquarie Island,230,2020,2024,False,False
-140480,Mytilus edulis,Bivalvia,alien elsewhere,Argentinean part of the South Atlantic Ocean; Canadian part of the Coastal Waters of Southeast Alaska and British Columbia; Italian part of the Tyrrhenian Sea; Ukrainian part of the Black Sea,16,2020,2024,False,False
-140262,Littorina littorea,Gastropoda,alien elsewhere,California; Canadian part of the Coastal Waters of Southeast Alaska and British Columbia; Canadian part of the Gulf of St. Lawrence; Canadian part of the North Atlantic Ocean; Coastal Waters of Southeast Alaska and British Columbia,14,2021,2024,True,False
-234047,Cotula coronopifolia,Magnoliopsida,alien elsewhere,Alaska; Algeria; Andorra; Antofagasta; Argentina Northeast,12,2020,2024,False,False
-426075,Cakile maritima,Magnoliopsida,alien elsewhere,Argentinean part of the South Atlantic Ocean; Uruguayan part of the South Atlantic Ocean,12,2020,2024,False,False
-138998,Cerastoderma edule,Bivalvia,alien elsewhere,Bermudian Exclusive Economic Zone,9,2022,2024,True,False
-107381,Carcinus maenas,Malacostraca,alien elsewhere,Argentinean Exclusive Economic Zone; Argentinean part of the South Atlantic Ocean; Australian Exclusive Economic Zone; Australian part of the Bass Strait; Australian part of the Great Australian Bight,8,2022,2024,True,False
-123776,Asterias rubens,Asteroidea,alien elsewhere,Bosporus; Marmara Sea; Turkish part of the Black Sea,3,2020,2023,False,False
-876640,Ensis leei,Bivalvia,alien elsewhere,Belgian part of the North Sea,2,2024,2024,True,False
-126505,Gasterosteus aculeatus,Teleostei,alien elsewhere,Ukrainian part of the Black Sea,1,2021,2021,True,False
-418663,Salsola kali,Magnoliopsida,alien elsewhere,South West Atlantic,1,2022,2022,True,False
+aphiaid,species,class,nis_status,localities,records,first_year,last_year,new_in_period,union_list,jrc_status,easin_status,easin_first_eu
+389288,Hemigrapsus takanoi,Malacostraca,alien in region,German part of the Baltic Sea; Swedish part of the Kattegat,6,2022,2024,True,False,non-indigenous,A,FR:1993
+140430,Mya arenaria,Bivalvia,alien in region,Baltic sea; Belt Sea; German part of the Baltic Sea; Latvian part of the Gulf of Riga; Lithuanian part of the Baltic Sea; Polish Exclusive Economic Zone; Polish part of the Baltic Sea; Swedish part of the Baltic Sea; Swedish part of the Kattegat,4,2022,2024,True,False,non-indigenous,A,NO:1000
+106401,Mnemiopsis leidyi,Tentaculata,alien in region,Baltic sea; Belt Sea; Danish part of the Baltic Sea; Danish part of the Kattegat; German part of the Baltic Sea; Swedish part of the Baltic Sea; Swedish part of the Kattegat,1,2020,2020,False,False,non-indigenous,A,UA:1982
+158417,Hemigrapsus sanguineus,Malacostraca,alien in region,Swedish part of the Kattegat,1,2024,2024,True,False,non-indigenous,A,FR:1999
+421139,Amphibalanus improvisus,Thecostraca,alien in region,Baltic sea; Finnish part of the Gulf of Bothnia; Finnish part of the Gulf of Finland; Gulf of Bothnia; Gulf of Finland; Gulf of Riga; Polish part of the Baltic Sea; Russian part of the Baltic Sea; Swedish part of the Baltic Sea,1,2023,2023,True,False,non-indigenous,C,IT:-
+148791,Anas platyrhynchos,Aves,alien elsewhere,Macquarie Island,230,2020,2024,False,False,not listed,not listed,
+140480,Mytilus edulis,Bivalvia,alien elsewhere,Argentinean part of the South Atlantic Ocean; Canadian part of the Coastal Waters of Southeast Alaska and British Columbia; Italian part of the Tyrrhenian Sea; Ukrainian part of the Black Sea,16,2020,2024,False,False,not listed,A,UA:2001
+140262,Littorina littorea,Gastropoda,alien elsewhere,California; Canadian part of the Coastal Waters of Southeast Alaska and British Columbia; Canadian part of the Gulf of St. Lawrence; Canadian part of the North Atlantic Ocean; Coastal Waters of Southeast Alaska and British Columbia,14,2021,2024,True,False,not listed,A,ES:1985
+234047,Cotula coronopifolia,Magnoliopsida,alien elsewhere,Alaska; Algeria; Andorra; Antofagasta; Argentina Northeast,12,2020,2024,False,False,not listed,not listed,
+426075,Cakile maritima,Magnoliopsida,alien elsewhere,Argentinean part of the South Atlantic Ocean; Uruguayan part of the South Atlantic Ocean,12,2020,2024,False,False,not listed,not listed,
+138998,Cerastoderma edule,Bivalvia,alien elsewhere,Bermudian Exclusive Economic Zone,9,2022,2024,True,False,not listed,not listed,
+107381,Carcinus maenas,Malacostraca,alien elsewhere,Argentinean Exclusive Economic Zone; Argentinean part of the South Atlantic Ocean; Australian Exclusive Economic Zone; Australian part of the Bass Strait; Australian part of the Great Australian Bight,8,2022,2024,True,False,not listed,A,
+123776,Asterias rubens,Asteroidea,alien elsewhere,Bosporus; Marmara Sea; Turkish part of the Black Sea,3,2020,2023,False,False,not listed,A,TR:1990
+876640,Ensis leei,Bivalvia,alien elsewhere,Belgian part of the North Sea,2,2024,2024,True,False,non-indigenous,not listed,
+126505,Gasterosteus aculeatus,Teleostei,alien elsewhere,Ukrainian part of the Black Sea,1,2021,2021,True,False,not listed,not listed,
+418663,Salsola kali,Magnoliopsida,alien elsewhere,South West Atlantic,1,2022,2022,True,False,not listed,not listed,

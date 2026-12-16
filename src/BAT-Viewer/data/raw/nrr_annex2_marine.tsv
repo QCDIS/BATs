@@ -1,0 +1,235 @@
+# Source: Regulation (EU) 2024/1991 (Nature Restoration Regulation), OJ L, 2024/1991, 29.7.2024, Annex II. ELI http://data.europa.eu/eli/reg/2024/1991/oj
+# Retrieved 2026-12-16 from Publications Office cellar (content negotiation, Accept: application/xhtml+xml, Accept-Language: eng): http://publications.europa.eu/resource/cellar/19be476c-4d44-11ef-acbc-01aa75ed71a1.0006.03/DOC_1 (EUR-Lex HTML returned HTTP 202 bot challenge)
+# Names transcribed exactly as printed (incl. missing space in MB2522). annex_I_habitats_as_printed = column 3 of the annex table.
+group	eunis_code	eunis_name_as_printed	region_if_any	annex_I_habitats_as_printed
+1: Seagrass beds	MA522	Seagrass beds on Atlantic littoral sand	Atlantic	1140; 1160
+1: Seagrass beds	MA623	Seagrass beds on Atlantic littoral mud	Atlantic	1140; 1160
+1: Seagrass beds	MB522	Seagrass beds on Atlantic infralittoral sand	Atlantic	1110; 1150; 1160
+1: Seagrass beds	MA332	Baltic hydrolittoral coarse sediment characterised by submerged vegetation	Baltic Sea	1130; 1160; 1610; 1620
+1: Seagrass beds	MA432	Baltic hydrolittoral mixed sediment characterised by submerged vegetation	Baltic Sea	1130; 1140; 1160; 1610
+1: Seagrass beds	MA532	Baltic hydrolittoral sand characterised by submerged rooted plants	Baltic Sea	1130; 1140; 1160; 1610
+1: Seagrass beds	MA632	Baltic hydrolittoral mud dominated by submerged rooted plants	Baltic Sea	1130; 1140; 1160; 1650
+1: Seagrass beds	MB332	Baltic infralittoral coarse sediment characterised by submerged rooted plants	Baltic Sea	1110; 1160
+1: Seagrass beds	MB432	Baltic infralittoral mixed sediment characterised by submerged rooted plants	Baltic Sea	1110; 1160; 1650
+1: Seagrass beds	MB532	Baltic infralittoral sand characterised by submerged rooted plants	Baltic Sea	1110; 1130; 1150; 1160
+1: Seagrass beds	MB632	Baltic infralittoral mud sediment characterised by submerged rooted plants	Baltic Sea	1130; 1150; 1160; 1650
+1: Seagrass beds	MB546	Seagrass and rhizomatous algal meadows in Black Sea freshwater influenced infralittoral muddy sands	Black Sea	1110; 1130; 1160
+1: Seagrass beds	MB547	Black Sea seagrass meadows on moderately exposed upper infralittoral clean sands	Black Sea	1110; 1160
+1: Seagrass beds	MB548	Black Sea seagrass meadows on lower infralittoral sands	Black Sea	1110; 1160
+1: Seagrass beds	MB252	Biocenosis of Posidonia oceanica	Mediterranean Sea	1120
+1: Seagrass beds	MB2521	Ecomorphosis of striped Posidonia oceanica meadows	Mediterranean Sea	1120; 1130; 1160
+1: Seagrass beds	MB2522	Ecomorphosis of ‘barrier-reef’Posidonia oceanica meadows	Mediterranean Sea	1120; 1130; 1160
+1: Seagrass beds	MB2523	Facies of dead ‘mattes’ of Posidonia oceanica without much epiflora	Mediterranean Sea	1120; 1130; 1160
+1: Seagrass beds	MB2524	Association with Caulerpa prolifera on Posidonia beds	Mediterranean Sea	1120; 1130; 1160
+1: Seagrass beds	MB5521	Association with Cymodocea nodosa on well sorted fine sands	Mediterranean Sea	1110; 1130; 1160
+1: Seagrass beds	MB5534	Association with Cymodocea nodosa on superficial muddy sands in sheltered waters	Mediterranean Sea	1110; 1130; 1160
+1: Seagrass beds	MB5535	Association with Zostera noltei on superficial muddy sands in sheltered waters	Mediterranean Sea	1110; 1130; 1160
+1: Seagrass beds	MB5541	Association with Ruppia cirrhosa and/or Ruppia maritima on sand	Mediterranean Sea	1110; 1130; 1160
+1: Seagrass beds	MB5544	Association with Zostera noltei in euryhaline and eurythermal environment on sand	Mediterranean Sea	1110; 1130; 1160
+1: Seagrass beds	MB5545	Association with Zostera marina in euryhaline and eurythermal environment	Mediterranean Sea	1110; 1130; 1160
+2: Macroalgal forests	MA123	Seaweed communities on full salinity Atlantic littoral rock	Atlantic	1160; 1170; 1130
+2: Macroalgal forests	MA125	Fucoids on variable salinity Atlantic littoral rock	Atlantic	1170; 1130
+2: Macroalgal forests	MB121	Kelp and seaweed communities on Atlantic infralittoral rock	Atlantic	1170; 1160
+2: Macroalgal forests	MB123	Kelp and seaweed communities on sediment-affected or disturbed Atlantic infralittoral rock	Atlantic	1170; 1160
+2: Macroalgal forests	MB124	Kelp communities on variable salinity Atlantic infralittoral rock	Atlantic	1170; 1130; 1160
+2: Macroalgal forests	MB321	Kelp and seaweed communities on Atlantic infralittoral coarse sediment	Atlantic	1160
+2: Macroalgal forests	MB521	Kelp and seaweed communities on Atlantic infralittoral sand	Atlantic	1160
+2: Macroalgal forests	MB621	Vegetated communities on Atlantic infralittoral mud	Atlantic	1160
+2: Macroalgal forests	MA131	Baltic hydrolittoral rock and boulders characterised by perennial algae	Baltic Sea	1160; 1170; 1130; 1610; 1620
+2: Macroalgal forests	MB131	Perennial algae on Baltic infralittoral rock and boulders	Baltic Sea	1170; 1160
+2: Macroalgal forests	MB232	Baltic infralittoral bottoms characterised by shell gravel	Baltic Sea	1160; 1110
+2: Macroalgal forests	MB333	Baltic infralittoral coarse sediment characterised by perennial algae	Baltic Sea	1110; 1160
+2: Macroalgal forests	MB433	Baltic infralittoral mixed sediment characterised by perennial algae	Baltic Sea	1110; 1130; 1160; 1170
+2: Macroalgal forests	MB144	Mytilid-dominated Black Sea exposed upper infralittoral rock with fucales	Black Sea	1170; 1160
+2: Macroalgal forests	MB149	Mytilid-dominated Black Sea moderately exposed upper infralittoral rock with fucales	Black Sea	1170; 1160
+2: Macroalgal forests	MB14A	Fucales and other algae on Black Sea sheltered upper infralittoral rock, well illuminated	Black Sea	1170; 1160
+2: Macroalgal forests	MA1548	Association with Fucus virsoides	Mediterranean Sea	1160; 1170
+2: Macroalgal forests	MB1512	Association with Cystoseira tamariscifolia and Saccorhiza polyschides	Mediterranean Sea	1170; 1160
+2: Macroalgal forests	MB1513	Association with Cystoseira amentacea (var. amentacea, var. stricta, var. spicata)	Mediterranean Sea	1170; 1160
+2: Macroalgal forests	MB151F	Association with Cystoseira brachycarpa	Mediterranean Sea	1170; 1160
+2: Macroalgal forests	MB151G	Association with Cystoseira crinita	Mediterranean Sea	1170; 1160
+2: Macroalgal forests	MB151H	Association with Cystoseira crinitophylla	Mediterranean Sea	1170; 1160
+2: Macroalgal forests	MB151J	Association with Cystoseira sauvageauana	Mediterranean Sea	1170; 1160
+2: Macroalgal forests	MB151K	Association with Cystoseira spinosa	Mediterranean Sea	1170; 1160
+2: Macroalgal forests	MB151L	Association with Sargassum vulgare	Mediterranean Sea	1170; 1160
+2: Macroalgal forests	MB151M	Association with Dictyopteris polypodioides	Mediterranean Sea	1170; 1160
+2: Macroalgal forests	MB151W	Association with Cystoseira compressa	Mediterranean Sea	1170; 1160
+2: Macroalgal forests	MB1524	Association with Cystoseira barbata	Mediterranean Sea	1170; 1160
+2: Macroalgal forests	MC1511	Association with Cystoseira zosteroides	Mediterranean Sea	1170; 1160
+2: Macroalgal forests	MC1512	Association with Cystoseira usneoides	Mediterranean Sea	1170; 1160
+2: Macroalgal forests	MC1513	Association with Cystoseira dubia	Mediterranean Sea	1170; 1160
+2: Macroalgal forests	MC1514	Association with Cystoseira corniculata	Mediterranean Sea	1170; 1160
+2: Macroalgal forests	MC1515	Association with Sargassum spp.	Mediterranean Sea	1170; 1160
+2: Macroalgal forests	MC1518	Association with Laminaria ochroleuca	Mediterranean Sea	1170; 1160
+2: Macroalgal forests	MC3517	Association with Laminaria rodriguezii on detritic beds	Mediterranean Sea	1160
+3: Shellfish beds	MA122	Mytilus edulis and/or barnacle communities on wave-exposed Atlantic littoral rock	Atlantic	1160; 1170
+3: Shellfish beds	MA124	Mussel and/or barnacle communities with seaweeds on Atlantic littoral rock	Atlantic	1160; 1170
+3: Shellfish beds	MA227	Bivalve reefs in the Atlantic littoral zone	Atlantic	1170; 1140
+3: Shellfish beds	MB222	Bivalve reefs in the Atlantic infralittoral zone	Atlantic	1170; 1130; 1160
+3: Shellfish beds	MC223	Bivalve reefs in the Atlantic circalittoral zone	Atlantic	1170
+3: Shellfish beds	MB231	Baltic infralittoral bottoms dominated by epibenthic bivalves	Baltic Sea	1170; 1160
+3: Shellfish beds	MC231	Baltic circalittoral bottoms dominated by epibenthic bivalves	Baltic Sea	1170; 1160; 1110
+3: Shellfish beds	MD231	Baltic offshore circalittoral biogenic bottoms characterised by epibenthic bivalves	Baltic Sea	1170
+3: Shellfish beds	MD232	Baltic offshore circalittoral shell gravel bottoms characterised by bivalves	Baltic Sea	1170
+3: Shellfish beds	MD431	Baltic offshore circalittoral mixed bottoms characterised by macroscopic epibenthic biotic structures	Baltic Sea	
+3: Shellfish beds	MD531	Baltic offshore circalittoral sand characterised by macroscopic epibenthic biotic structures	Baltic Sea	
+3: Shellfish beds	MD631	Baltic offshore circalittoral mud characterised by epibenthic bivalves	Baltic Sea	
+3: Shellfish beds	MB141	Invertebrate-dominated Black Sea lower infralittoral rock	Black Sea	1170
+3: Shellfish beds	MB143	Mytilid-dominated Black Sea exposed upper infralittoral rock with foliose algae (no Fucales)	Black Sea	1170; 1160
+3: Shellfish beds	MB148	Mytilid-dominated Black Sea moderately exposed upper infralittoral rock with foliose algae (other than Fucales)	Black Sea	1170; 1160
+3: Shellfish beds	MB242	Mussel beds in the Black Sea infralittoral zone	Black Sea	1170; 1130; 1160
+3: Shellfish beds	MB243	Oyster reefs on Black Sea lower infralittoral rock	Black Sea	1170
+3: Shellfish beds	MB642	Black Sea infralittoral terrigenous muds	Black Sea	1160
+3: Shellfish beds	MC141	Invertebrate-dominated Black Sea circalittoral rock	Black Sea	1170
+3: Shellfish beds	MC241	Mussel beds on Black Sea circalittoral terrigenous muds	Black Sea	1170
+3: Shellfish beds	MC645	Black Sea lower circalittoral mud	Black Sea	
+3: Shellfish beds	MA1544	Facies with Mytilus galloprovincialis in waters enriched in organic matter	Mediterranean Sea	1160; 1170
+3: Shellfish beds	MB1514	Facies with Mytilus galloprovincialis	Mediterranean Sea	1170; 1160
+4: Maerl beds	MB322	Maerl beds on Atlantic infralittoral coarse sediment	Atlantic	1110; 1160
+4: Maerl beds	MB421	Maerl beds on Atlantic infralittoral mixed sediment	Atlantic	1110; 1160
+4: Maerl beds	MB622	Maerl beds on Atlantic infralittoral muddy sediment	Atlantic	1110; 1160
+4: Maerl beds	MB3511	Association with rhodolithes in coarse sands and fine gravels mixed by waves	Mediterranean Sea	1110; 1160
+4: Maerl beds	MB3521	Association with rhodolithes in coarse sands and fine gravels under the influence of bottom currents	Mediterranean Sea	1110; 1160
+4: Maerl beds	MB3522	Association with maerl (= Association with Lithothamnion corallioides and Phymatolithon calcareum) on Mediterranean coarse sands and gravel	Mediterranean Sea	1110; 1160
+4: Maerl beds	MC3521	Association with rhodolithes on coastal detritic bottoms	Mediterranean Sea	1110
+4: Maerl beds	MC3523	Association with maerl (Lithothamnion corallioides and Phymatholithon calcareum) on coastal dendritic bottoms	Mediterranean Sea	1110
+5: Sponge, coral and coralligenous beds	MC121	Faunal turf communities on Atlantic circalittoral rock	Atlantic	1170
+5: Sponge, coral and coralligenous beds	MC124	Faunal communities on variable salinity Atlantic circalittoral rock	Atlantic	1170; 1130
+5: Sponge, coral and coralligenous beds	MC126	Communities of Atlantic circalittoral caves and overhangs	Atlantic	8330; 1170
+5: Sponge, coral and coralligenous beds	MC222	Cold water coral reefs in the Atlantic circalittoral zone	Atlantic	1170
+5: Sponge, coral and coralligenous beds	MD121	Sponge communities on Atlantic offshore circalittoral rock	Atlantic	1170
+5: Sponge, coral and coralligenous beds	MD221	Cold water coral reefs in the Atlantic offshore circalittoral zone	Atlantic	1170
+5: Sponge, coral and coralligenous beds	ME122	Sponge communities on Atlantic upper bathyal rock	Atlantic	1170
+5: Sponge, coral and coralligenous beds	ME123	Mixed cold water coral communities on Atlantic upper bathyal rock	Atlantic	1170
+5: Sponge, coral and coralligenous beds	ME221	Atlantic upper bathyal cold water coral reef	Atlantic	1170
+5: Sponge, coral and coralligenous beds	ME322	Mixed cold water coral community on Atlantic upper bathyal coarse sediment	Atlantic	
+5: Sponge, coral and coralligenous beds	ME324	Sponge aggregation on Atlantic upper bathyal coarse sediment	Atlantic	
+5: Sponge, coral and coralligenous beds	ME422	Sponge aggregation on Atlantic upper bathyal mixed sediment	Atlantic	
+5: Sponge, coral and coralligenous beds	ME623	Sponge aggregation on Atlantic upper bathyal mud	Atlantic	
+5: Sponge, coral and coralligenous beds	ME624	Erect coral field on Atlantic upper bathyal mud	Atlantic	
+5: Sponge, coral and coralligenous beds	MF121	Mixed cold water coral community on Atlantic lower bathyal rock	Atlantic	1170
+5: Sponge, coral and coralligenous beds	MF221	Atlantic lower bathyal cold water coral reef	Atlantic	1170
+5: Sponge, coral and coralligenous beds	MF321	Mixed cold water coral community on Atlantic lower bathyal coarse sediment	Atlantic	
+5: Sponge, coral and coralligenous beds	MF622	Sponge aggregation on Atlantic lower bathyal mud	Atlantic	
+5: Sponge, coral and coralligenous beds	MF623	Erect coral field on Atlantic lower bathyal mud	Atlantic	
+5: Sponge, coral and coralligenous beds	MB138	Baltic infralittoral rock and boulders characterized by epibenthic sponges	Baltic Sea	1170; 1160
+5: Sponge, coral and coralligenous beds	MB43A	Baltic infralittoral mixed sediment characterized by epibenthic sponges (Porifera)	Baltic Sea	1160; 1170
+5: Sponge, coral and coralligenous beds	MC133	Baltic circalittoral rock and boulders characterized by epibenthic cnidarians	Baltic Sea	1170; 1160
+5: Sponge, coral and coralligenous beds	MC136	Baltic circalittoral rock and boulders characterized by epibenthic sponges	Baltic Sea	1170; 1160
+5: Sponge, coral and coralligenous beds	MC433	Baltic circalittoral mixed sediment characterized by epibenthic cnidarians	Baltic Sea	1160; 1170
+5: Sponge, coral and coralligenous beds	MC436	Baltic circalittoral mixed sediment characterized by epibenthic sponges	Baltic Sea	1160
+5: Sponge, coral and coralligenous beds	MD24	Black Sea offshore circalittoral biogenic habitats	Black Sea	1170
+5: Sponge, coral and coralligenous beds	ME14	Black Sea upper bathyal rock	Black Sea	1170
+5: Sponge, coral and coralligenous beds	ME24	Black Sea upper bathyal biogenic habitat	Black Sea	1170
+5: Sponge, coral and coralligenous beds	MF14	Black Sea lower bathyal rock	Black Sea	1170
+5: Sponge, coral and coralligenous beds	MB151E	Facies with Cladocora caespitosa	Mediterranean Sea	1170; 1160
+5: Sponge, coral and coralligenous beds	MB151Q	Facies with Astroides calycularis	Mediterranean Sea	1170; 1160
+5: Sponge, coral and coralligenous beds	MB151α	Facies and association of coralligenous biocenosis (in enclave)	Mediterranean Sea	1170; 1160
+5: Sponge, coral and coralligenous beds	MC1519	Facies with Eunicella cavolini	Mediterranean Sea	1170; 1160
+5: Sponge, coral and coralligenous beds	MC151A	Facies with Eunicella singularis	Mediterranean Sea	1170; 1160
+5: Sponge, coral and coralligenous beds	MC151B	Facies with Paramuricea clavata	Mediterranean Sea	1170; 1160
+5: Sponge, coral and coralligenous beds	MC151E	Facies with Leptogorgia sarmentosa	Mediterranean Sea	1170; 1160
+5: Sponge, coral and coralligenous beds	MC151F	Facies with Anthipatella subpinnata and sparse red algae	Mediterranean Sea	1170; 1160
+5: Sponge, coral and coralligenous beds	MC151G	Facies with massive sponges and sparse red algae	Mediterranean Sea	1170; 1160
+5: Sponge, coral and coralligenous beds	MC1522	Facies with Corallium rubrum	Mediterranean Sea	8330; 1170
+5: Sponge, coral and coralligenous beds	MC1523	Facies with Leptopsammia pruvoti	Mediterranean Sea	8330; 1170
+5: Sponge, coral and coralligenous beds	MC251	Coralligenous platforms	Mediterranean Sea	1170
+5: Sponge, coral and coralligenous beds	MC6514	Facies of sticky muds with Alcyonium palmatum and Parastichopus regalis on circalittoral mud	Mediterranean Sea	1160
+5: Sponge, coral and coralligenous beds	MD151	Biocenosis of Mediterranean shelf-edge rock	Mediterranean Sea	1170
+5: Sponge, coral and coralligenous beds	MD25	Mediterranean offshore circalittoral biogenic habitats	Mediterranean Sea	1170
+5: Sponge, coral and coralligenous beds	MD6512	Facies of sticky muds with Alcyonium palmatum and Parastichopus regalis on lower circalittoral mud	Mediterranean Sea	
+5: Sponge, coral and coralligenous beds	ME1511	Mediterranean upper bathyal Lophelia pertusa reefs	Mediterranean Sea	1170
+5: Sponge, coral and coralligenous beds	ME1512	Mediterranean upper bathyal Madrepora oculata reefs	Mediterranean Sea	1170
+5: Sponge, coral and coralligenous beds	ME1513	Mediterranean upper bathyal Madrepora oculata and Lophelia pertusa reefs	Mediterranean Sea	1170
+5: Sponge, coral and coralligenous beds	ME6514	Mediterranean upper bathyal facies of with Pheronema carpenteri	Mediterranean Sea	
+5: Sponge, coral and coralligenous beds	MF1511	Mediterranean lower bathyal Lophelia pertusa reefs	Mediterranean Sea	1170
+5: Sponge, coral and coralligenous beds	MF1512	Mediterranean lower bathyal Madrepora oculata reefs	Mediterranean Sea	1170
+5: Sponge, coral and coralligenous beds	MF1513	Mediterranean lower bathyal Madrepora oculata and Lophelia pertusa reefs	Mediterranean Sea	1170
+5: Sponge, coral and coralligenous beds	MF6511	Mediterranean lower bathyal facies of sandy muds with Thenea muricata	Mediterranean Sea	
+5: Sponge, coral and coralligenous beds	MF6513	Mediterranean lower bathyal facies of compact muds with Isidella elongata	Mediterranean Sea	
+6: Vents and seeps	MB128	Vents and seeps in Atlantic infralittoral rock	Atlantic	1170; 1160; 1180
+6: Vents and seeps	MB627	Vents and seeps in Atlantic infralittoral mud	Atlantic	1130; 1160
+6: Vents and seeps	MC127	Vents and seeps in Atlantic circalittoral rock	Atlantic	1170; 1180
+6: Vents and seeps	MC622	Vents and seeps in Atlantic circalittoral mud	Atlantic	1160
+6: Vents and seeps	MD122	Vents and seeps on Atlantic offshore circalittoral rock	Atlantic	1170
+6: Vents and seeps	MD622	Vents and seeps in Atlantic offshore circalittoral mud	Atlantic	
+7: Soft sediments (not deeper than 1 000 metres of depth)	MA32	Atlantic littoral coarse sediment	Atlantic	1130; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MA42	Atlantic littoral mixed sediment	Atlantic	1130; 1140; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MA52	Atlantic littoral sand	Atlantic	1130; 1140; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MA62	Atlantic littoral mud	Atlantic	1130; 1140; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MB32	Atlantic infralittoral coarse sediment	Atlantic	1110; 1130; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MB42	Atlantic infralittoral mixed sediment	Atlantic	1110; 1130; 1150; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MB52	Atlantic infralittoral sand	Atlantic	1110; 1130; 1150; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MB62	Atlantic infralittoral mud	Atlantic	1110; 1130; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MC32	Atlantic circalittoral coarse sediment	Atlantic	1110; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MC42	Atlantic circalittoral mixed sediment	Atlantic	1110; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MC52	Atlantic circalittoral sand	Atlantic	1110; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MC62	Atlantic circalittoral mud	Atlantic	1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MD32	Atlantic offshore circalittoral coarse sediment	Atlantic	
+7: Soft sediments (not deeper than 1 000 metres of depth)	MD42	Atlantic offshore circalittoral mixed sediment	Atlantic	
+7: Soft sediments (not deeper than 1 000 metres of depth)	MD52	Atlantic offshore circalittoral sand	Atlantic	
+7: Soft sediments (not deeper than 1 000 metres of depth)	MD62	Atlantic offshore circalittoral mud	Atlantic	
+7: Soft sediments (not deeper than 1 000 metres of depth)	ME32	Atlantic upper bathyal coarse sediment	Atlantic	
+7: Soft sediments (not deeper than 1 000 metres of depth)	ME42	Atlantic upper bathyal mixed sediment	Atlantic	
+7: Soft sediments (not deeper than 1 000 metres of depth)	ME52	Atlantic upper bathyal sand	Atlantic	
+7: Soft sediments (not deeper than 1 000 metres of depth)	ME62	Atlantic upper bathyal mud	Atlantic	
+7: Soft sediments (not deeper than 1 000 metres of depth)	MF32	Atlantic lower bathyal coarse sediment	Atlantic	
+7: Soft sediments (not deeper than 1 000 metres of depth)	MF42	Atlantic lower bathyal mixed sediment	Atlantic	
+7: Soft sediments (not deeper than 1 000 metres of depth)	MF52	Atlantic lower bathyal sand	Atlantic	
+7: Soft sediments (not deeper than 1 000 metres of depth)	MF62	Atlantic lower bathyal mud	Atlantic	
+7: Soft sediments (not deeper than 1 000 metres of depth)	MA33	Baltic hydrolittoral coarse sediment	Baltic Sea	1130; 1160; 1610; 1620
+7: Soft sediments (not deeper than 1 000 metres of depth)	MA43	Baltic hydrolittoral mixed sediment	Baltic Sea	1130; 1140; 1160; 1610
+7: Soft sediments (not deeper than 1 000 metres of depth)	MA53	Baltic hydrolittoral sand	Baltic Sea	1130; 1140; 1160; 1610
+7: Soft sediments (not deeper than 1 000 metres of depth)	MA63	Baltic hydrolittoral mud	Baltic Sea	1130; 1140; 1160; 1650
+7: Soft sediments (not deeper than 1 000 metres of depth)	MB33	Baltic infralittoral coarse sediment	Baltic Sea	1110; 1150; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MB43	Baltic infralittoral mixed sediment	Baltic Sea	1110; 1130; 1150; 1160; 1170; 1650
+7: Soft sediments (not deeper than 1 000 metres of depth)	MB53	Baltic infralittoral sand	Baltic Sea	1110; 1130; 1150; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MB63	Baltic infralittoral mud	Baltic Sea	1130; 1150; 1160; 1650
+7: Soft sediments (not deeper than 1 000 metres of depth)	MC33	Baltic circalittoral coarse sediment	Baltic Sea	1110; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MC43	Baltic circalittoral mixed sediment	Baltic Sea	1160; 1170
+7: Soft sediments (not deeper than 1 000 metres of depth)	MC53	Baltic circalittoral sand	Baltic Sea	1110; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MC63	Baltic circalittoral mud	Baltic Sea	1160; 1650
+7: Soft sediments (not deeper than 1 000 metres of depth)	MD33	Baltic offshore circalittoral coarse sediment	Baltic Sea	
+7: Soft sediments (not deeper than 1 000 metres of depth)	MD43	Baltic offshore circalittoral mixed sediment	Baltic Sea	
+7: Soft sediments (not deeper than 1 000 metres of depth)	MD53	Baltic offshore circalittoral sand	Baltic Sea	
+7: Soft sediments (not deeper than 1 000 metres of depth)	MD63	Baltic offshore circalittoral mud	Baltic Sea	
+7: Soft sediments (not deeper than 1 000 metres of depth)	MA34	Black Sea littoral coarse sediment	Black Sea	1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MA44	Black Sea littoral mixed sediment	Black Sea	1130; 1140; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MA54	Black Sea littoral sand	Black Sea	1130; 1140; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MA64	Black Sea littoral mud	Black Sea	1130; 1140; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MB34	Black Sea infralittoral coarse sediment	Black Sea	1110; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MB44	Black Sea infralittoral mixed sediment	Black Sea	1110; 1170
+7: Soft sediments (not deeper than 1 000 metres of depth)	MB54	Black Sea infralittoral sand	Black Sea	1110; 1130; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MB64	Black Sea infralittoral mud	Black Sea	1130; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MC34	Black Sea circalittoral coarse sediment	Black Sea	1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MC44	Black Sea circalittoral mixed sediment	Black Sea	
+7: Soft sediments (not deeper than 1 000 metres of depth)	MC54	Black Sea circalittoral sand	Black Sea	1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MC64	Black Sea circalittoral mud	Black Sea	1130; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MD34	Black Sea offshore circalittoral coarse sediment	Black Sea	
+7: Soft sediments (not deeper than 1 000 metres of depth)	MD44	Black Sea offshore circalittoral mixed sediment	Black Sea	
+7: Soft sediments (not deeper than 1 000 metres of depth)	MD54	Black Sea offshore circalittoral sand	Black Sea	
+7: Soft sediments (not deeper than 1 000 metres of depth)	MD64	Black Sea offshore circalittoral mud	Black Sea	
+7: Soft sediments (not deeper than 1 000 metres of depth)	MA35	Mediterranean littoral coarse sediment	Mediterranean Sea	1160; 1130
+7: Soft sediments (not deeper than 1 000 metres of depth)	MA45	Mediterranean littoral mixed sediment	Mediterranean Sea	1140; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MA55	Mediterranean littoral sand	Mediterranean Sea	1130; 1140; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MA65	Mediterranean littoral mud	Mediterranean Sea	1130; 1140; 1150; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MB35	Mediterranean infralittoral coarse sediment	Mediterranean Sea	1110; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MB45	Mediterranean infralittoral mixed sediment	Mediterranean Sea	
+7: Soft sediments (not deeper than 1 000 metres of depth)	MB55	Mediterranean infralittoral sand	Mediterranean Sea	1110; 1130; 1150; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MB65	Mediterranean infralittoral mud	Mediterranean Sea	1130; 1150
+7: Soft sediments (not deeper than 1 000 metres of depth)	MC35	Mediterranean circalittoral coarse sediment	Mediterranean Sea	1110; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MC45	Mediterranean circalittoral mixed sediment	Mediterranean Sea	
+7: Soft sediments (not deeper than 1 000 metres of depth)	MC55	Mediterranean circalittoral sand	Mediterranean Sea	1110; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MC65	Mediterranean circalittoral mud	Mediterranean Sea	1130; 1160
+7: Soft sediments (not deeper than 1 000 metres of depth)	MD35	Mediterranean offshore circalittoral coarse sediment	Mediterranean Sea	
+7: Soft sediments (not deeper than 1 000 metres of depth)	MD45	Mediterranean offshore circalittoral mixed sediment	Mediterranean Sea	
+7: Soft sediments (not deeper than 1 000 metres of depth)	MD55	Mediterranean offshore circalittoral sand	Mediterranean Sea	
+7: Soft sediments (not deeper than 1 000 metres of depth)	MD65	Mediterranean offshore circalittoral mud	Mediterranean Sea	
+7: Soft sediments (not deeper than 1 000 metres of depth)	ME35	Mediterranean upper bathyal coarse sediment	Mediterranean Sea	
+7: Soft sediments (not deeper than 1 000 metres of depth)	ME45	Mediterranean upper bathyal mixed sediment	Mediterranean Sea	
+7: Soft sediments (not deeper than 1 000 metres of depth)	ME55	Mediterranean upper bathyal sand	Mediterranean Sea	
+7: Soft sediments (not deeper than 1 000 metres of depth)	ME65	Mediterranean upper bathyal mud	Mediterranean Sea	
+7: Soft sediments (not deeper than 1 000 metres of depth)	MF35	Mediterranean lower bathyal coarse sediment	Mediterranean Sea	
+7: Soft sediments (not deeper than 1 000 metres of depth)	MF45	Mediterranean lower bathyal mixed sediment	Mediterranean Sea	
+7: Soft sediments (not deeper than 1 000 metres of depth)	MF55	Mediterranean lower bathyal sand	Mediterranean Sea	
+7: Soft sediments (not deeper than 1 000 metres of depth)	MF65	Mediterranean lower bathyal mud	Mediterranean Sea	

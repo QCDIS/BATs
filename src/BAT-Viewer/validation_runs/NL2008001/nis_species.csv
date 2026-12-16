@@ -1,95 +1,95 @@
-aphiaid,species,class,nis_status,localities,records,first_year,last_year,new_in_period,union_list
-233024,Karenia mikimotoi,Dinophyceae,alien in region,German Bight; Norwegian part of the Skagerrak; Swedish part of the Kattegat; Swedish part of the Skagerrak,40,2000,2019,False,False
-231884,Pleurosigma simonsenii,Bacillariophyceae,alien in region,English Channel; North Sea,18,2000,2012,False,False
-109711,Alexandrium minutum,Dinophyceae,alien in region,North Sea; Swedish part of the Kattegat; Swedish part of the Skagerrak,16,2000,2018,False,False
-156611,Chaetoceros convolutus,Bacillariophyceae,alien in region,Swedish part of the Kattegat; Swedish part of the Skagerrak,13,2001,2008,False,False
-232110,Dicroerisma psilonereiella,Dinophyceae,alien in region,Swedish part of the Kattegat; Swedish part of the Skagerrak,13,2000,2013,False,False
-156632,Coscinodiscus wailesii,Bacillariophyceae,alien in region,Belgian part of the North Sea; English Channel; German Bight; North Sea; Swedish part of the Kattegat; Swedish part of the Skagerrak; United Kingdom part of the English Channel,10,2002,2018,False,False
-109710,Alexandrium leei,Dinophyceae,alien in region,Danish part of the North Sea; Dutch part of the North Sea; North Sea,7,2000,2008,False,False
-107292,Goneplax rhomboides,Malacostraca,alien in region,North Sea,6,2007,2021,False,False
-156607,Chaetoceros concavicornis,Bacillariophyceae,alien in region,Swedish part of the Kattegat; Swedish part of the Skagerrak,5,2000,2003,False,False
-233761,Fibrocapsa japonica,Raphidophyceae,alien in region,Dutch part of the North Sea; French part of the English Channel; German Bight; German part of the North Sea; North Sea; Swedish part of the Kattegat; Swedish part of the Skagerrak,4,2003,2007,False,False
-233780,Chattonella marina,Raphidophyceae,alien in region,German Bight; North Sea,4,2009,2011,False,False
-233447,Alexandrium margalefii,Dinophyceae,alien in region,Danish part of the North Sea,3,2001,2006,False,False
-148603,Monocorophium sextonae,Malacostraca,alien in region,Belgian part of the North Sea,2,2009,2009,False,False
-876640,Ensis leei,Bivalvia,alien in region,Belgian part of the North Sea,2,2009,2021,False,False
-231887,Rhizosolenia indica,Bacillariophyceae,alien in region,North Sea,2,2007,2007,False,False
-111256,Tricellaria ternata,Gymnolaemata,alien in region,Belgian part of the North Sea,2,2015,2015,False,False
-103732,Ciona intestinalis,Ascidiacea,alien in region,North Sea; United Kingdom part of the English Channel,1,2008,2008,False,False
-232261,Dinophysis sacculus,Dinophyceae,alien in region,Danish part of the Kattegat,1,2007,2007,False,False
-146768,Caprella mutica,Malacostraca,alien in region,Belgian part of the North Sea; Danish part of the North Sea; Dutch part of the North Sea; French part of the English Channel; German Bight; German part of the North Sea; Manche; North Sea; Norwegian part of the North Sea; Swedish part of the Kattegat; Swedish part of the Skagerrak; United Kingdom part of the English Channel; United Kingdom part of the North Sea,1,2021,2021,True,False
-141607,Teredo navalis,Bivalvia,alien in region,German Bight; North Sea; Swedish part of the Kattegat; Swedish part of the Skagerrak,1,2008,2008,False,False
-101830,Caprella equilibra,Malacostraca,alien in region,Westerschelde,1,2021,2021,True,False
-137080,Halichoerus grypus,Mammalia,alien elsewhere,Black Sea,234,2012,2017,False,False
-123776,Asterias rubens,Asteroidea,alien elsewhere,Bosporus; Marmara Sea; Turkish part of the Black Sea,182,2000,2025,False,False
-149116,Rhizosolenia imbricata,Bacillariophyceae,alien elsewhere,Chinese part of the Yellow Sea,155,2000,2019,False,False
-126792,Callionymus lyra,Teleostei,alien elsewhere,Bahamas Exclusive Economic Zone,124,2000,2025,False,False
-149055,Paralia sulcata,Bacillariophyceae,alien elsewhere,Colombia,120,2000,2019,False,False
-130195,Podarkeopsis capensis,Polychaeta,alien elsewhere,Turkish part of the Aegean Sea,110,2000,2021,False,False
-149629,Rhizosolenia styliformis,Bacillariophyceae,alien elsewhere,Chinese part of the Eastern China Sea; Chinese part of the Yellow Sea,106,2000,2019,False,False
-233369,Peridiniella danica,Dinophyceae,alien elsewhere,Mexico,78,2000,2019,False,False
-149093,Thalassionema nitzschioides,Bacillariophyceae,alien elsewhere,Chinese part of the Yellow Sea,74,2000,2019,False,False
-148955,Asterionella glacialis,Bacillariophyceae,alien elsewhere,Tunisian Exclusive Economic Zone,56,2000,2018,False,False
-232376,Prorocentrum cordatum,Dinophyceae,alien elsewhere,Chinese part of the Eastern China Sea; Chinese part of the South China Sea; Chinese part of the Yellow Sea,54,2000,2016,False,False
-840627,Tripos furca,Dinophyceae,alien elsewhere,Chinese part of the Yellow Sea,52,2000,2019,False,False
-149152,Pseudo-nitzschia seriata,Bacillariophyceae,alien elsewhere,Australia; Europe; Mexico,49,2000,2019,False,False
-127160,Solea solea,Teleostei,alien elsewhere,Chinese part of the Yellow Sea,43,2003,2022,False,False
-148969,Biddulphia sinensis,Bacillariophyceae,alien elsewhere,South West Atlantic,38,2000,2019,False,False
-558243,Bacillaria paxillifera,Bacillariophyceae,alien elsewhere,Chinese part of the Yellow Sea,35,2000,2019,False,False
-148592,Monocorophium insidiosum,Malacostraca,alien elsewhere,Argentinean part of the South Atlantic Ocean; Australian Exclusive Economic Zone; Australian part of the Bass Strait; Canadian part of the Coastal Waters of Southeast Alaska and British Columbia; Caribbean Sea,35,2000,2001,False,False
-110321,Protoceratium reticulatum,Dinophyceae,alien elsewhere,Tunisian Exclusive Economic Zone,34,2000,2018,False,False
-149153,Pseudo-nitzschia delicatissima,Bacillariophyceae,alien elsewhere,Chinese part of the Eastern China Sea; Chinese part of the South China Sea; Mexico,32,2000,2019,False,False
-149023,Ditylum brightwellii,Bacillariophyceae,alien elsewhere,Colombia,31,2000,2016,False,False
-130644,Eumida sanguinea,Polychaeta,alien elsewhere,Canadian part of the Coastal Waters of Southeast Alaska and British Columbia,30,2000,2015,False,False
-156505,Phalacroma rotundatum,Dinophyceae,alien elsewhere,Mexico,28,2000,2018,False,False
-149221,Chaetoceros curvisetus,Bacillariophyceae,alien elsewhere,Chinese part of the Eastern China Sea; Chinese part of the Yellow Sea,27,2000,2019,False,False
-109714,Alexandrium tamarense,Dinophyceae,alien elsewhere,Argentinean Exclusive Economic Zone; Brazilian part of the South Atlantic Ocean; Chile; Chinese part of the Yellow Sea; Gulf of Thailand,26,2000,2014,False,False
-107276,Cancer pagurus,Malacostraca,alien elsewhere,Brazilian part of the North Atlantic Ocean; Brazilian part of the South Atlantic Ocean,23,2006,2025,False,False
-127149,Scophthalmus maximus,Teleostei,alien elsewhere,China; Chinese part of the Yellow Sea,23,2000,2024,False,False
-149074,Skeletonema costatum,Bacillariophyceae,alien elsewhere,Chinese part of the Yellow Sea,21,2003,2019,False,False
-110217,Protoperidinium depressum,Dinophyceae,alien elsewhere,Chinese part of the Yellow Sea,21,2000,2015,False,False
-110293,Prorocentrum balticum,Dinophyceae,alien elsewhere,Chinese part of the South China Sea,20,2000,2019,False,False
-149126,Chaetoceros decipiens,Bacillariophyceae,alien elsewhere,Chinese part of the Eastern China Sea,19,2000,2014,False,False
-103719,Ascidiella scabra,Ascidiacea,alien elsewhere,Argentinean part of the South Atlantic Ocean,15,2000,2025,False,False
-109603,Dinophysis acuminata,Dinophyceae,alien elsewhere,Chilean part of the South Atlantic Ocean; Chinese part of the Yellow Sea; Mexico; St. Helena Bay,15,2001,2013,False,False
-127214,Cyclopterus lumpus,Teleostei,alien elsewhere,Croatian part of the Adriatic Sea; Cypriote part of the Mediterranean Sea - Eastern Basin,13,2001,2018,False,False
-109604,Dinophysis acuta,Dinophyceae,alien elsewhere,Chinese part of the Yellow Sea; Mexico,13,2000,2015,False,False
-149121,Chaetoceros densus,Bacillariophyceae,alien elsewhere,Chinese part of the Yellow Sea,13,2000,2019,False,False
-109637,Dinophysis norvegica,Dinophyceae,alien elsewhere,Mexico,11,2000,2003,False,False
-109903,Pronoctiluca pelagica,Dinophyceae,alien elsewhere,Ukrainian part of the Black Sea,10,2006,2019,False,False
-248097,Apedinella radians,Dictyochophyceae,alien elsewhere,Bulgarian part of the Black Sea,10,2000,2018,False,False
-156548,Pseudo-nitzschia pseudodelicatissima,Bacillariophyceae,alien elsewhere,Mexico,10,2000,2018,False,False
-101864,Phtisica marina,Malacostraca,alien elsewhere,Indian part of the Arabian Sea,9,2006,2024,False,False
-140480,Mytilus edulis,Bivalvia,alien elsewhere,Argentinean part of the South Atlantic Ocean; Canadian part of the Coastal Waters of Southeast Alaska and British Columbia; Italian part of the Tyrrhenian Sea; Ukrainian part of the Black Sea,9,2007,2024,False,False
-165801,Halichondria (Halichondria) bowerbanki,Demospongiae,alien elsewhere,Elkhorn Slough; Southern California Bight,7,2007,2022,False,False
-109712,Alexandrium ostenfeldii,Dinophyceae,alien elsewhere,Coastal Waters of Southeast Alaska and British Columbia; Gulf of St. Lawrence; North Atlantic; North Pacific; Romanian part of the Black Sea,6,2000,2013,False,False
-134285,Suberites ficus,Demospongiae,alien elsewhere,South African part of the South Atlantic Ocean,6,2000,2016,False,False
-149122,Chaetoceros didymus,Bacillariophyceae,alien elsewhere,Mexico,6,2001,2008,False,False
-109923,Spatulodinium pseudonoctiluca,Dinophyceae,alien elsewhere,Ukrainian part of the Black Sea,6,2001,2012,False,False
-1321853,Scrippsiella acuminata,Dinophyceae,alien elsewhere,Tunisian Exclusive Economic Zone,6,2002,2007,False,False
-117804,Phialella quadrata,Hydrozoa,alien elsewhere,United States part of the North Pacific Ocean,4,2018,2018,False,False
-148931,Thalassiosira nordenskioeldii,Bacillariophyceae,alien elsewhere,Black Sea; Bulgarian part of the Black Sea; Chinese part of the Yellow Sea; Europe; Romanian part of the Black Sea,4,2000,2006,False,False
-110316,Prorocentrum triestinum,Dinophyceae,alien elsewhere,Mexico,3,2002,2005,False,False
-103862,Botryllus schlosseri,Ascidiacea,alien elsewhere,Alaskan part of the The Coastal Waters of Southeast Alaska and British Columbia; Alexander Bay; Arafura Sea; Argentinean Exclusive Economic Zone; Argentinean part of the South Atlantic Ocean,3,2012,2012,False,False
-140712,Pecten maximus,Bivalvia,alien elsewhere,Chilean part of the South Pacific Ocean; Chinese Exclusive Economic Zone,3,2017,2024,False,False
-178185,Chaetoceros peruvianus,Bacillariophyceae,alien elsewhere,Chinese part of the Eastern China Sea; Europe; Romanian part of the Black Sea,3,2008,2009,False,False
-140262,Littorina littorea,Gastropoda,alien elsewhere,California; Canadian part of the Coastal Waters of Southeast Alaska and British Columbia; Canadian part of the Gulf of St. Lawrence; Canadian part of the North Atlantic Ocean; Coastal Waters of Southeast Alaska and British Columbia,2,2019,2019,False,False
-107398,Necora puber,Malacostraca,alien elsewhere,Greece; Tunisian part of the Mediterranean Sea - Eastern Basin,2,2022,2024,True,False
-138998,Cerastoderma edule,Bivalvia,alien elsewhere,Bermudian Exclusive Economic Zone,2,2017,2017,False,False
-116162,Euterpina acutifrons,Copepoda,alien elsewhere,Colombia,2,2000,2010,False,False
-117386,Obelia dichotoma,Hydrozoa,alien elsewhere,Lambert's Bay; South African part of the Indian Ocean,2,2012,2018,False,False
-117388,Obelia geniculata,Hydrozoa,alien elsewhere,Lambert's Bay; New Zealand part of the Tasman Sea,2,2012,2012,False,False
-140658,Ostrea edulis,Bivalvia,alien elsewhere,Australia; Australian Exclusive Economic Zone; Canadian part of the Coastal Waters of Southeast Alaska and British Columbia; Canadian part of the Gulf of St. Lawrence; Canadian part of the North Atlantic Ocean,2,2007,2010,False,False
-103718,Ascidiella aspersa,Ascidiacea,alien elsewhere,Angolan part of the South Atlantic Ocean; Argentinean part of the South Atlantic Ocean; Australian Exclusive Economic Zone; Australian part of the Bass Strait; Australian part of the Great Australian Bight,2,2007,2020,False,False
-102383,Photis longicaudata,Malacostraca,alien elsewhere,Brazilian part of the South Atlantic Ocean,1,2009,2009,False,False
-127138,Hippoglossus hippoglossus,Teleostei,alien elsewhere,Chinese Exclusive Economic Zone,1,2019,2019,False,False
-126975,Dicentrarchus labrax,Teleostei,alien elsewhere,Black Sea,1,2017,2017,False,False
-163161,Chaetoceros tortissimus,Bacillariophyceae,alien elsewhere,Colombia; Europe; Ukrainian part of the Black Sea,1,2000,2000,False,False
-127426,Zenopsis conchifer,Teleostei,alien elsewhere,Italian part of the Ligurian Sea; Italian part of the Tyrrhenian Sea,1,2004,2004,False,False
-130639,Eulalia viridis,Polychaeta,alien elsewhere,Canadian part of the Coastal Waters of Southeast Alaska and British Columbia,1,2021,2021,True,False
-110213,Protoperidinium conicum,Dinophyceae,alien elsewhere,Chinese part of the Yellow Sea,1,2007,2007,False,False
-246604,Pseudo-nitzschia australis,Bacillariophyceae,alien elsewhere,Spanish part of the North Atlantic Ocean,1,2008,2008,False,False
-149119,Bacteriastrum hyalinum,Bacillariophyceae,alien elsewhere,Europe; Ukrainian part of the Black Sea,1,2003,2003,False,False
-134563,Mantoniella squamata,Mamiellophyceae,alien elsewhere,Black Sea,1,2014,2014,False,False
-109662,Dinophysis tripos,Dinophyceae,alien elsewhere,Mexico,1,2015,2015,False,False
-100982,Metridium senile,Hexacorallia,alien elsewhere,Argentinean part of the South Atlantic Ocean; Chilean part of the South Pacific Ocean; Overlapping claim Falkland / Malvinas Islands: United Kingdom / Argentina part of the South Atlantic Ocean; South African Coast,1,2012,2012,False,False
+aphiaid,species,class,nis_status,localities,records,first_year,last_year,new_in_period,union_list,jrc_status,easin_status,easin_first_eu
+233024,Karenia mikimotoi,Dinophyceae,alien in region,German Bight; Norwegian part of the Skagerrak; Swedish part of the Kattegat; Swedish part of the Skagerrak,40,2000,2019,False,False,non-indigenous,C,DE:1966
+231884,Pleurosigma simonsenii,Bacillariophyceae,alien in region,English Channel; North Sea,18,2000,2012,False,False,non-indigenous,A,UK:1966
+109711,Alexandrium minutum,Dinophyceae,alien in region,North Sea; Swedish part of the Kattegat; Swedish part of the Skagerrak,16,2000,2018,False,False,not listed,C,SE:1983
+156611,Chaetoceros convolutus,Bacillariophyceae,alien in region,Swedish part of the Kattegat; Swedish part of the Skagerrak,13,2001,2008,False,False,not listed,not listed,
+232110,Dicroerisma psilonereiella,Dinophyceae,alien in region,Swedish part of the Kattegat; Swedish part of the Skagerrak,13,2000,2013,False,False,non-indigenous,C,SE:1997
+156632,Coscinodiscus wailesii,Bacillariophyceae,alien in region,Belgian part of the North Sea; English Channel; German Bight; North Sea; Swedish part of the Kattegat; Swedish part of the Skagerrak; United Kingdom part of the English Channel,10,2002,2018,False,False,not listed,A,UK:1977
+109710,Alexandrium leei,Dinophyceae,alien in region,Danish part of the North Sea; Dutch part of the North Sea; North Sea,7,2000,2008,False,False,non-indigenous,A,NL:1991
+107292,Goneplax rhomboides,Malacostraca,alien in region,North Sea,6,2007,2021,False,False,not listed,not listed,
+156607,Chaetoceros concavicornis,Bacillariophyceae,alien in region,Swedish part of the Kattegat; Swedish part of the Skagerrak,5,2000,2003,False,False,non-indigenous,A,SE:2007
+233761,Fibrocapsa japonica,Raphidophyceae,alien in region,Dutch part of the North Sea; French part of the English Channel; German Bight; German part of the North Sea; North Sea; Swedish part of the Kattegat; Swedish part of the Skagerrak,4,2003,2007,False,False,non-indigenous,A,DE:1991
+233780,Chattonella marina,Raphidophyceae,alien in region,German Bight; North Sea,4,2009,2011,False,False,non-indigenous,A,DE:1991
+233447,Alexandrium margalefii,Dinophyceae,alien in region,Danish part of the North Sea,3,2001,2006,False,False,non-indigenous,A,
+148603,Monocorophium sextonae,Malacostraca,alien in region,Belgian part of the North Sea,2,2009,2009,False,False,not listed,C,UK:1934
+876640,Ensis leei,Bivalvia,alien in region,Belgian part of the North Sea,2,2009,2021,False,False,non-indigenous,not listed,
+231887,Rhizosolenia indica,Bacillariophyceae,alien in region,North Sea,2,2007,2007,False,False,not listed,not listed,
+111256,Tricellaria ternata,Gymnolaemata,alien in region,Belgian part of the North Sea,2,2015,2015,False,False,not listed,not listed,
+103732,Ciona intestinalis,Ascidiacea,alien in region,North Sea; United Kingdom part of the English Channel,1,2008,2008,False,False,not listed,A,
+232261,Dinophysis sacculus,Dinophyceae,alien in region,Danish part of the Kattegat,1,2007,2007,False,False,non-indigenous,A,
+146768,Caprella mutica,Malacostraca,alien in region,Belgian part of the North Sea; Danish part of the North Sea; Dutch part of the North Sea; French part of the English Channel; German Bight; German part of the North Sea; Manche; North Sea; Norwegian part of the North Sea; Swedish part of the Kattegat; Swedish part of the Skagerrak; United Kingdom part of the English Channel; United Kingdom part of the North Sea,1,2021,2021,True,False,non-indigenous,A,NL:1993
+141607,Teredo navalis,Bivalvia,alien in region,German Bight; North Sea; Swedish part of the Kattegat; Swedish part of the Skagerrak,1,2008,2008,False,False,not listed,C,
+101830,Caprella equilibra,Malacostraca,alien in region,Westerschelde,1,2021,2021,True,False,not listed,not listed,
+137080,Halichoerus grypus,Mammalia,alien elsewhere,Black Sea,234,2012,2017,False,False,not listed,Q,UA:1982
+123776,Asterias rubens,Asteroidea,alien elsewhere,Bosporus; Marmara Sea; Turkish part of the Black Sea,182,2000,2025,False,False,not listed,A,TR:1990
+149116,Rhizosolenia imbricata,Bacillariophyceae,alien elsewhere,Chinese part of the Yellow Sea,155,2000,2019,False,False,not listed,not listed,
+126792,Callionymus lyra,Teleostei,alien elsewhere,Bahamas Exclusive Economic Zone,124,2000,2025,False,False,not listed,not listed,
+149055,Paralia sulcata,Bacillariophyceae,alien elsewhere,Colombia,120,2000,2019,False,False,not listed,not listed,
+130195,Podarkeopsis capensis,Polychaeta,alien elsewhere,Turkish part of the Aegean Sea,110,2000,2021,False,False,not listed,A,TR:1972
+149629,Rhizosolenia styliformis,Bacillariophyceae,alien elsewhere,Chinese part of the Eastern China Sea; Chinese part of the Yellow Sea,106,2000,2019,False,False,not listed,A,BG:1998
+233369,Peridiniella danica,Dinophyceae,alien elsewhere,Mexico,78,2000,2019,False,False,non-indigenous,A,
+149093,Thalassionema nitzschioides,Bacillariophyceae,alien elsewhere,Chinese part of the Yellow Sea,74,2000,2019,False,False,not listed,not listed,
+148955,Asterionella glacialis,Bacillariophyceae,alien elsewhere,Tunisian Exclusive Economic Zone,56,2000,2018,False,False,not listed,not listed,
+232376,Prorocentrum cordatum,Dinophyceae,alien elsewhere,Chinese part of the Eastern China Sea; Chinese part of the South China Sea; Chinese part of the Yellow Sea,54,2000,2016,False,False,not listed,C,
+840627,Tripos furca,Dinophyceae,alien elsewhere,Chinese part of the Yellow Sea,52,2000,2019,False,False,not listed,not listed,
+149152,Pseudo-nitzschia seriata,Bacillariophyceae,alien elsewhere,Australia; Europe; Mexico,49,2000,2019,False,False,not listed,not listed,
+127160,Solea solea,Teleostei,alien elsewhere,Chinese part of the Yellow Sea,43,2003,2022,False,False,not listed,not listed,
+148969,Biddulphia sinensis,Bacillariophyceae,alien elsewhere,South West Atlantic,38,2000,2019,False,False,non-indigenous,not listed,
+558243,Bacillaria paxillifera,Bacillariophyceae,alien elsewhere,Chinese part of the Yellow Sea,35,2000,2019,False,False,not listed,not listed,
+148592,Monocorophium insidiosum,Malacostraca,alien elsewhere,Argentinean part of the South Atlantic Ocean; Australian Exclusive Economic Zone; Australian part of the Bass Strait; Canadian part of the Coastal Waters of Southeast Alaska and British Columbia; Caribbean Sea,35,2000,2001,False,False,not listed,not listed,
+110321,Protoceratium reticulatum,Dinophyceae,alien elsewhere,Tunisian Exclusive Economic Zone,34,2000,2018,False,False,not listed,not listed,
+149153,Pseudo-nitzschia delicatissima,Bacillariophyceae,alien elsewhere,Chinese part of the Eastern China Sea; Chinese part of the South China Sea; Mexico,32,2000,2019,False,False,not listed,not listed,
+149023,Ditylum brightwellii,Bacillariophyceae,alien elsewhere,Colombia,31,2000,2016,False,False,not listed,not listed,
+130644,Eumida sanguinea,Polychaeta,alien elsewhere,Canadian part of the Coastal Waters of Southeast Alaska and British Columbia,30,2000,2015,False,False,not listed,not listed,
+156505,Phalacroma rotundatum,Dinophyceae,alien elsewhere,Mexico,28,2000,2018,False,False,not listed,not listed,
+149221,Chaetoceros curvisetus,Bacillariophyceae,alien elsewhere,Chinese part of the Eastern China Sea; Chinese part of the Yellow Sea,27,2000,2019,False,False,not listed,not listed,
+109714,Alexandrium tamarense,Dinophyceae,alien elsewhere,Argentinean Exclusive Economic Zone; Brazilian part of the South Atlantic Ocean; Chile; Chinese part of the Yellow Sea; Gulf of Thailand,26,2000,2014,False,False,not listed,A,
+107276,Cancer pagurus,Malacostraca,alien elsewhere,Brazilian part of the North Atlantic Ocean; Brazilian part of the South Atlantic Ocean,23,2006,2025,False,False,not listed,not listed,
+127149,Scophthalmus maximus,Teleostei,alien elsewhere,China; Chinese part of the Yellow Sea,23,2000,2024,False,False,not listed,not listed,
+149074,Skeletonema costatum,Bacillariophyceae,alien elsewhere,Chinese part of the Yellow Sea,21,2003,2019,False,False,not listed,not listed,
+110217,Protoperidinium depressum,Dinophyceae,alien elsewhere,Chinese part of the Yellow Sea,21,2000,2015,False,False,not listed,not listed,
+110293,Prorocentrum balticum,Dinophyceae,alien elsewhere,Chinese part of the South China Sea,20,2000,2019,False,False,not listed,not listed,
+149126,Chaetoceros decipiens,Bacillariophyceae,alien elsewhere,Chinese part of the Eastern China Sea,19,2000,2014,False,False,not listed,not listed,
+103719,Ascidiella scabra,Ascidiacea,alien elsewhere,Argentinean part of the South Atlantic Ocean,15,2000,2025,False,False,not listed,not listed,
+109603,Dinophysis acuminata,Dinophyceae,alien elsewhere,Chilean part of the South Atlantic Ocean; Chinese part of the Yellow Sea; Mexico; St. Helena Bay,15,2001,2013,False,False,not listed,not listed,
+127214,Cyclopterus lumpus,Teleostei,alien elsewhere,Croatian part of the Adriatic Sea; Cypriote part of the Mediterranean Sea - Eastern Basin,13,2001,2018,False,False,not listed,A,HR:2004
+109604,Dinophysis acuta,Dinophyceae,alien elsewhere,Chinese part of the Yellow Sea; Mexico,13,2000,2015,False,False,not listed,not listed,
+149121,Chaetoceros densus,Bacillariophyceae,alien elsewhere,Chinese part of the Yellow Sea,13,2000,2019,False,False,not listed,not listed,
+109637,Dinophysis norvegica,Dinophyceae,alien elsewhere,Mexico,11,2000,2003,False,False,not listed,not listed,
+109903,Pronoctiluca pelagica,Dinophyceae,alien elsewhere,Ukrainian part of the Black Sea,10,2006,2019,False,False,not listed,A,UA:1983
+248097,Apedinella radians,Dictyochophyceae,alien elsewhere,Bulgarian part of the Black Sea,10,2000,2018,False,False,not listed,A,BG:1987
+156548,Pseudo-nitzschia pseudodelicatissima,Bacillariophyceae,alien elsewhere,Mexico,10,2000,2018,False,False,not listed,not listed,
+101864,Phtisica marina,Malacostraca,alien elsewhere,Indian part of the Arabian Sea,9,2006,2024,False,False,not listed,not listed,
+140480,Mytilus edulis,Bivalvia,alien elsewhere,Argentinean part of the South Atlantic Ocean; Canadian part of the Coastal Waters of Southeast Alaska and British Columbia; Italian part of the Tyrrhenian Sea; Ukrainian part of the Black Sea,9,2007,2024,False,False,not listed,A,UA:2001
+165801,Halichondria (Halichondria) bowerbanki,Demospongiae,alien elsewhere,Elkhorn Slough; Southern California Bight,7,2007,2022,False,False,not listed,not listed,
+109712,Alexandrium ostenfeldii,Dinophyceae,alien elsewhere,Coastal Waters of Southeast Alaska and British Columbia; Gulf of St. Lawrence; North Atlantic; North Pacific; Romanian part of the Black Sea,6,2000,2013,False,False,microalgae,A,RO:2002
+134285,Suberites ficus,Demospongiae,alien elsewhere,South African part of the South Atlantic Ocean,6,2000,2016,False,False,not listed,not listed,
+149122,Chaetoceros didymus,Bacillariophyceae,alien elsewhere,Mexico,6,2001,2008,False,False,not listed,not listed,
+109923,Spatulodinium pseudonoctiluca,Dinophyceae,alien elsewhere,Ukrainian part of the Black Sea,6,2001,2012,False,False,not listed,C,BG:1995
+1321853,Scrippsiella acuminata,Dinophyceae,alien elsewhere,Tunisian Exclusive Economic Zone,6,2002,2007,False,False,not listed,A,
+117804,Phialella quadrata,Hydrozoa,alien elsewhere,United States part of the North Pacific Ocean,4,2018,2018,False,False,not listed,not listed,
+148931,Thalassiosira nordenskioeldii,Bacillariophyceae,alien elsewhere,Black Sea; Bulgarian part of the Black Sea; Chinese part of the Yellow Sea; Europe; Romanian part of the Black Sea,4,2000,2006,False,False,not listed,A,UA:1986
+110316,Prorocentrum triestinum,Dinophyceae,alien elsewhere,Mexico,3,2002,2005,False,False,not listed,C,NL:1961
+103862,Botryllus schlosseri,Ascidiacea,alien elsewhere,Alaskan part of the The Coastal Waters of Southeast Alaska and British Columbia; Alexander Bay; Arafura Sea; Argentinean Exclusive Economic Zone; Argentinean part of the South Atlantic Ocean,3,2012,2012,False,False,not listed,C,PT:1970
+140712,Pecten maximus,Bivalvia,alien elsewhere,Chilean part of the South Pacific Ocean; Chinese Exclusive Economic Zone,3,2017,2024,False,False,non-indigenous,A,
+178185,Chaetoceros peruvianus,Bacillariophyceae,alien elsewhere,Chinese part of the Eastern China Sea; Europe; Romanian part of the Black Sea,3,2008,2009,False,False,non-indigenous,A,RO:1955
+140262,Littorina littorea,Gastropoda,alien elsewhere,California; Canadian part of the Coastal Waters of Southeast Alaska and British Columbia; Canadian part of the Gulf of St. Lawrence; Canadian part of the North Atlantic Ocean; Coastal Waters of Southeast Alaska and British Columbia,2,2019,2019,False,False,not listed,A,ES:1985
+107398,Necora puber,Malacostraca,alien elsewhere,Greece; Tunisian part of the Mediterranean Sea - Eastern Basin,2,2022,2024,True,False,non-indigenous,C,EL:1918
+138998,Cerastoderma edule,Bivalvia,alien elsewhere,Bermudian Exclusive Economic Zone,2,2017,2017,False,False,not listed,not listed,
+116162,Euterpina acutifrons,Copepoda,alien elsewhere,Colombia,2,2000,2010,False,False,not listed,A,
+117386,Obelia dichotoma,Hydrozoa,alien elsewhere,Lambert's Bay; South African part of the Indian Ocean,2,2012,2018,False,False,not listed,not listed,
+117388,Obelia geniculata,Hydrozoa,alien elsewhere,Lambert's Bay; New Zealand part of the Tasman Sea,2,2012,2012,False,False,not listed,not listed,
+140658,Ostrea edulis,Bivalvia,alien elsewhere,Australia; Australian Exclusive Economic Zone; Canadian part of the Coastal Waters of Southeast Alaska and British Columbia; Canadian part of the Gulf of St. Lawrence; Canadian part of the North Atlantic Ocean,2,2007,2010,False,False,not listed,A,
+103718,Ascidiella aspersa,Ascidiacea,alien elsewhere,Angolan part of the South Atlantic Ocean; Argentinean part of the South Atlantic Ocean; Australian Exclusive Economic Zone; Australian part of the Bass Strait; Australian part of the Great Australian Bight,2,2007,2020,False,False,not listed,A,IT:1828
+102383,Photis longicaudata,Malacostraca,alien elsewhere,Brazilian part of the South Atlantic Ocean,1,2009,2009,False,False,not listed,not listed,
+127138,Hippoglossus hippoglossus,Teleostei,alien elsewhere,Chinese Exclusive Economic Zone,1,2019,2019,False,False,not listed,not listed,
+126975,Dicentrarchus labrax,Teleostei,alien elsewhere,Black Sea,1,2017,2017,False,False,not listed,not listed,
+163161,Chaetoceros tortissimus,Bacillariophyceae,alien elsewhere,Colombia; Europe; Ukrainian part of the Black Sea,1,2000,2000,False,False,not listed,A,UA:2001
+127426,Zenopsis conchifer,Teleostei,alien elsewhere,Italian part of the Ligurian Sea; Italian part of the Tyrrhenian Sea,1,2004,2004,False,False,not listed,A,PT:1966
+130639,Eulalia viridis,Polychaeta,alien elsewhere,Canadian part of the Coastal Waters of Southeast Alaska and British Columbia,1,2021,2021,True,False,not listed,not listed,
+110213,Protoperidinium conicum,Dinophyceae,alien elsewhere,Chinese part of the Yellow Sea,1,2007,2007,False,False,not listed,not listed,
+246604,Pseudo-nitzschia australis,Bacillariophyceae,alien elsewhere,Spanish part of the North Atlantic Ocean,1,2008,2008,False,False,not listed,A,
+149119,Bacteriastrum hyalinum,Bacillariophyceae,alien elsewhere,Europe; Ukrainian part of the Black Sea,1,2003,2003,False,False,not listed,A,UA:1907
+134563,Mantoniella squamata,Mamiellophyceae,alien elsewhere,Black Sea,1,2014,2014,False,False,not listed,C,RO:1980
+109662,Dinophysis tripos,Dinophyceae,alien elsewhere,Mexico,1,2015,2015,False,False,not listed,A,
+100982,Metridium senile,Hexacorallia,alien elsewhere,Argentinean part of the South Atlantic Ocean; Chilean part of the South Pacific Ocean; Overlapping claim Falkland / Malvinas Islands: United Kingdom / Argentina part of the South Atlantic Ocean; South African Coast,1,2012,2012,False,False,not listed,not listed,

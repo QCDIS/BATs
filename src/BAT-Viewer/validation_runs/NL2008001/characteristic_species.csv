@@ -1,1 +1,33 @@
-eunis_code,aphiaid,scientific_name,rank,roles,sources,n_sources,region,class_code,recorded_site,records_site,last_year,recorded_in_class
+eunis_code,aphiaid,scientific_name,rank,roles,sources,n_sources,region,class_code,match_level,recorded_site,records_site,last_year,recorded_in_class
+MB5221,145793,Cymodocea nodosa,species,typical,OSPAR habitat definition (Cymodocea meadows),1,North-east Atlantic Ocean,MB52,sub-type,False,0,,False
+MB5221,495077,Zostera marina,species,typical,OSPAR habitat definition (Cymodocea meadows),1,North-east Atlantic Ocean,MB52,sub-type,False,0,,False
+MB5221,145796,Zostera noltei,species,typical,OSPAR habitat definition (Cymodocea meadows),1,North-east Atlantic Ocean,MB52,sub-type,False,0,,False
+MD6,101957,Haploops tenuis,species,typical,OSPAR habitat definition (Haploops habitat),1,North-east Atlantic Ocean,MD62,class or parent,False,0,,False
+MD6,101958,Haploops tubicola,species,typical,OSPAR habitat definition (Haploops habitat),1,North-east Atlantic Ocean,MD62,class or parent,False,0,,False
+MD6,124933,Ophiura robusta,species,typical,OSPAR habitat definition (Haploops habitat),1,North-east Atlantic Ocean,MD62,class or parent,False,0,,False
+MD6,140717,Pseudamussium peslutrae,species,typical,OSPAR habitat definition (Haploops habitat),1,North-east Atlantic Ocean,MD62,class or parent,False,0,,False
+MB322,1871796,Boreolithothamnion corallioides,species,typical,OSPAR habitat definition (Maerl beds),1,North-east Atlantic Ocean,MB32,sub-type,False,0,,False
+MB322,1736213,Boreolithothamnion glaciale,species,typical,OSPAR habitat definition (Maerl beds),1,North-east Atlantic Ocean,MB32,sub-type,False,0,,False
+MB322,145148,Lithophyllum fasciculatum,species,typical,OSPAR habitat definition (Maerl beds),1,North-east Atlantic Ocean,MB32,sub-type,False,0,,False
+MB322,145199,Phymatolithon calcareum,species,typical,OSPAR habitat definition (Maerl beds),1,North-east Atlantic Ocean,MB32,sub-type,False,0,,False
+MC6,101957,Haploops tenuis,species,typical,OSPAR habitat definition (Haploops habitat),1,North-east Atlantic Ocean,MC62,class or parent,False,0,,False
+MC6,101958,Haploops tubicola,species,typical,OSPAR habitat definition (Haploops habitat),1,North-east Atlantic Ocean,MC62,class or parent,False,0,,False
+MC6,124933,Ophiura robusta,species,typical,OSPAR habitat definition (Haploops habitat),1,North-east Atlantic Ocean,MC62,class or parent,False,0,,False
+MC6,140717,Pseudamussium peslutrae,species,typical,OSPAR habitat definition (Haploops habitat),1,North-east Atlantic Ocean,MC62,class or parent,False,0,,False
+MC6216,107729,Callianassa subterranea,species,typical,OSPAR habitat definition (Seapens and burrowing megafauna communities),1,North-east Atlantic Ocean,MC62,sub-type,True,61,2022,False
+MC6216,107726,Calocaris macandreae,species,typical,OSPAR habitat definition (Seapens and burrowing megafauna communities),1,North-east Atlantic Ocean,MC62,sub-type,False,0,,False
+MC6216,128506,Funiculina quadrangularis,species,typical,OSPAR habitat definition (Seapens and burrowing megafauna communities),1,North-east Atlantic Ocean,MC62,sub-type,False,0,,False
+MC6216,107254,Nephrops norvegicus,species,typical,OSPAR habitat definition (Seapens and burrowing megafauna communities),1,North-east Atlantic Ocean,MC62,sub-type,True,2,2021,False
+MC6216,128517,Pennatula phosphorea,species,typical,OSPAR habitat definition (Seapens and burrowing megafauna communities),1,North-east Atlantic Ocean,MC62,sub-type,False,0,,False
+MC6216,128539,Virgularia mirabilis,species,typical,OSPAR habitat definition (Seapens and burrowing megafauna communities),1,North-east Atlantic Ocean,MC62,sub-type,False,0,,False
+MB6,101957,Haploops tenuis,species,typical,OSPAR habitat definition (Haploops habitat),1,North-east Atlantic Ocean,MB62,class or parent,False,0,,False
+MB6,101958,Haploops tubicola,species,typical,OSPAR habitat definition (Haploops habitat),1,North-east Atlantic Ocean,MB62,class or parent,False,0,,False
+MB6,124933,Ophiura robusta,species,typical,OSPAR habitat definition (Haploops habitat),1,North-east Atlantic Ocean,MB62,class or parent,False,0,,False
+MB6,140717,Pseudamussium peslutrae,species,typical,OSPAR habitat definition (Haploops habitat),1,North-east Atlantic Ocean,MB62,class or parent,False,0,,False
+MB622,1871796,Boreolithothamnion corallioides,species,typical,OSPAR habitat definition (Maerl beds),1,North-east Atlantic Ocean,MB62,sub-type,False,0,,False
+MB622,1736213,Boreolithothamnion glaciale,species,typical,OSPAR habitat definition (Maerl beds),1,North-east Atlantic Ocean,MB62,sub-type,False,0,,False
+MB622,145148,Lithophyllum fasciculatum,species,typical,OSPAR habitat definition (Maerl beds),1,North-east Atlantic Ocean,MB62,sub-type,False,0,,False
+MB622,145199,Phymatolithon calcareum,species,typical,OSPAR habitat definition (Maerl beds),1,North-east Atlantic Ocean,MB62,sub-type,False,0,,False
+MB6249,107232,Pagurus bernhardus,species,characteristic,EUNIS 2022 description,1,North-east Atlantic Ocean,MB62,sub-type,True,247,2025,False
+MB6249,140744,Philine aperta,species,characteristic,EUNIS 2022 description,1,North-east Atlantic Ocean,MB62,sub-type,False,0,,False
+MB6249,141662,Thyasira flexuosa,species,characteristic,EUNIS 2022 description,1,North-east Atlantic Ocean,MB62,sub-type,True,219,2021,False

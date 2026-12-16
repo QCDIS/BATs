@@ -1,0 +1,647 @@
+{
+  "site": {
+    "code": "ES0000518",
+    "name": "Espacio marino del sur de Mallorca y Cabrera (ES)",
+    "area_km2": 400.410087,
+    "msfd_region": "Mediterranean Sea",
+    "msfd_subregion": "Western Mediterranean Sea"
+  },
+  "period": [
+    2000,
+    2025
+  ],
+  "generated": "2026-12-16T16:40:10+00:00",
+  "source_run": {
+    "folder": "/runs/ES0000518",
+    "tool": {
+      "name": "BAT-Viewer site_viewer",
+      "version": "0.2.0",
+      "stage": "PLAN.md Phases 1-7 (pre-release)",
+      "run_utc": "2026-12-16T16:40:07+00:00"
+    }
+  },
+  "headline": [
+    "439 marine species in 5,639 cleaned OBIS/GBIF records, 2000–2025.",
+    "51 species on an EU or regional list (7 Habitats Directive, 15 Birds Directive Annex I); 20 recorded in the last 6 years.",
+    "0 Union-list invasive alien species and 4 marine non-indigenous species recorded; 0 of them have their first record of the period in the last 6 years (first record after 2000, not the arrival year).",
+    "EUSeaMap maps 11 EUNIS habitat types over 99 % of the site; 6 Annex I types are possible by the EEA crosswalk (2 as single candidates)."
+  ],
+  "sections": [
+    {
+      "id": "ias",
+      "milestone": "MS24",
+      "title": "Invasive alien species (Regulation (EU) 1143/2014)",
+      "status": "done",
+      "findings": [
+        "No species of the Union list was recorded in the site in the period.",
+        "Marine non-indigenous species (alien in the site's region according to WoRMS/WRiMS): 4; first record of the period in the last 6 years (after 2000): none."
+      ],
+      "tables": [
+        {
+          "title": "Non-indigenous species",
+          "columns": [
+            "species",
+            "class",
+            "records",
+            "first_year",
+            "last_year",
+            "union_list"
+          ],
+          "rows": [
+            {
+              "aphiaid": "103732",
+              "species": "Ciona intestinalis",
+              "class": "Ascidiacea",
+              "nis_status": "alien in region",
+              "localities": "Spanish part of the Balearic Sea",
+              "records": "34",
+              "first_year": "2002",
+              "last_year": "2008",
+              "new_in_period": "False",
+              "union_list": "False",
+              "jrc_status": "not listed",
+              "easin_status": "A",
+              "easin_first_eu": ""
+            },
+            {
+              "aphiaid": "145634",
+              "species": "Hypnea musciformis",
+              "class": "Florideophyceae",
+              "nis_status": "alien in region",
+              "localities": "French part of the Mediterranean Sea - Western Basin; Mediterranean Sea - Western Basin",
+              "records": "4",
+              "first_year": "2001",
+              "last_year": "2004",
+              "new_in_period": "False",
+              "union_list": "False",
+              "jrc_status": "not listed",
+              "easin_status": "not listed",
+              "easin_first_eu": ""
+            },
+            {
+              "aphiaid": "135479",
+              "species": "Physalia physalis",
+              "class": "Hydrozoa",
+              "nis_status": "alien in region",
+              "localities": "Algerian part of the Mediterranean Sea - Western Basin; Italian part of the Mediterranean Sea - Western Basin",
+              "records": "1",
+              "first_year": "2018",
+              "last_year": "2018",
+              "new_in_period": "False",
+              "union_list": "False",
+              "jrc_status": "not listed",
+              "easin_status": "not listed",
+              "easin_first_eu": ""
+            },
+            {
+              "aphiaid": "144472",
+              "species": "Caulerpa racemosa",
+              "class": "Ulvophyceae",
+              "nis_status": "alien in region",
+              "localities": "Algerian part of the Mediterranean Sea - Western Basin; Italian part of the Mediterranean Sea - Western Basin; Mediterranean Sea - Western Basin; Spanish part of the Balearic Sea",
+              "records": "1",
+              "first_year": "2008",
+              "last_year": "2008",
+              "new_in_period": "False",
+              "union_list": "False",
+              "jrc_status": "not listed",
+              "easin_status": "A",
+              "easin_first_eu": ""
+            }
+          ]
+        }
+      ],
+      "confidence": "A 'first record' is the first record in the downloaded period, not the year of arrival; detection depends on sampling effort."
+    },
+    {
+      "id": "msfd_wfd",
+      "milestone": "MS25",
+      "title": "Marine Strategy Framework Directive and Water Framework Directive",
+      "status": "done",
+      "findings": [
+        "D1 species groups: birds 27 (17 listed), mammals 1 (1 listed), fish 131 (7 listed), cephalopods 12 (0 listed), other 268 (26 listed).",
+        "D2 non-indigenous species first recorded per assessment cycle: before 2012: 3; 2012-2017: 0; 2018-2023: 1; 2024-2029: 0.",
+        "D6 broad habitat types: Circalittoral coarse sediment 47 %; Infralittoral sand 28 %; Infralittoral coarse sediment 6 %; Infralittoral rock and biogenic reef 5 %; Circalittoral mixed sediment 4 %.",
+        "Human activities overlapping the site: Munition dump sites (2).",
+        "No WFD water body data for this site (offshore, or the EEA WISE source is not yet available)."
+      ],
+      "tables": [
+        {
+          "title": "Non-indigenous species per assessment cycle",
+          "columns": [
+            "cycle",
+            "nis_first_recorded",
+            "records_all_species"
+          ],
+          "rows": [
+            {
+              "cycle": "before 2012",
+              "nis_first_recorded": "3",
+              "records_all_species": "5267",
+              "species": "Caulerpa racemosa, Ciona intestinalis, Hypnea musciformis"
+            },
+            {
+              "cycle": "2012-2017",
+              "nis_first_recorded": "0",
+              "records_all_species": "83",
+              "species": ""
+            },
+            {
+              "cycle": "2018-2023",
+              "nis_first_recorded": "1",
+              "records_all_species": "165",
+              "species": "Physalia physalis"
+            },
+            {
+              "cycle": "2024-2029",
+              "nis_first_recorded": "0",
+              "records_all_species": "124",
+              "species": ""
+            }
+          ]
+        }
+      ],
+      "confidence": "D2 counts the first record of each species in the downloaded period and depends on sampling effort; it is not the MSFD D2C1 assessment. Pressures are context only."
+    },
+    {
+      "id": "hd_bd",
+      "milestone": "MS26",
+      "title": "Habitats Directive and Birds Directive",
+      "status": "done",
+      "findings": [
+        "7 Habitats Directive species and 15 Birds Directive Annex I species recorded; 20 of all listed species have records in the last 6 years.",
+        "No EMODnet Annex I habitat map covers this site.",
+        "Annex I candidates from the EUNIS crosswalk only: 1110 (max 326.7 km²); 1120 (max 1.3 km²); 1130 (max 131.3 km²); 1150 (max 113.4 km²); 1160 (max 355.7 km²); 1170 (max 18.5 km²).",
+        "Standard Data Form: 9 reported species recorded, 5 reported but not recorded, 11 listed species recorded but not reported.",
+        "Art. 17 status of these habitat types in the site's country: 1110 MED U1+; 1110 MMED U1+; 1120 MED U1=; 1120 MMED U1=; 1130 MED U1x; 1150 MED U1x; 1150 MMED U1x; 1160 MED XX; 1160 MMED XX; 1170 MED XX; 1170 MMED XX."
+      ],
+      "tables": [
+        {
+          "title": "Listed species",
+          "columns": [
+            "species",
+            "listing",
+            "records",
+            "last_year"
+          ],
+          "rows": [
+            {
+              "aphiaid": "416696",
+              "species": "Burhinus oedicnemus",
+              "class": "Aves",
+              "listing": "BD I",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "",
+              "helcom_category": "",
+              "records": "3",
+              "first_year": "2004",
+              "last_year": "2017",
+              "recent": "False",
+              "common_name": "Eurasian stone-curlew"
+            },
+            {
+              "aphiaid": "137137",
+              "species": "Chlidonias niger",
+              "class": "Aves",
+              "listing": "BD I",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "",
+              "helcom_category": "",
+              "records": "5",
+              "first_year": "2016",
+              "last_year": "2025",
+              "recent": "True",
+              "common_name": "black tern"
+            },
+            {
+              "aphiaid": "159115",
+              "species": "Egretta garzetta",
+              "class": "Aves",
+              "listing": "BD I",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "",
+              "helcom_category": "",
+              "records": "6",
+              "first_year": "2004",
+              "last_year": "2025",
+              "recent": "True",
+              "common_name": "little egret"
+            },
+            {
+              "aphiaid": "159135",
+              "species": "Pluvialis apricaria",
+              "class": "Aves",
+              "listing": "BD I",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "",
+              "helcom_category": "",
+              "records": "1",
+              "first_year": "2020",
+              "last_year": "2020",
+              "recent": "True",
+              "common_name": "Eurasian golden plover"
+            },
+            {
+              "aphiaid": "137162",
+              "species": "Sterna hirundo",
+              "class": "Aves",
+              "listing": "BD I",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "",
+              "helcom_category": "",
+              "records": "1",
+              "first_year": "2025",
+              "last_year": "2025",
+              "recent": "True",
+              "common_name": "common tern"
+            },
+            {
+              "aphiaid": "137194",
+              "species": "Calonectris diomedea",
+              "class": "Aves",
+              "listing": "BD I; Barcelona II",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "II",
+              "helcom_category": "",
+              "records": "84",
+              "first_year": "2000",
+              "last_year": "2025",
+              "recent": "True",
+              "common_name": "Cory's shearwater"
+            },
+            {
+              "aphiaid": "1704278",
+              "species": "Gulosus aristotelis",
+              "class": "Aves",
+              "listing": "BD I; Barcelona II",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "II",
+              "helcom_category": "",
+              "records": "59",
+              "first_year": "2004",
+              "last_year": "2025",
+              "recent": "True",
+              "common_name": ""
+            },
+            {
+              "aphiaid": "137189",
+              "species": "Hydrobates pelagicus",
+              "class": "Aves",
+              "listing": "BD I; Barcelona II",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "II",
+              "helcom_category": "",
+              "records": "2",
+              "first_year": "2019",
+              "last_year": "2025",
+              "recent": "True",
+              "common_name": "British storm-petrel"
+            },
+            {
+              "aphiaid": "159377",
+              "species": "Pandion haliaetus",
+              "class": "Aves",
+              "listing": "BD I; Barcelona II",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "II",
+              "helcom_category": "",
+              "records": "9",
+              "first_year": "2020",
+              "last_year": "2025",
+              "recent": "True",
+              "common_name": "osprey"
+            },
+            {
+              "aphiaid": "137204",
+              "species": "Puffinus yelkouan",
+              "class": "Aves",
+              "listing": "BD I; Barcelona II",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "II",
+              "helcom_category": "",
+              "records": "5",
+              "first_year": "2014",
+              "last_year": "2025",
+              "recent": "True",
+              "common_name": "Mediterranean shearwater"
+            },
+            {
+              "aphiaid": "413044",
+              "species": "Thalasseus sandvicensis",
+              "class": "Aves",
+              "listing": "BD I; Barcelona II",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "II",
+              "helcom_category": "",
+              "records": "1",
+              "first_year": "2022",
+              "last_year": "2022",
+              "recent": "True",
+              "common_name": "Sandwich tern"
+            },
+            {
+              "aphiaid": "212611",
+              "species": "Charadrius alexandrinus",
+              "class": "Aves",
+              "listing": "BD I; Barcelona II; HELCOM CR",
+              "hd_annex": "",
+              "bd_annex_i": "True",
+              "ospar": "False",
+              "barcelona_annex": "II",
+              "helcom_category": "CR",
+              "records": "5",
+              "first_year": "2019",
+              "last_year": "2023",
+              "recent": "True",
+              "common_name": "Kentish plover"
+            }
+          ]
+        },
+        {
+          "title": "Standard Data Form species not recorded",
+          "columns": [
+            "species",
+            "group",
+            "population_type"
+          ],
+          "rows": [
+            {
+              "species": "Larus melanocephalus",
+              "sdf_code": "A176",
+              "group": "Birds",
+              "population_type": "w",
+              "population_grade": "D",
+              "data_quality": "DD",
+              "abundance": "P",
+              "status": "reported, not recorded",
+              "records": "0",
+              "last_year": ""
+            },
+            {
+              "species": "Larus ridibundus",
+              "sdf_code": "A179",
+              "group": "Birds",
+              "population_type": "c",
+              "population_grade": "D",
+              "data_quality": "DD",
+              "abundance": "P",
+              "status": "reported, not recorded",
+              "records": "0",
+              "last_year": ""
+            },
+            {
+              "species": "Catharacta skua",
+              "sdf_code": "A175",
+              "group": "Birds",
+              "population_type": "c",
+              "population_grade": "D",
+              "data_quality": "DD",
+              "abundance": "P",
+              "status": "reported, not recorded",
+              "records": "0",
+              "last_year": ""
+            },
+            {
+              "species": "Larus audouinii",
+              "sdf_code": "A181",
+              "group": "Birds",
+              "population_type": "r",
+              "population_grade": "B",
+              "data_quality": "M",
+              "abundance": "",
+              "status": "reported, not recorded",
+              "records": "0",
+              "last_year": ""
+            },
+            {
+              "species": "Phalacrocorax aristotelis",
+              "sdf_code": "A392",
+              "group": "Birds",
+              "population_type": "r",
+              "population_grade": "A",
+              "data_quality": "M",
+              "abundance": "",
+              "status": "reported, not recorded",
+              "records": "0",
+              "last_year": ""
+            }
+          ]
+        }
+      ],
+      "confidence": "Crosswalk candidates are not confirmed occurrences; mapped Annex I areas come from survey-based maps of varying confidence. 'Not recorded' is not 'absent'."
+    },
+    {
+      "id": "nrl_gbf",
+      "milestone": "MS27",
+      "title": "Nature Restoration Regulation, EU Biodiversity Strategy 2030 and Kunming-Montreal GBF",
+      "status": "done",
+      "findings": [
+        "Nature Restoration Regulation Annex II habitat groups: Seagrass beds 1.4 km²; Soft sediments (not deeper than 1 000 metres of depth) 377.4 km².",
+        "No Annex III species recorded.",
+        "GBF / 30 % context: Site area as share of the national EEZ 0.04 %; Site area as share of the national marine Natura 2000 network 0.27 %; National marine Natura 2000 network as share of the EEZ 14.84 %."
+      ],
+      "tables": [
+        {
+          "title": "GBF site indicators",
+          "columns": [
+            "target",
+            "indicator",
+            "value",
+            "unit"
+          ],
+          "rows": [
+            {
+              "target": "T3 (30x30)",
+              "indicator": "Site area as share of the national EEZ",
+              "value": "0.03970681629",
+              "unit": "%",
+              "note": "Marine Regions EEZ v12"
+            },
+            {
+              "target": "T3 (30x30)",
+              "indicator": "Site area as share of the national marine Natura 2000 network",
+              "value": "0.2675071733",
+              "unit": "%",
+              "note": "union of all sites with a marine part, clipped to the EEZ"
+            },
+            {
+              "target": "T3 (30x30)",
+              "indicator": "National marine Natura 2000 network as share of the EEZ",
+              "value": "14.84",
+              "unit": "%",
+              "note": "Natura 2000 only; other designations (CDDA) not included"
+            },
+            {
+              "target": "T4 / A.3",
+              "indicator": "Recorded species assessed in the European Red Lists",
+              "value": "150",
+              "unit": "species",
+              "note": "EEA European Red Lists 2006-2017"
+            },
+            {
+              "target": "T4 / A.3",
+              "indicator": "Recorded species threatened in Europe (CR, EN, VU)",
+              "value": "8",
+              "unit": "species",
+              "note": "Dasyatis pastinaca, Epinephelus marginatus, Fratercula arctica, Labrus viridis, Mustelus mustelus, Myliobatis aquila, Puffinus mauretanicus, Raja radula"
+            },
+            {
+              "target": "T6",
+              "indicator": "NIS first recorded in the latest assessment cycle",
+              "value": "0",
+              "unit": "species",
+              "note": "cycle 2024-2029"
+            },
+            {
+              "target": "T6",
+              "indicator": "Non-indigenous species recorded (alien in region)",
+              "value": "4",
+              "unit": "species",
+              "note": "WoRMS/WRiMS"
+            },
+            {
+              "target": "T2 (restoration)",
+              "indicator": "Area of NRR Annex II habitat groups in the site",
+              "value": "378.8019053",
+              "unit": "km²",
+              "note": "EUNIS classes or habitat-specific maps; groups can overlap"
+            },
+            {
+              "target": "T21 (data)",
+              "indicator": "Records after cleaning",
+              "value": "5639",
+              "unit": "records",
+              "note": ""
+            },
+            {
+              "target": "T21 (data)",
+              "indicator": "Years with records",
+              "value": "26",
+              "unit": "of 26",
+              "note": ""
+            },
+            {
+              "target": "T21 (data)",
+              "indicator": "Datasets",
+              "value": "29",
+              "unit": "datasets",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "confidence": "EUNIS-based group areas are mapped extent, not condition; 'possible' areas include coarser EUNIS classes. National figures use Natura 2000 only (no other designations)."
+    }
+  ],
+  "data_gaps": [
+    "Records with coordinate uncertainty below 100.0 m: 1 %; records linked to a habitat polygon: 1 %.",
+    "Characteristic species: 19 of 75 expected species recorded; of the species characteristic of finer sub-types of the mapped habitats, 0 of 1 recorded.",
+    "Standard Data Form habitats table not bundled yet (EEA services unavailable when the data were built); habitat comparison pending",
+    "WFD pending: EEA WISE WFD source not yet available (EEA services returned 503 on 2026-12-16); only German sites are served (UBA)"
+  ],
+  "habitats": [
+    {
+      "code": "MC35",
+      "habitat": "Mediterranean circalittoral coarse sediment",
+      "area_km2": 190.129781,
+      "share_pct": 47.483764
+    },
+    {
+      "code": "MB55",
+      "habitat": "Mediterranean infralittoral sand",
+      "area_km2": 113.356626,
+      "share_pct": 28.310133
+    },
+    {
+      "code": "MB35",
+      "habitat": "Mediterranean infralittoral coarse sediment",
+      "area_km2": 23.187107,
+      "share_pct": 5.79084
+    },
+    {
+      "code": "MB15",
+      "habitat": "Mediterranean infralittoral rock",
+      "area_km2": 17.968657,
+      "share_pct": 4.487563
+    },
+    {
+      "code": "MC45",
+      "habitat": "Mediterranean circalittoral mixed sediment",
+      "area_km2": 17.899312,
+      "share_pct": 4.470245
+    },
+    {
+      "code": "MD451",
+      "habitat": "Biocenosis of Mediterranean open-sea detritic bottoms on shelf-edge",
+      "area_km2": 11.233058,
+      "share_pct": 2.805388
+    },
+    {
+      "code": "MC651",
+      "habitat": "Biocenosis of Mediterranean circalittoral coastal terrigenous muds",
+      "area_km2": 10.512107,
+      "share_pct": 2.625335
+    },
+    {
+      "code": "ME55",
+      "habitat": "Mediterranean upper bathyal sand",
+      "area_km2": 10.013737,
+      "share_pct": 2.50087
+    },
+    {
+      "code": "MB252",
+      "habitat": "Biocenosis of [Posidonia oceanica]",
+      "area_km2": 1.322341,
+      "share_pct": 0.330247
+    },
+    {
+      "code": "ME65",
+      "habitat": "Mediterranean upper bathyal mud",
+      "area_km2": 1.026646,
+      "share_pct": 0.256399
+    },
+    {
+      "code": "MC151",
+      "habitat": "Coralligenous biocenosis",
+      "area_km2": 0.499314,
+      "share_pct": 0.124701
+    },
+    {
+      "code": "unclassified",
+      "habitat": "Not classified in EUSeaMap",
+      "area_km2": 0.002749,
+      "share_pct": 0.000686
+    }
+  ],
+  "caveat": "Occurrence data are presence-only and unevenly sampled; habitat maps are modelled. The brief reports evidence of presence and mapped extent, not conservation status.",
+  "credits": [
+    "Occurrence records: OBIS (IOC-UNESCO) and GBIF.org; licences per dataset (CC0, CC BY, CC BY-NC), see the dashboard's Data quality tab.",
+    "Taxonomy and non-indigenous status: WoRMS / WRiMS (World Register of (Introduced) Marine Species), CC BY 4.0.",
+    "Seabed habitats: EMODnet Seabed Habitats EUSeaMap 2025, CC BY 4.0; EUNIS 2022 <-> Annex I crosswalk: EEA (R package eunis.habitats, CC0).",
+    "Natura 2000 boundaries: EEA Natura 2000 data via EMODnet Human Activities.",
+    "Lists: Habitats and Birds Directives (EUR-Lex), OSPAR, Barcelona Convention, HELCOM; Union list of invasive alien species (Regulation (EU) 1143/2014) via the INBO/TrIAS GBIF checklist."
+  ],
+  "aggregator_version": "1.0.0"
+}

@@ -1,22 +1,257 @@
 eunis_code,aphiaid,scientific_name,rank,roles,sources,n_sources,region
+MA1214,238355,Apistonema,genus,typical,OSPAR habitat definition (Littoral chalk communities),1,North-east Atlantic Ocean
+MA1214,837255,Chrysotila carterae,species,typical,OSPAR habitat definition (Littoral chalk communities),1,North-east Atlantic Ocean
+MA1214,836862,Ruttnera lamellosa,species,typical,OSPAR habitat definition (Littoral chalk communities),1,North-east Atlantic Ocean
+MA1214,144296,Ulva,genus,typical,OSPAR habitat definition (Littoral chalk communities),1,North-east Atlantic Ocean
+MA1214,145984,Ulva lactuca,species,typical,OSPAR habitat definition (Littoral chalk communities),1,North-east Atlantic Ocean
+MA1215,238355,Apistonema,genus,typical,OSPAR habitat definition (Littoral chalk communities),1,North-east Atlantic Ocean
+MA1215,837255,Chrysotila carterae,species,typical,OSPAR habitat definition (Littoral chalk communities),1,North-east Atlantic Ocean
+MA1215,836862,Ruttnera lamellosa,species,typical,OSPAR habitat definition (Littoral chalk communities),1,North-east Atlantic Ocean
+MA1215,144296,Ulva,genus,typical,OSPAR habitat definition (Littoral chalk communities),1,North-east Atlantic Ocean
+MA1215,145984,Ulva lactuca,species,typical,OSPAR habitat definition (Littoral chalk communities),1,North-east Atlantic Ocean
+MA1236,238355,Apistonema,genus,typical,OSPAR habitat definition (Littoral chalk communities),1,North-east Atlantic Ocean
+MA1236,837255,Chrysotila carterae,species,typical,OSPAR habitat definition (Littoral chalk communities),1,North-east Atlantic Ocean
+MA1236,836862,Ruttnera lamellosa,species,typical,OSPAR habitat definition (Littoral chalk communities),1,North-east Atlantic Ocean
+MA1236,144296,Ulva,genus,typical,OSPAR habitat definition (Littoral chalk communities),1,North-east Atlantic Ocean
+MA1236,145984,Ulva lactuca,species,typical,OSPAR habitat definition (Littoral chalk communities),1,North-east Atlantic Ocean
+MA12443,238355,Apistonema,genus,typical,OSPAR habitat definition (Littoral chalk communities),1,North-east Atlantic Ocean
+MA12443,837255,Chrysotila carterae,species,typical,OSPAR habitat definition (Littoral chalk communities),1,North-east Atlantic Ocean
+MA12443,836862,Ruttnera lamellosa,species,typical,OSPAR habitat definition (Littoral chalk communities),1,North-east Atlantic Ocean
+MA12443,144296,Ulva,genus,typical,OSPAR habitat definition (Littoral chalk communities),1,North-east Atlantic Ocean
+MA12443,145984,Ulva lactuca,species,typical,OSPAR habitat definition (Littoral chalk communities),1,North-east Atlantic Ocean
+MA1271,238355,Apistonema,genus,typical,OSPAR habitat definition (Littoral chalk communities),1,North-east Atlantic Ocean
+MA1271,837255,Chrysotila carterae,species,typical,OSPAR habitat definition (Littoral chalk communities),1,North-east Atlantic Ocean
+MA1271,836862,Ruttnera lamellosa,species,typical,OSPAR habitat definition (Littoral chalk communities),1,North-east Atlantic Ocean
+MA1271,144296,Ulva,genus,typical,OSPAR habitat definition (Littoral chalk communities),1,North-east Atlantic Ocean
+MA1271,145984,Ulva lactuca,species,typical,OSPAR habitat definition (Littoral chalk communities),1,North-east Atlantic Ocean
+MA131,145654,Coccotylus truncatus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA131,144129,Fucus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA131,145620,Furcellaria lumbricalis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA131,143853,Polysiphonia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA131,1738316,Rama rupestris,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA131,144272,Sphacelaria,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA1311,235808,Fucus radicans,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA1311,145546,Fucus serratus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA1311,145548,Fucus vesiculosus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA132,292676,Fontinalis,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA133,106057,Balanidae,family,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA134,144569,Ceramium tenuicorne,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA134,145048,Cladophora glomerata,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA134,157188,Pylaiella littoralis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA136,106057,Balanidae,family,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA136,146142,Bryozoa,phylum,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA136,1337,Hydrozoa,class,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA136,558,Porifera,phylum,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA144,144423,Bangia atropurpurea,species,characteristic,EUNIS 2022 description,1,all
+MA144,178915,Ceramium virgatum,species,characteristic,EUNIS 2022 description,1,all
+MA144,145051,Cladophora laetevirens,species,characteristic,EUNIS 2022 description,1,all
+MA144,145415,Feldmannia irregularis,species,characteristic,EUNIS 2022 description,1,all
+MA144,143914,Laurencia,genus,characteristic,EUNIS 2022 description,1,all
+MA144,144420,Urospora penicilliformis,species,characteristic,EUNIS 2022 description,1,all
+MA146,100803,Actinia equina,species,characteristic,EUNIS 2022 description,1,all
+MA147,145051,Cladophora laetevirens,species,characteristic,EUNIS 2022 description,1,all
+MA147,234462,Ulva compressa,species,characteristic,EUNIS 2022 description,1,all
+MA148,100803,Actinia equina,species,characteristic,EUNIS 2022 description,1,all
+MA148,138227,Mytilaster,genus,characteristic,EUNIS 2022 description,1,all
+MA148,106965,Pachygrapsus,genus,characteristic,EUNIS 2022 description,1,all
+MA148,144296,Ulva,genus,characteristic,EUNIS 2022 description,1,all
 MA15,138649,Dendropoma,genus,key,BAT-LIST key species (Barcelona BARC_MA1.545),1,Mediterranean Sea
 MA15,144016,Lithophyllum,genus,key,BAT-LIST key species (Barcelona BARC_MA1.531);BAT-LIST key species (Barcelona BARC_MA1.541),2,Mediterranean Sea
 MA15,144021,Neogoniolithon,genus,key,BAT-LIST key species (Barcelona BARC_MA1.531);BAT-LIST key species (Barcelona BARC_MA1.541),2,Mediterranean Sea
 MA15,106177,Pollicipes pollicipes,species,key,BAT-LIST key species (Barcelona BARC_MA1.544),1,Mediterranean Sea
+MA1511,151112,Fucellia maritima,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea
+MA1511,156211,Ligia italica,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea
+MA1511,147011,Mastigocoleus testarum,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea
+MA1511,882468,Microeuraphia depressa,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea
+MA1548,145593,Gelidium spathulatum,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea
+MA1548,140481,Mytilus galloprovincialis,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea
+MA1551,145273,Peyssonnelia armorica,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea
+MA2253,425787,Bupleurum tenuissimum,species,characteristic,EUNIS 2022 description,1,North-east Atlantic Ocean
+MA2253,426024,Centaurium littorale,species,characteristic,EUNIS 2022 description,1,North-east Atlantic Ocean
+MA2253,425743,Cochlearia danica,species,characteristic,EUNIS 2022 description,1,North-east Atlantic Ocean
+MA2253,426008,Sagina nodosa,species,characteristic,EUNIS 2022 description,1,North-east Atlantic Ocean
+MA22711,140480,Mytilus edulis,species,typical,OSPAR habitat definition (Intertidal Mytilus edulis beds on mixed and sandy sediments),1,North-east Atlantic Ocean
+MA22712,140480,Mytilus edulis,species,typical,OSPAR habitat definition (Intertidal Mytilus edulis beds on mixed and sandy sediments),1,North-east Atlantic Ocean
 MA25,138649,Dendropoma,genus,key,BAT-LIST key species (Barcelona BARC_MA2.513),1,Mediterranean Sea
 MA25,129520,Sabellaria,genus,key,BAT-LIST key species (Barcelona BARC_MA2.512),1,Mediterranean Sea
+MA3312,382429,Schoenoplectus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA332,179048,Charales,order,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA332,588573,Stuckenia pectinata,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA332,416221,Zannichellia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA332,495077,Zostera marina,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA3321,416212,Potamogeton perfoliatus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA3322,234031,Ruppia maritima,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA3322,416222,Zannichellia palustris,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA3322,145796,Zostera noltei,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA3323,399466,Chara aspera,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA3323,399470,Chara horrida,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA3324,416215,Ranunculus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA3325,593221,Myriophyllum sibiricum,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA3325,416205,Myriophyllum spicatum,species,characteristic,EUNIS 2022 description,1,Baltic Sea
 MA35,145793,Cymodocea nodosa,species,key,BAT-LIST key species (Barcelona BARC_MA3.521),1,Mediterranean Sea
 MA35,145794,Posidonia oceanica,species,key,BAT-LIST key species (Barcelona BARC_MA3.521),1,Mediterranean Sea
 MA35,495077,Zostera marina,species,key,BAT-LIST key species (Barcelona BARC_MA3.521),1,Mediterranean Sea
+MA431,416209,Phragmites australis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA4312,382429,Schoenoplectus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA432,399466,Chara aspera,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA432,416212,Potamogeton perfoliatus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA432,588573,Stuckenia pectinata,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA432,416221,Zannichellia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA4322,416222,Zannichellia palustris,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA4322,145796,Zostera noltei,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA4323,399470,Chara horrida,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA4324,593221,Myriophyllum sibiricum,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA4324,416205,Myriophyllum spicatum,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA4325,495077,Zostera marina,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA45,141435,Abra nitida,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea
+MA45,129876,Capitella capitata,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea
+MA45,129964,Cirriformia tentaculata,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea
+MA45,102101,Corophium volutator,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea
 MA45,145793,Cymodocea nodosa,species,key,BAT-LIST key species (Barcelona BARC_MA4.521),1,Mediterranean Sea
+MA45,102843,Melita palmata,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea
+MA45,102380,Microprotopus maculatus,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea
 MA45,145794,Posidonia oceanica,species,key,BAT-LIST key species (Barcelona BARC_MA4.521),1,Mediterranean Sea
+MA45,131170,Pygospio elegans,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea
+MA45,131394,Sphaerosyllis taylori,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea
 MA45,495077,Zostera marina,species,key,BAT-LIST key species (Barcelona BARC_MA4.521),1,Mediterranean Sea
+MA5221,495077,Zostera marina,species,typical,OSPAR habitat definition (Zostera beds),1,North-east Atlantic Ocean
+MA5221,145796,Zostera noltei,species,typical,OSPAR habitat definition (Zostera beds),1,North-east Atlantic Ocean
+MA5311,416209,Phragmites australis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA5312,382429,Schoenoplectus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA532,179048,Charales,order,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA532,588573,Stuckenia pectinata,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA532,416221,Zannichellia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA532,495077,Zostera marina,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA5321,416212,Potamogeton perfoliatus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA5322,234030,Ruppia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA5322,145796,Zostera noltei,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA5323,593221,Myriophyllum sibiricum,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA5323,416205,Myriophyllum spicatum,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA5324,399466,Chara aspera,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA5324,399467,Chara baltica,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA5324,416187,Tolypella nidifica,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA5325,416212,Potamogeton perfoliatus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA5326,1263620,Ranunculus peltatus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA5328,593122,Eleocharis acicularis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA5328,715995,Eleocharis parvula,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA5328,577518,Eleocharis uniglumis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
 MA55,145793,Cymodocea nodosa,species,key,BAT-LIST key species (Barcelona BARC_MA5.521),1,Mediterranean Sea
 MA55,145794,Posidonia oceanica,species,key,BAT-LIST key species (Barcelona BARC_MA5.521),1,Mediterranean Sea
 MA55,495077,Zostera marina,species,key,BAT-LIST key species (Barcelona BARC_MA5.521),1,Mediterranean Sea
+MA5511,1490582,Labidura riparia,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea
+MA5511,150619,Nebria complanata,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea
+MA5512,150644,,none,characteristic,EUNIS 2022 description,1,Mediterranean Sea
+MA5512,232024,,none,characteristic,EUNIS 2022 description,1,Mediterranean Sea
+MA5513,105495,Dolichoiulus tongiorgii,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea
+MA5513,101783,Orchestia,genus,characteristic,EUNIS 2022 description,1,Mediterranean Sea
+MA5513,1328409,Speziorchestia stephenseni,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea
+MA63,179048,Charales,order,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA6311,416209,Phragmites australis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA6312,382429,Schoenoplectus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA632,399472,Chara tomentosa,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA632,416205,Myriophyllum spicatum,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA632,416207,Najas marina,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA632,588573,Stuckenia pectinata,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA6321,416212,Potamogeton perfoliatus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA6322,416222,Zannichellia palustris,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA6322,145796,Zostera noltei,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA6323,593221,Myriophyllum sibiricum,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA6324,399466,Chara aspera,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA6324,399470,Chara horrida,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA6324,416187,Tolypella nidifica,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA6326,1263620,Ranunculus peltatus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA6327,495077,Zostera marina,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA6328,593122,Eleocharis acicularis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA6328,715995,Eleocharis parvula,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MA6328,577518,Eleocharis uniglumis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
 MA65,234031,Ruppia maritima,species,key,BAT-LIST key species (Barcelona BARC_MA6.521a),1,Mediterranean Sea
 MA65,403903,Salicornia,genus,key,BAT-LIST key species (Barcelona BARC_MA6.521a),1,Mediterranean Sea
 MA65,145796,Zostera noltei,species,key,BAT-LIST key species (Barcelona BARC_MA6.521a),1,Mediterranean Sea
+MB131,145654,Coccotylus truncatus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB131,144129,Fucus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB131,145620,Furcellaria lumbricalis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB131,143853,Polysiphonia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB131,1738316,Rama rupestris,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB131,144272,Sphacelaria,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB1311,235808,Fucus radicans,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB1311,145546,Fucus serratus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB1311,145548,Fucus vesiculosus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB1313,144166,Coccotylus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB1314,145724,Laminaria digitata,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB1314,234483,Saccharina latissima,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB132,292676,Fontinalis,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB133,181566,Dreissena polymorpha,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB133,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB134,103509,Molgula,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB1352,181566,Dreissena polymorpha,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB136,467576,Einhornia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB136,111367,Flustra foliacea,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB138,167144,Ephydatia fluviatilis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB139,144191,Hildenbrandia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB139,143984,Pseudolithoderma,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB13A,144569,Ceramium tenuicorne,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB13A,145048,Cladophora glomerata,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB13A,157188,Pylaiella littoralis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB13C,182698,Bithynia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB13C,147123,Potamopyrgus antipodarum,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB13C,248262,Radix,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB13C,153558,Theodoxus fluviatilis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB13D,106057,Balanidae,family,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB13D,146142,Bryozoa,phylum,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB13D,1337,Hydrozoa,class,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB13D,558,Porifera,phylum,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB13F,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB141,140481,Mytilus galloprovincialis,species,characteristic,EUNIS 2022 description,1,all
+MB143,144537,Ceramium ciliatum,species,characteristic,EUNIS 2022 description,1,all
+MB143,839257,Dermocorynus dichotomus,species,characteristic,EUNIS 2022 description,1,all
+MB143,145369,Dictyota fasciola,species,characteristic,EUNIS 2022 description,1,all
+MB143,146367,Lophosiphonia obscura,species,characteristic,EUNIS 2022 description,1,all
+MB143,140476,Mytilaster lineatus,species,characteristic,EUNIS 2022 description,1,all
+MB143,145385,Padina pavonica,species,characteristic,EUNIS 2022 description,1,all
+MB143,144653,Polysiphonia opaca,species,characteristic,EUNIS 2022 description,1,all
+MB143,234462,Ulva compressa,species,characteristic,EUNIS 2022 description,1,all
+MB143,234471,Ulva intestinalis,species,characteristic,EUNIS 2022 description,1,all
+MB143,234474,Ulva linza,species,characteristic,EUNIS 2022 description,1,all
+MB144,145888,Cladostephus spongiosus,species,characteristic,EUNIS 2022 description,1,all
+MB144,553391,Cystoseira crinita f. bosphorica,forma,characteristic,EUNIS 2022 description,1,all
+MB144,145369,Dictyota fasciola,species,characteristic,EUNIS 2022 description,1,all
+MB144,732248,Ellisolandia elongata,species,characteristic,EUNIS 2022 description,1,all
+MB144,1568387,Ericaria crinita,species,characteristic,EUNIS 2022 description,1,all
+MB144,1871926,Gongolaria barbata,species,characteristic,EUNIS 2022 description,1,all
+MB144,140476,Mytilaster lineatus,species,characteristic,EUNIS 2022 description,1,all
+MB148,144537,Ceramium ciliatum,species,characteristic,EUNIS 2022 description,1,all
+MB148,839257,Dermocorynus dichotomus,species,characteristic,EUNIS 2022 description,1,all
+MB148,145369,Dictyota fasciola,species,characteristic,EUNIS 2022 description,1,all
+MB148,146367,Lophosiphonia obscura,species,characteristic,EUNIS 2022 description,1,all
+MB148,140476,Mytilaster lineatus,species,characteristic,EUNIS 2022 description,1,all
+MB148,145385,Padina pavonica,species,characteristic,EUNIS 2022 description,1,all
+MB148,144653,Polysiphonia opaca,species,characteristic,EUNIS 2022 description,1,all
+MB148,234462,Ulva compressa,species,characteristic,EUNIS 2022 description,1,all
+MB148,234471,Ulva intestinalis,species,characteristic,EUNIS 2022 description,1,all
+MB148,234474,Ulva linza,species,characteristic,EUNIS 2022 description,1,all
+MB149,732248,Ellisolandia elongata,species,characteristic,EUNIS 2022 description,1,all
+MB149,1568387,Ericaria crinita,species,characteristic,EUNIS 2022 description,1,all
+MB149,1871926,Gongolaria barbata,species,characteristic,EUNIS 2022 description,1,all
+MB149,140476,Mytilaster lineatus,species,characteristic,EUNIS 2022 description,1,all
+MB149,140481,Mytilus galloprovincialis,species,characteristic,EUNIS 2022 description,1,all
+MB149,145990,Ulva rigida,species,characteristic,EUNIS 2022 description,1,all
+MB14C,144737,Apoglossum ruscifolium,species,characteristic,EUNIS 2022 description,1,all
+MB14C,1340378,Carradoriella elongata,species,characteristic,EUNIS 2022 description,1,all
+MB14C,144099,Ectocarpus,genus,characteristic,EUNIS 2022 description,1,all
+MB14C,145594,Gelidium spinosum,species,characteristic,EUNIS 2022 description,1,all
+MB14C,145825,Lomentaria clavellosa,species,characteristic,EUNIS 2022 description,1,all
+MB14C,145911,Nereia filiformis,species,characteristic,EUNIS 2022 description,1,all
+MB14C,548016,Zanardinia typus,species,characteristic,EUNIS 2022 description,1,all
+MB14E,132324,Dysidea fragilis,species,characteristic,EUNIS 2022 description,1,all
+MB14E,132858,Haliclona (Haliclona) simulans,species,characteristic,EUNIS 2022 description,1,all
+MB14E,166605,Haliclona (Reniera) cinerea,species,characteristic,EUNIS 2022 description,1,all
+MB14E,132799,Haliclona flavescens,species,characteristic,EUNIS 2022 description,1,all
+MB14E,145712,Hildenbrandia rubra,species,characteristic,EUNIS 2022 description,1,all
+MB14E,145825,Lomentaria clavellosa,species,characteristic,EUNIS 2022 description,1,all
+MB14E,140481,Mytilus galloprovincialis,species,characteristic,EUNIS 2022 description,1,all
+MB14E,145660,Phyllophora crispa,species,characteristic,EUNIS 2022 description,1,all
+MB14E,134299,Suberites prototypus,species,characteristic,EUNIS 2022 description,1,all
+MB14E,548016,Zanardinia typus,species,characteristic,EUNIS 2022 description,1,all
 MB15,135178,Astroides calycularis,species,key,BAT-LIST key species (Barcelona BARC_MB1.515b);BAT-LIST key species (Barcelona BARC_MB1.524a),2,Mediterranean Sea
 MB15,132470,Axinella cannabina,species,key,BAT-LIST key species (Barcelona BARC_MB1.532),1,Mediterranean Sea
 MB15,132487,Axinella polypoides,species,key,BAT-LIST key species (Barcelona BARC_MB1.532),1,Mediterranean Sea
@@ -40,6 +275,22 @@ MB15,145735,Saccorhiza polyschides,species,key,BAT-LIST key species (Barcelona B
 MB15,239047,Tenarea tortuosa,species,key,BAT-LIST key species (Barcelona BARC_MB1.513a),1,Mediterranean Sea
 MB15,376538,Titanoderma trochanter,species,key,BAT-LIST key species (Barcelona BARC_MB1.513a),1,Mediterranean Sea
 MB15,495077,Zostera marina,species,key,BAT-LIST key species (Barcelona BARC_MB1.541),1,Mediterranean Sea
+MB222,103718,Ascidiella aspersa,species,typical,OSPAR habitat definition (Ostrea edulis beds),1,North-east Atlantic Ocean
+MB222,103719,Ascidiella scabra,species,typical,OSPAR habitat definition (Ostrea edulis beds),1,North-east Atlantic Ocean
+MB222,129914,Chaetopterus variopedatus,species,typical,OSPAR habitat definition (Ostrea edulis beds),1,North-east Atlantic Ocean
+MB222,131495,Lanice conchilega,species,typical,OSPAR habitat definition (Ostrea edulis beds),1,North-east Atlantic Ocean
+MB222,130932,Myxicola infundibulum,species,typical,OSPAR habitat definition (Ostrea edulis beds),1,North-east Atlantic Ocean
+MB222,144770,Nitophyllum punctatum,species,typical,OSPAR habitat definition (Ostrea edulis beds),1,North-east Atlantic Ocean
+MB222,140658,Ostrea edulis,species,typical,OSPAR habitat definition (Ostrea edulis beds),1,North-east Atlantic Ocean
+MB222,145782,Plocamium cartilagineum,species,typical,OSPAR habitat definition (Ostrea edulis beds),1,North-east Atlantic Ocean
+MB222,130967,Sabella pavonina,species,typical,OSPAR habitat definition (Ostrea edulis beds),1,North-east Atlantic Ocean
+MB222,144706,Spyridia filamentosa,species,typical,OSPAR habitat definition (Ostrea edulis beds),1,North-east Atlantic Ocean
+MB231,181566,Dreissena polymorpha,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB231,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB2321,145724,Laminaria digitata,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB2321,234483,Saccharina latissima,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB2322,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB2323,103732,Ciona intestinalis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
 MB25,143816,Caulerpa,genus,key,BAT-LIST key species (Barcelona BARC_MB2.546);BAT-LIST key species (Barcelona BARC_MB2.547),2,Mediterranean Sea
 MB25,135146,Cladocora caespitosa,species,key,BAT-LIST key species (Barcelona BARC_MB2.53),1,Mediterranean Sea
 MB25,145793,Cymodocea nodosa,species,key,BAT-LIST key species (Barcelona BARC_MB2.546);BAT-LIST key species (Barcelona BARC_MB2.547),2,Mediterranean Sea
@@ -47,18 +298,347 @@ MB25,138649,Dendropoma,genus,key,BAT-LIST key species (Barcelona BARC_MB2.511),1
 MB25,145794,Posidonia oceanica,species,key,BAT-LIST key species (Barcelona BARC_MB2.54);BAT-LIST key species (Barcelona BARC_MB2.541);BAT-LIST key species (Barcelona BARC_MB2.542);BAT-LIST key species (Barcelona BARC_MB2.543);BAT-LIST key species (Barcelona BARC_MB2.545);BAT-LIST key species (Barcelona BARC_MB2.546);BAT-LIST key species (Barcelona BARC_MB2.547),7,Mediterranean Sea
 MB25,145794,Posidonia oceanica,species,key,BAT-LIST key species (HD Annex I HD1120),1,all
 MB25,129520,Sabellaria,genus,key,BAT-LIST key species (Barcelona BARC_MB2.521),1,Mediterranean Sea
+MB322,1871796,Boreolithothamnion corallioides,species,typical,OSPAR habitat definition (Maerl beds),1,North-east Atlantic Ocean
+MB322,1736213,Boreolithothamnion glaciale,species,typical,OSPAR habitat definition (Maerl beds),1,North-east Atlantic Ocean
+MB322,145148,Lithophyllum fasciculatum,species,typical,OSPAR habitat definition (Maerl beds),1,North-east Atlantic Ocean
+MB322,145199,Phymatolithon calcareum,species,typical,OSPAR habitat definition (Maerl beds),1,North-east Atlantic Ocean
+MB331,416209,Phragmites australis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB3312,382429,Schoenoplectus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB332,179048,Charales,order,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB332,588573,Stuckenia pectinata,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB332,416221,Zannichellia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB332,495077,Zostera marina,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB3321,416212,Potamogeton perfoliatus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB3322,234031,Ruppia maritima,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB3322,416222,Zannichellia palustris,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB3322,145796,Zostera noltei,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB3323,399466,Chara aspera,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB3323,399470,Chara horrida,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB3324,416215,Ranunculus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB3325,495077,Zostera marina,species,typical,OSPAR habitat definition (Zostera beds),1,North-east Atlantic Ocean
+MB3325,145796,Zostera noltei,species,typical,OSPAR habitat definition (Zostera beds),1,North-east Atlantic Ocean
+MB333,144129,Fucus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB333,145620,Furcellaria lumbricalis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB3331,235808,Fucus radicans,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB3331,145546,Fucus serratus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB3331,145548,Fucus vesiculosus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB3333,145654,Coccotylus truncatus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB3333,144169,Phyllophora,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB3334,234483,Saccharina latissima,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB3335,143853,Polysiphonia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB334,292676,Fontinalis,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB335,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB336,144129,Fucus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB336,145620,Furcellaria lumbricalis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB337,145722,Chorda filum,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB337,145723,Halosiphon tomentosus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB339,103068,Bathyporeia pilosa,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB339,152302,Hediste diversicolor,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB339,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB3391,182698,Bithynia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB3391,120,Hydrobiidae,family,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB3391,248262,Radix,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB3391,153531,Theodoxus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB3392,421139,Amphibalanus improvisus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB33A,141580,Macoma calcarea,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB33A1,137683,Astarte,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB33A1,140431,Mya truncata,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB33A1,138159,Spisula,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB33A2,129413,Ophelia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB33A2,136239,Tanaissus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB33B,129413,Ophelia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB33C,103068,Bathyporeia pilosa,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB33C1,123613,Amphiura,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB33C1,124373,Brissopsis lyrifera,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB33C1,123426,Echinocardium,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB33C1,123574,Ophiura,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB33D,118100,Chironomidae,family,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB33E1,799,Nematoda,phylum,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB33E1,2036,Oligochaeta,subclass,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB33E1,1078,Ostracoda,class,characteristic,EUNIS 2022 description,1,Baltic Sea
 MB35,144016,Lithophyllum,genus,key,BAT-LIST key species (Barcelona BARC_MB3.511);BAT-LIST key species (Barcelona BARC_MB3.521),2,Mediterranean Sea
 MB35,144018,Lithothamnion,genus,key,BAT-LIST key species (Barcelona BARC_MB3.511);BAT-LIST key species (Barcelona BARC_MB3.521),2,Mediterranean Sea
 MB35,144021,Neogoniolithon,genus,key,BAT-LIST key species (Barcelona BARC_MB3.511);BAT-LIST key species (Barcelona BARC_MB3.521),2,Mediterranean Sea
 MB35,145212,Spongites fruticulosus,species,key,BAT-LIST key species (Barcelona BARC_MB3.511);BAT-LIST key species (Barcelona BARC_MB3.521),2,Mediterranean Sea
+MB353,107442,Xantho poressa,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea
+MB421,1871796,Boreolithothamnion corallioides,species,typical,OSPAR habitat definition (Maerl beds),1,North-east Atlantic Ocean
+MB421,1736213,Boreolithothamnion glaciale,species,typical,OSPAR habitat definition (Maerl beds),1,North-east Atlantic Ocean
+MB421,145148,Lithophyllum fasciculatum,species,typical,OSPAR habitat definition (Maerl beds),1,North-east Atlantic Ocean
+MB421,145199,Phymatolithon calcareum,species,typical,OSPAR habitat definition (Maerl beds),1,North-east Atlantic Ocean
+MB43,179048,Charales,order,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB431,416209,Phragmites australis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB4312,382429,Schoenoplectus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB432,399466,Chara aspera,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB432,416212,Potamogeton perfoliatus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB432,588573,Stuckenia pectinata,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB432,416221,Zannichellia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB4322,416222,Zannichellia palustris,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB4322,145796,Zostera noltei,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB4323,593221,Myriophyllum sibiricum,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB4323,416205,Myriophyllum spicatum,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB4324,399467,Chara baltica,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB4324,399470,Chara horrida,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB4324,399472,Chara tomentosa,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB4324,416187,Tolypella nidifica,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB4325,399467,Chara baltica,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB4325,399470,Chara horrida,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB4325,399472,Chara tomentosa,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB4325,416187,Tolypella nidifica,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB4325,495077,Zostera marina,species,typical,OSPAR habitat definition (Zostera beds),1,North-east Atlantic Ocean
+MB4325,145796,Zostera noltei,species,typical,OSPAR habitat definition (Zostera beds),1,North-east Atlantic Ocean
+MB433,145654,Coccotylus truncatus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB433,144129,Fucus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB433,145620,Furcellaria lumbricalis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB433,143853,Polysiphonia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB433,1738316,Rama rupestris,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB433,144272,Sphacelaria,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB4331,235808,Fucus radicans,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB4331,145548,Fucus vesiculosus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB4333,144744,Delesseria sanguinea,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB4333,144169,Phyllophora,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB4334,145724,Laminaria digitata,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB4334,234483,Saccharina latissima,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB4335,144854,Rhodomela confervoides,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB4335,637672,Vertebrata fucoides,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB434,292677,Fontinalis antipyretica,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB435,181566,Dreissena polymorpha,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB435,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB4351,140467,Modiolus modiolus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB438,467576,Einhornia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB438,111367,Flustra foliacea,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB43A,167144,Ephydatia fluviatilis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB43B,416204,Ceratophyllum demersum,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB43B,144129,Fucus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB43B,145620,Furcellaria lumbricalis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB43B1,235808,Fucus radicans,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB43B1,145548,Fucus vesiculosus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB43C,144191,Hildenbrandia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB43C,143984,Pseudolithoderma,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB43D,144569,Ceramium tenuicorne,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB43D,145048,Cladophora glomerata,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB43D,145723,Halosiphon tomentosus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB43D,157188,Pylaiella littoralis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB43D,144296,Ulva,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB43D1,144067,Dictyosiphon,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB43D2,145722,Chorda filum,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB5221,145793,Cymodocea nodosa,species,typical,OSPAR habitat definition (Cymodocea meadows),1,North-east Atlantic Ocean
+MB5221,495077,Zostera marina,species,typical,OSPAR habitat definition (Cymodocea meadows),1,North-east Atlantic Ocean
+MB5221,145796,Zostera noltei,species,typical,OSPAR habitat definition (Cymodocea meadows),1,North-east Atlantic Ocean
+MB5223,495077,Zostera marina,species,typical,OSPAR habitat definition (Zostera beds),1,North-east Atlantic Ocean
+MB5223,145796,Zostera noltei,species,typical,OSPAR habitat definition (Zostera beds),1,North-east Atlantic Ocean
+MB531,416209,Phragmites australis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB5312,382429,Schoenoplectus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB532,179048,Charales,order,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB532,588573,Stuckenia pectinata,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB532,416221,Zannichellia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB532,495077,Zostera marina,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB5321,416212,Potamogeton perfoliatus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB5322,234030,Ruppia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB5322,145796,Zostera noltei,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB5323,593221,Myriophyllum sibiricum,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB5323,416205,Myriophyllum spicatum,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB5324,399466,Chara aspera,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB5324,399467,Chara baltica,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB5324,416187,Tolypella nidifica,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB5325,416207,Najas marina,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB5326,1263620,Ranunculus peltatus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB5327,495077,Zostera marina,species,typical,OSPAR habitat definition (Zostera beds),1,North-east Atlantic Ocean
+MB5327,145796,Zostera noltei,species,typical,OSPAR habitat definition (Zostera beds),1,North-east Atlantic Ocean
+MB5328,593122,Eleocharis acicularis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB5328,715995,Eleocharis parvula,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB5328,577518,Eleocharis uniglumis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB533,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB534,416204,Ceratophyllum demersum,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB534,145620,Furcellaria lumbricalis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB535,145722,Chorda filum,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB535,145723,Halosiphon tomentosus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB5352,144303,Vaucheria,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB537,137683,Astarte,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB537,137735,Cerastoderma,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB537,141908,Chamelea striatula,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB537,141580,Macoma calcarea,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB537,140430,Mya arenaria,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB537,140431,Mya truncata,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB537,138159,Spisula,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB537,152398,Tridonta borealis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB5371,138531,Macoma,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB5372,138998,Cerastoderma edule,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB5372,138999,Cerastoderma glaucum,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB5373,138802,Arctica islandica,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB5375,138802,Arctica islandica,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB538,152302,Hediste diversicolor,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB538,129615,Marenzelleria,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB538,131170,Pygospio elegans,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB5381,129413,Ophelia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB5381,129678,Streptosyllis,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB5381,136239,Tanaissus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB5381,130512,Travisia forbesii,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB5382,129868,Arenicola marina,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB5382,137735,Cerastoderma,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB5382,140430,Mya arenaria,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB539,103068,Bathyporeia pilosa,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB539,118474,Cyathura carinata,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB539,102317,Haustorius arenarius,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB539,152302,Hediste diversicolor,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB539,103077,Monoporeia affinis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB539,2036,Oligochaeta,subclass,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB53A,118100,Chironomidae,family,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB541,138999,Cerastoderma glaucum,species,characteristic,EUNIS 2022 description,1,all
+MB541,234073,Dikerogammarus haemobaphes,species,characteristic,EUNIS 2022 description,1,all
+MB541,107613,Palaemon adspersus,species,characteristic,EUNIS 2022 description,1,all
+MB543,141433,Abra alba,species,characteristic,EUNIS 2022 description,1,all
+MB543,138785,Anadara inaequivalvis,species,characteristic,EUNIS 2022 description,1,all
+MB543,140430,Mya arenaria,species,characteristic,EUNIS 2022 description,1,all
+MB543,107741,Upogebia pusilla,species,characteristic,EUNIS 2022 description,1,all
+MB545,139054,Bittium reticulatum,species,characteristic,EUNIS 2022 description,1,all
+MB545,130780,Harmothoe reticulata,species,characteristic,EUNIS 2022 description,1,all
+MB548,143799,Acrochaetium,genus,characteristic,EUNIS 2022 description,1,all
+MB548,143996,Cladophora,genus,characteristic,EUNIS 2022 description,1,all
+MB548,1871926,Gongolaria barbata,species,characteristic,EUNIS 2022 description,1,all
+MB548,143914,Laurencia,genus,characteristic,EUNIS 2022 description,1,all
+MB548,495077,Zostera marina,species,characteristic,EUNIS 2022 description,1,all
+MB548,145796,Zostera noltei,species,characteristic,EUNIS 2022 description,1,all
 MB55,143816,Caulerpa,genus,key,BAT-LIST key species (Barcelona BARC_MB5.533),1,Mediterranean Sea
 MB55,145793,Cymodocea nodosa,species,key,BAT-LIST key species (Barcelona BARC_MB5.521);BAT-LIST key species (Barcelona BARC_MB5.531);BAT-LIST key species (Barcelona BARC_MB5.541),3,Mediterranean Sea
 MB55,145794,Posidonia oceanica,species,key,BAT-LIST key species (Barcelona BARC_MB5.521);BAT-LIST key species (Barcelona BARC_MB5.531);BAT-LIST key species (Barcelona BARC_MB5.541),3,Mediterranean Sea
 MB55,876816,Tritia neritea,species,key,BAT-LIST key species (Barcelona BARC_MB5.539),1,Mediterranean Sea
 MB55,495077,Zostera marina,species,key,BAT-LIST key species (Barcelona BARC_MB5.521);BAT-LIST key species (Barcelona BARC_MB5.531);BAT-LIST key species (Barcelona BARC_MB5.541),3,Mediterranean Sea
+MB5521,145793,Cymodocea nodosa,species,typical,OSPAR habitat definition (Cymodocea meadows),1,North-east Atlantic Ocean
+MB5521,495077,Zostera marina,species,typical,OSPAR habitat definition (Cymodocea meadows),1,North-east Atlantic Ocean
+MB5521,145796,Zostera noltei,species,typical,OSPAR habitat definition (Cymodocea meadows),1,North-east Atlantic Ocean
+MB5534,145793,Cymodocea nodosa,species,typical,OSPAR habitat definition (Cymodocea meadows),1,North-east Atlantic Ocean
+MB5534,495077,Zostera marina,species,typical,OSPAR habitat definition (Cymodocea meadows),1,North-east Atlantic Ocean
+MB5534,145796,Zostera noltei,species,typical,OSPAR habitat definition (Cymodocea meadows),1,North-east Atlantic Ocean
+MB6,101957,Haploops tenuis,species,typical,OSPAR habitat definition (Haploops habitat),1,North-east Atlantic Ocean
+MB6,101958,Haploops tubicola,species,typical,OSPAR habitat definition (Haploops habitat),1,North-east Atlantic Ocean
+MB6,124933,Ophiura robusta,species,typical,OSPAR habitat definition (Haploops habitat),1,North-east Atlantic Ocean
+MB6,140717,Pseudamussium peslutrae,species,typical,OSPAR habitat definition (Haploops habitat),1,North-east Atlantic Ocean
+MB622,1871796,Boreolithothamnion corallioides,species,typical,OSPAR habitat definition (Maerl beds),1,North-east Atlantic Ocean
+MB622,1736213,Boreolithothamnion glaciale,species,typical,OSPAR habitat definition (Maerl beds),1,North-east Atlantic Ocean
+MB622,145148,Lithophyllum fasciculatum,species,typical,OSPAR habitat definition (Maerl beds),1,North-east Atlantic Ocean
+MB622,145199,Phymatolithon calcareum,species,typical,OSPAR habitat definition (Maerl beds),1,North-east Atlantic Ocean
+MB6249,107232,Pagurus bernhardus,species,characteristic,EUNIS 2022 description,1,North-east Atlantic Ocean
+MB6249,140744,Philine aperta,species,characteristic,EUNIS 2022 description,1,North-east Atlantic Ocean
+MB6249,141662,Thyasira flexuosa,species,characteristic,EUNIS 2022 description,1,North-east Atlantic Ocean
+MB63,179048,Charales,order,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB631,399472,Chara tomentosa,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB631,181566,Dreissena polymorpha,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB631,101537,Gammarus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB631,152302,Hediste diversicolor,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB631,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB631,416207,Najas marina,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB631,416209,Phragmites australis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB631,416212,Potamogeton perfoliatus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB631,588573,Stuckenia pectinata,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB631,153994,Valvata,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB6312,382429,Schoenoplectus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB632,399472,Chara tomentosa,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB632,416205,Myriophyllum spicatum,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB632,416207,Najas marina,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB632,588573,Stuckenia pectinata,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB6321,416212,Potamogeton perfoliatus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB6322,416222,Zannichellia palustris,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB6322,145796,Zostera noltei,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB6323,593221,Myriophyllum sibiricum,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB6324,399466,Chara aspera,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB6324,399470,Chara horrida,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB6324,416187,Tolypella nidifica,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB6326,1263620,Ranunculus peltatus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB6327,495077,Zostera marina,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB6327,495077,Zostera marina,species,typical,OSPAR habitat definition (Zostera beds),1,North-east Atlantic Ocean
+MB6327,145796,Zostera noltei,species,typical,OSPAR habitat definition (Zostera beds),1,North-east Atlantic Ocean
+MB633,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB635,145620,Furcellaria lumbricalis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB6354,416204,Ceratophyllum demersum,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB6355,664371,Aegagropila brownii,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB638,138802,Arctica islandica,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB638,137683,Astarte,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB6383,160333,Unionidae,family,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB6384,138474,Abra,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB639,129876,Capitella capitata,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB639,152367,Lagis koreni,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB639,129615,Marenzelleria,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB639,131141,Polydora ciliata,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB639,129425,Scoloplos,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB6391,333964,Marenzelleria arctia,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB6391,181523,Marenzelleria neglecta,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB6391,131135,Marenzelleria viridis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB63A,103077,Monoporeia affinis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB63A,103079,Pontoporeia femorata,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB63A1,119034,Saduria entomon,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB63A2,148594,Apocorophium lacustre,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB63A2,102101,Corophium volutator,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB63B,123613,Amphiura,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB63B,124373,Brissopsis lyrifera,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB63B,123426,Echinocardium,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB63B,123574,Ophiura,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB63C,118100,Chironomidae,family,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB63D1,799,Nematoda,phylum,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB63D1,2036,Oligochaeta,subclass,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB63D1,1078,Ostracoda,class,characteristic,EUNIS 2022 description,1,Baltic Sea
+MB641,141436,Abra prismatica,species,characteristic,EUNIS 2022 description,1,all
+MB641,234850,Alitta succinea,species,characteristic,EUNIS 2022 description,1,all
+MB641,345281,Kurtiella bidentata,species,characteristic,EUNIS 2022 description,1,all
+MB641,130359,Nephtys hombergii,species,characteristic,EUNIS 2022 description,1,all
+MB642,734522,Aricidea (Strelzovia) claudiae,species,characteristic,EUNIS 2022 description,1,all
+MB642,129884,Heteromastus filiformis,species,characteristic,EUNIS 2022 description,1,all
+MB642,129808,Melinna palmata,species,characteristic,EUNIS 2022 description,1,all
+MB643,129840,Aphrodita aculeata,species,characteristic,EUNIS 2022 description,1,all
+MB643,149898,Parastichopus regalis,species,characteristic,EUNIS 2022 description,1,all
+MB643,140744,Philine aperta,species,characteristic,EUNIS 2022 description,1,all
+MB643,131242,Sternaspis scutata,species,characteristic,EUNIS 2022 description,1,all
+MB643,138615,Turritella,genus,characteristic,EUNIS 2022 description,1,all
+MB643,128536,Veretillum cynomorium,species,characteristic,EUNIS 2022 description,1,all
+MB644,234850,Alitta succinea,species,characteristic,EUNIS 2022 description,1,all
+MB644,129938,Aphelochaeta marioni,species,characteristic,EUNIS 2022 description,1,all
+MB644,743898,Baltidrilus costatus,species,characteristic,EUNIS 2022 description,1,all
+MB644,129876,Capitella capitata,species,characteristic,EUNIS 2022 description,1,all
+MB644,107380,Carcinus aestuarii,species,characteristic,EUNIS 2022 description,1,all
+MB644,102097,Corophium orientale,species,characteristic,EUNIS 2022 description,1,all
+MB644,130988,Ficopomatus enigmaticus,species,characteristic,EUNIS 2022 description,1,all
+MB644,102270,Gammarus aequicauda,species,characteristic,EUNIS 2022 description,1,all
+MB644,140123,Hydrobia acuta,species,characteristic,EUNIS 2022 description,1,all
+MB644,152314,Spio decorata,species,characteristic,EUNIS 2022 description,1,all
+MB644,140302,Spisula subtruncata,species,characteristic,EUNIS 2022 description,1,all
+MB644,137496,Thalassodrilides gurwitschi,species,characteristic,EUNIS 2022 description,1,all
 MB65,145793,Cymodocea nodosa,species,key,BAT-LIST key species (Barcelona BARC_MB6.511),1,Mediterranean Sea
 MB65,145794,Posidonia oceanica,species,key,BAT-LIST key species (Barcelona BARC_MB6.511),1,Mediterranean Sea
 MB65,495077,Zostera marina,species,key,BAT-LIST key species (Barcelona BARC_MB6.511),1,Mediterranean Sea
+MC1261,132301,Chelonaplysilla noevus,species,characteristic,EUNIS 2022 description,1,North-east Atlantic Ocean
+MC1261,555677,Dercitus (Dercitus) bucklandi,species,characteristic,EUNIS 2022 description,1,North-east Atlantic Ocean
+MC1261,135160,Hoplangia durotrix,species,characteristic,EUNIS 2022 description,1,North-east Atlantic Ocean
+MC128,141433,Abra alba,species,typical,OSPAR habitat definition (Sabellaria spinulosa reefs),1,North-east Atlantic Ocean
+MC128,101445,Ampelisca,genus,typical,OSPAR habitat definition (Sabellaria spinulosa reefs),1,North-east Atlantic Ocean
+MC128,129491,Harmothoe,genus,typical,OSPAR habitat definition (Sabellaria spinulosa reefs),1,North-east Atlantic Ocean
+MC128,131495,Lanice conchilega,species,typical,OSPAR habitat definition (Sabellaria spinulosa reefs),1,North-east Atlantic Ocean
+MC128,129892,Mediomastus fragilis,species,typical,OSPAR habitat definition (Sabellaria spinulosa reefs),1,North-east Atlantic Ocean
+MC128,138262,Nucula,genus,typical,OSPAR habitat definition (Sabellaria spinulosa reefs),1,North-east Atlantic Ocean
+MC128,130041,Protodorvillea kefersteini,species,typical,OSPAR habitat definition (Sabellaria spinulosa reefs),1,North-east Atlantic Ocean
+MC128,130867,Sabellaria spinulosa,species,typical,OSPAR habitat definition (Sabellaria spinulosa reefs),1,North-east Atlantic Ocean
+MC128,130537,Scoloplos armiger,species,typical,OSPAR habitat definition (Sabellaria spinulosa reefs),1,North-east Atlantic Ocean
+MC131,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC1321,138223,Modiolus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC1331,117428,Cordylophora caspia,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC1331,117033,Laomedea,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC1332,100730,Edwardsia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC1332,100982,Metridium senile,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC1333,125333,Alcyonium digitatum,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC1333,1608730,Callistephanus rosea,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC134,467576,Einhornia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC135,106057,Balanidae,family,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC1351,106215,Balanus crenatus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC1351,106210,Semibalanus balanoides,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC136,167144,Ephydatia fluviatilis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC138,106057,Balanidae,family,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC138,146142,Bryozoa,phylum,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC138,1337,Hydrozoa,class,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC138,558,Porifera,phylum,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC13A,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC13A1,140467,Modiolus modiolus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC13A2,137683,Astarte,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC146,166605,Haliclona (Reniera) cinerea,species,characteristic,EUNIS 2022 description,1,all
+MC146,132799,Haliclona flavescens,species,characteristic,EUNIS 2022 description,1,all
+MC146,134299,Suberites prototypus,species,characteristic,EUNIS 2022 description,1,all
 MC15,125284,Alcyonium,genus,key,BAT-LIST key species (Barcelona BARC_MC1.523a),1,Mediterranean Sea
 MC15,289447,Antipathella subpinnata,species,key,BAT-LIST key species (Barcelona BARC_MC1.521c);BAT-LIST key species (Barcelona BARC_MC1.524a),2,Mediterranean Sea
 MC15,131774,Axinella,genus,key,BAT-LIST key species (Barcelona BARC_MC1.512b);BAT-LIST key species (Barcelona BARC_MC1.531a),2,Mediterranean Sea
@@ -84,6 +664,36 @@ MC15,145735,Saccorhiza polyschides,species,key,BAT-LIST key species (Barcelona B
 MC15,132371,Sarcotragus foetidus,species,key,BAT-LIST key species (Barcelona BARC_MC1.512b),1,Mediterranean Sea
 MC15,383014,Savalia savaglia,species,key,BAT-LIST key species (Barcelona BARC_MC1.516b),1,Mediterranean Sea
 MC15,266969,Spongia (Spongia) lamella,species,key,BAT-LIST key species (Barcelona BARC_MC1.512b),1,Mediterranean Sea
+MC2211,141433,Abra alba,species,typical,OSPAR habitat definition (Sabellaria spinulosa reefs),1,North-east Atlantic Ocean
+MC2211,101445,Ampelisca,genus,typical,OSPAR habitat definition (Sabellaria spinulosa reefs),1,North-east Atlantic Ocean
+MC2211,129491,Harmothoe,genus,typical,OSPAR habitat definition (Sabellaria spinulosa reefs),1,North-east Atlantic Ocean
+MC2211,131495,Lanice conchilega,species,typical,OSPAR habitat definition (Sabellaria spinulosa reefs),1,North-east Atlantic Ocean
+MC2211,129892,Mediomastus fragilis,species,typical,OSPAR habitat definition (Sabellaria spinulosa reefs),1,North-east Atlantic Ocean
+MC2211,138262,Nucula,genus,typical,OSPAR habitat definition (Sabellaria spinulosa reefs),1,North-east Atlantic Ocean
+MC2211,130041,Protodorvillea kefersteini,species,typical,OSPAR habitat definition (Sabellaria spinulosa reefs),1,North-east Atlantic Ocean
+MC2211,130867,Sabellaria spinulosa,species,typical,OSPAR habitat definition (Sabellaria spinulosa reefs),1,North-east Atlantic Ocean
+MC2211,130537,Scoloplos armiger,species,typical,OSPAR habitat definition (Sabellaria spinulosa reefs),1,North-east Atlantic Ocean
+MC2221,1245747,Desmophyllum pertusum,species,typical,OSPAR habitat definition (Lophelia pertusa reefs),1,North-east Atlantic Ocean
+MC2221,135209,Madrepora oculata,species,typical,OSPAR habitat definition (Lophelia pertusa reefs),1,North-east Atlantic Ocean
+MC2221,107163,Munida sarsi,species,typical,OSPAR habitat definition (Lophelia pertusa reefs),1,North-east Atlantic Ocean
+MC2221,135168,Solenosmilia variabilis,species,typical,OSPAR habitat definition (Lophelia pertusa reefs),1,North-east Atlantic Ocean
+MC2231,140687,Aequipecten opercularis,species,typical,OSPAR habitat definition (Modiolus modiolus horse mussel beds),1,North-east Atlantic Ocean
+MC2231,236719,Mimachlamys varia,species,typical,OSPAR habitat definition (Modiolus modiolus horse mussel beds),1,North-east Atlantic Ocean
+MC2231,140467,Modiolus modiolus,species,typical,OSPAR habitat definition (Modiolus modiolus horse mussel beds),1,North-east Atlantic Ocean
+MC2232,140687,Aequipecten opercularis,species,typical,OSPAR habitat definition (Modiolus modiolus horse mussel beds),1,North-east Atlantic Ocean
+MC2232,236719,Mimachlamys varia,species,typical,OSPAR habitat definition (Modiolus modiolus horse mussel beds),1,North-east Atlantic Ocean
+MC2232,140467,Modiolus modiolus,species,typical,OSPAR habitat definition (Modiolus modiolus horse mussel beds),1,North-east Atlantic Ocean
+MC2233,140687,Aequipecten opercularis,species,typical,OSPAR habitat definition (Modiolus modiolus horse mussel beds),1,North-east Atlantic Ocean
+MC2233,236719,Mimachlamys varia,species,typical,OSPAR habitat definition (Modiolus modiolus horse mussel beds),1,North-east Atlantic Ocean
+MC2233,140467,Modiolus modiolus,species,typical,OSPAR habitat definition (Modiolus modiolus horse mussel beds),1,North-east Atlantic Ocean
+MC2234,140687,Aequipecten opercularis,species,typical,OSPAR habitat definition (Modiolus modiolus horse mussel beds),1,North-east Atlantic Ocean
+MC2234,236719,Mimachlamys varia,species,typical,OSPAR habitat definition (Modiolus modiolus horse mussel beds),1,North-east Atlantic Ocean
+MC2234,140467,Modiolus modiolus,species,typical,OSPAR habitat definition (Modiolus modiolus horse mussel beds),1,North-east Atlantic Ocean
+MC231,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC2312,137683,Astarte,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC2331,140467,Modiolus modiolus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC2331,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC2332,103732,Ciona intestinalis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
 MC25,125284,Alcyonium,genus,key,BAT-LIST key species (Barcelona BARC_MC2.517),1,Mediterranean Sea
 MC25,131774,Axinella,genus,key,BAT-LIST key species (Barcelona BARC_MC2.515),1,Mediterranean Sea
 MC25,125416,Corallium rubrum,species,key,BAT-LIST key species (Barcelona BARC_MC2.517),1,Mediterranean Sea
@@ -98,12 +708,28 @@ MC25,111453,Reteporella grimaldii,species,key,BAT-LIST key species (Barcelona BA
 MC25,132371,Sarcotragus foetidus,species,key,BAT-LIST key species (Barcelona BARC_MC2.515),1,Mediterranean Sea
 MC25,383014,Savalia savaglia,species,key,BAT-LIST key species (Barcelona BARC_MC2.518),1,Mediterranean Sea
 MC25,266969,Spongia (Spongia) lamella,species,key,BAT-LIST key species (Barcelona BARC_MC2.515),1,Mediterranean Sea
+MC331,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC3331,137683,Astarte,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC3331,141580,Macoma calcarea,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC3331,140431,Mya truncata,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC3331,138159,Spisula,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC3332,129413,Ophelia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC3332,129678,Streptosyllis,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC3332,136239,Tanaissus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC3332,130512,Travisia forbesii,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC3361,799,Nematoda,phylum,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC3361,2036,Oligochaeta,subclass,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC3361,1078,Ostracoda,class,characteristic,EUNIS 2022 description,1,Baltic Sea
 MC35,125284,Alcyonium,genus,key,BAT-LIST key species (Barcelona BARC_MC3.514);BAT-LIST key species (Barcelona BARC_MC3.526),2,Mediterranean Sea
 MC35,131774,Axinella,genus,key,BAT-LIST key species (Barcelona BARC_MC3.512);BAT-LIST key species (Barcelona BARC_MC3.524),2,Mediterranean Sea
 MC35,1871796,Boreolithothamnion corallioides,species,key,BAT-LIST key species (Barcelona BARC_MC3.51);BAT-LIST key species (Barcelona BARC_MC3.52),2,Mediterranean Sea
 MC35,1736213,Boreolithothamnion glaciale,species,key,BAT-LIST key species (Barcelona BARC_MC3.51);BAT-LIST key species (Barcelona BARC_MC3.52),2,Mediterranean Sea
+MC35,152220,Donax variegatus,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea
+MC35,141911,Dosinia exoleta,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea
 MC35,125301,Eunicella,genus,key,BAT-LIST key species (Barcelona BARC_MC3.514),1,Mediterranean Sea
 MC35,221575,Frondipora verrucosa,species,key,BAT-LIST key species (Barcelona BARC_MC3.518),1,Mediterranean Sea
+MC35,140025,Glycymeris glycymeris,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea
+MC35,139004,Laevicardium crassum,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea
 MC35,145724,Laminaria digitata,species,key,BAT-LIST key species (Barcelona BARC_MC3.511);BAT-LIST key species (Barcelona BARC_MC3.523),2,Mediterranean Sea
 MC35,145725,Laminaria hyperborea,species,key,BAT-LIST key species (Barcelona BARC_MC3.511);BAT-LIST key species (Barcelona BARC_MC3.523),2,Mediterranean Sea
 MC35,145728,Laminaria ochroleuca,species,key,BAT-LIST key species (Barcelona BARC_MC3.511);BAT-LIST key species (Barcelona BARC_MC3.523),2,Mediterranean Sea
@@ -120,14 +746,119 @@ MC35,145199,Phymatolithon calcareum,species,key,BAT-LIST key species (Barcelona 
 MC35,234483,Saccharina latissima,species,key,BAT-LIST key species (Barcelona BARC_MC3.511);BAT-LIST key species (Barcelona BARC_MC3.523),2,Mediterranean Sea
 MC35,145735,Saccorhiza polyschides,species,key,BAT-LIST key species (Barcelona BARC_MC3.511);BAT-LIST key species (Barcelona BARC_MC3.523),2,Mediterranean Sea
 MC35,132371,Sarcotragus foetidus,species,key,BAT-LIST key species (Barcelona BARC_MC3.512);BAT-LIST key species (Barcelona BARC_MC3.524),2,Mediterranean Sea
+MC35,124418,Spatangus purpureus,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea
 MC35,266969,Spongia (Spongia) lamella,species,key,BAT-LIST key species (Barcelona BARC_MC3.512);BAT-LIST key species (Barcelona BARC_MC3.524),2,Mediterranean Sea
 MC35,145212,Spongites fruticulosus,species,key,BAT-LIST key species (Barcelona BARC_MC3.521),1,Mediterranean Sea
+MC35,107281,Thia scutellata,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea
 MC35,237816,Turbicellepora incrassata,species,key,BAT-LIST key species (Barcelona BARC_MC3.518),1,Mediterranean Sea
+MC35,141934,Venus casina,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea
 MC35,128536,Veretillum cynomorium,species,key,BAT-LIST key species (Barcelona BARC_MC3.527),1,Mediterranean Sea
 MC35,128539,Virgularia mirabilis,species,key,BAT-LIST key species (Barcelona BARC_MC3.515),1,Mediterranean Sea
+MC431,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC4321,103509,Molgula,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC4331,117428,Cordylophora caspia,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC4331,117033,Laomedea,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC4332,100730,Edwardsia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC4332,100982,Metridium senile,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC4333,125333,Alcyonium digitatum,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC4333,1608730,Callistephanus rosea,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC434,467576,Einhornia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC435,106215,Balanus crenatus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC435,106210,Semibalanus balanoides,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC436,132736,Halisarca dujardinii,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC438,141579,Macoma balthica,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC438,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
 MC45,125284,Alcyonium,genus,key,BAT-LIST key species (Barcelona BARC_MC4.512),1,Mediterranean Sea
 MC45,125313,Spinimuricea,genus,key,BAT-LIST key species (Barcelona BARC_MC4.512),1,Mediterranean Sea
 MC45,128536,Veretillum cynomorium,species,key,BAT-LIST key species (Barcelona BARC_MC4.513),1,Mediterranean Sea
+MC5311,152302,Hediste diversicolor,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC5311,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC533,137683,Astarte,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC533,137735,Cerastoderma,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC533,141908,Chamelea striatula,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC533,141580,Macoma calcarea,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC533,140430,Mya arenaria,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC533,140431,Mya truncata,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC533,138159,Spisula,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC533,152398,Tridonta borealis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC5331,141579,Macoma balthica,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC5332,138802,Arctica islandica,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC5334,138802,Arctica islandica,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC5336,129413,Ophelia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC5336,130512,Travisia forbesii,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC534,152302,Hediste diversicolor,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC534,129615,Marenzelleria,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC534,131170,Pygospio elegans,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC535,103077,Monoporeia affinis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC536,118100,Chironomidae,family,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC5371,1080,Copepoda,class,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC5371,799,Nematoda,phylum,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC5371,2036,Oligochaeta,subclass,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC5371,1078,Ostracoda,class,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC6,101957,Haploops tenuis,species,typical,OSPAR habitat definition (Haploops habitat),1,North-east Atlantic Ocean
+MC6,101958,Haploops tubicola,species,typical,OSPAR habitat definition (Haploops habitat),1,North-east Atlantic Ocean
+MC6,124933,Ophiura robusta,species,typical,OSPAR habitat definition (Haploops habitat),1,North-east Atlantic Ocean
+MC6,140717,Pseudamussium peslutrae,species,typical,OSPAR habitat definition (Haploops habitat),1,North-east Atlantic Ocean
+MC6216,107729,Callianassa subterranea,species,typical,OSPAR habitat definition (Seapens and burrowing megafauna communities),1,North-east Atlantic Ocean
+MC6216,107726,Calocaris macandreae,species,typical,OSPAR habitat definition (Seapens and burrowing megafauna communities),1,North-east Atlantic Ocean
+MC6216,128506,Funiculina quadrangularis,species,typical,OSPAR habitat definition (Seapens and burrowing megafauna communities),1,North-east Atlantic Ocean
+MC6216,107254,Nephrops norvegicus,species,typical,OSPAR habitat definition (Seapens and burrowing megafauna communities),1,North-east Atlantic Ocean
+MC6216,128517,Pennatula phosphorea,species,typical,OSPAR habitat definition (Seapens and burrowing megafauna communities),1,North-east Atlantic Ocean
+MC6216,128539,Virgularia mirabilis,species,typical,OSPAR habitat definition (Seapens and burrowing megafauna communities),1,North-east Atlantic Ocean
+MC6217,107729,Callianassa subterranea,species,typical,OSPAR habitat definition (Seapens and burrowing megafauna communities),1,North-east Atlantic Ocean
+MC6217,107726,Calocaris macandreae,species,typical,OSPAR habitat definition (Seapens and burrowing megafauna communities),1,North-east Atlantic Ocean
+MC6217,128506,Funiculina quadrangularis,species,typical,OSPAR habitat definition (Seapens and burrowing megafauna communities),1,North-east Atlantic Ocean
+MC6217,107254,Nephrops norvegicus,species,typical,OSPAR habitat definition (Seapens and burrowing megafauna communities),1,North-east Atlantic Ocean
+MC6217,128517,Pennatula phosphorea,species,typical,OSPAR habitat definition (Seapens and burrowing megafauna communities),1,North-east Atlantic Ocean
+MC6217,128539,Virgularia mirabilis,species,typical,OSPAR habitat definition (Seapens and burrowing megafauna communities),1,North-east Atlantic Ocean
+MC63,129615,Marenzelleria,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC631,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC6311,101537,Gammarus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC6311,152302,Hediste diversicolor,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC633,106057,Balanidae,family,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC6331,101447,Haploops,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC6361,128517,Pennatula phosphorea,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC6361,128539,Virgularia mirabilis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC637,138802,Arctica islandica,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC637,137683,Astarte,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC638,129876,Capitella capitata,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC638,152367,Lagis koreni,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC638,131141,Polydora ciliata,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC638,129425,Scoloplos,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC6381,130537,Scoloplos armiger,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC6382,333964,Marenzelleria arctia,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC6382,181523,Marenzelleria neglecta,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC6382,131135,Marenzelleria viridis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC639,103077,Monoporeia affinis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC639,103079,Pontoporeia femorata,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC6391,119034,Saduria entomon,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC63A,123613,Amphiura,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC63A,124373,Brissopsis lyrifera,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC63A,123426,Echinocardium,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC63A,123574,Ophiura,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC63A1,125073,Amphiura chiajei,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC63A1,125080,Amphiura filiformis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC63B,118100,Chironomidae,family,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC63C1,799,Nematoda,phylum,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC63C1,2036,Oligochaeta,subclass,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC63C1,1078,Ostracoda,class,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC63C2,480247,Beggiatoa,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MC641,141433,Abra alba,species,characteristic,EUNIS 2022 description,1,all
+MC642,140389,Bolinus brandaris,species,characteristic,EUNIS 2022 description,1,all
+MC642,107196,Clibanarius erythropus,species,characteristic,EUNIS 2022 description,1,all
+MC642,130585,Paradoneis lyra,species,characteristic,EUNIS 2022 description,1,all
+MC642,231749,Ruditapes decussatus,species,characteristic,EUNIS 2022 description,1,all
+MC642,759450,Thericium vulgatum,species,characteristic,EUNIS 2022 description,1,all
+MC642,107741,Upogebia pusilla,species,characteristic,EUNIS 2022 description,1,all
+MC643,131121,Dipolydora quadrilobata,species,characteristic,EUNIS 2022 description,1,all
+MC643,129884,Heteromastus filiformis,species,characteristic,EUNIS 2022 description,1,all
+MC644,129808,Melinna palmata,species,characteristic,EUNIS 2022 description,1,all
+MC644,140430,Mya arenaria,species,characteristic,EUNIS 2022 description,1,all
+MC644,140302,Spisula subtruncata,species,characteristic,EUNIS 2022 description,1,all
+MC645,125098,Amphiura stepanovi,species,characteristic,EUNIS 2022 description,1,all
+MC645,140461,Modiolula phaseolina,species,characteristic,EUNIS 2022 description,1,all
+MC645,156304,Pachycerianthus solitarius,species,characteristic,EUNIS 2022 description,1,all
+MC645,131573,Terebellides stroemii,species,characteristic,EUNIS 2022 description,1,all
 MC65,125284,Alcyonium,genus,key,BAT-LIST key species (Barcelona BARC_MC6.511),1,Mediterranean Sea
 MC65,123458,Parastichopus,genus,key,BAT-LIST key species (Barcelona BARC_MC6.511),1,Mediterranean Sea
 MC65,128495,Pennatula,genus,key,BAT-LIST key species (Barcelona BARC_MC6.512),1,Mediterranean Sea
@@ -149,12 +880,69 @@ MD15,125311,Paramuricea,genus,key,BAT-LIST key species (Barcelona BARC_MD1.513),
 MD15,111082,Pentapora fascialis,species,key,BAT-LIST key species (Barcelona BARC_MD1.51B),1,Mediterranean Sea
 MD15,383014,Savalia savaglia,species,key,BAT-LIST key species (Barcelona BARC_MD1.517),1,Mediterranean Sea
 MD15,266969,Spongia (Spongia) lamella,species,key,BAT-LIST key species (Barcelona BARC_MD1.512),1,Mediterranean Sea
+MD2211,1245747,Desmophyllum pertusum,species,typical,OSPAR habitat definition (Lophelia pertusa reefs),1,North-east Atlantic Ocean
+MD2211,135209,Madrepora oculata,species,typical,OSPAR habitat definition (Lophelia pertusa reefs),1,North-east Atlantic Ocean
+MD2211,107163,Munida sarsi,species,typical,OSPAR habitat definition (Lophelia pertusa reefs),1,North-east Atlantic Ocean
+MD2211,135168,Solenosmilia variabilis,species,typical,OSPAR habitat definition (Lophelia pertusa reefs),1,North-east Atlantic Ocean
+MD2314,167144,Ephydatia fluviatilis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD2331,140467,Modiolus modiolus,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD2331,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD234,103732,Ciona intestinalis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
 MD25,140467,Modiolus modiolus,species,key,BAT-LIST key species (Barcelona BARC_MD2.52),1,Mediterranean Sea
 MD35,123354,Leptometra,genus,key,BAT-LIST key species (Barcelona BARC_MD3.514),1,Mediterranean Sea
 MD35,138044,Neopycnodonte,genus,key,BAT-LIST key species (Barcelona BARC_MD3.511),1,Mediterranean Sea
+MD4312,103509,Molgula,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD4313,467576,Einhornia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD5311,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD532,138802,Arctica islandica,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD532,118100,Chironomidae,family,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD532,152302,Hediste diversicolor,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD532,129615,Marenzelleria,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD532,103077,Monoporeia affinis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD532,140430,Mya arenaria,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD532,131170,Pygospio elegans,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD5321,138531,Macoma,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD533,1080,Copepoda,class,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD533,799,Nematoda,phylum,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD533,2036,Oligochaeta,subclass,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD533,1078,Ostracoda,class,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD6,101957,Haploops tenuis,species,typical,OSPAR habitat definition (Haploops habitat),1,North-east Atlantic Ocean
+MD6,101958,Haploops tubicola,species,typical,OSPAR habitat definition (Haploops habitat),1,North-east Atlantic Ocean
+MD6,124933,Ophiura robusta,species,typical,OSPAR habitat definition (Haploops habitat),1,North-east Atlantic Ocean
+MD6,140717,Pseudamussium peslutrae,species,typical,OSPAR habitat definition (Haploops habitat),1,North-east Atlantic Ocean
+MD63,129615,Marenzelleria,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD631,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD633,101447,Haploops,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD636,103077,Monoporeia affinis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD636,119034,Saduria entomon,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD6361,128517,Pennatula phosphorea,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD6361,128539,Virgularia mirabilis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD6371,138531,Macoma,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD6372,138802,Arctica islandica,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD6373,130537,Scoloplos armiger,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD6374,333964,Marenzelleria arctia,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD6374,181523,Marenzelleria neglecta,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD6374,131135,Marenzelleria viridis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD6376,103077,Monoporeia affinis,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD6376,103079,Pontoporeia femorata,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD6376,119034,Saduria entomon,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD6377,123613,Amphiura,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD6377,124373,Brissopsis lyrifera,species,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD6377,123426,Echinocardium,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD6377,123574,Ophiura,genus,characteristic,EUNIS 2022 description,1,Baltic Sea
+MD6378,118100,Chironomidae,family,characteristic,EUNIS 2022 description,1,Baltic Sea
 MD65,138044,Neopycnodonte,genus,key,BAT-LIST key species (Barcelona BARC_MD6.513),1,Mediterranean Sea
 MD65,128495,Pennatula,genus,key,BAT-LIST key species (Barcelona BARC_MD6.511),1,Mediterranean Sea
 MD65,128539,Virgularia mirabilis,species,key,BAT-LIST key species (Barcelona BARC_MD6.511),1,Mediterranean Sea
+ME1,730684,Amphisamytha lutzi,species,typical,OSPAR habitat definition (Oceanic ridges with hydrothermal vents/fields),1,North-east Atlantic Ocean
+ME1,140436,Bathymodiolus azoricus,species,typical,OSPAR habitat definition (Oceanic ridges with hydrothermal vents/fields),1,North-east Atlantic Ocean
+ME1,327285,Branchipolynoe seepensis,species,typical,OSPAR habitat definition (Oceanic ridges with hydrothermal vents/fields),1,North-east Atlantic Ocean
+ME1,1245747,Desmophyllum pertusum,species,typical,OSPAR habitat definition (Carbonate mounds),1,North-east Atlantic Ocean
+ME1,180908,Lepetodrilus atlanticus,species,typical,OSPAR habitat definition (Oceanic ridges with hydrothermal vents/fields),1,North-east Atlantic Ocean
+ME1,135209,Madrepora oculata,species,typical,OSPAR habitat definition (Carbonate mounds),1,North-east Atlantic Ocean
+ME1,107541,Mirocaris fortunata,species,typical,OSPAR habitat definition (Oceanic ridges with hydrothermal vents/fields),1,North-east Atlantic Ocean
+ME1,586785,Rimicaris chacei,species,typical,OSPAR habitat definition (Oceanic ridges with hydrothermal vents/fields),1,North-east Atlantic Ocean
+ME1,107542,Rimicaris exoculata,species,typical,OSPAR habitat definition (Oceanic ridges with hydrothermal vents/fields),1,North-east Atlantic Ocean
 ME15,125293,Acanthogorgia,genus,key,BAT-LIST key species (Barcelona BARC_ME1.514),1,Mediterranean Sea
 ME15,103302,Antipathes,genus,key,BAT-LIST key species (Barcelona BARC_ME1.513),1,Mediterranean Sea
 ME15,131774,Axinella,genus,key,BAT-LIST key species (Barcelona BARC_ME1.512),1,Mediterranean Sea
@@ -174,6 +962,16 @@ ME15,106240,Pachylasma giganteum,species,key,BAT-LIST key species (Barcelona BAR
 ME15,103328,Parantipathes larix,species,key,BAT-LIST key species (Barcelona BARC_ME1.513),1,Mediterranean Sea
 ME15,125312,Placogorgia,genus,key,BAT-LIST key species (Barcelona BARC_ME1.514),1,Mediterranean Sea
 ME15,266969,Spongia (Spongia) lamella,species,key,BAT-LIST key species (Barcelona BARC_ME1.512),1,Mediterranean Sea
+ME1511,107163,Munida sarsi,species,typical,OSPAR habitat definition (Lophelia pertusa reefs),1,North-east Atlantic Ocean
+ME1511,135168,Solenosmilia variabilis,species,typical,OSPAR habitat definition (Lophelia pertusa reefs),1,North-east Atlantic Ocean
+ME2211,1245747,Desmophyllum pertusum,species,typical,OSPAR habitat definition (Lophelia pertusa reefs),1,North-east Atlantic Ocean
+ME2211,135209,Madrepora oculata,species,typical,OSPAR habitat definition (Lophelia pertusa reefs),1,North-east Atlantic Ocean
+ME2211,107163,Munida sarsi,species,typical,OSPAR habitat definition (Lophelia pertusa reefs),1,North-east Atlantic Ocean
+ME2211,135168,Solenosmilia variabilis,species,typical,OSPAR habitat definition (Lophelia pertusa reefs),1,North-east Atlantic Ocean
+ME2212,1245747,Desmophyllum pertusum,species,typical,OSPAR habitat definition (Lophelia pertusa reefs),1,North-east Atlantic Ocean
+ME2212,135209,Madrepora oculata,species,typical,OSPAR habitat definition (Lophelia pertusa reefs),1,North-east Atlantic Ocean
+ME2212,107163,Munida sarsi,species,typical,OSPAR habitat definition (Lophelia pertusa reefs),1,North-east Atlantic Ocean
+ME2212,135168,Solenosmilia variabilis,species,typical,OSPAR habitat definition (Lophelia pertusa reefs),1,North-east Atlantic Ocean
 ME25,135159,Desmophyllum dianthus,species,key,BAT-LIST key species (Barcelona BARC_ME2.513),1,Mediterranean Sea
 ME25,132086,Leiodermatium,genus,key,BAT-LIST key species (Barcelona BARC_ME2.512),1,Mediterranean Sea
 ME25,135209,Madrepora oculata,species,key,BAT-LIST key species (Barcelona BARC_ME2.513),1,Mediterranean Sea
@@ -199,12 +997,23 @@ ME65,123354,Leptometra,genus,key,BAT-LIST key species (Barcelona BARC_ME6.516),1
 ME65,135209,Madrepora oculata,species,key,BAT-LIST key species (Barcelona BARC_ME6.514),1,Mediterranean Sea
 ME65,138044,Neopycnodonte,genus,key,BAT-LIST key species (Barcelona BARC_ME6.518),1,Mediterranean Sea
 ME65,128495,Pennatula,genus,key,BAT-LIST key species (Barcelona BARC_ME6.512),1,Mediterranean Sea
+MF1,730684,Amphisamytha lutzi,species,typical,OSPAR habitat definition (Oceanic ridges with hydrothermal vents/fields),1,North-east Atlantic Ocean
+MF1,140436,Bathymodiolus azoricus,species,typical,OSPAR habitat definition (Oceanic ridges with hydrothermal vents/fields),1,North-east Atlantic Ocean
+MF1,327285,Branchipolynoe seepensis,species,typical,OSPAR habitat definition (Oceanic ridges with hydrothermal vents/fields),1,North-east Atlantic Ocean
+MF1,1245747,Desmophyllum pertusum,species,typical,OSPAR habitat definition (Carbonate mounds),1,North-east Atlantic Ocean
+MF1,180908,Lepetodrilus atlanticus,species,typical,OSPAR habitat definition (Oceanic ridges with hydrothermal vents/fields),1,North-east Atlantic Ocean
+MF1,135209,Madrepora oculata,species,typical,OSPAR habitat definition (Carbonate mounds),1,North-east Atlantic Ocean
+MF1,107541,Mirocaris fortunata,species,typical,OSPAR habitat definition (Oceanic ridges with hydrothermal vents/fields),1,North-east Atlantic Ocean
+MF1,586785,Rimicaris chacei,species,typical,OSPAR habitat definition (Oceanic ridges with hydrothermal vents/fields),1,North-east Atlantic Ocean
+MF1,107542,Rimicaris exoculata,species,typical,OSPAR habitat definition (Oceanic ridges with hydrothermal vents/fields),1,North-east Atlantic Ocean
 MF15,267373,Dendrobrachia,genus,key,BAT-LIST key species (Barcelona BARC_MF1.512),1,Mediterranean Sea
 MF15,135110,Dendrophyllia,genus,key,BAT-LIST key species (Barcelona BARC_MF1.513),1,Mediterranean Sea
 MF15,135159,Desmophyllum dianthus,species,key,BAT-LIST key species (Barcelona BARC_MF1.513),1,Mediterranean Sea
 MF15,1245747,Desmophyllum pertusum,species,key,BAT-LIST key species (Barcelona BARC_MF1.513),1,Mediterranean Sea
 MF15,138149,Lucinoma,genus,key,BAT-LIST key species (Barcelona BARC_MF1.514),1,Mediterranean Sea
 MF15,135209,Madrepora oculata,species,key,BAT-LIST key species (Barcelona BARC_MF1.513),1,Mediterranean Sea
+MF1511,107163,Munida sarsi,species,typical,OSPAR habitat definition (Lophelia pertusa reefs),1,North-east Atlantic Ocean
+MF1511,135168,Solenosmilia variabilis,species,typical,OSPAR habitat definition (Lophelia pertusa reefs),1,North-east Atlantic Ocean
 MF25,135110,Dendrophyllia,genus,key,BAT-LIST key species (Barcelona BARC_MF2.511Facies),1,Mediterranean Sea
 MF25,135159,Desmophyllum dianthus,species,key,BAT-LIST key species (Barcelona BARC_MF2.511Facies),1,Mediterranean Sea
 MF25,1245747,Desmophyllum pertusum,species,key,BAT-LIST key species (Barcelona BARC_MF2.511Facies),1,Mediterranean Sea
@@ -212,4 +1021,13 @@ MF25,135209,Madrepora oculata,species,key,BAT-LIST key species (Barcelona BARC_M
 MF65,128506,Funiculina quadrangularis,species,key,BAT-LIST key species (Barcelona BARC_MF6.514),1,Mediterranean Sea
 MF65,125373,Isidella elongata,species,key,BAT-LIST key species (Barcelona BARC_MF6.512),1,Mediterranean Sea
 MF65,128495,Pennatula,genus,key,BAT-LIST key species (Barcelona BARC_MF6.514),1,Mediterranean Sea
+MG1,730684,Amphisamytha lutzi,species,typical,OSPAR habitat definition (Oceanic ridges with hydrothermal vents/fields),1,North-east Atlantic Ocean
+MG1,140436,Bathymodiolus azoricus,species,typical,OSPAR habitat definition (Oceanic ridges with hydrothermal vents/fields),1,North-east Atlantic Ocean
+MG1,327285,Branchipolynoe seepensis,species,typical,OSPAR habitat definition (Oceanic ridges with hydrothermal vents/fields),1,North-east Atlantic Ocean
+MG1,1245747,Desmophyllum pertusum,species,typical,OSPAR habitat definition (Carbonate mounds),1,North-east Atlantic Ocean
+MG1,180908,Lepetodrilus atlanticus,species,typical,OSPAR habitat definition (Oceanic ridges with hydrothermal vents/fields),1,North-east Atlantic Ocean
+MG1,135209,Madrepora oculata,species,typical,OSPAR habitat definition (Carbonate mounds),1,North-east Atlantic Ocean
+MG1,107541,Mirocaris fortunata,species,typical,OSPAR habitat definition (Oceanic ridges with hydrothermal vents/fields),1,North-east Atlantic Ocean
+MG1,586785,Rimicaris chacei,species,typical,OSPAR habitat definition (Oceanic ridges with hydrothermal vents/fields),1,North-east Atlantic Ocean
+MG1,107542,Rimicaris exoculata,species,typical,OSPAR habitat definition (Oceanic ridges with hydrothermal vents/fields),1,North-east Atlantic Ocean
 MG65,125373,Isidella elongata,species,key,BAT-LIST key species (Barcelona BARC_MG6.512),1,Mediterranean Sea

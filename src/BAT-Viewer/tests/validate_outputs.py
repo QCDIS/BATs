@@ -110,6 +110,51 @@ def check_run(run: Path, online: bool):
         check(f"[{tag}] cleaning log {srcname}: downloaded - removed = kept",
               first - int(d["removed"].sum()) == int(d["remaining"].iloc[-1]))
 
+    # ---- policy modules (when they ran)
+    tol = 1e-6 + 0.005 * site_km2
+    g = run / "msfd_species_groups.csv"
+    if g.exists():
+        grp = pd.read_csv(g)
+        check(f"[{tag}] MSFD D1 groups add up to the inventory", int(grp["species"].sum()) == len(inv),
+              f"{int(grp['species'].sum())} vs {len(inv)}")
+        cyc = pd.read_csv(run / "nis_per_cycle.csv")
+        nis_here = nis[nis["nis_status"] == "alien in region"]
+        check(f"[{tag}] MSFD D2 cycles add up to the NIS in region", int(cyc["nis_first_recorded"].sum()) ==
+              len(nis_here), f"{int(cyc['nis_first_recorded'].sum())} vs {len(nis_here)}")
+        check(f"[{tag}] MSFD D2 record counts per cycle = records", int(cyc["records_all_species"].sum()) == len(occ))
+        b = pd.read_csv(run / "msfd_broad_habitats.csv")
+        check(f"[{tag}] MSFD D6 broad habitat area = mapped EUNIS area",
+              abs(b["area_km2"].sum() - hab.loc[hab["code"] != "unmapped", "area_km2"].sum()) < 1e-6)
+    for name, cols in (("nrl_habitat_groups.csv", ["area_eunis_km2", "area_possible_km2", "area_mapped_km2"]),
+                       ("annex1_maps.csv", ["area_mapped_km2", "area_high_km2"]), ("pressures.csv", ["area_km2"]),
+                       ("wfd_water_bodies.csv", ["overlap_km2"]), ("survey_habitats.csv", ["area_km2"])):
+        f = run / name
+        if f.exists():
+            t = pd.read_csv(f)
+            ok = all((t[c].fillna(0) <= site_km2 + tol).all() and (t[c].fillna(0) >= 0).all() for c in cols if c in t)
+            check(f"[{tag}] {name}: every area within 0 and the site area", ok)
+    nr = run / "nrl_habitat_groups.csv"
+    if nr.exists():
+        t = pd.read_csv(nr)
+        check(f"[{tag}] NRR: possible area >= EUNIS area for every group",
+              bool((t["area_possible_km2"] + 1e-9 >= t["area_eunis_km2"]).all()))
+    gb = run / "gbf_indicators.csv"
+    nat_csv = DATA / "national_marine_areas.csv"
+    if gb.exists() and nat_csv.exists():
+        t = pd.read_csv(gb).set_index("indicator")
+        nat = pd.read_csv(nat_csv).set_index("country").loc[code[:2]]
+        key = "Site area as share of the national EEZ"
+        if key in t.index:
+            check(f"[{tag}] GBF: site share of the EEZ recomputed", abs(float(t.loc[key, "value"]) -
+                                                                        100 * s["site"]["area_km2"] / nat["eez_km2"]) < 1e-6)
+    sdf = run / "sdf_species.csv"
+    if sdf.exists() and sdf.stat().st_size > 1:
+        t = pd.read_csv(sdf)
+        rec_names = set(inv["species"].str.lower())
+        okr = t[t["status"] == "reported and recorded"]["species"].str.lower().isin(rec_names).all()
+        okn = ~t[t["status"] == "reported, not recorded"]["species"].str.lower().isin(rec_names).any()
+        check(f"[{tag}] SDF comparison statuses consistent with the inventory", bool(okr and okn))
+
     dash = json.loads((run / "dashboard.json").read_text(encoding="utf-8"))
     k = s["kpis"]
     check(f"[{tag}] dashboard KPIs match summary", [x["value"] for x in dash["kpis"]][1:3] ==
@@ -158,6 +203,8 @@ def main(argv=None) -> int:
                 bj = json.loads(b.read_text(encoding="utf-8"))
                 check(f"[{c}] brief has the four milestone sections",
                       [x["milestone"] for x in bj["sections"]] == ["MS24", "MS25", "MS26", "MS27"])
+                check(f"[{c}] brief: all four milestone sections have results",
+                      [x["status"] for x in bj["sections"]] == ["done"] * 4)
     if a.ui:
         for c in codes:
             h = Path(a.ui) / f"{c}_dashboard.html"

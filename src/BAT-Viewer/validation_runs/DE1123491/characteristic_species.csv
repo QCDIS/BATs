@@ -1,1 +1,246 @@
-eunis_code,aphiaid,scientific_name,rank,roles,sources,n_sources,region,class_code,recorded_site,records_site,last_year,recorded_in_class
+eunis_code,aphiaid,scientific_name,rank,roles,sources,n_sources,region,class_code,match_level,recorded_site,records_site,last_year,recorded_in_class
+MB531,416209,Phragmites australis,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,True,16,2025,False
+MB5312,382429,Schoenoplectus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB532,179048,Charales,order,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB532,588573,Stuckenia pectinata,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB532,416221,Zannichellia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB532,495077,Zostera marina,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB5321,416212,Potamogeton perfoliatus,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB5322,234030,Ruppia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB5322,145796,Zostera noltei,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB5323,593221,Myriophyllum sibiricum,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB5323,416205,Myriophyllum spicatum,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB5324,399466,Chara aspera,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB5324,399467,Chara baltica,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB5324,416187,Tolypella nidifica,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB5325,416207,Najas marina,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB5326,1263620,Ranunculus peltatus,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB5328,593122,Eleocharis acicularis,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB5328,715995,Eleocharis parvula,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB5328,577518,Eleocharis uniglumis,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB533,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,True,0,,False
+MB534,416204,Ceratophyllum demersum,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB534,145620,Furcellaria lumbricalis,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB535,145722,Chorda filum,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB535,145723,Halosiphon tomentosus,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB5352,144303,Vaucheria,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB537,137683,Astarte,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB537,137735,Cerastoderma,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,True,0,,False
+MB537,141908,Chamelea striatula,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB537,141580,Macoma calcarea,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,True,1,2009,False
+MB537,140430,Mya arenaria,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,True,27,2025,False
+MB537,140431,Mya truncata,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,True,2,2005,False
+MB537,138159,Spisula,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB537,152398,Tridonta borealis,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,True,6,2015,False
+MB5371,138531,Macoma,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,True,0,,False
+MB5372,138998,Cerastoderma edule,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,True,17,2025,True
+MB5372,138999,Cerastoderma glaucum,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB5373,138802,Arctica islandica,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,True,17,2015,False
+MB538,152302,Hediste diversicolor,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,True,10,2016,False
+MB538,129615,Marenzelleria,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB538,131170,Pygospio elegans,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,True,13,2015,False
+MB5381,129413,Ophelia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB5381,129678,Streptosyllis,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,True,0,,False
+MB5381,136239,Tanaissus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB5381,130512,Travisia forbesii,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB5382,129868,Arenicola marina,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,True,4,2016,False
+MB539,103068,Bathyporeia pilosa,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB539,118474,Cyathura carinata,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB539,102317,Haustorius arenarius,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB539,103077,Monoporeia affinis,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB539,2036,Oligochaeta,subclass,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MB53A,118100,Chironomidae,family,characteristic,EUNIS 2022 description,1,Baltic Sea,MB53,sub-type,False,0,,False
+MC63,129615,Marenzelleria,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,class or parent,False,0,,False
+MC631,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,True,0,,False
+MC6311,101537,Gammarus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,False,0,,False
+MC6311,152302,Hediste diversicolor,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,True,10,2016,False
+MC633,106057,Balanidae,family,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,False,0,,False
+MC6331,101447,Haploops,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,False,0,,False
+MC6361,128517,Pennatula phosphorea,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,False,0,,False
+MC6361,128539,Virgularia mirabilis,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,False,0,,False
+MC637,138802,Arctica islandica,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,True,17,2015,False
+MC637,137683,Astarte,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,False,0,,False
+MC638,129876,Capitella capitata,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,True,8,2016,False
+MC638,152367,Lagis koreni,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,True,42,2016,False
+MC638,131141,Polydora ciliata,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,True,6,2014,False
+MC638,129425,Scoloplos,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,True,0,,False
+MC6381,130537,Scoloplos armiger,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,True,16,2016,False
+MC6382,333964,Marenzelleria arctia,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,False,0,,False
+MC6382,181523,Marenzelleria neglecta,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,False,0,,False
+MC6382,131135,Marenzelleria viridis,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,False,0,,False
+MC639,103077,Monoporeia affinis,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,False,0,,False
+MC639,103079,Pontoporeia femorata,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,True,2,2016,False
+MC6391,119034,Saduria entomon,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,False,0,,False
+MC63A,123613,Amphiura,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,False,0,,False
+MC63A,124373,Brissopsis lyrifera,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,False,0,,False
+MC63A,123426,Echinocardium,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,False,0,,False
+MC63A,123574,Ophiura,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,True,0,,False
+MC63A1,125073,Amphiura chiajei,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,False,0,,False
+MC63A1,125080,Amphiura filiformis,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,False,0,,False
+MC63B,118100,Chironomidae,family,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,False,0,,False
+MC63C1,799,Nematoda,phylum,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,False,0,,False
+MC63C1,2036,Oligochaeta,subclass,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,False,0,,False
+MC63C1,1078,Ostracoda,class,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,False,0,,False
+MC63C2,480247,Beggiatoa,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MC63,sub-type,False,0,,False
+MC5311,152302,Hediste diversicolor,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC53,sub-type,True,10,2016,False
+MC5311,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MC53,sub-type,True,0,,False
+MC533,137683,Astarte,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MC53,sub-type,False,0,,False
+MC533,137735,Cerastoderma,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MC53,sub-type,True,0,,False
+MC533,141908,Chamelea striatula,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC53,sub-type,False,0,,False
+MC533,141580,Macoma calcarea,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC53,sub-type,True,1,2009,False
+MC533,140430,Mya arenaria,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC53,sub-type,True,27,2025,False
+MC533,140431,Mya truncata,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC53,sub-type,True,2,2005,False
+MC533,138159,Spisula,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MC53,sub-type,False,0,,False
+MC533,152398,Tridonta borealis,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC53,sub-type,True,6,2015,False
+MC5331,141579,Macoma balthica,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC53,sub-type,True,15,2016,False
+MC5332,138802,Arctica islandica,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC53,sub-type,True,17,2015,False
+MC5336,129413,Ophelia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MC53,sub-type,False,0,,False
+MC5336,130512,Travisia forbesii,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC53,sub-type,False,0,,False
+MC534,129615,Marenzelleria,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MC53,sub-type,False,0,,False
+MC534,131170,Pygospio elegans,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC53,sub-type,True,13,2015,False
+MC535,103077,Monoporeia affinis,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC53,sub-type,False,0,,False
+MC536,118100,Chironomidae,family,characteristic,EUNIS 2022 description,1,Baltic Sea,MC53,sub-type,False,0,,False
+MC5371,1080,Copepoda,class,characteristic,EUNIS 2022 description,1,Baltic Sea,MC53,sub-type,False,0,,False
+MC5371,799,Nematoda,phylum,characteristic,EUNIS 2022 description,1,Baltic Sea,MC53,sub-type,False,0,,False
+MC5371,2036,Oligochaeta,subclass,characteristic,EUNIS 2022 description,1,Baltic Sea,MC53,sub-type,False,0,,False
+MC5371,1078,Ostracoda,class,characteristic,EUNIS 2022 description,1,Baltic Sea,MC53,sub-type,False,0,,False
+MB63,179048,Charales,order,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,class or parent,False,0,,False
+MB631,399472,Chara tomentosa,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB631,181566,Dreissena polymorpha,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB631,101537,Gammarus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB631,152302,Hediste diversicolor,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,True,10,2016,False
+MB631,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,True,0,,False
+MB631,416207,Najas marina,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB631,416209,Phragmites australis,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,True,16,2025,False
+MB631,416212,Potamogeton perfoliatus,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB631,588573,Stuckenia pectinata,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB631,153994,Valvata,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB6312,382429,Schoenoplectus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB632,416205,Myriophyllum spicatum,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB6322,416222,Zannichellia palustris,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB6322,145796,Zostera noltei,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB6323,593221,Myriophyllum sibiricum,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB6324,399466,Chara aspera,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB6324,399470,Chara horrida,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB6324,416187,Tolypella nidifica,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB6326,1263620,Ranunculus peltatus,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB6327,495077,Zostera marina,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB635,145620,Furcellaria lumbricalis,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB6354,416204,Ceratophyllum demersum,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB6355,664371,Aegagropila brownii,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB638,138802,Arctica islandica,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,True,17,2015,False
+MB638,137683,Astarte,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB6383,160333,Unionidae,family,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB6384,138474,Abra,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,True,0,,False
+MB639,129876,Capitella capitata,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,True,8,2016,False
+MB639,152367,Lagis koreni,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,True,42,2016,False
+MB639,129615,Marenzelleria,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB639,131141,Polydora ciliata,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,True,6,2014,False
+MB639,129425,Scoloplos,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,True,0,,False
+MB6391,333964,Marenzelleria arctia,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB6391,181523,Marenzelleria neglecta,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB6391,131135,Marenzelleria viridis,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB63A,103077,Monoporeia affinis,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB63A,103079,Pontoporeia femorata,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,True,2,2016,False
+MB63A1,119034,Saduria entomon,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB63A2,148594,Apocorophium lacustre,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB63A2,102101,Corophium volutator,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB63B,123613,Amphiura,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB63B,124373,Brissopsis lyrifera,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB63B,123426,Echinocardium,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB63B,123574,Ophiura,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,True,0,,False
+MB63C,118100,Chironomidae,family,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB63D1,799,Nematoda,phylum,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB63D1,2036,Oligochaeta,subclass,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MB63D1,1078,Ostracoda,class,characteristic,EUNIS 2022 description,1,Baltic Sea,MB63,sub-type,False,0,,False
+MC331,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MC33,sub-type,True,0,,False
+MC3331,137683,Astarte,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MC33,sub-type,False,0,,False
+MC3331,141580,Macoma calcarea,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC33,sub-type,True,1,2009,False
+MC3331,140431,Mya truncata,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC33,sub-type,True,2,2005,False
+MC3331,138159,Spisula,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MC33,sub-type,False,0,,False
+MC3332,129413,Ophelia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MC33,sub-type,False,0,,False
+MC3332,129678,Streptosyllis,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MC33,sub-type,True,0,,False
+MC3332,136239,Tanaissus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MC33,sub-type,False,0,,False
+MC3332,130512,Travisia forbesii,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MC33,sub-type,False,0,,False
+MC3361,799,Nematoda,phylum,characteristic,EUNIS 2022 description,1,Baltic Sea,MC33,sub-type,False,0,,False
+MC3361,2036,Oligochaeta,subclass,characteristic,EUNIS 2022 description,1,Baltic Sea,MC33,sub-type,False,0,,False
+MC3361,1078,Ostracoda,class,characteristic,EUNIS 2022 description,1,Baltic Sea,MC33,sub-type,False,0,,False
+MB331,416209,Phragmites australis,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,True,16,2025,False
+MB3312,382429,Schoenoplectus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB332,179048,Charales,order,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB332,588573,Stuckenia pectinata,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB332,416221,Zannichellia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB332,495077,Zostera marina,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB3321,416212,Potamogeton perfoliatus,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB3322,234031,Ruppia maritima,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB3322,416222,Zannichellia palustris,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB3322,145796,Zostera noltei,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB3323,399466,Chara aspera,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB3323,399470,Chara horrida,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB3324,416215,Ranunculus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,True,0,,False
+MB333,144129,Fucus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,True,0,,False
+MB333,145620,Furcellaria lumbricalis,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB3331,235808,Fucus radicans,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB3331,145546,Fucus serratus,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,True,3,2025,False
+MB3331,145548,Fucus vesiculosus,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,True,7,2025,False
+MB3333,145654,Coccotylus truncatus,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB3333,144169,Phyllophora,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB3334,234483,Saccharina latissima,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB3335,143853,Polysiphonia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB334,292676,Fontinalis,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB335,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,True,0,,False
+MB337,145722,Chorda filum,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB337,145723,Halosiphon tomentosus,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB339,103068,Bathyporeia pilosa,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB339,152302,Hediste diversicolor,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,True,10,2016,False
+MB3391,182698,Bithynia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB3391,120,Hydrobiidae,family,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB3391,248262,Radix,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB3391,153531,Theodoxus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB3392,421139,Amphibalanus improvisus,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,True,2,2025,False
+MB33A,141580,Macoma calcarea,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,True,1,2009,False
+MB33A1,137683,Astarte,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB33A1,140431,Mya truncata,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,True,2,2005,False
+MB33A1,138159,Spisula,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB33A2,129413,Ophelia,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB33A2,136239,Tanaissus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB33C1,123613,Amphiura,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB33C1,124373,Brissopsis lyrifera,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB33C1,123426,Echinocardium,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB33C1,123574,Ophiura,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,True,0,,False
+MB33D,118100,Chironomidae,family,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB33E1,799,Nematoda,phylum,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB33E1,2036,Oligochaeta,subclass,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MB33E1,1078,Ostracoda,class,characteristic,EUNIS 2022 description,1,Baltic Sea,MB33,sub-type,False,0,,False
+MD63,129615,Marenzelleria,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MD63,class or parent,False,0,,False
+MD631,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MD63,sub-type,True,0,,False
+MD633,101447,Haploops,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MD63,sub-type,False,0,,False
+MD636,103077,Monoporeia affinis,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MD63,sub-type,False,0,,False
+MD636,119034,Saduria entomon,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MD63,sub-type,False,0,,False
+MD6361,128517,Pennatula phosphorea,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MD63,sub-type,False,0,,False
+MD6361,128539,Virgularia mirabilis,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MD63,sub-type,False,0,,False
+MD6371,138531,Macoma,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MD63,sub-type,True,0,,False
+MD6372,138802,Arctica islandica,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MD63,sub-type,True,17,2015,False
+MD6373,130537,Scoloplos armiger,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MD63,sub-type,True,16,2016,False
+MD6374,333964,Marenzelleria arctia,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MD63,sub-type,False,0,,False
+MD6374,181523,Marenzelleria neglecta,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MD63,sub-type,False,0,,False
+MD6374,131135,Marenzelleria viridis,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MD63,sub-type,False,0,,False
+MD6376,103079,Pontoporeia femorata,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MD63,sub-type,True,2,2016,False
+MD6377,123613,Amphiura,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MD63,sub-type,False,0,,False
+MD6377,124373,Brissopsis lyrifera,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MD63,sub-type,False,0,,False
+MD6377,123426,Echinocardium,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MD63,sub-type,False,0,,False
+MD6377,123574,Ophiura,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MD63,sub-type,True,0,,False
+MD6378,118100,Chironomidae,family,characteristic,EUNIS 2022 description,1,Baltic Sea,MD63,sub-type,False,0,,False
+MD5311,138228,Mytilus,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MD53,sub-type,True,0,,False
+MD532,138802,Arctica islandica,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MD53,sub-type,True,17,2015,False
+MD532,118100,Chironomidae,family,characteristic,EUNIS 2022 description,1,Baltic Sea,MD53,sub-type,False,0,,False
+MD532,152302,Hediste diversicolor,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MD53,sub-type,True,10,2016,False
+MD532,129615,Marenzelleria,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MD53,sub-type,False,0,,False
+MD532,103077,Monoporeia affinis,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MD53,sub-type,False,0,,False
+MD532,140430,Mya arenaria,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MD53,sub-type,True,27,2025,False
+MD532,131170,Pygospio elegans,species,characteristic,EUNIS 2022 description,1,Baltic Sea,MD53,sub-type,True,13,2015,False
+MD5321,138531,Macoma,genus,characteristic,EUNIS 2022 description,1,Baltic Sea,MD53,sub-type,True,0,,False
+MD533,1080,Copepoda,class,characteristic,EUNIS 2022 description,1,Baltic Sea,MD53,sub-type,False,0,,False
+MD533,799,Nematoda,phylum,characteristic,EUNIS 2022 description,1,Baltic Sea,MD53,sub-type,False,0,,False
+MD533,2036,Oligochaeta,subclass,characteristic,EUNIS 2022 description,1,Baltic Sea,MD53,sub-type,False,0,,False
+MD533,1078,Ostracoda,class,characteristic,EUNIS 2022 description,1,Baltic Sea,MD53,sub-type,False,0,,False

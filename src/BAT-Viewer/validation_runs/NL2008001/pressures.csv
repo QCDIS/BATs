@@ -1,0 +1,4 @@
+pressure,layer,features,area_km2,length_km,share_pct,examples,geometry
+Aggregate extraction areas,emodnet:aggregateareas,1,147.626,0,3.11,E1,Polygon
+Pipelines,emodnet:pipelines,7,0,195.62,0,Franpipe; Wintershall (C); Wintershall (LG); Zeepipe l,LineString/MultiLineString
+Offshore platforms,emodnet:platforms,5,0,0,0,A-18; A12 Central Processing Platform; B13-A; Sidetap A6-F3; ZEEPIPE-SCP,Point

@@ -47,13 +47,97 @@
     "checklist_modified": "2025-09-30"
   },
   "characteristic": {
-    "input_rows": 278,
-    "merged_rows": 214,
-    "eunis_codes": 30,
-    "species": 92,
+    "input_rows": 1385,
+    "merged_rows": 1032,
+    "eunis_codes": 341,
+    "species": 380,
     "by_region": {
-      "Mediterranean Sea": 213,
-      "all": 1
+      "Baltic Sea": 484,
+      "Mediterranean Sea": 243,
+      "North-east Atlantic Ocean": 181,
+      "all": 124
+    },
+    "by_source": {
+      "EUNIS 2022 description": 763,
+      "OSPAR habitat definition": 344,
+      "BAT-LIST key species": 278
+    },
+    "unmatched_names": 70
+  },
+  "nrr": {
+    "annex2_rows": 231,
+    "groups": {
+      "1": "Seagrass beds",
+      "2": "Macroalgal forests",
+      "3": "Shellfish beds",
+      "4": "Maerl beds",
+      "5": "Sponge, coral and coralligenous beds",
+      "6": "Vents and seeps",
+      "7": "Soft sediments (not deeper than 1 000 metres of depth)"
+    },
+    "annex3_species": 23,
+    "annex3_with_aphiaid": 23
+  },
+  "red_lists": {
+    "habitat_rows": 499,
+    "habitat_eunis_codes": 432,
+    "species": 11670,
+    "species_groups": {
+      "Bees": 1965,
+      "Plants": 1826,
+      "Terrestrial_Molluscs": 1234,
+      "Marine_Fishes": 1220,
+      "Grasshoppers_Locusts_Crickets": 1082,
+      "Freshwater_Molluscs": 868,
+      "Saproxylic_Beetles": 693,
+      "Birds": 533,
+      "Freshwater_Fishes": 532,
+      "Butterflies": 483,
+      "Medicinal_Plants": 400,
+      "Mammals": 261,
+      "Amphibians_Reptiles": 237,
+      "Lycopods_Ferns": 194,
+      "Dragonflies": 142
     }
+  },
+  "nis_baselines": {
+    "jrc_rows": 3088,
+    "jrc_areas": {
+      "Aegean-Levantine Sea": 791,
+      "Western Mediterranean Sea": 344,
+      "Greater North Sea": 314,
+      "Ionian Sea and the Central Mediterranean Sea": 307,
+      "Bay of Biscay and the Iberian Coast": 277,
+      "Black Sea": 266,
+      "Macaronesia": 238,
+      "Baltic Sea": 220,
+      "Adriatic Sea": 216,
+      "Celtic Seas": 115
+    },
+    "jrc_status": {
+      "non-indigenous": 2877,
+      "cryptogenic": 54,
+      "questionable": 36,
+      "pathogen/parasite": 33,
+      "range expanding": 28,
+      "native/partly native": 19,
+      "absent": 18,
+      "microalgae": 11,
+      "DD": 1,
+      "rnon-indigenousnge-expnon-indigenousnding": 1
+    },
+    "easin_species": 2265
+  },
+  "sdf": {
+    "species": {
+      "rows": 8092,
+      "sites": 337,
+      "url": "http://web.archive.org/web/20260926165152id_/https://sdi.eea.europa.eu/datashare/s/9k9273NTdWo89KW/download?path=%2FCSV%20files&files=Natura2000_end2023_SPECIES.csv"
+    },
+    "habitats": "not available (EEA services unavailable); the module reports this table as pending"
+  },
+  "national_areas": {
+    "countries": 22,
+    "eu_n2k_marine_share_pct": 9.66
   }
 }

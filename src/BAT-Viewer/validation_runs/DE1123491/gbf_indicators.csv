@@ -1,0 +1,12 @@
+target,indicator,value,unit,note
+T3 (30x30),Site area as share of the national EEZ,0.2164209077,%,Marine Regions EEZ v12
+T3 (30x30),Site area as share of the national marine Natura 2000 network,0.4813356775,%,"union of all sites with a marine part, clipped to the EEZ"
+T3 (30x30),National marine Natura 2000 network as share of the EEZ,44.96,%,Natura 2000 only; other designations (CDDA) not included
+T4 / A.3,Recorded species assessed in the European Red Lists,92,species,EEA European Red Lists 2006-2017
+T4 / A.3,"Recorded species threatened in Europe (CR, EN, VU)",10,species,"Anser erythropus, Aythya marila, Calidris ferruginea, Clangula hyemalis, Haematopus ostralegus, Melanitta fusca, Numenius arquata, Phocoena phocoena, Rissa tridactyla, Somateria mollissima"
+T6,NIS first recorded in the latest assessment cycle,1,species,cycle 2024-2029
+T6,Non-indigenous species recorded (alien in region),6,species,WoRMS/WRiMS
+T2 (restoration),Area of NRR Annex II habitat groups in the site,144.5343828,km²,EUNIS classes or habitat-specific maps; groups can overlap
+T21 (data),Records after cleaning,10503,records,
+T21 (data),Years with records,26,of 26,
+T21 (data),Datasets,29,datasets,

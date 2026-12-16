@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# render_ui.R - render the BAT-Viewer UI (R + leaflet + Quarto, modelled on BAT-Output/render_dashboard.R).
+# render_ui.R - render the BAT-Viewer UI (R + leaflet + Quarto, modelled on BAT-Output/render_dashboard.R). # nolint: line_length_linter.
 #
 # For each site_viewer.py output folder it renders
 #   <SITE>_dashboard.html  self-contained site dashboard (data, maps and the brief PDF embedded)

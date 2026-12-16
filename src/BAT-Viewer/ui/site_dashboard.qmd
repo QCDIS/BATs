@@ -6,6 +6,7 @@ format:
     theme: [cosmo, assets/theme.scss]
     embed-resources: true
     nav-buttons: []
+    include-after-body: assets/table_map_link.html
 params:
   data: "dashboard.json"
   brief: ""
@@ -51,6 +52,9 @@ dt <- function(df, order_col = NULL, escape = TRUE, page = FALSE) {
   datatable(df, rownames = FALSE, escape = escape, class = "metrics compact", fillContainer = FALSE,
             extensions = "Buttons", options = opts)
 }
+mt <- function(m, t) tbl(d$module_tables[[m]][[t]])   # a table of a policy module (empty when not run)
+col <- function(df, n, default = "") if (n %in% names(df)) df[[n]] else rep(default, nrow(df))
+pending <- function(...) tags$div(class = "planned", tags$b("Pending data. "), ...)
 italic <- function(x) sprintf("<i>%s</i>", htmlEscape(x))
 planned <- function(...) tags$div(class = "planned", tags$b("Planned module. "), ...)
 note <- function(...) tags$div(class = "confidence", ...)
@@ -133,8 +137,8 @@ box(
 ### Column {width=55%}
 
 ```{r}
-#| title: EUSeaMap EUNIS habitat types (Annex I candidates as a switchable layer)
-site_map(d, raw, show = c("habitats", "annex"))
+#| title: EUSeaMap EUNIS habitat types, with Annex I maps, survey maps and crosswalk candidates as layers
+site_map(d, raw, show = c("habitats", "annex", "annex1maps", "survey"))
 ```
 
 ### Column {.tabset width=45%}
@@ -146,7 +150,8 @@ if (nrow(h)) {
   show <- data.frame(Code = sprintf('<span class="swatch" style="background:%s"></span>%s', h$color, htmlEscape(h$code)),
                      Habitat = htmlEscape(h$habitat), `Area (km²)` = round(h$area_km2, 2),
                      `Share (%)` = round(h$share_pct, 1), Biozone = h$biozone, Substrate = h$substrate,
-                     Species = h$species, Records = h$occurrences, check.names = FALSE)
+                     `Red List (EU28+)` = col(h, "rl_eu28plus"), Species = h$species, Records = h$occurrences,
+                     check.names = FALSE)
   dt(show, order_col = 2, escape = FALSE)
 } else tags$p("No EUSeaMap polygons for this site.")
 ```
@@ -155,14 +160,28 @@ if (nrow(h)) {
 #| title: Annex I candidates
 a <- tbl(d$annex1$types)
 box(
-  note("From the EEA EUNIS 2022 ↔ Annex I crosswalk, which has no relationship types. 'Single' area: EUNIS classes",
-       "with this type as their only Annex I candidate; 'max' area: all classes that list it. Candidates are not",
-       "confirmed occurrences."),
+  note("Where EMODnet holds an Annex I habitat map of the area, its mapped area is the main figure (decision E);",
+       "otherwise the EEA EUNIS 2022 ↔ Annex I crosswalk gives candidates. The crosswalk has no relationship types:",
+       "'single' area = EUNIS classes with this type as their only candidate, 'max' = all classes that list it."),
   if (nrow(a)) dt(data.frame(Code = a$code, `Annex I habitat type` = a$habitat,
-                             Priority = ifelse(a$priority, "*", ""), `Single (km²)` = round(a$area_single_km2, 2),
-                             `Max (km²)` = round(a$area_max_km2, 2), EUNIS = a$eunis, Match = a$match,
-                             `Not inferable` = a$not_inferable, check.names = FALSE), order_col = 4)
+                             Priority = ifelse(a$priority, "*", ""), `Mapped (km²)` = round(col(a, "area_mapped_km2", 0), 2),
+                             `High confidence (km²)` = round(col(a, "area_high_km2", 0), 2),
+                             `Main source` = col(a, "main_source"), `Crosswalk max (km²)` = round(a$area_max_km2, 2),
+                             Match = a$match, `Not inferable` = a$not_inferable, Maps = col(a, "maps"),
+                             check.names = FALSE), order_col = 3)
   else tags$p("The crosswalk gives no Annex I type for the EUNIS classes mapped in this site."))
+```
+
+```{r}
+#| title: Survey habitat maps
+sv <- mt("survey", "survey_habitats")
+box(
+  note("EMODnet habitat maps from surveys (EUNIS 2019), a second habitat source next to EUSeaMap. 'Agreement' is the",
+       "share of the surveyed area where EUSeaMap gives the same level-3 EUNIS code."),
+  if (nrow(sv)) dt(data.frame(EUNIS = sv$code, `Area (km²)` = round(sv$area_km2, 2),
+                              `Agreement with EUSeaMap (%)` = round(sv$agreement_with_euseamap_pct, 1), Maps = sv$maps,
+                              check.names = FALSE), order_col = 1)
+  else tags$p("No EMODnet survey habitat map covers this site."))
 ```
 
 ```{r}
@@ -181,16 +200,16 @@ cs <- tbl(d$characteristic$summary)
 sp <- tbl(d$characteristic$species)
 if (nrow(sp)) {
   box(
-    note("Merged list without duplicate species (PLAN.md 3.5.1). Sources available to the prototype: key species of",
-         "protected habitat types in BAT-LIST (mostly Mediterranean). 'In class' uses records linked to the habitat",
-         sprintf("(coordinate uncertainty < %s m).", d$meta$max_uncertainty_m)),
-    dt(data.frame(Class = sp$class_code, `Listed at` = sp$eunis_code, Species = italic(sp$scientific_name),
+    note("Merged list without duplicate species (PLAN.md 3.5.1): EUNIS 2022 habitat descriptions (Baltic ones from",
+         "HELCOM HUB), OSPAR habitat definitions and key species of protected habitat types (BAT-LIST). 'In class'",
+         sprintf("uses records linked to the habitat (coordinate uncertainty < %s m).", d$meta$max_uncertainty_m),
+         "Level 'sub-type': listed for a finer EUNIS code that the mapped class may contain."),
+    dt(data.frame(Class = sp$class_code, Level = col(sp, "match_level"), `Listed at` = sp$eunis_code,
+                  Species = italic(sp$scientific_name),
                   Role = sp$roles, Sources = sp$sources, `Recorded in site` = ifelse(sp$recorded_site, "yes", ""),
                   `In class` = ifelse(sp$recorded_in_class, "yes", ""), Records = sp$records_site,
                   `Last year` = sp$last_year, check.names = FALSE), escape = FALSE))
-} else planned("No characteristic or key species are listed for the EUNIS classes of this site in the sources",
-               "available to the prototype. EUNIS 2022 habitat descriptions, HELCOM HUB and OSPAR definitions are",
-               "added in PLAN.md Phase 1.")
+} else tags$p("No characteristic or key species are listed for the EUNIS classes of this site.")
 ```
 
 # Species
@@ -232,7 +251,8 @@ s <- tbl(d$species)
 if (nrow(s)) dt(data.frame(Species = italic(s$species), AphiaID = s$aphiaid, Class = s$class, Family = s$family,
                            Records = s$records, OBIS = s$records_obis, GBIF = s$records_gbif,
                            `First year` = s$first_year, `Last year` = s$last_year,
-                           `Linked to habitat` = s$records_linked, check.names = FALSE),
+                           `Linked to habitat` = s$records_linked, `Red List (Europe)` = col(s, "red_list_europe"),
+                           check.names = FALSE),
                 order_col = 4, escape = FALSE, page = TRUE)
 ```
 
@@ -281,28 +301,81 @@ if (nrow(tl) && sum(tl$new_nis) > 0) ggplot(tl, aes(year, new_nis)) + geom_col(f
 #| title: Marine non-indigenous species (WoRMS / WRiMS distribution status)
 ni <- tbl(d$ias$nis)
 box(
-  note("'Alien in region': WoRMS lists the species as Alien in a locality of the site's region (IHO sea, MSFD",
-       "region, or the country's EEZ). 'Alien elsewhere': alien somewhere else only. 'First year' is the first",
-       "record in the downloaded period, not the arrival year."),
+  note("'Alien in region': WoRMS lists the species as Alien in a locality of the site's IHO sea, MSFD subregion",
+       "or national waters. 'Alien elsewhere': alien somewhere else only. All WRiMS records are kept (decision G);",
+       "the JRC MSFD-NIS baseline status for the site's (sub)region and the EASIN status are shown as columns.",
+       "'First year' is the first record in the downloaded period, not the arrival year."),
   if (nrow(ni)) dt(data.frame(Species = italic(ni$species), Status = ni$nis_status, Class = ni$class,
                               Localities = ni$localities, Records = ni$records, `First year` = ni$first_year,
                               `Last year` = ni$last_year, `New in last 6 years` = ifelse(ni$new_in_period, "yes", ""),
-                              `Union list` = ifelse(ni$union_list, "yes", ""), check.names = FALSE), escape = FALSE))
+                              `Union list` = ifelse(ni$union_list, "yes", ""), `JRC MSFD baseline` = col(ni, "jrc_status"),
+                              EASIN = col(ni, "easin_status"), `EASIN first EU record` = col(ni, "easin_first_eu"),
+                              check.names = FALSE), escape = FALSE))
 ```
 
 # MSFD & WFD
 
+## Row {height=35%}
+
 ```{r}
-#| title: MSFD and WFD (MS25)
-planned(
-  tags$p("This tab will report, for the site (PLAN.md section 2, Phase 4):"),
-  tags$ul(tags$li("MSFD D1: species per species group (birds, mammals, reptiles, fish, cephalopods) and listed",
-                  "species per group;"),
-          tags$li("MSFD D2: non-indigenous species first recorded per 6-year assessment cycle (D2C1 analogue);"),
-          tags$li("MSFD D6: extent per broad habitat type, optionally with ICES fishing abrasion as context;"),
-          tags$li("WFD: coastal and transitional water bodies overlapping the site, with ecological and chemical",
-                  "status and the status of the biological quality elements.")),
-  tags$p("Already available in this prototype: the non-indigenous species list (Invasive & non-indigenous tab)."))
+#| title: MSFD D1 – species per species group (MS25)
+g <- mt("msfd", "msfd_species_groups")
+if (nrow(g)) box(
+  note("Species groups of Commission Decision (EU) 2017/848 (D1), from the WoRMS class of each species.",
+       "'Listed' = on an EU or regional list; 'NIS' = non-indigenous in the site's region."),
+  dt(data.frame(`Species group` = g$msfd_group, Species = g$species, Records = g$records,
+                `Listed species` = g$listed_species, `NIS` = g$nis_species, check.names = FALSE))
+) else planned("Run with --modules including msfd.")
+```
+
+```{r}
+#| title: MSFD D2 – non-indigenous species per assessment cycle
+n <- mt("msfd", "nis_per_cycle")
+if (nrow(n)) box(
+  note("Non-indigenous species by the 6-year cycle of their first record in the site (an analogue of criterion",
+       "D2C1). The first record depends on sampling effort, so the records of all species per cycle are shown",
+       "next to it. It is not the year of arrival."),
+  dt(data.frame(Cycle = n$cycle, `NIS first recorded` = n$nis_first_recorded,
+                `Records (all species)` = n$records_all_species, Species = n$species, check.names = FALSE))
+) else planned("Run with --modules including msfd.")
+```
+
+## Row {height=35%}
+
+```{r}
+#| title: MSFD D6 – extent per broad habitat type
+b <- mt("msfd", "msfd_broad_habitats")
+if (nrow(b)) box(
+  note("Broad habitat types (Decision 2017/848, Table 2) derived from the EUNIS zone and substrate of the",
+       "EUSeaMap classes."),
+  dt(data.frame(`Broad habitat type` = b$bht, `Area (km²)` = round(b$area_km2, 2), `Share (%)` = round(b$share_pct, 1),
+                EUNIS = b$eunis, check.names = FALSE), order_col = 1)
+) else planned("Run with --modules including msfd.")
+```
+
+```{r}
+#| title: WFD – water bodies overlapping the site
+w <- mt("wfd", "wfd_water_bodies")
+if (nrow(w)) box(
+  note("Coastal and transitional water bodies of the latest River Basin Management Plans (WISE WFD) that overlap",
+       "the site, with their ecological and chemical status. Offshore sites have no WFD water bodies."),
+  dt(w)
+) else if (identical(d$modules$wfd, "done")) tags$p("No WFD coastal or transitional water body overlaps the site.") else
+  planned("WFD water bodies and their status (wfd module).")
+```
+
+## Row {height=30%}
+
+```{r}
+#| title: Human activities overlapping the site (pressure context, D6 / maritime spatial planning)
+pr <- mt("msfd", "pressures")
+box(
+  note("EMODnet Human Activities features that overlap the site (context, not a pressure assessment). Fishing",
+       "abrasion (ICES swept-area ratio) is a documented optional source (PLAN.md section 3.3)."),
+  if (nrow(pr)) dt(data.frame(Activity = pr$pressure, Features = pr$features, `Area (km²)` = pr$area_km2,
+                              `Length (km)` = pr$length_km, `Share of site (%)` = pr$share_pct, Examples = pr$examples,
+                              check.names = FALSE), order_col = 4)
+  else tags$p("No human-activity feature of the layers checked overlaps the site."))
 ```
 
 # Habitats & Birds Directives
@@ -324,30 +397,95 @@ box(
 
 ## Row {height=40%}
 
+### Column {.tabset}
+
 ```{r}
-#| title: Annex I habitat types and the Standard Data Form
-a <- tbl(d$annex1$types)
+#| title: Standard Data Form – species
+sdf <- mt("hd_bd", "sdf_species")
 box(
-  if (nrow(a)) tags$p(sprintf("Annex I candidates from the EUNIS map: %s.",
-                              paste(sprintf("%s %s", a$code, a$habitat), collapse = "; ")))
-  else tags$p("The EEA crosswalk gives no Annex I type for the EUNIS classes mapped in this site."),
-  planned("Comparison with the site's Standard Data Form (species and habitat types reported by the Member",
-          "State: reported and recorded / reported, not recorded / recorded, not reported) and Art. 17",
-          "conservation-status context (PLAN.md Phase 5)."))
+  note("Species reported in the site's Standard Data Form (EEA Natura 2000 end-2023 release) compared with the",
+       "records; 'recorded, not reported' lists recorded Habitats Directive Annex II and Birds Directive Annex I",
+       "species that the form does not list. Not recorded is not absent: sampling may not cover the species."),
+  if (nrow(sdf)) dt(data.frame(Species = italic(sdf$species), Status = sdf$status, `SDF code` = sdf$sdf_code,
+                               Group = sdf$group, `Population type` = sdf$population_type,
+                               `Population grade` = sdf$population_grade, Records = sdf$records,
+                               `Last year` = sdf$last_year, check.names = FALSE), escape = FALSE)
+  else pending("The site's Standard Data Form is not in the bundled extract."))
+```
+
+```{r}
+#| title: Standard Data Form – habitat types
+sh <- mt("hd_bd", "sdf_habitats")
+if (nrow(sh)) box(dt(data.frame(Code = sh$code, `Habitat type` = sh$habitat, Status = sh$status,
+                                `Cover (ha)` = sh$cover_ha, Representativity = sh$representativity,
+                                Conservation = sh$conservation, check.names = FALSE))) else
+  pending("The Standard Data Form habitat table could not be downloaded when the data were built (EEA services",
+          "unavailable on 2026-12-16). It is read automatically once data/sdf_habitats.csv is rebuilt.")
+```
+
+```{r}
+#| title: Article 17 context
+a17 <- mt("hd_bd", "art17_habitats")
+box(
+  note("Member-State conservation status of the Annex I types of this site in their biogeographic regions, from",
+       "EMODnet's copy of the Habitats Directive Art. 17 habitat layers (FV favourable, U1 inadequate, U2 bad,",
+       "XX unknown; +/-/=/x trend). Rows for the site's country first. Species assessments are pending (EEA",
+       "Art. 17 tables unavailable)."),
+  if (nrow(a17)) dt(data.frame(Code = a17$code, `Habitat type` = a17$habitat, `Member State` = a17$member_state,
+                               Region = a17$region, Status = a17$status_ms, check.names = FALSE))
+  else tags$p("No Art. 17 habitat layer intersects the site."))
 ```
 
 # Restoration & targets
 
+## Row {height=50%}
+
 ```{r}
-#| title: Nature Restoration Regulation, Biodiversity Strategy and GBF (MS27)
-planned(
-  tags$p("This tab will report (PLAN.md section 2, Phase 6):"),
-  tags$ul(tags$li("area per Nature Restoration Regulation Annex II habitat group (seagrass beds, macroalgal forests,",
-                  "shellfish beds, maerl beds, sponge/coral/coralligenous beds, vents and seeps, soft sediments ≤ 1000 m),",
-                  "from the EUNIS map and from EMODnet habitat-specific maps;"),
-          tags$li("Annex III species recorded;"),
-          tags$li("the site's share of the national 30 % / 10 % protection targets;"),
-          tags$li("site-level GBF indicators (Targets 2, 3, 4, 6, 21) with confidence notes.")))
+#| title: Nature Restoration Regulation – Annex II habitat groups (MS27)
+g <- mt("nrl", "nrl_habitat_groups")
+box(
+  note("Area per Annex II group of Regulation (EU) 2024/1991 for the site's region. 'EUNIS' = EUSeaMap classes equal",
+       "to or finer than a listed code; 'possible' adds classes that contain a finer listed code (e.g. infralittoral",
+       "sand may hold seagrass beds); 'mapped' = habitat-specific EMODnet maps (seagrass, macroalgae, coralligenous,",
+       "OSPAR habitats). Soft sediments are limited to ≤ 1000 m by the listed codes."),
+  if (nrow(g)) dt(data.frame(Group = g$group, `EUNIS (km²)` = round(g$area_eunis_km2, 2),
+                             `Possible (km²)` = round(g$area_possible_km2, 2), `Mapped (km²)` = round(g$area_mapped_km2, 2),
+                             `Share of site (%)` = round(col(g, "share_pct", 0), 1), `EUNIS classes` = g$eunis_classes,
+                             `Map sources` = g$mapped_sources, check.names = FALSE))
+  else planned("Run with --modules including nrl."))
+```
+
+```{r}
+#| title: Global Biodiversity Framework and the 30 % target – site indicators
+gi <- mt("gbf", "gbf_indicators")
+box(
+  note("Site-level context for the Kunming-Montreal GBF targets and the EU Biodiversity Strategy 2030; not an",
+       "official indicator. National figures: Marine Regions EEZ v12 and the union of all Natura 2000 sites with a",
+       "marine part (EEA via EMODnet)."),
+  if (nrow(gi)) dt(data.frame(Target = gi$target, Indicator = gi$indicator,
+                              Value = ifelse(is.na(suppressWarnings(as.numeric(gi$value))), gi$value,
+                                             fmt(as.numeric(gi$value), ifelse(gi$unit == "%", 2, 0))),
+                              Unit = gi$unit, Note = gi$note, check.names = FALSE))
+  else planned("Run with --modules including gbf."))
+```
+
+## Row {height=50%}
+
+```{r}
+#| title: Nature Restoration Regulation – Annex III marine species
+ns <- mt("nrl", "nrl_species")
+if (nrow(ns)) dt(data.frame(Species = italic(ns$species), `Accepted name` = italic(ns$accepted_name),
+                            `Common name` = ns$common_name, Recorded = ifelse(ns$recorded, "yes", ""),
+                            Records = ns$records, `Last year` = ns$last_year, check.names = FALSE),
+                 order_col = 4, escape = FALSE)
+```
+
+```{r}
+#| title: OSPAR threatened and/or declining habitats mapped in the site
+os <- mt("nrl", "ospar_habitats")
+if (nrow(os)) dt(data.frame(Habitat = os$habitat, Status = os$status, Certainty = os$certainty,
+                            `Area (km²)` = round(os$area_km2, 3), check.names = FALSE)) else
+  tags$p("No OSPAR habitat polygon overlaps the site (or the layer was unavailable; see the warnings).")
 ```
 
 # Policy brief

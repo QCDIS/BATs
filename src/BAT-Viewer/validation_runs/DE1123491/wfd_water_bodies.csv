@@ -1,0 +1,5 @@
+water_body,category,overlap_km2,share_of_site_pct,ecological_status,chemical_status,benthic_invertebrates,phytoplankton,macrophytes_phytobenthos,fish
+DECW_DESH_B4-9610-07-08,coastal,63.585,51.61,poor,not good,poor,moderate,not assessed,not assessed
+DECW_DESH_B3-9610-07-05,coastal,41.89,34,poor,not good,poor,moderate,moderate,not assessed
+DECW_DESH_B2-9610-07-01,coastal,4.059,3.29,poor,not good,poor,poor,poor,not assessed
+DECW_DESH_B3-9610-07-06,coastal,2.067,1.68,moderate,not good,moderate,moderate,good,not assessed

@@ -1,0 +1,121 @@
+eunis_code,aphiaid,scientific_name,rank,roles,sources,n_sources,region,class_code,match_level,recorded_site,records_site,last_year,recorded_in_class
+MC35,125284,Alcyonium,genus,key,BAT-LIST key species (Barcelona BARC_MC3.514);BAT-LIST key species (Barcelona BARC_MC3.526),2,Mediterranean Sea,MC35,class or parent,True,0,,False
+MC35,131774,Axinella,genus,key,BAT-LIST key species (Barcelona BARC_MC3.512);BAT-LIST key species (Barcelona BARC_MC3.524),2,Mediterranean Sea,MC35,class or parent,True,0,,False
+MC35,1871796,Boreolithothamnion corallioides,species,key,BAT-LIST key species (Barcelona BARC_MC3.51);BAT-LIST key species (Barcelona BARC_MC3.52),2,Mediterranean Sea,MC35,class or parent,True,2,2008,False
+MC35,1736213,Boreolithothamnion glaciale,species,key,BAT-LIST key species (Barcelona BARC_MC3.51);BAT-LIST key species (Barcelona BARC_MC3.52),2,Mediterranean Sea,MC35,class or parent,False,0,,False
+MC35,152220,Donax variegatus,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea,MC35,class or parent,False,0,,False
+MC35,141911,Dosinia exoleta,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea,MC35,class or parent,False,0,,False
+MC35,125301,Eunicella,genus,key,BAT-LIST key species (Barcelona BARC_MC3.514),1,Mediterranean Sea,MC35,class or parent,False,0,,False
+MC35,221575,Frondipora verrucosa,species,key,BAT-LIST key species (Barcelona BARC_MC3.518),1,Mediterranean Sea,MC35,class or parent,False,0,,False
+MC35,140025,Glycymeris glycymeris,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea,MC35,class or parent,False,0,,False
+MC35,139004,Laevicardium crassum,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea,MC35,class or parent,False,0,,False
+MC35,145724,Laminaria digitata,species,key,BAT-LIST key species (Barcelona BARC_MC3.511);BAT-LIST key species (Barcelona BARC_MC3.523),2,Mediterranean Sea,MC35,class or parent,False,0,,False
+MC35,145725,Laminaria hyperborea,species,key,BAT-LIST key species (Barcelona BARC_MC3.511);BAT-LIST key species (Barcelona BARC_MC3.523),2,Mediterranean Sea,MC35,class or parent,False,0,,False
+MC35,145728,Laminaria ochroleuca,species,key,BAT-LIST key species (Barcelona BARC_MC3.511);BAT-LIST key species (Barcelona BARC_MC3.523),2,Mediterranean Sea,MC35,class or parent,False,0,,False
+MC35,125302,Leptogorgia,genus,key,BAT-LIST key species (Barcelona BARC_MC3.514),1,Mediterranean Sea,MC35,class or parent,False,0,,False
+MC35,123354,Leptometra,genus,key,BAT-LIST key species (Barcelona BARC_MC3.519),1,Mediterranean Sea,MC35,class or parent,False,0,,False
+MC35,144016,Lithophyllum,genus,key,BAT-LIST key species (Barcelona BARC_MC3.521),1,Mediterranean Sea,MC35,class or parent,True,0,,False
+MC35,144018,Lithothamnion,genus,key,BAT-LIST key species (Barcelona BARC_MC3.521),1,Mediterranean Sea,MC35,class or parent,True,0,,False
+MC35,144021,Neogoniolithon,genus,key,BAT-LIST key species (Barcelona BARC_MC3.521),1,Mediterranean Sea,MC35,class or parent,False,0,,False
+MC35,125421,Paralcyonium spinulosum,species,key,BAT-LIST key species (Barcelona BARC_MC3.526),1,Mediterranean Sea,MC35,class or parent,False,0,,False
+MC35,128495,Pennatula,genus,key,BAT-LIST key species (Barcelona BARC_MC3.515),1,Mediterranean Sea,MC35,class or parent,True,0,,False
+MC35,111082,Pentapora fascialis,species,key,BAT-LIST key species (Barcelona BARC_MC3.518),1,Mediterranean Sea,MC35,class or parent,False,0,,False
+MC35,144051,Peyssonnelia,genus,key,BAT-LIST key species (Barcelona BARC_MC3.522),1,Mediterranean Sea,MC35,class or parent,True,0,,False
+MC35,145199,Phymatolithon calcareum,species,key,BAT-LIST key species (Barcelona BARC_MC3.51);BAT-LIST key species (Barcelona BARC_MC3.52),2,Mediterranean Sea,MC35,class or parent,True,5,2008,False
+MC35,234483,Saccharina latissima,species,key,BAT-LIST key species (Barcelona BARC_MC3.511);BAT-LIST key species (Barcelona BARC_MC3.523),2,Mediterranean Sea,MC35,class or parent,False,0,,False
+MC35,145735,Saccorhiza polyschides,species,key,BAT-LIST key species (Barcelona BARC_MC3.511);BAT-LIST key species (Barcelona BARC_MC3.523),2,Mediterranean Sea,MC35,class or parent,False,0,,False
+MC35,132371,Sarcotragus foetidus,species,key,BAT-LIST key species (Barcelona BARC_MC3.512);BAT-LIST key species (Barcelona BARC_MC3.524),2,Mediterranean Sea,MC35,class or parent,False,0,,False
+MC35,124418,Spatangus purpureus,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea,MC35,class or parent,True,52,2009,False
+MC35,266969,Spongia (Spongia) lamella,species,key,BAT-LIST key species (Barcelona BARC_MC3.512);BAT-LIST key species (Barcelona BARC_MC3.524),2,Mediterranean Sea,MC35,class or parent,False,0,,False
+MC35,145212,Spongites fruticulosus,species,key,BAT-LIST key species (Barcelona BARC_MC3.521),1,Mediterranean Sea,MC35,class or parent,True,1,2007,False
+MC35,107281,Thia scutellata,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea,MC35,class or parent,False,0,,False
+MC35,237816,Turbicellepora incrassata,species,key,BAT-LIST key species (Barcelona BARC_MC3.518),1,Mediterranean Sea,MC35,class or parent,False,0,,False
+MC35,141934,Venus casina,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea,MC35,class or parent,True,3,2005,False
+MC35,128536,Veretillum cynomorium,species,key,BAT-LIST key species (Barcelona BARC_MC3.527),1,Mediterranean Sea,MC35,class or parent,False,0,,False
+MC35,128539,Virgularia mirabilis,species,key,BAT-LIST key species (Barcelona BARC_MC3.515),1,Mediterranean Sea,MC35,class or parent,False,0,,False
+MB55,143816,Caulerpa,genus,key,BAT-LIST key species (Barcelona BARC_MB5.533),1,Mediterranean Sea,MB55,class or parent,True,0,,False
+MB55,145793,Cymodocea nodosa,species,key,BAT-LIST key species (Barcelona BARC_MB5.521);BAT-LIST key species (Barcelona BARC_MB5.531);BAT-LIST key species (Barcelona BARC_MB5.541),3,Mediterranean Sea,MB55,class or parent,True,1,2002,False
+MB55,145794,Posidonia oceanica,species,key,BAT-LIST key species (Barcelona BARC_MB5.521);BAT-LIST key species (Barcelona BARC_MB5.531);BAT-LIST key species (Barcelona BARC_MB5.541),3,Mediterranean Sea,MB55,class or parent,True,9,2016,False
+MB55,876816,Tritia neritea,species,key,BAT-LIST key species (Barcelona BARC_MB5.539),1,Mediterranean Sea,MB55,class or parent,False,0,,False
+MB55,495077,Zostera marina,species,key,BAT-LIST key species (Barcelona BARC_MB5.521);BAT-LIST key species (Barcelona BARC_MB5.531);BAT-LIST key species (Barcelona BARC_MB5.541),3,Mediterranean Sea,MB55,class or parent,False,0,,False
+MB35,144016,Lithophyllum,genus,key,BAT-LIST key species (Barcelona BARC_MB3.511);BAT-LIST key species (Barcelona BARC_MB3.521),2,Mediterranean Sea,MB35,class or parent,True,0,,False
+MB35,144018,Lithothamnion,genus,key,BAT-LIST key species (Barcelona BARC_MB3.511);BAT-LIST key species (Barcelona BARC_MB3.521),2,Mediterranean Sea,MB35,class or parent,True,0,,False
+MB35,144021,Neogoniolithon,genus,key,BAT-LIST key species (Barcelona BARC_MB3.511);BAT-LIST key species (Barcelona BARC_MB3.521),2,Mediterranean Sea,MB35,class or parent,False,0,,False
+MB35,145212,Spongites fruticulosus,species,key,BAT-LIST key species (Barcelona BARC_MB3.511);BAT-LIST key species (Barcelona BARC_MB3.521),2,Mediterranean Sea,MB35,class or parent,True,1,2007,False
+MB353,107442,Xantho poressa,species,characteristic,EUNIS 2022 description,1,Mediterranean Sea,MB35,sub-type,False,0,,False
+MB15,135178,Astroides calycularis,species,key,BAT-LIST key species (Barcelona BARC_MB1.515b);BAT-LIST key species (Barcelona BARC_MB1.524a),2,Mediterranean Sea,MB15,class or parent,False,0,,False
+MB15,132470,Axinella cannabina,species,key,BAT-LIST key species (Barcelona BARC_MB1.532),1,Mediterranean Sea,MB15,class or parent,False,0,,False
+MB15,132487,Axinella polypoides,species,key,BAT-LIST key species (Barcelona BARC_MB1.532),1,Mediterranean Sea,MB15,class or parent,True,4,2006,False
+MB15,143816,Caulerpa,genus,key,BAT-LIST key species (Barcelona BARC_MB1.512b);BAT-LIST key species (Barcelona BARC_MB1.512d);BAT-LIST key species (Barcelona BARC_MB1.513e);BAT-LIST key species (Barcelona BARC_MB1.514a);BAT-LIST key species (Barcelona BARC_MB1.514c);BAT-LIST key species (Barcelona BARC_MB1.521a),6,Mediterranean Sea,MB15,class or parent,True,0,,False
+MB15,135146,Cladocora caespitosa,species,key,BAT-LIST key species (Barcelona BARC_MB1.516a);BAT-LIST key species (Barcelona BARC_MB1.516c);BAT-LIST key species (Barcelona BARC_MB1.516e);BAT-LIST key species (Barcelona BARC_MB1.524a);BAT-LIST key species (Barcelona BARC_MB1.533),5,Mediterranean Sea,MB15,class or parent,True,1,2004,False
+MB15,132026,Cliona,genus,key,BAT-LIST key species (Barcelona BARC_MB1.537),1,Mediterranean Sea,MB15,class or parent,True,0,,False
+MB15,125416,Corallium rubrum,species,key,BAT-LIST key species (Barcelona BARC_MB1.525a),1,Mediterranean Sea,MB15,class or parent,False,0,,False
+MB15,145793,Cymodocea nodosa,species,key,BAT-LIST key species (Barcelona BARC_MB1.541),1,Mediterranean Sea,MB15,class or parent,True,1,2002,False
+MB15,125301,Eunicella,genus,key,BAT-LIST key species (Barcelona BARC_MB1.514d);BAT-LIST key species (Barcelona BARC_MB1.515e);BAT-LIST key species (Barcelona BARC_MB1.525a);BAT-LIST key species (Barcelona BARC_MB1.534),4,Mediterranean Sea,MB15,class or parent,False,0,,False
+MB15,145724,Laminaria digitata,species,key,BAT-LIST key species (Barcelona BARC_MB1.512e),1,Mediterranean Sea,MB15,class or parent,False,0,,False
+MB15,145725,Laminaria hyperborea,species,key,BAT-LIST key species (Barcelona BARC_MB1.512e),1,Mediterranean Sea,MB15,class or parent,False,0,,False
+MB15,145728,Laminaria ochroleuca,species,key,BAT-LIST key species (Barcelona BARC_MB1.512e),1,Mediterranean Sea,MB15,class or parent,False,0,,False
+MB15,125302,Leptogorgia,genus,key,BAT-LIST key species (Barcelona BARC_MB1.534),1,Mediterranean Sea,MB15,class or parent,False,0,,False
+MB15,140459,Lithophaga lithophaga,species,key,BAT-LIST key species (Barcelona BARC_MB1.537),1,Mediterranean Sea,MB15,class or parent,False,0,,False
+MB15,125387,Paramuricea clavata,species,key,BAT-LIST key species (Barcelona BARC_MB1.525a),1,Mediterranean Sea,MB15,class or parent,False,0,,False
+MB15,135165,Polycyathus muellerae,species,key,BAT-LIST key species (Barcelona BARC_MB1.524a),1,Mediterranean Sea,MB15,class or parent,False,0,,False
+MB15,145794,Posidonia oceanica,species,key,BAT-LIST key species (Barcelona BARC_MB1.541),1,Mediterranean Sea,MB15,class or parent,True,9,2016,False
+MB15,135166,Pourtalosmilia anthophyllites,species,key,BAT-LIST key species (Barcelona BARC_MB1.524a),1,Mediterranean Sea,MB15,class or parent,False,0,,False
+MB15,234483,Saccharina latissima,species,key,BAT-LIST key species (Barcelona BARC_MB1.512e),1,Mediterranean Sea,MB15,class or parent,False,0,,False
+MB15,145735,Saccorhiza polyschides,species,key,BAT-LIST key species (Barcelona BARC_MB1.512e),1,Mediterranean Sea,MB15,class or parent,False,0,,False
+MB15,239047,Tenarea tortuosa,species,key,BAT-LIST key species (Barcelona BARC_MB1.513a),1,Mediterranean Sea,MB15,class or parent,False,0,,False
+MB15,376538,Titanoderma trochanter,species,key,BAT-LIST key species (Barcelona BARC_MB1.513a),1,Mediterranean Sea,MB15,class or parent,False,0,,False
+MB15,495077,Zostera marina,species,key,BAT-LIST key species (Barcelona BARC_MB1.541),1,Mediterranean Sea,MB15,class or parent,False,0,,False
+MC45,125284,Alcyonium,genus,key,BAT-LIST key species (Barcelona BARC_MC4.512),1,Mediterranean Sea,MC45,class or parent,True,0,,False
+MC45,125313,Spinimuricea,genus,key,BAT-LIST key species (Barcelona BARC_MC4.512),1,Mediterranean Sea,MC45,class or parent,False,0,,False
+MC45,128536,Veretillum cynomorium,species,key,BAT-LIST key species (Barcelona BARC_MC4.513),1,Mediterranean Sea,MC45,class or parent,False,0,,False
+MC65,125284,Alcyonium,genus,key,BAT-LIST key species (Barcelona BARC_MC6.511),1,Mediterranean Sea,MC651,class or parent,True,0,,False
+MC65,123458,Parastichopus,genus,key,BAT-LIST key species (Barcelona BARC_MC6.511),1,Mediterranean Sea,MC651,class or parent,True,0,,False
+MC65,128495,Pennatula,genus,key,BAT-LIST key species (Barcelona BARC_MC6.512),1,Mediterranean Sea,MC651,class or parent,True,0,,False
+MC65,128539,Virgularia mirabilis,species,key,BAT-LIST key species (Barcelona BARC_MC6.512),1,Mediterranean Sea,MC651,class or parent,False,0,,False
+ME55,135138,Caryophyllia (Caryophyllia) cyathus,species,key,BAT-LIST key species (Barcelona BARC_ME5.518),1,Mediterranean Sea,ME55,class or parent,False,0,,False
+ME55,123354,Leptometra,genus,key,BAT-LIST key species (Barcelona BARC_ME5.513),1,Mediterranean Sea,ME55,class or parent,False,0,,False
+ME55,138044,Neopycnodonte,genus,key,BAT-LIST key species (Barcelona BARC_ME5.515),1,Mediterranean Sea,ME55,class or parent,False,0,,False
+ME55,128495,Pennatula,genus,key,BAT-LIST key species (Barcelona BARC_ME5.512),1,Mediterranean Sea,ME55,class or parent,True,0,,False
+ME55,181504,Pteroeides griseum,species,key,BAT-LIST key species (Barcelona BARC_ME5.512),1,Mediterranean Sea,ME55,class or parent,True,1,2004,False
+MB25,143816,Caulerpa,genus,key,BAT-LIST key species (Barcelona BARC_MB2.546);BAT-LIST key species (Barcelona BARC_MB2.547),2,Mediterranean Sea,MB252,class or parent,True,0,,False
+MB25,135146,Cladocora caespitosa,species,key,BAT-LIST key species (Barcelona BARC_MB2.53),1,Mediterranean Sea,MB252,class or parent,True,1,2004,False
+MB25,145793,Cymodocea nodosa,species,key,BAT-LIST key species (Barcelona BARC_MB2.546);BAT-LIST key species (Barcelona BARC_MB2.547),2,Mediterranean Sea,MB252,class or parent,True,1,2002,False
+MB25,138649,Dendropoma,genus,key,BAT-LIST key species (Barcelona BARC_MB2.511),1,Mediterranean Sea,MB252,class or parent,False,0,,False
+MB25,145794,Posidonia oceanica,species,key,BAT-LIST key species (Barcelona BARC_MB2.54);BAT-LIST key species (Barcelona BARC_MB2.541);BAT-LIST key species (Barcelona BARC_MB2.542);BAT-LIST key species (Barcelona BARC_MB2.543);BAT-LIST key species (Barcelona BARC_MB2.545);BAT-LIST key species (Barcelona BARC_MB2.546);BAT-LIST key species (Barcelona BARC_MB2.547),7,Mediterranean Sea,MB252,class or parent,True,9,2016,False
+MB25,145794,Posidonia oceanica,species,key,BAT-LIST key species (HD Annex I HD1120),1,all,MB252,class or parent,True,9,2016,False
+MB25,129520,Sabellaria,genus,key,BAT-LIST key species (Barcelona BARC_MB2.521),1,Mediterranean Sea,MB252,class or parent,False,0,,False
+ME65,135110,Dendrophyllia,genus,key,BAT-LIST key species (Barcelona BARC_ME6.514),1,Mediterranean Sea,ME65,class or parent,False,0,,False
+ME65,135159,Desmophyllum dianthus,species,key,BAT-LIST key species (Barcelona BARC_ME6.514),1,Mediterranean Sea,ME65,class or parent,False,0,,False
+ME65,128506,Funiculina quadrangularis,species,key,BAT-LIST key species (Barcelona BARC_ME6.512),1,Mediterranean Sea,ME65,class or parent,False,0,,False
+ME65,125373,Isidella elongata,species,key,BAT-LIST key species (Barcelona BARC_ME6.513),1,Mediterranean Sea,ME65,class or parent,False,0,,False
+ME65,110843,Kinetoskias,genus,key,BAT-LIST key species (Barcelona BARC_ME6.51B),1,Mediterranean Sea,ME65,class or parent,False,0,,False
+ME65,123354,Leptometra,genus,key,BAT-LIST key species (Barcelona BARC_ME6.516),1,Mediterranean Sea,ME65,class or parent,False,0,,False
+ME65,135209,Madrepora oculata,species,key,BAT-LIST key species (Barcelona BARC_ME6.514),1,Mediterranean Sea,ME65,class or parent,False,0,,False
+ME65,138044,Neopycnodonte,genus,key,BAT-LIST key species (Barcelona BARC_ME6.518),1,Mediterranean Sea,ME65,class or parent,False,0,,False
+ME65,128495,Pennatula,genus,key,BAT-LIST key species (Barcelona BARC_ME6.512),1,Mediterranean Sea,ME65,class or parent,True,0,,False
+MC15,125284,Alcyonium,genus,key,BAT-LIST key species (Barcelona BARC_MC1.523a),1,Mediterranean Sea,MC151,class or parent,True,0,,False
+MC15,289447,Antipathella subpinnata,species,key,BAT-LIST key species (Barcelona BARC_MC1.521c);BAT-LIST key species (Barcelona BARC_MC1.524a),2,Mediterranean Sea,MC151,class or parent,False,0,,False
+MC15,131774,Axinella,genus,key,BAT-LIST key species (Barcelona BARC_MC1.512b);BAT-LIST key species (Barcelona BARC_MC1.531a),2,Mediterranean Sea,MC151,class or parent,True,0,,False
+MC15,134112,Chondrosia reniformis,species,key,BAT-LIST key species (Barcelona BARC_MC1.531a),1,Mediterranean Sea,MC151,class or parent,False,0,,False
+MC15,125416,Corallium rubrum,species,key,BAT-LIST key species (Barcelona BARC_MC1.514b);BAT-LIST key species (Barcelona BARC_MC1.523a);BAT-LIST key species (Barcelona BARC_MC1.533a),3,Mediterranean Sea,MC151,class or parent,False,0,,False
+MC15,135110,Dendrophyllia,genus,key,BAT-LIST key species (Barcelona BARC_MC1.517b);BAT-LIST key species (Barcelona BARC_MC1.523c);BAT-LIST key species (Barcelona BARC_MC1.525a),3,Mediterranean Sea,MC151,class or parent,False,0,,False
+MC15,125301,Eunicella,genus,key,BAT-LIST key species (Barcelona BARC_MC1.514b);BAT-LIST key species (Barcelona BARC_MC1.523a);BAT-LIST key species (Barcelona BARC_MC1.533a),3,Mediterranean Sea,MC151,class or parent,False,0,,False
+MC15,607950,Heteroscleromorpha,subclass,key,BAT-LIST key species (Barcelona BARC_MC1.531d),1,Mediterranean Sea,MC151,class or parent,False,0,,False
+MC15,145724,Laminaria digitata,species,key,BAT-LIST key species (Barcelona BARC_MC1.512a),1,Mediterranean Sea,MC151,class or parent,False,0,,False
+MC15,145725,Laminaria hyperborea,species,key,BAT-LIST key species (Barcelona BARC_MC1.512a),1,Mediterranean Sea,MC151,class or parent,False,0,,False
+MC15,145728,Laminaria ochroleuca,species,key,BAT-LIST key species (Barcelona BARC_MC1.512a),1,Mediterranean Sea,MC151,class or parent,False,0,,False
+MC15,125302,Leptogorgia,genus,key,BAT-LIST key species (Barcelona BARC_MC1.514b);BAT-LIST key species (Barcelona BARC_MC1.523a),2,Mediterranean Sea,MC151,class or parent,False,0,,False
+MC15,135193,Leptopsammia pruvoti,species,key,BAT-LIST key species (Barcelona BARC_MC1.517b);BAT-LIST key species (Barcelona BARC_MC1.534a),2,Mediterranean Sea,MC151,class or parent,False,0,,False
+MC15,135212,Madracis pharensis,species,key,BAT-LIST key species (Barcelona BARC_MC1.517b);BAT-LIST key species (Barcelona BARC_MC1.525a),2,Mediterranean Sea,MC151,class or parent,False,0,,False
+MC15,606872,Nidalia studeri,species,key,BAT-LIST key species (Barcelona BARC_MC1.522c),1,Mediterranean Sea,MC151,class or parent,False,0,,False
+MC15,125311,Paramuricea,genus,key,BAT-LIST key species (Barcelona BARC_MC1.514b);BAT-LIST key species (Barcelona BARC_MC1.523a);BAT-LIST key species (Barcelona BARC_MC1.533a),3,Mediterranean Sea,MC151,class or parent,False,0,,False
+MC15,111082,Pentapora fascialis,species,key,BAT-LIST key species (Barcelona BARC_MC1.519b);BAT-LIST key species (Barcelona BARC_MC1.526a);BAT-LIST key species (Barcelona BARC_MC1.536a),3,Mediterranean Sea,MC151,class or parent,False,0,,False
+MC15,166837,Petrosia (Petrosia) ficiformis,species,key,BAT-LIST key species (Barcelona BARC_MC1.531a),1,Mediterranean Sea,MC151,class or parent,False,0,,False
+MC15,287740,Phyllangia americana mouchezii,subspecies,key,BAT-LIST key species (Barcelona BARC_MC1.534a),1,Mediterranean Sea,MC151,class or parent,False,0,,False
+MC15,111453,Reteporella grimaldii,species,key,BAT-LIST key species (Barcelona BARC_MC1.519b);BAT-LIST key species (Barcelona BARC_MC1.526a);BAT-LIST key species (Barcelona BARC_MC1.536a),3,Mediterranean Sea,MC151,class or parent,False,0,,False
+MC15,234483,Saccharina latissima,species,key,BAT-LIST key species (Barcelona BARC_MC1.512a),1,Mediterranean Sea,MC151,class or parent,False,0,,False
+MC15,145735,Saccorhiza polyschides,species,key,BAT-LIST key species (Barcelona BARC_MC1.512a),1,Mediterranean Sea,MC151,class or parent,False,0,,False
+MC15,132371,Sarcotragus foetidus,species,key,BAT-LIST key species (Barcelona BARC_MC1.512b),1,Mediterranean Sea,MC151,class or parent,False,0,,False
+MC15,383014,Savalia savaglia,species,key,BAT-LIST key species (Barcelona BARC_MC1.516b),1,Mediterranean Sea,MC151,class or parent,False,0,,False
+MC15,266969,Spongia (Spongia) lamella,species,key,BAT-LIST key species (Barcelona BARC_MC1.512b),1,Mediterranean Sea,MC151,class or parent,False,0,,False

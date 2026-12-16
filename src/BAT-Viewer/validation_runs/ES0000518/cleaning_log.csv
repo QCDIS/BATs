@@ -1,0 +1,22 @@
+step,source,removed,remaining,rule
+downloaded,GBIF,0,11511,records returned by the service
+downloaded,OBIS,0,6216,records returned by the service
+absence records,GBIF,0,11511,occurrenceStatus absent / absence
+absence records,OBIS,0,6216,occurrenceStatus absent / absence
+no coordinates,GBIF,0,11511,missing decimal latitude/longitude
+no coordinates,OBIS,0,6216,missing decimal latitude/longitude
+coordinate issues,GBIF,0,11511,"GBIF issues: COORDINATE_INVALID, COORDINATE_OUT_OF_RANGE, PRESUMED_NEGATED_LATITUDE, PRESUMED_NEGATED_LONGITUDE, PRESUMED_SWAPPED_COORDINATE, ZERO_COORDINATE"
+coordinate issues,OBIS,0,6216,"GBIF issues: COORDINATE_INVALID, COORDINATE_OUT_OF_RANGE, PRESUMED_NEGATED_LATITUDE, PRESUMED_NEGATED_LONGITUDE, PRESUMED_SWAPPED_COORDINATE, ZERO_COORDINATE"
+outside period,GBIF,0,11511,year outside 2000-2025
+outside period,OBIS,0,6216,year outside 2000-2025
+outside site,GBIF,4459,7052,point not inside the site polygon (exact clip)
+outside site,OBIS,423,5793,point not inside the site polygon (exact clip)
+fossil / living specimen,GBIF,0,7052,basisOfRecord FossilSpecimen or LivingSpecimen
+fossil / living specimen,OBIS,0,5793,basisOfRecord FossilSpecimen or LivingSpecimen
+not identified to species,GBIF,505,6547,no species-level name
+not identified to species,OBIS,538,5255,no species-level name
+duplicates within source,GBIF,535,6012,"same species, date, coordinates (4 decimals) and dataset"
+duplicates within source,OBIS,76,5179,"same species, date, coordinates (4 decimals) and dataset"
+duplicates between sources,GBIF,4899,1113,"GBIF record with the occurrenceID, or the species/date/coordinates, of an OBIS record"
+not marine / not in WoRMS,GBIF,653,460,"taxon not in WoRMS, or WoRMS flags it neither marine nor brackish (listed separately); species on the EU/regional protected list are always kept"
+not marine / not in WoRMS,OBIS,0,5179,"taxon not in WoRMS, or WoRMS flags it neither marine nor brackish (listed separately); species on the EU/regional protected list are always kept"

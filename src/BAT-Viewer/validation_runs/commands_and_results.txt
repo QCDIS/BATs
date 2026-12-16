@@ -1,114 +1,5 @@
-BAT-Viewer validation 2026-12-15T19:11:36Z on Thinkpad-X1-Carbon-Gen13
-$ docker build -t bmd-bat-viewer:0.1.0 .
-#0 building with "desktop-linux" instance using docker driver
-
-#1 [internal] load build definition from Dockerfile
-#1 DONE 0.0s
-
-#1 [internal] load build definition from Dockerfile
-#1 transferring dockerfile: 1.03kB done
-#1 DONE 0.0s
-
-#2 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm
-#2 DONE 0.0s
-
-#3 [internal] load .dockerignore
-#3 transferring context: 138B done
-#3 DONE 0.0s
-
-#4 [1/8] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
-#4 resolve docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.0s done
-#4 DONE 0.0s
-
-#5 [internal] load build context
-#5 transferring context: 150.53kB 0.0s done
-#5 DONE 0.0s
-
-#6 [2/8] WORKDIR /app
-#6 CACHED
-
-#7 [3/8] COPY requirements.txt .
-#7 CACHED
-
-#8 [4/8] RUN pip install --no-cache-dir -r requirements.txt
-#8 CACHED
-
-#9 [5/8] COPY site_viewer.py build_reference_data.py ./
-#9 DONE 0.0s
-
-#10 [6/8] COPY data/ ./data/
-#10 DONE 0.1s
-
-#11 [7/8] COPY tests/ ./tests/
-#11 DONE 0.0s
-
-#12 [8/8] RUN useradd --uid 1000 --create-home viewer && mkdir -p /output && chown viewer /output
-#12 DONE 0.2s
-
-#13 exporting to image
-#13 exporting layers
-#13 exporting layers 0.5s done
-#13 exporting manifest sha256:d941df4d703f3e5f254e646b6119b404b506c31d7fdbdf231a4100901fd31119 done
-#13 exporting config sha256:31db283b84b551e2dac5e0651f2c98e0f4b20fc3feb7c12379bdb051a1b114f7 0.0s done
-#13 exporting attestation manifest sha256:648a567ed4911937642410f10f2e71c01f1a7f6b28a88b1f157b6d35e3197d4f 0.0s done
-#13 exporting manifest list sha256:7f8d629739fefc1ce66c14a5000e270a3a49f5ccf7cec1610754fa3d71872f6a 0.0s done
-#13 naming to docker.io/library/bmd-bat-viewer:0.1.0 done
-#13 unpacking to docker.io/library/bmd-bat-viewer:0.1.0
-#13 unpacking to docker.io/library/bmd-bat-viewer:0.1.0 0.2s done
-#13 DONE 0.8s
-
-View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/c7souskp5oftn1gvu4rvpx27l
-exit 0
-$ docker build -f ui/Dockerfile -t bmd-bat-viewer-ui:0.1.0 .
-#0 building with "desktop-linux" instance using docker driver
-
-#1 [internal] load build definition from Dockerfile
-#1 transferring dockerfile: 1.07kB 0.0s done
-#1 DONE 0.0s
-
-#2 [internal] load metadata for docker.io/rocker/geospatial:4.5.1
-#2 DONE 0.0s
-
-#3 [internal] load .dockerignore
-#3 transferring context: 138B done
-#3 DONE 0.0s
-
-#4 [1/6] FROM docker.io/rocker/geospatial:4.5.1@sha256:6483198da9a67f6d940a291b33786a156ddceab9df9e7c617728974a0e939227
-#4 resolve docker.io/rocker/geospatial:4.5.1@sha256:6483198da9a67f6d940a291b33786a156ddceab9df9e7c617728974a0e939227 0.0s done
-#4 DONE 0.0s
-
-#5 [internal] load build context
-#5 transferring context: 48.47kB 0.0s done
-#5 DONE 0.0s
-
-#6 [4/6] COPY ui/ /app/ui/
-#6 CACHED
-
-#7 [5/6] COPY data/sites/natura2000_marine_sites.csv data/sites/natura2000_marine_sites.geojson /app/data/sites/
-#7 CACHED
-
-#8 [2/6] RUN install2.r --error --skipinstalled DT     && rm -rf /tmp/downloaded_packages
-#8 CACHED
-
-#9 [3/6] WORKDIR /app/ui
-#9 CACHED
-
-#10 [6/6] RUN useradd --uid 1000 --create-home --shell /bin/bash viewer 2>/dev/null || true     && mkdir -p /out && chown 1000 /out
-#10 CACHED
-
-#11 exporting to image
-#11 exporting layers 0.0s done
-#11 exporting manifest sha256:4226036a77bd2f9161086a5508be9d13a04f183691f9f777043bb68338f22abf done
-#11 exporting config sha256:5b0404ccc60ac9ec64ebcc107fb0361ca5c18d923c06310bb9345c5c56918db9 done
-#11 exporting attestation manifest sha256:8bc9d04bea1e4b29a965bffa2cbc1f0053ea5885a5dd28a57184b1426877d096 0.0s done
-#11 exporting manifest list sha256:430008b8cb5e5154e0d3e0cfa4d8e4e5809790921225d4f2d3dc5553156b1f56 done
-#11 naming to docker.io/library/bmd-bat-viewer-ui:0.1.0 done
-#11 unpacking to docker.io/library/bmd-bat-viewer-ui:0.1.0 0.0s done
-#11 DONE 0.2s
-
-View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/tt21k86j0a6tu7iclno6beojp
-exit 0
-$ docker build -t bmd-bat-policy:1.0.0 ../BAT-Policy
+BAT-Viewer validation 2026-12-16T15:26:13Z on Thinkpad-X1-Carbon-Gen13
+$ docker build -t bmd-bat-viewer:0.2.0 .
 #0 building with "desktop-linux" instance using docker driver
 
 #1 [internal] load build definition from Dockerfile
@@ -119,16 +10,128 @@ $ docker build -t bmd-bat-policy:1.0.0 ../BAT-Policy
 #2 DONE 0.0s
 
 #3 [internal] load .dockerignore
-#3 transferring context: 120B done
+#3 transferring context: 145B done
 #3 DONE 0.0s
 
-#4 [ 1/10] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#4 [1/8] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
 #4 resolve docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.0s done
 #4 DONE 0.0s
 
 #5 [internal] load build context
-#5 transferring context: 917B done
+#5 transferring context: 30.69MB 1.5s done
+#5 DONE 1.6s
+
+#6 [2/8] WORKDIR /app
+#6 CACHED
+
+#7 [3/8] COPY requirements.txt .
+#7 CACHED
+
+#8 [4/8] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 [5/8] COPY site_viewer.py policy_modules.py build_reference_data.py ./
+#9 DONE 0.1s
+
+#10 [6/8] COPY data/ ./data/
+#10 DONE 0.1s
+
+#11 [7/8] COPY tests/ ./tests/
+#11 DONE 0.0s
+
+#12 [8/8] RUN useradd --uid 1000 --create-home viewer && mkdir -p /output && chown viewer /output
+#12 DONE 0.3s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 0.9s done
+#13 exporting manifest sha256:0c770b25dc47d42e9aa154094fdb57e839a7fb4f692296e158e36b124a336763 done
+#13 exporting config sha256:109dacb5913e956737e5c08faff6a1a5970a854bb67cf3f2db27147ad6fd7a28 done
+#13 exporting attestation manifest sha256:f7d586542d654713a9e5b0cc7baec60f1a0a212c32f2ef366e6f4bd07fc6c69e 0.0s done
+#13 exporting manifest list sha256:1a8bf106eec7a4ef89863a26d065a0af62fa2aba4e143f9bd80777dbc838ecf6 done
+#13 naming to docker.io/library/bmd-bat-viewer:0.2.0 done
+#13 unpacking to docker.io/library/bmd-bat-viewer:0.2.0
+#13 unpacking to docker.io/library/bmd-bat-viewer:0.2.0 0.2s done
+#13 DONE 1.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/x2b3dn223ykp9qvgvygettn4p
+exit 0
+$ docker build -f ui/Dockerfile -t bmd-bat-viewer-ui:0.2.0 .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.07kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/geospatial:4.5.1
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 145B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/rocker/geospatial:4.5.1@sha256:6483198da9a67f6d940a291b33786a156ddceab9df9e7c617728974a0e939227
+#5 resolve docker.io/rocker/geospatial:4.5.1@sha256:6483198da9a67f6d940a291b33786a156ddceab9df9e7c617728974a0e939227 0.0s done
 #5 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 71.34kB 0.0s done
+#4 DONE 0.0s
+
+#6 [2/6] RUN install2.r --error --skipinstalled DT     && rm -rf /tmp/downloaded_packages
+#6 CACHED
+
+#7 [3/6] WORKDIR /app/ui
+#7 CACHED
+
+#8 [4/6] COPY ui/ /app/ui/
+#8 DONE 0.0s
+
+#9 [5/6] COPY data/sites/natura2000_marine_sites.csv data/sites/natura2000_marine_sites.geojson /app/data/sites/
+#9 DONE 0.0s
+
+#10 [6/6] RUN useradd --uid 1000 --create-home --shell /bin/bash viewer 2>/dev/null || true     && mkdir -p /out && chown 1000 /out
+#10 DONE 0.2s
+
+#11 exporting to image
+#11 exporting layers 0.1s done
+#11 exporting manifest sha256:88dfc9bb40799b13c704ec603a0bdc6041e7522facae461bd7c4c168340315dd done
+#11 exporting config sha256:13e1c0268a23a270c5e268cd4f270c87c1660cbf94196a173b42f9050467c36c done
+#11 exporting attestation manifest sha256:d319a125253db769ad5ece25a25b3a7e3bfd1ebfb854e31912dfdd430681a2ac 0.0s done
+#11 exporting manifest list sha256:627b1c99942e15a263792fc4db760c3ad4e6d24a7307c0049b8ce5041f9f857e done
+#11 naming to docker.io/library/bmd-bat-viewer-ui:0.2.0 done
+#11 unpacking to docker.io/library/bmd-bat-viewer-ui:0.2.0 0.1s done
+#11 DONE 0.4s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/i7a512c6t24ajf82lftcfjoiz
+exit 0
+$ docker build -t bmd-bat-policy:1.0.0 ../BAT-Policy
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.05kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 120B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [ 1/10] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#5 resolve docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.0s done
+#5 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 119.57kB 0.0s done
+#4 DONE 0.0s
 
 #6 [ 4/10] COPY requirements.txt .
 #6 CACHED
@@ -136,45 +139,47 @@ $ docker build -t bmd-bat-policy:1.0.0 ../BAT-Policy
 #7 [ 2/10] RUN apt-get update && apt-get install -y --no-install-recommends libexpat1 && rm -rf /var/lib/apt/lists/*
 #7 CACHED
 
-#8 [ 7/10] COPY aoi/ ./aoi/
+#8 [ 3/10] WORKDIR /app
 #8 CACHED
 
-#9 [ 3/10] WORKDIR /app
+#9 [ 5/10] RUN pip install --no-cache-dir -r requirements.txt
 #9 CACHED
 
 #10 [ 6/10] COPY policy_aggregator.py fetch_aois.py run_sdm_batch.py pytest.ini ./
-#10 CACHED
+#10 DONE 0.1s
 
-#11 [ 8/10] COPY data/ ./data/
-#11 CACHED
+#11 [ 7/10] COPY aoi/ ./aoi/
+#11 DONE 0.0s
 
-#12 [ 9/10] COPY tests/ ./tests/
-#12 CACHED
+#12 [ 8/10] COPY data/ ./data/
+#12 DONE 0.1s
 
-#13 [ 5/10] RUN pip install --no-cache-dir -r requirements.txt
-#13 CACHED
+#13 [ 9/10] COPY tests/ ./tests/
+#13 DONE 0.0s
 
 #14 [10/10] RUN useradd -m -u 1000 bat && mkdir -p /output /work && chown bat /output /work
-#14 CACHED
+#14 DONE 0.3s
 
 #15 exporting to image
-#15 exporting layers done
-#15 exporting manifest sha256:b4a99e47bc5bbad07f81720d380304fe68b56b3340c0ac4d9f388ff435e2eace
-#15 exporting manifest sha256:b4a99e47bc5bbad07f81720d380304fe68b56b3340c0ac4d9f388ff435e2eace done
-#15 exporting config sha256:b477ad5e872e78e109b0eb6706afad6c57217442eb53af108e6d4d0d212978d9 done
-#15 exporting attestation manifest sha256:34eaada79edcfbf670c11c40b899a2e1acd86df6a3d240d23f670ed63dc64909 0.0s done
-#15 exporting manifest list sha256:8a1021d296518a70079555fb97d281cbaddf8c920ad6791377262de407fc1885 done
+#15 exporting layers
+#15 exporting layers 0.3s done
+#15 exporting manifest sha256:96ac724a0b6c2482f05193934be593ab637d27aee94b871da79ed77dddfb5348 0.0s done
+#15 exporting config sha256:6670cdd21889fc07177f634d7794d7bb719cbd0085997559c84a6fde527dd1ce 0.0s done
+#15 exporting attestation manifest sha256:0df52a5fba9d288fa3478010d20b60b992e099833b3b6a20453dce99c35b14a4 0.0s done
+#15 exporting manifest list sha256:8269ba2a5c5d384b23d561636feaefedd8ac1fbc76c93cbcda22cab687af5b43 0.0s done
 #15 naming to docker.io/library/bmd-bat-policy:1.0.0 done
-#15 unpacking to docker.io/library/bmd-bat-policy:1.0.0 0.0s done
-#15 DONE 0.1s
+#15 unpacking to docker.io/library/bmd-bat-policy:1.0.0 0.1s done
+#15 DONE 0.6s
 
-View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/w8el2a9n5khdbcr7bjesk80hc
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/3lu2grbgkf7964woodo7oyvii
 exit 0
-bmd-bat-viewer:0.1.0 618MB
 bmd-bat-policy:1.0.0 531MB
+bmd-bat-viewer-ui:0.2.0 6.98GB
+bmd-bat-viewer:0.2.0 634MB
 bmd-bat-viewer-ui:0.1.0 6.98GB
-$ docker run --rm --network none --name bmd-bat-viewer-test --entrypoint python bmd-bat-viewer:0.1.0 -m pytest -q /app/tests/test_unit.py
-..........................                                               [100%]
+bmd-bat-viewer:0.1.0 618MB
+$ docker run --rm --network none --name bmd-bat-viewer-test --entrypoint python bmd-bat-viewer:0.2.0 -m pytest -q /app/tests/test_unit.py /app/tests/test_modules.py
+....................................                                     [100%]
 =============================== warnings summary ===============================
 tests/test_unit.py::test_link_records_threshold_and_missing
 tests/test_unit.py::test_link_records_threshold_and_missing
@@ -182,284 +187,546 @@ tests/test_unit.py::test_link_records_threshold_and_missing
     return self._transformer._transform_point(
 
 ../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:475
-  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:475: PytestCacheWarning: could not create cache path /app/.pytest_cache/v/cache/nodeids: [Errno 13] Permission denied: '/app/pytest-cache-files-akbn4lei'
+  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:475: PytestCacheWarning: could not create cache path /app/.pytest_cache/v/cache/nodeids: [Errno 13] Permission denied: '/app/pytest-cache-files-ogo_64az'
     config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-26 passed, 3 warnings in 0.64s
+36 passed, 3 warnings in 0.64s
 exit 0
 $ docker run --rm --network none --name bmd-bat-policy-test --entrypoint python bmd-bat-policy:1.0.0 -m pytest -q /app/tests
-.................ssss...                                                 [100%]
+.................ssss....                                                [100%]
 =============================== warnings summary ===============================
 tests/test_unit.py::test_cell_area_matches_globe
   /usr/local/lib/python3.12/site-packages/rasterio/transform.py:178: PendingDeprecationWarning: Use `@` matmul instead of `*` mul operator for matrix multiplication
     return Affine.translation(west, north) * Affine.scale(xsize, -ysize)
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-20 passed, 4 skipped, 1 warning in 0.35s
+21 passed, 4 skipped, 1 warning in 0.44s
 exit 0
-$ docker run --rm --network none --name bmd-bat-viewer -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/output bmd-bat-viewer:0.1.0 --site DE1123491 --start-year 2020 --end-year 2024 --sources-dir /app/data/sample/DE1123491 --save-sources true --output-dir /output/sample_DE1123491_offline
-2026-12-15 19:11:54,633 INFO site DE1123491 Flensburger Förde (DE): 123.2 km², Baltic Sea / Kattegat
-2026-12-15 19:11:59,550 INFO generated new fontManager
-2026-12-15 19:12:00,025 INFO done in 5.4 s: 3823 records, 107 species, 9 EUNIS classes -> /output/sample_DE1123491_offline
+$ docker run --rm --network none --name bmd-bat-viewer -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/output bmd-bat-viewer:0.2.0 --site DE1123491 --start-year 2020 --end-year 2024 --sources-dir /app/data/sample/DE1123491 --save-sources true --output-dir /output/sample_DE1123491_offline
+2026-12-16 15:26:36,637 INFO site DE1123491 Flensburger Förde (DE): 123.2 km², Baltic Sea / Kattegat
+2026-12-16 15:26:45,052 INFO generated new fontManager
+2026-12-16 15:26:45,820 INFO done in 9.6 s: 3823 records, 107 species, 9 EUNIS classes -> /output/sample_DE1123491_offline
 exit 0
-$ docker run --rm --name bmd-bat-viewer -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/output --env-file .env bmd-bat-viewer:0.1.0 --site DE1123491 --start-year 2000 --end-year 2025 --save-sources true --output-dir /output/DE1123491
-2026-12-15 19:12:02,566 INFO site DE1123491 Flensburger Förde (DE): 123.2 km², Baltic Sea / Kattegat
-2026-12-15 19:12:02,984 INFO OBIS: 25036 records match
-2026-12-15 19:12:05,250 INFO OBIS: 5000 / 25036
-2026-12-15 19:12:08,145 INFO OBIS: 10000 / 25036
-2026-12-15 19:12:10,776 INFO OBIS: 15000 / 25036
-2026-12-15 19:12:11,864 INFO OBIS: 20000 / 25036
-2026-12-15 19:12:13,600 INFO OBIS: 25000 / 25036
-2026-12-15 19:12:15,635 INFO OBIS: 25036 / 25036
-2026-12-15 19:12:16,233 INFO GBIF: 54786 records match
-2026-12-15 19:12:16,806 INFO GBIF 2000: 121 records (total 121 / 54786)
-2026-12-15 19:12:16,806 INFO GBIF 2001: 66 records (total 187 / 54786)
-2026-12-15 19:12:17,226 INFO GBIF 2002: 182 records (total 369 / 54786)
-2026-12-15 19:12:18,756 INFO GBIF 2003: 836 records (total 1205 / 54786)
-2026-12-15 19:12:18,756 INFO GBIF 2004: 448 records (total 1653 / 54786)
-2026-12-15 19:12:18,844 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:12:19,290 INFO GBIF 2005: 264 records (total 1917 / 54786)
-2026-12-15 19:12:19,394 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:12:22,228 INFO GBIF 2006: 171 records (total 2088 / 54786)
-2026-12-15 19:12:23,044 INFO GBIF 2007: 269 records (total 2357 / 54786)
-2026-12-15 19:12:23,220 INFO GBIF 2008: 505 records (total 2862 / 54786)
-2026-12-15 19:12:24,184 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:12:24,428 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:12:29,817 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:12:30,124 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:12:34,059 INFO GBIF 2009: 2694 records (total 5556 / 54786)
-2026-12-15 19:12:35,988 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:12:36,474 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:12:41,194 INFO GBIF 2010: 4314 records (total 9870 / 54786)
-2026-12-15 19:12:41,439 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:12:41,830 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:12:47,131 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:12:50,769 INFO GBIF 2011: 3542 records (total 13412 / 54786)
-2026-12-15 19:12:50,770 INFO GBIF 2012: 2009 records (total 15421 / 54786)
-2026-12-15 19:12:50,867 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:12:53,973 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:12:55,154 INFO GBIF 2013: 2476 records (total 17897 / 54786)
-2026-12-15 19:12:57,177 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:12:57,628 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:13:02,881 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:13:03,149 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:13:07,693 INFO GBIF 2014: 2268 records (total 20165 / 54786)
-2026-12-15 19:13:07,693 INFO GBIF 2015: 2239 records (total 22404 / 54786)
-2026-12-15 19:13:09,276 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:13:09,741 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:13:15,186 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:13:15,707 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:13:19,095 INFO GBIF 2016: 2801 records (total 25205 / 54786)
-2026-12-15 19:13:19,239 INFO GBIF 2017: 2266 records (total 27471 / 54786)
-2026-12-15 19:13:20,548 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:13:20,915 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:14:36,565 INFO GBIF 2018: 2595 records (total 30066 / 54786)
-2026-12-15 19:14:37,752 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:14:39,762 INFO GBIF 2019: 3974 records (total 34040 / 54786)
-2026-12-15 19:14:40,331 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:14:43,428 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:14:44,719 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:14:49,593 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:14:50,839 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:14:53,945 INFO GBIF 2020: 3890 records (total 37930 / 54786)
-2026-12-15 19:14:53,945 INFO GBIF 2021: 2143 records (total 40073 / 54786)
-2026-12-15 19:14:55,152 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:14:56,309 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:15:00,512 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:15:00,894 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:15:05,818 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:15:06,170 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:15:11,239 INFO GBIF 2022: 3634 records (total 43707 / 54786)
-2026-12-15 19:15:11,346 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:15:11,408 INFO GBIF 2023: 4432 records (total 48139 / 54786)
-2026-12-15 19:15:11,509 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:15:16,667 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:15:17,100 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:15:21,834 INFO GBIF 2024: 2213 records (total 50352 / 54786)
-2026-12-15 19:15:22,379 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
-2026-12-15 19:15:28,358 INFO GBIF 2025: 4434 records (total 54786 / 54786)
-2026-12-15 19:15:32,418 INFO WoRMS: matching 1110 names in 23 batches
-2026-12-15 19:15:46,362 INFO WoRMS: name batch 1 / 23
-2026-12-15 19:16:09,428 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Sphinx+ligustri&scientificnames%5B%5D=Apoda+limacodes&scientificnames%5B%5D=Apamea+
-2026-12-15 19:16:22,207 INFO WoRMS: name batch 2 / 23
-2026-12-15 19:16:22,207 INFO WoRMS: name batch 3 / 23
-2026-12-15 19:16:23,110 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aythya+marila&scientificnames%5B%5D=Tringa+glareola&scientificnames%5B%5D=Limosa+la
-2026-12-15 19:16:26,297 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Agrotis+puta&scientificnames%5B%5D=Abrostola+triplasia&scientificnames%5B%5D=Eustro
-2026-12-15 19:16:49,801 INFO WoRMS: name batch 4 / 23
-2026-12-15 19:16:53,060 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coenobia+rufa&scientificnames%5B%5D=Anser+indicus&scientificnames%5B%5D=Pseudochort
-2026-12-15 19:17:01,624 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Agrotis+puta&scientificnames%5B%5D=Abrostola+triplasia&scientificnames%5B%5D=Eustro
-2026-12-15 19:17:18,929 INFO WoRMS: name batch 5 / 23
-2026-12-15 19:17:22,636 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bombus+lapidarius&scientificnames%5B%5D=Gagea+lutea&scientificnames%5B%5D=Meloe+pro
-2026-12-15 19:17:28,337 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coenobia+rufa&scientificnames%5B%5D=Anser+indicus&scientificnames%5B%5D=Pseudochort
-2026-12-15 19:17:54,604 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lotus+corniculatus&scientificnames%5B%5D=Vanessa+atalanta&scientificnames%5B%5D=Lam
-2026-12-15 19:18:03,585 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coenobia+rufa&scientificnames%5B%5D=Anser+indicus&scientificnames%5B%5D=Pseudochort
-2026-12-15 19:18:09,048 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bombus+lapidarius&scientificnames%5B%5D=Gagea+lutea&scientificnames%5B%5D=Meloe+pro
-2026-12-15 19:18:36,506 INFO WoRMS: name batch 6 / 23
-2026-12-15 19:18:36,506 INFO WoRMS: name batch 7 / 23
-2026-12-15 19:18:36,506 INFO WoRMS: name batch 8 / 23
-2026-12-15 19:18:38,719 INFO WoRMS: name batch 9 / 23
-2026-12-15 19:18:50,473 INFO WoRMS: name batch 10 / 23
-2026-12-15 19:19:10,077 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Viola+riviniana&scientificnames%5B%5D=Helix+pomatia&scientificnames%5B%5D=Tulipa+sy
-2026-12-15 19:19:12,847 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gonepteryx+rhamni&scientificnames%5B%5D=Belone+belone&scientificnames%5B%5D=Aromia+
-2026-12-15 19:19:20,865 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aeshna+mixta&scientificnames%5B%5D=Perdix+perdix&scientificnames%5B%5D=Nemastoma+lu
-2026-12-15 19:19:45,200 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gonepteryx+rhamni&scientificnames%5B%5D=Belone+belone&scientificnames%5B%5D=Aromia+
-2026-12-15 19:19:49,633 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Viola+riviniana&scientificnames%5B%5D=Helix+pomatia&scientificnames%5B%5D=Tulipa+sy
-2026-12-15 19:19:54,858 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aeshna+mixta&scientificnames%5B%5D=Perdix+perdix&scientificnames%5B%5D=Nemastoma+lu
-2026-12-15 19:20:18,908 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gonepteryx+rhamni&scientificnames%5B%5D=Belone+belone&scientificnames%5B%5D=Aromia+
-2026-12-15 19:20:23,143 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Viola+riviniana&scientificnames%5B%5D=Helix+pomatia&scientificnames%5B%5D=Tulipa+sy
-2026-12-15 19:20:27,184 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aeshna+mixta&scientificnames%5B%5D=Perdix+perdix&scientificnames%5B%5D=Nemastoma+lu
-2026-12-15 19:20:59,442 WARNING request failed (HTTP Error 500: Internal Server Error), retry 4/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gonepteryx+rhamni&scientificnames%5B%5D=Belone+belone&scientificnames%5B%5D=Aromia+
-2026-12-15 19:21:02,431 WARNING request failed (HTTP Error 500: Internal Server Error), retry 4/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aeshna+mixta&scientificnames%5B%5D=Perdix+perdix&scientificnames%5B%5D=Nemastoma+lu
-2026-12-15 19:21:05,649 WARNING request failed (HTTP Error 500: Internal Server Error), retry 4/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Viola+riviniana&scientificnames%5B%5D=Helix+pomatia&scientificnames%5B%5D=Tulipa+sy
-2026-12-15 19:21:36,078 INFO WoRMS: name batch 11 / 23
-2026-12-15 19:21:37,564 WARNING request failed (HTTP Error 500: Internal Server Error), retry 5/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gonepteryx+rhamni&scientificnames%5B%5D=Belone+belone&scientificnames%5B%5D=Aromia+
-2026-12-15 19:22:11,385 INFO WoRMS: name batch 12 / 23
-2026-12-15 19:22:11,385 INFO WoRMS: name batch 13 / 23
-2026-12-15 19:22:11,386 INFO WoRMS: name batch 14 / 23
-2026-12-15 19:22:11,386 INFO WoRMS: name batch 15 / 23
-2026-12-15 19:22:18,453 INFO WoRMS: name batch 16 / 23
-2026-12-15 19:22:21,652 INFO WoRMS: name batch 17 / 23
-2026-12-15 19:22:25,029 INFO WoRMS: name batch 18 / 23
-2026-12-15 19:22:28,859 INFO WoRMS: name batch 19 / 23
-2026-12-15 19:22:28,860 INFO WoRMS: name batch 20 / 23
-2026-12-15 19:22:31,946 INFO WoRMS: name batch 21 / 23
-2026-12-15 19:22:33,188 INFO WoRMS: name batch 22 / 23
-2026-12-15 19:22:33,189 INFO WoRMS: name batch 23 / 23
-2026-12-15 19:22:33,198 INFO WoRMS: 536 taxon records
-2026-12-15 19:23:31,377 INFO EUSeaMap: 372 features (emodnet_view:eusm2025_eunis2019_200)
-2026-12-15 19:23:34,409 INFO WoRMS: distributions of 224 species
-2026-12-15 19:23:51,552 INFO generated new fontManager
-2026-12-15 19:23:51,982 INFO done in 709.5 s: 10503 records, 224 species, 9 EUNIS classes -> /output/DE1123491
+$ docker run --rm --name bmd-bat-viewer -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/output --env-file .env bmd-bat-viewer:0.2.0 --site DE1123491 --start-year 2000 --end-year 2025 --save-sources true --output-dir /output/DE1123491
+2026-12-16 15:26:48,322 INFO site DE1123491 Flensburger Förde (DE): 123.2 km², Baltic Sea / Kattegat
+2026-12-16 15:26:48,449 INFO OBIS: 25036 records match
+2026-12-16 15:26:50,205 INFO OBIS: 5000 / 25036
+2026-12-16 15:26:52,108 INFO OBIS: 10000 / 25036
+2026-12-16 15:26:53,571 INFO OBIS: 15000 / 25036
+2026-12-16 15:26:55,039 INFO OBIS: 20000 / 25036
+2026-12-16 15:26:56,242 INFO OBIS: 25000 / 25036
+2026-12-16 15:26:56,355 INFO OBIS: 25036 / 25036
+2026-12-16 15:26:57,026 INFO GBIF: 54786 records match
+2026-12-16 15:26:57,308 INFO GBIF 2000: 121 records (total 121 / 54786)
+2026-12-16 15:26:57,309 INFO GBIF 2001: 66 records (total 187 / 54786)
+2026-12-16 15:26:57,658 INFO GBIF 2002: 182 records (total 369 / 54786)
+2026-12-16 15:26:59,019 INFO GBIF 2003: 836 records (total 1205 / 54786)
+2026-12-16 15:26:59,082 INFO GBIF 2004: 448 records (total 1653 / 54786)
+2026-12-16 15:26:59,443 INFO GBIF 2005: 264 records (total 1917 / 54786)
+2026-12-16 15:26:59,444 INFO GBIF 2006: 171 records (total 2088 / 54786)
+2026-12-16 15:26:59,477 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:26:59,497 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:27:04,793 INFO GBIF 2007: 269 records (total 2357 / 54786)
+2026-12-16 15:27:05,571 INFO GBIF 2008: 505 records (total 2862 / 54786)
+2026-12-16 15:27:09,816 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:27:10,123 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:27:13,645 INFO GBIF 2009: 2694 records (total 5556 / 54786)
+2026-12-16 15:27:15,522 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:27:15,625 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:27:20,659 INFO GBIF 2010: 4314 records (total 9870 / 54786)
+2026-12-16 15:27:21,365 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:27:21,606 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:27:26,552 INFO GBIF 2011: 3542 records (total 13412 / 54786)
+2026-12-16 15:27:26,607 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:27:27,536 INFO GBIF 2012: 2009 records (total 15421 / 54786)
+2026-12-16 15:27:28,049 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:27:31,863 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:27:32,153 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:27:37,009 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:27:37,287 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:27:40,367 INFO GBIF 2013: 2476 records (total 17897 / 54786)
+2026-12-16 15:27:40,758 INFO GBIF 2014: 2268 records (total 20165 / 54786)
+2026-12-16 15:27:42,605 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:27:46,789 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:27:48,161 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:27:51,136 INFO GBIF 2015: 2239 records (total 22404 / 54786)
+2026-12-16 15:27:51,136 INFO GBIF 2016: 2801 records (total 25205 / 54786)
+2026-12-16 15:27:53,189 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:27:53,485 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:27:59,147 INFO GBIF 2017: 2266 records (total 27471 / 54786)
+2026-12-16 15:27:59,777 INFO GBIF 2018: 2595 records (total 30066 / 54786)
+2026-12-16 15:27:59,879 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:28:00,261 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:28:07,917 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:28:07,944 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:28:13,377 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:28:13,834 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:28:17,283 INFO GBIF 2019: 3974 records (total 34040 / 54786)
+2026-12-16 15:28:17,435 INFO GBIF 2020: 3890 records (total 37930 / 54786)
+2026-12-16 15:28:18,455 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:28:18,551 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:28:24,426 INFO GBIF 2021: 2143 records (total 40073 / 54786)
+2026-12-16 15:28:24,740 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:28:26,104 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:28:32,758 INFO GBIF 2022: 3634 records (total 43707 / 54786)
+2026-12-16 15:28:33,233 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:28:33,392 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:28:40,080 INFO GBIF 2023: 4432 records (total 48139 / 54786)
+2026-12-16 15:28:40,864 INFO GBIF 2024: 2213 records (total 50352 / 54786)
+2026-12-16 15:28:43,518 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%289.56983+54.85808%2C+9.57213+54.85401%2C+9.58504+54.8538
+2026-12-16 15:28:50,867 INFO GBIF 2025: 4434 records (total 54786 / 54786)
+2026-12-16 15:28:54,769 INFO WoRMS: matching 1110 names in 23 batches
+2026-12-16 15:29:49,933 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rosa+mollis&scientificnames%5B%5D=Balaenoptera+acutorostrata&scientificnames%5B%5D=
+2026-12-16 15:29:51,148 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Sphinx+ligustri&scientificnames%5B%5D=Apoda+limacodes&scientificnames%5B%5D=Apamea+
+2026-12-16 15:29:51,158 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coenobia+rufa&scientificnames%5B%5D=Anser+indicus&scientificnames%5B%5D=Pseudochort
+2026-12-16 15:29:55,988 INFO WoRMS: name batch 1 / 23
+2026-12-16 15:29:57,571 INFO WoRMS: name batch 2 / 23
+2026-12-16 15:29:57,571 INFO WoRMS: name batch 3 / 23
+2026-12-16 15:29:57,572 INFO WoRMS: name batch 4 / 23
+2026-12-16 15:29:57,572 INFO WoRMS: name batch 5 / 23
+2026-12-16 15:30:24,084 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coenobia+rufa&scientificnames%5B%5D=Anser+indicus&scientificnames%5B%5D=Pseudochort
+2026-12-16 15:30:31,996 INFO WoRMS: name batch 6 / 23
+2026-12-16 15:30:31,996 INFO WoRMS: name batch 7 / 23
+2026-12-16 15:30:33,697 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lotus+corniculatus&scientificnames%5B%5D=Vanessa+atalanta&scientificnames%5B%5D=Lam
+2026-12-16 15:30:35,434 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Silene+vulgaris&scientificnames%5B%5D=Geranium+pyrenaicum&scientificnames%5B%5D=Pap
+2026-12-16 15:30:58,551 INFO WoRMS: name batch 8 / 23
+2026-12-16 15:31:09,166 INFO WoRMS: name batch 9 / 23
+2026-12-16 15:31:09,167 INFO WoRMS: name batch 10 / 23
+2026-12-16 15:31:14,312 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Viola+riviniana&scientificnames%5B%5D=Helix+pomatia&scientificnames%5B%5D=Tulipa+sy
+2026-12-16 15:31:19,473 INFO WoRMS: name batch 11 / 23
+2026-12-16 15:31:19,474 INFO WoRMS: name batch 12 / 23
+2026-12-16 15:31:19,474 INFO WoRMS: name batch 13 / 23
+2026-12-16 15:31:41,498 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Spilarctia+lutea&scientificnames%5B%5D=Lomographa+bimaculata&scientificnames%5B%5D=
+2026-12-16 15:31:44,887 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Prunus+cerasifera&scientificnames%5B%5D=Populus+tremula&scientificnames%5B%5D=Alnus
+2026-12-16 15:31:52,378 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bombus+hortorum&scientificnames%5B%5D=Eristalinus+aeneus&scientificnames%5B%5D=Symp
+2026-12-16 15:32:06,037 INFO WoRMS: name batch 14 / 23
+2026-12-16 15:32:16,176 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Prunus+cerasifera&scientificnames%5B%5D=Populus+tremula&scientificnames%5B%5D=Alnus
+2026-12-16 15:32:20,597 INFO WoRMS: name batch 15 / 23
+2026-12-16 15:32:20,598 INFO WoRMS: name batch 16 / 23
+2026-12-16 15:32:20,598 INFO WoRMS: name batch 17 / 23
+2026-12-16 15:32:20,598 INFO WoRMS: name batch 18 / 23
+2026-12-16 15:32:20,598 INFO WoRMS: name batch 19 / 23
+2026-12-16 15:32:20,598 INFO WoRMS: name batch 20 / 23
+2026-12-16 15:32:22,895 INFO WoRMS: name batch 21 / 23
+2026-12-16 15:32:22,896 INFO WoRMS: name batch 22 / 23
+2026-12-16 15:32:22,896 INFO WoRMS: name batch 23 / 23
+2026-12-16 15:32:22,911 INFO WoRMS: 536 taxon records
+2026-12-16 15:35:18,696 INFO EUSeaMap: 372 features (emodnet_view:eusm2025_eunis2019_200)
+2026-12-16 15:35:30,450 INFO WoRMS: distributions of 224 species
+2026-12-16 15:36:37,263 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/389288
+2026-12-16 15:36:37,283 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/147709
+2026-12-16 15:36:39,555 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/107552
+2026-12-16 15:36:40,298 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/129776
+2026-12-16 15:36:41,345 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/135306
+2026-12-16 15:36:52,654 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/145548
+2026-12-16 15:37:27,435 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/129776
+2026-12-16 15:37:27,585 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/130185
+2026-12-16 15:37:33,149 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/107552
+2026-12-16 15:37:33,807 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137186
+2026-12-16 15:37:34,633 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/135306
+2026-12-16 15:37:35,779 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/131141
+2026-12-16 15:38:03,623 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/129776
+2026-12-16 15:38:12,704 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/120020
+2026-12-16 15:38:12,971 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/107552
+2026-12-16 15:38:15,422 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/135306
+2026-12-16 15:38:15,527 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/131141
+2026-12-16 15:38:22,583 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/130185
+2026-12-16 15:38:53,024 WARNING request failed (HTTP Error 500: Internal Server Error), retry 4/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/129776
+2026-12-16 15:38:54,468 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/129868
+2026-12-16 15:38:54,834 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/366591
+2026-12-16 15:38:54,852 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/145546
+2026-12-16 15:39:08,322 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/103079
+2026-12-16 15:39:09,840 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/102135
+2026-12-16 15:39:28,252 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/145546
+2026-12-16 15:39:29,499 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/130980
+2026-12-16 15:39:30,031 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137173
+2026-12-16 15:39:37,906 WARNING request failed (HTTP Error 500: Internal Server Error), retry 5/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/129776
+2026-12-16 15:39:45,651 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/103079
+2026-12-16 15:39:46,697 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/102135
+2026-12-16 15:40:07,337 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/587704
+2026-12-16 15:40:07,992 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/130599
+2026-12-16 15:40:26,327 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/102135
+2026-12-16 15:40:26,852 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/130644
+2026-12-16 15:40:27,119 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/145546
+2026-12-16 15:40:31,990 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/131193
+2026-12-16 15:40:47,313 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/587704
+2026-12-16 15:40:47,946 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/141334
+2026-12-16 15:41:23,828 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/126927
+2026-12-16 15:41:32,147 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137087
+2026-12-16 15:41:34,355 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/131157
+2026-12-16 15:42:10,496 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/234481
+2026-12-16 15:42:44,272 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/1757867
+2026-12-16 15:45:05,240 INFO generated new fontManager
+2026-12-16 15:45:05,956 INFO done in 1097.7 s: 10503 records, 224 species, 9 EUNIS classes -> /output/DE1123491
 exit 0
-$ docker run --rm --name bmd-bat-viewer -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/output --env-file .env bmd-bat-viewer:0.1.0 --site NL2008001 --start-year 2000 --end-year 2025 --save-sources true --output-dir /output/NL2008001
-2026-12-15 19:23:54,599 INFO site NL2008001 Doggersbank (NL): 4739.2 km², North-east Atlantic Ocean / North Sea
-2026-12-15 19:23:54,930 INFO OBIS: 50035 records match
-2026-12-15 19:23:58,082 INFO OBIS: 5000 / 50035
-2026-12-15 19:24:02,486 INFO OBIS: 10000 / 50035
-2026-12-15 19:24:04,723 INFO OBIS: 15000 / 50035
-2026-12-15 19:24:06,741 INFO OBIS: 20000 / 50035
-2026-12-15 19:24:08,280 INFO OBIS: 25000 / 50035
-2026-12-15 19:24:09,815 INFO OBIS: 30000 / 50035
-2026-12-15 19:24:11,424 INFO OBIS: 35000 / 50035
-2026-12-15 19:24:12,989 INFO OBIS: 40000 / 50035
-2026-12-15 19:24:14,413 INFO OBIS: 45000 / 50035
-2026-12-15 19:24:15,758 INFO OBIS: 50000 / 50035
-2026-12-15 19:24:15,945 INFO OBIS: 50035 / 50035
-2026-12-15 19:24:17,275 INFO GBIF: 58860 records match
-2026-12-15 19:24:21,003 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:24:21,006 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:24:27,964 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:24:28,121 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:24:33,364 INFO GBIF 2000: 4351 records (total 4351 / 58860)
-2026-12-15 19:24:33,365 INFO GBIF 2001: 3035 records (total 7386 / 58860)
-2026-12-15 19:24:34,686 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:24:35,123 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:24:41,153 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:24:41,588 INFO GBIF 2002: 3128 records (total 10514 / 58860)
-2026-12-15 19:24:41,679 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:24:45,216 INFO GBIF 2003: 2466 records (total 12980 / 58860)
-2026-12-15 19:24:46,969 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:24:51,907 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:24:52,092 INFO GBIF 2004: 2901 records (total 15881 / 58860)
-2026-12-15 19:24:52,186 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:24:57,257 INFO GBIF 2005: 2518 records (total 18399 / 58860)
-2026-12-15 19:24:57,873 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:24:57,984 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:25:02,822 INFO GBIF 2006: 2004 records (total 20403 / 58860)
-2026-12-15 19:25:05,179 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:25:05,460 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:25:08,645 INFO GBIF 2007: 2404 records (total 22807 / 58860)
-2026-12-15 19:25:11,675 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:25:15,600 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:25:15,768 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:25:19,363 INFO GBIF 2008: 2887 records (total 25694 / 58860)
-2026-12-15 19:25:19,363 INFO GBIF 2009: 2744 records (total 28438 / 58860)
-2026-12-15 19:25:21,579 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:25:26,180 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:25:27,358 INFO GBIF 2010: 2216 records (total 30654 / 58860)
-2026-12-15 19:25:27,358 INFO GBIF 2011: 1338 records (total 31992 / 58860)
-2026-12-15 19:25:28,653 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:25:30,388 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:25:34,234 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:25:37,335 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:25:37,425 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:25:40,816 INFO GBIF 2012: 2380 records (total 34372 / 58860)
-2026-12-15 19:25:40,816 INFO GBIF 2013: 1216 records (total 35588 / 58860)
-2026-12-15 19:25:40,816 INFO GBIF 2014: 1510 records (total 37098 / 58860)
-2026-12-15 19:25:43,262 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:25:49,955 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:25:49,957 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:25:57,077 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:25:57,379 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:26:00,852 INFO GBIF 2015: 5388 records (total 42486 / 58860)
-2026-12-15 19:26:00,852 INFO GBIF 2016: 1431 records (total 43917 / 58860)
-2026-12-15 19:26:00,852 INFO GBIF 2017: 1264 records (total 45181 / 58860)
-2026-12-15 19:26:01,953 INFO GBIF 2018: 1893 records (total 47074 / 58860)
-2026-12-15 19:26:03,830 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:26:05,476 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:26:11,682 INFO GBIF 2019: 2993 records (total 50067 / 58860)
-2026-12-15 19:26:11,682 INFO GBIF 2020: 854 records (total 50921 / 58860)
-2026-12-15 19:26:11,794 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:26:11,882 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:26:15,265 INFO GBIF 2021: 2185 records (total 53106 / 58860)
-2026-12-15 19:26:17,379 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:26:21,805 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:26:21,841 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
-2026-12-15 19:26:26,684 INFO GBIF 2022: 2406 records (total 55512 / 58860)
-2026-12-15 19:26:26,684 INFO GBIF 2023: 885 records (total 56397 / 58860)
-2026-12-15 19:26:26,684 INFO GBIF 2024: 1353 records (total 57750 / 58860)
-2026-12-15 19:26:26,684 INFO GBIF 2025: 1110 records (total 58860 / 58860)
-2026-12-15 19:26:31,043 INFO WoRMS: matching 311 names in 7 batches
-2026-12-15 19:26:44,960 INFO WoRMS: name batch 1 / 7
-2026-12-15 19:26:54,516 INFO WoRMS: name batch 2 / 7
-2026-12-15 19:26:54,516 INFO WoRMS: name batch 3 / 7
-2026-12-15 19:27:00,272 INFO WoRMS: name batch 4 / 7
-2026-12-15 19:27:06,159 INFO WoRMS: name batch 5 / 7
-2026-12-15 19:27:13,680 INFO WoRMS: name batch 6 / 7
-2026-12-15 19:27:13,680 INFO WoRMS: name batch 7 / 7
-2026-12-15 19:27:13,685 INFO WoRMS: 785 taxon records
-2026-12-15 19:30:07,098 INFO WoRMS: 8 taxon records
-2026-12-15 19:30:23,509 INFO EUSeaMap: 764 features (emodnet_view:eusm2025_eunis2019_200)
-2026-12-15 19:30:27,698 INFO WoRMS: distributions of 774 species
-2026-12-15 19:31:03,389 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/141908
-2026-12-15 19:31:20,182 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/140737
-2026-12-15 19:31:41,860 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/107232
-2026-12-15 19:31:55,361 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/141908
-2026-12-15 19:32:08,791 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/138992
-2026-12-15 19:32:12,012 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/123776
-2026-12-15 19:32:24,301 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/104499
-2026-12-15 19:32:32,210 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/146952
-2026-12-15 19:35:09,488 INFO generated new fontManager
-2026-12-15 19:35:10,041 INFO done in 675.5 s: 27232 records, 774 species, 9 EUNIS classes -> /output/NL2008001
+$ docker run --rm --name bmd-bat-viewer -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/output --env-file .env bmd-bat-viewer:0.2.0 --site NL2008001 --start-year 2000 --end-year 2025 --save-sources true --output-dir /output/NL2008001
+2026-12-16 15:45:11,517 INFO site NL2008001 Doggersbank (NL): 4739.2 km², North-east Atlantic Ocean / North Sea
+2026-12-16 15:45:11,938 INFO OBIS: 50035 records match
+2026-12-16 15:45:21,873 INFO OBIS: 5000 / 50035
+2026-12-16 15:45:25,718 INFO OBIS: 10000 / 50035
+2026-12-16 15:45:29,178 INFO OBIS: 15000 / 50035
+2026-12-16 15:45:31,893 INFO OBIS: 20000 / 50035
+2026-12-16 15:45:37,008 INFO OBIS: 25000 / 50035
+2026-12-16 15:45:41,769 INFO OBIS: 30000 / 50035
+2026-12-16 15:45:45,420 INFO OBIS: 35000 / 50035
+2026-12-16 15:45:48,245 INFO OBIS: 40000 / 50035
+2026-12-16 15:45:50,661 INFO OBIS: 45000 / 50035
+2026-12-16 15:45:52,997 INFO OBIS: 50000 / 50035
+2026-12-16 15:45:53,131 INFO OBIS: 50035 / 50035
+2026-12-16 15:45:54,507 INFO GBIF: 58860 records match
+2026-12-16 15:46:11,843 INFO GBIF 2000: 4351 records (total 4351 / 58860)
+2026-12-16 15:46:11,844 INFO GBIF 2001: 3035 records (total 7386 / 58860)
+2026-12-16 15:46:13,754 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-16 15:46:18,492 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-16 15:46:21,358 INFO GBIF 2002: 3128 records (total 10514 / 58860)
+2026-12-16 15:46:21,423 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-16 15:46:21,549 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-16 15:46:25,982 INFO GBIF 2003: 2466 records (total 12980 / 58860)
+2026-12-16 15:46:34,733 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-16 15:46:35,150 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-16 15:46:38,756 INFO GBIF 2004: 2901 records (total 15881 / 58860)
+2026-12-16 15:46:38,756 INFO GBIF 2005: 2518 records (total 18399 / 58860)
+2026-12-16 15:46:41,488 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-16 15:46:41,903 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-16 15:46:45,001 INFO GBIF 2006: 2004 records (total 20403 / 58860)
+2026-12-16 15:46:48,703 INFO GBIF 2007: 2404 records (total 22807 / 58860)
+2026-12-16 15:46:55,005 INFO GBIF 2008: 2887 records (total 25694 / 58860)
+2026-12-16 15:47:34,247 INFO GBIF 2009: 2744 records (total 28438 / 58860)
+2026-12-16 15:47:34,247 INFO GBIF 2010: 2216 records (total 30654 / 58860)
+2026-12-16 15:47:34,247 INFO GBIF 2011: 1338 records (total 31992 / 58860)
+2026-12-16 15:47:34,248 INFO GBIF 2012: 2380 records (total 34372 / 58860)
+2026-12-16 15:47:34,248 INFO GBIF 2013: 1216 records (total 35588 / 58860)
+2026-12-16 15:47:34,248 INFO GBIF 2014: 1510 records (total 37098 / 58860)
+2026-12-16 15:47:35,709 INFO GBIF 2015: 5388 records (total 42486 / 58860)
+2026-12-16 15:47:35,999 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-16 15:47:40,349 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-16 15:47:41,195 INFO GBIF 2016: 1431 records (total 43917 / 58860)
+2026-12-16 15:47:41,195 INFO GBIF 2017: 1264 records (total 45181 / 58860)
+2026-12-16 15:47:44,718 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-16 15:47:44,799 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-16 15:47:49,628 INFO GBIF 2018: 1893 records (total 47074 / 58860)
+2026-12-16 15:47:52,841 INFO GBIF 2019: 2993 records (total 50067 / 58860)
+2026-12-16 15:47:53,110 INFO GBIF 2020: 854 records (total 50921 / 58860)
+2026-12-16 15:47:58,521 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.89669+54.62126%2C+2.75754+54.37271%2C+4.26424+55.3655
+2026-12-16 15:47:59,188 INFO GBIF 2021: 2185 records (total 53106 / 58860)
+2026-12-16 15:48:04,384 INFO GBIF 2022: 2406 records (total 55512 / 58860)
+2026-12-16 15:48:04,384 INFO GBIF 2023: 885 records (total 56397 / 58860)
+2026-12-16 15:48:06,735 INFO GBIF 2024: 1353 records (total 57750 / 58860)
+2026-12-16 15:48:08,432 INFO GBIF 2025: 1110 records (total 58860 / 58860)
+2026-12-16 15:48:13,026 INFO WoRMS: matching 311 names in 7 batches
+2026-12-16 15:48:46,910 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Nitzschia+sigma&scientificnames%5B%5D=Hyperoplus+immaculatus&scientificnames%5B%5D=
+2026-12-16 15:48:47,165 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pomatoschistus+minutus&scientificnames%5B%5D=Agonus+cataphractus&scientificnames%5B
+2026-12-16 15:48:48,748 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Eumida+sanguinea&scientificnames%5B%5D=Fabulina+fabula&scientificnames%5B%5D=Gari+f
+2026-12-16 15:49:22,060 INFO WoRMS: name batch 1 / 7
+2026-12-16 15:49:22,061 INFO WoRMS: name batch 2 / 7
+2026-12-16 15:49:22,061 INFO WoRMS: name batch 3 / 7
+2026-12-16 15:49:24,517 INFO WoRMS: name batch 4 / 7
+2026-12-16 15:49:47,944 INFO WoRMS: name batch 5 / 7
+2026-12-16 15:49:47,945 INFO WoRMS: name batch 6 / 7
+2026-12-16 15:50:07,402 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scaeva+selenitica&scientificnames%5B%5D=Phoenicurus+ochruros&scientificnames%5B%5D=
+2026-12-16 15:50:09,338 INFO WoRMS: name batch 7 / 7
+2026-12-16 15:50:09,345 INFO WoRMS: 785 taxon records
+2026-12-16 15:52:11,872 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByAphiaIDs?aphiaids%5B%5D=107254&aphiaids%5B%5D=107649&aphiaids%5B%5D=102497&aphiaids%5B%5D=110524&aphiaids%5B%5D
+2026-12-16 15:52:52,581 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaRecordsByAphiaIDs?aphiaids%5B%5D=107254&aphiaids%5B%5D=107649&aphiaids%5B%5D=102497&aphiaids%5B%5D=110524&aphiaids%5B%5D
+2026-12-16 15:53:27,217 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaRecordsByAphiaIDs?aphiaids%5B%5D=107254&aphiaids%5B%5D=107649&aphiaids%5B%5D=102497&aphiaids%5B%5D=110524&aphiaids%5B%5D
+2026-12-16 15:54:03,585 WARNING request failed (HTTP Error 500: Internal Server Error), retry 4/6: https://www.marinespecies.org/rest/AphiaRecordsByAphiaIDs?aphiaids%5B%5D=107254&aphiaids%5B%5D=107649&aphiaids%5B%5D=102497&aphiaids%5B%5D=110524&aphiaids%5B%5D
+2026-12-16 15:54:55,466 INFO WoRMS: 8 taxon records
+2026-12-16 15:55:04,357 INFO EUSeaMap: 764 features (emodnet_view:eusm2025_eunis2019_200)
+2026-12-16 15:55:10,123 INFO WoRMS: distributions of 774 species
+2026-12-16 15:56:58,690 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/130616
+2026-12-16 15:57:11,332 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/961694
+2026-12-16 15:57:28,307 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/1310442
+2026-12-16 15:57:28,905 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/149152
+2026-12-16 15:57:31,392 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137156
+2026-12-16 15:57:56,587 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/1674631
+2026-12-16 15:58:06,966 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/130644
+2026-12-16 15:58:13,331 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/163243
+2026-12-16 15:58:16,801 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/110217
+2026-12-16 15:58:20,175 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/107323
+2026-12-16 15:58:35,706 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/110293
+2026-12-16 15:59:12,637 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/117890
+2026-12-16 15:59:15,246 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/968805
+2026-12-16 15:59:26,933 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/165801
+2026-12-16 15:59:38,268 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/126878
+2026-12-16 15:59:38,925 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/102720
+2026-12-16 15:59:50,750 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/157440
+2026-12-16 15:59:54,121 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/117890
+2026-12-16 16:00:07,470 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/135304
+2026-12-16 16:00:10,297 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/165801
+2026-12-16 16:00:23,036 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/117791
+2026-12-16 16:00:26,792 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/110260
+2026-12-16 16:00:42,045 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/157440
+2026-12-16 16:00:44,405 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/110535
+2026-12-16 16:00:48,767 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/127389
+2026-12-16 16:00:50,629 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/127147
+2026-12-16 16:01:04,760 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/110260
+2026-12-16 16:01:25,541 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/127389
+2026-12-16 16:01:28,191 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/127147
+2026-12-16 16:01:30,665 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/157440
+2026-12-16 16:01:33,472 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/110535
+2026-12-16 16:01:34,599 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/153134
+2026-12-16 16:02:06,363 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/127389
+2026-12-16 16:02:08,598 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/153134
+2026-12-16 16:02:09,418 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/1322477
+2026-12-16 16:02:10,304 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/127147
+2026-12-16 16:02:10,507 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/110260
+2026-12-16 16:02:10,585 WARNING request failed (HTTP Error 500: Internal Server Error), retry 4/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/157440
+2026-12-16 16:02:52,812 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/132251
+2026-12-16 16:02:54,633 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/233447
+2026-12-16 16:02:54,990 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137202
+2026-12-16 16:02:55,026 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/547527
+2026-12-16 16:03:00,634 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/139647
+2026-12-16 16:03:03,137 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/135306
+2026-12-16 16:03:32,361 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/132251
+2026-12-16 16:03:34,255 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/547527
+2026-12-16 16:03:51,334 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/149357
+2026-12-16 16:03:52,018 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/130707
+2026-12-16 16:04:07,117 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/110007
+2026-12-16 16:04:11,584 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/106213
+2026-12-16 16:04:13,122 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/547527
+2026-12-16 16:04:24,640 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/130707
+2026-12-16 16:04:29,353 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/101851
+2026-12-16 16:04:32,712 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/141644
+2026-12-16 16:04:49,450 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/102440
+2026-12-16 16:04:53,483 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/235922
+2026-12-16 16:04:59,159 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/854485
+2026-12-16 16:05:01,082 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/130707
+2026-12-16 16:05:04,164 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/101851
+2026-12-16 16:05:08,456 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/111314
+2026-12-16 16:05:31,183 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/854485
+2026-12-16 16:05:31,685 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/131170
+2026-12-16 16:05:34,858 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/102440
+2026-12-16 16:05:35,687 WARNING request failed (HTTP Error 500: Internal Server Error), retry 4/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/130707
+2026-12-16 16:05:37,536 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/101851
+2026-12-16 16:05:42,007 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/111314
+2026-12-16 16:06:15,344 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/131170
+2026-12-16 16:06:15,385 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/854485
+2026-12-16 16:06:18,632 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/126441
+2026-12-16 16:06:21,306 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/130888
+2026-12-16 16:06:22,049 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/125064
+2026-12-16 16:06:52,861 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/126441
+2026-12-16 16:06:55,186 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/841261
+2026-12-16 16:07:22,922 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/117527
+2026-12-16 16:07:34,062 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/156689
+2026-12-16 16:07:35,135 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/159047
+2026-12-16 16:07:35,200 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/119723
+2026-12-16 16:07:35,212 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/125158
+2026-12-16 16:07:36,300 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/841261
+2026-12-16 16:07:58,172 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/130464
+2026-12-16 16:08:18,695 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/125158
+2026-12-16 16:08:19,406 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/124850
+2026-12-16 16:08:22,986 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/152397
+2026-12-16 16:08:27,814 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/126508
+2026-12-16 16:08:51,098 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/172535
+2026-12-16 16:08:54,688 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/126518
+2026-12-16 16:09:01,211 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/163161
+2026-12-16 16:09:04,046 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/152397
+2026-12-16 16:09:21,091 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/163026
+2026-12-16 16:09:25,301 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/117982
+2026-12-16 16:09:32,455 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/117870
+2026-12-16 16:09:35,613 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/126518
+2026-12-16 16:09:43,222 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/132216
+2026-12-16 16:09:48,624 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/129775
+2026-12-16 16:10:01,827 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/150457
+2026-12-16 16:10:02,464 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/117982
+2026-12-16 16:10:08,461 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/150237
+2026-12-16 16:10:15,452 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/117736
+2026-12-16 16:10:22,119 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/117389
+2026-12-16 16:10:29,525 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/129775
+2026-12-16 16:10:36,143 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/117982
+2026-12-16 16:10:40,178 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/150237
+2026-12-16 16:10:48,177 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/182733
+2026-12-16 16:10:53,918 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/117389
+2026-12-16 16:11:07,741 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/134121
+2026-12-16 16:11:13,271 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/130642
+2026-12-16 16:11:16,677 WARNING request failed (HTTP Error 500: Internal Server Error), retry 4/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/117982
+2026-12-16 16:11:24,579 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/130639
+2026-12-16 16:11:26,815 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/150237
+2026-12-16 16:11:27,642 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/117389
+2026-12-16 16:11:43,811 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/149587
+2026-12-16 16:11:56,894 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/130642
+2026-12-16 16:12:02,828 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/130639
+2026-12-16 16:12:06,825 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/149182
+2026-12-16 16:12:08,153 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/149311
+2026-12-16 16:12:16,120 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/178215
+2026-12-16 16:12:16,948 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/110220
+2026-12-16 16:12:36,150 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/254316
+2026-12-16 16:12:53,861 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/149119
+2026-12-16 16:12:54,258 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/235802
+2026-12-16 16:13:01,195 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/101830
+2026-12-16 16:13:06,726 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/100982
+2026-12-16 16:13:25,648 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/149119
+2026-12-16 16:13:25,979 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/235802
+2026-12-16 16:13:39,737 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/101830
+2026-12-16 16:14:17,813 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/149119
+2026-12-16 16:14:58,419 WARNING request failed (HTTP Error 500: Internal Server Error), retry 4/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/149119
+2026-12-16 16:15:26,516 INFO generated new fontManager
+2026-12-16 16:15:27,165 INFO done in 1815.7 s: 27232 records, 774 species, 9 EUNIS classes -> /output/NL2008001
 exit 0
-$ docker run --rm --network none --name bmd-bat-viewer bmd-bat-viewer:0.1.0 (expect exit 2)
-2026-12-15 19:35:12,576 ERROR ERROR invalid input: --site (VIEWER_SITE) is required, e.g. --site NL2008001
+$ docker run --rm --name bmd-bat-viewer -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/output --env-file .env bmd-bat-viewer:0.2.0 --site ES0000518 --start-year 2000 --end-year 2025 --save-sources true --output-dir /output/ES0000518
+2026-12-16 16:15:32,517 INFO site ES0000518 Espacio marino del sur de Mallorca y Cabrera (ES): 400.4 km², Mediterranean Sea / Balearic (Iberian Sea),Mediterranean Sea - Western Basin
+2026-12-16 16:15:32,805 INFO OBIS: 6216 records match
+2026-12-16 16:15:35,009 INFO OBIS: 5000 / 6216
+2026-12-16 16:15:35,643 INFO OBIS: 6216 / 6216
+2026-12-16 16:15:37,442 INFO GBIF: 11511 records match
+2026-12-16 16:15:38,774 INFO GBIF 2000: 15 records (total 15 / 11511)
+2026-12-16 16:15:43,814 INFO GBIF 2001: 523 records (total 538 / 11511)
+2026-12-16 16:15:43,814 INFO GBIF 2002: 448 records (total 986 / 11511)
+2026-12-16 16:15:47,314 INFO GBIF 2003: 998 records (total 1984 / 11511)
+2026-12-16 16:15:51,490 INFO GBIF 2004: 2630 records (total 4614 / 11511)
+2026-12-16 16:15:51,551 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.88030+39.07530%2C+3.02098+39.07530%2C+3.10651+39.3022
+2026-12-16 16:15:55,020 INFO GBIF 2005: 2480 records (total 7094 / 11511)
+2026-12-16 16:15:55,090 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.88030+39.07530%2C+3.02098+39.07530%2C+3.10651+39.3022
+2026-12-16 16:15:55,442 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.88030+39.07530%2C+3.02098+39.07530%2C+3.10651+39.3022
+2026-12-16 16:16:01,989 INFO GBIF 2006: 1336 records (total 8430 / 11511)
+2026-12-16 16:16:01,989 INFO GBIF 2007: 332 records (total 8762 / 11511)
+2026-12-16 16:16:01,989 INFO GBIF 2008: 526 records (total 9288 / 11511)
+2026-12-16 16:16:05,023 INFO GBIF 2009: 514 records (total 9802 / 11511)
+2026-12-16 16:16:05,861 INFO GBIF 2010: 318 records (total 10120 / 11511)
+2026-12-16 16:16:07,114 INFO GBIF 2011: 93 records (total 10213 / 11511)
+2026-12-16 16:16:07,115 INFO GBIF 2012: 135 records (total 10348 / 11511)
+2026-12-16 16:16:07,695 INFO GBIF 2013: 36 records (total 10384 / 11511)
+2026-12-16 16:16:08,524 INFO GBIF 2014: 16 records (total 10400 / 11511)
+2026-12-16 16:16:08,525 INFO GBIF 2015: 22 records (total 10422 / 11511)
+2026-12-16 16:16:10,296 INFO GBIF 2016: 69 records (total 10491 / 11511)
+2026-12-16 16:16:10,297 INFO GBIF 2017: 18 records (total 10509 / 11511)
+2026-12-16 16:16:10,297 INFO GBIF 2018: 24 records (total 10533 / 11511)
+2026-12-16 16:16:10,297 INFO GBIF 2019: 41 records (total 10574 / 11511)
+2026-12-16 16:16:11,092 INFO GBIF 2020: 28 records (total 10602 / 11511)
+2026-12-16 16:16:11,092 INFO GBIF 2021: 71 records (total 10673 / 11511)
+2026-12-16 16:16:11,192 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.88030+39.07530%2C+3.02098+39.07530%2C+3.10651+39.3022
+2026-12-16 16:16:11,365 INFO GBIF 2022: 88 records (total 10761 / 11511)
+2026-12-16 16:16:11,459 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.88030+39.07530%2C+3.02098+39.07530%2C+3.10651+39.3022
+2026-12-16 16:16:14,865 INFO GBIF 2023: 126 records (total 10887 / 11511)
+2026-12-16 16:16:15,207 INFO GBIF 2024: 179 records (total 11066 / 11511)
+2026-12-16 16:16:16,005 INFO GBIF 2025: 445 records (total 11511 / 11511)
+2026-12-16 16:16:16,725 INFO WoRMS: matching 260 names in 6 batches
+2026-12-16 16:16:53,948 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rubia+balearica&scientificnames%5B%5D=Prasium+majus&scientificnames%5B%5D=Euphorbia
+2026-12-16 16:16:53,997 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Megachile+sculpturalis&scientificnames%5B%5D=Larus+fuscus&scientificnames%5B%5D=Are
+2026-12-16 16:17:04,437 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Limonium+echioides&scientificnames%5B%5D=Olea+europaea&scientificnames%5B%5D=Limoni
+2026-12-16 16:17:35,997 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Megachile+sculpturalis&scientificnames%5B%5D=Larus+fuscus&scientificnames%5B%5D=Are
+2026-12-16 16:17:37,028 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rubia+balearica&scientificnames%5B%5D=Prasium+majus&scientificnames%5B%5D=Euphorbia
+2026-12-16 16:18:12,617 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rubia+balearica&scientificnames%5B%5D=Prasium+majus&scientificnames%5B%5D=Euphorbia
+2026-12-16 16:18:19,287 INFO WoRMS: name batch 1 / 6
+2026-12-16 16:18:19,287 INFO WoRMS: name batch 2 / 6
+2026-12-16 16:18:19,287 INFO WoRMS: name batch 3 / 6
+2026-12-16 16:18:19,287 INFO WoRMS: name batch 4 / 6
+2026-12-16 16:18:19,287 INFO WoRMS: name batch 5 / 6
+2026-12-16 16:18:19,288 INFO WoRMS: name batch 6 / 6
+2026-12-16 16:18:19,290 INFO WoRMS: 522 taxon records
+2026-12-16 16:18:57,912 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByAphiaIDs?aphiaids%5B%5D=127047&aphiaids%5B%5D=127264&aphiaids%5B%5D=126891&aphiaids%5B%5D=127042&aphiaids%5B%5D
+2026-12-16 16:20:07,375 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByAphiaIDs?aphiaids%5B%5D=127083&aphiaids%5B%5D=103851&aphiaids%5B%5D=132487&aphiaids%5B%5D=103601&aphiaids%5B%5D
+2026-12-16 16:20:46,609 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaRecordsByAphiaIDs?aphiaids%5B%5D=127083&aphiaids%5B%5D=103851&aphiaids%5B%5D=132487&aphiaids%5B%5D=103601&aphiaids%5B%5D
+2026-12-16 16:22:38,053 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByAphiaIDs?aphiaids%5B%5D=107231&aphiaids%5B%5D=144859&aphiaids%5B%5D=107549&aphiaids%5B%5D=141936&aphiaids%5B%5D
+2026-12-16 16:23:10,647 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaRecordsByAphiaIDs?aphiaids%5B%5D=107231&aphiaids%5B%5D=144859&aphiaids%5B%5D=107549&aphiaids%5B%5D=141936&aphiaids%5B%5D
+2026-12-16 16:23:50,879 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaRecordsByAphiaIDs?aphiaids%5B%5D=107231&aphiaids%5B%5D=144859&aphiaids%5B%5D=107549&aphiaids%5B%5D=141936&aphiaids%5B%5D
+2026-12-16 16:24:37,955 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaRecordsByAphiaIDs?aphiaids%5B%5D=126971&aphiaids%5B%5D=126798&aphiaids%5B%5D=107200&aphiaids%5B%5D=103882&aphiaids%5B%5D
+2026-12-16 16:25:20,761 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaRecordsByAphiaIDs?aphiaids%5B%5D=126971&aphiaids%5B%5D=126798&aphiaids%5B%5D=107200&aphiaids%5B%5D=103882&aphiaids%5B%5D
+2026-12-16 16:25:32,118 INFO WoRMS: 3 taxon records
+2026-12-16 16:26:21,581 INFO EUSeaMap: 167 features (emodnet_view:eusm2025_eunis2019_200)
+2026-12-16 16:26:22,146 INFO WoRMS: distributions of 439 species
+2026-12-16 16:26:53,155 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/127427
+2026-12-16 16:26:56,151 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/127248
+2026-12-16 16:26:56,769 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/127261
+2026-12-16 16:26:58,638 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/127246
+2026-12-16 16:27:03,808 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/105814
+2026-12-16 16:27:07,010 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/126986
+2026-12-16 16:27:38,410 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/145079
+2026-12-16 16:27:41,039 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/127248
+2026-12-16 16:27:42,428 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/127246
+2026-12-16 16:27:54,492 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/126761
+2026-12-16 16:27:54,753 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/107334
+2026-12-16 16:28:11,684 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/105814
+2026-12-16 16:28:17,904 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/127246
+2026-12-16 16:28:33,334 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/127248
+2026-12-16 16:28:35,641 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/103717
+2026-12-16 16:28:37,124 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/107334
+2026-12-16 16:28:37,787 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/126372
+2026-12-16 16:28:57,261 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/127232
+2026-12-16 16:28:58,030 WARNING request failed (HTTP Error 500: Internal Server Error), retry 4/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/127246
+2026-12-16 16:29:21,448 WARNING request failed (HTTP Error 500: Internal Server Error), retry 4/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/127248
+2026-12-16 16:29:28,698 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/107334
+2026-12-16 16:29:33,018 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/126372
+2026-12-16 16:29:37,878 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/236719
+2026-12-16 16:29:41,628 WARNING request failed (HTTP Error 500: Internal Server Error), retry 5/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/127246
+2026-12-16 16:29:52,063 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/273567
+2026-12-16 16:30:15,210 WARNING request failed (HTTP Error 500: Internal Server Error), retry 5/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/127248
+2026-12-16 16:30:18,236 WARNING request failed (HTTP Error 500: Internal Server Error), retry 4/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/107334
+2026-12-16 16:30:20,448 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/133013
+2026-12-16 16:30:24,104 WARNING request failed (HTTP Error 500: Internal Server Error), retry 2/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/273567
+2026-12-16 16:30:30,391 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/124331
+2026-12-16 16:30:34,349 WARNING request failed (HTTP Error 500: Internal Server Error), retry 6/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/127246
+2026-12-16 16:30:57,246 WARNING request failed (HTTP Error 500: Internal Server Error), retry 3/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/273567
+2026-12-16 16:30:59,819 WARNING request failed (HTTP Error 500: Internal Server Error), retry 1/6: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/145288
+2026-12-16 16:31:07,085 ERROR ERROR request failed after 6 attempts: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/127246: HTTP Error 500: Internal Server Error
+Traceback (most recent call last):
+  File "/app/site_viewer.py", line 2040, in main
+    run(args, env)
+  File "/app/site_viewer.py", line 1830, in run
+    ias, nis, nis_tl = ias_tables(inv, rec, union, worms, regions, site, args)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/site_viewer.py", line 1411, in ias_tables
+    dist = worms.distributions(inv["aphiaid"].dropna().astype(int).tolist())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/site_viewer.py", line 917, in distributions
+    for i, res in zip(todo, ex.map(lambda x: self._get(f"AphiaDistributionsByAphiaID/{x}"), todo)):
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/site_viewer.py", line 917, in <lambda>
+    for i, res in zip(todo, ex.map(lambda x: self._get(f"AphiaDistributionsByAphiaID/{x}"), todo)):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/site_viewer.py", line 860, in _get
+    return http_json(f"{self.url}/{path}", params, timeout=self.timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/site_viewer.py", line 373, in http_json
+    b = http_get(url, params, timeout=timeout, **kw)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/site_viewer.py", line 368, in http_get
+    raise RuntimeError(f"request failed after {retries} attempts: {url[:200]}: {last}")
+RuntimeError: request failed after 6 attempts: https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/127246: HTTP Error 500: Internal Server Error
+exit 1
+$ docker run --rm --network none --name bmd-bat-viewer bmd-bat-viewer:0.2.0 (expect exit 2)
+2026-12-16 16:31:09,089 ERROR ERROR invalid input: --site (VIEWER_SITE) is required, e.g. --site NL2008001
 PASS exit 2
-$ docker run --rm --network none --name bmd-bat-viewer bmd-bat-viewer:0.1.0 --site NL2008001 --start-year 2020 --end-year 2010 (expect exit 2)
-2026-12-15 19:35:14,671 ERROR ERROR invalid input: start-year 2020 is after end-year 2010
+$ docker run --rm --network none --name bmd-bat-viewer bmd-bat-viewer:0.2.0 --site NL2008001 --start-year 2020 --end-year 2010 (expect exit 2)
+2026-12-16 16:31:11,047 ERROR ERROR invalid input: start-year 2020 is after end-year 2010
 PASS exit 2
-$ docker run --rm --network none --name bmd-bat-viewer bmd-bat-viewer:0.1.0 --site NL2008001 --modules hd_bd,foo (expect exit 2)
-2026-12-15 19:35:16,779 ERROR ERROR invalid input: unknown module(s) ['foo']; known: ['hd_bd', 'ias', 'msfd', 'wfd', 'nrl', 'gbf']
+$ docker run --rm --network none --name bmd-bat-viewer bmd-bat-viewer:0.2.0 --site NL2008001 --modules hd_bd,foo (expect exit 2)
+2026-12-16 16:31:13,212 ERROR ERROR invalid input: unknown module(s) ['foo']; known: ['hd_bd', 'ias', 'msfd', 'wfd', 'nrl', 'gbf']
 PASS exit 2
-$ docker run --rm --network none --name bmd-bat-viewer -e VIEWER_START_YEAR=abc bmd-bat-viewer:0.1.0 --site NL2008001 (expect exit 2)
-2026-12-15 19:35:18,973 ERROR ERROR invalid input: bad value for VIEWER_START_YEAR='abc': invalid literal for int() with base 10: 'abc'
+$ docker run --rm --network none --name bmd-bat-viewer -e VIEWER_START_YEAR=abc bmd-bat-viewer:0.2.0 --site NL2008001 (expect exit 2)
+2026-12-16 16:31:15,407 ERROR ERROR invalid input: bad value for VIEWER_START_YEAR='abc': invalid literal for int() with base 10: 'abc'
 PASS exit 2
-$ docker run --rm --network none --name bmd-bat-viewer bmd-bat-viewer:0.1.0 --site NL2008001 --sources-dir /nonexistent (expect exit 3)
-2026-12-15 19:35:21,335 ERROR ERROR not found: sources dir not found: /nonexistent
+$ docker run --rm --network none --name bmd-bat-viewer bmd-bat-viewer:0.2.0 --site NL2008001 --sources-dir /nonexistent (expect exit 3)
+2026-12-16 16:31:17,656 ERROR ERROR not found: sources dir not found: /nonexistent
 PASS exit 3
-$ docker run --rm --name bmd-bat-viewer bmd-bat-viewer:0.1.0 --site NL1000001 --start-year 2000 --end-year 2025 --sources gbif --max-records 20000000 (expect exit 2)
-2026-12-15 19:35:23,710 INFO site NL1000001 Waddenzee (NL): 2644.7 km², North-east Atlantic Ocean / North Sea
-2026-12-15 19:35:24,150 INFO GBIF: 4531986 records match
-2026-12-15 19:35:24,150 ERROR ERROR invalid input: GBIF query matches 4531986 records, above the 100,000 records the search API can return. Set GBIF_USER, GBIF_PWD and GBIF_EMAIL (see .env.example) to use the GBIF download API, or use a shorter period.
+$ docker run --rm --name bmd-bat-viewer bmd-bat-viewer:0.2.0 --site NL1000001 --start-year 2000 --end-year 2025 --sources gbif --max-records 20000000 (expect exit 2)
+2026-12-16 16:31:20,141 INFO site NL1000001 Waddenzee (NL): 2644.7 km², North-east Atlantic Ocean / North Sea
+2026-12-16 16:31:20,706 INFO GBIF: 4531986 records match
+2026-12-16 16:31:20,706 ERROR ERROR invalid input: GBIF query matches 4531986 records, above the 100,000 records the search API can return. Set GBIF_USER, GBIF_PWD and GBIF_EMAIL (see .env.example) to use the GBIF download API, or use a shorter period.
 PASS exit 2
-$ docker run --rm --network none --name bmd-bat-policy -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/runs bmd-bat-policy:1.0.0 --viewer DE1123491=/runs/DE1123491,NL2008001=/runs/NL2008001 --output-dir /runs/policy
-2026-12-15 19:35:26,180 INFO viewer brief DE1123491 -> /runs/policy/viewer/DE1123491
-2026-12-15 19:35:26,353 INFO viewer brief NL2008001 -> /runs/policy/viewer/NL2008001
-exit 0
-$ docker run --rm --network none --name bmd-bat-viewer-ui -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/runs bmd-bat-viewer-ui:0.1.0 --viewer=DE1123491=/runs/DE1123491,NL2008001=/runs/NL2008001 --briefs=/runs/policy --output=/runs/ui
+$ docker run --rm --network none --name bmd-bat-policy -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/runs bmd-bat-policy:1.0.0 --viewer DE1123491=/runs/DE1123491,NL2008001=/runs/NL2008001,ES0000518=/runs/ES0000518 --output-dir /runs/policy
+2026-12-16 16:31:22,938 INFO viewer brief DE1123491 -> /runs/policy/viewer/DE1123491
+2026-12-16 16:31:23,140 INFO viewer brief NL2008001 -> /runs/policy/viewer/NL2008001
+2026-12-16 16:31:23,151 ERROR not found: /runs/ES0000518 is not a BAT-Viewer output folder (missing summary.json, species_conservation.csv, annex1_types.csv, ias_species.csv, nis_species.csv, habitat_area.csv)
+exit 3
+$ docker run --rm --network none --name bmd-bat-viewer-ui -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/runs bmd-bat-viewer-ui:0.2.0 --viewer=DE1123491=/runs/DE1123491,NL2008001=/runs/NL2008001,ES0000518=/runs/ES0000518 --briefs=/runs/policy --output=/runs/ui
 [1] TRUE TRUE TRUE TRUE
-[1] TRUE TRUE
+[1] TRUE TRUE TRUE
 Rendering brief.qmd -> DE1123491_brief.pdf
 [31m
 
@@ -501,71 +768,91 @@ Rendering site_dashboard.qmd -> DE1123491_dashboard.html
 [31m
 
 processing file: site_dashboard.qmd
-[39m1/65                   
-2/65 [setup]           
-3/65                   
-4/65 [unnamed-chunk-1] 
-5/65                   
-6/65 [unnamed-chunk-2] 
-7/65                   
-8/65 [unnamed-chunk-3] 
-9/65                   
-10/65 [unnamed-chunk-4] 
-11/65                   
-12/65 [unnamed-chunk-5] 
-13/65                   
-14/65 [unnamed-chunk-6] 
-15/65                   
-16/65 [unnamed-chunk-7] 
-17/65                   
-18/65 [unnamed-chunk-8] 
-19/65                   
-20/65 [unnamed-chunk-9] 
-21/65                   
-22/65 [unnamed-chunk-10]
-23/65                   
-24/65 [unnamed-chunk-11]
-25/65                   
-26/65 [unnamed-chunk-12]
-27/65                   
-28/65 [unnamed-chunk-13]
-29/65                   
-30/65 [unnamed-chunk-14]
-31/65                   
-32/65 [unnamed-chunk-15]
-33/65                   
-34/65 [unnamed-chunk-16]
-35/65                   
-36/65 [unnamed-chunk-17]
-37/65                   
-38/65 [unnamed-chunk-18]
-39/65                   
-40/65 [unnamed-chunk-19]
-41/65                   
-42/65 [unnamed-chunk-20]
-43/65                   
-44/65 [unnamed-chunk-21]
-45/65                   
-46/65 [unnamed-chunk-22]
-47/65                   
-48/65 [unnamed-chunk-23]
-49/65                   
-50/65 [unnamed-chunk-24]
-51/65                   
-52/65 [unnamed-chunk-25]
-53/65                   
-54/65 [unnamed-chunk-26]
-55/65                   
-56/65 [unnamed-chunk-27]
-57/65                   
-58/65 [unnamed-chunk-28]
-59/65                   
-60/65 [unnamed-chunk-29]
-61/65                   
-62/65 [unnamed-chunk-30]
-63/65                   
-64/65 [unnamed-chunk-31]
-65/65                   
+[39m1/85                   
+2/85 [setup]           
+3/85                   
+4/85 [unnamed-chunk-1] 
+5/85                   
+6/85 [unnamed-chunk-2] 
+7/85                   
+8/85 [unnamed-chunk-3] 
+9/85                   
+10/85 [unnamed-chunk-4] 
+11/85                   
+12/85 [unnamed-chunk-5] 
+13/85                   
+14/85 [unnamed-chunk-6] 
+15/85                   
+16/85 [unnamed-chunk-7] 
+17/85                   
+18/85 [unnamed-chunk-8] 
+19/85                   
+20/85 [unnamed-chunk-9] 
+21/85                   
+22/85 [unnamed-chunk-10]
+23/85                   
+24/85 [unnamed-chunk-11]
+25/85                   
+26/85 [unnamed-chunk-12]
+27/85                   
+28/85 [unnamed-chunk-13]
+29/85                   
+30/85 [unnamed-chunk-14]
+31/85                   
+32/85 [unnamed-chunk-15]
+33/85                   
+34/85 [unnamed-chunk-16]
+35/85                   
+36/85 [unnamed-chunk-17]
+37/85                   
+38/85 [unnamed-chunk-18]
+39/85                   
+40/85 [unnamed-chunk-19]
+41/85                   
+42/85 [unnamed-chunk-20]
+43/85                   
+44/85 [unnamed-chunk-21]
+45/85                   
+46/85 [unnamed-chunk-22]
+47/85                   
+48/85 [unnamed-chunk-23]
+49/85                   
+50/85 [unnamed-chunk-24]
+51/85                   
+52/85 [unnamed-chunk-25]
+53/85                   
+54/85 [unnamed-chunk-26]
+55/85                   
+56/85 [unnamed-chunk-27]
+57/85                   
+58/85 [unnamed-chunk-28]
+59/85                   
+60/85 [unnamed-chunk-29]
+61/85                   
+62/85 [unnamed-chunk-30]
+63/85                   
+64/85 [unnamed-chunk-31]
+65/85                   
+66/85 [unnamed-chunk-32]
+67/85                   
+68/85 [unnamed-chunk-33]
+69/85                   
+70/85 [unnamed-chunk-34]
+71/85                   
+72/85 [unnamed-chunk-35]
+73/85                   
+74/85 [unnamed-chunk-36]
+75/85                   
+76/85 [unnamed-chunk-37]
+77/85                   
+78/85 [unnamed-chunk-38]
+79/85                   
+80/85 [unnamed-chunk-39]
+81/85                   
+82/85 [unnamed-chunk-40]
+83/85                   
+84/85 [unnamed-chunk-41]
+85/85                   
 [31moutput file: site_dashboard.knit.md
 
 [39m[1mpandoc --output DE1123491_dashboard.html[22m
@@ -635,71 +922,91 @@ Rendering site_dashboard.qmd -> NL2008001_dashboard.html
 [31m
 
 processing file: site_dashboard.qmd
-[39m1/65                   
-2/65 [setup]           
-3/65                   
-4/65 [unnamed-chunk-1] 
-5/65                   
-6/65 [unnamed-chunk-2] 
-7/65                   
-8/65 [unnamed-chunk-3] 
-9/65                   
-10/65 [unnamed-chunk-4] 
-11/65                   
-12/65 [unnamed-chunk-5] 
-13/65                   
-14/65 [unnamed-chunk-6] 
-15/65                   
-16/65 [unnamed-chunk-7] 
-17/65                   
-18/65 [unnamed-chunk-8] 
-19/65                   
-20/65 [unnamed-chunk-9] 
-21/65                   
-22/65 [unnamed-chunk-10]
-23/65                   
-24/65 [unnamed-chunk-11]
-25/65                   
-26/65 [unnamed-chunk-12]
-27/65                   
-28/65 [unnamed-chunk-13]
-29/65                   
-30/65 [unnamed-chunk-14]
-31/65                   
-32/65 [unnamed-chunk-15]
-33/65                   
-34/65 [unnamed-chunk-16]
-35/65                   
-36/65 [unnamed-chunk-17]
-37/65                   
-38/65 [unnamed-chunk-18]
-39/65                   
-40/65 [unnamed-chunk-19]
-41/65                   
-42/65 [unnamed-chunk-20]
-43/65                   
-44/65 [unnamed-chunk-21]
-45/65                   
-46/65 [unnamed-chunk-22]
-47/65                   
-48/65 [unnamed-chunk-23]
-49/65                   
-50/65 [unnamed-chunk-24]
-51/65                   
-52/65 [unnamed-chunk-25]
-53/65                   
-54/65 [unnamed-chunk-26]
-55/65                   
-56/65 [unnamed-chunk-27]
-57/65                   
-58/65 [unnamed-chunk-28]
-59/65                   
-60/65 [unnamed-chunk-29]
-61/65                   
-62/65 [unnamed-chunk-30]
-63/65                   
-64/65 [unnamed-chunk-31]
-65/65                   
+[39m1/85                   
+2/85 [setup]           
+3/85                   
+4/85 [unnamed-chunk-1] 
+5/85                   
+6/85 [unnamed-chunk-2] 
+7/85                   
+8/85 [unnamed-chunk-3] 
+9/85                   
+10/85 [unnamed-chunk-4] 
+11/85                   
+12/85 [unnamed-chunk-5] 
+13/85                   
+14/85 [unnamed-chunk-6] 
+15/85                   
+16/85 [unnamed-chunk-7] 
+17/85                   
+18/85 [unnamed-chunk-8] 
+19/85                   
+20/85 [unnamed-chunk-9] 
+21/85                   
+22/85 [unnamed-chunk-10]
+23/85                   
+24/85 [unnamed-chunk-11]
+25/85                   
+26/85 [unnamed-chunk-12]
+27/85                   
+28/85 [unnamed-chunk-13]
+29/85                   
+30/85 [unnamed-chunk-14]
+31/85                   
+32/85 [unnamed-chunk-15]
+33/85                   
+34/85 [unnamed-chunk-16]
+35/85                   
+36/85 [unnamed-chunk-17]
+37/85                   
+38/85 [unnamed-chunk-18]
+39/85                   
+40/85 [unnamed-chunk-19]
+41/85                   
+42/85 [unnamed-chunk-20]
+43/85                   
+44/85 [unnamed-chunk-21]
+45/85                   
+46/85 [unnamed-chunk-22]
+47/85                   
+48/85 [unnamed-chunk-23]
+49/85                   
+50/85 [unnamed-chunk-24]
+51/85                   
+52/85 [unnamed-chunk-25]
+53/85                   
+54/85 [unnamed-chunk-26]
+55/85                   
+56/85 [unnamed-chunk-27]
+57/85                   
+58/85 [unnamed-chunk-28]
+59/85                   
+60/85 [unnamed-chunk-29]
+61/85                   
+62/85 [unnamed-chunk-30]
+63/85                   
+64/85 [unnamed-chunk-31]
+65/85                   
+66/85 [unnamed-chunk-32]
+67/85                   
+68/85 [unnamed-chunk-33]
+69/85                   
+70/85 [unnamed-chunk-34]
+71/85                   
+72/85 [unnamed-chunk-35]
+73/85                   
+74/85 [unnamed-chunk-36]
+75/85                   
+76/85 [unnamed-chunk-37]
+77/85                   
+78/85 [unnamed-chunk-38]
+79/85                   
+80/85 [unnamed-chunk-39]
+81/85                   
+82/85 [unnamed-chunk-40]
+83/85                   
+84/85 [unnamed-chunk-41]
+85/85                   
 [31moutput file: site_dashboard.knit.md
 
 [39m[1mpandoc --output NL2008001_dashboard.html[22m
@@ -728,17 +1035,1244 @@ processing file: site_dashboard.qmd
   
 Output created: NL2008001_dashboard.html
 
+ERROR: dashboard.json not found in /runs/ES0000518
+exit 2
+$ docker run --rm --name bmd-bat-viewer-check -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/runs --entrypoint python bmd-bat-viewer:0.2.0 /app/tests/validate_outputs.py /runs/DE1123491 /runs/NL2008001 /runs/ES0000518 /runs/sample_DE1123491_offline --briefs /runs/policy --ui /runs/ui --online
+PASS characteristic list: no duplicate (EUNIS, AphiaID, region): 1032 rows
+PASS characteristic list: no species repeated below a parent code: 0
+PASS [DE1123491] site area: 123.198 vs 123.197 km2
+PASS [DE1123491] habitat shares add up to 100 %: 100.000000
+PASS [DE1123491] mapped habitat area (union, local LAEA): 111.505 vs 111.528 km2
+PASS [DE1123491] species = unique AphiaIDs in occurrences: 224 vs 224
+PASS [DE1123491] records = inventory total: 10503
+PASS [DE1123491] first/last year and records per species
+PASS [DE1123491] records inside the period
+PASS [DE1123491] records inside the site: 0 outside
+PASS [DE1123491] only records with uncertainty < 100.0 m are linked
+PASS [DE1123491] listed species are in the inventory
+PASS [DE1123491] every inventory species with a listed AphiaID is in the conservation table: 52 by id, 52 listed
+PASS [DE1123491] NIS are in the inventory
+PASS [DE1123491] cleaning log ends with the records written: 10503 vs 10503
+PASS [DE1123491] cleaning log GBIF: downloaded - removed = kept
+PASS [DE1123491] cleaning log OBIS: downloaded - removed = kept
+PASS [DE1123491] MSFD D1 groups add up to the inventory: 224 vs 224
+PASS [DE1123491] MSFD D2 cycles add up to the NIS in region: 6 vs 6
+PASS [DE1123491] MSFD D2 record counts per cycle = records
+PASS [DE1123491] MSFD D6 broad habitat area = mapped EUNIS area
+PASS [DE1123491] nrl_habitat_groups.csv: every area within 0 and the site area
+PASS [DE1123491] annex1_maps.csv: every area within 0 and the site area
+PASS [DE1123491] pressures.csv: every area within 0 and the site area
+PASS [DE1123491] wfd_water_bodies.csv: every area within 0 and the site area
+PASS [DE1123491] survey_habitats.csv: every area within 0 and the site area
+PASS [DE1123491] NRR: possible area >= EUNIS area for every group
+PASS [DE1123491] GBF: site share of the EEZ recomputed
+PASS [DE1123491] SDF comparison statuses consistent with the inventory
+PASS [DE1123491] dashboard KPIs match summary
+PASS [DE1123491] obis matched count still current (±2 %): 25036 at run time, 25036 now
+PASS [DE1123491] gbif matched count still current (±2 %): 54786 at run time, 54786 now
+PASS [NL2008001] site area: 4736.824 vs 4739.246 km2
+PASS [NL2008001] habitat shares add up to 100 %: 100.000000
+PASS [NL2008001] mapped habitat area (union, local LAEA): 4727.487 vs 4731.398 km2
+PASS [NL2008001] species = unique AphiaIDs in occurrences: 774 vs 774
+PASS [NL2008001] records = inventory total: 27232
+PASS [NL2008001] first/last year and records per species
+PASS [NL2008001] records inside the period
+PASS [NL2008001] records inside the site: 0 outside
+PASS [NL2008001] only records with uncertainty < 100.0 m are linked
+PASS [NL2008001] listed species are in the inventory
+PASS [NL2008001] every inventory species with a listed AphiaID is in the conservation table: 43 by id, 43 listed
+PASS [NL2008001] NIS are in the inventory
+PASS [NL2008001] cleaning log ends with the records written: 27232 vs 27232
+PASS [NL2008001] cleaning log GBIF: downloaded - removed = kept
+PASS [NL2008001] cleaning log OBIS: downloaded - removed = kept
+PASS [NL2008001] MSFD D1 groups add up to the inventory: 774 vs 774
+PASS [NL2008001] MSFD D2 cycles add up to the NIS in region: 21 vs 21
+PASS [NL2008001] MSFD D2 record counts per cycle = records
+PASS [NL2008001] MSFD D6 broad habitat area = mapped EUNIS area
+PASS [NL2008001] nrl_habitat_groups.csv: every area within 0 and the site area
+PASS [NL2008001] annex1_maps.csv: every area within 0 and the site area
+PASS [NL2008001] pressures.csv: every area within 0 and the site area
+PASS [NL2008001] wfd_water_bodies.csv: every area within 0 and the site area
+PASS [NL2008001] survey_habitats.csv: every area within 0 and the site area
+PASS [NL2008001] NRR: possible area >= EUNIS area for every group
+PASS [NL2008001] GBF: site share of the EEZ recomputed
+PASS [NL2008001] SDF comparison statuses consistent with the inventory
+PASS [NL2008001] dashboard KPIs match summary
+PASS [NL2008001] obis matched count still current (±2 %): 50035 at run time, 50035 now
+PASS [NL2008001] gbif matched count still current (±2 %): 58860 at run time, 58860 now
+Traceback (most recent call last):
+  File "/app/tests/validate_outputs.py", line 235, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/app/tests/validate_outputs.py", line 197, in main
+    codes.append(check_run(Path(r), a.online))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/tests/validate_outputs.py", line 53, in check_run
+    s = json.loads((run / "summary.json").read_text(encoding="utf-8"))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/runs/ES0000518/summary.json'
+exit 1
+done: 2026-12-16T16:32:23Z
+
+# Re-run after a fix, 2026-12-16T16:33:08Z: the ES0000518 run above stopped because WoRMS returned HTTP 500 on every retry for one taxon's distribution (AphiaID 127246). Such a failure is now a warning (status unknown for that species) instead of an error. The fix changes nothing when WoRMS answers, so the DE1123491 and NL2008001 runs above stand. Re-run: image build, unit tests, ES0000518, briefs, UI and checks.
+$ docker build -t bmd-bat-viewer:0.2.0 .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.05kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 145B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/8] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#5 resolve docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.0s done
+#5 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 30.69MB 1.5s done
+#4 DONE 1.7s
+
+#6 [2/8] WORKDIR /app
+#6 CACHED
+
+#7 [3/8] COPY requirements.txt .
+#7 CACHED
+
+#8 [4/8] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 [5/8] COPY site_viewer.py policy_modules.py build_reference_data.py ./
+#9 DONE 0.1s
+
+#10 [6/8] COPY data/ ./data/
+#10 DONE 0.1s
+
+#11 [7/8] COPY tests/ ./tests/
+#11 DONE 0.0s
+
+#12 [8/8] RUN useradd --uid 1000 --create-home viewer && mkdir -p /output && chown viewer /output
+#12 DONE 0.3s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 0.9s done
+#13 exporting manifest sha256:2816ac68ed8090972856f73d0397ce8a15996f54843df13527250f4fbee1427d 0.0s done
+#13 exporting config sha256:0966d790c8ff24d54834f89f9e4656860cae2d3e678ed79328445f717133858a done
+#13 exporting attestation manifest sha256:8164651c455752b829d7bf3e6896006daa41ac5f696ae76a8051e2bf5770e3f6 0.0s done
+#13 exporting manifest list sha256:875a1f2627c09ccdb9a4a414368e66cec14ee7867e2e3ac57cf2e51cba16bbd8 done
+#13 naming to docker.io/library/bmd-bat-viewer:0.2.0 done
+#13 unpacking to docker.io/library/bmd-bat-viewer:0.2.0
+#13 unpacking to docker.io/library/bmd-bat-viewer:0.2.0 0.2s done
+#13 DONE 1.2s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/jx4t8si7d90llejn073oz0oc2
+exit 0
+$ docker run --rm --network none --name bmd-bat-viewer-test --entrypoint python bmd-bat-viewer:0.2.0 -m pytest -q /app/tests/test_unit.py /app/tests/test_modules.py
+.....................................                                    [100%]
+=============================== warnings summary ===============================
+tests/test_unit.py::test_link_records_threshold_and_missing
+tests/test_unit.py::test_link_records_threshold_and_missing
+  /usr/local/lib/python3.12/site-packages/pyproj/transformer.py:817: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+    return self._transformer._transform_point(
+
+../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:475
+  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:475: PytestCacheWarning: could not create cache path /app/.pytest_cache/v/cache/nodeids: [Errno 13] Permission denied: '/app/pytest-cache-files-3tkrxu_6'
+    config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+37 passed, 3 warnings in 0.62s
+exit 0
+$ docker run --rm --name bmd-bat-viewer -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/output --env-file .env bmd-bat-viewer:0.2.0 --site ES0000518 --start-year 2000 --end-year 2025 --save-sources true --output-dir /output/ES0000518
+2026-12-16 16:33:19,592 INFO site ES0000518 Espacio marino del sur de Mallorca y Cabrera (ES): 400.4 km², Mediterranean Sea / Balearic (Iberian Sea),Mediterranean Sea - Western Basin
+2026-12-16 16:33:19,852 INFO OBIS: 6216 records match
+2026-12-16 16:33:21,766 INFO OBIS: 5000 / 6216
+2026-12-16 16:33:22,595 INFO OBIS: 6216 / 6216
+2026-12-16 16:33:22,950 INFO GBIF: 11511 records match
+2026-12-16 16:33:23,406 INFO GBIF 2000: 15 records (total 15 / 11511)
+2026-12-16 16:33:24,646 INFO GBIF 2001: 523 records (total 538 / 11511)
+2026-12-16 16:33:24,646 INFO GBIF 2002: 448 records (total 986 / 11511)
+2026-12-16 16:33:27,739 INFO GBIF 2003: 998 records (total 1984 / 11511)
+2026-12-16 16:33:28,395 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.88030+39.07530%2C+3.02098+39.07530%2C+3.10651+39.3022
+2026-12-16 16:33:32,341 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.88030+39.07530%2C+3.02098+39.07530%2C+3.10651+39.3022
+2026-12-16 16:33:35,444 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.88030+39.07530%2C+3.02098+39.07530%2C+3.10651+39.3022
+2026-12-16 16:33:35,648 INFO GBIF 2004: 2630 records (total 4614 / 11511)
+2026-12-16 16:33:40,229 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.88030+39.07530%2C+3.02098+39.07530%2C+3.10651+39.3022
+2026-12-16 16:33:40,527 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.88030+39.07530%2C+3.02098+39.07530%2C+3.10651+39.3022
+2026-12-16 16:33:43,534 INFO GBIF 2005: 2480 records (total 7094 / 11511)
+2026-12-16 16:33:43,534 INFO GBIF 2006: 1336 records (total 8430 / 11511)
+2026-12-16 16:33:43,801 INFO GBIF 2007: 332 records (total 8762 / 11511)
+2026-12-16 16:33:44,697 INFO GBIF 2008: 526 records (total 9288 / 11511)
+2026-12-16 16:33:45,045 INFO GBIF 2009: 514 records (total 9802 / 11511)
+2026-12-16 16:33:45,415 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.88030+39.07530%2C+3.02098+39.07530%2C+3.10651+39.3022
+2026-12-16 16:33:48,085 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.88030+39.07530%2C+3.02098+39.07530%2C+3.10651+39.3022
+2026-12-16 16:33:48,613 INFO GBIF 2010: 318 records (total 10120 / 11511)
+2026-12-16 16:33:48,613 INFO GBIF 2011: 93 records (total 10213 / 11511)
+2026-12-16 16:33:48,613 INFO GBIF 2012: 135 records (total 10348 / 11511)
+2026-12-16 16:33:48,613 INFO GBIF 2013: 36 records (total 10384 / 11511)
+2026-12-16 16:33:48,613 INFO GBIF 2014: 16 records (total 10400 / 11511)
+2026-12-16 16:33:48,613 INFO GBIF 2015: 22 records (total 10422 / 11511)
+2026-12-16 16:33:48,613 INFO GBIF 2016: 69 records (total 10491 / 11511)
+2026-12-16 16:33:49,104 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.88030+39.07530%2C+3.02098+39.07530%2C+3.10651+39.3022
+2026-12-16 16:33:51,309 INFO GBIF 2017: 18 records (total 10509 / 11511)
+2026-12-16 16:33:51,309 INFO GBIF 2018: 24 records (total 10533 / 11511)
+2026-12-16 16:33:52,407 INFO GBIF 2019: 41 records (total 10574 / 11511)
+2026-12-16 16:33:52,407 INFO GBIF 2020: 28 records (total 10602 / 11511)
+2026-12-16 16:33:52,408 INFO GBIF 2021: 71 records (total 10673 / 11511)
+2026-12-16 16:33:52,408 INFO GBIF 2022: 88 records (total 10761 / 11511)
+2026-12-16 16:33:52,476 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.88030+39.07530%2C+3.02098+39.07530%2C+3.10651+39.3022
+2026-12-16 16:33:53,109 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.88030+39.07530%2C+3.02098+39.07530%2C+3.10651+39.3022
+2026-12-16 16:33:55,945 INFO GBIF 2023: 126 records (total 10887 / 11511)
+2026-12-16 16:33:55,946 INFO GBIF 2024: 179 records (total 11066 / 11511)
+2026-12-16 16:33:57,057 INFO GBIF 2025: 445 records (total 11511 / 11511)
+2026-12-16 16:33:57,709 INFO WoRMS: matching 260 names in 6 batches
+2026-12-16 16:34:12,363 INFO WoRMS: name batch 1 / 6
+2026-12-16 16:34:12,363 INFO WoRMS: name batch 2 / 6
+2026-12-16 16:34:12,555 INFO WoRMS: name batch 3 / 6
+2026-12-16 16:34:23,975 INFO WoRMS: name batch 4 / 6
+2026-12-16 16:34:23,976 INFO WoRMS: name batch 5 / 6
+2026-12-16 16:34:23,976 INFO WoRMS: name batch 6 / 6
+2026-12-16 16:34:23,979 INFO WoRMS: 522 taxon records
+2026-12-16 16:35:31,160 INFO WoRMS: 3 taxon records
+2026-12-16 16:35:42,824 INFO EUSeaMap: 167 features (emodnet_view:eusm2025_eunis2019_200)
+2026-12-16 16:35:43,297 INFO WoRMS: distributions of 439 species
+2026-12-16 16:37:10,210 ERROR ERROR TopologyException: unable to assign free hole to a shell at 2.6501800000000002 39.46922
+Traceback (most recent call last):
+  File "/app/site_viewer.py", line 2062, in main
+    run(args, env)
+  File "/app/site_viewer.py", line 1920, in run
+    hab_fc = habitat_layer(pieces, hab)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/site_viewer.py", line 1609, in habitat_layer
+    "geometry": geom_json(to_wgs(g))})
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/app/site_viewer.py", line 1592, in geom_json
+    return mapping(set_precision(g, 10 ** -GEOJSON_DECIMALS))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/shapely/decorators.py", line 88, in wrapped
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/shapely/_geometry.py", line 959, in set_precision
+    return lib.set_precision(geometry, grid_size, np.intc(mode), **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+shapely.errors.GEOSException: TopologyException: unable to assign free hole to a shell at 2.6501800000000002 39.46922
+exit 1
+$ docker run --rm --network none --name bmd-bat-policy -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/runs bmd-bat-policy:1.0.0 --viewer DE1123491=/runs/DE1123491,NL2008001=/runs/NL2008001,ES0000518=/runs/ES0000518 --output-dir /runs/policy
+2026-12-16 16:37:12,512 INFO viewer brief DE1123491 -> /runs/policy/viewer/DE1123491
+2026-12-16 16:37:12,686 INFO viewer brief NL2008001 -> /runs/policy/viewer/NL2008001
+2026-12-16 16:37:12,696 ERROR not found: /runs/ES0000518 is not a BAT-Viewer output folder (missing summary.json)
+exit 3
+$ docker run --rm --network none --name bmd-bat-viewer-ui -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/runs bmd-bat-viewer-ui:0.2.0 --viewer=DE1123491=/runs/DE1123491,NL2008001=/runs/NL2008001,ES0000518=/runs/ES0000518 --briefs=/runs/policy --output=/runs/ui
+[1] TRUE TRUE TRUE TRUE
+[1] TRUE TRUE TRUE
+Rendering brief.qmd -> DE1123491_brief.pdf
+[31m
+
+processing file: brief.qmd
+[39m1/9                  
+2/9 [setup]          
+3/9                  
+4/9 [unnamed-chunk-1]
+5/9                  
+6/9 [unnamed-chunk-2]
+7/9                  
+8/9 [unnamed-chunk-3]
+9/9                  
+[31moutput file: brief.knit.md
+
+[39m[1mpandoc --output brief.typ[22m
+  to: typst
+  standalone: true
+  shift-heading-level-by: -1
+  default-image-extension: svg
+  wrap: none
+  citeproc: false
+  variables: {}
+  
+[1mmetadata[22m
+  columns: 1
+  title: Site brief
+  papersize: a4
+  margin:
+    x: 1.8cm
+    'y': 1.6cm
+  fontsize: 10pt
+  
+[typst]: Compiling brief.typ to brief.pdf...DONE
+
+Output created: DE1123491_brief.pdf
+
+Rendering site_dashboard.qmd -> DE1123491_dashboard.html
+[31m
+
+processing file: site_dashboard.qmd
+[39m1/85                   
+2/85 [setup]           
+3/85                   
+4/85 [unnamed-chunk-1] 
+5/85                   
+6/85 [unnamed-chunk-2] 
+7/85                   
+8/85 [unnamed-chunk-3] 
+9/85                   
+10/85 [unnamed-chunk-4] 
+11/85                   
+12/85 [unnamed-chunk-5] 
+13/85                   
+14/85 [unnamed-chunk-6] 
+15/85                   
+16/85 [unnamed-chunk-7] 
+17/85                   
+18/85 [unnamed-chunk-8] 
+19/85                   
+20/85 [unnamed-chunk-9] 
+21/85                   
+22/85 [unnamed-chunk-10]
+23/85                   
+24/85 [unnamed-chunk-11]
+25/85                   
+26/85 [unnamed-chunk-12]
+27/85                   
+28/85 [unnamed-chunk-13]
+29/85                   
+30/85 [unnamed-chunk-14]
+31/85                   
+32/85 [unnamed-chunk-15]
+33/85                   
+34/85 [unnamed-chunk-16]
+35/85                   
+36/85 [unnamed-chunk-17]
+37/85                   
+38/85 [unnamed-chunk-18]
+39/85                   
+40/85 [unnamed-chunk-19]
+41/85                   
+42/85 [unnamed-chunk-20]
+43/85                   
+44/85 [unnamed-chunk-21]
+45/85                   
+46/85 [unnamed-chunk-22]
+47/85                   
+48/85 [unnamed-chunk-23]
+49/85                   
+50/85 [unnamed-chunk-24]
+51/85                   
+52/85 [unnamed-chunk-25]
+53/85                   
+54/85 [unnamed-chunk-26]
+55/85                   
+56/85 [unnamed-chunk-27]
+57/85                   
+58/85 [unnamed-chunk-28]
+59/85                   
+60/85 [unnamed-chunk-29]
+61/85                   
+62/85 [unnamed-chunk-30]
+63/85                   
+64/85 [unnamed-chunk-31]
+65/85                   
+66/85 [unnamed-chunk-32]
+67/85                   
+68/85 [unnamed-chunk-33]
+69/85                   
+70/85 [unnamed-chunk-34]
+71/85                   
+72/85 [unnamed-chunk-35]
+73/85                   
+74/85 [unnamed-chunk-36]
+75/85                   
+76/85 [unnamed-chunk-37]
+77/85                   
+78/85 [unnamed-chunk-38]
+79/85                   
+80/85 [unnamed-chunk-39]
+81/85                   
+82/85 [unnamed-chunk-40]
+83/85                   
+84/85 [unnamed-chunk-41]
+85/85                   
+[31moutput file: site_dashboard.knit.md
+
+[39m[1mpandoc --output DE1123491_dashboard.html[22m
+  to: html
+  template: /usr/lib/rstudio-server/bin/quarto/share/formats/dashboard/template.html
+  standalone: true
+  embed-resources: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  variables: {}
+  
+[1mmetadata[22m
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  page-layout: custom
+  title: BAT-Viewer
+  logo: assets/bmd_logo.svg
+  theme:
+    - cosmo
+    - assets/theme.scss
+  nav-buttons: []
+  
+Output created: DE1123491_dashboard.html
+
+Rendering brief.qmd -> NL2008001_brief.pdf
+[31m
+
+processing file: brief.qmd
+[39m1/9                  
+2/9 [setup]          
+3/9                  
+4/9 [unnamed-chunk-1]
+5/9                  
+6/9 [unnamed-chunk-2]
+7/9                  
+8/9 [unnamed-chunk-3]
+9/9                  
+[31moutput file: brief.knit.md
+
+[39m[1mpandoc --output brief.typ[22m
+  to: typst
+  standalone: true
+  shift-heading-level-by: -1
+  default-image-extension: svg
+  wrap: none
+  citeproc: false
+  variables: {}
+  
+[1mmetadata[22m
+  columns: 1
+  title: Site brief
+  papersize: a4
+  margin:
+    x: 1.8cm
+    'y': 1.6cm
+  fontsize: 10pt
+  
+[typst]: Compiling brief.typ to brief.pdf...DONE
+
+Output created: NL2008001_brief.pdf
+
+Rendering site_dashboard.qmd -> NL2008001_dashboard.html
+[31m
+
+processing file: site_dashboard.qmd
+[39m1/85                   
+2/85 [setup]           
+3/85                   
+4/85 [unnamed-chunk-1] 
+5/85                   
+6/85 [unnamed-chunk-2] 
+7/85                   
+8/85 [unnamed-chunk-3] 
+9/85                   
+10/85 [unnamed-chunk-4] 
+11/85                   
+12/85 [unnamed-chunk-5] 
+13/85                   
+14/85 [unnamed-chunk-6] 
+15/85                   
+16/85 [unnamed-chunk-7] 
+17/85                   
+18/85 [unnamed-chunk-8] 
+19/85                   
+20/85 [unnamed-chunk-9] 
+21/85                   
+22/85 [unnamed-chunk-10]
+23/85                   
+24/85 [unnamed-chunk-11]
+25/85                   
+26/85 [unnamed-chunk-12]
+27/85                   
+28/85 [unnamed-chunk-13]
+29/85                   
+30/85 [unnamed-chunk-14]
+31/85                   
+32/85 [unnamed-chunk-15]
+33/85                   
+34/85 [unnamed-chunk-16]
+35/85                   
+36/85 [unnamed-chunk-17]
+37/85                   
+38/85 [unnamed-chunk-18]
+39/85                   
+40/85 [unnamed-chunk-19]
+41/85                   
+42/85 [unnamed-chunk-20]
+43/85                   
+44/85 [unnamed-chunk-21]
+45/85                   
+46/85 [unnamed-chunk-22]
+47/85                   
+48/85 [unnamed-chunk-23]
+49/85                   
+50/85 [unnamed-chunk-24]
+51/85                   
+52/85 [unnamed-chunk-25]
+53/85                   
+54/85 [unnamed-chunk-26]
+55/85                   
+56/85 [unnamed-chunk-27]
+57/85                   
+58/85 [unnamed-chunk-28]
+59/85                   
+60/85 [unnamed-chunk-29]
+61/85                   
+62/85 [unnamed-chunk-30]
+63/85                   
+64/85 [unnamed-chunk-31]
+65/85                   
+66/85 [unnamed-chunk-32]
+67/85                   
+68/85 [unnamed-chunk-33]
+69/85                   
+70/85 [unnamed-chunk-34]
+71/85                   
+72/85 [unnamed-chunk-35]
+73/85                   
+74/85 [unnamed-chunk-36]
+75/85                   
+76/85 [unnamed-chunk-37]
+77/85                   
+78/85 [unnamed-chunk-38]
+79/85                   
+80/85 [unnamed-chunk-39]
+81/85                   
+82/85 [unnamed-chunk-40]
+83/85                   
+84/85 [unnamed-chunk-41]
+85/85                   
+[31moutput file: site_dashboard.knit.md
+
+[39m[1mpandoc --output NL2008001_dashboard.html[22m
+  to: html
+  template: /usr/lib/rstudio-server/bin/quarto/share/formats/dashboard/template.html
+  standalone: true
+  embed-resources: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  variables: {}
+  
+[1mmetadata[22m
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  page-layout: custom
+  title: BAT-Viewer
+  logo: assets/bmd_logo.svg
+  theme:
+    - cosmo
+    - assets/theme.scss
+  nav-buttons: []
+  
+Output created: NL2008001_dashboard.html
+
+ERROR: dashboard.json not found in /runs/ES0000518
+exit 2
+$ docker run --rm --name bmd-bat-viewer-check -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/runs --entrypoint python bmd-bat-viewer:0.2.0 /app/tests/validate_outputs.py /runs/DE1123491 /runs/NL2008001 /runs/ES0000518 /runs/sample_DE1123491_offline --briefs /runs/policy --ui /runs/ui --online
+PASS characteristic list: no duplicate (EUNIS, AphiaID, region): 1032 rows
+PASS characteristic list: no species repeated below a parent code: 0
+PASS [DE1123491] site area: 123.198 vs 123.197 km2
+PASS [DE1123491] habitat shares add up to 100 %: 100.000000
+PASS [DE1123491] mapped habitat area (union, local LAEA): 111.505 vs 111.528 km2
+PASS [DE1123491] species = unique AphiaIDs in occurrences: 224 vs 224
+PASS [DE1123491] records = inventory total: 10503
+PASS [DE1123491] first/last year and records per species
+PASS [DE1123491] records inside the period
+PASS [DE1123491] records inside the site: 0 outside
+PASS [DE1123491] only records with uncertainty < 100.0 m are linked
+PASS [DE1123491] listed species are in the inventory
+PASS [DE1123491] every inventory species with a listed AphiaID is in the conservation table: 52 by id, 52 listed
+PASS [DE1123491] NIS are in the inventory
+PASS [DE1123491] cleaning log ends with the records written: 10503 vs 10503
+PASS [DE1123491] cleaning log GBIF: downloaded - removed = kept
+PASS [DE1123491] cleaning log OBIS: downloaded - removed = kept
+PASS [DE1123491] MSFD D1 groups add up to the inventory: 224 vs 224
+PASS [DE1123491] MSFD D2 cycles add up to the NIS in region: 6 vs 6
+PASS [DE1123491] MSFD D2 record counts per cycle = records
+PASS [DE1123491] MSFD D6 broad habitat area = mapped EUNIS area
+PASS [DE1123491] nrl_habitat_groups.csv: every area within 0 and the site area
+PASS [DE1123491] annex1_maps.csv: every area within 0 and the site area
+PASS [DE1123491] pressures.csv: every area within 0 and the site area
+PASS [DE1123491] wfd_water_bodies.csv: every area within 0 and the site area
+PASS [DE1123491] survey_habitats.csv: every area within 0 and the site area
+PASS [DE1123491] NRR: possible area >= EUNIS area for every group
+PASS [DE1123491] GBF: site share of the EEZ recomputed
+PASS [DE1123491] SDF comparison statuses consistent with the inventory
+PASS [DE1123491] dashboard KPIs match summary
+PASS [DE1123491] obis matched count still current (±2 %): 25036 at run time, 25036 now
+PASS [DE1123491] gbif matched count still current (±2 %): 54786 at run time, 54786 now
+PASS [NL2008001] site area: 4736.824 vs 4739.246 km2
+PASS [NL2008001] habitat shares add up to 100 %: 100.000000
+PASS [NL2008001] mapped habitat area (union, local LAEA): 4727.487 vs 4731.398 km2
+PASS [NL2008001] species = unique AphiaIDs in occurrences: 774 vs 774
+PASS [NL2008001] records = inventory total: 27232
+PASS [NL2008001] first/last year and records per species
+PASS [NL2008001] records inside the period
+PASS [NL2008001] records inside the site: 0 outside
+PASS [NL2008001] only records with uncertainty < 100.0 m are linked
+PASS [NL2008001] listed species are in the inventory
+PASS [NL2008001] every inventory species with a listed AphiaID is in the conservation table: 43 by id, 43 listed
+PASS [NL2008001] NIS are in the inventory
+PASS [NL2008001] cleaning log ends with the records written: 27232 vs 27232
+PASS [NL2008001] cleaning log GBIF: downloaded - removed = kept
+PASS [NL2008001] cleaning log OBIS: downloaded - removed = kept
+PASS [NL2008001] MSFD D1 groups add up to the inventory: 774 vs 774
+PASS [NL2008001] MSFD D2 cycles add up to the NIS in region: 21 vs 21
+PASS [NL2008001] MSFD D2 record counts per cycle = records
+PASS [NL2008001] MSFD D6 broad habitat area = mapped EUNIS area
+PASS [NL2008001] nrl_habitat_groups.csv: every area within 0 and the site area
+PASS [NL2008001] annex1_maps.csv: every area within 0 and the site area
+PASS [NL2008001] pressures.csv: every area within 0 and the site area
+PASS [NL2008001] wfd_water_bodies.csv: every area within 0 and the site area
+PASS [NL2008001] survey_habitats.csv: every area within 0 and the site area
+PASS [NL2008001] NRR: possible area >= EUNIS area for every group
+PASS [NL2008001] GBF: site share of the EEZ recomputed
+PASS [NL2008001] SDF comparison statuses consistent with the inventory
+PASS [NL2008001] dashboard KPIs match summary
+PASS [NL2008001] obis matched count still current (±2 %): 50035 at run time, 50035 now
+PASS [NL2008001] gbif matched count still current (±2 %): 58860 at run time, 58860 now
+Traceback (most recent call last):
+  File "/app/tests/validate_outputs.py", line 235, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/app/tests/validate_outputs.py", line 197, in main
+    codes.append(check_run(Path(r), a.online))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/tests/validate_outputs.py", line 53, in check_run
+    s = json.loads((run / "summary.json").read_text(encoding="utf-8"))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/runs/ES0000518/summary.json'
+exit 1
+done (re-run): 2026-12-16T16:38:09Z
+
+# Second re-run, 2026-12-16T16:38:54Z: ES0000518 then stopped while writing its habitat display layer (GEOS 'unable to assign free hole to a shell' when rounding a simplified polygon). Rounding now repairs the geometry first (display only; areas are computed before). Re-run: image build, unit tests, ES0000518, briefs, UI and checks.
+$ docker build -t bmd-bat-viewer:0.2.0 .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.05kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 145B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/8] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#5 resolve docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.0s done
+#5 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 169.79kB 0.0s done
+#4 DONE 0.0s
+
+#6 [2/8] WORKDIR /app
+#6 CACHED
+
+#7 [3/8] COPY requirements.txt .
+#7 CACHED
+
+#8 [4/8] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 [5/8] COPY site_viewer.py policy_modules.py build_reference_data.py ./
+#9 DONE 0.0s
+
+#10 [6/8] COPY data/ ./data/
+#10 DONE 0.1s
+
+#11 [7/8] COPY tests/ ./tests/
+#11 DONE 0.0s
+
+#12 [8/8] RUN useradd --uid 1000 --create-home viewer && mkdir -p /output && chown viewer /output
+#12 DONE 0.2s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 0.8s done
+#13 exporting manifest sha256:a26a22464df915cd5ae6b5ed558ca6afa3c8bc9f8acb720f4ad0900356cdc92e 0.0s done
+#13 exporting config sha256:7e65790ade8f1767fc9581599d1a97531294759d27f7e0a69a3def958f00eddd 0.0s done
+#13 exporting attestation manifest sha256:f7843244684ccbb436e3f2ed65beacb8050e2d4bdb41ba1447f453340f266a2f 0.0s done
+#13 exporting manifest list sha256:286a183c48cc8502b5e4515e0082bd0a50e1d539dd5a0e5ea8733a6b989e03cf done
+#13 naming to docker.io/library/bmd-bat-viewer:0.2.0 done
+#13 unpacking to docker.io/library/bmd-bat-viewer:0.2.0
+#13 unpacking to docker.io/library/bmd-bat-viewer:0.2.0 0.2s done
+#13 DONE 1.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/o3yem2yqo9drgus73j1fo3jgr
+exit 0
+$ docker run --rm --network none --name bmd-bat-viewer-test --entrypoint python bmd-bat-viewer:0.2.0 -m pytest -q /app/tests/test_unit.py /app/tests/test_modules.py
+......................................                                   [100%]
+=============================== warnings summary ===============================
+tests/test_unit.py::test_link_records_threshold_and_missing
+tests/test_unit.py::test_link_records_threshold_and_missing
+  /usr/local/lib/python3.12/site-packages/pyproj/transformer.py:817: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+    return self._transformer._transform_point(
+
+../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:475
+  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:475: PytestCacheWarning: could not create cache path /app/.pytest_cache/v/cache/nodeids: [Errno 13] Permission denied: '/app/pytest-cache-files-qkrlf6w2'
+    config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+38 passed, 3 warnings in 0.64s
+exit 0
+$ docker run --rm --name bmd-bat-viewer -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/output --env-file .env bmd-bat-viewer:0.2.0 --site ES0000518 --start-year 2000 --end-year 2025 --save-sources true --cache-dir /output/es_cache --output-dir /output/ES0000518
+2026-12-16 16:39:03,526 INFO site ES0000518 Espacio marino del sur de Mallorca y Cabrera (ES): 400.4 km², Mediterranean Sea / Balearic (Iberian Sea),Mediterranean Sea - Western Basin
+2026-12-16 16:39:03,956 INFO OBIS: 6216 records match
+2026-12-16 16:39:06,038 INFO OBIS: 5000 / 6216
+2026-12-16 16:39:06,712 INFO OBIS: 6216 / 6216
+2026-12-16 16:39:07,944 INFO GBIF: 11511 records match
+2026-12-16 16:39:08,260 INFO GBIF 2000: 15 records (total 15 / 11511)
+2026-12-16 16:39:09,375 INFO GBIF 2001: 523 records (total 538 / 11511)
+2026-12-16 16:39:09,477 INFO GBIF 2002: 448 records (total 986 / 11511)
+2026-12-16 16:39:13,337 INFO GBIF 2003: 998 records (total 1984 / 11511)
+2026-12-16 16:39:14,415 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.88030+39.07530%2C+3.02098+39.07530%2C+3.10651+39.3022
+2026-12-16 16:39:17,458 INFO GBIF 2004: 2630 records (total 4614 / 11511)
+2026-12-16 16:39:22,444 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.88030+39.07530%2C+3.02098+39.07530%2C+3.10651+39.3022
+2026-12-16 16:39:25,045 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.88030+39.07530%2C+3.02098+39.07530%2C+3.10651+39.3022
+2026-12-16 16:39:27,300 INFO GBIF 2005: 2480 records (total 7094 / 11511)
+2026-12-16 16:39:27,300 INFO GBIF 2006: 1336 records (total 8430 / 11511)
+2026-12-16 16:39:27,300 INFO GBIF 2007: 332 records (total 8762 / 11511)
+2026-12-16 16:39:27,300 INFO GBIF 2008: 526 records (total 9288 / 11511)
+2026-12-16 16:39:28,583 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.88030+39.07530%2C+3.02098+39.07530%2C+3.10651+39.3022
+2026-12-16 16:39:28,895 INFO GBIF 2009: 514 records (total 9802 / 11511)
+2026-12-16 16:39:28,895 INFO GBIF 2010: 318 records (total 10120 / 11511)
+2026-12-16 16:39:30,831 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.88030+39.07530%2C+3.02098+39.07530%2C+3.10651+39.3022
+2026-12-16 16:39:32,249 INFO GBIF 2011: 93 records (total 10213 / 11511)
+2026-12-16 16:39:32,249 INFO GBIF 2012: 135 records (total 10348 / 11511)
+2026-12-16 16:39:32,249 INFO GBIF 2013: 36 records (total 10384 / 11511)
+2026-12-16 16:39:32,249 INFO GBIF 2014: 16 records (total 10400 / 11511)
+2026-12-16 16:39:32,249 INFO GBIF 2015: 22 records (total 10422 / 11511)
+2026-12-16 16:39:33,868 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.88030+39.07530%2C+3.02098+39.07530%2C+3.10651+39.3022
+2026-12-16 16:39:33,886 WARNING rate limited (HTTP 429), waiting 3 s: https://api.gbif.org/v1/occurrence/search?geometry=POLYGON+%28%282.88030+39.07530%2C+3.02098+39.07530%2C+3.10651+39.3022
+2026-12-16 16:39:37,179 INFO GBIF 2016: 69 records (total 10491 / 11511)
+2026-12-16 16:39:37,179 INFO GBIF 2017: 18 records (total 10509 / 11511)
+2026-12-16 16:39:37,179 INFO GBIF 2018: 24 records (total 10533 / 11511)
+2026-12-16 16:39:37,179 INFO GBIF 2019: 41 records (total 10574 / 11511)
+2026-12-16 16:39:37,179 INFO GBIF 2020: 28 records (total 10602 / 11511)
+2026-12-16 16:39:37,179 INFO GBIF 2021: 71 records (total 10673 / 11511)
+2026-12-16 16:39:37,231 INFO GBIF 2022: 88 records (total 10761 / 11511)
+2026-12-16 16:39:38,277 INFO GBIF 2023: 126 records (total 10887 / 11511)
+2026-12-16 16:39:38,738 INFO GBIF 2024: 179 records (total 11066 / 11511)
+2026-12-16 16:39:39,486 INFO GBIF 2025: 445 records (total 11511 / 11511)
+2026-12-16 16:39:43,383 INFO EUSeaMap: 167 features (emodnet_view:eusm2025_eunis2019_200)
+2026-12-16 16:40:07,334 INFO generated new fontManager
+2026-12-16 16:40:07,769 INFO done in 64.3 s: 5639 records, 439 species, 11 EUNIS classes -> /output/ES0000518
+exit 0
+$ docker run --rm --network none --name bmd-bat-policy -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/runs bmd-bat-policy:1.0.0 --viewer DE1123491=/runs/DE1123491,NL2008001=/runs/NL2008001,ES0000518=/runs/ES0000518 --output-dir /runs/policy
+2026-12-16 16:40:10,052 INFO viewer brief DE1123491 -> /runs/policy/viewer/DE1123491
+2026-12-16 16:40:10,233 INFO viewer brief NL2008001 -> /runs/policy/viewer/NL2008001
+2026-12-16 16:40:10,382 INFO viewer brief ES0000518 -> /runs/policy/viewer/ES0000518
+exit 0
+$ docker run --rm --network none --name bmd-bat-viewer-ui -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/runs bmd-bat-viewer-ui:0.2.0 --viewer=DE1123491=/runs/DE1123491,NL2008001=/runs/NL2008001,ES0000518=/runs/ES0000518 --briefs=/runs/policy --output=/runs/ui
+[1] TRUE TRUE TRUE TRUE
+[1] TRUE TRUE TRUE
+Rendering brief.qmd -> DE1123491_brief.pdf
+[31m
+
+processing file: brief.qmd
+[39m1/9                  
+2/9 [setup]          
+3/9                  
+4/9 [unnamed-chunk-1]
+5/9                  
+6/9 [unnamed-chunk-2]
+7/9                  
+8/9 [unnamed-chunk-3]
+9/9                  
+[31moutput file: brief.knit.md
+
+[39m[1mpandoc --output brief.typ[22m
+  to: typst
+  standalone: true
+  shift-heading-level-by: -1
+  default-image-extension: svg
+  wrap: none
+  citeproc: false
+  variables: {}
+  
+[1mmetadata[22m
+  columns: 1
+  title: Site brief
+  papersize: a4
+  margin:
+    x: 1.8cm
+    'y': 1.6cm
+  fontsize: 10pt
+  
+[typst]: Compiling brief.typ to brief.pdf...DONE
+
+Output created: DE1123491_brief.pdf
+
+Rendering site_dashboard.qmd -> DE1123491_dashboard.html
+[31m
+
+processing file: site_dashboard.qmd
+[39m1/85                   
+2/85 [setup]           
+3/85                   
+4/85 [unnamed-chunk-1] 
+5/85                   
+6/85 [unnamed-chunk-2] 
+7/85                   
+8/85 [unnamed-chunk-3] 
+9/85                   
+10/85 [unnamed-chunk-4] 
+11/85                   
+12/85 [unnamed-chunk-5] 
+13/85                   
+14/85 [unnamed-chunk-6] 
+15/85                   
+16/85 [unnamed-chunk-7] 
+17/85                   
+18/85 [unnamed-chunk-8] 
+19/85                   
+20/85 [unnamed-chunk-9] 
+21/85                   
+22/85 [unnamed-chunk-10]
+23/85                   
+24/85 [unnamed-chunk-11]
+25/85                   
+26/85 [unnamed-chunk-12]
+27/85                   
+28/85 [unnamed-chunk-13]
+29/85                   
+30/85 [unnamed-chunk-14]
+31/85                   
+32/85 [unnamed-chunk-15]
+33/85                   
+34/85 [unnamed-chunk-16]
+35/85                   
+36/85 [unnamed-chunk-17]
+37/85                   
+38/85 [unnamed-chunk-18]
+39/85                   
+40/85 [unnamed-chunk-19]
+41/85                   
+42/85 [unnamed-chunk-20]
+43/85                   
+44/85 [unnamed-chunk-21]
+45/85                   
+46/85 [unnamed-chunk-22]
+47/85                   
+48/85 [unnamed-chunk-23]
+49/85                   
+50/85 [unnamed-chunk-24]
+51/85                   
+52/85 [unnamed-chunk-25]
+53/85                   
+54/85 [unnamed-chunk-26]
+55/85                   
+56/85 [unnamed-chunk-27]
+57/85                   
+58/85 [unnamed-chunk-28]
+59/85                   
+60/85 [unnamed-chunk-29]
+61/85                   
+62/85 [unnamed-chunk-30]
+63/85                   
+64/85 [unnamed-chunk-31]
+65/85                   
+66/85 [unnamed-chunk-32]
+67/85                   
+68/85 [unnamed-chunk-33]
+69/85                   
+70/85 [unnamed-chunk-34]
+71/85                   
+72/85 [unnamed-chunk-35]
+73/85                   
+74/85 [unnamed-chunk-36]
+75/85                   
+76/85 [unnamed-chunk-37]
+77/85                   
+78/85 [unnamed-chunk-38]
+79/85                   
+80/85 [unnamed-chunk-39]
+81/85                   
+82/85 [unnamed-chunk-40]
+83/85                   
+84/85 [unnamed-chunk-41]
+85/85                   
+[31moutput file: site_dashboard.knit.md
+
+[39m[1mpandoc --output DE1123491_dashboard.html[22m
+  to: html
+  template: /usr/lib/rstudio-server/bin/quarto/share/formats/dashboard/template.html
+  standalone: true
+  embed-resources: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  variables: {}
+  
+[1mmetadata[22m
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  page-layout: custom
+  title: BAT-Viewer
+  logo: assets/bmd_logo.svg
+  theme:
+    - cosmo
+    - assets/theme.scss
+  nav-buttons: []
+  
+Output created: DE1123491_dashboard.html
+
+Rendering brief.qmd -> NL2008001_brief.pdf
+[31m
+
+processing file: brief.qmd
+[39m1/9                  
+2/9 [setup]          
+3/9                  
+4/9 [unnamed-chunk-1]
+5/9                  
+6/9 [unnamed-chunk-2]
+7/9                  
+8/9 [unnamed-chunk-3]
+9/9                  
+[31moutput file: brief.knit.md
+
+[39m[1mpandoc --output brief.typ[22m
+  to: typst
+  standalone: true
+  shift-heading-level-by: -1
+  default-image-extension: svg
+  wrap: none
+  citeproc: false
+  variables: {}
+  
+[1mmetadata[22m
+  columns: 1
+  title: Site brief
+  papersize: a4
+  margin:
+    x: 1.8cm
+    'y': 1.6cm
+  fontsize: 10pt
+  
+[typst]: Compiling brief.typ to brief.pdf...DONE
+
+Output created: NL2008001_brief.pdf
+
+Rendering site_dashboard.qmd -> NL2008001_dashboard.html
+[31m
+
+processing file: site_dashboard.qmd
+[39m1/85                   
+2/85 [setup]           
+3/85                   
+4/85 [unnamed-chunk-1] 
+5/85                   
+6/85 [unnamed-chunk-2] 
+7/85                   
+8/85 [unnamed-chunk-3] 
+9/85                   
+10/85 [unnamed-chunk-4] 
+11/85                   
+12/85 [unnamed-chunk-5] 
+13/85                   
+14/85 [unnamed-chunk-6] 
+15/85                   
+16/85 [unnamed-chunk-7] 
+17/85                   
+18/85 [unnamed-chunk-8] 
+19/85                   
+20/85 [unnamed-chunk-9] 
+21/85                   
+22/85 [unnamed-chunk-10]
+23/85                   
+24/85 [unnamed-chunk-11]
+25/85                   
+26/85 [unnamed-chunk-12]
+27/85                   
+28/85 [unnamed-chunk-13]
+29/85                   
+30/85 [unnamed-chunk-14]
+31/85                   
+32/85 [unnamed-chunk-15]
+33/85                   
+34/85 [unnamed-chunk-16]
+35/85                   
+36/85 [unnamed-chunk-17]
+37/85                   
+38/85 [unnamed-chunk-18]
+39/85                   
+40/85 [unnamed-chunk-19]
+41/85                   
+42/85 [unnamed-chunk-20]
+43/85                   
+44/85 [unnamed-chunk-21]
+45/85                   
+46/85 [unnamed-chunk-22]
+47/85                   
+48/85 [unnamed-chunk-23]
+49/85                   
+50/85 [unnamed-chunk-24]
+51/85                   
+52/85 [unnamed-chunk-25]
+53/85                   
+54/85 [unnamed-chunk-26]
+55/85                   
+56/85 [unnamed-chunk-27]
+57/85                   
+58/85 [unnamed-chunk-28]
+59/85                   
+60/85 [unnamed-chunk-29]
+61/85                   
+62/85 [unnamed-chunk-30]
+63/85                   
+64/85 [unnamed-chunk-31]
+65/85                   
+66/85 [unnamed-chunk-32]
+67/85                   
+68/85 [unnamed-chunk-33]
+69/85                   
+70/85 [unnamed-chunk-34]
+71/85                   
+72/85 [unnamed-chunk-35]
+73/85                   
+74/85 [unnamed-chunk-36]
+75/85                   
+76/85 [unnamed-chunk-37]
+77/85                   
+78/85 [unnamed-chunk-38]
+79/85                   
+80/85 [unnamed-chunk-39]
+81/85                   
+82/85 [unnamed-chunk-40]
+83/85                   
+84/85 [unnamed-chunk-41]
+85/85                   
+[31moutput file: site_dashboard.knit.md
+
+[39m[1mpandoc --output NL2008001_dashboard.html[22m
+  to: html
+  template: /usr/lib/rstudio-server/bin/quarto/share/formats/dashboard/template.html
+  standalone: true
+  embed-resources: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  variables: {}
+  
+[1mmetadata[22m
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  page-layout: custom
+  title: BAT-Viewer
+  logo: assets/bmd_logo.svg
+  theme:
+    - cosmo
+    - assets/theme.scss
+  nav-buttons: []
+  
+Output created: NL2008001_dashboard.html
+
+Rendering brief.qmd -> ES0000518_brief.pdf
+[31m
+
+processing file: brief.qmd
+[39m1/9                  
+2/9 [setup]          
+3/9                  
+4/9 [unnamed-chunk-1]
+5/9                  
+6/9 [unnamed-chunk-2]
+7/9                  
+8/9 [unnamed-chunk-3]
+9/9                  
+[31moutput file: brief.knit.md
+
+[39m[1mpandoc --output brief.typ[22m
+  to: typst
+  standalone: true
+  shift-heading-level-by: -1
+  default-image-extension: svg
+  wrap: none
+  citeproc: false
+  variables: {}
+  
+[1mmetadata[22m
+  columns: 1
+  title: Site brief
+  papersize: a4
+  margin:
+    x: 1.8cm
+    'y': 1.6cm
+  fontsize: 10pt
+  
+[typst]: Compiling brief.typ to brief.pdf...DONE
+
+Output created: ES0000518_brief.pdf
+
+Rendering site_dashboard.qmd -> ES0000518_dashboard.html
+[31m
+
+processing file: site_dashboard.qmd
+[39m1/85                   
+2/85 [setup]           
+3/85                   
+4/85 [unnamed-chunk-1] 
+5/85                   
+6/85 [unnamed-chunk-2] 
+7/85                   
+8/85 [unnamed-chunk-3] 
+9/85                   
+10/85 [unnamed-chunk-4] 
+11/85                   
+12/85 [unnamed-chunk-5] 
+13/85                   
+14/85 [unnamed-chunk-6] 
+15/85                   
+16/85 [unnamed-chunk-7] 
+17/85                   
+18/85 [unnamed-chunk-8] 
+19/85                   
+20/85 [unnamed-chunk-9] 
+21/85                   
+22/85 [unnamed-chunk-10]
+23/85                   
+24/85 [unnamed-chunk-11]
+25/85                   
+26/85 [unnamed-chunk-12]
+27/85                   
+28/85 [unnamed-chunk-13]
+29/85                   
+30/85 [unnamed-chunk-14]
+31/85                   
+32/85 [unnamed-chunk-15]
+33/85                   
+34/85 [unnamed-chunk-16]
+35/85                   
+36/85 [unnamed-chunk-17]
+37/85                   
+38/85 [unnamed-chunk-18]
+39/85                   
+40/85 [unnamed-chunk-19]
+41/85                   
+42/85 [unnamed-chunk-20]
+43/85                   
+44/85 [unnamed-chunk-21]
+45/85                   
+46/85 [unnamed-chunk-22]
+47/85                   
+48/85 [unnamed-chunk-23]
+49/85                   
+50/85 [unnamed-chunk-24]
+51/85                   
+52/85 [unnamed-chunk-25]
+53/85                   
+54/85 [unnamed-chunk-26]
+55/85                   
+56/85 [unnamed-chunk-27]
+57/85                   
+58/85 [unnamed-chunk-28]
+59/85                   
+60/85 [unnamed-chunk-29]
+61/85                   
+62/85 [unnamed-chunk-30]
+63/85                   
+64/85 [unnamed-chunk-31]
+65/85                   
+66/85 [unnamed-chunk-32]
+67/85                   
+68/85 [unnamed-chunk-33]
+69/85                   
+70/85 [unnamed-chunk-34]
+71/85                   
+72/85 [unnamed-chunk-35]
+73/85                   
+74/85 [unnamed-chunk-36]
+75/85                   
+76/85 [unnamed-chunk-37]
+77/85                   
+78/85 [unnamed-chunk-38]
+79/85                   
+80/85 [unnamed-chunk-39]
+81/85                   
+82/85 [unnamed-chunk-40]
+83/85                   
+84/85 [unnamed-chunk-41]
+85/85                   
+[31moutput file: site_dashboard.knit.md
+
+[39m[1mpandoc --output ES0000518_dashboard.html[22m
+  to: html
+  template: /usr/lib/rstudio-server/bin/quarto/share/formats/dashboard/template.html
+  standalone: true
+  embed-resources: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  variables: {}
+  
+[1mmetadata[22m
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  page-layout: custom
+  title: BAT-Viewer
+  logo: assets/bmd_logo.svg
+  theme:
+    - cosmo
+    - assets/theme.scss
+  nav-buttons: []
+  
+Output created: ES0000518_dashboard.html
+
 Rendering site_picker.qmd -> site_picker.html
 [31m
 
 processing file: site_picker.qmd
-[39m1/7                  
-2/7 [setup]          
-3/7                  
-4/7 [unnamed-chunk-1]
-5/7                  
-6/7 [unnamed-chunk-2]
-7/7                  
+[39m1/9                  
+2/9 [setup]          
+3/9                  
+4/9 [unnamed-chunk-1]
+5/9                  
+6/9 [unnamed-chunk-2]
+7/9                  
+8/9 [unnamed-chunk-3]
+9/9                  
 [31moutput file: site_picker.knit.md
 
 [39m[1mpandoc --output site_picker.html[22m
@@ -767,10 +2301,10 @@ processing file: site_picker.qmd
   
 Output created: site_picker.html
 
-Wrote 2 site page(s) and the site picker to /runs/ui
+Wrote 3 site page(s) and the site picker to /runs/ui
 exit 0
-$ docker run --rm --name bmd-bat-viewer-check -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/runs --entrypoint python bmd-bat-viewer:0.1.0 /app/tests/validate_outputs.py /runs/DE1123491 /runs/NL2008001 /runs/sample_DE1123491_offline --briefs /runs/policy --ui /runs/ui --online
-PASS characteristic list: no duplicate (EUNIS, AphiaID, region): 214 rows
+$ docker run --rm --name bmd-bat-viewer-check -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/runs --entrypoint python bmd-bat-viewer:0.2.0 /app/tests/validate_outputs.py /runs/DE1123491 /runs/NL2008001 /runs/ES0000518 /runs/sample_DE1123491_offline --briefs /runs/policy --ui /runs/ui --online
+PASS characteristic list: no duplicate (EUNIS, AphiaID, region): 1032 rows
 PASS characteristic list: no species repeated below a parent code: 0
 PASS [DE1123491] site area: 123.198 vs 123.197 km2
 PASS [DE1123491] habitat shares add up to 100 %: 100.000000
@@ -787,6 +2321,18 @@ PASS [DE1123491] NIS are in the inventory
 PASS [DE1123491] cleaning log ends with the records written: 10503 vs 10503
 PASS [DE1123491] cleaning log GBIF: downloaded - removed = kept
 PASS [DE1123491] cleaning log OBIS: downloaded - removed = kept
+PASS [DE1123491] MSFD D1 groups add up to the inventory: 224 vs 224
+PASS [DE1123491] MSFD D2 cycles add up to the NIS in region: 6 vs 6
+PASS [DE1123491] MSFD D2 record counts per cycle = records
+PASS [DE1123491] MSFD D6 broad habitat area = mapped EUNIS area
+PASS [DE1123491] nrl_habitat_groups.csv: every area within 0 and the site area
+PASS [DE1123491] annex1_maps.csv: every area within 0 and the site area
+PASS [DE1123491] pressures.csv: every area within 0 and the site area
+PASS [DE1123491] wfd_water_bodies.csv: every area within 0 and the site area
+PASS [DE1123491] survey_habitats.csv: every area within 0 and the site area
+PASS [DE1123491] NRR: possible area >= EUNIS area for every group
+PASS [DE1123491] GBF: site share of the EEZ recomputed
+PASS [DE1123491] SDF comparison statuses consistent with the inventory
 PASS [DE1123491] dashboard KPIs match summary
 PASS [DE1123491] obis matched count still current (±2 %): 25036 at run time, 25036 now
 PASS [DE1123491] gbif matched count still current (±2 %): 54786 at run time, 54786 now
@@ -805,9 +2351,51 @@ PASS [NL2008001] NIS are in the inventory
 PASS [NL2008001] cleaning log ends with the records written: 27232 vs 27232
 PASS [NL2008001] cleaning log GBIF: downloaded - removed = kept
 PASS [NL2008001] cleaning log OBIS: downloaded - removed = kept
+PASS [NL2008001] MSFD D1 groups add up to the inventory: 774 vs 774
+PASS [NL2008001] MSFD D2 cycles add up to the NIS in region: 21 vs 21
+PASS [NL2008001] MSFD D2 record counts per cycle = records
+PASS [NL2008001] MSFD D6 broad habitat area = mapped EUNIS area
+PASS [NL2008001] nrl_habitat_groups.csv: every area within 0 and the site area
+PASS [NL2008001] annex1_maps.csv: every area within 0 and the site area
+PASS [NL2008001] pressures.csv: every area within 0 and the site area
+PASS [NL2008001] wfd_water_bodies.csv: every area within 0 and the site area
+PASS [NL2008001] survey_habitats.csv: every area within 0 and the site area
+PASS [NL2008001] NRR: possible area >= EUNIS area for every group
+PASS [NL2008001] GBF: site share of the EEZ recomputed
+PASS [NL2008001] SDF comparison statuses consistent with the inventory
 PASS [NL2008001] dashboard KPIs match summary
 PASS [NL2008001] obis matched count still current (±2 %): 50035 at run time, 50035 now
 PASS [NL2008001] gbif matched count still current (±2 %): 58860 at run time, 58860 now
+PASS [ES0000518] site area: 400.435 vs 400.410 km2
+PASS [ES0000518] habitat shares add up to 100 %: 100.000000
+PASS [ES0000518] mapped habitat area (union, local LAEA): 397.312 vs 397.151 km2
+PASS [ES0000518] species = unique AphiaIDs in occurrences: 439 vs 439
+PASS [ES0000518] records = inventory total: 5639
+PASS [ES0000518] first/last year and records per species
+PASS [ES0000518] records inside the period
+PASS [ES0000518] records inside the site: 0 outside
+PASS [ES0000518] only records with uncertainty < 100.0 m are linked
+PASS [ES0000518] listed species are in the inventory
+PASS [ES0000518] every inventory species with a listed AphiaID is in the conservation table: 51 by id, 51 listed
+PASS [ES0000518] NIS are in the inventory
+PASS [ES0000518] cleaning log ends with the records written: 5639 vs 5639
+PASS [ES0000518] cleaning log GBIF: downloaded - removed = kept
+PASS [ES0000518] cleaning log OBIS: downloaded - removed = kept
+PASS [ES0000518] MSFD D1 groups add up to the inventory: 439 vs 439
+PASS [ES0000518] MSFD D2 cycles add up to the NIS in region: 4 vs 4
+PASS [ES0000518] MSFD D2 record counts per cycle = records
+PASS [ES0000518] MSFD D6 broad habitat area = mapped EUNIS area
+PASS [ES0000518] nrl_habitat_groups.csv: every area within 0 and the site area
+PASS [ES0000518] annex1_maps.csv: every area within 0 and the site area
+PASS [ES0000518] pressures.csv: every area within 0 and the site area
+PASS [ES0000518] wfd_water_bodies.csv: every area within 0 and the site area
+PASS [ES0000518] survey_habitats.csv: every area within 0 and the site area
+PASS [ES0000518] NRR: possible area >= EUNIS area for every group
+PASS [ES0000518] GBF: site share of the EEZ recomputed
+PASS [ES0000518] SDF comparison statuses consistent with the inventory
+PASS [ES0000518] dashboard KPIs match summary
+PASS [ES0000518] obis matched count still current (±2 %): 6216 at run time, 6216 now
+PASS [ES0000518] gbif matched count still current (±2 %): 11511 at run time, 11511 now
 PASS [sample_DE1123491_offline] site area: 123.198 vs 123.197 km2
 PASS [sample_DE1123491_offline] habitat shares add up to 100 %: 100.000000
 PASS [sample_DE1123491_offline] mapped habitat area (union, local LAEA): 111.505 vs 111.528 km2
@@ -823,200 +2411,58 @@ PASS [sample_DE1123491_offline] NIS are in the inventory
 PASS [sample_DE1123491_offline] cleaning log ends with the records written: 3823 vs 3823
 PASS [sample_DE1123491_offline] cleaning log GBIF: downloaded - removed = kept
 PASS [sample_DE1123491_offline] cleaning log OBIS: downloaded - removed = kept
+PASS [sample_DE1123491_offline] MSFD D1 groups add up to the inventory: 107 vs 107
+PASS [sample_DE1123491_offline] MSFD D2 cycles add up to the NIS in region: 5 vs 5
+PASS [sample_DE1123491_offline] MSFD D2 record counts per cycle = records
+PASS [sample_DE1123491_offline] MSFD D6 broad habitat area = mapped EUNIS area
+PASS [sample_DE1123491_offline] nrl_habitat_groups.csv: every area within 0 and the site area
+PASS [sample_DE1123491_offline] annex1_maps.csv: every area within 0 and the site area
+PASS [sample_DE1123491_offline] pressures.csv: every area within 0 and the site area
+PASS [sample_DE1123491_offline] wfd_water_bodies.csv: every area within 0 and the site area
+PASS [sample_DE1123491_offline] survey_habitats.csv: every area within 0 and the site area
+PASS [sample_DE1123491_offline] NRR: possible area >= EUNIS area for every group
+PASS [sample_DE1123491_offline] GBF: site share of the EEZ recomputed
+PASS [sample_DE1123491_offline] SDF comparison statuses consistent with the inventory
 PASS [sample_DE1123491_offline] dashboard KPIs match summary
 PASS [DE1123491] brief.json written
 PASS [DE1123491] brief has the four milestone sections
+PASS [DE1123491] brief: all four milestone sections have results
 PASS [NL2008001] brief.json written
 PASS [NL2008001] brief has the four milestone sections
+PASS [NL2008001] brief: all four milestone sections have results
+PASS [ES0000518] brief.json written
+PASS [ES0000518] brief has the four milestone sections
+PASS [ES0000518] brief: all four milestone sections have results
 PASS [DE1123491] brief.json written
 PASS [DE1123491] brief has the four milestone sections
-PASS [DE1123491] dashboard HTML rendered: 5343343 bytes
+PASS [DE1123491] brief: all four milestone sections have results
+PASS [DE1123491] dashboard HTML rendered: 5502458 bytes
 PASS [DE1123491] dashboard has all 10 tabs
 PASS [DE1123491] brief PDF embedded in the dashboard
 PASS [DE1123491] dashboard self-contained (no external JS/CSS): 0 external
 PASS [DE1123491] brief PDF rendered
-PASS [NL2008001] dashboard HTML rendered: 5584392 bytes
+PASS [NL2008001] dashboard HTML rendered: 5648110 bytes
 PASS [NL2008001] dashboard has all 10 tabs
 PASS [NL2008001] brief PDF embedded in the dashboard
 PASS [NL2008001] dashboard self-contained (no external JS/CSS): 0 external
 PASS [NL2008001] brief PDF rendered
-PASS [DE1123491] dashboard HTML rendered: 5343343 bytes
+PASS [ES0000518] dashboard HTML rendered: 4788321 bytes
+PASS [ES0000518] dashboard has all 10 tabs
+PASS [ES0000518] brief PDF embedded in the dashboard
+PASS [ES0000518] dashboard self-contained (no external JS/CSS): 0 external
+PASS [ES0000518] brief PDF rendered
+PASS [DE1123491] dashboard HTML rendered: 5502458 bytes
 PASS [DE1123491] dashboard has all 10 tabs
 PASS [DE1123491] brief PDF embedded in the dashboard
 PASS [DE1123491] dashboard self-contained (no external JS/CSS): 0 external
 PASS [DE1123491] brief PDF rendered
 PASS site picker rendered
 
-76/76 checks passed
+153/153 checks passed
 exit 0
-done: 2026-12-15T19:36:34Z
+done (second re-run): 2026-12-16T16:41:30Z
 
-# UI layout fix after the browser check (card overflow, chart sizes, value-box font); UI step 7 and checks step 8 re-run, 2026-12-15T19:38:43Z
-$ docker run --rm --network none --name bmd-bat-viewer-ui -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/runs bmd-bat-viewer-ui:0.1.0 --viewer=DE1123491=/runs/DE1123491,NL2008001=/runs/NL2008001 --briefs=/runs/policy --output=/runs/ui
-Wrote 2 site page(s) and the site picker to /runs/ui
-exit 0
-$ docker run --rm --name bmd-bat-viewer-check -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/runs --entrypoint python bmd-bat-viewer:0.1.0 /app/tests/validate_outputs.py /runs/DE1123491 /runs/NL2008001 /runs/sample_DE1123491_offline --briefs /runs/policy --ui /runs/ui --online
-PASS characteristic list: no duplicate (EUNIS, AphiaID, region): 214 rows
-PASS characteristic list: no species repeated below a parent code: 0
-PASS [DE1123491] site area: 123.198 vs 123.197 km2
-PASS [DE1123491] habitat shares add up to 100 %: 100.000000
-PASS [DE1123491] mapped habitat area (union, local LAEA): 111.505 vs 111.528 km2
-PASS [DE1123491] species = unique AphiaIDs in occurrences: 224 vs 224
-PASS [DE1123491] records = inventory total: 10503
-PASS [DE1123491] first/last year and records per species
-PASS [DE1123491] records inside the period
-PASS [DE1123491] records inside the site: 0 outside
-PASS [DE1123491] only records with uncertainty < 100.0 m are linked
-PASS [DE1123491] listed species are in the inventory
-PASS [DE1123491] every inventory species with a listed AphiaID is in the conservation table: 52 by id, 52 listed
-PASS [DE1123491] NIS are in the inventory
-PASS [DE1123491] cleaning log ends with the records written: 10503 vs 10503
-PASS [DE1123491] cleaning log GBIF: downloaded - removed = kept
-PASS [DE1123491] cleaning log OBIS: downloaded - removed = kept
-PASS [DE1123491] dashboard KPIs match summary
-PASS [DE1123491] obis matched count still current (±2 %): 25036 at run time, 25036 now
-PASS [DE1123491] gbif matched count still current (±2 %): 54786 at run time, 54786 now
-PASS [NL2008001] site area: 4736.824 vs 4739.246 km2
-PASS [NL2008001] habitat shares add up to 100 %: 100.000000
-PASS [NL2008001] mapped habitat area (union, local LAEA): 4727.487 vs 4731.398 km2
-PASS [NL2008001] species = unique AphiaIDs in occurrences: 774 vs 774
-PASS [NL2008001] records = inventory total: 27232
-PASS [NL2008001] first/last year and records per species
-PASS [NL2008001] records inside the period
-PASS [NL2008001] records inside the site: 0 outside
-PASS [NL2008001] only records with uncertainty < 100.0 m are linked
-PASS [NL2008001] listed species are in the inventory
-PASS [NL2008001] every inventory species with a listed AphiaID is in the conservation table: 43 by id, 43 listed
-PASS [NL2008001] NIS are in the inventory
-PASS [NL2008001] cleaning log ends with the records written: 27232 vs 27232
-PASS [NL2008001] cleaning log GBIF: downloaded - removed = kept
-PASS [NL2008001] cleaning log OBIS: downloaded - removed = kept
-PASS [NL2008001] dashboard KPIs match summary
-PASS [NL2008001] obis matched count still current (±2 %): 50035 at run time, 50035 now
-PASS [NL2008001] gbif matched count still current (±2 %): 58860 at run time, 58860 now
-PASS [sample_DE1123491_offline] site area: 123.198 vs 123.197 km2
-PASS [sample_DE1123491_offline] habitat shares add up to 100 %: 100.000000
-PASS [sample_DE1123491_offline] mapped habitat area (union, local LAEA): 111.505 vs 111.528 km2
-PASS [sample_DE1123491_offline] species = unique AphiaIDs in occurrences: 107 vs 107
-PASS [sample_DE1123491_offline] records = inventory total: 3823
-PASS [sample_DE1123491_offline] first/last year and records per species
-PASS [sample_DE1123491_offline] records inside the period
-PASS [sample_DE1123491_offline] records inside the site: 0 outside
-PASS [sample_DE1123491_offline] only records with uncertainty < 100.0 m are linked
-PASS [sample_DE1123491_offline] listed species are in the inventory
-PASS [sample_DE1123491_offline] every inventory species with a listed AphiaID is in the conservation table: 36 by id, 36 listed
-PASS [sample_DE1123491_offline] NIS are in the inventory
-PASS [sample_DE1123491_offline] cleaning log ends with the records written: 3823 vs 3823
-PASS [sample_DE1123491_offline] cleaning log GBIF: downloaded - removed = kept
-PASS [sample_DE1123491_offline] cleaning log OBIS: downloaded - removed = kept
-PASS [sample_DE1123491_offline] dashboard KPIs match summary
-PASS [DE1123491] brief.json written
-PASS [DE1123491] brief has the four milestone sections
-PASS [NL2008001] brief.json written
-PASS [NL2008001] brief has the four milestone sections
-PASS [DE1123491] brief.json written
-PASS [DE1123491] brief has the four milestone sections
-PASS [DE1123491] dashboard HTML rendered: 5328328 bytes
-PASS [DE1123491] dashboard has all 10 tabs
-PASS [DE1123491] brief PDF embedded in the dashboard
-PASS [DE1123491] dashboard self-contained (no external JS/CSS): 0 external
-PASS [DE1123491] brief PDF rendered
-PASS [NL2008001] dashboard HTML rendered: 5569227 bytes
-PASS [NL2008001] dashboard has all 10 tabs
-PASS [NL2008001] brief PDF embedded in the dashboard
-PASS [NL2008001] dashboard self-contained (no external JS/CSS): 0 external
-PASS [NL2008001] brief PDF rendered
-PASS [DE1123491] dashboard HTML rendered: 5328328 bytes
-PASS [DE1123491] dashboard has all 10 tabs
-PASS [DE1123491] brief PDF embedded in the dashboard
-PASS [DE1123491] dashboard self-contained (no external JS/CSS): 0 external
-PASS [DE1123491] brief PDF rendered
-PASS site picker rendered
-
-76/76 checks passed
-exit 0
-
-# value-box area format (no decimals >= 100 km2); UI step 7 and checks step 8 re-run, 2026-12-15T19:40:05Z
-$ docker run --rm --network none --name bmd-bat-viewer-ui -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/runs bmd-bat-viewer-ui:0.1.0 --viewer=DE1123491=/runs/DE1123491,NL2008001=/runs/NL2008001 --briefs=/runs/policy --output=/runs/ui
-Wrote 2 site page(s) and the site picker to /runs/ui
-exit 0
-$ docker run --rm --name bmd-bat-viewer-check -v C:/DockerShare/BATs/src/BAT-Viewer/validation_runs:/runs --entrypoint python bmd-bat-viewer:0.1.0 /app/tests/validate_outputs.py /runs/DE1123491 /runs/NL2008001 /runs/sample_DE1123491_offline --briefs /runs/policy --ui /runs/ui --online
-PASS characteristic list: no duplicate (EUNIS, AphiaID, region): 214 rows
-PASS characteristic list: no species repeated below a parent code: 0
-PASS [DE1123491] site area: 123.198 vs 123.197 km2
-PASS [DE1123491] habitat shares add up to 100 %: 100.000000
-PASS [DE1123491] mapped habitat area (union, local LAEA): 111.505 vs 111.528 km2
-PASS [DE1123491] species = unique AphiaIDs in occurrences: 224 vs 224
-PASS [DE1123491] records = inventory total: 10503
-PASS [DE1123491] first/last year and records per species
-PASS [DE1123491] records inside the period
-PASS [DE1123491] records inside the site: 0 outside
-PASS [DE1123491] only records with uncertainty < 100.0 m are linked
-PASS [DE1123491] listed species are in the inventory
-PASS [DE1123491] every inventory species with a listed AphiaID is in the conservation table: 52 by id, 52 listed
-PASS [DE1123491] NIS are in the inventory
-PASS [DE1123491] cleaning log ends with the records written: 10503 vs 10503
-PASS [DE1123491] cleaning log GBIF: downloaded - removed = kept
-PASS [DE1123491] cleaning log OBIS: downloaded - removed = kept
-PASS [DE1123491] dashboard KPIs match summary
-PASS [DE1123491] obis matched count still current (±2 %): 25036 at run time, 25036 now
-PASS [DE1123491] gbif matched count still current (±2 %): 54786 at run time, 54786 now
-PASS [NL2008001] site area: 4736.824 vs 4739.246 km2
-PASS [NL2008001] habitat shares add up to 100 %: 100.000000
-PASS [NL2008001] mapped habitat area (union, local LAEA): 4727.487 vs 4731.398 km2
-PASS [NL2008001] species = unique AphiaIDs in occurrences: 774 vs 774
-PASS [NL2008001] records = inventory total: 27232
-PASS [NL2008001] first/last year and records per species
-PASS [NL2008001] records inside the period
-PASS [NL2008001] records inside the site: 0 outside
-PASS [NL2008001] only records with uncertainty < 100.0 m are linked
-PASS [NL2008001] listed species are in the inventory
-PASS [NL2008001] every inventory species with a listed AphiaID is in the conservation table: 43 by id, 43 listed
-PASS [NL2008001] NIS are in the inventory
-PASS [NL2008001] cleaning log ends with the records written: 27232 vs 27232
-PASS [NL2008001] cleaning log GBIF: downloaded - removed = kept
-PASS [NL2008001] cleaning log OBIS: downloaded - removed = kept
-PASS [NL2008001] dashboard KPIs match summary
-PASS [NL2008001] obis matched count still current (±2 %): 50035 at run time, 50035 now
-PASS [NL2008001] gbif matched count still current (±2 %): 58860 at run time, 58860 now
-PASS [sample_DE1123491_offline] site area: 123.198 vs 123.197 km2
-PASS [sample_DE1123491_offline] habitat shares add up to 100 %: 100.000000
-PASS [sample_DE1123491_offline] mapped habitat area (union, local LAEA): 111.505 vs 111.528 km2
-PASS [sample_DE1123491_offline] species = unique AphiaIDs in occurrences: 107 vs 107
-PASS [sample_DE1123491_offline] records = inventory total: 3823
-PASS [sample_DE1123491_offline] first/last year and records per species
-PASS [sample_DE1123491_offline] records inside the period
-PASS [sample_DE1123491_offline] records inside the site: 0 outside
-PASS [sample_DE1123491_offline] only records with uncertainty < 100.0 m are linked
-PASS [sample_DE1123491_offline] listed species are in the inventory
-PASS [sample_DE1123491_offline] every inventory species with a listed AphiaID is in the conservation table: 36 by id, 36 listed
-PASS [sample_DE1123491_offline] NIS are in the inventory
-PASS [sample_DE1123491_offline] cleaning log ends with the records written: 3823 vs 3823
-PASS [sample_DE1123491_offline] cleaning log GBIF: downloaded - removed = kept
-PASS [sample_DE1123491_offline] cleaning log OBIS: downloaded - removed = kept
-PASS [sample_DE1123491_offline] dashboard KPIs match summary
-PASS [DE1123491] brief.json written
-PASS [DE1123491] brief has the four milestone sections
-PASS [NL2008001] brief.json written
-PASS [NL2008001] brief has the four milestone sections
-PASS [DE1123491] brief.json written
-PASS [DE1123491] brief has the four milestone sections
-PASS [DE1123491] dashboard HTML rendered: 5328326 bytes
-PASS [DE1123491] dashboard has all 10 tabs
-PASS [DE1123491] brief PDF embedded in the dashboard
-PASS [DE1123491] dashboard self-contained (no external JS/CSS): 0 external
-PASS [DE1123491] brief PDF rendered
-PASS [NL2008001] dashboard HTML rendered: 5569225 bytes
-PASS [NL2008001] dashboard has all 10 tabs
-PASS [NL2008001] brief PDF embedded in the dashboard
-PASS [NL2008001] dashboard self-contained (no external JS/CSS): 0 external
-PASS [NL2008001] brief PDF rendered
-PASS [DE1123491] dashboard HTML rendered: 5328326 bytes
-PASS [DE1123491] dashboard has all 10 tabs
-PASS [DE1123491] brief PDF embedded in the dashboard
-PASS [DE1123491] dashboard self-contained (no external JS/CSS): 0 external
-PASS [DE1123491] brief PDF rendered
-PASS site picker rendered
-
-76/76 checks passed
+# 2026-12-16T16:42:37Z: survey-map agreement now also matches finer EUSeaMap classes below a coarser survey code (e.g. MC4). An offline re-run of NL2008001 from its saved sources gave tables identical to the run above (only summary.csv's run time differs); DE1123491 and ES0000518 have no survey maps. Final image rebuilt and tested:
+$ docker run --rm --network none --name bmd-bat-viewer-test --entrypoint python bmd-bat-viewer:0.2.0 -m pytest -q /app/tests/test_unit.py /app/tests/test_modules.py
+38 passed, 2 warnings in 0.62s
 exit 0

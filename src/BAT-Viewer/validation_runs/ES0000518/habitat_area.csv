@@ -1,0 +1,14 @@
+code,habitat,area_km2,share_pct,biozone,substrate,n_polygons,color,rl_eu28plus,rl_habitats,species,occurrences
+MC35,Mediterranean circalittoral coarse sediment,190.1297806,47.48376395,Shallow circalittoral,SAND,7,#2a78d6,DD,MEDA5.14,4,32
+MB55,Mediterranean infralittoral sand,113.3566264,28.31013254,Infralittoral,SAND,2,#eb6834,,,5,12
+MB35,Mediterranean infralittoral coarse sediment,23.18710712,5.790839908,Infralittoral,Coarse & mixed sediment,10,#1baf7a,DD,MEDA5.13,0,0
+MB15,Mediterranean infralittoral rock,17.96865654,4.487563406,Infralittoral,Rock or other hard substrata,2,#eda100,VU,MEDA3.36,0,0
+MC45,Mediterranean circalittoral mixed sediment,17.8993122,4.470245076,Shallow circalittoral,Coarse & mixed sediment,12,#e87ba4,,,1,1
+MD451,Biocenosis of Mediterranean open-sea detritic bottoms on shelf-edge,11.23305803,2.805388372,Deep circalittoral,SAND,3,#008300,DD,MEDA5.47,0,0
+MC651,Biocenosis of Mediterranean circalittoral coastal terrigenous muds,10.51210698,2.625335206,Shallow circalittoral,Fine mud,5,#6250d6,,,0,0
+ME55,Mediterranean upper bathyal sand,10.01373686,2.500870279,Upper bathyal,SAND,1,#8c564b,,,0,0
+MB252,Biocenosis of [Posidonia oceanica],1.322341275,0.3302467439,Infralittoral,[Posidonia oceanica] meadows,3,#17becf,VU,MEDA5.535,0,0
+ME65,Mediterranean upper bathyal mud,1.026646068,0.2563986526,Upper bathyal,Fine mud,1,#bcbd22,,,0,0
+MC151,Coralligenous biocenosis,0.4993137612,0.124700595,Shallow circalittoral,Rock or other hard substrata,2,#7f7f7f,,,0,0
+unclassified,Not classified in EUSeaMap,0.002748801971,0.0006864966841,Infralittoral,Seabed,1,#d9d9d9,,,0,0
+unmapped,Not covered by EUSeaMap,3.258652488,0.8138287703,,,0,#d9d9d9,,,0,0

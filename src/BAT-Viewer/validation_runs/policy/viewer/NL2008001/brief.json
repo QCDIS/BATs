@@ -10,14 +10,14 @@
     2000,
     2025
   ],
-  "generated": "2026-12-15T19:35:26+00:00",
+  "generated": "2026-12-16T16:40:10+00:00",
   "source_run": {
     "folder": "/runs/NL2008001",
     "tool": {
       "name": "BAT-Viewer site_viewer",
-      "version": "0.1.0",
-      "stage": "prototype (PLAN.md Phase P)",
-      "run_utc": "2026-12-15T19:35:09+00:00"
+      "version": "0.2.0",
+      "stage": "PLAN.md Phases 1-7 (pre-release)",
+      "run_utc": "2026-12-16T16:15:27+00:00"
     }
   },
   "headline": [
@@ -58,7 +58,10 @@
               "first_year": "2000",
               "last_year": "2019",
               "new_in_period": "False",
-              "union_list": "False"
+              "union_list": "False",
+              "jrc_status": "non-indigenous",
+              "easin_status": "C",
+              "easin_first_eu": "DE:1966"
             },
             {
               "aphiaid": "231884",
@@ -70,7 +73,10 @@
               "first_year": "2000",
               "last_year": "2012",
               "new_in_period": "False",
-              "union_list": "False"
+              "union_list": "False",
+              "jrc_status": "non-indigenous",
+              "easin_status": "A",
+              "easin_first_eu": "UK:1966"
             },
             {
               "aphiaid": "109711",
@@ -82,7 +88,10 @@
               "first_year": "2000",
               "last_year": "2018",
               "new_in_period": "False",
-              "union_list": "False"
+              "union_list": "False",
+              "jrc_status": "not listed",
+              "easin_status": "C",
+              "easin_first_eu": "SE:1983"
             },
             {
               "aphiaid": "156611",
@@ -94,7 +103,10 @@
               "first_year": "2001",
               "last_year": "2008",
               "new_in_period": "False",
-              "union_list": "False"
+              "union_list": "False",
+              "jrc_status": "not listed",
+              "easin_status": "not listed",
+              "easin_first_eu": ""
             },
             {
               "aphiaid": "232110",
@@ -106,7 +118,10 @@
               "first_year": "2000",
               "last_year": "2013",
               "new_in_period": "False",
-              "union_list": "False"
+              "union_list": "False",
+              "jrc_status": "non-indigenous",
+              "easin_status": "C",
+              "easin_first_eu": "SE:1997"
             },
             {
               "aphiaid": "156632",
@@ -118,7 +133,10 @@
               "first_year": "2002",
               "last_year": "2018",
               "new_in_period": "False",
-              "union_list": "False"
+              "union_list": "False",
+              "jrc_status": "not listed",
+              "easin_status": "A",
+              "easin_first_eu": "UK:1977"
             },
             {
               "aphiaid": "109710",
@@ -130,7 +148,10 @@
               "first_year": "2000",
               "last_year": "2008",
               "new_in_period": "False",
-              "union_list": "False"
+              "union_list": "False",
+              "jrc_status": "non-indigenous",
+              "easin_status": "A",
+              "easin_first_eu": "NL:1991"
             },
             {
               "aphiaid": "107292",
@@ -142,7 +163,10 @@
               "first_year": "2007",
               "last_year": "2021",
               "new_in_period": "False",
-              "union_list": "False"
+              "union_list": "False",
+              "jrc_status": "not listed",
+              "easin_status": "not listed",
+              "easin_first_eu": ""
             },
             {
               "aphiaid": "156607",
@@ -154,7 +178,10 @@
               "first_year": "2000",
               "last_year": "2003",
               "new_in_period": "False",
-              "union_list": "False"
+              "union_list": "False",
+              "jrc_status": "non-indigenous",
+              "easin_status": "A",
+              "easin_first_eu": "SE:2007"
             },
             {
               "aphiaid": "233761",
@@ -166,7 +193,10 @@
               "first_year": "2003",
               "last_year": "2007",
               "new_in_period": "False",
-              "union_list": "False"
+              "union_list": "False",
+              "jrc_status": "non-indigenous",
+              "easin_status": "A",
+              "easin_first_eu": "DE:1991"
             },
             {
               "aphiaid": "233780",
@@ -178,7 +208,10 @@
               "first_year": "2009",
               "last_year": "2011",
               "new_in_period": "False",
-              "union_list": "False"
+              "union_list": "False",
+              "jrc_status": "non-indigenous",
+              "easin_status": "A",
+              "easin_first_eu": "DE:1991"
             },
             {
               "aphiaid": "233447",
@@ -190,7 +223,10 @@
               "first_year": "2001",
               "last_year": "2006",
               "new_in_period": "False",
-              "union_list": "False"
+              "union_list": "False",
+              "jrc_status": "non-indigenous",
+              "easin_status": "A",
+              "easin_first_eu": ""
             }
           ]
         }
@@ -201,12 +237,51 @@
       "id": "msfd_wfd",
       "milestone": "MS25",
       "title": "Marine Strategy Framework Directive and Water Framework Directive",
-      "status": "planned",
+      "status": "done",
       "findings": [
-        "Planned (PLAN.md Phase 4): MSFD D1 species groups, D2 non-indigenous species per 6-year cycle, D6 broad habitat types, and WFD water bodies with their status."
+        "D1 species groups: birds 25 (13 listed), mammals 4 (4 listed), fish 78 (16 listed), cephalopods 9 (0 listed), other 658 (10 listed).",
+        "D2 non-indigenous species first recorded per assessment cycle: before 2012: 18; 2012-2017: 1; 2018-2023: 2; 2024-2029: 0.",
+        "D6 broad habitat types: Offshore circalittoral sand 42 %; Circalittoral sand 34 %; Circalittoral coarse sediment 16 %; Infralittoral sand 3 %; Offshore circalittoral coarse sediment 2 %.",
+        "Human activities overlapping the site: Aggregate extraction areas (1); Pipelines (7); Offshore platforms (5).",
+        "No WFD water body data for this site (offshore, or the EEA WISE source is not yet available)."
       ],
-      "tables": [],
-      "confidence": ""
+      "tables": [
+        {
+          "title": "Non-indigenous species per assessment cycle",
+          "columns": [
+            "cycle",
+            "nis_first_recorded",
+            "records_all_species"
+          ],
+          "rows": [
+            {
+              "cycle": "before 2012",
+              "nis_first_recorded": "18",
+              "records_all_species": "14517",
+              "species": "Alexandrium leei, Alexandrium margalefii, Alexandrium minutum, Chaetoceros concavicornis, Chaetoceros convolutus, Chattonella marina, Ciona intestinalis, Coscinodiscus wailesii, Dicroerisma psilonereiella, Dinophysis sacculus, Ensis leei, Fibrocapsa japonica, Goneplax rhomboides, Karenia mikimotoi, Monocorophium sextonae, Pleurosigma simonsenii, Rhizosolenia indica, Teredo navalis"
+            },
+            {
+              "cycle": "2012-2017",
+              "nis_first_recorded": "1",
+              "records_all_species": "6299",
+              "species": "Tricellaria ternata"
+            },
+            {
+              "cycle": "2018-2023",
+              "nis_first_recorded": "2",
+              "records_all_species": "5911",
+              "species": "Caprella equilibra, Caprella mutica"
+            },
+            {
+              "cycle": "2024-2029",
+              "nis_first_recorded": "0",
+              "records_all_species": "505",
+              "species": ""
+            }
+          ]
+        }
+      ],
+      "confidence": "D2 counts the first record of each species in the downloaded period and depends on sampling effort; it is not the MSFD D2C1 assessment. Pressures are context only."
     },
     {
       "id": "hd_bd",
@@ -215,8 +290,10 @@
       "status": "done",
       "findings": [
         "4 Habitats Directive species and 8 Birds Directive Annex I species recorded; 21 of all listed species have records in the last 6 years.",
-        "Annex I candidates from the EUNIS map: 1110 Sandbanks which are slightly covered by sea water all the time (single 0.0 km², max 2561.8 km²); 1130 Estuaries (single 0.0 km², max 198.3 km²); 1150 Coastal lagoons (single 0.0 km², max 161.9 km²); 1160 Large shallow inlets and bays (single 13.7 km², max 2575.5 km²).",
-        "Comparison with the Standard Data Form of the site: planned (PLAN.md Phase 5)."
+        "No EMODnet Annex I habitat map covers this site.",
+        "Annex I candidates from the EUNIS crosswalk only: 1110 (max 2561.8 km²); 1130 (max 198.3 km²); 1150 (max 161.9 km²); 1160 (max 2575.5 km²).",
+        "Standard Data Form: 2 reported species recorded, 1 reported but not recorded, 9 listed species recorded but not reported.",
+        "Art. 17 status of these habitat types in the site's country: 1110 MATL U1+."
       ],
       "tables": [
         {
@@ -421,26 +498,140 @@
               "common_name": "black porpoise"
             }
           ]
+        },
+        {
+          "title": "Standard Data Form species not recorded",
+          "columns": [
+            "species",
+            "group",
+            "population_type"
+          ],
+          "rows": [
+            {
+              "species": "Phoca vitulina",
+              "sdf_code": "1365",
+              "group": "Mammals",
+              "population_type": "p",
+              "population_grade": "C",
+              "data_quality": "M",
+              "abundance": "R",
+              "status": "reported, not recorded",
+              "records": "0",
+              "last_year": ""
+            }
+          ]
         }
       ],
-      "confidence": "Annex I types are candidates from a crosswalk without relationship types, not confirmed occurrences; landform-defined types (1130, 1150, 1160, 8330) cannot be inferred from EUNIS."
+      "confidence": "Crosswalk candidates are not confirmed occurrences; mapped Annex I areas come from survey-based maps of varying confidence. 'Not recorded' is not 'absent'."
     },
     {
       "id": "nrl_gbf",
       "milestone": "MS27",
       "title": "Nature Restoration Regulation, EU Biodiversity Strategy 2030 and Kunming-Montreal GBF",
-      "status": "planned",
+      "status": "done",
       "findings": [
-        "Planned (PLAN.md Phase 6): area per Nature Restoration Regulation Annex II habitat group, Annex III species, contribution to the 30 %/10 % targets and GBF indicators."
+        "Nature Restoration Regulation Annex II habitat groups: Soft sediments (not deeper than 1 000 metres of depth) 4731.4 km².",
+        "Annex III species recorded: Cetorhinus maximus.",
+        "GBF / 30 % context: Site area as share of the national EEZ 7.37 %; Site area as share of the national marine Natura 2000 network 29.92 %; National marine Natura 2000 network as share of the EEZ 24.63 %."
       ],
-      "tables": [],
-      "confidence": ""
+      "tables": [
+        {
+          "title": "GBF site indicators",
+          "columns": [
+            "target",
+            "indicator",
+            "value",
+            "unit"
+          ],
+          "rows": [
+            {
+              "target": "T3 (30x30)",
+              "indicator": "Site area as share of the national EEZ",
+              "value": "7.368230962",
+              "unit": "%",
+              "note": "Marine Regions EEZ v12"
+            },
+            {
+              "target": "T3 (30x30)",
+              "indicator": "Site area as share of the national marine Natura 2000 network",
+              "value": "29.92137228",
+              "unit": "%",
+              "note": "union of all sites with a marine part, clipped to the EEZ"
+            },
+            {
+              "target": "T3 (30x30)",
+              "indicator": "National marine Natura 2000 network as share of the EEZ",
+              "value": "24.63",
+              "unit": "%",
+              "note": "Natura 2000 only; other designations (CDDA) not included"
+            },
+            {
+              "target": "T4 / A.3",
+              "indicator": "Recorded species assessed in the European Red Lists",
+              "value": "104",
+              "unit": "species",
+              "note": "EEA European Red Lists 2006-2017"
+            },
+            {
+              "target": "T4 / A.3",
+              "indicator": "Recorded species threatened in Europe (CR, EN, VU)",
+              "value": "12",
+              "unit": "species",
+              "note": "Cetorhinus maximus, Fratercula arctica, Fulmarus glacialis, Galeorhinus galeus, Gavia adamsii, Gavia immer, Hippoglossus hippoglossus, Mustelus mustelus, Phocoena phocoena, Rissa tridactyla, Scophthalmus maximus, Squalus acanthias"
+            },
+            {
+              "target": "T6",
+              "indicator": "NIS first recorded in the latest assessment cycle",
+              "value": "0",
+              "unit": "species",
+              "note": "cycle 2024-2029"
+            },
+            {
+              "target": "T6",
+              "indicator": "Non-indigenous species recorded (alien in region)",
+              "value": "21",
+              "unit": "species",
+              "note": "WoRMS/WRiMS"
+            },
+            {
+              "target": "T2 (restoration)",
+              "indicator": "Area of NRR Annex II habitat groups in the site",
+              "value": "4731.397738",
+              "unit": "km²",
+              "note": "EUNIS classes or habitat-specific maps; groups can overlap"
+            },
+            {
+              "target": "T21 (data)",
+              "indicator": "Records after cleaning",
+              "value": "27232",
+              "unit": "records",
+              "note": ""
+            },
+            {
+              "target": "T21 (data)",
+              "indicator": "Years with records",
+              "value": "26",
+              "unit": "of 26",
+              "note": ""
+            },
+            {
+              "target": "T21 (data)",
+              "indicator": "Datasets",
+              "value": "61",
+              "unit": "datasets",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "confidence": "EUNIS-based group areas are mapped extent, not condition; 'possible' areas include coarser EUNIS classes. National figures use Natura 2000 only (no other designations)."
     }
   ],
   "data_gaps": [
     "Records with coordinate uncertainty below 100.0 m: 1 %; records linked to a habitat polygon: 1 %.",
-    "Characteristic species: 0 of 0 expected species recorded (sources available to the prototype cover mainly the Mediterranean).",
-    "no characteristic / key species are listed for the EUNIS classes of this site in the sources available to the prototype (PLAN.md 3.5.1, Phase 1)"
+    "Characteristic species: 0 of 4 expected species recorded; of the species characteristic of finer sub-types of the mapped habitats, 4 of 16 recorded.",
+    "Standard Data Form habitats table not bundled yet (EEA services unavailable when the data were built); habitat comparison pending",
+    "WFD pending: EEA WISE WFD source not yet available (EEA services returned 503 on 2026-12-16); only German sites are served (UBA)"
   ],
   "habitats": [
     {

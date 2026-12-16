@@ -88,14 +88,14 @@ python -m http.server 8765 --bind 127.0.0.1 --directory validation_runs/ui
    Sea). Filtering on WoRMS `qualityStatus` ("checked") or on the JRC MSFD D2 baseline list would make the list
    stricter (decision G).
 
-## Decisions needed
+## Decisions (review of 2026-12-16)
 
-| # | Decision | Options |
+| # | Decision | Answer |
 |---|---|---|
-| A | Approve the prototype and go on with PLAN.md Phases 1–7? | Approve / change first |
-| B | Q11: how does a user start a run from the site picker? | Static picker + copy command (now) / Quarto + Shiny (needs an R server) / Argo or NaaVRE form |
-| C | Q7: is a GBIF account available for BMD runs (needed for large sites such as the Wadden Sea)? | Yes: fill `.env` / no: limit to sites under 100,000 GBIF records |
-| D | Characteristic species for Atlantic and Baltic sites: which sources to add first in Phase 1? | EUNIS 2022 descriptions / HELCOM HUB / OSPAR definitions / all |
-| E | Offshore Annex I: use the EMODnet composite Annex I maps as the main source where they exist? | Yes (recommended by finding 1) / crosswalk only |
-| F | Q12: calendar dates of M09, M11, M13 and M18 | — |
-| G | NIS list: keep all WRiMS "Alien" records for the region, or only `qualityStatus = checked`, or cross-check with the JRC MSFD D2 baseline list (Phase 1)? | All (now) / checked only / D2 baseline |
+| A | Approve the prototype and go on with PLAN.md Phases 1–7? | **Approved.** Phases 1–7 go ahead. |
+| B | Q11: how does a user start a run from the site picker? | **Static picker for now** (copy the run command). |
+| C | Q7: is a GBIF account available for BMD runs? | **No account.** The site picker gets a form where users enter their own GBIF account. The form only builds a `.env` file in the browser for download, so nothing is sent anywhere. |
+| D | Characteristic species: which sources to add first? | **All**: EUNIS 2022 descriptions, HELCOM HUB and OSPAR definitions. |
+| E | Offshore Annex I: EMODnet composite Annex I maps as the main source where they exist? | **Yes.** |
+| F | Q12: milestone dates | **Answered by the concept documents** in `docs/Project-BMD/`. MS24 was dated 24 Nov 2025 (M9), MS25 submitted 5 Feb 2026 (M12), MS26 31 Mar 2026 (M13) and MS27 dated 26 Jun 2026 (M16). All are submitted, so the phases have no fixed deadline. |
+| G | NIS list: which WRiMS records to keep? | **All** WRiMS "Alien" records for the region (the D2 baseline and `qualityStatus` stay as columns, not filters). |

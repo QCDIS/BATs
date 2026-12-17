@@ -17,7 +17,7 @@ Only the background map tiles (Esri) are fetched from the web.
 | `render_dashboard.R` | Main script: validates the JSON, runs `quarto render`, writes `summary.json` |
 | `make_example_data.R` | Writes the example `data/natura2000_dashboard.json` |
 | `data/natura2000_dashboard.json` | Example input data |
-| `assets/` | Theme (`theme.scss`), logo, script that opens the Habitat Type Maps page first |
+| `assets/` | Theme (`theme.scss`), BMD logo (navbar left), LifeWatch ERIC logo (`LogoLW_ERIC_outline.svg`, navbar right, added by `partner_logo.html`), script that opens the Habitat Type Maps page first |
 | `Dockerfile` | `rocker/geospatial:4.5.1` (R, Quarto 1.7, sf, leaflet, ggplot2) + DT |
 | `output/` | Rendered `natura2000_dashboard.html` and `summary.json` |
 

@@ -73,3 +73,8 @@ table.dataTable.metrics tbody tr:nth-child(even) { background: #f3f5f6; }
 .bslib-value-box .value-box-showcase,
 .bslib-value-box .bi { color: #ffffff !important; }
 .bslib-value-box .value-box-showcase { padding-top: .75rem; }
+
+/* LifeWatch ERIC logo, moved to the right end of the navbar by assets/partner_logo.html */
+.navbar .partner-logo { order: 9; margin-left: auto; padding: 0 .4rem; display: flex; align-items: center; }
+.navbar .partner-logo img { height: 34px; width: auto; }
+@media (max-width: 991px) { .navbar .partner-logo { display: none; } }

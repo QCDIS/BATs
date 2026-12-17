@@ -6,7 +6,7 @@ format:
     theme: [cosmo, assets/theme.scss]
     embed-resources: true
     nav-buttons: []
-    include-after-body: assets/default_page.html
+    include-after-body: [assets/default_page.html, assets/partner_logo.html]
 params:
   data: "data/natura2000_dashboard.json"
 execute:

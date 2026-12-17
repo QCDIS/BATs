@@ -2,7 +2,7 @@
   "status": "ok",
   "input": "/app/data/natura2000_dashboard.json",
   "output": "/out/natura2000_dashboard.html",
-  "output_bytes": 3778188,
+  "output_bytes": 3804938,
   "self_contained": true,
   "site": "Example Natura 2000 site",
   "kpis": {
@@ -14,5 +14,5 @@
   "eunis_habitats": 11,
   "annex1_habitats": 9,
   "species_listed": 30,
-  "rendered": "2026-12-15T09:00:05+0000"
+  "rendered": "2026-12-17T09:24:21+0000"
 }

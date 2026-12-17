@@ -6,7 +6,7 @@ format:
     theme: [cosmo, assets/theme.scss]
     embed-resources: true
     nav-buttons: []
-    include-after-body: assets/table_map_link.html
+    include-after-body: [assets/table_map_link.html, assets/partner_logo.html]
 params:
   sites: "natura2000_marine_sites.csv"
   outlines: "natura2000_marine_sites.geojson"

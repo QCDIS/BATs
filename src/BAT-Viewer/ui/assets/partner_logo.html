@@ -1,0 +1,12 @@
+<!-- LifeWatch ERIC logo at the right end of the navbar, next to the BMD logo on the left. The <img> is written in
+     the page body so that embed-resources inlines the SVG, then moved into the navbar. -->
+<a id="lw-eric-logo" class="partner-logo" href="https://www.lifewatch.eu/" target="_blank" rel="noopener"
+   title="LifeWatch ERIC"><img src="assets/LogoLW_ERIC_outline.svg" alt="LifeWatch ERIC"></a>
+<script>
+(function () {
+  var logo = document.getElementById('lw-eric-logo');
+  // inside the collapsible part, after the tab list (which has me-auto), so it sits at the right end of the tabs
+  var bar = document.querySelector('.navbar .navbar-collapse') || document.querySelector('.navbar .container-fluid');
+  if (logo && bar) bar.appendChild(logo);
+})();
+</script>

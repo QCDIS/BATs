@@ -1,26 +1,26 @@
 {
   "status": "ok",
-  "rendered": "2026-12-16T16:41:00+0000",
+  "rendered": "2026-12-17T09:25:59+0000",
   "sites": {
     "DE1123491": {
       "dashboard": "/runs/ui/DE1123491_dashboard.html",
       "brief_pdf": "/runs/ui/DE1123491_brief.pdf",
       "brief_json": "/runs/policy/viewer/DE1123491/brief.json",
-      "dashboard_bytes": 5502458,
+      "dashboard_bytes": 5520325,
       "pdf_bytes": 141579
     },
     "NL2008001": {
       "dashboard": "/runs/ui/NL2008001_dashboard.html",
       "brief_pdf": "/runs/ui/NL2008001_brief.pdf",
       "brief_json": "/runs/policy/viewer/NL2008001/brief.json",
-      "dashboard_bytes": 5648110,
+      "dashboard_bytes": 5665977,
       "pdf_bytes": 129391
     },
     "ES0000518": {
       "dashboard": "/runs/ui/ES0000518_dashboard.html",
       "brief_pdf": "/runs/ui/ES0000518_brief.pdf",
       "brief_json": "/runs/policy/viewer/ES0000518/brief.json",
-      "dashboard_bytes": 4788321,
+      "dashboard_bytes": 4806188,
       "pdf_bytes": 120088
     }
   },

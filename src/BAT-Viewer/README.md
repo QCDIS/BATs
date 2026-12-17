@@ -208,7 +208,7 @@ docker run --rm --network none --name bmd-bat-viewer-ui -v ${PWD}/output:/runs b
 | `policy_modules.py` | The other policy modules and the extra EMODnet / EEA / UBA layers (settings block at the top) |
 | `build_reference_data.py` | Builds `data/` (site catalogue, regions, list copies, Annex I names, Union list, characteristic species, NRR annexes, Red Lists, NIS baselines, Standard Data Forms, national marine areas) |
 | `argo/workflow.yaml`, `argo/ro-crate-metadata.json` | Argo workflow (viewer → brief → ui) and its Workflow RO-Crate |
-| `ui/render_ui.R`, `ui/site_dashboard.qmd`, `ui/brief.qmd`, `ui/site_picker.qmd`, `ui/site_map.R`, `ui/assets/` | The UI (R, leaflet, Quarto; modelled on BAT-Output; the map behaviour comes from `docs/DOCS-marine_natura2000_extents_summary.html`) |
+| `ui/render_ui.R`, `ui/site_dashboard.qmd`, `ui/brief.qmd`, `ui/site_picker.qmd`, `ui/site_map.R`, `ui/assets/` | The UI (R, leaflet, Quarto; modelled on BAT-Output; the map behaviour comes from `docs/DOCS-marine_natura2000_extents_summary.html`). `assets/` holds the BMD logo (navbar left), the LifeWatch ERIC logo `LogoLW_ERIC_outline.svg` (navbar right, placed by `partner_logo.html`, hidden below 992 px), the theme and the map–table link script |
 | `Dockerfile`, `ui/Dockerfile`, `requirements.txt`, `.dockerignore` | Images |
 | `site_viewer.drawio` (+ PNG per tab) | Run-flow diagram (tab 1) and simplified overview for reports (tab 3) |
 | `PLAN.md`, `PROTOTYPE.md`, `REPORT.md`, `VALIDATION.md`, `DESCRIPTION.md` | Documentation |

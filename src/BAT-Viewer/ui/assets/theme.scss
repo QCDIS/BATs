@@ -58,3 +58,8 @@ table.dataTable.metrics tbody tr:nth-child(even) { background: #f3f5f6; }
 
 // One scrolling block per card (see box() in site_dashboard.qmd)
 .card-box { display: block; height: 100%; overflow-y: auto; }
+
+/* LifeWatch ERIC logo, moved to the right end of the navbar by assets/partner_logo.html */
+.navbar .partner-logo { margin-left: auto; padding: 0 .4rem; display: flex; align-items: center; flex: 0 0 auto; }
+.navbar .partner-logo img { height: 34px; width: auto; }
+@media (max-width: 991px) { .navbar .partner-logo { display: none; } }

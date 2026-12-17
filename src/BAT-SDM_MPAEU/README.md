@@ -178,8 +178,9 @@ Those results match `scenario_runs_20261130_all_ssp/all_scenarios_summary.csv` e
   Bio-ORACLE v3.0. Pushing marine data layers to the CMIP6 Earth System Models of climate change research.
   *Global Ecology and Biogeography*, 33(4), e13813. <https://doi.org/10.1111/geb.13813>.
   Data: <https://bio-oracle.org>; R client used by the pipeline: <https://github.com/bio-oracle/biooracler>
-- Principe, S. C., Provoost, P., Appeltans, W., Assis, J., Burrows, M. T., Stephenson, F., et al. (2025).
-  *MPA Europe species range maps* [Data set]. Zenodo. <https://doi.org/10.5281/zenodo.23018410>
+- Principe, S. C., Provoost, P., Appeltans, W., Assis, J., Burrows, M. T., Stephenson, F., et al. (2026).
+  *Species distribution models for marine species occurring in European waters - OBIS/MPA Europe* (v1.0.0)
+  [Data set]. Zenodo. <https://doi.org/10.5281/zenodo.23018410>
   (see [Citation](#citation)).
 - MPA Europe SDM pipeline (environmental data, scenarios, model fitting): <https://github.com/iobis/mpaeu_sdm>;
   documentation: <https://iobis.github.io/mpaeu_docs/>.
@@ -594,6 +595,6 @@ The code in this folder is MIT-licensed. That licence does not change the data l
 
 Cite the dataset as:
 
-> Principe, S. C., Provoost, P., Appeltans, W., Assis, J., Burrows, M. T., Stephenson, F., Addamo, A., Costello, M. J., & IOC-UNESCO (2025). *MPA Europe species range maps* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.23018410
+> Principe, S. C., Provoost, P., Appeltans, W., Assis, J., Burrows, M. T., Stephenson, F., Addamo, A., & Costello, M. J. (2026). *Species distribution models for marine species occurring in European waters - OBIS/MPA Europe* (v1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.23018410
 
-The author list and date come from `BIO-MPA-mpaeu_maps-main/CITATION.cff`, released 2025-10-21.
+The title, author list and date come from the Zenodo record the DOI resolves to (concept DOI 10.5281/zenodo.23018410, v1.0.0 published 2026-09-28). The upstream `BIO-MPA-mpaeu_maps-main/CITATION.cff` (2025-10-21) still gives the working title *MPA Europe species range maps*, 2025, and lists IOC-UNESCO as an author; the Zenodo record does not.

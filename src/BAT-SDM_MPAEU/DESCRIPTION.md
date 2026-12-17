@@ -79,5 +79,5 @@ protected-area network and the 30x30 target. BAT-Policy already builds such laye
 site briefs from this tool's runs (see
 [docs/DOCS-policy_eu_marine_biodiversity.md](../../docs/DOCS-policy_eu_marine_biodiversity.md)). The results describe
 modelled habitat suitability, not observed presence or an official assessment. The data are the MPA Europe species
-range maps (Principe et al. 2025, doi:10.5281/zenodo.23018410), licensed CC BY-NC 4.0, and CC BY 4.0 for many
+range maps (Principe et al. 2026, doi:10.5281/zenodo.23018410), licensed CC BY-NC 4.0, and CC BY 4.0 for many
 species.

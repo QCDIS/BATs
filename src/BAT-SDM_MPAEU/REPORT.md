@@ -154,7 +154,7 @@ Europe), all exit 0; 789 output checks PASS, 0 FAIL. The results are in VALIDATI
 Scanned the code and the upstream R scripts for the supported scenarios and periods and added the README section
 "SSP scenarios": a table of `current` + SSP1-2.6, SSP2-4.5, SSP3-7.0, SSP4-6.0, SSP5-8.5 with periods, notes, and
 references (O'Neill et al. 2016; Riahi et al. 2017; Eyring et al. 2016; Assis et al. 2024, Bio-ORACLE v3.0;
-Principe et al. 2025, the dataset; the `mpaeu_sdm` pipeline). The `decade` row was corrected from "2050 / 2100" to
+Principe et al. 2026, the dataset; the `mpaeu_sdm` pipeline). The `decade` row was corrected from "2050 / 2100" to
 the averaged periods 2030–2050 / 2080–2100.
 
 ### Step 7: Species with published models (commit `6ae7ea16`)

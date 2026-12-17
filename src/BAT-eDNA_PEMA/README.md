@@ -468,7 +468,7 @@ Inputs, standards and data used:
 | RDP ranks and bootstrap confidence | Wang, Q., Garrity, G.M., Tiedje, J.M. & Cole, J.R. (2007). Naïve Bayesian classifier for rapid assignment of rRNA sequences into the new bacterial taxonomy. *Applied and Environmental Microbiology* 73: 5261–5267. |
 | crest4 lineages and best-hit identity | Lanzén, A. et al. (2012). CREST – Classification Resources for Environmental Sequence Tags. *PLoS ONE* 7: e49334. |
 | Occurrence file format | Wieczorek, J. et al. (2012). Darwin Core: an evolving community-developed biodiversity data standard. *PLoS ONE* 7: e29715. Term list: <https://dwc.tdwg.org/terms/> |
-| DNA-derived data extension, `organismQuantity` as reads | Andersson, A.F. et al. (2020). *Publishing DNA-derived data through biodiversity data platforms*. GBIF Secretariat, Copenhagen. <https://doi.org/10.35035/doc-vf1a-nr22> |
+| DNA-derived data extension, `organismQuantity` as reads | Finstad, A.G., Andersson, A.F., Bissett, A. et al. (2023). *Publishing DNA-derived data through biodiversity data platforms*, v1.3. GBIF Secretariat, Copenhagen (v1.0: Andersson et al. 2020). <https://doi.org/10.35035/doc-vf1a-nr22> |
 | eDNA records in OBIS | OBIS manual, "DNA derived data": <https://manual.obis.org/dna_data.html> |
 | `scientificNameID` (WoRMS LSIDs) | WoRMS Editorial Board. *World Register of Marine Species*. <https://www.marinespecies.org>, doi:10.14284/170 (AphiaIDs taken offline from the two lists below). |
 | Protection status | `../BAT-LIST-Species_Habitats` (`eu_protected_marine_species.csv`; sources listed in its `README.md`). |

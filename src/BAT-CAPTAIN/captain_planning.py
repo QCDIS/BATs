@@ -156,7 +156,7 @@ LOG_FORMAT = "%(asctime)s %(levelname)s %(message)s"
 CITATIONS = [
     "Silvestro D, Goria S, Sterner T, Antonelli A (2022). Improving biodiversity protection through artificial "
     "intelligence. Nature Sustainability 5, 415-424. https://doi.org/10.1038/s41893-022-00851-6",
-    "Silvestro D et al. (2021). Supplementary data for: Improving biodiversity protection through artificial "
+    "Silvestro D et al. (2022). Supplementary data for: Improving biodiversity protection through artificial "
     "intelligence. Zenodo. https://doi.org/10.5281/zenodo.5643665",
 ]
 

@@ -202,10 +202,11 @@ docker run --rm --name bmd-bat-captain -e CAPTAIN_RUN_INTEGRATION=1 --entrypoint
 
 - Silvestro D, Goria S, Sterner T, Antonelli A (2022). Improving biodiversity protection through artificial
   intelligence. *Nature Sustainability* 5, 415–424. https://doi.org/10.1038/s41893-022-00851-6
-- Silvestro D et al. (2021). Supplementary data for: Improving biodiversity protection through artificial
-  intelligence. Zenodo. https://doi.org/10.5281/zenodo.5643665
+- Silvestro D, Goria S, Sterner T, Antonelli A (2022). Supplementary data for: Improving biodiversity protection
+  through artificial intelligence. Zenodo. https://doi.org/10.5281/zenodo.5643665
 - Carrasco J, Price V, Tulloch V, Mills M (2020). Selecting priority areas for the conservation of endemic trees
   species and their ecosystems in Madagascar considering both conservation value and vulnerability to human
   pressure. *Biodiversity and Conservation* 29, 1841–1854. https://doi.org/10.1007/s10531-020-01947-1
 - Ball IR, Possingham HP, Watts M (2009). Marxan and relatives: software for spatial conservation prioritisation.
-  In *Spatial Conservation Prioritisation*, Oxford University Press, 185–195.
+  In Moilanen A, Wilson KA, Possingham HP (eds) *Spatial Conservation Prioritization*, Oxford University Press,
+  185–195. https://doi.org/10.1093/oso/9780199547760.003.0014

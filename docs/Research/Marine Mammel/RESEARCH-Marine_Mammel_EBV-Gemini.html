@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Prioritized EBVs, Marine Mammal Species Abundance &amp; BMD BAT Ideas</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v10.4.0/ol.css">
+<style>
+:root{
+  --ink:#142838;
+  --muted:#586d7e;
+  --line:#d8e3ea;
+  --paper:#f4f7fa;
+  --card:#ffffff;
+  --navy:#0e3550;
+  --blue:#166696;
+  --teal:#0f8275;
+  --teal-soft:#e8f6f4;
+  --amber:#c26a1b;
+  --amber-soft:#fff6ec;
+  --red:#b83b3b;
+  --red-soft:#fdf0f0;
+  --purple:#6c3d99;
+  --purple-soft:#f3ecf9;
+  --shadow:0 4px 16px rgba(14,53,80,0.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Header */
+header{
+  background:linear-gradient(125deg,#0c2f48 0%,#14587b 55%,#117a74 100%);
+  color:#fff;
+  padding:42px max(22px,calc((100% - 1420px)/2)) 36px;
+}
+.eyebrow{
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  font-size:11px;
+  font-weight:750;
+  color:var(--blue);
+}
+header .eyebrow{color:#a8e4ea}
+header h1{
+  font-size:clamp(26px,3.8vw,40px);
+  line-height:1.15;
+  margin:8px 0 14px;
+  max-width:960px;
+}
+header p{
+  max-width:860px;
+  margin:0 0 18px;
+  color:#e2f2f6;
+  font-size:16px;
+}
+.meta-pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.meta-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.25);
+  color:#fff;font-size:12px;font-weight:600;
+  padding:4px 11px;border-radius:999px;
+}
+.lang-bar{
+  display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+  margin-top:16px;padding-top:14px;
+  border-top:1px solid rgba(255,255,255,.18);
+}
+.lang-label{
+  font-size:11.5px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.08em;color:#bfeaf0;margin-right:4px;
+}
+.lang-btn{
+  font:650 12px/1.2 inherit;
+  padding:5px 11px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.32);
+  background:rgba(255,255,255,.10);color:#eef8fa;
+  cursor:pointer;transition:all .15s ease;
+}
+.lang-btn:hover{background:rgba(255,255,255,.22)}
+.lang-btn.active{background:#ffffff;color:var(--navy);border-color:#ffffff;font-weight:750}
+.i18n-sub{
+  display:block;margin-top:3px;font-size:.87em;font-weight:450;
+  opacity:.82;line-height:1.45;
+}
+header .i18n-sub{color:#d3eef4;opacity:.92}
+.decision-box .i18n-sub{color:#b7dde8;opacity:.92}
+.i18n-sub-inline{font-weight:450;opacity:.82;font-size:.9em}
+nav.toc .i18n-sub{font-size:11.5px;margin-top:1px;opacity:.78;line-height:1.3}
+
+/* Two-column layout with sticky left ToC */
+.page-layout{
+  max-width:1420px;
+  margin:28px auto 64px;
+  padding:0 20px;
+  display:grid;
+  grid-template-columns:230px minmax(0,1fr);
+  gap:28px;
+  align-items:start;
+}
+nav.toc{
+  position:sticky;
+  top:20px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:16px 12px;
+  box-shadow:var(--shadow);
+  max-height:calc(100vh - 40px);
+  overflow-y:auto;
+}
+.toc-title{
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  font-size:11px;
+  font-weight:750;
+  color:var(--muted);
+  padding:0 10px 10px;
+  margin-bottom:6px;
+  border-bottom:1px solid var(--line);
+}
+nav.toc a{
+  display:block;
+  padding:8px 10px;
+  margin:2px 0;
+  font-size:13px;
+  font-weight:600;
+  color:var(--muted);
+  border-left:3px solid transparent;
+  border-radius:0 8px 8px 0;
+  transition:background .15s ease,color .15s ease,border-color .15s ease;
+}
+nav.toc a:hover{
+  color:var(--navy);
+  background:#f2f7fa;
+  border-left-color:#9fc5d6;
+  text-decoration:none;
+}
+nav.toc a.active{
+  color:var(--navy);
+  background:var(--teal-soft);
+  border-left-color:var(--teal);
+  font-weight:700;
+}
+
+/* Main */
+main{min-width:0}
+section{margin-bottom:44px;scroll-margin-top:24px}
+h2{font-size:24px;margin:6px 0 12px;color:var(--navy)}
+h3{font-size:17px;margin:0 0 8px;color:var(--navy)}
+.lead{font-size:16px;color:#3d5567;max-width:940px;margin:0 0 18px}
+
+/* Cards & Grids */
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px;
+  box-shadow:var(--shadow);
+}
+.card p{margin:6px 0;color:#465d6e;font-size:14px}
+.card ul{margin:8px 0 0;padding-left:18px;color:#465d6e;font-size:14px}
+.card li{margin-bottom:5px}
+
+/* Tags & Badges */
+.tag{
+  display:inline-block;font-size:11px;font-weight:750;
+  border-radius:999px;padding:3px 9px;margin-bottom:8px;
+  background:#e8f2f8;color:#1d5879;
+}
+.tag.teal{background:var(--teal-soft);color:#0b665c}
+.tag.amber{background:var(--amber-soft);color:#9a5010}
+.tag.red{background:var(--red-soft);color:#982c2c}
+.tag.purple{background:var(--purple-soft);color:#552b7d}
+
+.grade{
+  display:inline-block;font-size:11px;font-weight:800;
+  padding:2px 8px;border-radius:6px;letter-spacing:.03em;
+}
+.grade-a{background:#d7f3ee;color:#085c52}
+.grade-b{background:#e0eef9;color:#12517a}
+.grade-c{background:#fff0dc;color:#8e4a0c}
+.grade-d{background:#fde2e2;color:#932828}
+
+/* Callouts */
+.callout{
+  border-left:4px solid var(--teal);
+  background:var(--teal-soft);
+  padding:14px 18px;border-radius:0 10px 10px 0;
+  margin:16px 0;color:#164843;font-size:14px;
+}
+.callout.warn{border-left-color:var(--amber);background:var(--amber-soft);color:#5e3813}
+.callout.info{border-left-color:var(--blue);background:#eaf3f9;color:#153d57}
+.formula{
+  background:#0f2a3d;color:#e6f5fa;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  padding:12px 16px;border-radius:10px;font-size:13px;
+  overflow-x:auto;margin:12px 0;
+}
+
+/* Tables */
+.table-wrap{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:14px;overflow-x:auto;box-shadow:var(--shadow);margin:16px 0;
+}
+table{width:100%;border-collapse:collapse;min-width:680px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13.5px}
+th{background:#edf4f8;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:#304a5d}
+tr:last-child td{border-bottom:none}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#edf3f7;padding:2px 5px;border-radius:5px;font-size:12.5px}
+td code{overflow-wrap:anywhere;word-break:break-word}
+.engine-bar{
+  display:flex;flex-wrap:wrap;gap:8px 14px;
+  background:#f4f8fb;border:1px solid var(--line);border-radius:10px;
+  padding:10px 14px;margin:10px 0 14px;font-size:12.5px;color:#354e60;
+}
+.engine-bar span{display:inline-flex;align-items:center;gap:5px}
+table.layers-table{table-layout:fixed;min-width:0;width:100%}
+table.layers-table th,table.layers-table td{padding:13px 14px;line-height:1.5;font-size:13px}
+table.layers-table tbody tr:nth-child(even){background:#f9fbfd}
+.url-box{
+  display:block;margin:6px 0;padding:6px 8px;
+  background:#f1f6f9;border:1px solid #dbe6ee;border-radius:7px;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  font-size:11.5px;line-height:1.45;color:#1b3b52;
+  overflow-wrap:anywhere;word-break:break-all;
+}
+.meta-list{margin:0;padding:0;list-style:none}
+.meta-list li{margin:0 0 4px;font-size:12.5px;color:#425969}
+.meta-list li:last-child{margin-bottom:0}
+.meta-list strong{color:var(--navy)}
+
+/* OpenLayers Map Viewer */
+.map-shell{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:16px;overflow:hidden;box-shadow:var(--shadow);margin:18px 0 24px;
+}
+.map-toolbar{
+  padding:14px 18px;border-bottom:1px solid var(--line);
+  background:#f8fbfd;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;
+  justify-content:space-between;
+}
+.map-presets{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.btn-preset{
+  font:600 12px/1.2 inherit;
+  padding:6px 11px;border-radius:999px;
+  border:1px solid #c7d8e3;background:#fff;color:var(--navy);
+  cursor:pointer;transition:all .15s ease;
+}
+.btn-preset:hover,.btn-preset.active{
+  background:var(--navy);color:#fff;border-color:var(--navy);
+}
+.map-body{display:grid;grid-template-columns:1fr 280px;min-height:580px}
+.map-sidebar{
+  border-left:1px solid var(--line);padding:13px 14px;background:#fbfdfe;
+  display:flex;flex-direction:column;gap:10px;overflow-y:auto;max-height:600px;
+}
+.layer-group h4{
+  margin:0 0 6px;font-size:11px;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--muted);
+}
+.layer-toggle{
+  display:flex;align-items:flex-start;gap:7px;
+  font-size:12.5px;color:var(--ink);margin-bottom:5px;cursor:pointer;
+}
+.layer-toggle input{margin-top:3px;accent-color:var(--teal);cursor:pointer}
+.layer-sub{display:block;font-size:11.5px;color:var(--muted);line-height:1.35}
+.status-dot{
+  display:inline-flex;align-items:center;gap:5px;font-size:11px;
+  padding:2px 7px;border-radius:999px;background:#eef4f8;color:var(--muted);margin-left:4px;
+}
+.status-dot::before{content:"";width:7px;height:7px;border-radius:50%;background:#8a9ca8}
+.status-dot.ready::before{background:var(--teal)}
+.status-dot.loading::before{background:var(--amber)}
+.status-dot.error::before{background:var(--red)}
+.opacity-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-top:4px}
+.opacity-row input[type=range]{flex:1;accent-color:var(--blue)}
+
+#ol-map{position:relative;width:100%;height:600px;background:#dbe8f0}
+.ol-popup{
+  position:absolute;background:#fff;box-shadow:0 8px 28px rgba(14,53,80,.22);
+  padding:14px 16px;border-radius:12px;border:1px solid var(--line);
+  bottom:14px;left:-150px;width:320px;max-width:86vw;z-index:20;
+  font-size:13px;line-height:1.45;
+}
+.ol-popup:after,.ol-popup:before{
+  top:100%;border:solid transparent;content:" ";height:0;width:0;position:absolute;pointer-events:none;
+}
+.ol-popup:after{border-top-color:#fff;border-width:9px;left:150px;margin-left:-9px}
+.ol-popup:before{border-top-color:var(--line);border-width:10px;left:150px;margin-left:-10px}
+.ol-popup-closer{
+  position:absolute;top:8px;right:10px;font-size:16px;font-weight:700;
+  color:var(--muted);cursor:pointer;border:none;background:none;padding:2px 6px;
+}
+.ol-popup-closer:hover{color:var(--ink)}
+.ol-popup h4{margin:0 20px 6px 0;font-size:14.5px;color:var(--navy)}
+.ol-popup p{margin:4px 0;color:#425969}
+
+.map-footer{
+  padding:10px 18px;border-top:1px solid var(--line);background:#f8fbfd;
+  display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:12px;color:var(--muted);
+}
+.legend-item{display:inline-flex;align-items:center;gap:6px}
+.swatch{width:14px;height:14px;border-radius:3px;border:1.5px solid}
+.swatch.circle{border-radius:50%;width:11px;height:11px}
+.swatch.line{height:3px;border:none;width:18px;border-radius:2px}
+#map-coords{margin-left:auto;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px}
+
+/* Interactive Tier Selector */
+.tier-card{cursor:pointer;transition:transform .15s ease,border-color .15s ease}
+.tier-card:hover{transform:translateY(-2px);border-color:var(--blue)}
+.tier-card.active{border:2px solid var(--teal);background:#f5fbfa}
+.decision-box{
+  background:var(--navy);color:#e9f4f8;border-radius:14px;padding:18px 20px;margin-top:14px;
+}
+.decision-box h4{margin:0 0 6px;color:#9ce5de;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.decision-box p{margin:4px 0;font-size:14px}
+
+/* Reference list */
+ol.refs{padding-left:20px;margin:10px 0}
+ol.refs li{margin-bottom:10px;font-size:14px;color:#354c5c}
+ul.link-list{padding-left:18px;margin:8px 0}
+ul.link-list li{margin-bottom:7px;font-size:14px;color:#354c5c}
+
+footer{
+  border-top:1px solid var(--line);padding-top:18px;margin-top:36px;
+  font-size:12.5px;color:var(--muted);
+}
+
+@media(max-width:1080px){
+  .page-layout{grid-template-columns:1fr;gap:18px}
+  nav.toc{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:10px 12px}
+  .toc-title{border-bottom:none;padding:4px 8px 4px 4px;margin:0}
+  nav.toc a{border-left:none;border-radius:999px;padding:5px 10px;font-size:12.5px}
+  nav.toc a.active{background:var(--teal-soft);color:var(--navy)}
+}
+@media(max-width:960px){
+  .map-body{grid-template-columns:1fr}
+  .map-sidebar{border-left:none;border-top:1px solid var(--line);max-height:none}
+  #ol-map{height:460px}
+  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-3{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  .grid-2,.grid-4{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow" data-i18n="hdr_eyebrow">Biodiversity Meets Data (BMD) · Deep Research &amp; Spatial Explorer</div>
+  <h1 data-i18n="hdr_title">Prioritized EBVs, Marine Mammal Species Abundance &amp; Next-Generation BAT Ideas</h1>
+  <p data-i18n="hdr_lead">A research synthesis and interactive OpenLayers explorer covering the GEO BON Species Abundance EBV, OSPAR M3 (“Change in Seal Abundance”) vs. pan-European marine mammal alternatives, the five prioritized cross-realm EBVs, monitoring gap quantification, accuracy-tiered EBV cubes, and coupling Habitat Connectivity with CAPTAIN.</p>
+  <div class="meta-pills">
+    <span class="meta-pill" data-i18n="pill_date" data-i18n-inline="1">Date: 18 Dec 2026</span>
+    <span class="meta-pill" data-i18n="pill_ebvs" data-i18n-inline="1">5 Prioritized EBVs</span>
+    <span class="meta-pill">OSPAR QSR 2023 M3 · ICES WGMME · SCANS-IV</span>
+    <span class="meta-pill">OpenLayers v10 + Live EMODnet WMS</span>
+  </div>
+  <div class="lang-bar" role="group" aria-label="Language display mode">
+    <span class="lang-label" data-i18n="lang_label" data-i18n-inline="1">Language:</span>
+    <button type="button" class="lang-btn active" data-lang="en">English</button>
+    <button type="button" class="lang-btn" data-lang="nl">Nederlands</button>
+    <button type="button" class="lang-btn" data-lang="zh">简体中文</button>
+    <button type="button" class="lang-btn" data-lang="en-nl">EN + NL</button>
+    <button type="button" class="lang-btn" data-lang="en-zh">EN + 中文</button>
+    <button type="button" class="lang-btn" data-lang="nl-zh">NL + 中文</button>
+  </div>
+</header>
+
+<div class="page-layout">
+<nav class="toc" aria-label="Table of contents">
+  <div class="toc-title" data-i18n="toc_title" data-i18n-inline="1">Contents</div>
+  <a href="#ebv-abundance" class="active" data-i18n="toc_1">1. Species Abundance</a>
+  <a href="#marine-mammals" data-i18n="toc_2">2. Marine Mammals &amp; M3</a>
+  <a href="#map-explorer" data-i18n="toc_3">3. OpenLayers Map</a>
+  <a href="#five-ebvs" data-i18n="toc_4">4. Five Prioritized EBVs</a>
+  <a href="#ideas" data-i18n="toc_5">5. Gaps, Tiers &amp; CAPTAIN</a>
+  <a href="#questions" data-i18n="toc_6">6. Discussion Questions</a>
+  <a href="#references" data-i18n="toc_7">7. References &amp; Datasets</a>
+</nav>
+
+<main>
+
+<!-- SECTION 1 -->
+<section id="ebv-abundance">
+  <div class="eyebrow" data-i18n="s1_eye">01 · Essential Biodiversity Variable Foundation</div>
+  <h2 data-i18n="s1_h2">Species Abundance EBV: From Fragmented Counts to Contiguous Data Cubes</h2>
+  <p class="lead" data-i18n="s1_lead">The formal GEO BON definition of the <strong>Species Abundance (SA)</strong> EBV (Jetz et al., 2019; Kissling et al., 2018) is: <em>“Predicted count of individuals over contiguous spatial and temporal units addressing the global extent of a species group.”</em></p>
+
+  <div class="grid-2">
+    <div class="card">
+      <span class="tag" data-i18n="s1_c1_tag" data-i18n-inline="1">Methodological Challenge</span>
+      <h3 data-i18n="s1_c1_h3">Why Abundance Is Harder Than Distribution</h3>
+      <ul>
+        <li data-i18n="s1_c1_li1"><strong>Effort &amp; observation separation:</strong> Raw counts cannot be compared across space or time without modeling sampling effort and detection probability (<em>p</em> &lt; 1).</li>
+        <li data-i18n="s1_c1_li2"><strong>Availability bias:</strong> Diving cetaceans or seals foraging at sea during coastal haul-out surveys are present yet undetectable.</li>
+        <li data-i18n="s1_c1_li3"><strong>Zero-inflation &amp; overdispersion:</strong> Requires Negative Binomial, Tweedie, or zero-inflated point-process models rather than presence-background classifiers.</li>
+        <li data-i18n="s1_c1_li4"><strong>Error propagation:</strong> Uncertainty from raw records, effort correction, and covariates must propagate into spatially explicit credible intervals.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag teal" data-i18n="s1_c2_tag" data-i18n-inline="1">GEO BON / EuropaBON Standard</span>
+      <h3 data-i18n="s1_c2_h3">The EBV NetCDF-4 Data Cube (<code>ebvcube</code>)</h3>
+      <p data-i18n="s1_c2_p1">Operational EBV products follow CF-1.8 and ACDD-1.3 NetCDF-4 conventions (distributed via the GEO BON EBV Data Portal):</p>
+      <div class="formula">EBV Cube = [longitude, latitude, time, entity]</div>
+      <p data-i18n="s1_c2_p2">Hierarchical groups store <strong>metrics</strong> (predicted count, relative trend, posterior SD, 95% CrI, and per-pixel <code>data_tier</code> confidence masks) alongside <strong>scenarios</strong> (historical baseline vs. CMIP6 SSPs).</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2 -->
+<section id="marine-mammals">
+  <div class="eyebrow" data-i18n="s2_eye">02 · Marine Mammal Prioritization</div>
+  <h2 data-i18n="s2_h2">Why “Change in Seal Abundance” (OSPAR M3) — And Which Species Next?</h2>
+  <p class="lead" data-i18n="s2_lead">Linking the Marine Mammal Species Abundance EBV to <strong>OSPAR Common Indicator M3 (“Seal Abundance and Distribution”)</strong> provides immediate MSFD D1C2/D1C4 and Habitats Directive Annex II relevance—but requires bridging coastal haul-out counts to contiguous at-sea density and planning beyond the NE Atlantic.</p>
+
+  <div class="callout warn" data-i18n="s2_warn">
+    <strong>Critical Scientific Nuance:</strong> OSPAR M3 measures <em>counts at coastal haul-out sites</em> (colony point time series), whereas the GEO BON EBV definition calls for <em>predicted counts over contiguous spatial and temporal units</em>. Bridging the two requires combining haul-out counts (ICES WGMME) + haul-out availability correction factors + GPS/telemetry foraging surfaces + oceanographic covariates.
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th data-i18n="s2_th1" data-i18n-inline="1">Priority Tier</th>
+          <th data-i18n="s2_th2" data-i18n-inline="1">Target Species</th>
+          <th data-i18n="s2_th3" data-i18n-inline="1">Geographic Coverage</th>
+          <th data-i18n="s2_th4" data-i18n-inline="1">Primary Data Streams</th>
+          <th data-i18n="s2_th5" data-i18n-inline="1">Policy Hooks</th>
+          <th data-i18n="s2_th6" data-i18n-inline="1">Key Trade-offs</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="tag teal" data-i18n="s2_r1_t" data-i18n-inline="1">Tier 1 · Flagship</span></td>
+          <td data-i18n="s2_r1_sp"><strong>Grey seal</strong> (<em>Halichoerus grypus</em>)<br><strong>Harbour seal</strong> (<em>Phoca vitulina</em>)</td>
+          <td data-i18n="s2_r1_geo">NE Atlantic (OSPAR I–III) + Baltic (HELCOM)</td>
+          <td data-i18n="s2_r1_dat">ICES WGMME seal database, OSPAR M3/M5, HELCOM core indicators, telemetry</td>
+          <td>MSFD D1C2/D1C4, HD Annex II, OSPAR QSR 2023, HELCOM</td>
+          <td data-i18n="s2_r1_tr">Strongest annual time series; QSR 2023 shows Grey seals increasing, Harbour seals mixed, both declining in Iceland. Needs telemetry scaling for 2D at-sea density.</td>
+        </tr>
+        <tr>
+          <td><span class="tag" data-i18n="s2_r2_t" data-i18n-inline="1">Tier 1b · Pan-EU Seals</span></td>
+          <td data-i18n="s2_r2_sp"><strong>Ringed seal</strong> (<em>Pusa hispida</em>)<br><strong>Mediterranean monk seal</strong> (<em>Monachus monachus</em>)</td>
+          <td data-i18n="s2_r2_geo">Baltic/Arctic (HELCOM) &amp; Mediterranean</td>
+          <td data-i18n="s2_r2_dat">HELCOM ice-haul-out surveys; Mediterranean monk seal networks</td>
+          <td>HD Annex II/IV (priority), HELCOM, Barcelona Convention</td>
+          <td data-i18n="s2_r2_tr">Closes regional sea gaps outside OSPAR; <em>M. monachus</em> is very data-sparse and requires specialized small-population integration.</td>
+        </tr>
+        <tr>
+          <td><span class="tag purple" data-i18n="s2_r3_t" data-i18n-inline="1">Tier 2 · Cetacean Anchor</span></td>
+          <td data-i18n="s2_r3_sp"><strong>Harbour porpoise</strong> (<em>Phocoena phocoena</em>)</td>
+          <td data-i18n="s2_r3_geo">NE Atlantic, North Sea, Baltic, Black Sea</td>
+          <td data-i18n="s2_r3_dat">SCANS-I–IV (1994–2022), SAMBAH (Baltic PAM), OSPAR M4, OBIS/GBIF</td>
+          <td>MSFD D1C2, HD Annex II/IV, ASCOBANS, OSPAR M4</td>
+          <td data-i18n="s2_r3_tr">True line-transect absolute abundance, but SCANS runs only every ~6–10 years (large temporal gaps between synoptic surveys).</td>
+        </tr>
+        <tr>
+          <td><span class="tag amber" data-i18n="s2_r4_t" data-i18n-inline="1">Tier 3 · Species Group</span></td>
+          <td data-i18n="s2_r4_sp"><strong>Bottlenose dolphin</strong> (<em>Tursiops truncatus</em>), <strong>Common dolphin</strong> (<em>Delphinus delphis</em>), <strong>Minke whale</strong> (<em>Balaenoptera acutorostrata</em>)</td>
+          <td data-i18n="s2_r4_geo">Atlantic + Mediterranean (ACCOBAMS ASI)</td>
+          <td data-i18n="s2_r4_dat">SCANS-IV, ACCOBAMS Survey Initiative, MARCO-BOLO models, OBIS/GBIF</td>
+          <td>MSFD D1C2, HD Annex II (<em>T. truncatus</em>) / IV</td>
+          <td data-i18n="s2_r4_tr">Broadens to a true multi-species marine mammal group across European seas, but with higher detection/availability uncertainty.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SECTION 3: OPENLAYERS MAP VIEWER -->
+<section id="map-explorer">
+  <div class="eyebrow" data-i18n="s3_eye">03 · Interactive Spatial Explorer</div>
+  <h2 data-i18n="s3_h2">OpenLayers Map Viewer: Marine Mammal Monitoring, Prioritized EBVs, Gaps &amp; Corridors</h2>
+  <p class="lead" data-i18n="s3_lead">Explore regional monitoring frameworks (OSPAR Regions I–III, HELCOM, Mediterranean/ACCOBAMS), key marine mammal &amp; seagrass/benthic EBV hotspots, BMD Natura 2000 pilot polygons, haul-out-to-foraging connectivity corridors, and live EMODnet Bathymetry &amp; EUSeaMap 2025 WMS layers. Click any feature for its EBV profile, accuracy tier, and monitoring gap notes.</p>
+
+  <div class="map-shell">
+    <div class="map-toolbar">
+      <div class="map-presets" role="group" aria-label="Quick zoom regions">
+        <span style="font-size:12px;font-weight:700;color:var(--muted);margin-right:4px" data-i18n="map_jump" data-i18n-inline="1">Jump to:</span>
+        <button type="button" class="btn-preset active" data-view="europe" data-i18n="p_europe" data-i18n-inline="1">Pan-Europe</button>
+        <button type="button" class="btn-preset" data-view="northsea" data-i18n="p_northsea" data-i18n-inline="1">North Sea &amp; Dogger Bank</button>
+        <button type="button" class="btn-preset" data-view="iceland" data-i18n="p_iceland" data-i18n-inline="1">Iceland (OSPAR I)</button>
+        <button type="button" class="btn-preset" data-view="baltic" data-i18n="p_baltic" data-i18n-inline="1">Baltic (HELCOM)</button>
+        <button type="button" class="btn-preset" data-view="celtic" data-i18n="p_celtic" data-i18n-inline="1">Iroise &amp; Celtic Seas</button>
+        <button type="button" class="btn-preset" data-view="med" data-i18n="p_med" data-i18n-inline="1">Mediterranean &amp; Cap de Creus</button>
+      </div>
+      <div style="font-size:12px;color:var(--muted)">
+        <strong id="zoom-badge">Zoom: 4.2</strong>
+      </div>
+    </div>
+
+    <div class="map-body">
+      <div id="ol-map" role="application" aria-label="Interactive OpenLayers map of European marine mammal monitoring, prioritized EBVs, accuracy tiers and connectivity corridors">
+        <div id="popup" class="ol-popup" style="display:none">
+          <button type="button" id="popup-closer" class="ol-popup-closer" aria-label="Close popup">×</button>
+          <div id="popup-content"></div>
+        </div>
+      </div>
+
+      <aside class="map-sidebar" aria-label="Map layer controls">
+        <div class="layer-group">
+          <h4 data-i18n="sb_base" data-i18n-inline="1">Base Map</h4>
+          <label class="layer-toggle">
+            <input type="radio" name="basemap" value="ocean" checked>
+            <span><strong data-i18n="sb_ocean" data-i18n-inline="1">Esri World Ocean</strong> <span id="status-ocean" class="status-dot ready">Tiles</span><span class="layer-sub" data-i18n="sb_ocean_sub">Fast marine bathymetry &amp; coastlines</span></span>
+          </label>
+          <label class="layer-toggle">
+            <input type="radio" name="basemap" value="gray">
+            <span><strong data-i18n="sb_gray" data-i18n-inline="1">Esri Light Gray Canvas</strong><span class="layer-sub" data-i18n="sb_gray_sub">Clean light land &amp; coastal context</span></span>
+          </label>
+          <label class="layer-toggle">
+            <input type="radio" name="basemap" value="bathy">
+            <span><strong data-i18n="sb_bathy" data-i18n-inline="1">EMODnet Bathymetry</strong> <span id="status-bathy" class="status-dot">Off</span><span class="layer-sub">Live WMS (<code>emodnet:mean_atlas_land</code>)</span></span>
+          </label>
+        </div>
+
+        <div class="layer-group">
+          <h4 data-i18n="sb_wms" data-i18n-inline="1">Live OGC Marine Overlay</h4>
+          <label class="layer-toggle">
+            <input type="checkbox" id="toggle-euseamap">
+            <span><strong data-i18n="sb_eusm" data-i18n-inline="1">EUSeaMap 2025 Habitats</strong> <span id="status-euseamap" class="status-dot">Off</span><span class="layer-sub" data-i18n="sb_eusm_sub">EMODnet Seabed Habitats WMS (EUNIS 2019)</span></span>
+          </label>
+          <div class="opacity-row">
+            <span data-i18n="sb_opacity" data-i18n-inline="1">Opacity</span>
+            <input type="range" id="euseamap-opacity" min="0.1" max="1" step="0.05" value="0.65" aria-label="EUSeaMap opacity">
+            <span id="euseamap-opacity-val">65%</span>
+          </div>
+        </div>
+
+        <div class="layer-group">
+          <h4 data-i18n="sb_vec" data-i18n-inline="1">EBV &amp; Monitoring Vector Layers</h4>
+          <label class="layer-toggle">
+            <input type="checkbox" id="toggle-regions" checked>
+            <span><strong data-i18n="sb_reg" data-i18n-inline="1">Regional Monitoring Zones</strong><span class="layer-sub" data-i18n="sb_reg_sub">OSPAR I–III, HELCOM, Med/ACCOBAMS colored by Accuracy Tier (A–D)</span></span>
+          </label>
+          <label class="layer-toggle">
+            <input type="checkbox" id="toggle-hotspots" checked>
+            <span><strong data-i18n="sb_hot" data-i18n-inline="1">Marine Mammal &amp; EBV Hotspots</strong><span class="layer-sub" data-i18n="sb_hot_sub">10 curated seal, cetacean, seagrass &amp; benthic monitoring nodes</span></span>
+          </label>
+          <label class="layer-toggle">
+            <input type="checkbox" id="toggle-corridors" checked>
+            <span><strong data-i18n="sb_cor" data-i18n-inline="1">Connectivity Corridors</strong><span class="layer-sub" data-i18n="sb_cor_sub">Haul-out ↔ foraging &amp; stepping-stone links (CAPTAIN use-case)</span></span>
+          </label>
+          <label class="layer-toggle">
+            <input type="checkbox" id="toggle-pilots" checked>
+            <span><strong data-i18n="sb_pil" data-i18n-inline="1">BMD Natura 2000 Pilots</strong><span class="layer-sub" data-i18n="sb_pil_sub">Dogger Bank (NL/DE) &amp; Cap de Creus (ES) exact boundaries</span></span>
+          </label>
+        </div>
+
+        <div class="layer-group">
+          <h4 data-i18n="sb_mode" data-i18n-inline="1">Region Fill Mode</h4>
+          <label class="layer-toggle">
+            <input type="radio" name="region-mode" value="tier" checked>
+            <span><strong data-i18n="sb_mode_tier" data-i18n-inline="1">By Data Accuracy Tier (A–D)</strong></span>
+          </label>
+          <label class="layer-toggle">
+            <input type="radio" name="region-mode" value="trend">
+            <span><strong data-i18n="sb_mode_trend" data-i18n-inline="1">By Seal / Marine Mammal Trend</strong></span>
+          </label>
+        </div>
+      </aside>
+    </div>
+
+    <div class="map-footer" id="map-legend">
+      <span id="legend-regions" style="display:inline-flex;flex-wrap:wrap;gap:10px 16px;align-items:center">
+        <span class="legend-item"><span class="swatch" style="background:rgba(15,130,117,.25);border-color:#0f8275"></span>Tier 4 / Grade A</span>
+        <span class="legend-item"><span class="swatch" style="background:rgba(22,102,150,.22);border-color:#166696"></span>Tier 3 / Grade B</span>
+        <span class="legend-item"><span class="swatch" style="background:rgba(194,106,27,.22);border-color:#c26a1b"></span>Tier 2 / Grade C</span>
+        <span class="legend-item"><span class="swatch" style="background:rgba(184,59,59,.22);border-color:#b83b3b"></span>Tier 1 / Grade D (Gap)</span>
+      </span>
+      <span class="legend-item"><span class="swatch line" style="background:#6c3d99"></span>Connectivity Corridor</span>
+      <span class="legend-item"><span class="swatch circle" style="background:#0f8275;border-color:#fff"></span>Seal / Mammal Node</span>
+      <span class="legend-item"><span class="swatch circle" style="background:#c26a1b;border-color:#fff"></span>Seagrass / Benthic / Gap Node</span>
+      <span id="map-coords">Cursor: —</span>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <span class="tag" data-i18n="ml_tag" data-i18n-inline="1">Map Provenance &amp; Technical Reference</span>
+    <h3 data-i18n="ml_h3">Map Viewer Layers: Datasets, APIs, Endpoints &amp; Metadata</h3>
+    <div class="engine-bar">
+      <span><strong>Engine:</strong> OpenLayers <code>v10.4.0</code> (<a href="https://cdn.jsdelivr.net/npm/ol@v10.4.0/dist/ol.js" target="_blank" rel="noopener">jsDelivr CDN ↗</a>, BSD-2-Clause)</span>
+      <span><strong>Display CRS:</strong> <code>EPSG:3857</code> (cursor in <code>EPSG:4326</code>)</span>
+      <span><strong>Zoom:</strong> <code>z3–z13</code> · Init <code>5.0°E, 52.5°N (z4.2)</code></span>
+      <span><strong>CORS Mode:</strong> Standard image tiles (<code>file://</code> &amp; <code>http://</code>)</span>
+    </div>
+    <div class="table-wrap" style="margin:0;box-shadow:none">
+      <table class="layers-table">
+        <colgroup>
+          <col style="width:18%">
+          <col style="width:22%">
+          <col style="width:31%">
+          <col style="width:29%">
+        </colgroup>
+        <thead>
+          <tr>
+            <th data-i18n="ml_th1" data-i18n-inline="1">Layer</th>
+            <th data-i18n="ml_th2" data-i18n-inline="1">Dataset &amp; Provider</th>
+            <th data-i18n="ml_th3" data-i18n-inline="1">API &amp; Endpoint URL</th>
+            <th data-i18n="ml_th4" data-i18n-inline="1">Technical Metadata</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Esri World Ocean</strong><br><span class="tag teal" style="margin:6px 0 0">Base · Default</span></td>
+            <td>World Ocean Basemap<br><span class="small" style="color:var(--muted)">Esri, GEBCO, NOAA, National Geographic, DeLorme, HERE</span></td>
+            <td><strong>ArcGIS REST XYZ Tiles</strong><span class="url-box">https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}</span></td>
+            <td><ul class="meta-list"><li><strong>CRS / Format:</strong> <code>EPSG:3857</code> · PNG</li><li><strong>Zoom:</strong> <code>z0–z10</code></li><li><strong>Auth:</strong> Public (no API key)</li><li><strong>Use:</strong> Marine bathymetry &amp; coastline base</li></ul></td>
+          </tr>
+          <tr>
+            <td><strong>Esri Light Gray Canvas</strong><br><span class="tag" style="margin:6px 0 0">Base</span></td>
+            <td>World Light Gray Base<br><span class="small" style="color:var(--muted)">Esri, DeLorme, NAVTEQ</span></td>
+            <td><strong>ArcGIS REST XYZ Tiles</strong><span class="url-box">https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}</span></td>
+            <td><ul class="meta-list"><li><strong>CRS / Format:</strong> <code>EPSG:3857</code> · PNG</li><li><strong>Zoom:</strong> <code>z0–z16</code></li><li><strong>Auth:</strong> Public (no API key)</li><li><strong>Use:</strong> Neutral light canvas for thematic layers</li></ul></td>
+          </tr>
+          <tr>
+            <td><strong>EMODnet Bathymetry</strong><br><span class="tag" style="margin:6px 0 0">Base · Live WMS</span></td>
+            <td>EMODnet Bathymetry DTM<br><a href="https://emodnet.ec.europa.eu/en/bathymetry" target="_blank" rel="noopener">EMODnet Portal ↗</a></td>
+            <td><strong>OGC WMS 1.3.0</strong><span class="url-box">https://ows.emodnet-bathymetry.eu/wms</span><a href="https://ows.emodnet-bathymetry.eu/wms?service=WMS&amp;request=GetCapabilities" target="_blank" rel="noopener">GetCapabilities XML ↗</a></td>
+            <td><ul class="meta-list"><li><strong>Layer ID:</strong> <code>emodnet:mean_atlas_land</code></li><li><strong>Params:</strong> <code>TILED=true</code> · <code>image/png</code></li><li><strong>License:</strong> <code>CC BY 4.0</code></li><li><strong>Scope:</strong> European DTM + land elevation</li></ul></td>
+          </tr>
+          <tr>
+            <td><strong>EUSeaMap 2025 Habitats</strong><br><span class="tag purple" style="margin:6px 0 0">Overlay · WMS</span></td>
+            <td>EMODnet Seabed Habitats (EUSeaMap 2025)<br><a href="https://emodnet.ec.europa.eu/en/seabed-habitats" target="_blank" rel="noopener">EMODnet Portal ↗</a></td>
+            <td><strong>OGC WMS 1.3.0</strong><span class="url-box">https://ows.emodnet-seabedhabitats.eu/geoserver/emodnet_view/wms</span><a href="https://ows.emodnet-seabedhabitats.eu/geoserver/emodnet_view/wms?service=WMS&amp;request=GetCapabilities" target="_blank" rel="noopener">GetCapabilities XML ↗</a></td>
+            <td><ul class="meta-list"><li><strong>Layer ID:</strong> <code>emodnet_view:eusm2025_eunis2019_800</code></li><li><strong>Params:</strong> <code>TRANSPARENT=true</code> · opacity <code>65%</code></li><li><strong>License:</strong> <code>CC BY 4.0</code></li><li><strong>Class:</strong> EUNIS 2019 broad-scale (800 m)</li></ul></td>
+          </tr>
+          <tr>
+            <td><strong>Regional Monitoring Zones</strong><br><span class="tag amber" style="margin:6px 0 0">Vector · Polygon</span></td>
+            <td>Synthesized from <a href="https://oap.ospar.org/en/ospar-assessments/quality-status-reports/qsr-2023/indicator-assessments/seal-abundance-and-distribution/" target="_blank" rel="noopener">OSPAR QSR 2023 M3 ↗</a>, <a href="https://indicators.helcom.fi/" target="_blank" rel="noopener">HELCOM ↗</a> &amp; <a href="https://accobams.org/asi-results/" target="_blank" rel="noopener">ACCOBAMS ↗</a></td>
+            <td><strong>Embedded OpenLayers Vector</strong><span class="url-box">Inline ol.geom.Polygon (no external API call)</span></td>
+            <td><ul class="meta-list"><li><strong>Features:</strong> 5 schematic regional envelopes</li><li><strong>CRS:</strong> <code>EPSG:4326 → EPSG:3857</code></li><li><strong>Fields:</strong> <code>tier (A–D)</code>, <code>trend</code>, <code>ebv</code>, <code>gap</code>, <code>bat</code></li><li><strong>Authoritative AOIs:</strong> <code>BAT-SDM_MPAEU/data/aoi/</code></li></ul></td>
+          </tr>
+          <tr>
+            <td><strong>Marine Mammal &amp; EBV Hotspots</strong><br><span class="tag amber" style="margin:6px 0 0">Vector · Point</span></td>
+            <td><a href="https://www.ices.dk/community/groups/Pages/WGMME.aspx" target="_blank" rel="noopener">ICES WGMME ↗</a>, OSPAR M3/M5, <a href="https://dce.au.dk/fileadmin/dce.au.dk/Udgivelser/Eksterne_udgivelser/20230928_SCANS-IV_Report_FINAL.pdf" target="_blank" rel="noopener">SCANS-IV ↗</a>, SAMBAH &amp; BMD pilots</td>
+            <td><strong>Embedded OpenLayers Vector</strong><span class="url-box">Inline ol.geom.Point (no external API call)</span></td>
+            <td><ul class="meta-list"><li><strong>Features:</strong> 10 curated pan-EU nodes</li><li><strong>CRS:</strong> <code>EPSG:4326 → EPSG:3857</code></li><li><strong>Fields:</strong> <code>name</code>, <code>lon/lat</code>, <code>cat</code>, <code>tier</code>, <code>ebv</code>, <code>gap</code></li></ul></td>
+          </tr>
+          <tr>
+            <td><strong>Connectivity Corridors</strong><br><span class="tag purple" style="margin:6px 0 0">Vector · Line</span></td>
+            <td>North Sea seal telemetry (SMRU/ICES), OSPAR–HELCOM exchange &amp; NW Med seagrass stepping-stones</td>
+            <td><strong>Embedded OpenLayers Vector</strong><span class="url-box">Inline ol.geom.LineString (no external API call)</span></td>
+            <td><ul class="meta-list"><li><strong>Features:</strong> 4 conceptual corridor paths</li><li><strong>CRS:</strong> <code>EPSG:4326 → EPSG:3857</code></li><li><strong>Use:</strong> Illustrates Omniscape / ProtConn + <code>BAT-CAPTAIN</code> targets</li></ul></td>
+          </tr>
+          <tr>
+            <td><strong>BMD Natura 2000 Pilots</strong><br><span class="tag purple" style="margin:6px 0 0">Vector · MultiPolygon</span></td>
+            <td>EEA Natura 2000 via <a href="https://emodnet.ec.europa.eu/en/human-activities" target="_blank" rel="noopener">EMODnet Human Activities WFS ↗</a> &amp; <a href="https://www.eea.europa.eu/en/datahub" target="_blank" rel="noopener">EEA ↗</a></td>
+            <td><strong>Embedded OpenLayers Vector</strong><span class="url-box">Inline ol.geom.MultiPolygon (from src/BAT-Policy/aoi, 2026-12-01)</span></td>
+            <td><ul class="meta-list"><li><strong>Sites:</strong> <code>NL2008001</code>, <code>DE1003301</code>, <code>ESZZ16001</code></li><li><strong>CRS:</strong> <code>EPSG:4326 → EPSG:3857</code> (4 dec.)</li><li><strong>License:</strong> <code>CC BY 4.0</code> (EEA / EMODnet)</li></ul></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4 -->
+<section id="five-ebvs">
+  <div class="eyebrow" data-i18n="s4_eye">04 · Cross-Realm Portfolio</div>
+  <h2 data-i18n="s4_h2">The Five Prioritized EBVs &amp; Alignment with Existing BMD BATs</h2>
+  <p class="lead" data-i18n="s4_lead">The prioritized list balances terrestrial, freshwater, and marine realms across three GEO BON EBV classes (Ecosystem Structure, Community Composition, and Species Populations), with strong reuse opportunities across your existing BATs.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th data-i18n="s4_th1" data-i18n-inline="1">Prioritized EBV</th>
+          <th data-i18n="s4_th2" data-i18n-inline="1">EBV Class</th>
+          <th data-i18n="s4_th3" data-i18n-inline="1">Realm</th>
+          <th data-i18n="s4_th4" data-i18n-inline="1">Policy Drivers</th>
+          <th data-i18n="s4_th5" data-i18n-inline="1">Core Data Sources</th>
+          <th data-i18n="s4_th6" data-i18n-inline="1">Alignment with Existing BATs</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td data-i18n="s4_r1_ebv"><strong>Connectivity of terrestrial ecosystem habitat types</strong></td>
+          <td data-i18n="s4_cls_es" data-i18n-inline="1">Ecosystem Structure</td>
+          <td data-i18n="s4_rm_ter" data-i18n-inline="1">Terrestrial</td>
+          <td data-i18n="s4_r1_pol">EU Biodiversity Strategy 2030 (30×30 + corridors), NRR, Habitats Directive</td>
+          <td>EUNIS / CLC, Copernicus HRL, Natura 2000, JRC ProtConn</td>
+          <td data-i18n="s4_r1_bat">High synergy with <code>BAT-CAPTAIN</code> if extended with Omniscape / ProtConn connectivity inputs.</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td data-i18n="s4_r2_ebv"><strong>Ecosystem distribution of marine seagrass habitats</strong></td>
+          <td data-i18n="s4_cls_es" data-i18n-inline="1">Ecosystem Structure</td>
+          <td data-i18n="s4_rm_mar" data-i18n-inline="1">Marine</td>
+          <td data-i18n="s4_r2_pol">NRR Annex II, MSFD D6, WFD, HD Annex I (1110/1120), Blue Carbon</td>
+          <td>EMODnet Seabed Habitats / EUSeaMap, Sentinel-2 EO, national seagrass surveys</td>
+          <td data-i18n="s4_r2_bat">Partial overlap with <code>BAT-marine_habitat_diversity</code> and <code>BAT-SDM_MPAEU</code>.</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td data-i18n="s4_r3_ebv"><strong>Community composition of benthic invertebrates</strong></td>
+          <td data-i18n="s4_cls_cc" data-i18n-inline="1">Community Composition</td>
+          <td data-i18n="s4_rm_mf" data-i18n-inline="1">Marine &amp; Freshwater</td>
+          <td data-i18n="s4_r3_pol">MSFD D6 (seafloor integrity), WFD (AMBI / M-AMBI / BQI)</td>
+          <td>EMODnet Biology, OBIS, WFD/MSFD grab surveys, eDNA metabarcoding</td>
+          <td data-i18n="s4_r3_bat"><strong>Direct match</strong> with <code>BAT-eDNA_PEMA</code> and <code>BAT-temporal_trends</code>.</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td data-i18n="s4_r4_ebv"><strong>Distribution of Freshwater habitats</strong></td>
+          <td data-i18n="s4_cls_es" data-i18n-inline="1">Ecosystem Structure</td>
+          <td data-i18n="s4_rm_fw" data-i18n-inline="1">Freshwater</td>
+          <td data-i18n="s4_r4_pol">WFD, Habitats Directive Annex I, NRR (free-flowing rivers &amp; wetlands)</td>
+          <td>EU-Hydro, HydroATLAS, Copernicus Water &amp; Wetness / Riparian Zones</td>
+          <td data-i18n="s4_r4_bat">Matches BMD Freshwater BATs (freshwater habitat diversity &amp; river network structure).</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td data-i18n="s4_r5_ebv"><strong>Species Abundance of Marine Mammals</strong></td>
+          <td data-i18n="s4_cls_sp" data-i18n-inline="1">Species Populations</td>
+          <td data-i18n="s4_rm_mar" data-i18n-inline="1">Marine</td>
+          <td data-i18n="s4_r5_pol">MSFD D1C2/D1C4, OSPAR M3/M4/M5, HELCOM, HD Annex II/IV</td>
+          <td>ICES WGMME seal database, SCANS-IV, ACCOBAMS ASI, PAM, telemetry, OBIS/GBIF</td>
+          <td data-i18n="s4_r5_bat"><strong>Key new capability</strong> — moves beyond suitability (<code>BAT-SDM_MPAEU</code>) to true spatiotemporal abundance cubes.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SECTION 5: IDEAS -->
+<section id="ideas">
+  <div class="eyebrow" data-i18n="s5_eye">05 · Initial Thoughts &amp; Actionable Ideas</div>
+  <h2 data-i18n="s5_h2">Monitoring Gaps, Accuracy-Tiered EBV Computation &amp; Connectivity + CAPTAIN</h2>
+
+  <div class="grid-2">
+    <div class="card">
+      <span class="tag amber" data-i18n="s5_a_tag" data-i18n-inline="1">Idea A · Monitoring Gap Analysis</span>
+      <h3 data-i18n="s5_a_h3">Quantitative Monitoring Gaps &amp; Value of Information (VoI)</h3>
+      <p data-i18n="s5_a_p">Compute four standardized diagnostic layers alongside every EBV cube:</p>
+      <ul>
+        <li data-i18n="s5_a_li1"><strong>Spatial / jurisdictional gap:</strong> Assessment units below minimum sample thresholds.</li>
+        <li data-i18n="s5_a_li2"><strong>Environmental-space extrapolation (MESS):</strong> Where models extrapolate beyond sampled depth/SST/salinity space.</li>
+        <li data-i18n="s5_a_li3"><strong>Temporal &amp; effort continuity gap:</strong> Multi-year survey hiatuses (e.g., between SCANS cycles) and Chao1 completeness.</li>
+        <li data-i18n="s5_a_li4"><strong>Data-type gap:</strong> Presence-only cells lacking structured abundance calibration.</li>
+      </ul>
+      <div class="formula">Monitoring Priority(x) = Uncertainty(x) × Policy Weight(x) × (1 − Coverage(x))</div>
+    </div>
+
+    <div class="card">
+      <span class="tag purple" data-i18n="s5_c_tag" data-i18n-inline="1">Idea C · Habitat Connectivity + CAPTAIN</span>
+      <h3 data-i18n="s5_c_h3">Why Connectivity Is the Killer Use-Case for RL</h3>
+      <p data-i18n="s5_c_p">In <code>BAT-CAPTAIN</code> v1.0.0 validation, greedy-complementarity beat pretrained CAPTAIN on <em>static</em> suitability maps (22.6 vs. 16.1 species targets met). <strong>Habitat connectivity flips that equation:</strong></p>
+      <ul>
+        <li data-i18n="s5_c_li1">Graph/circuit metrics (<strong>ProtConn</strong>, <strong>IIC/PC</strong>, <strong>Omniscape</strong>) are non-linear and sequential—protecting one stepping-stone unlocks whole corridors.</li>
+        <li data-i18n="s5_c_li2"><strong>Path 1 (Quick win):</strong> Feed Omniscape / Makurhini connectivity surfaces + SSP climate shifts (<code>dec50</code>/<code>dec100</code>) into <code>BAT-CAPTAIN</code>.</li>
+        <li data-i18n="s5_c_li3"><strong>Path 2 (Research):</strong> Train a connectivity-aware RL reward (ΔProtConn + dispersal) and benchmark against open-source <code>prioritizr</code>.</li>
+        <li data-i18n="s5_c_li4"><strong>Licensing note:</strong> Upstream CAPTAIN v0.1.15 is <code>CC BY-NC-ND</code>; verify licensing before public/derivative deployment.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:24px" data-i18n="s5_b_h3">Idea B · Interactive 4-Tier Accuracy-Aware EBV Engine</h3>
+  <p class="lead" style="margin-bottom:10px" data-i18n="s5_b_lead">Click any tier below to inspect how data availability determines the modeling method, output confidence grade, and recommended policy action.</p>
+
+  <div class="grid-4" id="tier-grid">
+    <div class="card tier-card" data-tier="1">
+      <span class="grade grade-d">Grade D · Tier 1</span>
+      <h3 style="margin-top:8px" data-i18n="t1_h3">Presence-Only</h3>
+      <p data-i18n="t1_p">Opportunistic OBIS/GBIF + environmental rasters via bias-corrected SDM (<code>BAT-SDM_MPAEU</code>).</p>
+    </div>
+    <div class="card tier-card" data-tier="2">
+      <span class="grade grade-c">Grade C · Tier 2</span>
+      <h3 style="margin-top:8px" data-i18n="t2_h3">Effort-Aware Index</h3>
+      <p data-i18n="t2_p">Standardised transects, eDNA read shares, or effort-logged observations (<code>BAT-temporal_trends</code>).</p>
+    </div>
+    <div class="card tier-card" data-tier="3">
+      <span class="grade grade-b">Grade B · Tier 3</span>
+      <h3 style="margin-top:8px" data-i18n="t3_h3">Structured Abundance</h3>
+      <p data-i18n="t3_p">OSPAR M3 haul-out counts, SCANS-IV distance sampling, or WFD benthic grabs with detection correction.</p>
+    </div>
+    <div class="card tier-card active" data-tier="4">
+      <span class="grade grade-a">Grade A · Tier 4</span>
+      <h3 style="margin-top:8px" data-i18n="t4_h3">Integrated SDM (iSDM)</h3>
+      <p data-i18n="t4_p">Joint likelihood fusion of structured counts + telemetry + opportunistic + EO/eDNA into a full EBV cube.</p>
+    </div>
+  </div>
+
+  <div class="decision-box" id="tier-detail" aria-live="polite">
+    <h4>Selected: Tier 4 — Integrated Multi-Source SDM (Grade A)</h4>
+    <p><strong>Output:</strong> Contiguous spatiotemporal NetCDF EBV cube <code>[lon, lat, time, entity]</code> with posterior SD, 95% credible intervals, and per-pixel provenance mask.</p>
+    <p><strong>Policy Decision-Readiness:</strong> Action-ready for MSFD D1C2 / OSPAR M3 / Habitats Directive Art. 17 reporting. Declining cells trigger <em>immediate conservation intervention</em>; high-uncertainty edges feed the VoI Monitoring Priority Map.</p>
+  </div>
+
+  <div class="callout info" style="margin-top:20px" data-i18n="s5_d_info">
+    <strong>Idea D · Candidate for the Open 5th Marine BAT:</strong> Marine BATs 1–4 already cover SDM suitability, temporal trends, habitat diversity, and eDNA. The 5th Marine BAT can be positioned either as <strong>(1) Accuracy-Tiered Marine EBV Abundance &amp; Monitoring Gap BAT</strong> (OSPAR M3 seals + SCANS-IV porpoise &rarr; <code>ebvcube</code> + VoI gap map) or <strong>(2) Climate-Smart Connected MPA Prioritization</strong> (Connectivity + CAPTAIN / <code>prioritizr</code>).
+  </div>
+</section>
+
+<!-- SECTION 6 -->
+<section id="questions">
+  <div class="eyebrow" data-i18n="s6_eye">06 · Alignment &amp; Next Steps</div>
+  <h2 data-i18n="s6_h2">Suggested Discussion Questions</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3 data-i18n="s6_q1_h3">1. NE Atlantic vs. Pan-European Scope</h3>
+      <p data-i18n="s6_q1_p">Start strictly with OSPAR M3 (Grey &amp; Harbour seals in NE Atlantic), or design the cube schema from day one to integrate Baltic Ringed seal (HELCOM), Mediterranean Monk seal, and Harbour porpoise (SCANS-IV / SAMBAH)?</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="s6_q2_h3">2. Colony Time Series vs. 2D At-Sea Density</h3>
+      <p data-i18n="s6_q2_p">Report assessment-unit haul-out abundance trends first (direct OSPAR M3 parity), or invest immediately in telemetry-coupled at-sea density surfaces to strictly match the contiguous-grid EBV definition?</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="s6_q3_h3">3. Shared 4-Tier Confidence Standard</h3>
+      <p data-i18n="s6_q3_p">Should all five prioritized EBVs adopt a unified <code>Grade A–D</code> accuracy tier and quantitative monitoring-gap layer inside their output cubes and policy briefs?</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="s6_q4_h3">4. Connectivity + CAPTAIN Roadmap</h3>
+      <p data-i18n="s6_q4_p">Begin with loose coupling (Omniscape / ProtConn layers feeding <code>BAT-CAPTAIN</code> and <code>prioritizr</code>) as a fast, explainable demonstrator before investing in custom RL retraining?</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7: REFERENCES & DATASETS -->
+<section id="references">
+  <div class="eyebrow" data-i18n="s7_eye">07 · Sources &amp; Infrastructure</div>
+  <h2 data-i18n="s7_h2">References, Datasets &amp; Useful Resource Links</h2>
+
+  <div class="card" style="margin-bottom:16px">
+    <h3 data-i18n="s7_ref_h3">Key Scientific References</h3>
+    <ol class="refs">
+      <li><strong>Pereira, H. M., Ferrier, S., Walters, M., et al. (2013).</strong> Essential Biodiversity Variables. <em>Science</em>, 339(6117), 277–278. <a href="https://doi.org/10.1126/science.1229931" target="_blank" rel="noopener">doi:10.1126/science.1229931 ↗</a></li>
+      <li><strong>Kissling, W. D., Ahumada, J. A., Bowser, A., et al. (2018).</strong> Building essential biodiversity variables (EBVs) of species distribution and abundance at a global scale. <em>Biological Reviews</em>, 93(1), 600–625. <a href="https://doi.org/10.1111/brv.12359" target="_blank" rel="noopener">doi:10.1111/brv.12359 ↗</a></li>
+      <li><strong>Jetz, W., McGeoch, M. A., Guralnick, R., et al. (2019).</strong> Essential biodiversity variables for mapping and monitoring species populations. <em>Nature Ecology &amp; Evolution</em>, 3, 539–551. <a href="https://doi.org/10.1038/s41559-019-0826-1" target="_blank" rel="noopener">doi:10.1038/s41559-019-0826-1 ↗</a></li>
+      <li><strong>Isaac, N. J. B., Jarzyna, M. A., Keil, P., et al. (2020).</strong> Data integration for large-scale models of species distributions. <em>Trends in Ecology &amp; Evolution</em>, 35(1), 56–67. <a href="https://doi.org/10.1016/j.tree.2019.08.006" target="_blank" rel="noopener">doi:10.1016/j.tree.2019.08.006 ↗</a></li>
+      <li><strong>Saura, S., Bertzky, B., Bastin, L., et al. (2018).</strong> Protected area connectivity: Shortfalls in global targets and country-level priorities (<em>ProtConn</em>). <em>Biological Conservation</em>, 219, 53–67. <a href="https://doi.org/10.1016/j.biocon.2017.12.020" target="_blank" rel="noopener">doi:10.1016/j.biocon.2017.12.020 ↗</a></li>
+      <li><strong>Silvestro, D., Goria, S., Sterner, T., &amp; Antonelli, A. (2022).</strong> Improving biodiversity protection through artificial intelligence (<em>CAPTAIN</em>). <em>Nature Sustainability</em>, 5, 415–424. <a href="https://doi.org/10.1038/s41893-022-00851-6" target="_blank" rel="noopener">doi:10.1038/s41893-022-00851-6 ↗</a></li>
+      <li><strong>Principe, S. C., et al. (2025).</strong> MPA Europe species range maps (12,039 marine taxa SDMs). <em>Zenodo</em>. <a href="https://doi.org/10.5281/zenodo.23018410" target="_blank" rel="noopener">doi:10.5281/zenodo.23018410 ↗</a></li>
+    </ol>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3 data-i18n="s7_pol_h3">Marine Mammal &amp; EU Policy Assessments</h3>
+      <ul class="link-list">
+        <li><a href="https://oap.ospar.org/en/ospar-assessments/quality-status-reports/qsr-2023/indicator-assessments/seal-abundance-and-distribution/" target="_blank" rel="noopener">OSPAR QSR 2023 — Seal Abundance &amp; Distribution (M3) ↗</a></li>
+        <li><a href="https://oap.ospar.org/en/ospar-assessments/quality-status-reports/qsr-2023/indicator-assessments/grey-seal-pup-production/" target="_blank" rel="noopener">OSPAR QSR 2023 — Grey Seal Pup Production (M5) ↗</a></li>
+        <li><a href="https://oap.ospar.org/en/ospar-assessments/quality-status-reports/qsr-2023/indicator-assessments/marine-mammal-bycatch/" target="_blank" rel="noopener">OSPAR QSR 2023 — Marine Mammal By-catch (M6) ↗</a></li>
+        <li><a href="https://www.ices.dk/community/groups/Pages/WGMME.aspx" target="_blank" rel="noopener">ICES Working Group on Marine Mammal Ecology (WGMME) ↗</a></li>
+        <li><a href="https://dce.au.dk/fileadmin/dce.au.dk/Udgivelser/Eksterne_udgivelser/20230928_SCANS-IV_Report_FINAL.pdf" target="_blank" rel="noopener">SCANS-IV Final Report (2022 Atlantic Cetacean Survey PDF) ↗</a></li>
+        <li><a href="https://indicators.helcom.fi/" target="_blank" rel="noopener">HELCOM Baltic Marine Mammal Core Indicators ↗</a></li>
+        <li><a href="https://accobams.org/asi-results/" target="_blank" rel="noopener">ACCOBAMS Survey Initiative (Mediterranean &amp; Black Sea) ↗</a></li>
+        <li><a href="https://environment.ec.europa.eu/topics/nature-and-biodiversity/nature-restoration-regulation_en" target="_blank" rel="noopener">EU Nature Restoration Regulation (EU 2024/1991) ↗</a></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 data-i18n="s7_tool_h3">Tools, Packages &amp; European Initiatives</h3>
+      <ul class="link-list">
+        <li><strong>EBV Cubes:</strong> <a href="https://portal.geobon.org/" target="_blank" rel="noopener">GEO BON EBV Data Portal ↗</a> · <a href="https://github.com/EBVcube/ebvcube" target="_blank" rel="noopener">ebvcube (R) ↗</a></li>
+        <li><strong>Integrated SDMs:</strong> <a href="https://pbs-assess.github.io/sdmTMB/" target="_blank" rel="noopener">sdmTMB ↗</a> · <a href="https://github.com/PhilipMostert/PointedSDMs" target="_blank" rel="noopener">PointedSDMs ↗</a> · <a href="https://www.r-inla.org/" target="_blank" rel="noopener">R-INLA ↗</a> · <a href="https://github.com/iobis/mpaeu_msdm" target="_blank" rel="noopener">obissdm ↗</a></li>
+        <li><strong>Connectivity:</strong> <a href="https://circuitscape.org/" target="_blank" rel="noopener">Circuitscape ↗</a> · <a href="https://docs.circuitscape.org/Omniscape.jl/latest/" target="_blank" rel="noopener">Omniscape.jl ↗</a> · <a href="https://connectscape.github.io/Makurhini/" target="_blank" rel="noopener">Makurhini (ProtConn) ↗</a> · <a href="https://sourcesup.renater.fr/www/graphab/en/home.html" target="_blank" rel="noopener">Graphab ↗</a></li>
+        <li><strong>Prioritization:</strong> <a href="https://github.com/captain-project/captain-project" target="_blank" rel="noopener">CAPTAIN ↗</a> · <a href="https://prioritizr.net/" target="_blank" rel="noopener">prioritizr ↗</a></li>
+        <li><strong>EU Initiatives:</strong> <a href="https://europabon.org/" target="_blank" rel="noopener">EuropaBON ↗</a> · <a href="https://marcobolo-project.eu/" target="_blank" rel="noopener">MARCO-BOLO ↗</a> · <a href="https://b-cubed.eu/" target="_blank" rel="noopener">B-Cubed ↗</a> · <a href="https://mpa-europe.eu/" target="_blank" rel="noopener">MPA Europe ↗</a> · <a href="https://marinebon.org/MarineSDMs/" target="_blank" rel="noopener">MarineSDMs Book ↗</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="table-wrap" style="margin-top:16px">
+    <table>
+      <thead>
+        <tr>
+          <th data-i18n="s7_th1" data-i18n-inline="1">Dataset / Live Service</th>
+          <th data-i18n="s7_th2" data-i18n-inline="1">Relevant Prioritized EBV(s)</th>
+          <th data-i18n="s7_th3" data-i18n-inline="1">Portal / OGC / API Endpoint</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>OBIS &amp; GBIF</strong></td>
+          <td>Marine mammals, seagrass, benthic invertebrates, terrestrial/freshwater</td>
+          <td><a href="https://obis.org/" target="_blank" rel="noopener">obis.org ↗</a> (<code>api.obis.org/v3/</code>) · <a href="https://www.gbif.org/" target="_blank" rel="noopener">gbif.org ↗</a> (<code>api.gbif.org/v1/</code>)</td>
+        </tr>
+        <tr>
+          <td><strong>EMODnet Seabed Habitats (EUSeaMap 2025)</strong></td>
+          <td>Marine seagrass &amp; broad seabed habitat distribution</td>
+          <td><a href="https://emodnet.ec.europa.eu/en/seabed-habitats" target="_blank" rel="noopener">Portal ↗</a> · WMS: <code>https://ows.emodnet-seabedhabitats.eu/geoserver/emodnet_view/wms</code></td>
+        </tr>
+        <tr>
+          <td><strong>EMODnet Bathymetry &amp; Biology</strong></td>
+          <td>Seafloor covariates, benthic invertebrates, marine mammals</td>
+          <td><a href="https://emodnet.ec.europa.eu/en/bathymetry" target="_blank" rel="noopener">Bathymetry ↗</a> (<code>ows.emodnet-bathymetry.eu/wms</code>) · <a href="https://emodnet.ec.europa.eu/en/biology" target="_blank" rel="noopener">Biology ↗</a></td>
+        </tr>
+        <tr>
+          <td><strong>MPA Europe SDMs &amp; Bio-ORACLE v3</strong></td>
+          <td>Marine species suitability &amp; CMIP6 climate covariates</td>
+          <td><code>https://obis-maps.s3.amazonaws.com/sdm/species</code> · <a href="https://www.bio-oracle.org/" target="_blank" rel="noopener">bio-oracle.org ↗</a></td>
+        </tr>
+        <tr>
+          <td><strong>EEA Natura 2000, EUNIS &amp; JRC DOPA</strong></td>
+          <td>Terrestrial connectivity (ProtConn), marine &amp; freshwater PA baselines</td>
+          <td><a href="https://www.eea.europa.eu/en/datahub" target="_blank" rel="noopener">EEA Datahub ↗</a> · <a href="https://eunis.eea.europa.eu/" target="_blank" rel="noopener">EUNIS ↗</a> · <a href="https://dopa.jrc.ec.europa.eu/" target="_blank" rel="noopener">JRC DOPA ↗</a></td>
+        </tr>
+        <tr>
+          <td><strong>Copernicus Land, EU-Hydro &amp; HydroATLAS</strong></td>
+          <td>Terrestrial habitat connectivity &amp; freshwater habitat distribution</td>
+          <td><a href="https://land.copernicus.eu/" target="_blank" rel="noopener">land.copernicus.eu ↗</a> · <a href="https://www.hydrosheds.org/hydroatlas" target="_blank" rel="noopener">HydroATLAS ↗</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Companion Markdown:</strong> <code>docs/Research/Marine Mammel/RESEARCH-Marine_Mammel_EBV-Gemini.md</code> · <strong>Map Engine:</strong> OpenLayers v10.4.0 with OpenStreetMap, EMODnet Bathymetry WMS, and EMODnet Seabed Habitats (EUSeaMap 2025) WMS. Regional monitoring polygons and connectivity corridors are schematic spatial envelopes for strategic orientation; Natura 2000 pilot boundaries for Dogger Bank (NL2008001, DE1003301) and Cap de Creus (ESZZ16001) use EEA boundaries from EMODnet Human Activities WFS.</p>
+</footer>
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/ol@v10.4.0/dist/ol.js"></script>
+<script>
+(function(){
+  // ---- 0. Left ToC Scroll-Spy ----
+  const tocLinks = Array.from(document.querySelectorAll('nav.toc a'));
+  const sections = tocLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window && sections.length) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = '#' + entry.target.id;
+          tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+        }
+      });
+    }, { rootMargin: '-18% 0px -68% 0px', threshold: 0 });
+    sections.forEach(sec => observer.observe(sec));
+  }
+
+  // ---- 0b. 6-Mode Multilingual Engine (EN / NL / ZH / EN+NL / EN+ZH / NL+ZH) ----
+  const I18N = {
+    nl: {
+      hdr_eyebrow: 'Biodiversity Meets Data (BMD) · Diepgaand Onderzoek & Ruimtelijke Verkenner',
+      hdr_title: 'Geprioriteerde EBV’s, Soortabundantie van Zeezoogdieren & Ideeën voor Volgende BAT’s',
+      hdr_lead: 'Een onderzoekssynthese en interactieve OpenLayers-verkenner over de GEO BON Species Abundance EBV, OSPAR M3 (“Verandering in Zeehondenabundantie”) versus pan-Europese zeezoogdieralternatieven, de vijf geprioriteerde EBV’s, monitoringlacunes, nauwkeurigheidsniveaus en de koppeling van habitatconnectiviteit met CAPTAIN.',
+      pill_date: 'Datum: 18 dec 2026',
+      pill_ebvs: '5 Geprioriteerde EBV’s',
+      lang_label: 'Taal:',
+      toc_title: 'Inhoud',
+      toc_1: '1. Soortabundantie',
+      toc_2: '2. Zeezoogdieren & M3',
+      toc_3: '3. OpenLayers-kaart',
+      toc_4: '4. Vijf Geprioriteerde EBV’s',
+      toc_5: '5. Lacunes, Niveaus & CAPTAIN',
+      toc_6: '6. Discussievragen',
+      toc_7: '7. Referenties & Datasets',
+      s1_eye: '01 · Fundament Essentiële Biodiversiteitsvariabelen (EBV)',
+      s1_h2: 'Species Abundance EBV: Van Gefragmenteerde Tellingen naar Aaneengesloten Datakubussen',
+      s1_lead: 'De formele GEO BON-definitie van de <strong>Species Abundance (SA)</strong> EBV (Jetz et al., 2019; Kissling et al., 2018) luidt: <em>“Voorspeld aantal individuen over aaneengesloten ruimtelijke en temporele eenheden voor de volledige verspreiding van een soortgroep.”</em>',
+      s1_c1_tag: 'Methodologische Uitdaging',
+      s1_c1_h3: 'Waarom Abundantie Moeilijker Is dan Verspreiding',
+      s1_c1_li1: '<strong>Scheiding van inspanning &amp; waarneming:</strong> Ruwe tellingen zijn niet vergelijkbaar zonder modellering van bemonsteringsinspanning en detectiekans (<em>p</em> &lt; 1).',
+      s1_c1_li2: '<strong>Beschikbaarheidsbias:</strong> Duikende walvisachtigen of zeehonden die op zee foerageren tijdens kusttellingen zijn aanwezig maar niet waarneembaar.',
+      s1_c1_li3: '<strong>Nul-inflatie &amp; overdispersie:</strong> Vereist Negatief-Binomiale, Tweedie- of nul-geïnfleerde puntprocesmodellen in plaats van aanwezigheidsclassificatie.',
+      s1_c1_li4: '<strong>Foutpropagatie:</strong> Onzekerheid uit ruwe data, inspanningscorrectie en covariaten moet doorwerken in ruimtelijke geloofwaardigheidsintervallen.',
+      s1_c2_tag: 'GEO BON / EuropaBON-standaard',
+      s1_c2_h3: 'De EBV NetCDF-4 Datakubus (<code>ebvcube</code>)',
+      s1_c2_p1: 'Operationele EBV-producten volgen CF-1.8 en ACDD-1.3 NetCDF-4 conventies (via het GEO BON EBV Data Portal):',
+      s1_c2_p2: 'Hiërarchische groepen slaan <strong>metrieken</strong> op (voorspeld aantal, relatieve trend, posterieure SD, 95% CrI en <code>data_tier</code>-betrouwbaarheidsmaskers per pixel) naast <strong>scenario’s</strong> (historische referentie vs. CMIP6 SSP’s).',
+      s2_eye: '02 · Prioritering van Zeezoogdieren',
+      s2_h2: 'Waarom “Verandering in Zeehondenabundantie” (OSPAR M3) — En Welke Soorten Daarna?',
+      s2_lead: 'Koppeling van de Mariene Zoogdieren EBV aan <strong>OSPAR Common Indicator M3 (“Seal Abundance and Distribution”)</strong> levert directe KRMS D1C2/D1C4- en Habitatrichtlijn Bijlage II-relevantie op, maar vereist vertaling van kusttellingen naar dichtheid op zee én uitbreiding buiten de NO-Atlantische Oceaan.',
+      s2_warn: '<strong>Belangrijke Wetenschappelijke Nuance:</strong> OSPAR M3 meet <em>tellingen op ligplaatsen aan de kust</em> (kolonie-tijdreeksen), terwijl de GEO BON EBV-definitie <em>voorspelde aantallen over aaneengesloten ruimte-tijdseenheden</em> vereist. De brug vereist kusttellingen (ICES WGMME) + beschikbaarheidscorrectiefactoren + GPS/telemetrie-foerageerkaarten + oceanografische covariaten.',
+      s2_th1: 'Prioriteitsniveau', s2_th2: 'Doelsoorten', s2_th3: 'Geografisch Bereik', s2_th4: 'Primaire Datastromen', s2_th5: 'Beleidskoppelingen', s2_th6: 'Belangrijkste Afwegingen',
+      s2_r1_t: 'Niveau 1 · Vlaggenschip',
+      s2_r1_sp: '<strong>Grijze zeehond</strong> (<em>Halichoerus grypus</em>)<br><strong>Gewone zeehond</strong> (<em>Phoca vitulina</em>)',
+      s2_r1_geo: 'NO-Atlantisch (OSPAR I–III) + Oostzee (HELCOM)',
+      s2_r1_dat: 'ICES WGMME zeehondendatabase, OSPAR M3/M5, HELCOM kernindicatoren, telemetrie',
+      s2_r1_tr: 'Sterkste jaarlijkse tijdreeksen; QSR 2023 toont toename grijze zeehond, gemengd beeld gewone zeehond, afname bij IJsland. Telemetrieschaling nodig voor 2D-dichtheid op zee.',
+      s2_r2_t: 'Niveau 1b · Pan-EU Zeehonden',
+      s2_r2_sp: '<strong>Ringelrob</strong> (<em>Pusa hispida</em>)<br><strong>Mediterrane monniksrob</strong> (<em>Monachus monachus</em>)',
+      s2_r2_geo: 'Oostzee/Arctisch (HELCOM) &amp; Middellandse Zee',
+      s2_r2_dat: 'HELCOM ijsligplaats-tellingen; Mediterrane monniksrob-netwerken',
+      s2_r2_tr: 'Dicht regionale zeelacunes buiten OSPAR; <em>M. monachus</em> is zeer dataschaars en vereist gespecialiseerde integratie.',
+      s2_r3_t: 'Niveau 2 · Walvisachtige Anker',
+      s2_r3_sp: '<strong>Bruinvis</strong> (<em>Phocoena phocoena</em>)',
+      s2_r3_geo: 'NO-Atlantisch, Noordzee, Oostzee, Zwarte Zee',
+      s2_r3_dat: 'SCANS-I–IV (1994–2022), SAMBAH (Oostzee PAM), OSPAR M4, OBIS/GBIF',
+      s2_r3_tr: 'Echte lijntransect-abundantie, maar SCANS vindt slechts eens per ~6–10 jaar plaats (grote temporele lacunes).',
+      s2_r4_t: 'Niveau 3 · Brede Soortgroep',
+      s2_r4_sp: '<strong>Tuimelaar</strong> (<em>Tursiops truncatus</em>), <strong>Gewone dolfijn</strong> (<em>Delphinus delphis</em>), <strong>Dwergvinvis</strong> (<em>Balaenoptera acutorostrata</em>)',
+      s2_r4_geo: 'Atlantisch + Middellandse Zee (ACCOBAMS ASI)',
+      s2_r4_dat: 'SCANS-IV, ACCOBAMS Survey Initiative, MARCO-BOLO modellen, OBIS/GBIF',
+      s2_r4_tr: 'Verbreedt naar een volwaardige soortgroep over alle Europese zeeën, maar met hogere detectie- en beschikbaarheidsonzekerheid.',
+      s3_eye: '03 · Interactieve Ruimtelijke Verkenner',
+      s3_h2: 'OpenLayers-kaartverkenner: Monitoring, Geprioriteerde EBV’s, Lacunes &amp; Corridors',
+      s3_lead: 'Verken regionale monitoringskaders (OSPAR I–III, HELCOM, Middellandse Zee/ACCOBAMS), hotspots voor zeezoogdieren, zeegras en benthos, BMD Natura 2000-pilots, connectiviteitscorridors en live EMODnet-WMS-lagen. Klik op een object voor EBV-profiel, nauwkeurigheidsniveau en lacunes.',
+      map_jump: 'Ga naar:',
+      p_europe: 'Pan-Europa', p_northsea: 'Noordzee &amp; Doggersbank', p_iceland: 'IJsland (OSPAR I)', p_baltic: 'Oostzee (HELCOM)', p_celtic: 'Iroise &amp; Keltische Zee', p_med: 'Middellandse Zee &amp; Cap de Creus',
+      sb_base: 'Basiskaart', sb_ocean: 'Esri Wereldoceaan', sb_ocean_sub: 'Snelle mariene bathymetrie &amp; kustlijnen',
+      sb_gray: 'Esri Lichtgrijs Canvas', sb_gray_sub: 'Rustige lichte kaart voor themalagen',
+      sb_bathy: 'EMODnet Bathymetrie',
+      sb_wms: 'Live OGC Mariene Overlay', sb_eusm: 'EUSeaMap 2025 Habitats', sb_eusm_sub: 'EMODnet Seabed Habitats WMS (EUNIS 2019)', sb_opacity: 'Dekking',
+      sb_vec: 'EBV &amp; Monitoring Vectorlagen', sb_reg: 'Regionale Monitoringszones', sb_reg_sub: 'OSPAR I–III, HELCOM, Med/ACCOBAMS per nauwkeurigheid (A–D)',
+      sb_hot: 'Zeezoogdier- &amp; EBV-hotspots', sb_hot_sub: '10 geselecteerde zeehonden-, walvis-, zeegras- &amp; benthoslocaties',
+      sb_cor: 'Connectiviteitscorridors', sb_cor_sub: 'Ligplaats ↔ foerageer- &amp; stapsteenroutes (CAPTAIN-casus)',
+      sb_pil: 'BMD Natura 2000-pilots', sb_pil_sub: 'Exacte grenzen Doggersbank (NL/DE) &amp; Cap de Creus (ES)',
+      sb_mode: 'Kleurmodus Regio’s', sb_mode_tier: 'Op Nauwkeurigheidsniveau (A–D)', sb_mode_trend: 'Op Trend Zeehonden / Zeezoogdieren',
+      ml_tag: 'Kaartprovenance &amp; Technische Referentie',
+      ml_h3: 'Kaartlagen: Datasets, API’s, Endpoints &amp; Metadata',
+      ml_th1: 'Laag', ml_th2: 'Dataset &amp; Aanbieder', ml_th3: 'API &amp; Endpoint-URL', ml_th4: 'Technische Metadata',
+      s4_eye: '04 · Domeinoverschrijdend Portfolio',
+      s4_h2: 'De Vijf Geprioriteerde EBV’s &amp; Aansluiting op Bestaande BMD BAT’s',
+      s4_lead: 'De geprioriteerde lijst combineert terrestrische, zoetwater- en mariene domeinen over drie GEO BON EBV-klassen (Ecosysteemstructuur, Gemeenschapssamenstelling en Soortpopulaties), met sterke herbruikbaarheid van bestaande BAT’s.',
+      s4_th1: 'Geprioriteerde EBV', s4_th2: 'EBV-klasse', s4_th3: 'Domein', s4_th4: 'Beleidsdrijvers', s4_th5: 'Kerndatabronnen', s4_th6: 'Aansluiting op Bestaande BAT’s',
+      s4_cls_es: 'Ecosysteemstructuur', s4_cls_cc: 'Gemeenschapssamenstelling', s4_cls_sp: 'Soortpopulaties',
+      s4_rm_ter: 'Terrestrisch', s4_rm_mar: 'Marien', s4_rm_mf: 'Marien &amp; Zoetwater', s4_rm_fw: 'Zoetwater',
+      s4_r1_ebv: '<strong>Connectiviteit van terrestrische ecosysteem-habitattypen</strong>',
+      s4_r1_pol: 'EU-Biodiversiteitsstrategie 2030 (30×30 + corridors), Natuurherstelverordening, Habitatrichtlijn',
+      s4_r1_bat: 'Sterke synergie met <code>BAT-CAPTAIN</code> bij uitbreiding met Omniscape / ProtConn-connectiviteit.',
+      s4_r2_ebv: '<strong>Ecosysteemverspreiding van mariene zeegrashabitats</strong>',
+      s4_r2_pol: 'NRR Bijlage II, KRMS D6, KRW, HR Bijlage I (1110/1120), Blauwe Koolstof',
+      s4_r2_bat: 'Gedeeltelijke overlap met <code>BAT-marine_habitat_diversity</code> en <code>BAT-SDM_MPAEU</code>.',
+      s4_r3_ebv: '<strong>Gemeenschapssamenstelling van benthische ongewervelden</strong>',
+      s4_r3_pol: 'KRMS D6 (zeebodemintegriteit), KRW (AMBI / M-AMBI / BQI)',
+      s4_r3_bat: '<strong>Directe match</strong> met <code>BAT-eDNA_PEMA</code> en <code>BAT-temporal_trends</code>.',
+      s4_r4_ebv: '<strong>Verspreiding van zoetwaterhabitats</strong>',
+      s4_r4_pol: 'KRW, Habitatrichtlijn Bijlage I, NRR (vrij stromende rivieren &amp; wetlands)',
+      s4_r4_bat: 'Sluit aan op BMD Zoetwater-BAT’s (habitatdiversiteit &amp; riviernetwerkstructuur).',
+      s4_r5_ebv: '<strong>Soortabundantie van zeezoogdieren</strong>',
+      s4_r5_pol: 'KRMS D1C2/D1C4, OSPAR M3/M4/M5, HELCOM, HR Bijlage II/IV',
+      s4_r5_bat: '<strong>Belangrijke nieuwe capaciteit</strong> — voorbij geschiktheid (<code>BAT-SDM_MPAEU</code>) naar ruimte-tijd-abundantie.',
+      s5_eye: '05 · Eerste Gedachten &amp; Concrete Ideeën',
+      s5_h2: 'Monitoringlacunes, Nauwkeurigheidsniveaus &amp; Connectiviteit + CAPTAIN',
+      s5_a_tag: 'Idee A · Analyse van Monitoringlacunes',
+      s5_a_h3: 'Kwantitatieve Monitoringlacunes &amp; Value of Information (VoI)',
+      s5_a_p: 'Bereken vier gestandaardiseerde diagnostische lagen naast elke EBV-kubus:',
+      s5_a_li1: '<strong>Ruimtelijke / bestuurlijke lacune:</strong> Beoordelingseenheden onder minimale steekproefdrempels.',
+      s5_a_li2: '<strong>Milieuruimte-extrapolatie (MESS):</strong> Waar modellen extrapoleren buiten bemonsterde diepte/SST/saliniteit.',
+      s5_a_li3: '<strong>Temporele &amp; inspanningslacune:</strong> Meerjarige hiaten (bijv. tussen SCANS-cycli) en Chao1-volledigheid.',
+      s5_a_li4: '<strong>Datatype-lacune:</strong> Alleen-aanwezigheidscellen zonder gestructureerde abundantiekalibratie.',
+      s5_c_tag: 'Idee C · Habitatconnectiviteit + CAPTAIN',
+      s5_c_h3: 'Waarom Connectiviteit de Beste Toepassing voor RL Is',
+      s5_c_p: 'In de <code>BAT-CAPTAIN</code> v1.0.0-validatie won greedy-complementariteit van voorgetrainde CAPTAIN op <em>statische</em> kaarten (22,6 vs. 16,1 doelsoorten). <strong>Habitatconnectiviteit keert dat om:</strong>',
+      s5_c_li1: 'Graaf- en circuitmetrieken (<strong>ProtConn</strong>, <strong>IIC/PC</strong>, <strong>Omniscape</strong>) zijn niet-lineair en sequentieel — één stapsteen kan hele corridors ontsluiten.',
+      s5_c_li2: '<strong>Pad 1 (Snelle winst):</strong> Voed Omniscape/Makurhini-connectiviteit + SSP-klimaatverschuivingen (<code>dec50</code>/<code>dec100</code>) in <code>BAT-CAPTAIN</code>.',
+      s5_c_li3: '<strong>Pad 2 (Onderzoek):</strong> Train een connectiviteitsbewuste RL-beloning (ΔProtConn + dispersie) en vergelijk met open-source <code>prioritizr</code>.',
+      s5_c_li4: '<strong>Licentienoot:</strong> Upstream CAPTAIN v0.1.15 heeft licentie <code>CC BY-NC-ND</code>; controleer licentie vóór publieke/afgeleide inzet.',
+      s5_b_h3: 'Idee B · Interactieve 4-Niveaus Nauwkeurigheids-EBV-engine',
+      s5_b_lead: 'Klik op een niveau hieronder om te zien hoe databeschikbaarheid de modellering, betrouwbaarheidsklasse en beleidsactie bepaalt.',
+      t1_h3: 'Alleen Aanwezigheid', t1_p: 'Opportunistische OBIS/GBIF + milieulagen via bias-gecorrigeerde SDM (<code>BAT-SDM_MPAEU</code>).',
+      t2_h3: 'Inspanningsgecorrigeerde Index', t2_p: 'Gestandaardiseerde transecten, eDNA-aandelen of waarnemingen met inspanning (<code>BAT-temporal_trends</code>).',
+      t3_h3: 'Gestructureerde Abundantie', t3_p: 'OSPAR M3 ligplaatstellingen, SCANS-IV afstandsbemonstering of KRW-benthosmonsters met detectiecorrectie.',
+      t4_h3: 'Geïntegreerde SDM (iSDM)', t4_p: 'Gezamenlijke likelihood-fusie van tellingen + telemetrie + opportunistisch + EO/eDNA tot een volledige EBV-kubus.',
+      s5_d_info: '<strong>Idee D · Kandidaat voor de Open 5e Mariene BAT:</strong> Mariene BAT’s 1–4 dekken SDM, trends, habitatdiversiteit en eDNA. De 5e Mariene BAT kan worden gepositioneerd als <strong>(1) Nauwkeurigheids-gelaagde Mariene EBV Abundantie- &amp; Lacune-BAT</strong> (OSPAR M3 zeehonden + SCANS-IV bruinvis &rarr; <code>ebvcube</code> + VoI-kaart) of <strong>(2) Klimaatslimme Verbonden MPA-prioritering</strong> (Connectiviteit + CAPTAIN / <code>prioritizr</code>).',
+      s6_eye: '06 · Afstemming &amp; Vervolgstappen',
+      s6_h2: 'Voorgestelde Discussievragen',
+      s6_q1_h3: '1. NO-Atlantisch vs. Pan-Europees Bereik',
+      s6_q1_p: 'Strikt starten met OSPAR M3 (Grijze &amp; Gewone zeehond in NO-Atlantisch gebied), of het kubusschema direct ontwerpen voor Oostzee-ringelrob (HELCOM), Mediterrane monniksrob en Bruinvis (SCANS-IV / SAMBAH)?',
+      s6_q2_h3: '2. Kolonie-tijdreeksen vs. 2D-dichtheid op Zee',
+      s6_q2_p: 'Eerst trends per ligplaats/beoordelingseenheid rapporteren (directe OSPAR M3-pariteit), of meteen investeren in telemetrie-gekoppelde dichtheidskaarten op zee volgens de EBV-definitie?',
+      s6_q3_h3: '3. Gedeelde 4-Niveaus Betrouwbaarheidsstandaard',
+      s6_q3_p: 'Moeten alle vijf geprioriteerde EBV’s een uniforme <code>Grade A–D</code>-nauwkeurigheidsclassificatie en kwantitatieve monitoringlacunelaag opnemen in hun datakubussen en beleidsnotities?',
+      s6_q4_h3: '4. Routekaart Connectiviteit + CAPTAIN',
+      s6_q4_p: 'Starten met losse koppeling (Omniscape/ProtConn-lagen als input voor <code>BAT-CAPTAIN</code> en <code>prioritizr</code>) als snelle, uitlegbare demonstrator vóór investering in maatwerk RL-hertraining?',
+      s7_eye: '07 · Bronnen &amp; Infrastructuur',
+      s7_h2: 'Referenties, Datasets &amp; Nuttige Bronnen',
+      s7_ref_h3: 'Belangrijkste Wetenschappelijke Referenties',
+      s7_pol_h3: 'Zeezoogdier- &amp; EU-beleidsbeoordelingen',
+      s7_tool_h3: 'Tools, Pakketten &amp; Europese Initiatieven',
+      s7_th1: 'Dataset / Live Dienst', s7_th2: 'Relevante Geprioriteerde EBV(’s)', s7_th3: 'Portaal / OGC / API-endpoint'
+    },
+    zh: {
+      hdr_eyebrow: 'Biodiversity Meets Data (BMD) · 深度研究与空间探索器',
+      hdr_title: '优先核心生物多样性变量（EBV）、海洋哺乳动物物种丰度与新一代 BAT 构想',
+      hdr_lead: '本综合研究与交互式 OpenLayers 地图探索器涵盖 GEO BON 物种丰度 EBV、OSPAR M3（“海豹丰度变化”）与泛欧海洋哺乳动物备选方案、五大优先跨领域 EBV、监测缺口量化、分级精度 EBV 数据立方体，以及栖息地连通性与 CAPTAIN 的耦合应用。',
+      pill_date: '日期：2026年12月18日',
+      pill_ebvs: '5 项优先 EBV',
+      lang_label: '语言：',
+      toc_title: '目录',
+      toc_1: '1. 物种丰度 EBV',
+      toc_2: '2. 海洋哺乳动物与 M3',
+      toc_3: '3. OpenLayers 地图',
+      toc_4: '4. 五大优先 EBV',
+      toc_5: '5. 缺口、分级与 CAPTAIN',
+      toc_6: '6. 讨论议题',
+      toc_7: '7. 参考文献与数据集',
+      s1_eye: '01 · 核心生物多样性变量基础',
+      s1_h2: '物种丰度 EBV：从碎片化计数到连续时空数据立方体',
+      s1_lead: 'GEO BON 对<strong>物种丰度（Species Abundance, SA）</strong>EBV 的正式定义（Jetz 等, 2019；Kissling 等, 2018）为：<em>“覆盖某一物种群全球范围的、连续空间与时间单元上的个体预测数量。”</em>',
+      s1_c1_tag: '方法学挑战',
+      s1_c1_h3: '为何丰度建模远难于分布建模',
+      s1_c1_li1: '<strong>采样努力与观测过程分离：</strong>若不对采样努力与检出概率（<em>p</em> &lt; 1）建模，原始计数无法跨时空比较。',
+      s1_c1_li2: '<strong>可观测性偏差：</strong>鲸豚潜水或海豹在海岸栖息地普查期间出海觅食，会导致“存在但不可见”。',
+      s1_c1_li3: '<strong>零膨胀与过度离散：</strong>需要负二项分布、Tweedie 或零膨胀点过程模型，而非仅存在-背景分类器。',
+      s1_c1_li4: '<strong>误差传播：</strong>原始记录、采样校正与环境协变量的不确定性必须传递至空间显式置信区间。',
+      s1_c2_tag: 'GEO BON / EuropaBON 标准',
+      s1_c2_h3: 'EBV NetCDF-4 数据立方体（<code>ebvcube</code>）',
+      s1_c2_p1: '业务化 EBV 产品遵循 CF-1.8 与 ACDD-1.3 NetCDF-4 标准（通过 GEO BON EBV 数据门户发布）：',
+      s1_c2_p2: '分层结构同时存储<strong>指标层</strong>（预测数量、相对趋势、后验标准差、95% 置信区间及逐像元 <code>data_tier</code> 置信掩膜）与<strong>情景层</strong>（历史基准与 CMIP6 SSP 气候情景）。',
+      s2_eye: '02 · 海洋哺乳动物优先级',
+      s2_h2: '为何选择“海豹丰度变化”（OSPAR M3）——以及后续扩展物种？',
+      s2_lead: '将海洋哺乳动物物种丰度 EBV 挂钩 <strong>OSPAR 通用指标 M3（“海豹丰度与分布”）</strong>可直接支撑欧盟 MSFD D1C2/D1C4 与栖息地指令附件 II，但需解决从海岸上岸计数到海上连续密度的转换，并拓展至东北大西洋以外海域。',
+      s2_warn: '<strong>关键科学细节：</strong>OSPAR M3 测量的是<em>海岸上岸点计数</em>（栖息地群落时间序列），而 GEO BON EBV 定义要求<em>连续时空网格上的个体预测数</em>。二者衔接需结合上岸计数（ICES WGMME）+ 上岸比例校正因子 + GPS/遥测觅食密度图 + 海洋环境协变量。',
+      s2_th1: '优先层级', s2_th2: '目标物种', s2_th3: '地理覆盖', s2_th4: '核心数据流', s2_th5: '政策衔接', s2_th6: '主要权衡',
+      s2_r1_t: '第 1 级 · 旗舰锚点',
+      s2_r1_sp: '<strong>灰海豹</strong>（<em>Halichoerus grypus</em>）<br><strong>港海豹</strong>（<em>Phoca vitulina</em>）',
+      s2_r1_geo: '东北大西洋（OSPAR I–III）+ 波罗的海（HELCOM）',
+      s2_r1_dat: 'ICES WGMME 海豹数据库、OSPAR M3/M5、HELCOM 核心指标、遥测追踪',
+      s2_r1_tr: '年度时间序列最完整；QSR 2023 显示灰海豹总体增长、港海豹喜忧参半、冰岛海域双双下降；需遥测缩放生成海上二维密度。',
+      s2_r2_t: '第 1b 级 · 泛欧海豹补全',
+      s2_r2_sp: '<strong>环斑海豹</strong>（<em>Pusa hispida</em>）<br><strong>地中海僧海豹</strong>（<em>Monachus monachus</em>）',
+      s2_r2_geo: '波罗的海/北极（HELCOM）与地中海',
+      s2_r2_dat: 'HELCOM 海冰上岸调查；地中海僧海豹监测网络',
+      s2_r2_tr: '填补 OSPAR 以外的区域海空白；地中海僧海豹数据极稀缺，需小种群专门融合方法。',
+      s2_r3_t: '第 2 级 · 鲸豚核心代表',
+      s2_r3_sp: '<strong>港湾鼠海豚</strong>（<em>Phocoena phocoena</em>）',
+      s2_r3_geo: '东北大西洋、北海、波罗的海、黑海',
+      s2_r3_dat: 'SCANS-I–IV（1994–2022）、SAMBAH（波罗的海被动声学 PAM）、OSPAR M4、OBIS/GBIF',
+      s2_r3_tr: '具备真实样线绝对丰度估算，但 SCANS 每 6–10 年才开展一次，调查间隔期存在显著时间缺口。',
+      s2_r4_t: '第 3 级 · 广义物种群',
+      s2_r4_sp: '<strong>宽吻海豚</strong>（<em>Tursiops truncatus</em>）、<strong>真海豚</strong>（<em>Delphinus delphis</em>）、<strong>小须鲸</strong>（<em>Balaenoptera acutorostrata</em>）',
+      s2_r4_geo: '大西洋 + 地中海（ACCOBAMS ASI）',
+      s2_r4_dat: 'SCANS-IV、ACCOBAMS 调查计划、MARCO-BOLO 模型、OBIS/GBIF',
+      s2_r4_tr: '将范围拓展为真正的欧洲多物种海洋哺乳动物群，但检出与可观测性不确定性更高。',
+      s3_eye: '03 · 交互式空间探索器',
+      s3_h2: 'OpenLayers 地图浏览器：海洋哺乳动物监测、优先 EBV、缺口与连通廊道',
+      s3_lead: '交互探索区域监测框架（OSPAR I–III、HELCOM、地中海/ACCOBAMS）、海洋哺乳动物/海草床/底栖生物热点、BMD Natura 2000 试点边界、觅食连通廊道，以及实时 EMODnet 水深与 EUSeaMap 2025 WMS 图层。点击要素查看 EBV 详情、精度分级与监测缺口。',
+      map_jump: '快速跳转：',
+      p_europe: '泛欧视图', p_northsea: '北海与多格滩', p_iceland: '冰岛（OSPAR I）', p_baltic: '波罗的海（HELCOM）', p_celtic: '伊鲁瓦兹与凯尔特海', p_med: '地中海与克雷乌斯角',
+      sb_base: '底图', sb_ocean: 'Esri 世界海洋底图', sb_ocean_sub: '快速海洋水深与海岸线底图',
+      sb_gray: 'Esri 浅灰画布', sb_gray_sub: '简洁浅色底图，突出专题叠加层',
+      sb_bathy: 'EMODnet 海洋水深',
+      sb_wms: '实时 OGC 海洋叠加层', sb_eusm: 'EUSeaMap 2025 海底生境', sb_eusm_sub: 'EMODnet 海底生境 WMS（EUNIS 2019）', sb_opacity: '透明度',
+      sb_vec: 'EBV 与监测矢量图层', sb_reg: '区域监测分区', sb_reg_sub: 'OSPAR I–III、HELCOM、地中海（按精度 A–D 着色）',
+      sb_hot: '海洋哺乳动物与 EBV 热点', sb_hot_sub: '10 个海豹、鲸豚、海草床与底栖监测节点',
+      sb_cor: '生态连通廊道', sb_cor_sub: '上岸地 ↔ 觅食场与踏脚石廊道（CAPTAIN 场景）',
+      sb_pil: 'BMD Natura 2000 试点', sb_pil_sub: '多格滩（荷/德）与克雷乌斯角（西）精确边界',
+      sb_mode: '区域着色模式', sb_mode_tier: '按数据精度等级（A–D）', sb_mode_trend: '按海豹/海洋哺乳动物趋势',
+      ml_tag: '地图溯源与技术参考',
+      ml_h3: '地图图层清单：数据集、API、端点与技术元数据',
+      ml_th1: '图层', ml_th2: '数据集与提供方', ml_th3: 'API 与端点 URL', ml_th4: '技术元数据',
+      s4_eye: '04 · 跨领域组合',
+      s4_h2: '五大优先 EBV 及与现有 BMD BAT 工具的对应关系',
+      s4_lead: '该优先清单均衡覆盖陆地、淡水与海洋三大领域及三类 GEO BON EBV（生态系统结构、群落组成、物种种群），并能高度复用现有 BAT 工具。',
+      s4_th1: '优先 EBV', s4_th2: 'EBV 类别', s4_th3: '领域', s4_th4: '政策驱动', s4_th5: '核心数据源', s4_th6: '与现有 BAT 的契合度',
+      s4_cls_es: '生态系统结构', s4_cls_cc: '群落组成', s4_cls_sp: '物种种群',
+      s4_rm_ter: '陆地', s4_rm_mar: '海洋', s4_rm_mf: '海洋与淡水', s4_rm_fw: '淡水',
+      s4_r1_ebv: '<strong>陆地生态系统栖息地类型连通性</strong>',
+      s4_r1_pol: '欧盟 2030 生物多样性战略（30×30 + 廊道）、自然恢复条例（NRR）、栖息地指令',
+      s4_r1_bat: '若为 <code>BAT-CAPTAIN</code> 引入 Omniscape / ProtConn 连通性输入，协同效应极强。',
+      s4_r2_ebv: '<strong>海洋海草床生境生态系统分布</strong>',
+      s4_r2_pol: 'NRR 附件 II、MSFD D6、WFD、栖息地指令附件 I（1110/1120）、蓝碳',
+      s4_r2_bat: '与 <code>BAT-marine_habitat_diversity</code> 及 <code>BAT-SDM_MPAEU</code> 部分重叠。',
+      s4_r3_ebv: '<strong>底栖无脊椎动物群落组成</strong>',
+      s4_r3_pol: 'MSFD D6（海底完整性）、WFD（AMBI / M-AMBI / BQI）',
+      s4_r3_bat: '与 <code>BAT-eDNA_PEMA</code> 和 <code>BAT-temporal_trends</code> <strong>直接匹配</strong>。',
+      s4_r4_ebv: '<strong>淡水栖息地分布</strong>',
+      s4_r4_pol: 'WFD、栖息地指令附件 I、NRR（自由流动河流与湿地）',
+      s4_r4_bat: '对应 BMD 淡水 BAT（淡水生境多样性与河网结构）。',
+      s4_r5_ebv: '<strong>海洋哺乳动物物种丰度</strong>',
+      s4_r5_pol: 'MSFD D1C2/D1C4、OSPAR M3/M4/M5、HELCOM、栖息地指令附件 II/IV',
+      s4_r5_bat: '<strong>关键新增能力</strong>——从适宜性（<code>BAT-SDM_MPAEU</code>）跃升至真实连续时空丰度立方体。',
+      s5_eye: '05 · 初步构想与可落地建议',
+      s5_h2: '监测缺口识别、分级精度 EBV 计算与“连通性 + CAPTAIN”',
+      s5_a_tag: '构想 A · 监测缺口分析',
+      s5_a_h3: '定量监测缺口与信息价值（VoI）地图',
+      s5_a_p: '在每个 EBV 立方体旁同步输出四类标准化诊断图层：',
+      s5_a_li1: '<strong>空间/管辖区缺口：</strong>低于最低采样阈值的评估单元。',
+      s5_a_li2: '<strong>环境空间外推缺口（MESS）：</strong>模型超出已采样水深/海表温/盐度范围的区域。',
+      s5_a_li3: '<strong>时间与采样努力连续性缺口：</strong>多年调查中断（如 SCANS 周期之间）及 Chao1 完整性。',
+      s5_a_li4: '<strong>数据类型缺口：</strong>仅有出现记录、缺乏结构化丰度校准数据的像元。',
+      s5_c_tag: '构想 C · 栖息地连通性 + CAPTAIN',
+      s5_c_h3: '为何连通性是强化学习（RL）的最佳应用场景',
+      s5_c_p: '在 <code>BAT-CAPTAIN</code> v1.0.0 验证中，在<em>静态</em>适宜性图上贪心互补规则优于预训练 CAPTAIN（达成 22.6 vs. 16.1 个物种目标）。<strong>引入栖息地连通性将彻底改变这一局面：</strong>',
+      s5_c_li1: '图论与电路理论指标（<strong>ProtConn</strong>、<strong>IIC/PC</strong>、<strong>Omniscape</strong>）具有非线性与序贯特征——保护一个关键踏脚石可打通整条廊道。',
+      s5_c_li2: '<strong>路径 1（快速落地）：</strong>将 Omniscape / Makurhini 连通性图层 + SSP 气候迁移（<code>dec50</code>/<code>dec100</code>）输入 <code>BAT-CAPTAIN</code>。',
+      s5_c_li3: '<strong>路径 2（研究前沿）：</strong>训练含连通性奖励（ΔProtConn + 扩散）的 RL 策略，并与开源 <code>prioritizr</code> 基准对比。',
+      s5_c_li4: '<strong>许可提示：</strong>上游 CAPTAIN v0.1.15 采用 <code>CC BY-NC-ND</code> 许可，公开部署或衍生训练前需核查授权。',
+      s5_b_h3: '构想 B · 交互式四级数据精度 EBV 引擎',
+      s5_b_lead: '点击下方任意等级，查看数据可得性如何决定建模方法、输出置信度及政策行动建议。',
+      t1_h3: '仅出现数据', t1_p: '机会性 OBIS/GBIF 记录 + 环境栅格，经偏差校正 SDM（<code>BAT-SDM_MPAEU</code>）。',
+      t2_h3: '努力校正指数', t2_p: '标准化样线、eDNA 读数比例或带采样努力记录的观测（<code>BAT-temporal_trends</code>）。',
+      t3_h3: '结构化丰度调查', t3_p: 'OSPAR M3 上岸计数、SCANS-IV 距离抽样或 WFD 底栖抓斗采样（含检出校正）。',
+      t4_h3: '多源融合 SDM（iSDM）', t4_p: '联合似然融合结构化计数 + 遥测追踪 + 机会性记录 + 遥感/eDNA，生成完整 EBV 立方体。',
+      s5_d_info: '<strong>构想 D · 开放的“第 5 个海洋 BAT”候选方案：</strong>海洋 BAT 1–4 已覆盖 SDM、时间趋势、生境多样性与 eDNA。第 5 个海洋 BAT 可定位为<strong>（1）分级精度海洋 EBV 丰度与监测缺口 BAT</strong>（OSPAR M3 海豹 + SCANS-IV 鼠海豚 &rarr; <code>ebvcube</code> + VoI 缺口图），或<strong>（2）气候智慧型连通保护区优先规划 BAT</strong>（连通性 + CAPTAIN / <code>prioritizr</code>）。',
+      s6_eye: '06 · 共识与下一步',
+      s6_h2: '建议讨论的问题',
+      s6_q1_h3: '1. 东北大西洋还是泛欧范围？',
+      s6_q1_p: '初期严格限定于 OSPAR M3（东北大西洋灰海豹与港海豹），还是从第一天起就设计支持波罗的海环斑海豹（HELCOM）、地中海僧海豹和港湾鼠海豚（SCANS-IV / SAMBAH）的数据立方体架构？',
+      s6_q2_h3: '2. 群落时间序列还是海上二维密度？',
+      s6_q2_p: '先输出评估单元级上岸丰度趋势（直接对齐 OSPAR M3），还是同步投入遥测耦合的海上密度表面以严格满足连续网格 EBV 定义？',
+      s6_q3_h3: '3. 统一四级置信度标准？',
+      s6_q3_p: '五大优先 EBV 是否应在其输出立方体与政策简报中统一采用 <code>Grade A–D</code> 精度分级与定量监测缺口图层？',
+      s6_q4_h3: '4. 连通性 + CAPTAIN 实施路线？',
+      s6_q4_p: '是否先采用松耦合方式（将 Omniscape / ProtConn 图层输入 <code>BAT-CAPTAIN</code> 与 <code>prioritizr</code>）快速构建可解释示范，再决定是否投入定制 RL 重训练？',
+      s7_eye: '07 · 文献与基础设施',
+      s7_h2: '参考文献、数据集与实用资源链接',
+      s7_ref_h3: '核心科学文献',
+      s7_pol_h3: '海洋哺乳动物与欧盟政策评估',
+      s7_tool_h3: '工具、软件包与欧洲研究计划',
+      s7_th1: '数据集 / 在线服务', s7_th2: '对应优先 EBV', s7_th3: '门户 / OGC / API 端点'
+    }
+  };
+
+  // Capture original English HTML for every data-i18n element
+  const EN_BASE = {};
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    if (!(k in EN_BASE)) EN_BASE[k] = el.innerHTML;
+  });
+
+  // ---- 1. Interactive 4-Tier Accuracy Explorer ----
+  const tierDetailsI18N = {
+    en: {
+      outLabel: 'Output:', polLabel: 'Policy Decision-Readiness:',
+      '1': {
+        title: 'Selected: Tier 1 — Presence-Only / Opportunistic (Grade D for Abundance)',
+        output: 'Relative habitat suitability or occurrence probability (e.g., BAT-SDM_MPAEU). Useful as an abundance proxy only; cannot distinguish true population density from observer effort.',
+        policy: 'Not sufficient alone for MSFD D1C2 or OSPAR M3 abundance status. Apparent declines trigger targeted monitoring investment via the VoI Monitoring Priority Map.'
+      },
+      '2': {
+        title: 'Selected: Tier 2 — Effort-Aware / Relative Index (Grade C)',
+        output: 'Effort-standardized occupancy, rarefied richness, or relative abundance trend (e.g., BAT-temporal_trends, eDNA read shares, passive acoustic detection rates).',
+        policy: 'Supports early-warning trend screening and WFD/MSFD community composition (EBV #3: benthic invertebrates), while flagging where absolute abundance calibration is needed.'
+      },
+      '3': {
+        title: 'Selected: Tier 3 — Structured Abundance Surveys (Grade B)',
+        output: 'Detection- or availability-corrected counts/density in surveyed strata (OSPAR M3 seal haul-out counts, SCANS-IV line transects, WFD benthic grabs).',
+        policy: 'High confidence inside surveyed assessment units (direct OSPAR M3 & MSFD D1C2 reporting), but spatial/temporal gaps remain outside survey windows and strata.'
+      },
+      '4': {
+        title: 'Selected: Tier 4 — Integrated Multi-Source SDM (Grade A)',
+        output: 'Contiguous spatiotemporal NetCDF EBV cube [lon, lat, time, entity] combining structured counts, telemetry/haul-out scaling, opportunistic records, and EO/eDNA with posterior SD & 95% CrI.',
+        policy: 'Action-ready for MSFD D1C2 / OSPAR M3 / Habitats Directive Art. 17 reporting. Declining cells trigger immediate conservation intervention; high-uncertainty edges feed the VoI Monitoring Priority Map.'
+      }
+    },
+    nl: {
+      outLabel: 'Output:', polLabel: 'Beleidsgereedheid:',
+      '1': {
+        title: 'Geselecteerd: Niveau 1 — Alleen Aanwezigheid / Opportunistisch (Grade D voor Abundantie)',
+        output: 'Relatieve habitatgeschiktheid of voorkomenskans (bijv. BAT-SDM_MPAEU). Alleen bruikbaar als proxy; kan werkelijke dichtheid niet scheiden van waarnemersinspanning.',
+        policy: 'Op zichzelf onvoldoende voor KRMS D1C2 of OSPAR M3. Schijnbare afnames sturen gerichte monitoringinvestering via de VoI-prioriteitskaart.'
+      },
+      '2': {
+        title: 'Geselecteerd: Niveau 2 — Inspanningsgecorrigeerde Index (Grade C)',
+        output: 'Voor inspanning gestandaardiseerde bezetting, soortenrijkdom of relatieve abundantietrend (bijv. BAT-temporal_trends, eDNA-aandelen, akoestische detecties).',
+        policy: 'Ondersteunt vroegtijdige trendscreening en KRW/KRMS gemeenschapssamenstelling (EBV #3: benthos), en markeert waar absolute kalibratie nodig is.'
+      },
+      '3': {
+        title: 'Geselecteerd: Niveau 3 — Gestructureerde Abundantiemonitoring (Grade B)',
+        output: 'Voor detectie/beschikbaarheid gecorrigeerde tellingen binnen bemonsterde strata (OSPAR M3 ligplaatstellingen, SCANS-IV lijntransecten, KRW-benthosmonsters).',
+        policy: 'Hoge betrouwbaarheid binnen bemonsterde eenheden (directe OSPAR M3 & KRMS D1C2 rapportage), maar ruimte-tijdlacunes blijven erbuiten.'
+      },
+      '4': {
+        title: 'Geselecteerd: Niveau 4 — Geïntegreerde Multi-Source SDM (Grade A)',
+        output: 'Aaneengesloten ruimte-tijd NetCDF EBV-kubus [lon, lat, time, entity] die tellingen, telemetrie, opportunistische data en EO/eDNA fuseert met posterieure SD & 95% CrI.',
+        policy: 'Direct inzetbaar voor KRMS D1C2 / OSPAR M3 / Habitatrichtlijn Art. 17. Dalende cellen vragen directe maatregelen; onzekere randen voeden de VoI-kaart.'
+      }
+    },
+    zh: {
+      outLabel: '输出产物：', polLabel: '政策决策就绪度：',
+      '1': {
+        title: '已选：第 1 级 — 仅出现 / 机会性数据（丰度评估 Grade D）',
+        output: '相对栖息地适宜性或出现概率（如 BAT-SDM_MPAEU）。仅可作为丰度代理指标，无法区分真实种群密度与观测努力差异。',
+        policy: '不足以单独支撑 MSFD D1C2 或 OSPAR M3 丰度评估；疑似下降区域将通过 VoI 监测优先图触发针对性调查投入。'
+      },
+      '2': {
+        title: '已选：第 2 级 — 努力校正相对指数（Grade C）',
+        output: '经采样努力标准化的占有率、稀疏化物种丰富度或相对丰度趋势（如 BAT-temporal_trends、eDNA 读数比例、被动声学检出率）。',
+        policy: '支持早期趋势预警及 WFD/MSFD 群落组成评估（EBV #3 底栖无脊椎动物），并标明需进行绝对丰度校准的区域。'
+      },
+      '3': {
+        title: '已选：第 3 级 — 结构化丰度调查（Grade B）',
+        output: '经检出概率/可观测性校正的调查层计数与密度（OSPAR M3 海豹上岸计数、SCANS-IV 样线调查、WFD 底栖抓斗采样）。',
+        policy: '在已调查评估单元内置信度高（可直接支撑 OSPAR M3 与 MSFD D1C2 报告），但未调查海域与间隔年份仍存在时空缺口。'
+      },
+      '4': {
+        title: '已选：第 4 级 — 多源融合集成 SDM（Grade A）',
+        output: '连续时空 NetCDF EBV 立方体 [lon, lat, time, entity]，融合结构化计数、遥测缩放、机会性记录与遥感/eDNA，附带后验标准差与 95% 置信区间。',
+        policy: '可直接用于 MSFD D1C2 / OSPAR M3 / 栖息地指令第 17 条报告；下降像元触发即时保护行动，高不确定性边缘驱动 VoI 监测布局。'
+      }
+    }
+  };
+
+  let currentLangMode = 'en';
+  let currentTier = '4';
+
+  function getLangPair(mode) {
+    if (mode === 'en' || mode === 'nl' || mode === 'zh') return [mode, null];
+    const parts = mode.split('-');
+    return [parts[0], parts[1]];
+  }
+
+  function getText(lang, key) {
+    if (lang === 'en') return EN_BASE[key] || '';
+    return (I18N[lang] && I18N[lang][key]) || EN_BASE[key] || '';
+  }
+
+  function renderTierDetail() {
+    const [p, s] = getLangPair(currentLangMode);
+    const dp = tierDetailsI18N[p][currentTier];
+    const lp = tierDetailsI18N[p];
+    if (!s) {
+      document.getElementById('tier-detail').innerHTML =
+        `<h4>${dp.title}</h4><p><strong>${lp.outLabel}</strong> ${dp.output}</p><p><strong>${lp.polLabel}</strong> ${dp.policy}</p>`;
+    } else {
+      const ds = tierDetailsI18N[s][currentTier];
+      const ls = tierDetailsI18N[s];
+      document.getElementById('tier-detail').innerHTML =
+        `<h4>${dp.title}<span class="i18n-sub">${ds.title}</span></h4>` +
+        `<p><strong>${lp.outLabel}</strong> ${dp.output}<span class="i18n-sub"><strong>${ls.outLabel}</strong> ${ds.output}</span></p>` +
+        `<p><strong>${lp.polLabel}</strong> ${dp.policy}<span class="i18n-sub"><strong>${ls.polLabel}</strong> ${ds.policy}</span></p>`;
+    }
+  }
+
+  function applyLanguage(mode) {
+    const valid = ['en', 'nl', 'zh', 'en-nl', 'en-zh', 'nl-zh'];
+    if (!valid.includes(mode)) mode = 'en';
+    currentLangMode = mode;
+    const [primary, secondary] = getLangPair(mode);
+    document.documentElement.lang = primary;
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === mode));
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.dataset.i18n;
+      const t1 = getText(primary, key);
+      if (!secondary) {
+        el.innerHTML = t1;
+      } else {
+        const t2 = getText(secondary, key);
+        if (el.dataset.i18nInline === '1') {
+          el.innerHTML = `${t1} <span class="i18n-sub-inline">/ ${t2}</span>`;
+        } else {
+          el.innerHTML = `${t1}<span class="i18n-sub">${t2}</span>`;
+        }
+      }
+    });
+    renderTierDetail();
+    try { localStorage.setItem('bmd_ebv_lang', mode); } catch (_) {}
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+  });
+
+  // Initialize from ?lang= query param or saved preference
+  const urlLang = new URLSearchParams(location.search).get('lang');
+  let initLang = 'en';
+  if (urlLang) initLang = urlLang;
+  else { try { initLang = localStorage.getItem('bmd_ebv_lang') || 'en'; } catch (_) {} }
+  applyLanguage(initLang);
+
+  document.querySelectorAll('.tier-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.tier-card').forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+      currentTier = card.dataset.tier;
+      renderTierDetail();
+    });
+  });
+
+  // ---- 2. OpenLayers Map Setup ----
+  const proj = ol.proj;
+  const fromLonLat = proj.fromLonLat;
+
+  // Base layers (omit crossOrigin so local file:// and http:// both load tiles without CORS blocks)
+  const oceanSource = new ol.source.XYZ({
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}',
+    attributions: 'Tiles &copy; Esri &mdash; GEBCO, NOAA, National Geographic, DeLorme, HERE',
+    maxZoom: 10
+  });
+  const oceanLayer = new ol.layer.Tile({
+    source: oceanSource,
+    visible: true
+  });
+
+  const graySource = new ol.source.XYZ({
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+    attributions: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+    maxZoom: 16
+  });
+  const grayLayer = new ol.layer.Tile({
+    source: graySource,
+    visible: false
+  });
+
+  const bathySource = new ol.source.TileWMS({
+    url: 'https://ows.emodnet-bathymetry.eu/wms',
+    params: { 'LAYERS': 'emodnet:mean_atlas_land', 'TILED': true, 'FORMAT': 'image/png', 'VERSION': '1.3.0' }
+  });
+  const bathyLayer = new ol.layer.Tile({
+    source: bathySource,
+    visible: false
+  });
+
+  // Live EMODnet EUSeaMap 2025 WMS overlay
+  const euseamapSource = new ol.source.TileWMS({
+    url: 'https://ows.emodnet-seabedhabitats.eu/geoserver/emodnet_view/wms',
+    params: { 'LAYERS': 'emodnet_view:eusm2025_eunis2019_800', 'TILED': true, 'TRANSPARENT': true, 'FORMAT': 'image/png' }
+  });
+  const euseamapLayer = new ol.layer.Tile({
+    source: euseamapSource,
+    visible: false,
+    opacity: 0.65
+  });
+
+  function bindTileStatus(source, statusElId, readyLabel) {
+    let loading = 0;
+    const el = document.getElementById(statusElId);
+    source.on('tileloadstart', () => {
+      loading++;
+      el.className = 'status-dot loading';
+      el.textContent = 'Loading…';
+    });
+    source.on('tileloadend', () => {
+      loading = Math.max(0, loading - 1);
+      if (loading === 0) {
+        el.className = 'status-dot ready';
+        el.textContent = readyLabel;
+      }
+    });
+    source.on('tileloaderror', () => {
+      loading = Math.max(0, loading - 1);
+      el.className = 'status-dot error';
+      el.textContent = 'Tile Error';
+    });
+  }
+  bindTileStatus(oceanSource, 'status-ocean', 'Ready');
+  bindTileStatus(bathySource, 'status-bathy', 'Live WMS');
+  bindTileStatus(euseamapSource, 'status-euseamap', 'Live WMS');
+
+  // ---- 3. Vector Data: Regional Monitoring Frameworks ----
+  const regionFeaturesData = [
+    {
+      name: 'OSPAR Region I — Arctic Waters (Iceland)',
+      tier: 'B', trend: 'declining',
+      ebv: 'Species Abundance (Marine Mammals)',
+      summary: 'QSR 2023 M3: Both Grey and Harbour seal populations show declining trends in Icelandic Arctic waters.',
+      gap: 'High-latitude offshore cetacean & winter haul-out coverage remains sparse.',
+      bat: 'Target for Tier 3 → Tier 4 iSDM abundance workflow'
+    , coords: [[[-27,62.5],[-11,62.5],[-11,68],[-27,68],[-27,62.5]]] },
+    {
+      name: 'OSPAR Region II — Greater North Sea',
+      tier: 'A', trend: 'mixed',
+      ebv: 'Species Abundance (Seals & Porpoise) + Benthic Invertebrates',
+      summary: 'QSR 2023 M3 flagship zone: Grey seals largely increasing; Harbour seals mixed with local declines. Dense ICES WGMME haul-out counts + telemetry + SCANS-IV.',
+      gap: 'Best-sampled European sea (Grade A prototype); main need is bridging coastal haul-outs to 2D at-sea density cubes.',
+      bat: 'BAT-SDM_MPAEU · BAT-CAPTAIN · BAT-temporal_trends · BAT-Policy'
+    , coords: [[[-3.5,51],[9.5,51],[9.5,61],[-3.5,61],[-3.5,51]]] },
+    {
+      name: 'OSPAR Region III — Celtic Seas',
+      tier: 'C', trend: 'increasing',
+      ebv: 'Species Abundance (Seals) + Marine Seagrass',
+      summary: 'QSR 2023 M3: Available trends point to increasing Grey seals, but southern Celtic Seas are more data-limited.',
+      gap: 'Southern Celtic Seas & offshore cetacean effort gaps between SCANS cycles (Grade B–C).',
+      bat: 'BAT-marine_habitat_diversity (Iroise) · BAT-SDM_MPAEU'
+    , coords: [[[-11.5,47.5],[-3.5,47.5],[-3.5,59.5],[-11.5,59.5],[-11.5,47.5]]] },
+    {
+      name: 'HELCOM — Baltic Sea',
+      tier: 'B', trend: 'mixed',
+      ebv: 'Species Abundance (Grey, Harbour & Ringed Seals; Baltic Porpoise)',
+      summary: 'HELCOM core indicators track Grey, Harbour, and ice-dependent Ringed seals; SAMBAH Passive Acoustic Monitoring tracks critically endangered Baltic Harbour porpoise.',
+      gap: 'Sea-ice loss disrupts Ringed seal haul-out survey baselines; strong model for PAM + count fusion.',
+      bat: 'Candidate pan-EU extension of Marine Mammal EBV cube'
+    , coords: [[[10,54],[29.5,54],[29.5,65.8],[10,65.8],[10,54]]] },
+    {
+      name: 'Mediterranean Sea (ACCOBAMS / Barcelona)',
+      tier: 'D', trend: 'gap',
+      ebv: 'Marine Seagrass (Posidonia oceanica) + Monk Seal & Cetaceans',
+      summary: 'Outside OSPAR! Hosts Posidonia oceanica seagrass (EBV #2), Bottlenose/Common dolphins (ACCOBAMS ASI), and critically sparse Mediterranean Monk Seal (Monachus monachus).',
+      gap: 'Priority Monitoring Gap (Grade C–D for mammal abundance): needs ASI + EO seagrass + eDNA/PAM integration.',
+      bat: 'BAT-Viewer (Cap de Creus) · BAT-SDM_MPAEU · VoI Gap Priority'
+    , coords: [[[-5.5,35.5],[28,35.5],[28,44.5],[-5.5,44.5],[-5.5,35.5]]] }
+  ];
+
+  const regionFeatures = regionFeaturesData.map(r => {
+    const f = new ol.Feature({
+      geometry: new ol.geom.Polygon(r.coords).transform('EPSG:4326', 'EPSG:3857'),
+      kind: 'region', ...r
+    });
+    return f;
+  });
+
+  const tierColors = {
+    A: { fill: 'rgba(15,130,117,0.20)', stroke: '#0f8275' },
+    B: { fill: 'rgba(22,102,150,0.18)', stroke: '#166696' },
+    C: { fill: 'rgba(194,106,27,0.18)', stroke: '#c26a1b' },
+    D: { fill: 'rgba(184,59,59,0.18)', stroke: '#b83b3b' }
+  };
+  const trendColors = {
+    increasing: { fill: 'rgba(15,130,117,0.22)', stroke: '#0f8275' },
+    mixed:      { fill: 'rgba(194,106,27,0.20)', stroke: '#c26a1b' },
+    declining:  { fill: 'rgba(184,59,59,0.24)', stroke: '#b83b3b' },
+    gap:        { fill: 'rgba(108,61,153,0.18)', stroke: '#6c3d99' }
+  };
+  let regionMode = 'tier';
+
+  const regionLayer = new ol.layer.Vector({
+    source: new ol.source.Vector({ features: regionFeatures }),
+    style: f => {
+      const palette = regionMode === 'tier' ? tierColors[f.get('tier')] : trendColors[f.get('trend')];
+      return new ol.style.Style({
+        fill: new ol.style.Fill({ color: palette.fill }),
+        stroke: new ol.style.Stroke({ color: palette.stroke, width: 2, lineDash: [6, 4] }),
+        text: new ol.style.Text({
+          text: f.get('name').split('—')[0].trim(),
+          font: '700 12px system-ui,sans-serif',
+          fill: new ol.style.Fill({ color: palette.stroke }),
+          stroke: new ol.style.Stroke({ color: 'rgba(255,255,255,0.9)', width: 3 })
+        })
+      });
+    }
+  });
+
+  // ---- 4. Vector Data: BMD Pilot Natura 2000 Polygons (from repo) ----
+  const pilotGeoms = [
+    {
+      name: 'Dogger Bank — NL2008001 (BMD Pilot)',
+      ebv: 'BAT-CAPTAIN + BAT-SDM_MPAEU + SCANS-IV Porpoise',
+      tier: 'A',
+      summary: 'Validated with BAT-CAPTAIN v1.0.0 across 33 EU-protected taxa (21 present) and BAT-Policy briefs. Key offshore sandbank foraging ground for seals and harbour porpoise.',
+      gap: '10% budget expansion raises protected share from ~13% to ~22% (short of 30% target) — prime testbed for connectivity-aware CAPTAIN.',
+      coords: [[[[2.7633,54.3789],[2.8985,54.6204],[2.957,54.7704],[3.0834,55.0806],[3.2112,55.3819],[3.2522,55.4809],[3.6358,55.6451],[4.2601,55.3652],[2.7633,54.3789]]]]
+    },
+    {
+      name: 'Dogger Bank — DE1003301 (German Sector)',
+      ebv: 'Cross-border MPA Connectivity + Benthic Invertebrates',
+      tier: 'A',
+      summary: 'Adjacent German Natura 2000 sector of Dogger Bank. Demonstrates transboundary MPA network connectivity across NL/DE/UK waters.',
+      gap: 'Cross-border harmonization of benthic grab & eDNA monitoring streams.',
+      coords: [[[[4.6999,55.4398],[4.2608,55.3651],[3.6376,55.6456],[4.0192,55.8101],[4.2486,55.772],[4.6999,55.4398]]]]
+    },
+    {
+      name: 'Cap de Creus Canyon — ESZZ16001 (BMD Pilot)',
+      ebv: 'Marine Seagrass (Posidonia oceanica) + Benthic Biodiversity',
+      tier: 'B',
+      summary: 'Mediterranean BMD pilot site (BAT-Viewer & BAT-Policy) with coastal Posidonia seagrass meadows and deep canyon cetacean/benthic habitats.',
+      gap: 'High-resolution EO seagrass mapping + eDNA benthic community calibration.',
+      coords: [[[[3.5961,42.234],[3.267,42.2353],[3.3325,42.32],[3.2045,42.364],[3.1749,42.435],[3.4785,42.5442],[3.5998,42.6215],[3.5961,42.234]]]]
+    }
+  ];
+  const pilotFeatures = pilotGeoms.map(p => new ol.Feature({
+    geometry: new ol.geom.MultiPolygon(p.coords).transform('EPSG:4326', 'EPSG:3857'),
+    kind: 'pilot', ...p
+  }));
+  const pilotLayer = new ol.layer.Vector({
+    source: new ol.source.Vector({ features: pilotFeatures }),
+    style: new ol.style.Style({
+      fill: new ol.style.Fill({ color: 'rgba(108,61,153,0.28)' }),
+      stroke: new ol.style.Stroke({ color: '#552b7d', width: 2.5 })
+    })
+  });
+
+  // ---- 5. Vector Data: Connectivity Corridors (CAPTAIN Use-Case) ----
+  const corridorData = [
+    {
+      name: 'Wadden Sea ↔ Dogger Bank Seal Foraging Corridor',
+      ebv: 'Marine Mammal Abundance + Habitat Connectivity',
+      tier: 'A',
+      summary: 'GPS telemetry demonstrates regular commuting of Grey and Harbour seals between Wadden Sea coastal haul-outs and offshore Dogger Bank foraging grounds.',
+      gap: 'Bridges OSPAR M3 coastal counts to offshore 2D abundance cubes; prime marine corridor for CAPTAIN + Omniscape.',
+      coords: [[6.4,53.45],[5.2,54.15],[3.7,55.1]]
+    },
+    {
+      name: 'Scottish East Coast ↔ Central North Sea Corridor',
+      ebv: 'Marine Mammal Foraging & Climate Corridor',
+      tier: 'A',
+      summary: 'Connects major UK Grey seal pupping colonies (OSPAR M5) and declining Harbour seal areas to offshore foraging reefs and sandbanks.',
+      gap: 'Testing sequential MPA protection under shifting prey/climate (dec50/dec100).',
+      coords: [[-2.1,57.5],[0.6,56.5],[3.2,55.3]]
+    },
+    {
+      name: 'Skagerrak–Kattegat–Baltic Exchange Corridor',
+      ebv: 'Cross-Convention Connectivity (OSPAR ↔ HELCOM)',
+      tier: 'B',
+      summary: 'Critical movement bottleneck linking North Sea and Baltic populations of Harbour porpoise, Harbour seal, and Grey seal.',
+      gap: 'High shipping/by-catch pressure; requires joint OSPAR–HELCOM harmonized monitoring.',
+      coords: [[8.5,57.7],[11.2,57.1],[12.5,55.5],[15.8,55.8]]
+    },
+    {
+      name: 'NW Mediterranean Seagrass & Cetacean Stepping-Stones',
+      ebv: 'Marine Seagrass (EBV #2) + Coastal Connectivity',
+      tier: 'C',
+      summary: 'Coastal Posidonia oceanica stepping-stone network linking Cap de Creus, Gulf of Lion, and Balearic Sea MPAs.',
+      gap: 'Ideal testbed for coupling Sentinel-2 seagrass distribution with ProtConn / CAPTAIN.',
+      coords: [[3.35,42.38],[3.0,40.9],[2.9,39.7]]
+    }
+  ];
+  const corridorFeatures = corridorData.map(c => new ol.Feature({
+    geometry: new ol.geom.LineString(c.coords).transform('EPSG:4326', 'EPSG:3857'),
+    kind: 'corridor', ...c
+  }));
+  const corridorLayer = new ol.layer.Vector({
+    source: new ol.source.Vector({ features: corridorFeatures }),
+    style: new ol.style.Style({
+      stroke: new ol.style.Stroke({ color: '#6c3d99', width: 3.2, lineDash: [10, 6] })
+    })
+  });
+
+  // ---- 6. Vector Data: Marine Mammal & EBV Hotspots ----
+  const hotspotsData = [
+    { name: 'Wadden Sea (NL/DE/DK)', lon: 6.4, lat: 53.45, cat: 'mammal', tier: 'A',
+      ebv: 'OSPAR M3 Flagship Haul-Out Monitoring',
+      summary: 'Longest trilateral aerial haul-out time series for Harbour & Grey seals in Europe; also key intertidal Zostera seagrass & benthic invertebrate zone.',
+      gap: 'Tier 4 reference benchmark for calibrating lower-tier regions.' },
+    { name: 'Orkney & Moray Firth (UK)', lon: -2.9, lat: 58.6, cat: 'mammal', tier: 'A',
+      ebv: 'OSPAR M3 & M5 (Grey Seal Pup Production)',
+      summary: 'Major Grey seal breeding hub alongside documented regional Harbour seal declines (QSR 2023).',
+      gap: 'Attribution of Harbour seal decline requires integrating prey, competition & telemetry layers.' },
+    { name: 'West & North Iceland (OSPAR I)', lon: -21.5, lat: 65.2, cat: 'mammal', tier: 'B',
+      ebv: 'OSPAR M3 Arctic Waters Assessment',
+      summary: 'QSR 2023 reported declining trends for both Harbour and Grey seals in Icelandic Arctic waters.',
+      gap: 'High-priority early-warning area for climate-driven Arctic regime shifts.' },
+    { name: 'Dogger Bank (Central North Sea)', lon: 3.5, lat: 55.1, cat: 'mammal', tier: 'A',
+      ebv: 'BMD Pilot: BAT-CAPTAIN + SCANS-IV Porpoise',
+      summary: 'Offshore Natura 2000 sandbank used for BAT-CAPTAIN, BAT-SDM_MPAEU, and BAT-Policy pilots; key foraging area for Harbour porpoise and seals.',
+      gap: 'Demonstrates how locking in existing MPAs + connectivity targets guides 30×30 expansion.' },
+    { name: 'Bothnian Bay (HELCOM Baltic)', lon: 22.8, lat: 64.9, cat: 'mammal', tier: 'B',
+      ebv: 'HELCOM Ringed Seal (Pusa hispida)',
+      summary: 'Primary Baltic ice-breeding stronghold for Ringed seals; highly sensitive to winter sea-ice decline.',
+      gap: 'Requires climate-coupled abundance modeling as ice-based aerial surveys lose baseline conditions.' },
+    { name: 'Baltic Proper / Hoburgs Bank (SAMBAH)', lon: 18.2, lat: 56.8, cat: 'mammal', tier: 'B',
+      ebv: 'Passive Acoustic Monitoring (Harbour Porpoise)',
+      summary: 'SAMBAH acoustic click-detector array maps the critically endangered Baltic Proper Harbour porpoise.',
+      gap: 'Template for fusing continuous PAM detection rates with periodic SCANS line transects.' },
+    { name: 'Iroise Sea (Brittany, FR)', lon: -5.05, lat: 48.4, cat: 'habitat', tier: 'B',
+      ebv: 'BAT-marine_habitat_diversity + Grey Seal & Seagrass',
+      summary: 'BMD Marine Habitat Diversity pilot area; hosts southern Grey seal haul-outs, Zostera seagrass beds, and diverse kelp/benthic communities.',
+      gap: 'Rich local data; ideal site to couple seabed heterogeneity with species abundance.' },
+    { name: 'Southern Celtic Sea Shelf', lon: -8.2, lat: 50.6, cat: 'habitat', tier: 'C',
+      ebv: 'Monitoring Gap Priority (OSPAR III)',
+      summary: 'OSPAR QSR 2023 noted more limited seal trend data in the southern Celtic Seas; high cetacean by-catch risk (OSPAR M6).',
+      gap: 'VoI Gap Priority: targeted PAM + eDNA surveys yield high uncertainty reduction.' },
+    { name: 'Cap de Creus (Catalonia, ES)', lon: 3.35, lat: 42.35, cat: 'habitat', tier: 'B',
+      ebv: 'EBV #2 Marine Seagrass + BAT-Viewer Pilot',
+      summary: 'BMD Mediterranean pilot site (ESZZ16001) combining coastal Posidonia oceanica seagrass, benthic invertebrates, and offshore cetaceans.',
+      gap: 'Demonstrates cross-EBV integration (Seagrass + Benthic + Mammals) outside OSPAR.' },
+    { name: 'Aegean Sea (Eastern Mediterranean)', lon: 25.2, lat: 37.8, cat: 'habitat', tier: 'D',
+      ebv: 'Mediterranean Monk Seal (Monachus monachus)',
+      summary: 'Core European stronghold for the endangered Mediterranean Monk Seal, plus extensive Posidonia meadows.',
+      gap: 'Critical Grade D Monitoring Gap: sparse open abundance records require camera-trap/eDNA/expert fusion.' }
+  ];
+
+  const hotspotFeatures = hotspotsData.map(h => new ol.Feature({
+    geometry: new ol.geom.Point(fromLonLat([h.lon, h.lat])),
+    kind: 'hotspot', ...h
+  }));
+  const hotspotLayer = new ol.layer.Vector({
+    source: new ol.source.Vector({ features: hotspotFeatures }),
+    style: f => {
+      const isMammal = f.get('cat') === 'mammal';
+      return new ol.style.Style({
+        image: new ol.style.Circle({
+          radius: 7.5,
+          fill: new ol.style.Fill({ color: isMammal ? '#0f8275' : '#c26a1b' }),
+          stroke: new ol.style.Stroke({ color: '#ffffff', width: 2.2 })
+        })
+      });
+    }
+  });
+
+  // ---- 7. Initialize Map ----
+  const popupEl = document.getElementById('popup');
+  const popupContent = document.getElementById('popup-content');
+  const popupCloser = document.getElementById('popup-closer');
+  const overlay = new ol.Overlay({
+    element: popupEl,
+    autoPan: { animation: { duration: 250 } }
+  });
+
+  const view = new ol.View({
+    center: fromLonLat([5.0, 52.5]),
+    zoom: 4.2,
+    minZoom: 3,
+    maxZoom: 13
+  });
+
+  const map = new ol.Map({
+    target: 'ol-map',
+    layers: [oceanLayer, grayLayer, bathyLayer, euseamapLayer, regionLayer, pilotLayer, corridorLayer, hotspotLayer],
+    overlays: [overlay],
+    view: view,
+    controls: ol.control.defaults.defaults().extend([new ol.control.ScaleLine()])
+  });
+
+  // ---- 8. Interactions: Click Popup, Hover Cursor, Coords, Zoom ----
+  function gradeBadge(tier) {
+    const cls = 'grade-' + tier.toLowerCase();
+    const mapTxt = { A: 'Tier 4 · Grade A', B: 'Tier 3 · Grade B', C: 'Tier 2 · Grade C', D: 'Tier 1 · Grade D' };
+    return `<span class="grade ${cls}">${mapTxt[tier] || tier}</span>`;
+  }
+
+  map.on('singleclick', evt => {
+    const feature = map.forEachFeatureAtPixel(evt.pixel, f => f, { hitTolerance: 6 });
+    if (!feature) {
+      popupEl.style.display = 'none';
+      overlay.setPosition(undefined);
+      return;
+    }
+    const p = feature.getProperties();
+    popupContent.innerHTML = `
+      <h4>${p.name}</h4>
+      <div style="margin-bottom:6px">${gradeBadge(p.tier)} <span class="tag" style="margin:0 0 0 4px">${p.ebv}</span></div>
+      <p><strong>Status / Context:</strong> ${p.summary}</p>
+      <p><strong>Monitoring Gap / Next Step:</strong> ${p.gap}</p>
+      ${p.bat ? `<p><strong>BMD BAT Link:</strong> <code>${p.bat}</code></p>` : ''}
+    `;
+    popupEl.style.display = 'block';
+    overlay.setPosition(evt.coordinate);
+  });
+
+  popupCloser.addEventListener('click', () => {
+    popupEl.style.display = 'none';
+    overlay.setPosition(undefined);
+  });
+
+  map.on('pointermove', evt => {
+    const hit = map.hasFeatureAtPixel(evt.pixel, { hitTolerance: 6 });
+    map.getTargetElement().style.cursor = hit ? 'pointer' : '';
+    const lonlat = proj.toLonLat(evt.coordinate);
+    document.getElementById('map-coords').textContent =
+      `Cursor: ${lonlat[1].toFixed(2)}°N, ${lonlat[0].toFixed(2)}°E`;
+  });
+
+  view.on('change:resolution', () => {
+    document.getElementById('zoom-badge').textContent = `Zoom: ${view.getZoom().toFixed(1)}`;
+  });
+
+  // ---- 9. Sidebar & Preset Controls ----
+  document.querySelectorAll('input[name="basemap"]').forEach(radio => {
+    radio.addEventListener('change', e => {
+      const val = e.target.value;
+      oceanLayer.setVisible(val === 'ocean');
+      grayLayer.setVisible(val === 'gray');
+      bathyLayer.setVisible(val === 'bathy');
+      if (val !== 'bathy') {
+        const sb = document.getElementById('status-bathy');
+        sb.className = 'status-dot';
+        sb.textContent = 'Off';
+      }
+    });
+  });
+
+  document.getElementById('toggle-euseamap').addEventListener('change', e => {
+    euseamapLayer.setVisible(e.target.checked);
+    const st = document.getElementById('status-euseamap');
+    if (!e.target.checked) { st.className = 'status-dot'; st.textContent = 'Off'; }
+  });
+  document.getElementById('euseamap-opacity').addEventListener('input', e => {
+    const val = Number(e.target.value);
+    euseamapLayer.setOpacity(val);
+    document.getElementById('euseamap-opacity-val').textContent = `${Math.round(val * 100)}%`;
+  });
+
+  document.getElementById('toggle-regions').addEventListener('change', e => regionLayer.setVisible(e.target.checked));
+  document.getElementById('toggle-hotspots').addEventListener('change', e => hotspotLayer.setVisible(e.target.checked));
+  document.getElementById('toggle-corridors').addEventListener('change', e => corridorLayer.setVisible(e.target.checked));
+  document.getElementById('toggle-pilots').addEventListener('change', e => pilotLayer.setVisible(e.target.checked));
+
+  const legendRegionsEl = document.getElementById('legend-regions');
+  const legendTemplates = {
+    tier: `
+      <span class="legend-item"><span class="swatch" style="background:rgba(15,130,117,.25);border-color:#0f8275"></span>Tier 4 / Grade A</span>
+      <span class="legend-item"><span class="swatch" style="background:rgba(22,102,150,.22);border-color:#166696"></span>Tier 3 / Grade B</span>
+      <span class="legend-item"><span class="swatch" style="background:rgba(194,106,27,.22);border-color:#c26a1b"></span>Tier 2 / Grade C</span>
+      <span class="legend-item"><span class="swatch" style="background:rgba(184,59,59,.22);border-color:#b83b3b"></span>Tier 1 / Grade D (Gap)</span>`,
+    trend: `
+      <span class="legend-item"><span class="swatch" style="background:rgba(15,130,117,.25);border-color:#0f8275"></span>Increasing</span>
+      <span class="legend-item"><span class="swatch" style="background:rgba(194,106,27,.22);border-color:#c26a1b"></span>Mixed / Local Declines</span>
+      <span class="legend-item"><span class="swatch" style="background:rgba(184,59,59,.24);border-color:#b83b3b"></span>Declining (OSPAR I)</span>
+      <span class="legend-item"><span class="swatch" style="background:rgba(108,61,153,.20);border-color:#6c3d99"></span>Outside OSPAR / Gap</span>`
+  };
+  document.querySelectorAll('input[name="region-mode"]').forEach(radio => {
+    radio.addEventListener('change', e => {
+      regionMode = e.target.value;
+      regionLayer.changed();
+      legendRegionsEl.innerHTML = legendTemplates[regionMode];
+    });
+  });
+
+  const presets = {
+    europe:   { center: [5.0, 52.5],  zoom: 4.2 },
+    northsea: { center: [3.5, 55.2],  zoom: 6.0 },
+    iceland:  { center: [-19.0, 65.0], zoom: 5.8 },
+    baltic:   { center: [19.5, 59.5], zoom: 5.4 },
+    celtic:   { center: [-6.5, 50.5], zoom: 6.0 },
+    med:      { center: [11.0, 40.5], zoom: 5.2 }
+  };
+  document.querySelectorAll('.btn-preset').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.btn-preset').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const p = presets[btn.dataset.view];
+      view.animate({ center: fromLonLat(p.center), zoom: p.zoom, duration: 550 });
+    });
+  });
+})();
+</script>
+</body>
+</html>

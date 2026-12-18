@@ -7,6 +7,8 @@ src/*/scenario_runs*/
 src/*/pilot_runs/
 src/*/policy_output/
 src/*/data/
+src/*/biodiversity_runs*/
+src/BAT-Output/output/
 
 # ---------- API response caches and unpacked packages ----------
 src/BAT-LIST-Species_Habitats/raw/*_cache/
@@ -20,7 +22,11 @@ src/BAT-LIST-Species_Habitats/raw/*.pdf
 **/*.min.js
 **/*.min.css
 src/BIO-PEMA/docs/public/css/
-src/BIO-MPA-mpaeu_map_platform-main/_extensions/
+**/_extensions/
+**/*.css
+src/BIO-MarineSDMs-main/glossary/
+src/BIO-MarineSDMs-main/figures/
+src/BIO-MarineSDMs-main/cover.png
 
 # ---------- Rendered outputs that duplicate their .qmd / .md source ----------
 src/BIO-MPA-mpaeu_map_platform-main/index.html
@@ -31,6 +37,7 @@ src/Example-BMD-SDMExample/sdm_example_files/
 # from it and the .zh.md is a translation
 docs/DOCS-policy_eu_marine_biodiversity.html
 docs/DOCS-policy_eu_marine_biodiversity.zh.md
+docs/Question_0-EU_policy.html
 
 # ---------- Logos, icons and Jekyll scaffolding ----------
 src/BIO-MPA-mpaeu_maps-main/logos/
@@ -44,6 +51,11 @@ src/BIO-PEMA/docs/_posts/2020-04-01-whats-jekyll.md
 src/BIO-PEMA/docs/404.md
 src/BIO-PEMA/docs/LICENSE.md
 src/BIO-PEMA/docs/blog.html
+src/BAT-Output/assets/
+src/BAT-Viewer/ui/assets/
+# Screenshots of the editor worktree and of this graph itself
+Worktree.png
+knowledge-graph.png
 
 # ---------- renv bootstrap ----------
 **/renv/activate.R

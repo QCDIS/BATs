@@ -303,4 +303,4 @@ Alle links zijn verzameld tijdens het onderzoek op 18 dec 2026; de volledige bro
 
 ### Gebruikte repositorycomponenten
 
-- [BAT-SDM_MPAEU](../../../../src/BAT-SDM_MPAEU/README.md), [BAT-Viewer](../../../../src/BAT-Viewer/README.md), [BAT-Policy](../../../../src/BAT-Policy/README.md), [BAT-CAPTAIN](../../../../src/BAT-CAPTAIN/README.md), [BAT-temporal_trends](../../../../src/BAT-temporal_trends/README.md), [BAT-eDNA_PEMA](../../../../src/BAT-eDNA_PEMA/README.md), [BAT-marine_habitat_diversity](../../../../src/BAT-marine_habitat_diversity/README.md), [BAT-LIST-Species_Habitats](../../../../src/BAT-LIST-Species_Habitats/README.md)
+- [BAT-SDM_MPAEU](../../../src/BAT-SDM_MPAEU/README.md), [BAT-Viewer](../../../src/BAT-Viewer/README.md), [BAT-Policy](../../../src/BAT-Policy/README.md), [BAT-CAPTAIN](../../../src/BAT-CAPTAIN/README.md), [BAT-temporal_trends](../../../src/BAT-temporal_trends/README.md), [BAT-eDNA_PEMA](../../../src/BAT-eDNA_PEMA/README.md), [BAT-marine_habitat_diversity](../../../src/BAT-marine_habitat_diversity/README.md), [BAT-LIST-Species_Habitats](../../../src/BAT-LIST-Species_Habitats/README.md)

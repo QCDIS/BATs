@@ -401,6 +401,7 @@ footer{
   <a href="#ideas" data-i18n="toc_5">5. Gaps, Tiers &amp; CAPTAIN</a>
   <a href="#questions" data-i18n="toc_6">6. Discussion Questions</a>
   <a href="#references" data-i18n="toc_7">7. References &amp; Datasets</a>
+  <a href="#abbreviations" data-i18n="toc_8">8. Abbreviations</a>
 </nav>
 
 <main>
@@ -932,8 +933,91 @@ footer{
   </div>
 </section>
 
+<!-- SECTION 8: ABBREVIATIONS -->
+<section id="abbreviations">
+  <div class="eyebrow" data-i18n="s8_eye">08 · Glossary &amp; Acronyms</div>
+  <h2 data-i18n="s8_h2">Table of Abbreviations</h2>
+  <p class="lead" data-i18n="s8_lead">Alphabetical reference of biodiversity, policy, statistical, and geospatial abbreviations used across this report and the OpenLayers map viewer.</p>
+
+  <div class="table-wrap">
+    <table class="layers-table">
+      <colgroup>
+        <col style="width:18%">
+        <col style="width:42%">
+        <col style="width:40%">
+      </colgroup>
+      <thead>
+        <tr>
+          <th data-i18n="s8_th1" data-i18n-inline="1">Abbreviation</th>
+          <th data-i18n="s8_th2" data-i18n-inline="1">Full Term</th>
+          <th data-i18n="s8_th3" data-i18n-inline="1">Role / Context</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>ACCOBAMS</code></td><td>Agreement on the Conservation of Cetaceans of the Black Sea, Mediterranean Sea and Contiguous Atlantic Area</td><td>Regional cetacean conservation agreement outside OSPAR</td></tr>
+        <tr><td><code>ACDD</code></td><td>Attribute Convention for Data Discovery</td><td>Metadata standard paired with CF-1.8 in EBV NetCDF-4 cubes</td></tr>
+        <tr><td><code>AMBI / M-AMBI</code></td><td>AZTI’s Marine Biotic Index / Multivariate AMBI</td><td>WFD/MSFD benthic invertebrate ecological quality indices</td></tr>
+        <tr><td><code>AOI</code></td><td>Area of Interest</td><td>Spatial polygon or bounding box clipped by BMD BATs</td></tr>
+        <tr><td><code>ASCOBANS</code></td><td>Agreement on the Conservation of Small Cetaceans of the Baltic, North East Atlantic, Irish and North Seas</td><td>Regional small-cetacean policy framework (incl. Harbour porpoise)</td></tr>
+        <tr><td><code>ASI</code></td><td>ACCOBAMS Survey Initiative</td><td>Synoptic Mediterranean &amp; Black Sea cetacean abundance survey</td></tr>
+        <tr><td><code>BAT</code></td><td>Biodiversity Analysis Tool</td><td>Self-contained containerized workflow tool in the BMD project</td></tr>
+        <tr><td><code>BMD</code></td><td>Biodiversity Meets Data</td><td>EU Horizon project hosting the marine, freshwater &amp; terrestrial BATs</td></tr>
+        <tr><td><code>BQI</code></td><td>Benthic Quality Index</td><td>Benthic macroinvertebrate community quality metric</td></tr>
+        <tr><td><code>CAPTAIN</code></td><td>Conservation Area Prioritization Through Artificial Intelligence</td><td>Reinforcement-learning spatial conservation prioritization framework (Silvestro et al., 2022)</td></tr>
+        <tr><td><code>CF</code></td><td>Climate and Forecast (Conventions)</td><td>NetCDF geospatial &amp; spatiotemporal metadata standard (CF-1.8)</td></tr>
+        <tr><td><code>CLC</code></td><td>CORINE Land Cover</td><td>Pan-European Copernicus terrestrial land-cover dataset</td></tr>
+        <tr><td><code>CMIP6</code></td><td>Coupled Model Intercomparison Project, Phase 6</td><td>Global climate projection suite behind Bio-ORACLE v3 &amp; MPA Europe SSPs</td></tr>
+        <tr><td><code>CrI</code></td><td>Credible Interval</td><td>Bayesian posterior uncertainty interval (e.g., 95% CrI in iSDM EBV cubes)</td></tr>
+        <tr><td><code>CRS</code></td><td>Coordinate Reference System</td><td>Spatial projection (e.g., <code>EPSG:4326</code> WGS84, <code>EPSG:3857</code> Web Mercator)</td></tr>
+        <tr><td><code>D1C2 / D1C4 / D6</code></td><td>MSFD Descriptor 1 Criteria 2 &amp; 4 / Descriptor 6</td><td>EU MSFD species abundance (D1C2), distribution (D1C4) &amp; seafloor integrity (D6)</td></tr>
+        <tr><td><code>dec50 / dec100</code></td><td>Future Climate Periods 2030–2050 / 2080–2100</td><td>MPA Europe future projection horizons in <code>BAT-SDM_MPAEU</code></td></tr>
+        <tr><td><code>DTM</code></td><td>Digital Terrain Model</td><td>Gridded seafloor elevation/bathymetry surface (EMODnet Bathymetry)</td></tr>
+        <tr><td><code>EBV</code></td><td>Essential Biodiversity Variable</td><td>GEO BON standardized state variable bridging raw observations to policy indicators</td></tr>
+        <tr><td><code>eDNA</code></td><td>Environmental DNA</td><td>Genetic metabarcoding of water/sediment samples (<code>BAT-eDNA_PEMA</code>)</td></tr>
+        <tr><td><code>EEA</code></td><td>European Environment Agency</td><td>Custodian of Natura 2000, EUNIS habitats &amp; EU biodiversity reporting</td></tr>
+        <tr><td><code>EMODnet</code></td><td>European Marine Observation and Data Network</td><td>EU marine data portal (Bathymetry, Seabed Habitats, Biology, Human Activities)</td></tr>
+        <tr><td><code>EO</code></td><td>Earth Observation</td><td>Satellite/airborne remote sensing (e.g., Sentinel-2 seagrass mapping)</td></tr>
+        <tr><td><code>EUNIS</code></td><td>European Nature Information System</td><td>Standardized European habitat &amp; species classification (EUNIS 2019/2022)</td></tr>
+        <tr><td><code>EuropaBON</code></td><td>Europa Biodiversity Observation Network</td><td>EU initiative defining 84 prioritized European EBVs and EBOCC design</td></tr>
+        <tr><td><code>EUSeaMap</code></td><td>EMODnet Broad-Scale Seabed Habitat Map</td><td>Pan-European modelled benthic habitat map (EUSeaMap 2025)</td></tr>
+        <tr><td><code>GBF</code></td><td>Kunming–Montreal Global Biodiversity Framework</td><td>Global biodiversity targets including Target 3 (30×30 + connectivity)</td></tr>
+        <tr><td><code>GBIF</code></td><td>Global Biodiversity Information Facility</td><td>Global open biodiversity occurrence repository (API v1)</td></tr>
+        <tr><td><code>GEO BON</code></td><td>Group on Earth Observations Biodiversity Observation Network</td><td>Global network coordinating EBV definitions and the EBV Data Portal</td></tr>
+        <tr><td><code>HD</code></td><td>EU Habitats Directive (92/43/EEC)</td><td>Core EU nature law (Annex I habitats; Annex II/IV protected species; Art. 17)</td></tr>
+        <tr><td><code>HELCOM</code></td><td>Baltic Marine Environment Protection Commission (Helsinki Commission)</td><td>Regional sea convention coordinating Baltic seal &amp; marine biodiversity indicators</td></tr>
+        <tr><td><code>HRL</code></td><td>High Resolution Layers</td><td>Copernicus high-resolution thematic land-cover &amp; water/wetness products</td></tr>
+        <tr><td><code>ICES</code></td><td>International Council for the Exploration of the Sea</td><td>Marine science advisory body hosting WGMME and the ICES Seal Database</td></tr>
+        <tr><td><code>IIC / PC</code></td><td>Integral Index of Connectivity / Probability of Connectivity</td><td>Graph-theoretic landscape &amp; habitat connectivity indices</td></tr>
+        <tr><td><code>iSDM</code></td><td>Integrated Species Distribution Model</td><td>Joint-likelihood model fusing structured counts with opportunistic/telemetry/EO data</td></tr>
+        <tr><td><code>JRC / DOPA</code></td><td>Joint Research Centre / Digital Observatory for Protected Areas</td><td>European Commission research centre publishing global/EU ProtConn indicators</td></tr>
+        <tr><td><code>MESS</code></td><td>Multivariate Environmental Similarity Surface</td><td>Diagnostic measuring environmental extrapolation beyond sampled space</td></tr>
+        <tr><td><code>MPA</code></td><td>Marine Protected Area</td><td>Designated marine conservation zone (Natura 2000, OSPAR MPAs, national MPAs)</td></tr>
+        <tr><td><code>MSFD</code></td><td>EU Marine Strategy Framework Directive (2008/56/EC)</td><td>EU marine policy framework aiming for Good Environmental Status (GES)</td></tr>
+        <tr><td><code>NRR</code></td><td>EU Nature Restoration Regulation (EU 2024/1991)</td><td>Binding EU restoration targets for terrestrial, freshwater &amp; marine habitats</td></tr>
+        <tr><td><code>OBIS</code></td><td>Ocean Biodiversity Information System</td><td>Global open marine biodiversity database (IOC-UNESCO, API v3)</td></tr>
+        <tr><td><code>OGC / WMS / WFS</code></td><td>Open Geospatial Consortium / Web Map Service / Web Feature Service</td><td>Open web protocols for live raster map tiles (WMS) and vector features (WFS)</td></tr>
+        <tr><td><code>OSPAR</code></td><td>Convention for the Protection of the Marine Environment of the North-East Atlantic</td><td>Regional sea convention; Indicators M3 (seals), M4 (cetaceans), M5 (pups), M6 (by-catch)</td></tr>
+        <tr><td><code>PAM</code></td><td>Passive Acoustic Monitoring</td><td>Underwater acoustic recorders detecting vocalizing cetaceans (e.g., SAMBAH)</td></tr>
+        <tr><td><code>ProtConn</code></td><td>Protected Connected Indicator</td><td>Metric quantifying how well protected area networks are connected (Saura et al., 2018)</td></tr>
+        <tr><td><code>QSR 2023</code></td><td>OSPAR Quality Status Report 2023</td><td>Latest decadal OSPAR holistic assessment of the North-East Atlantic</td></tr>
+        <tr><td><code>RL</code></td><td>Reinforcement Learning</td><td>Sequential decision-making AI paradigm used by CAPTAIN</td></tr>
+        <tr><td><code>SA</code></td><td>Species Abundance</td><td>GEO BON EBV for predicted counts over contiguous space–time units</td></tr>
+        <tr><td><code>SAMBAH</code></td><td>Static Acoustic Monitoring of the Baltic Sea Harbour Porpoise</td><td>Large-scale Baltic passive acoustic monitoring project</td></tr>
+        <tr><td><code>SCANS</code></td><td>Small Cetaceans in European Atlantic Waters and the North Sea</td><td>Multi-national synoptic aerial &amp; shipboard cetacean surveys (SCANS-I–IV)</td></tr>
+        <tr><td><code>SD</code></td><td>Standard Deviation</td><td>Spread/uncertainty metric reported per cell in ensemble &amp; EBV cubes</td></tr>
+        <tr><td><code>SDM</code></td><td>Species Distribution Model</td><td>Statistical/ML model predicting habitat suitability or occurrence probability</td></tr>
+        <tr><td><code>SSP</code></td><td>Shared Socioeconomic Pathway</td><td>CMIP6 climate-change emission scenarios (SSP1-2.6 through SSP5-8.5)</td></tr>
+        <tr><td><code>SST</code></td><td>Sea Surface Temperature</td><td>Key oceanographic environmental covariate in marine SDMs &amp; abundance models</td></tr>
+        <tr><td><code>VoI</code></td><td>Value of Information</td><td>Decision-theoretic metric prioritizing new monitoring where uncertainty reduction matters most</td></tr>
+        <tr><td><code>WFD</code></td><td>EU Water Framework Directive (2000/60/EC)</td><td>EU policy governing ecological status of inland, transitional &amp; coastal waters</td></tr>
+        <tr><td><code>WGMME</code></td><td>Working Group on Marine Mammal Ecology (ICES)</td><td>Expert group maintaining the ICES seal database and marine mammal status advice</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
 <footer>
-  <p><strong>Companion Markdown:</strong> <code>docs/Research/Marine Mammel/RESEARCH-Marine_Mammel_EBV-Gemini.md</code> · <strong>Map Engine:</strong> OpenLayers v10.4.0 with OpenStreetMap, EMODnet Bathymetry WMS, and EMODnet Seabed Habitats (EUSeaMap 2025) WMS. Regional monitoring polygons and connectivity corridors are schematic spatial envelopes for strategic orientation; Natura 2000 pilot boundaries for Dogger Bank (NL2008001, DE1003301) and Cap de Creus (ESZZ16001) use EEA boundaries from EMODnet Human Activities WFS.</p>
+  <p><strong>Companion Markdown:</strong> <code>docs/Research/RESEARCH-Marine_Mammel_EBV-Gemini.md</code> · <strong>Map Engine:</strong> OpenLayers v10.4.0 with OpenStreetMap, EMODnet Bathymetry WMS, and EMODnet Seabed Habitats (EUSeaMap 2025) WMS. Regional monitoring polygons and connectivity corridors are schematic spatial envelopes for strategic orientation; Natura 2000 pilot boundaries for Dogger Bank (NL2008001, DE1003301) and Cap de Creus (ESZZ16001) use EEA boundaries from EMODnet Human Activities WFS.</p>
 </footer>
 </main>
 </div>
@@ -973,6 +1057,7 @@ footer{
       toc_5: '5. Lacunes, Niveaus & CAPTAIN',
       toc_6: '6. Discussievragen',
       toc_7: '7. Referenties & Datasets',
+      toc_8: '8. Afkortingen',
       s1_eye: '01 · Fundament Essentiële Biodiversiteitsvariabelen (EBV)',
       s1_h2: 'Species Abundance EBV: Van Gefragmenteerde Tellingen naar Aaneengesloten Datakubussen',
       s1_lead: 'De formele GEO BON-definitie van de <strong>Species Abundance (SA)</strong> EBV (Jetz et al., 2019; Kissling et al., 2018) luidt: <em>“Voorspeld aantal individuen over aaneengesloten ruimtelijke en temporele eenheden voor de volledige verspreiding van een soortgroep.”</em>',
@@ -1087,7 +1172,11 @@ footer{
       s7_ref_h3: 'Belangrijkste Wetenschappelijke Referenties',
       s7_pol_h3: 'Zeezoogdier- &amp; EU-beleidsbeoordelingen',
       s7_tool_h3: 'Tools, Pakketten &amp; Europese Initiatieven',
-      s7_th1: 'Dataset / Live Dienst', s7_th2: 'Relevante Geprioriteerde EBV(’s)', s7_th3: 'Portaal / OGC / API-endpoint'
+      s7_th1: 'Dataset / Live Dienst', s7_th2: 'Relevante Geprioriteerde EBV(’s)', s7_th3: 'Portaal / OGC / API-endpoint',
+      s8_eye: '08 · Woordenlijst & Acroniemen',
+      s8_h2: 'Lijst van Afkortingen',
+      s8_lead: 'Alfabetisch overzicht van biodiversiteits-, beleids-, statistische en geo-afkortingen gebruikt in dit rapport en de OpenLayers-kaartverkenner.',
+      s8_th1: 'Afkorting', s8_th2: 'Volledige Term', s8_th3: 'Rol / Context'
     },
     zh: {
       hdr_eyebrow: 'Biodiversity Meets Data (BMD) · 深度研究与空间探索器',
@@ -1104,6 +1193,7 @@ footer{
       toc_5: '5. 缺口、分级与 CAPTAIN',
       toc_6: '6. 讨论议题',
       toc_7: '7. 参考文献与数据集',
+      toc_8: '8. 缩略语表',
       s1_eye: '01 · 核心生物多样性变量基础',
       s1_h2: '物种丰度 EBV：从碎片化计数到连续时空数据立方体',
       s1_lead: 'GEO BON 对<strong>物种丰度（Species Abundance, SA）</strong>EBV 的正式定义（Jetz 等, 2019；Kissling 等, 2018）为：<em>“覆盖某一物种群全球范围的、连续空间与时间单元上的个体预测数量。”</em>',
@@ -1218,7 +1308,11 @@ footer{
       s7_ref_h3: '核心科学文献',
       s7_pol_h3: '海洋哺乳动物与欧盟政策评估',
       s7_tool_h3: '工具、软件包与欧洲研究计划',
-      s7_th1: '数据集 / 在线服务', s7_th2: '对应优先 EBV', s7_th3: '门户 / OGC / API 端点'
+      s7_th1: '数据集 / 在线服务', s7_th2: '对应优先 EBV', s7_th3: '门户 / OGC / API 端点',
+      s8_eye: '08 · 术语与缩略语',
+      s8_h2: '缩略语表',
+      s8_lead: '本报告及 OpenLayers 地图浏览器中使用的生物多样性、政策、统计与地理空间缩略语按字母顺序索引。',
+      s8_th1: '缩略语', s8_th2: '英文全称', s8_th3: '作用与语境'
     }
   };
 

@@ -1,7 +1,7 @@
 # Deep Research: Prioritized EBVs, Marine Mammal Species Abundance, and Initial Ideas for BMD / EBV Workflows
 
 > [!NOTE]
-> Prepared for strategic brainstorming on the five prioritized Essential Biodiversity Variables (EBVs), marine mammal abundance monitoring (OSPAR M3 and beyond), monitoring gap analysis, uncertainty-aware EBV computation, and coupling habitat connectivity with reinforcement-learning conservation prioritization (CAPTAIN). Contextualized against the current [BATs repository](../../../README.md) for the **Biodiversity Meets Data (BMD)** project.
+> Prepared for strategic brainstorming on the five prioritized Essential Biodiversity Variables (EBVs), marine mammal abundance monitoring (OSPAR M3 and beyond), monitoring gap analysis, uncertainty-aware EBV computation, and coupling habitat connectivity with reinforcement-learning conservation prioritization (CAPTAIN). Contextualized against the current [BATs repository](../../README.md) for the **Biodiversity Meets Data (BMD)** project.
 
 ---
 
@@ -14,7 +14,7 @@ The phrase *"Predicted count of individuals over contiguous spatial and temporal
 - **Operational Goal:** Transform fragmented, heterogeneous primary biodiversity observations (structured monitoring surveys, opportunistic citizen science, museum/archive records, sensor/eDNA streams) into harmonized, model-based, policy-ready spatiotemporal data products.
 
 ### 1.2 Why Species Abundance Is Much Harder Than Species Distribution
-Moving from *occurrence* (presence/absence or habitat suitability, as produced by [BAT-SDM_MPAEU](../../../src/BAT-SDM_MPAEU/README.md)) to *predicted counts* introduces four fundamental methodological requirements:
+Moving from *occurrence* (presence/absence or habitat suitability, as produced by [BAT-SDM_MPAEU](../../src/BAT-SDM_MPAEU/README.md)) to *predicted counts* introduces four fundamental methodological requirements:
 
 1. **Effort standardization & observation process separation:** Raw counts cannot be compared across space or time without modeling sampling effort and detection probability ($p < 1$). A rise in citizen-science records often reflects more observers rather than more animals.
 2. **Availability bias (critical for marine mammals):** Individuals may be present in a grid cell yet undetectable (e.g., diving cetaceans, or seals foraging at sea during a coastal haul-out survey).
@@ -70,12 +70,12 @@ Because OSPAR only covers the **North-East Atlantic**, relying exclusively on OS
 
 The five prioritized EBVs reflect a deliberate **cross-realm** (terrestrial, freshwater, marine) and **multi-class** (Ecosystem Structure, Community Composition, Species Populations) portfolio aligned with EuropaBON's European monitoring roadmap and EU policy reporting:
 
-| # | Prioritized EBV | GEO BON EBV Class | Realm | Key Policy Drivers | Key Data Sources | Alignment with Existing [BATs](../../../README.md) |
+| # | Prioritized EBV | GEO BON EBV Class | Realm | Key Policy Drivers | Key Data Sources | Alignment with Existing [BATs](../../README.md) |
 |---|---|---|---|---|---|---|
-| 1 | **Connectivity of terrestrial ecosystem habitat types** | Ecosystem Structure | Terrestrial | EU Biodiversity Strategy 2030 (30×30 + corridors), Nature Restoration Regulation (NRR), Habitats Directive | EUNIS / CLC, Copernicus HRL, Natura 2000, JRC ProtConn | Strong synergy with [BAT-CAPTAIN](../../../src/BAT-CAPTAIN/DESCRIPTION.md) (spatial prioritization) if extended with connectivity metrics. |
-| 2 | **Ecosystem distribution of marine seagrass habitats** | Ecosystem Structure | Marine | NRR (Annex II marine habitats), MSFD D6, WFD, Habitats Directive Annex I (*1110/1120*), Blue Carbon | EMODnet Seabed Habitats / EUSeaMap, Sentinel-2 EO, national seagrass surveys (*Posidonia oceanica*, *Zostera* spp., *Cymodocea nodosa*) | Partial overlap with [BAT-marine_habitat_diversity](../../../src/BAT-marine_habitat_diversity/README.md) & [BAT-SDM_MPAEU](../../../src/BAT-SDM_MPAEU/README.md) (habitat & species distribution). |
-| 3 | **Community composition of benthic invertebrates** | Community Composition | Marine & Freshwater | MSFD D6 (seafloor integrity), WFD (AMBI / M-AMBI / BQI ecological quality ratios) | EMODnet Biology, OBIS, national WFD/MSFD grab surveys, **eDNA metabarcoding** | **Direct match** with [BAT-eDNA_PEMA](../../../src/BAT-eDNA_PEMA/README.md) (`edna_biodiversity.py`) and [BAT-temporal_trends](../../../src/BAT-temporal_trends/README.md) (turnover, Shannon/Simpson, effort-standardized richness). |
-| 4 | **Distribution of Freshwater habitats** | Ecosystem Structure | Freshwater | WFD, Habitats Directive Annex I, NRR (free-flowing rivers & wetlands) | EU-Hydro, HydroATLAS, Copernicus Water & Wetness / Riparian Zones | Matches BMD Freshwater BATs noted in [BMD-Slack.md](../../../BMD-Slack.md) (freshwater habitat diversity & river network characteristics). |
+| 1 | **Connectivity of terrestrial ecosystem habitat types** | Ecosystem Structure | Terrestrial | EU Biodiversity Strategy 2030 (30×30 + corridors), Nature Restoration Regulation (NRR), Habitats Directive | EUNIS / CLC, Copernicus HRL, Natura 2000, JRC ProtConn | Strong synergy with [BAT-CAPTAIN](../../src/BAT-CAPTAIN/DESCRIPTION.md) (spatial prioritization) if extended with connectivity metrics. |
+| 2 | **Ecosystem distribution of marine seagrass habitats** | Ecosystem Structure | Marine | NRR (Annex II marine habitats), MSFD D6, WFD, Habitats Directive Annex I (*1110/1120*), Blue Carbon | EMODnet Seabed Habitats / EUSeaMap, Sentinel-2 EO, national seagrass surveys (*Posidonia oceanica*, *Zostera* spp., *Cymodocea nodosa*) | Partial overlap with [BAT-marine_habitat_diversity](../../src/BAT-marine_habitat_diversity/README.md) & [BAT-SDM_MPAEU](../../src/BAT-SDM_MPAEU/README.md) (habitat & species distribution). |
+| 3 | **Community composition of benthic invertebrates** | Community Composition | Marine & Freshwater | MSFD D6 (seafloor integrity), WFD (AMBI / M-AMBI / BQI ecological quality ratios) | EMODnet Biology, OBIS, national WFD/MSFD grab surveys, **eDNA metabarcoding** | **Direct match** with [BAT-eDNA_PEMA](../../src/BAT-eDNA_PEMA/README.md) (`edna_biodiversity.py`) and [BAT-temporal_trends](../../src/BAT-temporal_trends/README.md) (turnover, Shannon/Simpson, effort-standardized richness). |
+| 4 | **Distribution of Freshwater habitats** | Ecosystem Structure | Freshwater | WFD, Habitats Directive Annex I, NRR (free-flowing rivers & wetlands) | EU-Hydro, HydroATLAS, Copernicus Water & Wetness / Riparian Zones | Matches BMD Freshwater BATs noted in [BMD-Slack.md](../../BMD-Slack.md) (freshwater habitat diversity & river network characteristics). |
 | 5 | **Species Abundance of Marine Mammals** | Species Populations | Marine | MSFD D1C2/D1C4, OSPAR M3/M4/M5, HELCOM, Habitats Directive Annex II/IV | ICES WGMME seal database, SCANS-IV, ACCOBAMS ASI, PAM, telemetry, OBIS/GBIF | **Major opportunity** — current BATs model *suitability* (`BAT-SDM_MPAEU`) and *occurrence/community trends* (`BAT-temporal_trends`), not yet true spatiotemporal *abundance cubes*. |
 
 ---
@@ -128,7 +128,7 @@ flowchart LR
 ---
 
 ### Idea C: Habitat Connectivity + CAPTAIN — A High-Value Research & Tooling Opportunity
-Combining **Habitat Connectivity** with **CAPTAIN** is genuinely exciting — and our own validation of [BAT-CAPTAIN](../../../src/BAT-CAPTAIN/DESCRIPTION.md) reveals *exactly* why this combination is the right direction:
+Combining **Habitat Connectivity** with **CAPTAIN** is genuinely exciting — and our own validation of [BAT-CAPTAIN](../../src/BAT-CAPTAIN/DESCRIPTION.md) reveals *exactly* why this combination is the right direction:
 
 1. **What we learned from `BAT-CAPTAIN` v1.0.0 validation:**
    - On static habitat-suitability grids (fixed maps, no connectivity/dispersal dynamics), simple **greedy-complementarity** rules actually met species targets for *more* species than CAPTAIN's pretrained RL policies (22.6 vs. 16.1 of 30 species on the synthetic sample).
@@ -146,19 +146,19 @@ Combining **Habitat Connectivity** with **CAPTAIN** is genuinely exciting — an
   - Marine mammal haul-out-to-foraging corridors (EBV #5).
 
 > [!WARNING]
-> **Licensing note on CAPTAIN:** Upstream CAPTAIN v0.1.15 carries a **CC BY-NC-ND** (Non-Commercial, No-Derivatives) license (documented in [BAT-CAPTAIN/DESCRIPTION.md](../../../src/BAT-CAPTAIN/DESCRIPTION.md)). For operational public/EU deployment or derivative RL retraining with connectivity rewards, either coordinate licensing with the CAPTAIN authors (Silvestro et al.) or benchmark alongside open-licensed alternatives such as `prioritizr` (MIT) or a clean-room RL/GNN implementation.
+> **Licensing note on CAPTAIN:** Upstream CAPTAIN v0.1.15 carries a **CC BY-NC-ND** (Non-Commercial, No-Derivatives) license (documented in [BAT-CAPTAIN/DESCRIPTION.md](../../src/BAT-CAPTAIN/DESCRIPTION.md)). For operational public/EU deployment or derivative RL retraining with connectivity rewards, either coordinate licensing with the CAPTAIN authors (Silvestro et al.) or benchmark alongside open-licensed alternatives such as `prioritizr` (MIT) or a clean-room RL/GNN implementation.
 
 ---
 
 ### Idea D: Additional Strategic Ideas Worth Pitching
-1. **Positioning the "Open 5th Marine BAT" (from [BMD-Slack.md](../../../BMD-Slack.md)):**
+1. **Positioning the "Open 5th Marine BAT" (from [BMD-Slack.md](../../BMD-Slack.md)):**
    - Marine BATs 1–4 already cover SDM suitability, temporal trends, habitat diversity, and eDNA. The open **5th Marine BAT** could be either:
      - **Option 1:** *Accuracy-Tiered Marine EBV Abundance & Monitoring Gap BAT* (piloted on OSPAR M3 seals + SCANS-IV harbour porpoise, outputting CF-compliant `ebvcube` NetCDF + uncertainty + VoI gap maps), **or**
      - **Option 2:** *Connected Climate-Smart Conservation Prioritization BAT* (extending `BAT-CAPTAIN` with Omniscape/ProtConn connectivity and SSP climate corridors).
 2. **Multi-Modal Sensor Fusion for Data-Deficient Cells:**
    - Combine traditional surveys with **eDNA** (`BAT-eDNA_PEMA` for benthic invertebrates & elusive marine mammals), **Passive Acoustic Monitoring (PAM)** (continuous cetacean presence/click-rate density between SCANS years), and **Earth Observation** (Sentinel-2 for coastal seagrass extent; VHR satellite/drone imagery for seal haul-outs).
 3. **Standardized "EBV Cube $\rightarrow$ Policy Indicator" Bridge:**
-   - Extend [BAT-Policy](../../../src/BAT-Policy/README.md) so it ingests standardized `ebvcube` NetCDF files and automatically produces MSFD D1C2/D6 status, OSPAR M3 trends, Habitats Directive Art. 17 summaries, Nature Restoration Regulation targets, and GBF Target 3 (30% area + ProtConn connectivity) — closing the loop from raw data to policy brief.
+   - Extend [BAT-Policy](../../src/BAT-Policy/README.md) so it ingests standardized `ebvcube` NetCDF files and automatically produces MSFD D1C2/D6 status, OSPAR M3 trends, Habitats Directive Art. 17 summaries, Nature Restoration Regulation targets, and GBF Target 3 (30% area + ProtConn connectivity) — closing the loop from raw data to policy brief.
 
 ---
 
@@ -208,13 +208,13 @@ Combining **Habitat Connectivity** with **CAPTAIN** is genuinely exciting — an
 | **Copernicus Land Monitoring Service (CLC, HRL, Water & Wetness, Riparian Zones)** | Terrestrial habitat connectivity & freshwater habitat distribution | https://land.copernicus.eu/ |
 | **EU-Hydro & HydroATLAS** | Freshwater habitat distribution & river network connectivity | https://land.copernicus.eu/en/products/eu-hydro · https://www.hydrosheds.org/hydroatlas |
 | **JRC DOPA / ProtConn Indicator** | Protected area connectivity (Target 3 / 30×30) | https://dopa.jrc.ec.europa.eu/ |
-| **BMD Repository Dataset Inventory** | All BAT endpoints, bundled AOIs & protected lists | [DATASET.md](../../../DATASET.md) |
+| **BMD Repository Dataset Inventory** | All BAT endpoints, bundled AOIs & protected lists | [DATASET.md](../../DATASET.md) |
 
 ### 6.4 Useful Tools, R/Python Packages & European Initiatives
 - **EBV Data Cubes (`ebvcube` R package & spec):** https://github.com/EBVcube/ebvcube
 - **Integrated SDMs & Spatiotemporal Abundance:** [`sdmTMB`](https://pbs-assess.github.io/sdmTMB/) · [`PointedSDMs`](https://github.com/PhilipMostert/PointedSDMs) · [`R-INLA`](https://www.r-inla.org/) · [`obissdm`](https://github.com/iobis/mpaeu_msdm)
 - **Habitat Connectivity Modeling:** [`Circuitscape`](https://circuitscape.org/) · [`Omniscape.jl`](https://docs.circuitscape.org/Omniscape.jl/latest/) · [`Makurhini`](https://connectscape.github.io/Makurhini/) (ProtConn, IIC, PC) · [`Graphab`](https://sourcesup.renater.fr/www/graphab/en/home.html)
-- **Conservation Prioritization:** [`CAPTAIN`](https://github.com/captain-project/captain-project) (see [BAT-CAPTAIN](../../../src/BAT-CAPTAIN/DESCRIPTION.md)) · [`prioritizr`](https://prioritizr.net/) (open-source MILP alternative with boundary/connectivity penalties)
+- **Conservation Prioritization:** [`CAPTAIN`](https://github.com/captain-project/captain-project) (see [BAT-CAPTAIN](../../src/BAT-CAPTAIN/DESCRIPTION.md)) · [`prioritizr`](https://prioritizr.net/) (open-source MILP alternative with boundary/connectivity penalties)
 - **European Biodiversity Monitoring & Research Projects:**
   - **EuropaBON** (84 prioritized European EBVs & EBOCC design): https://europabon.org/
   - **MARCO-BOLO** (Marine coastal biodiversity observations & megafauna predictors): https://marcobolo-project.eu/

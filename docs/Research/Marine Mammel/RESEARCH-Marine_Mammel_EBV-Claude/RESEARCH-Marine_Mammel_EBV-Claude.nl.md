@@ -121,6 +121,90 @@ De vijf prioriteiten zijn niet één soort taak. Zeehonden hebben een nieuw *abu
 
 Het meest onderscheidende idee is CAPTAIN niet te gebruiken om beschermde gebieden te kiezen, maar om informatie te prijzen: te vragen welke niveauverhoging, in welke eenheid, beslissingen het meest verandert. Dat verbindt EBV-productie, monitoringontwerp en beleidsdoelen (OSPAR M-3, NHV, GBF-doel 3) op een manier die geen hier beoordeelde bron tot nu toe heeft gedaan. Het moet worden gepresenteerd als een onderzoeksvoorstel, niet als een gevalideerde methode.
 
+## Afkortingen
+
+Afkortingen die in dit rapport en in de interactieve kaart worden gebruikt, in alfabetische volgorde. Officiële namen blijven in het Engels.
+
+| Afkorting | Betekenis |
+|---|---|
+| ACCOBAMS | Agreement on the Conservation of Cetaceans of the Black Sea, Mediterranean Sea and contiguous Atlantic area |
+| ACDD | Attribute Convention for Data Discovery |
+| AMBER | Adaptive Management of Barriers in European Rivers (atlas van barrières) |
+| AMBI | AZTI Marine Biotic Index |
+| AOI | Interessegebied |
+| API | Programmeerinterface |
+| ARMS-MBON | Autonomous Reef Monitoring Structures – Marine Biodiversity Observation Network |
+| AU | Beoordelingseenheid (OSPAR-beoordelingsgebied voor zeehonden) |
+| BAT | Biodiversiteitsanalysetool (BMD) |
+| BH2 | OSPAR-indicator voor bodemhabitats: toestand van bodemgemeenschappen |
+| BMD | Biodiversity Meets Data (Horizon Europe-project) |
+| BQI | Benthische kwaliteitsindex |
+| CAPTAIN | Conservation Area Prioritization Through Artificial INtelligence |
+| CBD | Verdrag inzake biologische diversiteit |
+| CEMP | Coordinated Environmental Monitoring Programme (OSPAR) |
+| CF | Climate and Forecast metadata conventions (netCDF) |
+| CI | Betrouwbaarheids- of geloofwaardigheidsinterval |
+| CLC | CORINE Land Cover |
+| CLMS | Copernicus Land Monitoring Service |
+| COI | Cytochroom-c-oxidase subeenheid I (DNA-barcodegen) |
+| CORINE | Coordination of Information on the Environment |
+| CWSS | Common Wadden Sea Secretariat |
+| D1C2 | KRM-descriptor 1, criterium 2: populatieomvang |
+| DOPA | Digital Observatory for Protected Areas (JRC) |
+| DSM | Dichtheidsoppervlaktemodel |
+| EBV | Essentiële biodiversiteitsvariabele |
+| ECA | Equivalent verbonden oppervlak |
+| EEA | Europees Milieuagentschap |
+| EEZ | Exclusieve economische zone |
+| EMODnet | European Marine Observation and Data Network |
+| EOV | Essentiële oceaanvariabele |
+| EQR | Ecologische kwaliteitsratio (KRW) |
+| EU | Europese Unie |
+| EUNIS | European Nature Information System (habitat classification) |
+| EuropaBON | Europa Biodiversity Observation Network |
+| GBF | Mondiaal biodiversiteitskader van Kunming-Montreal |
+| GBIF | Global Biodiversity Information Facility |
+| GEBCO | General Bathymetric Chart of the Oceans |
+| GEO BON | Group on Earth Observations Biodiversity Observation Network |
+| GES | Goede milieutoestand (KRM) |
+| GLWD | Global Lakes and Wetlands Database |
+| GSW | Global Surface Water (JRC) |
+| HD | Habitatrichtlijn (92/43/EEG) |
+| HELCOM | Baltic Marine Environment Protection Commission (Helsinki Commission) |
+| HRL | High Resolution Layer (Copernicus) |
+| ICES | International Council for the Exploration of the Sea |
+| IMR | Instituut voor Marien Onderzoek (Noorwegen) |
+| IUCN | International Union for Conservation of Nature |
+| JRC | Gemeenschappelijk Centrum voor Onderzoek (Europese Commissie) |
+| JSDM | Gezamenlijk soortverspreidingsmodel |
+| MMU | Minimale karteringseenheid |
+| MPA | Beschermd zeegebied |
+| MSFD | Kaderrichtlijn Mariene Strategie (KRM, 2008/56/EG) |
+| NM | Zeemijl |
+| NPWS | National Parks and Wildlife Service (Ireland) |
+| NRR | Natuurherstelverordening (EU 2024/1991) |
+| NWES | Noordwest-Europees Plat |
+| OBIS | Ocean Biodiversity Information System |
+| OGC | Open Geospatial Consortium |
+| OSPAR | Verdrag inzake de bescherming van het mariene milieu in het noordoostelijk deel van de Atlantische Oceaan (Oslo–Parijs) |
+| PC | Connectiviteitskans |
+| ProtConn | Indicator voor beschermd en verbonden land (ProtConn) |
+| QSR | Quality Status Report (OSPAR) |
+| SCANS | Small Cetaceans in European Atlantic waters and the North Sea (survey) |
+| SCOS | Special Committee on Seals (UK) |
+| SD | Standaardafwijking |
+| SDM | Soortverspreidingsmodel |
+| SEG | Seal Expert Group (HELCOM) |
+| SMU | Seal Management Unit (UK) |
+| SSP | Shared Socioeconomic Pathway (klimaatscenario) |
+| TSEG | Trilateral Seal Expert Group (Wadden Sea) |
+| UK | Verenigd Koninkrijk |
+| VLIZ | Vlaams Instituut voor de Zee |
+| WFD | Kaderrichtlijn Water (KRW, 2000/60/EG) |
+| WGMME | ICES Working Group on Marine Mammal Ecology |
+| WISE | Water Information System for Europe |
+| WMS | Web Map Service (OGC standard) |
+
 ## Referenties, datasets en bronnen
 
 Alle links zijn verzameld tijdens het onderzoek op 18 dec 2026; de volledige bronnenlijsten per onderwerp staan in [research_notes/](research_notes/). Items gemarkeerd met † konden tijdens het onderzoek niet worden geopend (HTTP 403 of betaalmuur) en zijn alleen via fragmenten gebruikt.

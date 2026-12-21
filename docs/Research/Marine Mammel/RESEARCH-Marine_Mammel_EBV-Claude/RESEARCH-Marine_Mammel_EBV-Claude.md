@@ -121,6 +121,90 @@ The five priorities are not one kind of task. Seals need a new *abundance model*
 
 The most distinctive idea is to use CAPTAIN not to choose protected areas but to price information: to ask which tier upgrade, in which unit, changes decisions most. That links EBV production, monitoring design and policy targets (OSPAR M-3, NRR, GBF Target 3) in a way no source reviewed here has yet done. It should be presented as a research proposal, not a validated method.
 
+## Abbreviations
+
+Abbreviations used in this report and in the interactive map, in alphabetical order.
+
+| Abbreviation | Meaning |
+|---|---|
+| ACCOBAMS | Agreement on the Conservation of Cetaceans of the Black Sea, Mediterranean Sea and contiguous Atlantic area |
+| ACDD | Attribute Convention for Data Discovery |
+| AMBER | Adaptive Management of Barriers in European Rivers (barrier atlas) |
+| AMBI | AZTI Marine Biotic Index |
+| AOI | Area of interest |
+| API | Application programming interface |
+| ARMS-MBON | Autonomous Reef Monitoring Structures – Marine Biodiversity Observation Network |
+| AU | Assessment Unit (OSPAR seal assessment area) |
+| BAT | Biodiversity Analysis Tool (BMD) |
+| BH2 | OSPAR benthic habitat indicator: condition of benthic habitat communities |
+| BMD | Biodiversity Meets Data (Horizon Europe project) |
+| BQI | Benthic Quality Index |
+| CAPTAIN | Conservation Area Prioritization Through Artificial INtelligence |
+| CBD | Convention on Biological Diversity |
+| CEMP | Coordinated Environmental Monitoring Programme (OSPAR) |
+| CF | Climate and Forecast metadata conventions (netCDF) |
+| CI | Confidence or credible interval |
+| CLC | CORINE Land Cover |
+| CLMS | Copernicus Land Monitoring Service |
+| COI | Cytochrome c oxidase subunit I (DNA barcode gene) |
+| CORINE | Coordination of Information on the Environment |
+| CWSS | Common Wadden Sea Secretariat |
+| D1C2 | MSFD Descriptor 1, criterion 2: population abundance |
+| DOPA | Digital Observatory for Protected Areas (JRC) |
+| DSM | Density surface model |
+| EBV | Essential Biodiversity Variable |
+| ECA | Equivalent Connected Area |
+| EEA | European Environment Agency |
+| EEZ | Exclusive economic zone |
+| EMODnet | European Marine Observation and Data Network |
+| EOV | Essential Ocean Variable |
+| EQR | Ecological Quality Ratio (WFD) |
+| EU | European Union |
+| EUNIS | European Nature Information System (habitat classification) |
+| EuropaBON | Europa Biodiversity Observation Network |
+| GBF | Kunming-Montreal Global Biodiversity Framework |
+| GBIF | Global Biodiversity Information Facility |
+| GEBCO | General Bathymetric Chart of the Oceans |
+| GEO BON | Group on Earth Observations Biodiversity Observation Network |
+| GES | Good Environmental Status (MSFD) |
+| GLWD | Global Lakes and Wetlands Database |
+| GSW | Global Surface Water (JRC) |
+| HD | Habitats Directive (92/43/EEC) |
+| HELCOM | Baltic Marine Environment Protection Commission (Helsinki Commission) |
+| HRL | High Resolution Layer (Copernicus) |
+| ICES | International Council for the Exploration of the Sea |
+| IMR | Institute of Marine Research (Norway) |
+| IUCN | International Union for Conservation of Nature |
+| JRC | Joint Research Centre (European Commission) |
+| JSDM | Joint species distribution model |
+| MMU | Minimum mapping unit |
+| MPA | Marine protected area |
+| MSFD | Marine Strategy Framework Directive (2008/56/EC) |
+| NM | Nautical mile |
+| NPWS | National Parks and Wildlife Service (Ireland) |
+| NRR | Nature Restoration Regulation (EU 2024/1991) |
+| NWES | North-West European Shelf |
+| OBIS | Ocean Biodiversity Information System |
+| OGC | Open Geospatial Consortium |
+| OSPAR | Convention for the Protection of the Marine Environment of the North-East Atlantic (Oslo–Paris) |
+| PC | Probability of Connectivity |
+| ProtConn | Protected Connected land indicator |
+| QSR | Quality Status Report (OSPAR) |
+| SCANS | Small Cetaceans in European Atlantic waters and the North Sea (survey) |
+| SCOS | Special Committee on Seals (UK) |
+| SD | Standard deviation |
+| SDM | Species distribution model |
+| SEG | Seal Expert Group (HELCOM) |
+| SMU | Seal Management Unit (UK) |
+| SSP | Shared Socioeconomic Pathway (climate scenario) |
+| TSEG | Trilateral Seal Expert Group (Wadden Sea) |
+| UK | United Kingdom |
+| VLIZ | Flanders Marine Institute (Vlaams Instituut voor de Zee) |
+| WFD | Water Framework Directive (2000/60/EC) |
+| WGMME | ICES Working Group on Marine Mammal Ecology |
+| WISE | Water Information System for Europe |
+| WMS | Web Map Service (OGC standard) |
+
 ## References, datasets and resources
 
 All links were collected during the research on 18 Dec 2026; the full per-topic source lists are in [research_notes/](research_notes/). Items marked † could not be opened during the research (HTTP 403 or paywall) and were used only through excerpts.

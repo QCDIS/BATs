@@ -35,7 +35,7 @@ MODES = [
     ("en nl", "English + Nederlands"), ("en zh", "English + 简体中文"), ("nl zh", "Nederlands + 简体中文"),
 ]
 TOC_KEYS = ["species-abundance", "seals-are", "four-habitat", "what-the-bats", "gap-maps", "initial-thoughts",
-            "conclusion", "references"]
+            "conclusion", "abbreviations", "references"]
 
 
 # ---------------------------------------------------------------- strings
@@ -304,7 +304,7 @@ function relabel(){
   });
   document.querySelectorAll('[data-i18n-title]').forEach(e=>{ e.title = P(e.dataset.i18nTitle); });
   document.querySelectorAll('img.legend[data-layer-id]').forEach(e=>{ e.alt = P('layer.'+e.dataset.layerId+'.title'); });
-  document.title = (TITLES[shown()[0]] || TITLES.en) + ' — ' + P('page.title_suffix');
+  document.title = PAGE_TITLE;  // the tab always shows the file name
 }
 function setLang(mode){
   const ls = mode.split(' ').filter(l=>LANGS.includes(l));
@@ -770,6 +770,7 @@ TEMPLATE = """<!DOCTYPE html>
 <script>
 const I18N = %%I18N%%;
 const TITLES = %%TITLES%%;
+const PAGE_TITLE = %%PAGE_TITLE_JS%%;
 %%LAYERS_JS%%
 %%I18N_JS%%
 %%APP_JS%%</script>
@@ -786,7 +787,8 @@ def main():
     modes = "".join(f'<option value="{v}">{html.escape(lbl)}</option>' for v, lbl in MODES)
     js_ui = {l: UI[l] for l in LANGS}
     rep = {
-        "TITLE_TEXT": html.escape(titles["en"]) + " — " + UI["en"]["page.title_suffix"],
+        "TITLE_TEXT": html.escape(DST.name),  # tab title = file name
+        "PAGE_TITLE_JS": json.dumps(DST.name),
         "OLV": OL_VERSION, "CSS": expand_css(CSS), "BASE": BASE,
         "TITLE": spans({l: html.escape(titles[l]) for l in LANGS}),
         "LEAD": T("hero.lead"), "META": T("hero.meta"),

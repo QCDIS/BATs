@@ -12,7 +12,7 @@ the script pairs them block by block and stops with an error naming the first bl
 A missing translation falls back to English with a warning.
 
 Usage (needs markdown and beautifulsoup4):
-    python "docs/Research/Marine Mammel/RESEARCH-Marine_Mammel_EBV-Claude/build_html.py"
+    python "docs/Research/RESEARCH-Marine_Mammel_EBV-Claude/build_html.py"
 """
 import html
 import json

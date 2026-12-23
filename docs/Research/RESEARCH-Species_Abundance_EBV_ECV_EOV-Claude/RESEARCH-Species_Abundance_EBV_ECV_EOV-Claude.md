@@ -6,6 +6,8 @@ As of 21 December 2026, the GEO BON Species Abundance EBV is precisely defined b
 
 This report is based on six research notes compiled on 21 December 2026 and on an earlier marine-mammal EBV study. Statements with an inline citation are verified facts from the cited source. Paragraphs or sentences that begin with **Inference:** are the author's reasoning from those facts. Paragraphs that begin with **Proposal:** are new ideas, not published standards. Items marked **(unverified)** come from background knowledge or search snippets that the notes could not confirm against a primary source; check them before reuse. Where sources conflict, both values are given.
 
+The species catalogue was added on 23 December 2026 from four further research notes, one each for marine mammals and turtles, birds, fish and marine invertebrates, and land and freshwater species. Some of its sources were read only as abstracts, agency pages or press releases; the notes say which.
+
 ## Key findings
 
 - The Species Abundance EBV is defined as the "predicted count of individuals over contiguous spatial and temporal units addressing the global extent of a species group", and the definition was unchanged on 21 December 2026 ([GEO BON](https://geobon.org/ebvs/what-are-ebvs/)).
@@ -16,6 +18,7 @@ This report is based on six research notes compiled on 21 December 2026 and on a
 - GOOS lists 36 EOVs, 12 of them in Biology and Ecosystems. Eleven of the 12 BioEco specification sheets were published between October and December 2026; the marine mammal sheet is still a draft (v2.1, June 2026) ([OceanExpert doclist 168](https://oceanexpert.org/doclist/168)).
 - The GCOS Marine Habitats ECV is the union of four BioEco EOVs, and the Plankton ECV combines two. Animal abundance has no ECV ([Martín Míguez et al. 2026](https://doi.org/10.3389/fmars.2026.1737002)).
 - No framework publishes GCOS-style numeric requirements for any EBV or BioEco EOV abundance variable. This absence is itself the main monitoring-gap finding.
+- A species catalogue covers 174 species in 14 tables, from cetaceans and fish stocks to bats and butterflies. Only a few, mainly European cetaceans and the Mediterranean loggerhead turtle, have modelled density with uncertainty; most others have national totals, stock biomass or index values ([SCANS-IV](https://www.tiho-hannover.de/fileadmin/57_79_terr_aqua_Wildtierforschung/79_Buesum/downloads/Berichte/20230928_SCANS-IV_Report_FINAL.pdf); [DiMatteo et al. 2022](https://doi.org/10.3389/fmars.2022.930412)).
 
 ## The Species Abundance EBV is defined but still an empty slot
 
@@ -70,9 +73,315 @@ EBVCube metadata has **no dedicated uncertainty slot**. Producers add uncertaint
 
 The bird and butterfly series also show how much headlines depend on baseline years: the farmland bird decline was reported as −36%, then −40%, then −42% across successive editions ([EEA](https://www.eea.europa.eu/en/analysis/indicators/common-bird-index-in-europe)). **Inference:** EBV metadata must record baseline years explicitly. The marine examples (SCANS density surfaces, CPR gridded layers) are the natural candidates for the first marine Species Abundance EBV cubes.
 
+This table summarises groups. The [species catalogue](#species-catalogue-which-important-species-are-counted-and-in) lists 174 single species with their latest estimates.
+
 ### Recent infrastructure still lacks an abundance pipeline
 
 BON in a Box became a published platform in 2026. Its pipelines turn raw data into EBVs and indicators and must be open, API-driven and auditable ([Gonzalez et al. 2026](https://academic.oup.com/bioscience/article/76/4/345/8424339)). Its SDM pipeline feeds the Species Habitat Index, but the notes found no abundance pipeline. BioDT (2022–2025) built ten prototype digital twins, including real-time bird monitoring ([PMC12864969](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12864969/)). EuropaBON's workflow templates cover abundance for wetland, terrestrial and migratory birds, commercial and migratory fishes, selected mammals, butterflies, vectors and pests, but not marine mammals ([Zenodo 10680436](https://zenodo.org/records/10680436)).
+
+## Species catalogue: which important species are counted, and in which unit
+
+No single list defines "important species". This catalogue uses an explicit rule. A species is included if it is listed in EU nature, fisheries or invasive-species law, used in an OSPAR, HELCOM or EU indicator, assessed by a standing body such as ICES or NAMMCO, or widely used worldwide as a flagship for abundance monitoring. The result is 174 species: a broad selection, not a complete inventory. All sources were read on 23 December 2026; the full notes, with more populations, conflicts and unverified items, are in the `research_notes/species_*.md` files.
+
+Three rules apply to every table below:
+
+- **Units never mix.** Individuals, mature individuals, breeding pairs, nests, pups, tonnes and index values cannot be added or compared.
+- **Different areas are not a trend.** Two numbers for one species usually describe different populations, seasons or survey areas.
+- **A scientific name that is a link opens that species on the [map](#map-viewer).** The map shows reported records, not abundance.
+
+| Group | Species listed | What is usually measured | Main programmes | Distance from an EBV cube |
+|---|---|---|---|---|
+| [Whales, dolphins and porpoises](#whales-dolphins-and-porpoises-close-to-the-ebv-definition-in) | 19 | Individuals with uncertainty | SCANS, ACCOBAMS survey, NASS | Close: density surfaces exist |
+| [Seals and other marine mammals](#seals-and-other-marine-mammals-counts-pups-and-individuals-a) | 10 | Counts, pups or modelled individuals | SMRU, Wadden Sea, HELCOM, WGHARP | Medium: assessment units, not grids |
+| [Sea turtles](#sea-turtles-mostly-nests-with-one-open-density-grid) | 5 | Nests or nesting females | National beach programmes | Medium: one open density grid |
+| [Birds](#birds-the-best-documented-group) | 45 | Mature individuals, pairs or index | PECBMS, Art. 12, waterbird counts, seabird censuses | Medium in Europe; eBird is closer |
+| [Fish](#fish-well-assessed-but-in-tonnes-per-stock) | 27 | Spawning biomass, recruitment or index | ICES, ICCAT | Far: stock units and tonnes |
+| [Seabed animals, seagrasses and plankton](#seabed-animals-seagrasses-and-plankton-area-and-density-repl) | 15 | Density, area, cover or biomass | ICES, CPR, OSPAR, CCAMLR | Mixed: plankton close, reefs far |
+| [Land and freshwater species](#land-and-freshwater-animals-numbers-for-large-mammals-indice) | 53 | Individuals for large mammals; index for the rest | Art. 17, LCIE, butterfly and bat schemes | Far, except where counts have a design |
+
+### Whales, dolphins and porpoises: close to the EBV definition in Europe
+
+SCANS-IV figures come from the [2022 survey report](https://www.tiho-hannover.de/fileadmin/57_79_terr_aqua_Wildtierforschung/79_Buesum/downloads/Berichte/20230928_SCANS-IV_Report_FINAL.pdf); it did not cover waters west of Scotland or west and south of Ireland. Mediterranean figures come from the 2018 ACCOBAMS survey ([Panigada et al. 2024](https://doi.org/10.3389/fmars.2023.1270513)) and are not corrected for missed animals unless stated. Iceland and Faroes figures come from the [NAMMCO workbook](https://nammco.no/wp-content/uploads/2021/03/best-abundance-estimate_all-species-_all-surveys_updated140321-gd.xlsx). All are individuals; brackets give the coefficient of variation (CV) or a 95% interval. Every cetacean is on Annex IV of the Habitats Directive.
+
+| Species | European Atlantic, SCANS-IV 2022 | Other areas and populations | Trend | Extra policy hooks |
+|---|---|---|---|---|
+| Harbour porpoise (*Phocoena phocoena*) | 409,244 (298,194–578,505); North Sea 338,918 | Belt Sea 14,403 (9,555–21,769); Baltic Proper 491 (71–1,105) in 2011–2013 ([Amundin et al. 2022](https://doi.org/10.1002/ece3.8554)); Black Sea 93,808 or 114,637 by method ([Paiu et al. 2024](https://doi.org/10.3389/fmars.2024.1248950)) | North Sea: no change since 1994. Belt Sea: −2.7% per year, 90.5% probability of decline ([Owen et al. 2024](https://doi.org/10.3389/fmars.2024.1289808)) | Habitats Directive II; OSPAR List; HELCOM |
+| Common bottlenose dolphin (*Tursiops truncatus*) | 126,489 (80,626–198,440) | Mediterranean 63,333 (45,331–88,484); Black Sea 22,720 or 28,583 by method | No clear trend; range edges may have shifted | Habitats Directive II; OSPAR M-4 |
+| Common dolphin (*Delphinus delphis*) | 439,212 (309,153–623,987) | Mediterranean 65,359 or 66,359, printed differently in one paper; Black Sea 105,867 or 108,283 by method | Similar to 2005/07 and 2016 | OSPAR M-4 |
+| Striped dolphin (*Stenella coeruleoalba*) | 186,825 (94,244–370,355) | Mediterranean 426,744 (327,944–555,310) | Varies strongly between surveys | OSPAR M-4 |
+| White-beaked dolphin (*Lagenorhynchus albirostris*) | 67,138 (33,978–119,349) | Iceland and Faroes 159,000 (49,957–506,054) in 2015 | North Sea: no change since 1994 | OSPAR M-4 |
+| White-sided dolphin (*Leucopleurus acutus*) | 3,504 (940–7,495) | Iceland and Faroes 131,022 (35,251–486,981) in 2015 | Not comparable with 2016 | ASCOBANS |
+| Risso's dolphin (*Grampus griseus*) | 13,854 (4,887–27,867) | Mediterranean 26,006 (14,851–45,540) | Similar to 2016 | ASCOBANS |
+| Long-finned pilot whale (*Globicephala melas*) | 3,314 (1,456–7,541) | Iceland and Faroes 262,387 (134,027–513,681) in 2024 ([NAMMCO 2026](https://nammco.no/wp-content/uploads/2026/03/14_nass-2024-updates_nammco33-2026.pdf)); Mediterranean 5,540 | Iceland and Faroes comparable to 2015 | NAMMCO |
+| Killer whale (*Orcinus orca*) | No total | Iberian subpopulation 37 in 2023 ([Esteban et al. 2026](https://doi.org/10.1111/mms.70088)); Iceland, Faroes and Norway 22,100 (15,282–32,023) in 2015 | Iberian: stable at a very low number | ACCOBAMS |
+| Sperm whale (*Physeter macrocephalus*) | 148 (102–786), Biscay and Iberia only | Mediterranean 2,673 (1,739–4,105) from towed hydrophones ([Boisseau et al. 2024](https://doi.org/10.3389/fmars.2024.1164026)); global 844,761 (CV 0.21) ([Whitehead and Shin 2022](https://doi.org/10.1038/s41598-022-24107-7)) | Slow global recovery | CITES I; ACCOBAMS |
+| Cuvier's beaked whale (*Ziphius cavirostris*) | Only all beaked whales together: 4,809 (3,178–7,278) | Mediterranean 2,929 uncorrected; 5,799 corrected for 1990–2016 ([Cañadas et al. 2018](https://doi.org/10.1016/j.ecolind.2017.10.021)) | Not estimated | ACCOBAMS |
+| Common minke whale (*Balaenoptera acutorostrata*) | 12,417 (7,038–26,943) | Northeast Atlantic 149,722 (CV 0.15) in 2014–2019 ([NAMMCO](https://nammco.no/common-minke-whale/)) | North Sea: no change since 1989 | CITES I; IWC |
+| Fin whale (*Balaenoptera physalus*) | 12,764 (8,875–18,357) | Mediterranean 3,282, corrected; Iceland and Faroes 36,773 (25,811–52,392) in 2015 | Coverage differs between surveys | CITES I; IWC |
+| Humpback whale (*Megaptera novaeangliae*) | No total | Iceland and Faroes 9,867 (4,854–20,058) in 2015; Norwegian and Barents Seas 10,708 (4,906–23,370) in 2014–2018 | Norway: more than double the 1996–2001 level | CITES I; IWC |
+| Blue whale (*Balaenoptera musculus*) | No total | Iceland and Faroes 3,000 (1,377–6,534) in 2015; global 5,000–15,000 mature individuals ([NAMMCO](https://nammco.no/blue-whale/)) | Increasing | OSPAR List; CITES I |
+| North Atlantic right whale (*Eubalaena glacialis*) | No total | Whole species 384 (375–394) at the start of 2024 ([NOAA 2025](https://repository.library.noaa.gov/view/noaa/72014)); 382 for 2025 according to [press](https://wbur.org/news/2026/11/16/engandered-north-atlantic-right-whale-population-drops) | Slow growth after 2020, then a small drop | OSPAR List; CITES I |
+| Bowhead whale (*Balaena mysticetus*) | No total | East Greenland to Barents Sea 343 (136–862) in 2015; Western Arctic 15,229 in 2019 ([NOAA 2026](https://www.fisheries.noaa.gov/s3/2026-04/bowhead_whale_westernarctic_apr2026.pdf)) | Increasing | OSPAR List; CITES I |
+| Beluga (*Delphinapterus leucas*) | No total | Svalbard 549 (436–723) in 2018; West Greenland 9,072 (4,895–16,815) in 2012 | West Greenland: signs of recovery | CITES II; NAMMCO |
+| Narwhal (*Monodon monoceros*) | No total | Baffin Bay 141,909 in 2013 ([COSEWIC 2024](https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/narwhal-northern-hudson-bay-baffin-bay-subpop-2024.html)); three East Greenland areas 173, 138 and 3 in 2024 ([NAMMCO](https://nammco.no/narwhal/)) | East Greenland: severe decline | CITES II; NAMMCO |
+
+The pilot whale row shows how coverage can mislead: 3,314 and 262,387 are both valid, for different waters and years. **Inference:** a cetacean EBV cube must mark unsurveyed cells as missing, never as zero.
+
+### Seals and other marine mammals: counts, pups and individuals are different units
+
+| Species | Area and year | Latest estimate and unit | Trend | Policy hooks |
+|---|---|---|---|---|
+| Harbour seal (*Phoca vitulina*) | United Kingdom, mostly 2019–2023; Wadden Sea, 2025 | 36,956 individuals (30,236–49,274) ([SCOS 2025](https://www.smru.st-andrews.ac.uk/files/2026/02/SCOS-2025.pdf)); 23,954 seals counted ([CWSS 2025](https://doi.org/10.5281/zenodo.17601011)) | Wadden Sea moult count about −4% per year since 2020 | Habitats Directive II and V; OSPAR M-3; HELCOM |
+| Grey seal (*Halichoerus grypus*) | United Kingdom, mostly 2019–2023; Baltic Sea, 2021 | 160,012 individuals (138,435–187,613) ([SCOS 2025](https://www.smru.st-andrews.ac.uk/files/2026/02/SCOS-2025.pdf)); about 60,000 individuals from 42,000 counted ([HELCOM](https://indicators.helcom.fi/indicator/grey-seal-abundance/)) | Baltic +5.1% per year (2003–2021) | Habitats Directive II and V; OSPAR M-3 and M-5; HELCOM |
+| Ringed seal (*Pusa hispida*) | Bothnian Bay, 2016–2021; Lake Saimaa, 2026 | 14,602 seals counted, more than 20,000 estimated ([HELCOM](https://indicators.helcom.fi/indicator/ringed-seal-abundance/)); about 545 individuals ([Metsähallitus](https://www.metsa.fi/en/nature-and-heritage/species/saimaa-ringed-seal/)) | Bothnian Bay not assessable after 2012; Saimaa increasing | Habitats Directive II and V; HELCOM: not good |
+| Harp seal (*Pagophilus groenlandicus*) | Barents and White Sea, 2023; Northwest Atlantic, 2024 | 1,361,993 individuals (456,582–4,161,381) ([WGHARP 2023](https://nammco.no/wp-content/uploads/2023/10/wgharp2023.pdf)); 4.4 million (3.65–5.35 million) ([DFO 2025](https://publications.gc.ca/site/eng/9.956359/publication.html)) | Declining in both areas | Habitats Directive V; NAMMCO |
+| Hooded seal (*Cystophora cristata*) | Greenland Sea, 2023 | 76,832 individuals (60,262–98,009) ([WGHARP 2023](https://nammco.no/wp-content/uploads/2023/10/wgharp2023.pdf)) | Below 85,790 in 2011 | Habitats Directive V; NAMMCO |
+| Mediterranean monk seal (*Monachus monachus*) | Global, published 2024 | 815–997 individuals, from pup counts ([MMC](https://www.mmc.gov/priority-topics/species-of-concern/mediterranean-monk-seal/)) | Increasing; Endangered to Vulnerable in 2023 | Habitats Directive II (priority) and IV; Barcelona Convention |
+| Walrus (*Odobenus rosmarus*) | Svalbard, 2018; Pacific, 2013–2017 | 5,503 individuals (5,031–6,036) ([NAMMCO](https://nammco.no/atlantic-walrus/)); 257,193 (171,138–366,366) ([Beatty et al. 2022](https://doi.org/10.3354/meps14131)) | Svalbard up from 3,886 in 2012 | CITES III |
+| Polar bear (*Ursus maritimus*) | Global, 2016; East Greenland, 2023 | 26,000 individuals (22,000–31,000) ([PBSG 2024](https://iucn-pbsg.org/wp-content/uploads/2024/11/PBSG-Status-Criteria-and-Report_Final_2024Oct7.pdf)); 2,364 (1,400–3,991) ([Range States 2026](https://polarbearagreement.org/resources/meeting-documents/pbrs-mop/2025-2026-virtual-greenland/2025-2026-mop-presentations/07-country-research-reports)) | Varies by subpopulation; several lack data | CITES II |
+| Sea otter (*Enhydra lutris*) | Southeast Alaska, 2022; California, 2019 | 22,359 individuals (19,595–25,290) ([USFWS 2023](https://www.fws.gov/sites/default/files/documents/Northern-Sea-Otter-Stock-Assessment-Report-Southeast-Alaska-2023.pdf)); 2,962 ([MMC](https://www.mmc.gov/priority-topics/species-of-concern/southern-sea-otter/)) | California declining since 2016 | CITES II |
+| Dugong (*Dugong dugon*) | Australia only, 2025 assessment | About 166,000 individuals (SE 21,500) ([CMS 2025](https://researchonline.jcu.edu.au/86161/1/A%20Global%20Assessment%20of%20Dugong%20Executive%20Summary.pdf)) | Regional declines; no world total found | CMS |
+
+### Sea turtles: mostly nests, with one open density grid
+
+| Species | Area and year | Latest estimate and unit | Trend | Policy hooks |
+|---|---|---|---|---|
+| Loggerhead turtle (*Caretta caretta*) | Mediterranean, 2003–2018 | 1,201,845 individuals at sea (838,864–1,548,280) ([DiMatteo et al. 2022](https://doi.org/10.3389/fmars.2022.930412)); more than 8,000 nests per year ([IUCN 2022](https://iucn.org/sites/default/files/2022-06/conservation_of_mediterranean_turtles_in_the_mediterranean_sea_en.pdf)) | Nest counts increasing | Habitats Directive II (priority) and IV; OSPAR List |
+| Green turtle (*Chelonia mydas*) | Akyatan beach, Türkiye, 2012–2021 | 387 nests per year on average (201–559) ([Yılmaz et al. 2022](https://doi.org/10.6620/zs.2022.61-53)) | Slight increase, not significant; no current Mediterranean total found | Habitats Directive II (priority) and IV |
+| Leatherback turtle (*Dermochelys coriacea*) | Northwest Atlantic, 2013–2017 | About 23,000 nests per year ([COSEWIC 2022](https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/leatherback-sea-turtle-atlantic-2022.html)) | −4.21% per year (1990–2017) | Habitats Directive IV; OSPAR List |
+| Hawksbill turtle (*Eretmochelys imbricata*) | 88 sites worldwide, 2013 review | 22,004–29,035 nesting females per year ([NMFS 2013](https://repository.library.noaa.gov/view/noaa/17041/noaa_17041_DS1.pdf)) | 28 of 41 sites declining | Habitats Directive IV |
+| Kemp's ridley turtle (*Lepidochelys kempii*) | Mexico, 2022 | About 17,000 nests per year ([Hays et al. 2025](https://repository.library.noaa.gov/view/noaa/67176/noaa_67176_DS1.pdf)) | Up from 702 nests in 1985 | Habitats Directive IV |
+
+The [Mediterranean loggerhead model](https://seamap.env.duke.edu/models/NUWC/Med/) offers 5 km grids of density and CV for download. It is the only open gridded abundance product with cell-level uncertainty found in the marine mammal and turtle search, although its licence is not stated.
+
+### Fish: well assessed, but in tonnes per stock
+
+Commercial stock values are spawning stock biomass (SSB) in 2025 from the [ICES Stock Assessment Database](https://sag.ices.dk/SAG_API/api/StockList?year=2026), with the interval in brackets; the 2026 values are often forecasts. Blim is the level below which reproduction is impaired. MSY Btrigger is the level below which advised catches are reduced. Biomass is not a count of individuals, so none of these values is a Species Abundance EBV as it stands.
+
+#### Commercial marine fish
+
+| Species | Stock | SSB or index, 2025 | Status in the latest advice | Policy hooks |
+|---|---|---|---|---|
+| Atlantic cod (*Gadus morhua*) | Northern Shelf, three substocks | 8,741 t; 26,779 t; 18,216 t | Two of three substocks below Blim; zero catch advised for 2027 ([ICES 2026](https://doi.org/10.17895/ices.advice.30932018)) | CFP; MSFD D3; OSPAR List |
+| Atlantic cod (*Gadus morhua*) | Western Baltic | 0.12 relative SSB (0.07–0.19) | Below Blim; zero catch advised ([ICES 2025](https://doi.org/10.17895/ices.advice.27202560)) | CFP; HELCOM Red List |
+| Atlantic herring (*Clupea harengus*) | North Sea autumn spawners | 1,682,294 t (1,403,761–2,016,094) | Above MSY Btrigger ([ICES 2026](https://doi.org/10.17895/ices.advice.32133961)) | CFP; MSFD D3 |
+| Atlantic herring (*Clupea harengus*) | Western Baltic spring spawners | 110,526 t (85,439–142,978) | Below Blim ([ICES 2026](https://doi.org/10.17895/ices.advice.32133847)) | CFP; MSFD D3 |
+| European sprat (*Sprattus sprattus*) | Baltic Sea | 620,553 t (523,975–734,932) | Above MSY Btrigger ([ICES 2026](https://doi.org/10.17895/ices.advice.30932426)) | CFP; MSFD D3 |
+| Haddock (*Melanogrammus aeglefinus*) | North Sea and west of Scotland | 751,318 t (642,260–878,896) | Above MSY Btrigger ([ICES 2026](https://doi.org/10.17895/ices.advice.30932057)) | CFP; MSFD D3 |
+| Whiting (*Merlangius merlangus*) | North Sea | 341,967 t (274,264–426,381) | Above MSY Btrigger ([ICES 2026](https://doi.org/10.17895/ices.advice.30932456)) | CFP; MSFD D3 |
+| European plaice (*Pleuronectes platessa*) | North Sea and Skagerrak | 1,043,184 t (869,436–1,251,654) | Above MSY Btrigger ([ICES 2026](https://doi.org/10.17895/ices.advice.30932264)) | CFP; MSFD D3 |
+| Common sole (*Solea solea*) | North Sea | 69,198 t (61,614–76,782) | Above MSY Btrigger ([ICES 2026](https://doi.org/10.17895/ices.advice.30932402)) | CFP; MSFD D3 |
+| Atlantic mackerel (*Scomber scombrus*) | Northeast Atlantic | 3,072,051 t (2,391,464–3,946,328) | Below MSY Btrigger; the peak was 13.4 million t in 2014 ([ICES 2026](https://doi.org/10.17895/ices.advice.30932144)) | Coastal-state management; MSFD D3 |
+| European hake (*Merluccius merluccius*) | Northern stock | 109,006 t (88,461–134,322) | Above MSY Btrigger ([ICES 2026](https://doi.org/10.17895/ices.advice.30932108)) | CFP; MSFD D3 |
+| European anchovy (*Engraulis encrasicolus*) | Bay of Biscay | 122,047 t (69,722–174,372) | Above Bpa and Blim ([ICES 2026](https://doi.org/10.17895/ices.advice.30931934)) | CFP; MSFD D3 |
+| European sardine (*Sardina pilchardus*) | Atlantic Iberia | 528,202 t aged one year or more (379,726–676,678) | Above MSY Btrigger ([ICES 2026](https://doi.org/10.17895/ices.advice.30932258)) | CFP; MSFD D3 |
+| Lesser sandeel (*Ammodytes marinus*) | North Sea area 3r | 91,332 t (55,901–149,219) | The 2026 value, 35,045 t, is below Blim and the lowest since 1987 ([ICES 2026](https://doi.org/10.17895/ices.advice.31430314)) | CFP; key prey of seabirds |
+| European seabass (*Dicentrarchus labrax*) | North Sea to Celtic Sea | 25,743 t (20,671–31,418) | Above MSY Btrigger; the low was 14,648 t in 2017 ([ICES 2026](https://doi.org/10.17895/ices.advice.30931973)) | CFP; MSFD D3 |
+| Atlantic bluefin tuna (*Thunnus thynnus*) | East Atlantic and Mediterranean | No absolute biomass in the text read | No overfishing; biomass status not determined ([ICCAT](https://www.iccat.int/Documents/SCRS/ExecSum/BFT_E_ENG.pdf)) | ICCAT; OSPAR List |
+
+#### Sharks, rays and migratory fish
+
+| Species | Area | Latest estimate and unit | Status or trend | Policy hooks |
+|---|---|---|---|---|
+| Spurdog (*Squalus acanthias*) | Northeast Atlantic, 2025 | 652,023 t total biomass (517,935–786,111) | Recovering from 193,963 t in 2004 ([ICES 2026](https://doi.org/10.17895/ices.advice.30932039)) | CFP; OSPAR List |
+| Thornback ray (*Raja clavata*) | North Sea, 2025 | 1.216 times the MSY biomass (0.775–1.909) | Above MSY Btrigger ([ICES 2025](https://doi.org/10.17895/ices.advice.27202827)) | CFP; OSPAR List |
+| Blue shark (*Prionace glauca*) | North Atlantic, 2021 | 1.00 times the MSY biomass (0.75–1.31) | 50.1% probability of being overfished ([ICCAT](https://www.iccat.int/Documents/SCRS/ExecSum/BSH_ENG.pdf)) | ICCAT |
+| Porbeagle (*Lamna nasus*) | Northeast Atlantic, 2026 | No usable estimate | ICES withdrew the model-based status in 2026 ([ICES 2026](https://doi.org/10.17895/ices.advice.30932303)) | OSPAR List |
+| Basking shark (*Cetorhinus maximus*) | Waters around Mull, Coll and Tiree | 985 individuals present in 2010 (494–1,683); 201 in 2011 | Short local gatherings, not a trend; no regional estimate ([Gore et al. 2016](https://doi.org/10.1371/journal.pone.0150160)) | OSPAR List; CITES II |
+| Angelshark (*Squatina squatina*) | Corsica, 2025 paper | Effective population size 290 (209–453), a genetic measure and not a count | Gone from 90% of its historical range ([Faure et al. 2025](https://doi.org/10.1002/ece3.72275)) | OSPAR List |
+| Flapper skate (*Dipturus intermedius*) | One Scottish protected area, 2019 | 848 and 524 residents in two parts | Up from 403 (2016) and 355 (2018) ([Marine Directorate 2024](https://blogs.gov.scot/marine-scotland/2024/05/02/targeted-protection-for-critically-endangered-flapper-skate-proves-effective/)) | OSPAR List |
+| European eel (*Anguilla anguilla*) | Whole range, 2025 | Glass eel recruitment 1.4% (North Sea) and 12.1% (elsewhere) of the 1960–1979 mean | Critical; zero catch advised ([ICES 2026](https://doi.org/10.17895/ices.advice.30932042)) | EU Eel Regulation; CITES II |
+| Atlantic salmon (*Salmo salar*) | Northern and southern Northeast Atlantic, 2025 | 311,000 and 468,000 spawners (medians, projected) | Down from 393,000 and 559,000 in 2019 ([ICES 2026](https://doi.org/10.17895/ices.advice.31026064)) | Habitats Directive II and V; NASCO |
+| Sea trout (*Salmo trutta*) | Baltic Sea | No single number; young fish per 100 m² | Not good in the Bothnian Bay ([HELCOM](https://indicators.helcom.fi/indicator/trout-abundance/)) | HELCOM |
+| European sturgeon (*Acipenser sturio*) | Gironde, Garonne and Dordogne | Fewer than 800 wild mature fish; no detailed estimate exists ([NOAA](https://www.fisheries.noaa.gov/species/european-sturgeon)) | Last natural spawning in 1994; restocked | Habitats Directive II and IV; CITES I |
+| Allis shad (*Alosa alosa*) | Garonne and Dordogne, 2019 | Fishway counts only | Down by more than 99.5% since the 1980s ([Boussinet et al. 2024](https://doi.org/10.1111/jfb.15647)) | Habitats Directive II and V; OSPAR List |
+| Sea lamprey (*Petromyzon marinus*) | Garonne and Dordogne, 2019 | Fishway counts only | From tens of thousands to nearly zero ([Boulêtreau et al. 2020](https://doi.org/10.1038/s41598-020-62916-w)) | Habitats Directive II; OSPAR List |
+
+### Seabed animals, seagrasses and plankton: area and density replace counts
+
+| Species | Area and year | Latest estimate and unit | Status or trend | Policy hooks |
+|---|---|---|---|---|
+| Norway lobster (*Nephrops norvegicus*) | Fladen Ground, 2025 | 4.83 billion individuals (4.03–5.63) from underwater video of burrows | Above MSY Btrigger ([ICES 2026](https://doi.org/10.17895/ices.advice.30932240)) | CFP; MSFD D3 |
+| Northern shrimp (*Pandalus borealis*) | Skagerrak and Norwegian Deep, 2025 | 0.375 times the MSY biomass (0.289–0.485) | Below Blim ([ICES 2026](https://doi.org/10.17895/ices.advice.30932306)) | CFP; MSFD D3 |
+| Brown shrimp (*Crangon crangon*) | North Sea, 2025 | No abundance estimate; landings 25,627 t | Catch per effort hit a low in 2023 ([ICES WGCRAN 2026](https://doi.org/10.17895/ices.pub.34981849)) | MSFD D3 |
+| European flat oyster (*Ostrea edulis*) | Strangford Lough, 2005 | Fewer than 600,000 individuals ([Ulster Wildlife 2023](https://www.ulsterwildlife.org/sites/default/files/2023-03/Ulster%20Wildlife%20Strangford%20Lough%20Native%20Oyster%20Assessment%202021-22%20Final.pdf)) | From more than 1.2 million in 2003; no recent wide estimate | OSPAR List |
+| Blue mussel (*Mytilus edulis*) | Dutch Wadden Sea, tidal flats, 2025 | About 7,000 ha of beds ([WUR](https://www.wur.nl/en/longread/counting-shellfish-fishermen-and-birds)) | Up from about 2,000 ha | OSPAR List |
+| Noble pen shell (*Pinna nobilis*) | Thau Lagoon, 2024 | 1,931 live individuals recorded ([Foulquié et al. 2024](https://doi.org/10.3354/esr01357)) | Open-sea populations wiped out by disease | Habitats Directive IV; Barcelona Convention |
+| Ocean quahog (*Arctica islandica*) | South-eastern North Sea, 2003 paper | 7 adults per 100 m² ([MarLIN](https://www.marlin.ac.uk/species/detail/1519)) | Range shrank in Dutch waters | OSPAR List |
+| Cold-water coral (*Desmophyllum pertusum*) | Darwin Mounds, 2019 | Live coral cover 1.0% on western mounds and 0.1% on eastern mounds ([Bett et al. 2025](https://doi.org/10.1016/j.scitotenv.2025.180118)) | No recovery after 16 years without trawling | Habitats Directive Annex I (reefs); OSPAR List |
+| Red coral (*Corallium rubrum*) | Scandola, Corsica, 2018 | 22 colonies per m² ([Gómez-Gras et al. 2021](https://doi.org/10.1098/rspb.2021.2384)) | 67 per m² in 2003, before repeated heatwaves | Habitats Directive V; Barcelona Convention |
+| Common eelgrass (*Zostera marina*) | Europe, 66 sites, 1869–2016 | Net change −22,206 ha ([de los Santos et al. 2019](https://doi.org/10.1038/s41467-019-11340-4)) | 57% of the maximum compiled area lost | OSPAR List; WFD |
+| Neptune grass (*Posidonia oceanica*) | Mediterranean, 2015 | 1,224,707 ha mapped ([Telesca et al. 2015](https://doi.org/10.1038/srep12505)) | Loss estimates differ between sources | Habitats Directive Annex I; WFD |
+| *Calanus finmarchicus* (cold-water copepod) | Greater North Sea | Biomass index from the plankton recorder | −70% between the 1960s and 2010s ([ICES](https://www.ices.dk/advice/ESD/Pages/Greater-North-Sea-Pelagic-habitat.aspx)) | MSFD D1 and D4 |
+| *Calanus helgolandicus* (warmer-water copepod) | Plymouth station L4, 25 years | Mean abundance varies four-fold between years ([Maud et al. 2015](https://plymsea.ac.uk/id/eprint/6779/)) | No long-term shift in timing | MSFD D1 and D4 |
+| Sea sparkle (*Noctiluca scintillans*) | Helgoland, 1962–2020 | Yearly maxima 80–22,500 cells per litre | 1.65 times more abundant since the 1990s ([Kordubel et al. 2024](https://doi.org/10.1016/j.hal.2024.102699)) | MSFD D5 |
+| Antarctic krill (*Euphausia superba*) | Southwest Atlantic sector, 2018–19 | 62.6 million t (sampling CV 13%) ([Krafft et al. 2021](https://doi.org/10.1093/jcbiol/ruab046)) | 60.3 million t in 2000, over a different area | CCAMLR |
+
+Jellyfish are missing because no current series with a stated unit was found.
+
+### Birds: the best-documented group
+
+Unless another source is linked, European sizes are mature individuals from the [European Red List of Birds 2021](https://doi.org/10.2779/148326), based mainly on 2013–2018 data, with the range in brackets. Percentages marked PECBMS are changes in a [PECBMS](https://pecbms.info/trends-and-indicators/species-trends/) index up to 2025, not population sizes. Counts for Britain and Ireland come from the [Seabird Monitoring Programme report](https://www.bto.org/sites/default/files/bto-jncc-rspb-seabird-montoring-programme-annual-report-2024.pdf) and use apparently occupied nests, sites, burrows or territories. Flyway totals from the [Waterbird Populations Portal](https://wpp.wetlands.org/explore) carry no unit on the page and are read here as individuals.
+
+#### Seabirds and sea ducks
+
+| Species | European population (range) | Trend and recent counts | Policy hooks |
+|---|---|---|---|
+| Atlantic puffin (*Fratercula arctica*) | 7,820,000 (7,400,000–8,240,000), decreasing | −24% burrows at comparable British and Irish sites between 1998–2002 and 2015–2021 | OSPAR B1; AEWA |
+| Black-legged kittiwake (*Rissa tridactyla*) | 3,330,000 (3,250,000–3,450,000), decreasing | 241,321 nests in Britain and Ireland (2015–2021), −42% since 1998–2002 | OSPAR B1: below threshold in all regions assessed; AEWA |
+| Common guillemot (*Uria aalge*) | 3,660,000 (2,990,000–4,430,000), increasing | 1,449,589 individuals at British and Irish colonies (2015–2021), −8% since 1998–2002 | OSPAR B1 passed; HELCOM good |
+| Razorbill (*Alca torda*) | 763,000 (519,000–1,070,000), increasing | 258,629 individuals at British and Irish colonies (2015–2021), +18% since 1998–2002 | OSPAR B1 passed; HELCOM good |
+| Northern gannet (*Morus bassanus*) | 822,000 (821,000–823,000), increasing | 360,748 sites or nests in Britain and Ireland (2015–2021); −25% at 13 UK sites after avian influenza ([RSPB 2024](https://files.pca-cpa.org/pcadocs/2024-45/2.%20The%20United%20Kingdom%27s%20Written%20Submission%20-%20Exhibits/Exhibit%20R-0113.pdf)) | OSPAR B1 passed, on data to 2020 |
+| Northern fulmar (*Fulmarus glacialis*) | 6,790,000 (6,350,000–7,660,000), decreasing | 352,995 sites in Britain and Ireland (2015–2021), −35% since 1998–2002 | OSPAR B1: below threshold in all regions assessed |
+| Balearic shearwater (*Puffinus mauretanicus*) | 5,800 (5,800–5,900), decreasing | About 3,000 breeding pairs from colonies, or 7,200 or more from an alternative estimate; −14% per year in a demographic model ([OSPAR 2022](https://oap.ospar.org/en/versions/2212-en-1-0-0-balearic-shearwater/)) | Birds Directive Annex I; OSPAR |
+| European storm petrel (*Hydrobates pelagicus*) | 825,000 (810,000–848,000), trend unknown | 147,578 sites in Britain and Ireland (2015–2021); methods changed between censuses | Birds Directive Annex I; OSPAR B1 |
+| Great skua (*Stercorarius skua*) | 27,600 (25,800–30,000), increasing | 10,971 territories in Britain and Ireland (2015–2021); then −76% at 356 UK sites, from 9,088 to 2,160 territories by 2023 ([RSPB 2024](https://files.pca-cpa.org/pcadocs/2024-45/2.%20The%20United%20Kingdom%27s%20Written%20Submission%20-%20Exhibits/Exhibit%20R-0113.pdf)) | OSPAR B1 passed, on data to 2020 |
+| Arctic tern (*Sterna paradisaea*) | 1,220,000 (1,060,000–1,510,000), stable | 33,215 nests in Britain and Ireland (2015–2021), −35% since 1998–2002 | Birds Directive Annex I; HELCOM good |
+| Little tern (*Sternula albifrons*) | 81,600 (66,800–101,000), decreasing | 1,403 nests in the UK (2015–2021) | Birds Directive Annex I; OSPAR B1 passed; HELCOM good |
+| Sandwich tern (*Thalasseus sandvicensis*) | 258,000 (160,000–320,000), increasing | 20,531 adults found dead in north-western Europe in 2022, more than 17% of the breeding population ([Knief et al. 2024](https://doi.org/10.1017/S0959270923000400)) | Birds Directive Annex I; OSPAR B1 passed; HELCOM good |
+| European herring gull (*Larus argentatus*) | 1,130,000 (1,060,000–1,220,000), decreasing | 74,926 natural nests in Britain and Ireland (2015–2021), −41% since 1998–2002 | OSPAR B1; HELCOM good |
+| Common eider (*Somateria mollissima*) | 1,410,000 (1,220,000–1,630,000), decreasing | Just under 185,000 in the Wadden Sea, against more than 282,000 in the 1990s ([Kleefstra et al. 2025](https://stats.sovon.nl/static/publicaties/2025_Migratory_bird_trends.pdf)) | OSPAR B1 failed; HELCOM index 0.196, not good |
+| Velvet scoter (*Melanitta fusca*) | 57,100 (36,800–80,300), decreasing | Flyway 220,000–410,000, "increasing?" on the portal; the sources disagree | HELCOM index 0.499, not good |
+| Long-tailed duck (*Clangula hyemalis*) | 1,120,000 wintering (865,000–1,610,000), decreasing | Flyway 1,600,000, stable on the portal | AEWA |
+| Emperor penguin (*Aptenodytes forsteri*) | Global: 500,000 (450,000–520,000) in a [2026 draft assessment](https://forums.birdlife.org/wp-content/uploads/2026/02/Emperor-Penguin.pdf) | −22% in one Antarctic sector from 2009, counted from satellite images ([Fretwell et al. 2025](https://doi.org/10.1038/s43247-025-02345-7)); the interval includes zero | Outside EU law |
+| Wandering albatross (*Diomedea exulans*) | Global: about 9,616 annual breeding pairs | 1,278 pairs on South Georgia in 2023/24 ([ESR 57](https://doi.org/10.3354/esr01427)) | ACAP |
+
+The [OSPAR bird indicator](https://oap.ospar.org/en/versions/2361-en-1-0-0-marine-bird-abundance/) ends between 2016 and 2020, before the 2021–2022 avian influenza outbreak. Great skua, gannet and Sandwich tern therefore pass a threshold that 2023 counts at surveyed UK sites no longer support. **Inference:** time to publication is a quality attribute of an abundance EBV, just as uncertainty is.
+
+#### Waders, geese and cranes
+
+| Species | European population (range) | Trend and recent counts | Policy hooks |
+|---|---|---|---|
+| Black-tailed godwit (*Limosa limosa*) | 300,000 (272,000–334,000) | PECBMS −68% (1984–2025). The western European flyway (63,000–99,000) is decreasing and the Icelandic one (143,000–204,000) increasing | Birds Directive Annex II; AEWA; NRR farmland list |
+| Eurasian curlew (*Numenius arquata*) | 470,000 (405,000–553,000), decreasing | PECBMS −33% (1980–2025); flyway 610,000–830,000 | Birds Directive Annex II; AEWA; NRR farmland list |
+| Eurasian oystercatcher (*Haematopus ostralegus*) | 598,000 (526,000–692,000), decreasing | PECBMS −30% (1980–2025); Wadden Sea about 325,000 against 650,000 in 1987–1995 ([Kleefstra et al. 2025](https://stats.sovon.nl/static/publicaties/2025_Migratory_bird_trends.pdf)) | Birds Directive Annex II; AEWA; HELCOM good |
+| Red knot (*Calidris canutus*) | 296,000 wintering (268,000–325,000), decreasing | Flyways: *islandica* 310,000–390,000 and *canutus* 250,000, both decreasing | Birds Directive Annex II; AEWA |
+| Bar-tailed godwit (*Limosa lapponica*) | 108,000 wintering (98,600–119,000), stable | Flyways: *lapponica* 150,000–180,000, stable; *taymyrensis* 500,000, decreasing | Birds Directive Annex I; AEWA |
+| Barnacle goose (*Branta leucopsis*) | 939,000 wintering (877,000–1,010,000), increasing | About 1.6 million in one management unit in July 2024; Svalbard population 65,516 (55,558–76,459) in March 2026 ([EGMP 2026](https://pure.au.dk/ws/portalfiles/portal/479524047/EGMP_Population_Status_Assessment_Report_2026.pdf)) | Birds Directive Annex I; AEWA goose platform |
+| Greylag goose (*Anser anser*) | 866,000 wintering (797,000–975,000), increasing | 802,320 wintering in north-western Europe in January 2025 ([EGMP 2026](https://pure.au.dk/ws/portalfiles/portal/479524047/EGMP_Population_Status_Assessment_Report_2026.pdf)) | Birds Directive Annex II; AEWA goose platform |
+| Greater white-fronted goose (*Anser albifrons*) | 1,420,000 wintering (1,180,000–1,970,000), stable | Baltic and North Sea flyway 1,000,000–1,400,000, stable; Greenland 15,000, decreasing | Birds Directive Annex II; AEWA |
+| Lesser white-fronted goose (*Anser erythropus*) | 420 (340–530), decreasing | Fennoscandian population 105–120, increasing | Birds Directive Annex I; AEWA |
+| Common crane (*Grus grus*) | 362,000 (309,000–423,000), increasing | PECBMS +581% (1984–2025) | Birds Directive Annex I; AEWA |
+
+#### Farmland birds, forest birds and raptors
+
+| Species | European population (range) | Trend and recent counts | Policy hooks |
+|---|---|---|---|
+| Eurasian skylark (*Alauda arvensis*) | 106 million (87.8–132 million), decreasing | PECBMS −60% (1980–2025) | NRR farmland list in 23 Member States |
+| European turtle dove (*Streptopelia turtur*) | 6,900,000 (5,020,000–9,510,000), decreasing | PECBMS −87% (1980–2025). Western flyway 2.13 million pairs in 2024, +40.5% since 2021 after hunting was suspended ([TFRB 2025](https://operationturtledove.org/wp-content/uploads/2025/03/TFRB-25-03-02-Technical-recommendation-2025.pdf)); UK −98% (1995–2024) ([JNCC 2025](https://jncc.gov.uk/our-work/official-statistic-on-turtle-dove-population-trends)) | Birds Directive Annex II; NRR farmland list |
+| Grey partridge (*Perdix perdix*) | 2,820,000 (2,290,000–3,750,000), decreasing | PECBMS −92% (1980–2025) | Birds Directive Annex II; NRR farmland list |
+| Northern lapwing (*Vanellus vanellus*) | 3,820,000 (3,180,000–4,590,000), decreasing | PECBMS −72% (1980–2025) | Birds Directive Annex II; AEWA; NRR farmland list |
+| Corn bunting (*Emberiza calandra*) | 52.1 million (42.2–67.8 million), decreasing | PECBMS −71% (1980–2025) | NRR farmland list |
+| Ortolan bunting (*Emberiza hortulana*) | 8,940,000 (7,220,000–11,300,000), decreasing | PECBMS −96% (1980–2025) | Birds Directive Annex I; NRR farmland list |
+| Yellowhammer (*Emberiza citrinella*) | 45.5 million (39–54 million), decreasing | PECBMS −57% (1980–2025) | NRR farmland list |
+| House sparrow (*Passer domesticus*) | 316 million (270–378 million), decreasing | PECBMS −40% (1980–2025) | NRR farmland list |
+| Barn swallow (*Hirundo rustica*) | 66.5 million (51.9–89.5 million), decreasing | PECBMS −19% (1980–2025) | NRR farmland list |
+| Common swift (*Apus apus*) | 41.7 million (32.2–56.7 million), decreasing | PECBMS −36% (1980–2025) | Birds Directive Art. 12 only |
+| Willow tit (*Poecile montanus*) | 18.8 million (14–25.4 million), decreasing | PECBMS −75% (1980–2025) | PECBMS forest species |
+| Western capercaillie (*Tetrao urogallus*) | 2,110,000 (1,590,000–3,420,000), decreasing | No percentage found | Birds Directive Annex I |
+| Little bustard (*Tetrax tetrax*) | 228,000 (194,000–280,000), decreasing | PECBMS −86% (1998–2025) | Birds Directive Annex I; NRR farmland list (Spain) |
+| White stork (*Ciconia ciconia*) | 530,000 (502,000–563,000), increasing | PECBMS +92% (1980–2025) | Birds Directive Annex I; NRR farmland list |
+| White-tailed eagle (*Haliaeetus albicilla*) | 24,500 (20,900–29,200), increasing | No percentage found | Birds Directive Annex I |
+| Red kite (*Milvus milvus*) | 70,300 (65,100–76,600), increasing | No percentage found | Birds Directive Annex I |
+| Griffon vulture (*Gyps fulvus*) | 75,700 (69,600–89,400), increasing | No percentage found | Birds Directive Annex I |
+
+### Land and freshwater animals: numbers for large mammals, indices for the rest
+
+Quantity codes: N is a population size, D a density, IDX a relative index, BAG a hunting or control bag, and OCC or DIST occupancy or distribution. OCC, DIST and BAG are not abundance, and are listed only where nothing better was found.
+
+#### Large mammals
+
+| Species | Area and year | Latest estimate | Type | Trend | Policy hooks |
+|---|---|---|---|---|---|
+| Grey wolf (*Canis lupus*) | Europe, 34 countries or regions, 2023; EU, 2023 | About 23,000 ([European Commission](https://environment.ec.europa.eu/topics/nature-and-biodiversity/habitats-directive/large-carnivores/large-carnivore-populations-across-europe_en)); about 20,300 in the EU ([Commission analysis 2023](https://www.euromontana.org/wp-content/uploads/2024/01/2023-12-EC-situationofthewolf.pdf)) | N | +35% since 2016 | Habitats Directive Annex V, moved from Annex IV by [Directive (EU) 2025/1237](https://eur-lex.europa.eu/eli/dir/2025/1237/oj/eng) |
+| Brown bear (*Ursus arctos*) | Europe, 2023 | 20,500 ([European Commission](https://environment.ec.europa.eu/topics/nature-and-biodiversity/habitats-directive/large-carnivores/large-carnivore-populations-across-europe_en)) | N | +17% since 2016 | Habitats Directive II and IV |
+| Eurasian lynx (*Lynx lynx*) | Europe, 2023 | About 9,400 ([European Commission](https://environment.ec.europa.eu/topics/nature-and-biodiversity/habitats-directive/large-carnivores/large-carnivore-populations-across-europe_en)) | N | +12% since 2016, but also described as little changed | Habitats Directive II and IV |
+| Iberian lynx (*Lynx pardinus*) | Spain and Portugal, 2025 | 2,663, of which 542 breeding or territorial females ([MITECO 2026](https://www.miteco.gob.es/content/dam/miteco/es/prensa/junio-2026/Informe%20censo%20lince%202025_para%20web.pdf)) | N | Increasing | Habitats Directive II and IV |
+| Wolverine (*Gulo gulo*) | Norway, Sweden, Finland, 2023 | About 1,300 ([European Commission](https://environment.ec.europa.eu/topics/nature-and-biodiversity/habitats-directive/large-carnivores/large-carnivore-populations-across-europe_en)) | N | +16% since 2016, but also described as stable | Habitats Directive II |
+| Golden jackal (*Canis aureus*) | Europe, 2023 | At least 150,000; the source says no reliable estimate is possible ([European Commission](https://environment.ec.europa.eu/topics/nature-and-biodiversity/habitats-directive/large-carnivores/large-carnivore-populations-across-europe_en)) | N, weak | Increasing | Habitats Directive V |
+| European bison (*Bison bonasus*) | World, end of 2022 | 10,536, of which 8,225 wild ([Danila 2024](https://mail.technicalgeography.org/pdf/1_2024/10_danila.pdf)) | N | 9,554 a year earlier | Habitats Directive II and IV |
+| Wild boar (*Sus scrofa*) | 19 study areas, mainly in eastern Europe | 0.35–15.25 per km² ([ENETWILD 2022](https://doi.org/10.2903/sp.efsa.2022.en-7214)) | D | None for density; more than 3.3 million shot per year in 30 countries ([FACE 2025](https://www.face.eu/wp-content/uploads/2025/07/FACE-ungulate-harvest-report-2025_687f7566.pdf)) | Animal health law, not nature law |
+| Red deer (*Cervus elaphus*) | Europe, early 2000s | 1.7 million ([FACE 2025](https://www.face.eu/wp-content/uploads/2025/07/FACE-ungulate-harvest-report-2025_687f7566.pdf)) | N, old | 1.1 million in 1984 | Bern Convention III |
+| European roe deer (*Capreolus capreolus*) | Europe, early 2000s | 9.5 million; the true number may be about 1.5 times that ([Burbaitė and Csányi 2009](https://doi.org/10.3176/eco.2009.3.02)) | N, old | 6.2 million in 1984 | Bern Convention III |
+| Alpine ibex (*Capra ibex*) | Alps, 2015 | 55,297 (95% CrI 51,157–62,710) ([Brambilla et al. 2020](https://doi.org/10.1111/mam.12194)) | N | Slight increase over about ten years | Habitats Directive V |
+| Northern chamois (*Rupicapra rupicapra*) | Alps and nearby ranges, about 2016 | About 440,000 ([Canton of Schwyz](https://www.sz.ch/public/upload/assets/60335/Die_Gaemse_in_der_Schweiz.pdf?fp=1)) | N, weak | Swiss bag fell from nearly 20,000 (1994) to 11,650 (2015) | Habitats Directive V |
+| African savanna elephant (*Loxodonta africana*) | 18 countries, 2014–2015 | 352,271 (95% CI 334,464–370,078) ([Chase et al. 2016](https://doi.org/10.7717/peerj.2354)) | N | About −8% per year at the time | CITES I and II |
+| Tiger (*Panthera tigris*) | India, 2022; world, 2026 | 3,682 (3,167–3,925) in India ([PIB 2023](https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1943922)); about 5,711 worldwide ([PIB 2026](https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jul/doc2026728934401.pdf)) | N | +6.1% per year in India | CITES I |
+| Mountain gorilla (*Gorilla beringei beringei*) | Virunga 2015–16 and Bwindi 2018 | At least 1,063 ([Gorilla Fund](https://gorillafund.org/bwindi-census/)) | N | Increasing in both areas | CITES I |
+
+#### Small mammals and bats
+
+| Species | Area and year | Latest estimate | Type | Trend | Policy hooks |
+|---|---|---|---|---|---|
+| Eurasian otter (*Lutra lutra*) | Netherlands, winter 2019/20 | About 450 ([Wageningen](https://edepot.wur.nl/645860)) | N | Growing since reintroduction in 2002 | Habitats Directive II and IV |
+| Eurasian beaver (*Castor fiber*) | Eurasia, 2020 | At least about 1.5 million ([Halley et al. 2021](https://doi.org/10.1111/mam.12216)) | N | More than three times the 1998 figure | Habitats Directive II and IV |
+| European hamster (*Cricetus cricetus*) | Alsace, 2025 | 557 burrows ([Prefecture 2025](https://www.prefectures-regions.gouv.fr/irecontenu/telechargement/131694/967059/file/CP-ComptageHamsters-091025.pdf)) | IDX | 1,155 burrows in 2024 | Habitats Directive IV |
+| Hazel dormouse (*Muscardinus avellanarius*) | Great Britain, 2022 | Index only ([PTES 2023](https://ptes.org/press-release-hazel-dormice-have-declined-by-70-since-2000-new-report-finds/)) | IDX | −70% (2000–2022) | Habitats Directive IV |
+| Garden dormouse (*Eliomys quercinus*) | Europe | No population size ([review 2026](https://link.springer.com/article/10.1007/s10344-026-02063-1)) | DIST | May have left up to half of its range in 30 years | Bern Convention III |
+| European hedgehog (*Erinaceus europaeus*) | Great Britain, 2019 | Index only ([Hedgehog report 2022](https://www.britishhedgehogs.org.uk/wp-content/uploads/2022/02/SoBH-2022-Final.pdf)) | IDX | Rural −50% (1981–2019); urban stable | Bern Convention III |
+| European mink (*Mustela lutreola*) | France, 2014; Spain | Fewer than 250 in France; a few hundred in Spain ([EJWR 2023](https://link.springer.com/article/10.1007/s10344-023-01657-3)) | N, weak | Not quantified | Habitats Directive II and IV |
+| Common pipistrelle (*Pipistrellus pipistrellus*) | Great Britain, 2024 | Index only ([JNCC 2026](https://jncc.gov.uk/our-work/bat-monitoring-official-statistics/)) | IDX | +78.2% (1999–2024) | Habitats Directive IV |
+| Lesser horseshoe bat (*Rhinolophus hipposideros*) | Great Britain, 2024 | Index only ([JNCC 2026](https://jncc.gov.uk/our-work/bat-monitoring-official-statistics/)) | IDX | +130.7% (1999–2024) | Habitats Directive II and IV |
+| Greater mouse-eared bat (*Myotis myotis*) | Europe, 1,748 winter roosts | Index only, pooled with a second species ([EEA 2013](https://www.eea.europa.eu/en/analysis/publications/european-bat-population-trends-2013)) | IDX | +2% per year (1993–2011) | Habitats Directive II and IV |
+| Western barbastelle (*Barbastella barbastellus*) | Europe, 973 winter roosts | Index only ([EEA 2013](https://www.eea.europa.eu/en/analysis/publications/european-bat-population-trends-2013)) | IDX | +4% per year (1993–2011) | Habitats Directive II and IV |
+
+#### Amphibians and reptiles
+
+| Species | Area and year | Latest estimate | Type | Trend | Policy hooks |
+|---|---|---|---|---|---|
+| Great crested newt (*Triturus cristatus*) | United Kingdom, 1989–2018 | 22,280 occupied 1 km cells ([JNCC Art. 17](https://hub.jncc.gov.uk/jncc-assets/Art17/S1166-UK-Habitats-Directive-Art17-2019.pdf)) | DIST | Reported as stable | Habitats Directive II and IV |
+| Common toad (*Bufo bufo*) | Netherlands, 2025 | Index only ([RAVON 2025](https://www.ivn.nl/app/uploads/sites/22/2025/12/Balans-2025-los.pdf)) | IDX | About −40% (2008–2025) | Bern Convention III |
+| Natterjack toad (*Epidalea calamita*) | Ireland, 2018 | 8,250 adults (6,597–25,597 across all assumptions) ([Reyne et al. 2019](https://www.npws.ie/sites/default/files/publications/pdf/IWM107.pdf)) | N | 9,914 in 2016 and 4,458 in 2017; the authors advise against relying on totals | Habitats Directive IV |
+| Fire salamander (*Salamandra salamandra*) | Netherlands | Index only ([EID 2016](https://doi.org/10.3201/eid2207.160109)) | IDX | −99.9% within seven years of the arrival of the *Bsal* fungus | Bern Convention III |
+| European pond turtle (*Emys orbicularis*) | One wetland near Venice | 1,009 ± 365 ([capture-recapture 2021](https://doi.org/10.1080/03949370.2020.1870567)) | N, one site | None | Habitats Directive II and IV |
+| Sand lizard (*Lacerta agilis*) | Netherlands, 2025 | Index 126 (117–136), 1994 = 100 ([CBS 2026](https://www.cbs.nl/nl-nl/nieuws/2026/45/5-van-de-7-reptielensoorten-gaan-achteruit-alleen-muurhagedis-neemt-toe)) | IDX | Above 1994, but half the 2014 peak of 256 | Habitats Directive IV |
+
+#### Insects and freshwater invertebrates
+
+UK butterfly trends run from 1976 (large blue 1983, marsh fritillary 1981) to 2025 ([JNCC 2026](https://jncc.gov.uk/our-work/official-statistic-on-abundance-of-uk-butterflies/)). EU rates are approximate because they were read from a figure in the [Grassland Butterfly Index report](https://doi.org/10.5281/zenodo.18414228).
+
+| Species | Area and year | Latest estimate | Type | Trend | Policy hooks |
+|---|---|---|---|---|---|
+| Common blue (*Polyommatus icarus*) | EU, 2024; UK, 2025 | Index only | IDX | EU about −1.6% per year; UK −28%, not significant | NRR grassland butterfly index |
+| Large blue (*Phengaris arion*) | EU, 2024; UK, 2025 | Index only | IDX | EU about −4% per year; UK +1,866% after reintroduction | Habitats Directive IV; NRR index |
+| Marsh fritillary (*Euphydryas aurinia*) | EU, 2024; UK, 2025 | Index only | IDX | EU uncertain; UK +2%; England −55% | Habitats Directive II; NRR index |
+| Wall brown (*Lasiommata megera*) | EU, 2024; UK, 2025 | Index only | IDX | EU about −4.5% per year; UK −83% | NRR index |
+| Meadow brown (*Maniola jurtina*) | EU, 2024; UK, 2025 | Index only | IDX | EU stable; UK −1% | NRR index |
+| Small tortoiseshell (*Aglais urticae*) | UK, 2025 | Index only | IDX | −87% (1976–2025) | None; not in the EU index |
+| Monarch butterfly (*Danaus plexippus*) | Mexico, winter 2025–26 | 2.93 ha of occupied forest ([Monarch Watch 2026](https://monarchwatch.org/blog/2026/03/17/monarch-population-status-55/)) | IDX (area) | 1.79 ha a year earlier | Outside EU law |
+| Buff-tailed bumblebee (*Bombus terrestris*) | Great Britain, 2025 | About 1.8 bees per km walked, read from a plot ([BeeWalk 2026](https://www.bumblebeeconservation.org/wp-content/uploads/2026/03/BeeWalk-Annual-Report-2026-02.26.pdf)) | IDX | No clear trend (2010–2025) | NRR pollinator target |
+| Moss carder bee (*Bombus muscorum*) | Great Britain, 2025 | About 0.4 bees per km walked, read from a plot ([BeeWalk 2026](https://www.bumblebeeconservation.org/wp-content/uploads/2026/03/BeeWalk-Annual-Report-2026-02.26.pdf)) | IDX, weak | Below 2010–2013 levels; not tested | NRR pollinator target |
+| Marmalade hoverfly (*Episyrphus balteatus*) | Southern Britain | Up to 4 billion migrants per year, two species pooled ([Exeter 2019](https://news-archive.exeter.ac.uk/2019/june/title_720384_en.html)) | N (flux) | Fairly stable over about ten years | NRR pollinator target |
+| Stag beetle (*Lucanus cervus*) | 14 European countries | No estimate yet; 148 transects ([Insects 2021](https://doi.org/10.3390/insects12090813)) | Programme | None published | Habitats Directive II |
+| Yellow-winged darter (*Sympetrum flaveolum*) | Germany, 1980–2016 | Occupied cells × 0.01 ([Bowler et al. 2021](https://doi.org/10.1111/ddi.13274)) | OCC | Largest fall among German dragonflies | None |
+| Freshwater pearl mussel (*Margaritifera margaritifera*) | Sweden, 1990s | About 3 million or about 8 million ([Council of Europe](https://rm.coe.int/168074690e)) | N, old | Not quantified | Habitats Directive II and V |
+| Thick-shelled river mussel (*Unio crassus*) | One German state, 2007 | About 1.5 million ([Zettler and Jueg 2007](https://www.io-warnemuende.de/files/bio/ag-benthische-organismen/pdf/zettler_und_jueg-2007-unio-crassus.pdf)) | N, old | About 90% of the German population lost | Habitats Directive II and IV |
+| Noble crayfish (*Astacus astacus*) | Sweden, 2025 | No population size ([SLU 2025](https://www.slu.se/en/news/2025/07/the-noble-crayfish-in-danger/)) | Share of populations | 98% of populations lost since the early 1900s | Habitats Directive V |
+| White-clawed crayfish (*Austropotamobius pallipes*) | United Kingdom, 1994–2018 | 933 occupied 1 km cells ([JNCC Art. 17](https://hub.jncc.gov.uk/jncc-assets/Art17/S1092-UK-Habitats-Directive-Art17-2019.pdf)) | DIST | Decreasing | Habitats Directive II and V |
+
+#### Invasive species and plants
+
+| Species | Area and year | Latest estimate | Type | Trend | Policy hooks |
+|---|---|---|---|---|---|
+| Muskrat (*Ondatra zibethicus*) | Netherlands, 2025 | 84,438 caught ([NL Times 2026](https://nltimes.nl/2026/01/30/dutch-water-boards-capture-84438-muskrats-2025-invasive-rodents-threaten-dikes)) | BAG | More than 28% above 2024 | EU invasive species list |
+| Raccoon dog (*Nyctereutes procyonoides*) | Lower Saxony, 2023/24 | 4,193 shot or found dead ([Hunting report](https://www.ml.niedersachsen.de/download/211767/Landesjagdbericht_2023_2024.pdf)) | BAG | Maximum 4,715 in 2019 | EU invasive species list |
+| Asian hornet (*Vespa velutina*) | United Kingdom, to September 2025 | 72 nests ([APHA 2025](https://aphascience.blog.gov.uk/2025/09/01/tracking-technology-taking-on-the-yellow-legged-hornet/)) | Detections | 24 nests in 2024 | EU invasive species list |
+| Signal crayfish (*Pacifastacus leniusculus*) | One stream in northern England | 20.5–110.4 per m² ([Chadwick et al. 2020](https://doi.org/10.1111/1365-2664.13758)) | D, one site | None; only 2.3% were large enough for standard traps | EU invasive species list |
+| Lady's slipper orchid (*Cypripedium calceolus*) | United Kingdom, 2018 | At least 2 native plants ([JNCC Art. 17](https://hub.jncc.gov.uk/jncc-assets/Art17/S1902-UK-Habitats-Directive-Art17-2019.pdf)) | N | Stable (2007–2018) | Habitats Directive II |
+
+Listing on the EU invasive species list was read from the 2016 and 2017 regulations. Whether the July 2025 update changed it was not checked (unverified).
+
+### What the catalogue means for the Species Abundance EBV
+
+- **Few species come close to the definition.** European cetaceans and the Mediterranean loggerhead turtle have modelled density with uncertainty. For most other species the published product is a national total, a stock biomass or an index.
+- **Uncertainty is uneven.** Cetacean, fish-stock and most bird sizes have intervals. The European totals for wolf, bear, lynx and wolverine have none on the page read.
+- **Reporting units hide occupancy.** UK Article 17 "population" values for great crested newt and white-clawed crayfish are counts of occupied 1 km cells, which is distribution and not abundance.
+- **One species-level trend can hide opposite populations.** The black-tailed godwit is decreasing on its western European flyway and increasing on its Icelandic one. The large blue is declining in the EU and recovering in the UK.
+- **Shocks outrun reporting.** Avian influenza cut great skua by 76% at surveyed UK sites, while the indicator built on data to 2020 still passes.
+
+**Proposal:** start species-level EBV cubes where counts, effort and a spatial model already meet: harbour porpoise and common dolphin (SCANS), loggerhead turtle (open 5 km grid), and common farmland birds and grassland butterflies (site counts under a standard protocol). Store fish biomass as a separate metric with its own unit rather than converting it to numbers. For wolf, lynx and otter, publish totals per reporting unit first, with intervals, and add grids only where capture-recapture data allow.
+
+**Gaps in this catalogue:** Birds Directive Article 12 results for 2019–2024, Mediterranean fish stocks assessed by the GFCM, Irish cetacean surveys for 2021–2023 and a new Baltic Proper porpoise estimate were not available or could not be opened.
 
 ## EBV prioritisation narrows from 21 global names to six European pilots
 
@@ -701,6 +1010,8 @@ Several questions remain open:
 
 | Abbreviation | Meaning |
 |---|---|
+| ACCOBAMS | Agreement on cetaceans of the Black Sea, Mediterranean Sea and contiguous Atlantic area |
+| AEWA | African-Eurasian Migratory Waterbird Agreement |
 | AGB | Above-ground biomass |
 | AOPC | Atmospheric Observation Panel for Climate |
 | BII | Biodiversity Intactness Index |
@@ -709,12 +1020,16 @@ Several questions remain open:
 | C3S | Copernicus Climate Change Service |
 | CAPTAIN | Conservation Area Prioritization Through Artificial Intelligence |
 | CBD | Convention on Biological Diversity |
+| CCAMLR | Commission for the Conservation of Antarctic Marine Living Resources |
 | CDR | Climate data record |
 | CDS | Climate Data Store |
 | CEOS | Committee on Earth Observation Satellites |
 | CGMS | Coordination Group for Meteorological Satellites |
+| CFP | EU Common Fisheries Policy |
+| CITES | Convention on International Trade in Endangered Species of Wild Fauna and Flora |
 | CLMS | Copernicus Land Monitoring Service |
 | CMEMS | Copernicus Marine Environment Monitoring Service |
+| CV | Coefficient of variation |
 | CPR | Continuous Plankton Recorder |
 | DOPA | Digital Observatory for Protected Areas (JRC) |
 | EBOCC | European Biodiversity Observation Coordination Centre |
@@ -735,14 +1050,20 @@ Several questions remain open:
 | GCOS | Global Climate Observing System |
 | GEO BON | Group on Earth Observations Biodiversity Observation Network |
 | GOOS | Global Ocean Observing System |
+| HELCOM | Baltic Marine Environment Protection Commission |
 | HMSC | Hierarchical Modelling of Species Communities |
+| ICCAT | International Commission for the Conservation of Atlantic Tunas |
+| ICES | International Council for the Exploration of the Sea |
 | IOC | Intergovernmental Oceanographic Commission (UNESCO) |
 | ISC | International Science Council |
 | KCBD | Knowledge Centre for Biodiversity |
 | LAI | Leaf area index |
+| LCIE | Large Carnivore Initiative for Europe |
 | LPI | Living Planet Index |
 | MBON | Marine Biodiversity Observation Network |
 | MSFD | Marine Strategy Framework Directive |
+| NAMMCO | North Atlantic Marine Mammal Commission |
+| NASS | North Atlantic Sightings Surveys |
 | NRR | Nature Restoration Regulation (EU) 2024/1991 |
 | NVS | NERC Vocabulary Server |
 | OBIS | Ocean Biodiversity Information System |
@@ -755,6 +1076,7 @@ Several questions remain open:
 | SCANS | Small Cetaceans in European Atlantic waters and the North Sea |
 | SDM | Species distribution model |
 | SHI | Species Habitat Index |
+| SSB | Spawning stock biomass |
 | SST | Sea surface temperature |
 | TOPC | Terrestrial Observation Panel for Climate |
 | TRL | Technology readiness level |
@@ -801,6 +1123,18 @@ Several questions remain open:
 | MUR SST L4 analysis (GHRSST) | NASA JPL | Daily global sea surface temperature at 0.01 degree, 2002 to present | https://doi.org/10.5067/GHGMR-4FJ04 | Open (NASA data policy) |
 | EMODnet seagrass EOV composite | EMODnet Seabed Habitats | Pan-European seagrass polygons and points merged from surveys and UNEP-WCMC | https://emodnet.ec.europa.eu/en/seabed-habitats | Open (per-source terms) |
 | JRC Global Surface Water | European Commission JRC | Surface-water occurrence 1984–2021 at 30 m | https://global-surface-water.appspot.com/ | Open, free use with attribution |
+| ICES Stock Assessment Database | ICES | Stock size, fishing pressure and reference points per stock and year | https://sag.ices.dk/SAG_API/api/StockList?year=2026 | ICES data policy (unverified) |
+| Mediterranean loggerhead density model | Duke University / NUWC | 5 km grids of turtle density and CV, 2003–2018 mean | https://seamap.env.duke.edu/models/NUWC/Med/ | Not stated |
+| ICES Joint Cetacean Data Programme | ICES | Cetacean survey effort and sightings, including SCANS-II and SCANS-III | https://cetaceans.ices.dk/inventory | CC BY 4.0 for public records |
+| CeNoBS Black Sea aerial survey 2019 | EMODnet Biology / VLIZ | Marine mammal sightings | https://doi.org/10.14284/475 | Not checked |
+| HELCOM seal data 2016–2021 | HELCOM | Counts and haul-outs of three seal species, as shapefiles | https://metadata.helcom.fi/geonetwork/srv/api/records/6f3204c5-dd3f-497b-b16e-2b092daba924 | CC BY |
+| NAMMCO abundance workbook | NAMMCO | Endorsed cetacean estimates per survey, 1987–2018 | https://nammco.no/wp-content/uploads/2021/03/best-abundance-estimate_all-species-_all-surveys_updated140321-gd.xlsx | Not stated |
+| PECBMS indices and trends, version 9 | PECBMS | Yearly index and trend per species and country coverage | https://doi.org/10.5281/zenodo.18354395 | CC BY 4.0 |
+| Seabirds Count, 2015–2021 | JNCC | About 22,000 colony records for Britain and Ireland | https://data.jncc.gov.uk/data/63f0ea40-485d-46dd-b967-150df90a7b2b/comparative-seabirds-count-dataset-revised-20240708.xlsx | See the resource page |
+| Birds Directive Article 12, 2013–2018 | EEA | National bird population sizes and trends, 10 km distribution | https://www.eea.europa.eu/en/datahub/datahubitem-view/96e1b9b1-ee94-4547-ad61-8059df7240bf | See the datahub record |
+| UK butterfly trends, 2026 release | JNCC / UKBMS | Species trends from 1976 to 2025 | https://jncc.gov.uk/media/3redsz0q/official-statistic-data-uk-butterfly-abundance-2026-release.xlsx | Not checked |
+| Large carnivore distribution 2017–2022/23 | LCIE | 10 km presence of wolf, bear, lynx, wolverine and jackal; distribution, not abundance | https://doi.org/10.5061/dryad.3xsj3txrc | Login needed for download |
+| KRILLBASE | British Antarctic Survey | Krill and salp net densities, 1926–2016 | https://doi.org/10.5285/8b00a915-94e3-4a04-a903-dd4956346439 | Not checked |
 
 ## URLs and data portals
 
@@ -834,6 +1168,12 @@ Several questions remain open:
 | Map of Life | Biodiversity indicators, including SHI and SPI | https://mol.org/indicators |
 | JRC DOPA | Protected-area indicators, including ProtConn | https://dopa.jrc.ec.europa.eu/dopa/data-and-maps |
 | CAPTAIN project | Code, papers and tutorials | https://github.com/captain-project |
+| Waterbird Populations Portal | Flyway population sizes, trends and 1% thresholds | https://wpp.wetlands.org/explore |
+| PECBMS | Trends of common European birds | https://pecbms.info/trends-and-indicators/species-trends/ |
+| HELCOM indicators | Baltic seals, porpoise, waterbirds, salmon and sea trout | https://indicators.helcom.fi |
+| EU large carnivores | Population summary for wolf, bear, lynx, wolverine and jackal | https://environment.ec.europa.eu/topics/nature-and-biodiversity/habitats-directive/large-carnivores/large-carnivore-populations-across-europe_en |
+| ICCAT databases | Tuna and shark catch, effort and size data | https://www.iccat.int/en/accesingdb.html |
+| ENETWILD | Harmonised wild mammal density and hunting data | https://enetwild.com/ |
 
 ## APIs and web services
 
@@ -863,11 +1203,17 @@ Several questions remain open:
 | JRC DOPA REST | `https://rest-services.jrc.ec.europa.eu/services/d6dopa/dopa_42/get_dopa_country_all_inds?format=json` | Country indicators including protconn | Open; version segment changes (unverified) |
 | Zenodo REST | `https://zenodo.org/api/records/14043031` and `https://zenodo.org/api/records/10680436` | Record metadata and files (RAM Legacy, EuropaBON templates) | Open; per-record licence |
 | GOOS BioEco Portal | None confirmed | Not applicable | No public API found |
+| ICES Stock Assessment Database | `https://sag.ices.dk/SAG_API/api/SummaryTable?assessmentKey=22468` (keys from `/StockList?year=2026`) | JSON time series of stock size with interval, recruitment and fishing pressure | Open, no key; verified 23 Dec 2026 |
+| ICES DATRAS survey index | `https://datras.ices.dk/WebServices/DATRASWebService.asmx/getIndices?survey=NS-IBTS&year=2025&quarter=1&species=126436` | XML abundance index per age (here North Sea cod) | Open, no key; verified 23 Dec 2026 |
+| WoRMS REST | `https://www.marinespecies.org/rest/AphiaRecordsByName/Phocoena%20phocoena?like=false&marine_only=false` | JSON accepted name and AphiaID of marine species | Open; verified 23 Dec 2026 |
+| GBIF species match | `https://api.gbif.org/v1/species/match?name=Canis%20lupus` | JSON accepted name and taxon key used by the map | Open, no key; verified 23 Dec 2026 |
+| EEA Article 12 map service | `https://bio.discomap.eea.europa.eu/arcgis/rest/services/Article_12/BirdsDirective_ART_12_version_2020_08_public_VM/MapServer` | Reported bird distribution polygons | Open; verified 23 Dec 2026 |
 
 ## References
 
 - Belletti, B. et al. (2020). More than one million barriers fragment Europe's rivers. *Nature* 588: 436–441. https://doi.org/10.1038/s41586-020-3005-2
 - Bennett, J.R. et al. (2018). Value of information for monitoring decisions under limited budgets. *Journal of Applied Ecology*. https://gilbert.eeb.utoronto.ca/files/2019/11/Bennett_et_al-2018-Journal_of_Applied_Ecology.pdf (title and DOI 10.1111/1365-2664.13132 unverified)
+- BirdLife International (2021). *European Red List of Birds*. Publications Office of the European Union. https://doi.org/10.2779/148326
 - Bojinski, S., Verstraete, M., Peterson, T.C., Richter, C., Simmons, A., Zemp, M. (2014). The concept of Essential Climate Variables in support of climate research, applications, and policy. *Bulletin of the American Meteorological Society* 95(9): 1431–1443. https://doi.org/10.1175/BAMS-D-13-00047.1
 - Bolam, F.C. et al. (2019). Using the value of information to improve conservation decision making. *Biological Reviews*. https://pubs.usgs.gov/publication/70202936
 - Brennan, A., Naidoo, R., Greenstreet, L., Mehrabi, Z., Ramankutty, N., Kremen, C. (2022). Functional connectivity of the world's protected areas. *Science* 376(6597). https://vivo.colorado.edu/display/pubid_327643
@@ -883,6 +1229,20 @@ Several questions remain open:
 - Chao, A. (1984). Nonparametric estimation of the number of classes in a population. *Scandinavian Journal of Statistics* 11(4): 265–270. https://www.jstor.org/stable/4615964
 - Collen, B., Loh, J., Whitmee, S., McRae, L., Amin, R., Baillie, J.E.M. (2009). Monitoring change in vertebrate abundance: the Living Planet Index. *Conservation Biology* 23(2): 317–327. https://doi.org/10.1111/j.1523-1739.2008.01117.x (DOI not re-verified)
 - Cornell Lab of Ornithology: Fink, D. et al. (2025). eBird Status and Trends, Data Version 2023. https://doi.org/10.2173/WZTW8903
+- DiMatteo, A. et al. (2022). Mediterranean loggerhead turtle abundance. *Frontiers in Marine Science*. https://doi.org/10.3389/fmars.2022.930412
+- European Commission (n.d.). Large carnivore populations across Europe. https://environment.ec.europa.eu/topics/nature-and-biodiversity/habitats-directive/large-carnivores/large-carnivore-populations-across-europe_en
+- Harris, S.J. et al. (2026). *Seabird Population Trends and Causes of Change: 1986–2024*. BTO Research Report 795. https://www.bto.org/sites/default/files/bto-jncc-rspb-seabird-montoring-programme-annual-report-2024.pdf
+- ICES (2026). European eel throughout its natural range, advice for 2027. https://doi.org/10.17895/ices.advice.30932042
+- ICES/NAFO/NAMMCO (2023). WGHARP report. *ICES Scientific Reports* 5:96. https://nammco.no/wp-content/uploads/2023/10/wgharp2023.pdf
+- Kleefstra, R. et al. (2025). *Trends of migratory and wintering waterbirds in the Wadden Sea 1987/1988–2022/2023*. Common Wadden Sea Secretariat. https://stats.sovon.nl/static/publicaties/2025_Migratory_bird_trends.pdf
+- NAMMCO (2026). NASS 2024 updates, NAMMCO/33/14. https://nammco.no/wp-content/uploads/2026/03/14_nass-2024-updates_nammco33-2026.pdf
+- Owen, K. et al. (2024). A negative trend in abundance and an exceeded mortality limit call for conservation action for the Vulnerable Belt Sea harbour porpoise population. *Frontiers in Marine Science*. https://doi.org/10.3389/fmars.2024.1289808
+- Paiu, R.-M. et al. (2024). Density and abundance estimates of cetaceans in the Black Sea through aerial surveys (ASI/CeNoBS). *Frontiers in Marine Science*. https://doi.org/10.3389/fmars.2024.1248950
+- Panigada, S. et al. (2024). The ACCOBAMS survey initiative: the first synoptic assessment of cetacean abundance in the Mediterranean Sea through aerial surveys. *Frontiers in Marine Science*. https://doi.org/10.3389/fmars.2023.1270513
+- PECBMS (2026). Species trends, 2026 update. https://pecbms.info/trends-and-indicators/species-trends/
+- SCOS (2025). *Scientific advice on matters related to the management of seal populations*. Sea Mammal Research Unit. https://www.smru.st-andrews.ac.uk/files/2026/02/SCOS-2025.pdf
+- Sørensen, I.H., Germain, R.R., Koffijberg, K., van Irsel, J., Madsen, J. (2026). *Population Status and Assessment Report 2026*. EGMP Technical Report 29. https://pure.au.dk/ws/portalfiles/portal/479524047/EGMP_Population_Status_Assessment_Report_2026.pdf
+- Tremlett, C.J., Morley, N., Wilson, L.J. (2024). *UK seabird colony counts in 2023 following the 2021–22 outbreak of Highly Pathogenic Avian Influenza*. RSPB Research Report 76. https://files.pca-cpa.org/pcadocs/2024-45/2.%20The%20United%20Kingdom%27s%20Written%20Submission%20-%20Exhibits/Exhibit%20R-0113.pdf
 - van der Wel, N., Bombelli, A. (2026). The Global Climate Observing System (GCOS) and the Global Cryosphere Watch (GCW). WGMS General Assembly, Zurich, 18 June 2026 (slides). https://wgms.ch/downloads/09-03_wgms_ga-ch_international-organizations_WMO-GCOS-GCW.pdf
 - Dornelas, M. et al. (2025). BioTIME 2.0: expanding and improving a database of biodiversity time series. *Global Ecology and Biogeography* 34(5): e70003. https://doi.org/10.1111/geb.70003
 - EEA (2026). Common bird index in Europe (indicator). https://www.eea.europa.eu/en/analysis/indicators/common-bird-index-in-europe

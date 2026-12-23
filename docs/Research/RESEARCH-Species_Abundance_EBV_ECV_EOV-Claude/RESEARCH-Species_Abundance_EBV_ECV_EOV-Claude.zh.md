@@ -6,6 +6,8 @@
 
 本报告基于 2026 年 12 月 21 日整理的六份研究笔记以及此前一项海洋哺乳动物 EBV 研究。带有行内引用的陈述是经所引来源核实的事实。以 **推论：** 开头的段落或句子是作者基于这些事实的推理。以 **建议：** 开头的段落是新的构想，并非已发布的标准。标有 **（未经核实）** 的条目来自背景知识或搜索摘要，研究笔记无法对照一手来源加以确认；再次使用前请先核对。凡来源之间存在冲突，则同时给出两个数值。
 
+物种目录于 2026 年 12 月 23 日新增，依据另外四份研究笔记，分别涉及海洋哺乳动物和海龟、鸟类、鱼类和海洋无脊椎动物，以及陆地和淡水物种。其中部分来源仅查阅了摘要、机构网页或新闻稿；笔记中注明了具体是哪些。
+
 ## 主要发现
 
 - 物种丰度 EBV 被定义为"针对某一物种类群的全球范围、在连续的空间和时间单元上预测的个体数量"，该定义至 2026 年 12 月 21 日未变 ([GEO BON](https://geobon.org/ebvs/what-are-ebvs/))。
@@ -16,6 +18,7 @@
 - GOOS 列有 36 个 EOV，其中 12 个属于生物与生态系统类。12 份 BioEco 规范表中有 11 份已于 2026 年 10 月至 12 月发布；海洋哺乳动物规范表仍是草案（v2.1，2026 年 6 月） ([OceanExpert doclist 168](https://oceanexpert.org/doclist/168))。
 - GCOS 的海洋生境 ECV 是四个 BioEco EOV 的并集，浮游生物 ECV 则合并了两个。动物丰度没有对应的 ECV ([Martín Míguez et al. 2026](https://doi.org/10.3389/fmars.2026.1737002))。
 - 没有任何框架为任何 EBV 或 BioEco EOV 的丰度变量发布 GCOS 式的数值要求。这种缺失本身就是监测空缺方面的主要发现。
+- 物种目录以 14 张表涵盖 174 个物种，从鲸豚类和鱼类种群到蝙蝠和蝴蝶。只有少数物种（主要是欧洲鲸豚类和地中海红海龟）具有带不确定性的模型化密度；其他大多数只有全国总数、种群生物量或指数值 ([SCANS-IV](https://www.tiho-hannover.de/fileadmin/57_79_terr_aqua_Wildtierforschung/79_Buesum/downloads/Berichte/20230928_SCANS-IV_Report_FINAL.pdf); [DiMatteo et al. 2022](https://doi.org/10.3389/fmars.2022.930412))。
 
 ## 物种丰度 EBV 已有定义，但仍是空槽
 
@@ -65,14 +68,320 @@ EBVCube 元数据 **没有专用的不确定性槽位**。生产者将不确定�
 | 蝴蝶 | eBMS / EU Grassland Butterfly Index | −50%（1991–2023 年）和 −47%（1991–2024 年），22 个国家，17 个物种 ([Zenodo 17174718](https://zenodo.org/records/17174718); [Zenodo 18414228](https://zenodo.org/records/18414228)) | 多物种指数 | 处于指标层面；样点计数可输入空间模型 |
 | 鱼类 | RAM Legacy 种群评估；ICES DATRAS 拖网调查（网址未经核实） | RAM Legacy v4.66，CC BY 4.0 ([Zenodo](https://zenodo.org/records/14043031)) | 种群层面的生物量和丰度序列 | 以种群为单位，而非网格 |
 | 海洋哺乳动物（鲸豚类） | SCANS-IV 基于设计的调查和密度表面模型 | 约 140 万头鲸豚类，约 409,000 头港湾鼠海豚（2022 年） ([TiHo](https://www.tiho-hannover.de/en/universitaet/aktuelles-veroeffentlichungen/news/detail/aktuelle-zaehlungen-14-millionen-wale-delfine-und-schweinswale-im-europaeischen-atlantik)) | 绝对密度表面 | 最接近定义 |
-| 海豹 | OSPAR Common Indicator M-3 | 灰海豹总体上升；大北海的斑海豹结果不一；冰岛/北极水域两者均在下降 ([OSPAR QSR 2023](https://oap.ospar.org/en/ospar-assessments/quality-status-reports/qsr-2023/thematic-assessments/marine-mammals/state/)) | 每个评估单元的上岸点计数和幼崽产量 | 以评估单元为单位，而非网格 |
+| 海豹 | OSPAR Common Indicator M-3 | 灰海豹总体上升；大北海的港海豹结果不一；冰岛/北极水域两者均在下降 ([OSPAR QSR 2023](https://oap.ospar.org/en/ospar-assessments/quality-status-reports/qsr-2023/thematic-assessments/marine-mammals/state/)) | 每个评估单元的上岸点计数和幼崽产量 | 以评估单元为单位，而非网格 |
 | 浮游生物 | 通过 DASSH/OBIS 获取的连续浮游生物记录器；EMODnet 网格化桡足类图层 | 约 240 万条出现记录，299 个分类单元 ([OBIS](https://obis.org/dataset/10134dbd-457e-4a97-9a89-b4e9f81482ca)) | 样本丰度和网格化平均值 | 网格化图层较接近 |
 
 鸟类和蝴蝶的序列还表明，头条数据在多大程度上取决于基准年：农田鸟类的下降幅度在连续几版中先后报告为 −36%、−40%，再到 −42% ([EEA](https://www.eea.europa.eu/en/analysis/indicators/common-bird-index-in-europe))。**推论：** EBV 元数据必须明确记录基准年。海洋方面的例子（SCANS 密度表面、CPR 网格化图层）是首批海洋物种丰度 EBV 立方体的天然候选。
 
+本表按类群汇总。[物种目录](#species-catalogue-which-important-species-are-counted-and-in)列出了 174 个单独物种及其最新估算值。
+
 ### 近期的基础设施仍缺少丰度流程
 
 BON in a Box 于 2026 年成为正式发布的平台。其流程将原始数据转化为 EBV 和指标，并且必须开放、由 API 驱动且可审计 ([Gonzalez et al. 2026](https://academic.oup.com/bioscience/article/76/4/345/8424339))。其 SDM 流程为物种栖息地指数提供输入，但研究笔记中未发现丰度流程。BioDT（2022–2025 年）构建了十个原型数字孪生，包括实时鸟类监测 ([PMC12864969](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12864969/))。EuropaBON 的工作流模板涵盖湿地、陆地和迁徙鸟类、商业和洄游鱼类、部分哺乳动物、蝴蝶、媒介生物和害虫的丰度，但不包括海洋哺乳动物 ([Zenodo 10680436](https://zenodo.org/records/10680436))。
+
+## 物种目录：哪些重要物种得到了计数，使用何种单位
+
+没有任何一份名录界定了“重要物种”。本目录采用一条明确的规则：凡列入欧盟自然、渔业或入侵物种法规，用于 OSPAR、HELCOM 或欧盟指标，由 ICES 或 NAMMCO 等常设机构评估，或在全球范围内被广泛用作丰度监测旗舰物种的物种，均予收录。结果共有 174 个物种：选择面较广，但并非完整清单。所有来源均于 2026 年 12 月 23 日查阅；完整笔记见 `research_notes/species_*.md` 文件，其中包含更多种群、相互冲突的数值和未经核实的条目。
+
+以下三条规则适用于下面的每一张表：
+
+- **单位绝不混用。** 个体数、成熟个体数、繁殖对数、巢数、幼崽数、吨数和指数值不能相加，也不能相互比较。
+- **不同区域的数值不构成趋势。** 同一物种的两个数字通常描述的是不同的种群、季节或调查区域。
+- **带链接的学名会在[地图](#map-viewer)上打开该物种。** 地图显示的是已报告的记录，而不是丰度。
+
+| 类群 | 收录物种数 | 通常测量的内容 | 主要计划 | 与 EBV 立方体的距离 |
+|---|---|---|---|---|
+| [鲸、海豚和鼠海豚](#whales-dolphins-and-porpoises-close-to-the-ebv-definition-in) | 19 | 带不确定性的个体数 | SCANS、ACCOBAMS 调查、NASS | 接近：已有密度表面 |
+| [海豹及其他海洋哺乳动物](#seals-and-other-marine-mammals-counts-pups-and-individuals-a) | 10 | 计数、幼崽数或模型估算的个体数 | SMRU、瓦登海、HELCOM、WGHARP | 中等：以评估单元为单位，而非网格 |
+| [海龟](#sea-turtles-mostly-nests-with-one-open-density-grid) | 5 | 巢数或筑巢雌龟数 | 各国海滩监测计划 | 中等：有一个开放的密度网格 |
+| [鸟类](#birds-the-best-documented-group) | 45 | 成熟个体数、繁殖对数或指数 | PECBMS、第 12 条报告、水鸟计数、海鸟普查 | 在欧洲为中等；eBird 更接近 |
+| [鱼类](#fish-well-assessed-but-in-tonnes-per-stock) | 27 | 产卵群体生物量、补充量或指数 | ICES、ICCAT | 较远：以种群为单位，按吨计 |
+| [海底动物、海草和浮游生物](#seabed-animals-seagrasses-and-plankton-area-and-density-repl) | 15 | 密度、面积、盖度或生物量 | ICES、CPR、OSPAR、CCAMLR | 不一：浮游生物接近，礁体较远 |
+| [陆地和淡水物种](#land-and-freshwater-animals-numbers-for-large-mammals-indice) | 53 | 大型哺乳动物为个体数；其余为指数 | 第 17 条报告、LCIE、蝴蝶和蝙蝠监测计划 | 较远，计数有抽样设计的情况除外 |
+
+### 鲸、海豚和鼠海豚：在欧洲接近 EBV 的定义
+
+SCANS-IV 的数字来自 [2022 年调查报告](https://www.tiho-hannover.de/fileadmin/57_79_terr_aqua_Wildtierforschung/79_Buesum/downloads/Berichte/20230928_SCANS-IV_Report_FINAL.pdf)；该调查未覆盖苏格兰以西以及爱尔兰以西和以南的水域。地中海的数字来自 2018 年 ACCOBAMS 调查 ([Panigada et al. 2024](https://doi.org/10.3389/fmars.2023.1270513))，除非另有说明，均未对漏计的动物进行校正。冰岛和法罗群岛的数字来自 [NAMMCO 工作簿](https://nammco.no/wp-content/uploads/2021/03/best-abundance-estimate_all-species-_all-surveys_updated140321-gd.xlsx)。所有数字均为个体数；括号内为变异系数（CV）或 95% 区间。所有鲸豚类均列入《栖息地指令》附件 IV。
+
+| 物种 | 欧洲大西洋，SCANS-IV 2022 | 其他区域和种群 | 趋势 | 其他政策关联 |
+|---|---|---|---|---|
+| 港湾鼠海豚（*Phocoena phocoena*） | 409,244 (298,194–578,505)；北海 338,918 | 贝尔特海 14,403 (9,555–21,769)；波罗的海主体海域 491 (71–1,105)，2011–2013 年 ([Amundin et al. 2022](https://doi.org/10.1002/ece3.8554))；黑海 93,808 或 114,637，因方法而异 ([Paiu et al. 2024](https://doi.org/10.3389/fmars.2024.1248950)) | 北海：自 1994 年以来无变化。贝尔特海：每年 −2.7%，下降概率为 90.5% ([Owen et al. 2024](https://doi.org/10.3389/fmars.2024.1289808)) | 《栖息地指令》附件 II；OSPAR 名录；HELCOM |
+| 宽吻海豚（*Tursiops truncatus*） | 126,489 (80,626–198,440) | 地中海 63,333 (45,331–88,484)；黑海 22,720 或 28,583，因方法而异 | 无明确趋势；分布区边缘可能已移动 | 《栖息地指令》附件 II；OSPAR M-4 |
+| 短吻真海豚（*Delphinus delphis*） | 439,212 (309,153–623,987) | 地中海 65,359 或 66,359，同一篇论文中印出的数字不一致；黑海 105,867 或 108,283，因方法而异 | 与 2005/07 年和 2016 年相近 | OSPAR M-4 |
+| 条纹原海豚（*Stenella coeruleoalba*） | 186,825 (94,244–370,355) | 地中海 426,744 (327,944–555,310) | 各次调查之间差异很大 | OSPAR M-4 |
+| 白喙斑纹海豚（*Lagenorhynchus albirostris*） | 67,138 (33,978–119,349) | 冰岛和法罗群岛 159,000 (49,957–506,054)，2015 年 | 北海：自 1994 年以来无变化 | OSPAR M-4 |
+| 大西洋斑纹海豚（*Leucopleurus acutus*） | 3,504 (940–7,495) | 冰岛和法罗群岛 131,022 (35,251–486,981)，2015 年 | 与 2016 年不可比 | ASCOBANS |
+| 里氏海豚（灰海豚）（*Grampus griseus*） | 13,854 (4,887–27,867) | 地中海 26,006 (14,851–45,540) | 与 2016 年相近 | ASCOBANS |
+| 长肢领航鲸（*Globicephala melas*） | 3,314 (1,456–7,541) | 冰岛和法罗群岛 262,387 (134,027–513,681)，2024 年 ([NAMMCO 2026](https://nammco.no/wp-content/uploads/2026/03/14_nass-2024-updates_nammco33-2026.pdf))；地中海 5,540 | 冰岛和法罗群岛与 2015 年相当 | NAMMCO |
+| 虎鲸（*Orcinus orca*） | 无总数 | 伊比利亚亚种群 37，2023 年 ([Esteban et al. 2026](https://doi.org/10.1111/mms.70088))；冰岛、法罗群岛和挪威 22,100 (15,282–32,023)，2015 年 | 伊比利亚：稳定在极低数量 | ACCOBAMS |
+| 抹香鲸（*Physeter macrocephalus*） | 148 (102–786)，仅比斯开湾和伊比利亚 | 地中海 2,673 (1,739–4,105)，来自拖曳水听器 ([Boisseau et al. 2024](https://doi.org/10.3389/fmars.2024.1164026))；全球 844,761 (CV 0.21) ([Whitehead and Shin 2022](https://doi.org/10.1038/s41598-022-24107-7)) | 全球缓慢恢复 | CITES 附录 I；ACCOBAMS |
+| 柯氏喙鲸（*Ziphius cavirostris*） | 仅有所有喙鲸的合计：4,809 (3,178–7,278) | 地中海 2,929，未校正；1990–2016 年校正后为 5,799 ([Cañadas et al. 2018](https://doi.org/10.1016/j.ecolind.2017.10.021)) | 未估算 | ACCOBAMS |
+| 小须鲸（*Balaenoptera acutorostrata*） | 12,417 (7,038–26,943) | 东北大西洋 149,722 (CV 0.15)，2014–2019 年 ([NAMMCO](https://nammco.no/common-minke-whale/)) | 北海：自 1989 年以来无变化 | CITES 附录 I；IWC |
+| 长须鲸（*Balaenoptera physalus*） | 12,764 (8,875–18,357) | 地中海 3,282，已校正；冰岛和法罗群岛 36,773 (25,811–52,392)，2015 年 | 各次调查的覆盖范围不同 | CITES 附录 I；IWC |
+| 座头鲸（*Megaptera novaeangliae*） | 无总数 | 冰岛和法罗群岛 9,867 (4,854–20,058)，2015 年；挪威海和巴伦支海 10,708 (4,906–23,370)，2014–2018 年 | 挪威：超过 1996–2001 年水平的两倍 | CITES 附录 I；IWC |
+| 蓝鲸（*Balaenoptera musculus*） | 无总数 | 冰岛和法罗群岛 3,000 (1,377–6,534)，2015 年；全球 5,000–15,000 头成熟个体 ([NAMMCO](https://nammco.no/blue-whale/)) | 上升 | OSPAR 名录；CITES 附录 I |
+| 北大西洋露脊鲸（*Eubalaena glacialis*） | 无总数 | 整个物种 384 (375–394)，2024 年初 ([NOAA 2025](https://repository.library.noaa.gov/view/noaa/72014))；据[新闻报道](https://wbur.org/news/2026/11/16/engandered-north-atlantic-right-whale-population-drops)，2025 年为 382 | 2020 年后缓慢增长，随后小幅下降 | OSPAR 名录；CITES 附录 I |
+| 弓头鲸（*Balaena mysticetus*） | 无总数 | 东格陵兰至巴伦支海 343 (136–862)，2015 年；西北极 15,229，2019 年 ([NOAA 2026](https://www.fisheries.noaa.gov/s3/2026-04/bowhead_whale_westernarctic_apr2026.pdf)) | 上升 | OSPAR 名录；CITES 附录 I |
+| 白鲸（*Delphinapterus leucas*） | 无总数 | 斯瓦尔巴 549 (436–723)，2018 年；西格陵兰 9,072 (4,895–16,815)，2012 年 | 西格陵兰：有恢复迹象 | CITES 附录 II；NAMMCO |
+| 独角鲸（*Monodon monoceros*） | 无总数 | 巴芬湾 141,909，2013 年 ([COSEWIC 2024](https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/narwhal-northern-hudson-bay-baffin-bay-subpop-2024.html))；东格陵兰三个区域分别为 173、138 和 3，2024 年 ([NAMMCO](https://nammco.no/narwhal/)) | 东格陵兰：严重下降 | CITES 附录 II；NAMMCO |
+
+领航鲸一行说明了覆盖范围会如何造成误解：3,314 和 262,387 都是有效数字，但对应不同的水域和年份。**推论：** 鲸豚类 EBV 立方体必须将未调查的单元标记为缺失，绝不能标为零。
+
+### 海豹及其他海洋哺乳动物：计数、幼崽数和个体数是不同的单位
+
+| 物种 | 区域和年份 | 最新估算值和单位 | 趋势 | 政策关联 |
+|---|---|---|---|---|
+| 港海豹（*Phoca vitulina*） | 英国，多为 2019–2023 年；瓦登海，2025 年 | 36,956 头个体 (30,236–49,274) ([SCOS 2025](https://www.smru.st-andrews.ac.uk/files/2026/02/SCOS-2025.pdf))；计数到 23,954 头 ([CWSS 2025](https://doi.org/10.5281/zenodo.17601011)) | 瓦登海换毛期计数自 2020 年以来每年约 −4% | 《栖息地指令》附件 II 和 V；OSPAR M-3；HELCOM |
+| 灰海豹（*Halichoerus grypus*） | 英国，多为 2019–2023 年；波罗的海，2021 年 | 160,012 头个体 (138,435–187,613) ([SCOS 2025](https://www.smru.st-andrews.ac.uk/files/2026/02/SCOS-2025.pdf))；约 60,000 头个体，由 42,000 头的计数推算 ([HELCOM](https://indicators.helcom.fi/indicator/grey-seal-abundance/)) | 波罗的海每年 +5.1%（2003–2021 年） | 《栖息地指令》附件 II 和 V；OSPAR M-3 和 M-5；HELCOM |
+| 环斑海豹（*Pusa hispida*） | 波的尼亚湾北部，2016–2021 年；塞马湖，2026 年 | 计数到 14,602 头，估计超过 20,000 头 ([HELCOM](https://indicators.helcom.fi/indicator/ringed-seal-abundance/))；约 545 头个体 ([Metsähallitus](https://www.metsa.fi/en/nature-and-heritage/species/saimaa-ringed-seal/)) | 波的尼亚湾北部 2012 年后无法评估；塞马湖上升 | 《栖息地指令》附件 II 和 V；HELCOM：状态不佳 |
+| 格陵兰海豹（竖琴海豹）（*Pagophilus groenlandicus*） | 巴伦支海和白海，2023 年；西北大西洋，2024 年 | 1,361,993 头个体 (456,582–4,161,381) ([WGHARP 2023](https://nammco.no/wp-content/uploads/2023/10/wgharp2023.pdf))；440 万头（365 万–535 万） ([DFO 2025](https://publications.gc.ca/site/eng/9.956359/publication.html)) | 两个区域均在下降 | 《栖息地指令》附件 V；NAMMCO |
+| 冠海豹（*Cystophora cristata*） | 格陵兰海，2023 年 | 76,832 头个体 (60,262–98,009) ([WGHARP 2023](https://nammco.no/wp-content/uploads/2023/10/wgharp2023.pdf)) | 低于 2011 年的 85,790 | 《栖息地指令》附件 V；NAMMCO |
+| 地中海僧海豹（*Monachus monachus*） | 全球，2024 年发布 | 815–997 头个体，由幼崽计数推算 ([MMC](https://www.mmc.gov/priority-topics/species-of-concern/mediterranean-monk-seal/)) | 上升；2023 年由濒危调整为易危 | 《栖息地指令》附件 II（优先物种）和 IV；《巴塞罗那公约》 |
+| 海象（*Odobenus rosmarus*） | 斯瓦尔巴，2018 年；太平洋，2013–2017 年 | 5,503 头个体 (5,031–6,036) ([NAMMCO](https://nammco.no/atlantic-walrus/))；257,193 (171,138–366,366) ([Beatty et al. 2022](https://doi.org/10.3354/meps14131)) | 斯瓦尔巴高于 2012 年的 3,886 | CITES 附录 III |
+| 北极熊（*Ursus maritimus*） | 全球，2016 年；东格陵兰，2023 年 | 26,000 头个体 (22,000–31,000) ([PBSG 2024](https://iucn-pbsg.org/wp-content/uploads/2024/11/PBSG-Status-Criteria-and-Report_Final_2024Oct7.pdf))；2,364 (1,400–3,991) ([Range States 2026](https://polarbearagreement.org/resources/meeting-documents/pbrs-mop/2025-2026-virtual-greenland/2025-2026-mop-presentations/07-country-research-reports)) | 因亚种群而异；若干亚种群缺乏数据 | CITES 附录 II |
+| 海獭（*Enhydra lutris*） | 阿拉斯加东南部，2022 年；加利福尼亚，2019 年 | 22,359 只个体 (19,595–25,290) ([USFWS 2023](https://www.fws.gov/sites/default/files/documents/Northern-Sea-Otter-Stock-Assessment-Report-Southeast-Alaska-2023.pdf))；2,962 ([MMC](https://www.mmc.gov/priority-topics/species-of-concern/southern-sea-otter/)) | 加利福尼亚自 2016 年以来下降 | CITES 附录 II |
+| 儒艮（*Dugong dugon*） | 仅澳大利亚，2025 年评估 | 约 166,000 头个体（标准误 21,500） ([CMS 2025](https://researchonline.jcu.edu.au/86161/1/A%20Global%20Assessment%20of%20Dugong%20Executive%20Summary.pdf)) | 区域性下降；未找到全球总数 | CMS |
+
+### 海龟：大多为巢数，有一个开放的密度网格
+
+| 物种 | 区域和年份 | 最新估算值和单位 | 趋势 | 政策关联 |
+|---|---|---|---|---|
+| 红海龟（蠵龟）（*Caretta caretta*） | 地中海，2003–2018 年 | 海上 1,201,845 只个体 (838,864–1,548,280) ([DiMatteo et al. 2022](https://doi.org/10.3389/fmars.2022.930412))；每年超过 8,000 个巢 ([IUCN 2022](https://iucn.org/sites/default/files/2022-06/conservation_of_mediterranean_turtles_in_the_mediterranean_sea_en.pdf)) | 巢数上升 | 《栖息地指令》附件 II（优先物种）和 IV；OSPAR 名录 |
+| 绿海龟（*Chelonia mydas*） | 土耳其阿克亚坦海滩，2012–2021 年 | 平均每年 387 个巢 (201–559) ([Yılmaz et al. 2022](https://doi.org/10.6620/zs.2022.61-53)) | 略有上升，不显著；未找到当前的地中海总数 | 《栖息地指令》附件 II（优先物种）和 IV |
+| 棱皮龟（*Dermochelys coriacea*） | 西北大西洋，2013–2017 年 | 每年约 23,000 个巢 ([COSEWIC 2022](https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/leatherback-sea-turtle-atlantic-2022.html)) | 每年 −4.21%（1990–2017 年） | 《栖息地指令》附件 IV；OSPAR 名录 |
+| 玳瑁（*Eretmochelys imbricata*） | 全球 88 个地点，2013 年综述 | 每年 22,004–29,035 只筑巢雌龟 ([NMFS 2013](https://repository.library.noaa.gov/view/noaa/17041/noaa_17041_DS1.pdf)) | 41 个地点中有 28 个下降 | 《栖息地指令》附件 IV |
+| 肯氏丽龟（*Lepidochelys kempii*） | 墨西哥，2022 年 | 每年约 17,000 个巢 ([Hays et al. 2025](https://repository.library.noaa.gov/view/noaa/67176/noaa_67176_DS1.pdf)) | 高于 1985 年的 702 个巢 | 《栖息地指令》附件 IV |
+
+[地中海红海龟模型](https://seamap.env.duke.edu/models/NUWC/Med/)提供可下载的 5 km 密度和 CV 网格。在针对海洋哺乳动物和海龟的检索中，它是唯一带有单元级不确定性的开放网格化丰度产品，不过其许可未予说明。
+
+### 鱼类：评估充分，但以每个种群的吨数表示
+
+商业种群的数值为 2025 年产卵群体生物量（SSB），来自 [ICES Stock Assessment Database](https://sag.ices.dk/SAG_API/api/StockList?year=2026)，括号内为区间；2026 年的数值往往是预测值。低于 Blim 时，种群的繁殖能力受损。低于 MSY Btrigger 时，建议捕捞量会下调。生物量不是个体计数，因此这些数值按现状都不是物种丰度 EBV。
+
+#### 商业海洋鱼类
+
+| 物种 | 种群 | 2025 年 SSB 或指数 | 最新建议中的状态 | 政策关联 |
+|---|---|---|---|---|
+| 大西洋鳕（*Gadus morhua*） | 北部陆架，三个亚种群 | 8,741 t；26,779 t；18,216 t | 三个亚种群中有两个低于 Blim；建议 2027 年零捕捞 ([ICES 2026](https://doi.org/10.17895/ices.advice.30932018)) | CFP；MSFD D3；OSPAR 名录 |
+| 大西洋鳕（*Gadus morhua*） | 波罗的海西部 | 相对 SSB 0.12 (0.07–0.19) | 低于 Blim；建议零捕捞 ([ICES 2025](https://doi.org/10.17895/ices.advice.27202560)) | CFP；HELCOM 红色名录 |
+| 大西洋鲱（*Clupea harengus*） | 北海秋季产卵群体 | 1,682,294 t (1,403,761–2,016,094) | 高于 MSY Btrigger ([ICES 2026](https://doi.org/10.17895/ices.advice.32133961)) | CFP；MSFD D3 |
+| 大西洋鲱（*Clupea harengus*） | 波罗的海西部春季产卵群体 | 110,526 t (85,439–142,978) | 低于 Blim ([ICES 2026](https://doi.org/10.17895/ices.advice.32133847)) | CFP；MSFD D3 |
+| 黍鲱（*Sprattus sprattus*） | 波罗的海 | 620,553 t (523,975–734,932) | 高于 MSY Btrigger ([ICES 2026](https://doi.org/10.17895/ices.advice.30932426)) | CFP；MSFD D3 |
+| 黑线鳕（*Melanogrammus aeglefinus*） | 北海和苏格兰以西 | 751,318 t (642,260–878,896) | 高于 MSY Btrigger ([ICES 2026](https://doi.org/10.17895/ices.advice.30932057)) | CFP；MSFD D3 |
+| 牙鳕（*Merlangius merlangus*） | 北海 | 341,967 t (274,264–426,381) | 高于 MSY Btrigger ([ICES 2026](https://doi.org/10.17895/ices.advice.30932456)) | CFP；MSFD D3 |
+| 欧鲽（*Pleuronectes platessa*） | 北海和斯卡格拉克海峡 | 1,043,184 t (869,436–1,251,654) | 高于 MSY Btrigger ([ICES 2026](https://doi.org/10.17895/ices.advice.30932264)) | CFP；MSFD D3 |
+| 欧洲鳎（*Solea solea*） | 北海 | 69,198 t (61,614–76,782) | 高于 MSY Btrigger ([ICES 2026](https://doi.org/10.17895/ices.advice.30932402)) | CFP；MSFD D3 |
+| 大西洋鲭（*Scomber scombrus*） | 东北大西洋 | 3,072,051 t (2,391,464–3,946,328) | 低于 MSY Btrigger；峰值为 2014 年的 1340 万 t ([ICES 2026](https://doi.org/10.17895/ices.advice.30932144)) | 沿岸国管理；MSFD D3 |
+| 欧洲无须鳕（*Merluccius merluccius*） | 北部种群 | 109,006 t (88,461–134,322) | 高于 MSY Btrigger ([ICES 2026](https://doi.org/10.17895/ices.advice.30932108)) | CFP；MSFD D3 |
+| 欧洲鳀（*Engraulis encrasicolus*） | 比斯开湾 | 122,047 t (69,722–174,372) | 高于 Bpa 和 Blim ([ICES 2026](https://doi.org/10.17895/ices.advice.30931934)) | CFP；MSFD D3 |
+| 欧洲沙丁鱼（*Sardina pilchardus*） | 伊比利亚大西洋海域 | 一龄及以上 528,202 t (379,726–676,678) | 高于 MSY Btrigger ([ICES 2026](https://doi.org/10.17895/ices.advice.30932258)) | CFP；MSFD D3 |
+| 海生玉筋鱼（*Ammodytes marinus*） | 北海 3r 区 | 91,332 t (55,901–149,219) | 2026 年的数值为 35,045 t，低于 Blim，为 1987 年以来最低 ([ICES 2026](https://doi.org/10.17895/ices.advice.31430314)) | CFP；海鸟的关键猎物 |
+| 欧洲鲈（*Dicentrarchus labrax*） | 北海至凯尔特海 | 25,743 t (20,671–31,418) | 高于 MSY Btrigger；低点为 2017 年的 14,648 t ([ICES 2026](https://doi.org/10.17895/ices.advice.30931973)) | CFP；MSFD D3 |
+| 大西洋蓝鳍金枪鱼（*Thunnus thynnus*） | 东大西洋和地中海 | 所读文本中没有绝对生物量 | 未发生过度捕捞；生物量状态未确定 ([ICCAT](https://www.iccat.int/Documents/SCRS/ExecSum/BFT_E_ENG.pdf)) | ICCAT；OSPAR 名录 |
+
+#### 鲨类、鳐类和洄游鱼类
+
+| 物种 | 区域 | 最新估算值和单位 | 状态或趋势 | 政策关联 |
+|---|---|---|---|---|
+| 白斑角鲨（*Squalus acanthias*） | 东北大西洋，2025 年 | 总生物量 652,023 t (517,935–786,111) | 正从 2004 年的 193,963 t 恢复 ([ICES 2026](https://doi.org/10.17895/ices.advice.30932039)) | CFP；OSPAR 名录 |
+| 背棘鳐（*Raja clavata*） | 北海，2025 年 | MSY 生物量的 1.216 倍 (0.775–1.909) | 高于 MSY Btrigger ([ICES 2025](https://doi.org/10.17895/ices.advice.27202827)) | CFP；OSPAR 名录 |
+| 大青鲨（*Prionace glauca*） | 北大西洋，2021 年 | MSY 生物量的 1.00 倍 (0.75–1.31) | 处于资源型过度捕捞状态的概率为 50.1% ([ICCAT](https://www.iccat.int/Documents/SCRS/ExecSum/BSH_ENG.pdf)) | ICCAT |
+| 鼠鲨（*Lamna nasus*） | 东北大西洋，2026 年 | 无可用估算值 | ICES 于 2026 年撤回了基于模型的状态评估 ([ICES 2026](https://doi.org/10.17895/ices.advice.30932303)) | OSPAR 名录 |
+| 姥鲨（*Cetorhinus maximus*） | 马尔岛、科尔岛和泰里岛周边水域 | 2010 年有 985 尾个体出现 (494–1,683)；2011 年为 201 尾 | 短期局地聚集，不构成趋势；无区域估算值 ([Gore et al. 2016](https://doi.org/10.1371/journal.pone.0150160)) | OSPAR 名录；CITES 附录 II |
+| 扁鲨（*Squatina squatina*） | 科西嘉，2025 年论文 | 有效种群大小 290 (209–453)，这是遗传学指标，而非计数 | 已从 90% 的历史分布区消失 ([Faure et al. 2025](https://doi.org/10.1002/ece3.72275)) | OSPAR 名录 |
+| 中间长吻鳐（*Dipturus intermedius*） | 苏格兰的一个保护区，2019 年 | 两个部分分别有 848 和 524 尾定居个体 | 高于 403（2016 年）和 355（2018 年） ([Marine Directorate 2024](https://blogs.gov.scot/marine-scotland/2024/05/02/targeted-protection-for-critically-endangered-flapper-skate-proves-effective/)) | OSPAR 名录 |
+| 欧洲鳗鲡（*Anguilla anguilla*） | 整个分布区，2025 年 | 玻璃鳗补充量为 1960–1979 年均值的 1.4%（北海）和 12.1%（其他区域） | 危急；建议零捕捞 ([ICES 2026](https://doi.org/10.17895/ices.advice.30932042)) | 欧盟《鳗鱼条例》；CITES 附录 II |
+| 大西洋鲑（*Salmo salar*） | 东北大西洋北部和南部，2025 年 | 311,000 和 468,000 尾产卵个体（中位数，预测值） | 低于 2019 年的 393,000 和 559,000 ([ICES 2026](https://doi.org/10.17895/ices.advice.31026064)) | 《栖息地指令》附件 II 和 V；NASCO |
+| 海鳟（*Salmo trutta*） | 波罗的海 | 无单一数字；每 100 m² 的幼鱼数 | 波的尼亚湾北部状态不佳 ([HELCOM](https://indicators.helcom.fi/indicator/trout-abundance/)) | HELCOM |
+| 欧洲鲟（*Acipenser sturio*） | 吉伦特河口、加龙河和多尔多涅河 | 野生成熟个体少于 800 尾；不存在详细估算 ([NOAA](https://www.fisheries.noaa.gov/species/european-sturgeon)) | 最后一次自然产卵在 1994 年；已增殖放流 | 《栖息地指令》附件 II 和 IV；CITES 附录 I |
+| 西鲱（*Alosa alosa*） | 加龙河和多尔多涅河，2019 年 | 仅有鱼道计数 | 自 1980 年代以来下降超过 99.5% ([Boussinet et al. 2024](https://doi.org/10.1111/jfb.15647)) | 《栖息地指令》附件 II 和 V；OSPAR 名录 |
+| 海七鳃鳗（*Petromyzon marinus*） | 加龙河和多尔多涅河，2019 年 | 仅有鱼道计数 | 从数万尾降至几乎为零 ([Boulêtreau et al. 2020](https://doi.org/10.1038/s41598-020-62916-w)) | 《栖息地指令》附件 II；OSPAR 名录 |
+
+### 海底动物、海草和浮游生物：以面积和密度代替计数
+
+| 物种 | 区域和年份 | 最新估算值和单位 | 状态或趋势 | 政策关联 |
+|---|---|---|---|---|
+| 挪威海螯虾（*Nephrops norvegicus*） | 弗拉登渔场，2025 年 | 48.3 亿只个体（40.3 亿–56.3 亿），来自洞穴的水下视频 | 高于 MSY Btrigger ([ICES 2026](https://doi.org/10.17895/ices.advice.30932240)) | CFP；MSFD D3 |
+| 北方长额虾（*Pandalus borealis*） | 斯卡格拉克海峡和挪威海槽，2025 年 | MSY 生物量的 0.375 倍 (0.289–0.485) | 低于 Blim ([ICES 2026](https://doi.org/10.17895/ices.advice.30932306)) | CFP；MSFD D3 |
+| 褐虾（*Crangon crangon*） | 北海，2025 年 | 无丰度估算值；上岸量 25,627 t | 单位努力量渔获量在 2023 年降至低点 ([ICES WGCRAN 2026](https://doi.org/10.17895/ices.pub.34981849)) | MSFD D3 |
+| 欧洲平牡蛎（*Ostrea edulis*） | 斯特兰福德湾，2005 年 | 少于 600,000 只个体 ([Ulster Wildlife 2023](https://www.ulsterwildlife.org/sites/default/files/2023-03/Ulster%20Wildlife%20Strangford%20Lough%20Native%20Oyster%20Assessment%202021-22%20Final.pdf)) | 低于 2003 年的 120 万只以上；近期无大范围估算 | OSPAR 名录 |
+| 蓝贻贝（*Mytilus edulis*） | 荷兰瓦登海潮滩，2025 年 | 约 7,000 ha 贻贝床 ([WUR](https://www.wur.nl/en/longread/counting-shellfish-fishermen-and-birds)) | 高于此前的约 2,000 ha | OSPAR 名录 |
+| 大江珧（*Pinna nobilis*） | 托潟湖，2024 年 | 记录到 1,931 只活体 ([Foulquié et al. 2024](https://doi.org/10.3354/esr01357)) | 开阔海域种群因疾病灭绝 | 《栖息地指令》附件 IV；《巴塞罗那公约》 |
+| 冰岛鸟蛤（北极蛤）（*Arctica islandica*） | 北海东南部，2003 年论文 | 每 100 m² 有 7 只成体 ([MarLIN](https://www.marlin.ac.uk/species/detail/1519)) | 在荷兰水域的分布区缩小 | OSPAR 名录 |
+| 冷水珊瑚（*Desmophyllum pertusum*） | 达尔文丘，2019 年 | 活珊瑚盖度在西部丘体为 1.0%，在东部丘体为 0.1% ([Bett et al. 2025](https://doi.org/10.1016/j.scitotenv.2025.180118)) | 停止拖网 16 年后仍未恢复 | 《栖息地指令》附件 I（礁）；OSPAR 名录 |
+| 红珊瑚（*Corallium rubrum*） | 科西嘉斯康多拉，2018 年 | 每 m² 22 个群体 ([Gómez-Gras et al. 2021](https://doi.org/10.1098/rspb.2021.2384)) | 2003 年为每 m² 67 个，当时尚未发生反复的热浪 | 《栖息地指令》附件 V；《巴塞罗那公约》 |
+| 大叶藻（鳗草）（*Zostera marina*） | 欧洲，66 个地点，1869–2016 年 | 净变化 −22,206 ha ([de los Santos et al. 2019](https://doi.org/10.1038/s41467-019-11340-4)) | 汇编所得最大面积的 57% 已丧失 | OSPAR 名录；WFD |
+| 大洋波喜荡草（*Posidonia oceanica*） | 地中海，2015 年 | 已制图 1,224,707 ha ([Telesca et al. 2015](https://doi.org/10.1038/srep12505)) | 各来源的损失估算不同 | 《栖息地指令》附件 I；WFD |
+| 飞马哲水蚤（*Calanus finmarchicus*，冷水性桡足类） | 大北海 | 来自浮游生物记录器的生物量指数 | 1960 年代至 2010 年代之间 −70% ([ICES](https://www.ices.dk/advice/ESD/Pages/Greater-North-Sea-Pelagic-habitat.aspx)) | MSFD D1 和 D4 |
+| 海岛哲水蚤（*Calanus helgolandicus*，暖水性较强的桡足类） | 普利茅斯 L4 站，25 年 | 平均丰度的年际差异达四倍 ([Maud et al. 2015](https://plymsea.ac.uk/id/eprint/6779/)) | 发生时间无长期变化 | MSFD D1 和 D4 |
+| 夜光藻（*Noctiluca scintillans*） | 黑尔戈兰，1962–2020 年 | 年最大值为每升 80–22,500 个细胞 | 1990 年代以来的丰度为此前的 1.65 倍 ([Kordubel et al. 2024](https://doi.org/10.1016/j.hal.2024.102699)) | MSFD D5 |
+| 南极磷虾（*Euphausia superba*） | 西南大西洋扇区，2018–19 年 | 6260 万 t（抽样 CV 13%） ([Krafft et al. 2021](https://doi.org/10.1093/jcbiol/ruab046)) | 2000 年为 6030 万 t，但调查区域不同 | CCAMLR |
+
+未列入水母，因为没有找到注明单位的现行数据序列。
+
+### 鸟类：资料最完备的类群
+
+除非另附其他来源链接，欧洲种群规模均为[《2021 年欧洲鸟类红色名录》](https://doi.org/10.2779/148326)中的成熟个体数，主要基于 2013–2018 年的数据，括号内为范围。标注 PECBMS 的百分比是截至 2025 年的 [PECBMS](https://pecbms.info/trends-and-indicators/species-trends/) 指数变化，而非种群规模。不列颠和爱尔兰的计数来自[海鸟监测计划报告](https://www.bto.org/sites/default/files/bto-jncc-rspb-seabird-montoring-programme-annual-report-2024.pdf)，以表观占用的巢、巢位、洞穴或领域为单位。[水鸟种群门户](https://wpp.wetlands.org/explore)的迁徙路线总数在页面上未注明单位，此处按个体数理解。
+
+#### 海鸟和海鸭
+
+| 物种 | 欧洲种群（范围） | 趋势和近期计数 | 政策关联 |
+|---|---|---|---|
+| 北极海鹦（*Fratercula arctica*） | 7,820,000（7,400,000–8,240,000），下降 | 1998–2002 年至 2015–2021 年间，不列颠和爱尔兰可比地点的洞穴数 −24% | OSPAR B1；AEWA |
+| 三趾鸥（*Rissa tridactyla*） | 3,330,000（3,250,000–3,450,000），下降 | 不列颠和爱尔兰有 241,321 个巢（2015–2021 年），自 1998–2002 年以来 −42% | OSPAR B1：在所有已评估区域均低于阈值；AEWA |
+| 崖海鸦（*Uria aalge*） | 3,660,000（2,990,000–4,430,000），上升 | 不列颠和爱尔兰繁殖群有 1,449,589 只个体（2015–2021 年），自 1998–2002 年以来 −8% | OSPAR B1 达标；HELCOM 状态良好 |
+| 刀嘴海雀（*Alca torda*） | 763,000（519,000–1,070,000），上升 | 不列颠和爱尔兰繁殖群有 258,629 只个体（2015–2021 年），自 1998–2002 年以来 +18% | OSPAR B1 达标；HELCOM 状态良好 |
+| 北鲣鸟（*Morus bassanus*） | 822,000（821,000–823,000），上升 | 不列颠和爱尔兰有 360,748 个巢位或巢（2015–2021 年）；禽流感之后，英国 13 个地点 −25% ([RSPB 2024](https://files.pca-cpa.org/pcadocs/2024-45/2.%20The%20United%20Kingdom%27s%20Written%20Submission%20-%20Exhibits/Exhibit%20R-0113.pdf)) | OSPAR B1 达标，基于截至 2020 年的数据 |
+| 暴风鹱（*Fulmarus glacialis*） | 6,790,000（6,350,000–7,660,000），下降 | 不列颠和爱尔兰有 352,995 个巢位（2015–2021 年），自 1998–2002 年以来 −35% | OSPAR B1：在所有已评估区域均低于阈值 |
+| 巴利阿里鹱（*Puffinus mauretanicus*） | 5,800（5,800–5,900），下降 | 按繁殖群统计约 3,000 个繁殖对，另一种估算为 7,200 对或更多；种群统计模型显示每年 −14% ([OSPAR 2022](https://oap.ospar.org/en/versions/2212-en-1-0-0-balearic-shearwater/)) | 《鸟类指令》附件 I；OSPAR |
+| 暴风海燕（*Hydrobates pelagicus*） | 825,000（810,000–848,000），趋势未知 | 不列颠和爱尔兰有 147,578 个巢位（2015–2021 年）；历次普查的方法有变化 | 《鸟类指令》附件 I；OSPAR B1 |
+| 北贼鸥（*Stercorarius skua*） | 27,600（25,800–30,000），上升 | 不列颠和爱尔兰有 10,971 个领域（2015–2021 年）；此后英国 356 个地点 −76%，到 2023 年从 9,088 个领域降至 2,160 个 ([RSPB 2024](https://files.pca-cpa.org/pcadocs/2024-45/2.%20The%20United%20Kingdom%27s%20Written%20Submission%20-%20Exhibits/Exhibit%20R-0113.pdf)) | OSPAR B1 达标，基于截至 2020 年的数据 |
+| 北极燕鸥（*Sterna paradisaea*） | 1,220,000（1,060,000–1,510,000），稳定 | 不列颠和爱尔兰有 33,215 个巢（2015–2021 年），自 1998–2002 年以来 −35% | 《鸟类指令》附件 I；HELCOM 状态良好 |
+| 白额燕鸥（*Sternula albifrons*） | 81,600（66,800–101,000），下降 | 英国有 1,403 个巢（2015–2021 年） | 《鸟类指令》附件 I；OSPAR B1 达标；HELCOM 状态良好 |
+| 白嘴端凤头燕鸥（*Thalasseus sandvicensis*） | 258,000（160,000–320,000），上升 | 2022 年在欧洲西北部发现 20,531 只成鸟死亡，占繁殖种群的 17% 以上 ([Knief et al. 2024](https://doi.org/10.1017/S0959270923000400)) | 《鸟类指令》附件 I；OSPAR B1 达标；HELCOM 状态良好 |
+| 银鸥（*Larus argentatus*） | 1,130,000（1,060,000–1,220,000），下降 | 不列颠和爱尔兰有 74,926 个自然环境中的巢（2015–2021 年），自 1998–2002 年以来 −41% | OSPAR B1；HELCOM 状态良好 |
+| 欧绒鸭（*Somateria mollissima*） | 1,410,000（1,220,000–1,630,000），下降 | 瓦登海略低于 185,000 只，而 1990 年代超过 282,000 只 ([Kleefstra et al. 2025](https://stats.sovon.nl/static/publicaties/2025_Migratory_bird_trends.pdf)) | OSPAR B1 未达标；HELCOM 指数 0.196，状态不佳 |
+| 丝绒海番鸭（*Melanitta fusca*） | 57,100（36,800–80,300），下降 | 迁徙路线种群 220,000–410,000，门户标注为"上升？"；来源之间不一致 | HELCOM 指数 0.499，状态不佳 |
+| 长尾鸭（*Clangula hyemalis*） | 越冬 1,120,000（865,000–1,610,000），下降 | 迁徙路线种群 1,600,000，门户标注为稳定 | AEWA |
+| 帝企鹅（*Aptenodytes forsteri*） | 全球：500,000（450,000–520,000），见 [2026 年评估草案](https://forums.birdlife.org/wp-content/uploads/2026/02/Emperor-Penguin.pdf) | 根据卫星影像计数，南极一个扇区自 2009 年以来 −22% ([Fretwell et al. 2025](https://doi.org/10.1038/s43247-025-02345-7))；区间包含零 | 不在欧盟法律范围内 |
+| 漂泊信天翁（*Diomedea exulans*） | 全球：每年约 9,616 个繁殖对 | 2023/24 年南乔治亚岛有 1,278 对 ([ESR 57](https://doi.org/10.3354/esr01427)) | ACAP |
+
+[OSPAR 鸟类指标](https://oap.ospar.org/en/versions/2361-en-1-0-0-marine-bird-abundance/)的数据止于 2016 年至 2020 年之间，早于 2021–2022 年的禽流感暴发。因此，北贼鸥、北鲣鸟和白嘴端凤头燕鸥仍通过了阈值，而 2023 年英国受调查地点的计数已不再支持这一结论。**推论：** 与不确定性一样，发布时效也是丰度 EBV 的一项质量属性。
+
+#### 鸻鹬类、雁类和鹤类
+
+| 物种 | 欧洲种群（范围） | 趋势和近期计数 | 政策关联 |
+|---|---|---|---|
+| 黑尾塍鹬（*Limosa limosa*） | 300,000（272,000–334,000） | PECBMS −68%（1984–2025 年）。西欧迁徙路线种群（63,000–99,000）在下降，冰岛迁徙路线种群（143,000–204,000）在上升 | 《鸟类指令》附件 II；AEWA；NRR 农田鸟类名录 |
+| 白腰杓鹬（*Numenius arquata*） | 470,000（405,000–553,000），下降 | PECBMS −33%（1980–2025 年）；迁徙路线种群 610,000–830,000 | 《鸟类指令》附件 II；AEWA；NRR 农田鸟类名录 |
+| 蛎鹬（*Haematopus ostralegus*） | 598,000（526,000–692,000），下降 | PECBMS −30%（1980–2025 年）；瓦登海约 325,000 只，而 1987–1995 年为 650,000 只 ([Kleefstra et al. 2025](https://stats.sovon.nl/static/publicaties/2025_Migratory_bird_trends.pdf)) | 《鸟类指令》附件 II；AEWA；HELCOM 状态良好 |
+| 红腹滨鹬（*Calidris canutus*） | 越冬 296,000（268,000–325,000），下降 | 迁徙路线种群：*islandica* 310,000–390,000，*canutus* 250,000，均在下降 | 《鸟类指令》附件 II；AEWA |
+| 斑尾塍鹬（*Limosa lapponica*） | 越冬 108,000（98,600–119,000），稳定 | 迁徙路线种群：*lapponica* 150,000–180,000，稳定；*taymyrensis* 500,000，下降 | 《鸟类指令》附件 I；AEWA |
+| 白颊黑雁（*Branta leucopsis*） | 越冬 939,000（877,000–1,010,000），上升 | 2024 年 7 月一个管理单元内约 160 万只；2026 年 3 月斯瓦尔巴种群 65,516 只（55,558–76,459） ([EGMP 2026](https://pure.au.dk/ws/portalfiles/portal/479524047/EGMP_Population_Status_Assessment_Report_2026.pdf)) | 《鸟类指令》附件 I；AEWA 雁类平台 |
+| 灰雁（*Anser anser*） | 越冬 866,000（797,000–975,000），上升 | 2025 年 1 月欧洲西北部越冬 802,320 只 ([EGMP 2026](https://pure.au.dk/ws/portalfiles/portal/479524047/EGMP_Population_Status_Assessment_Report_2026.pdf)) | 《鸟类指令》附件 II；AEWA 雁类平台 |
+| 白额雁（*Anser albifrons*） | 越冬 1,420,000（1,180,000–1,970,000），稳定 | 波罗的海和北海迁徙路线种群 1,000,000–1,400,000，稳定；格陵兰种群 15,000，下降 | 《鸟类指令》附件 II；AEWA |
+| 小白额雁（*Anser erythropus*） | 420（340–530），下降 | 芬诺斯堪的亚种群 105–120，上升 | 《鸟类指令》附件 I；AEWA |
+| 灰鹤（*Grus grus*） | 362,000（309,000–423,000），上升 | PECBMS +581%（1984–2025 年） | 《鸟类指令》附件 I；AEWA |
+
+#### 农田鸟类、森林鸟类和猛禽
+
+| 物种 | 欧洲种群（范围） | 趋势和近期计数 | 政策关联 |
+|---|---|---|---|
+| 云雀（*Alauda arvensis*） | 1.06 亿（8,780 万–1.32 亿），下降 | PECBMS −60%（1980–2025 年） | 23 个成员国的 NRR 农田鸟类名录 |
+| 欧斑鸠（*Streptopelia turtur*） | 6,900,000（5,020,000–9,510,000），下降 | PECBMS −87%（1980–2025 年）。2024 年西部迁徙路线种群为 213 万对，暂停狩猎后自 2021 年以来 +40.5% ([TFRB 2025](https://operationturtledove.org/wp-content/uploads/2025/03/TFRB-25-03-02-Technical-recommendation-2025.pdf))；英国 −98%（1995–2024 年） ([JNCC 2025](https://jncc.gov.uk/our-work/official-statistic-on-turtle-dove-population-trends)) | 《鸟类指令》附件 II；NRR 农田鸟类名录 |
+| 灰山鹑（*Perdix perdix*） | 2,820,000（2,290,000–3,750,000），下降 | PECBMS −92%（1980–2025 年） | 《鸟类指令》附件 II；NRR 农田鸟类名录 |
+| 凤头麦鸡（*Vanellus vanellus*） | 3,820,000（3,180,000–4,590,000），下降 | PECBMS −72%（1980–2025 年） | 《鸟类指令》附件 II；AEWA；NRR 农田鸟类名录 |
+| 黍鹀（*Emberiza calandra*） | 5,210 万（4,220 万–6,780 万），下降 | PECBMS −71%（1980–2025 年） | NRR 农田鸟类名录 |
+| 圃鹀（*Emberiza hortulana*） | 8,940,000（7,220,000–11,300,000），下降 | PECBMS −96%（1980–2025 年） | 《鸟类指令》附件 I；NRR 农田鸟类名录 |
+| 黄鹀（*Emberiza citrinella*） | 4,550 万（3,900 万–5,400 万），下降 | PECBMS −57%（1980–2025 年） | NRR 农田鸟类名录 |
+| 家麻雀（*Passer domesticus*） | 3.16 亿（2.70 亿–3.78 亿），下降 | PECBMS −40%（1980–2025 年） | NRR 农田鸟类名录 |
+| 家燕（*Hirundo rustica*） | 6,650 万（5,190 万–8,950 万），下降 | PECBMS −19%（1980–2025 年） | NRR 农田鸟类名录 |
+| 普通雨燕（*Apus apus*） | 4,170 万（3,220 万–5,670 万），下降 | PECBMS −36%（1980–2025 年） | 仅《鸟类指令》第 12 条 |
+| 褐头山雀（*Poecile montanus*） | 1,880 万（1,400 万–2,540 万），下降 | PECBMS −75%（1980–2025 年） | PECBMS 森林物种 |
+| 西方松鸡（*Tetrao urogallus*） | 2,110,000（1,590,000–3,420,000），下降 | 未找到百分比 | 《鸟类指令》附件 I |
+| 小鸨（*Tetrax tetrax*） | 228,000（194,000–280,000），下降 | PECBMS −86%（1998–2025 年） | 《鸟类指令》附件 I；NRR 农田鸟类名录（西班牙） |
+| 白鹳（*Ciconia ciconia*） | 530,000（502,000–563,000），上升 | PECBMS +92%（1980–2025 年） | 《鸟类指令》附件 I；NRR 农田鸟类名录 |
+| 白尾海雕（*Haliaeetus albicilla*） | 24,500（20,900–29,200），上升 | 未找到百分比 | 《鸟类指令》附件 I |
+| 赤鸢（*Milvus milvus*） | 70,300（65,100–76,600），上升 | 未找到百分比 | 《鸟类指令》附件 I |
+| 西域兀鹫（*Gyps fulvus*） | 75,700（69,600–89,400），上升 | 未找到百分比 | 《鸟类指令》附件 I |
+
+### 陆地和淡水动物：大型哺乳动物有数量，其余多为指数
+
+数量代码：N 为种群规模，D 为密度，IDX 为相对指数，BAG 为狩猎或防控捕获量，OCC 或 DIST 为占有率或分布。OCC、DIST 和 BAG 不是丰度，仅在找不到更好的数据时列出。
+
+#### 大型哺乳动物
+
+| 物种 | 地区和年份 | 最新估算 | 类型 | 趋势 | 政策关联 |
+|---|---|---|---|---|---|
+| 灰狼（*Canis lupus*） | 欧洲 34 个国家或地区，2023 年；欧盟，2023 年 | 约 23,000 ([欧盟委员会](https://environment.ec.europa.eu/topics/nature-and-biodiversity/habitats-directive/large-carnivores/large-carnivore-populations-across-europe_en))；欧盟境内约 20,300 ([欧盟委员会分析 2023](https://www.euromontana.org/wp-content/uploads/2024/01/2023-12-EC-situationofthewolf.pdf)) | N | 自 2016 年以来 +35% | 《栖息地指令》附件 V，由 [指令 (EU) 2025/1237](https://eur-lex.europa.eu/eli/dir/2025/1237/oj/eng) 从附件 IV 移入 |
+| 棕熊（*Ursus arctos*） | 欧洲，2023 年 | 20,500 ([欧盟委员会](https://environment.ec.europa.eu/topics/nature-and-biodiversity/habitats-directive/large-carnivores/large-carnivore-populations-across-europe_en)) | N | 自 2016 年以来 +17% | 《栖息地指令》附件 II 和 IV |
+| 欧亚猞猁（*Lynx lynx*） | 欧洲，2023 年 | 约 9,400 ([欧盟委员会](https://environment.ec.europa.eu/topics/nature-and-biodiversity/habitats-directive/large-carnivores/large-carnivore-populations-across-europe_en)) | N | 自 2016 年以来 +12%，但也被描述为变化不大 | 《栖息地指令》附件 II 和 IV |
+| 伊比利亚猞猁（*Lynx pardinus*） | 西班牙和葡萄牙，2025 年 | 2,663，其中 542 只为繁殖或占有领域的雌性 ([MITECO 2026](https://www.miteco.gob.es/content/dam/miteco/es/prensa/junio-2026/Informe%20censo%20lince%202025_para%20web.pdf)) | N | 上升 | 《栖息地指令》附件 II 和 IV |
+| 貂熊（*Gulo gulo*） | 挪威、瑞典、芬兰，2023 年 | 约 1,300 ([欧盟委员会](https://environment.ec.europa.eu/topics/nature-and-biodiversity/habitats-directive/large-carnivores/large-carnivore-populations-across-europe_en)) | N | 自 2016 年以来 +16%，但也被描述为稳定 | 《栖息地指令》附件 II |
+| 亚洲胡狼（金豺）（*Canis aureus*） | 欧洲，2023 年 | 至少 150,000；来源称无法作出可靠估算 ([欧盟委员会](https://environment.ec.europa.eu/topics/nature-and-biodiversity/habitats-directive/large-carnivores/large-carnivore-populations-across-europe_en)) | N，依据薄弱 | 上升 | 《栖息地指令》附件 V |
+| 欧洲野牛（*Bison bonasus*） | 全球，2022 年底 | 10,536，其中野生 8,225 ([Danila 2024](https://mail.technicalgeography.org/pdf/1_2024/10_danila.pdf)) | N | 一年前为 9,554 | 《栖息地指令》附件 II 和 IV |
+| 野猪（*Sus scrofa*） | 19 个研究区，主要在东欧 | 每 km² 0.35–15.25 头 ([ENETWILD 2022](https://doi.org/10.2903/sp.efsa.2022.en-7214)) | D | 密度无趋势数据；30 个国家每年猎杀超过 330 万头 ([FACE 2025](https://www.face.eu/wp-content/uploads/2025/07/FACE-ungulate-harvest-report-2025_687f7566.pdf)) | 动物卫生法，而非自然保护法 |
+| 马鹿（*Cervus elaphus*） | 欧洲，2000 年代初 | 170 万 ([FACE 2025](https://www.face.eu/wp-content/uploads/2025/07/FACE-ungulate-harvest-report-2025_687f7566.pdf)) | N，较旧 | 1984 年为 110 万 | 《伯尔尼公约》附录 III |
+| 西方狍（*Capreolus capreolus*） | 欧洲，2000 年代初 | 950 万，实际数量可能约为其 1.5 倍 ([Burbaitė and Csányi 2009](https://doi.org/10.3176/eco.2009.3.02)) | N，较旧 | 1984 年为 620 万 | 《伯尔尼公约》附录 III |
+| 阿尔卑斯羱羊（*Capra ibex*） | 阿尔卑斯山，2015 年 | 55,297（95% CrI 51,157–62,710） ([Brambilla et al. 2020](https://doi.org/10.1111/mam.12194)) | N | 约十年间略有上升 | 《栖息地指令》附件 V |
+| 臆羚（岩羚羊）（*Rupicapra rupicapra*） | 阿尔卑斯山及邻近山脉，约 2016 年 | 约 440,000 ([施维茨州](https://www.sz.ch/public/upload/assets/60335/Die_Gaemse_in_der_Schweiz.pdf?fp=1)) | N，依据薄弱 | 瑞士狩猎量从近 20,000（1994 年）降至 11,650（2015 年） | 《栖息地指令》附件 V |
+| 非洲草原象（*Loxodonta africana*） | 18 个国家，2014–2015 年 | 352,271（95% CI 334,464–370,078） ([Chase et al. 2016](https://doi.org/10.7717/peerj.2354)) | N | 当时每年约 −8% | CITES 附录 I 和 II |
+| 虎（*Panthera tigris*） | 印度，2022 年；全球，2026 年 | 印度 3,682（3,167–3,925） ([PIB 2023](https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1943922))；全球约 5,711 ([PIB 2026](https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jul/doc2026728934401.pdf)) | N | 印度每年 +6.1% | CITES 附录 I |
+| 山地大猩猩（*Gorilla beringei beringei*） | 维龙加 2015–16 年和布温迪 2018 年 | 至少 1,063 ([大猩猩基金会](https://gorillafund.org/bwindi-census/)) | N | 两个地区均上升 | CITES 附录 I |
+
+#### 小型哺乳动物和蝙蝠
+
+| 物种 | 地区和年份 | 最新估算 | 类型 | 趋势 | 政策关联 |
+|---|---|---|---|---|---|
+| 欧亚水獭（*Lutra lutra*） | 荷兰，2019/20 年冬季 | 约 450 ([瓦赫宁根](https://edepot.wur.nl/645860)) | N | 自 2002 年重引入以来持续增长 | 《栖息地指令》附件 II 和 IV |
+| 欧亚河狸（*Castor fiber*） | 欧亚大陆，2020 年 | 至少约 150 万 ([Halley et al. 2021](https://doi.org/10.1111/mam.12216)) | N | 超过 1998 年数值的三倍 | 《栖息地指令》附件 II 和 IV |
+| 原仓鼠（*Cricetus cricetus*） | 阿尔萨斯，2025 年 | 557 个洞穴 ([大区政府 2025](https://www.prefectures-regions.gouv.fr/irecontenu/telechargement/131694/967059/file/CP-ComptageHamsters-091025.pdf)) | IDX | 2024 年为 1,155 个洞穴 | 《栖息地指令》附件 IV |
+| 榛睡鼠（*Muscardinus avellanarius*） | 大不列颠，2022 年 | 仅有指数 ([PTES 2023](https://ptes.org/press-release-hazel-dormice-have-declined-by-70-since-2000-new-report-finds/)) | IDX | −70%（2000–2022 年） | 《栖息地指令》附件 IV |
+| 花园睡鼠（*Eliomys quercinus*） | 欧洲 | 无种群规模数据 ([综述 2026](https://link.springer.com/article/10.1007/s10344-026-02063-1)) | DIST | 30 年间可能已从多达一半的分布区消失 | 《伯尔尼公约》附录 III |
+| 西欧刺猬（*Erinaceus europaeus*） | 大不列颠，2019 年 | 仅有指数 ([刺猬报告 2022](https://www.britishhedgehogs.org.uk/wp-content/uploads/2022/02/SoBH-2022-Final.pdf)) | IDX | 乡村 −50%（1981–2019 年）；城市稳定 | 《伯尔尼公约》附录 III |
+| 欧洲水貂（*Mustela lutreola*） | 法国，2014 年；西班牙 | 法国不足 250；西班牙数百只 ([EJWR 2023](https://link.springer.com/article/10.1007/s10344-023-01657-3)) | N，依据薄弱 | 未量化 | 《栖息地指令》附件 II 和 IV |
+| 伏翼（*Pipistrellus pipistrellus*） | 大不列颠，2024 年 | 仅有指数 ([JNCC 2026](https://jncc.gov.uk/our-work/bat-monitoring-official-statistics/)) | IDX | +78.2%（1999–2024 年） | 《栖息地指令》附件 IV |
+| 小菊头蝠（*Rhinolophus hipposideros*） | 大不列颠，2024 年 | 仅有指数 ([JNCC 2026](https://jncc.gov.uk/our-work/bat-monitoring-official-statistics/)) | IDX | +130.7%（1999–2024 年） | 《栖息地指令》附件 II 和 IV |
+| 大鼠耳蝠（*Myotis myotis*） | 欧洲，1,748 个越冬栖息点 | 仅有指数，与另一物种合并统计 ([EEA 2013](https://www.eea.europa.eu/en/analysis/publications/european-bat-population-trends-2013)) | IDX | 每年 +2%（1993–2011 年） | 《栖息地指令》附件 II 和 IV |
+| 宽耳蝠（*Barbastella barbastellus*） | 欧洲，973 个越冬栖息点 | 仅有指数 ([EEA 2013](https://www.eea.europa.eu/en/analysis/publications/european-bat-population-trends-2013)) | IDX | 每年 +4%（1993–2011 年） | 《栖息地指令》附件 II 和 IV |
+
+#### 两栖动物和爬行动物
+
+| 物种 | 地区和年份 | 最新估算 | 类型 | 趋势 | 政策关联 |
+|---|---|---|---|---|---|
+| 大冠蝾螈（*Triturus cristatus*） | 英国，1989–2018 年 | 22,280 个被占用的 1 km 网格单元 ([JNCC 第 17 条报告](https://hub.jncc.gov.uk/jncc-assets/Art17/S1166-UK-Habitats-Directive-Art17-2019.pdf)) | DIST | 报告为稳定 | 《栖息地指令》附件 II 和 IV |
+| 大蟾蜍（普通蟾蜍）（*Bufo bufo*） | 荷兰，2025 年 | 仅有指数 ([RAVON 2025](https://www.ivn.nl/app/uploads/sites/22/2025/12/Balans-2025-los.pdf)) | IDX | 约 −40%（2008–2025 年） | 《伯尔尼公约》附录 III |
+| 黄条背蟾蜍（*Epidalea calamita*） | 爱尔兰，2018 年 | 8,250 只成体（所有假设下为 6,597–25,597） ([Reyne et al. 2019](https://www.npws.ie/sites/default/files/publications/pdf/IWM107.pdf)) | N | 2016 年为 9,914，2017 年为 4,458；作者建议不要依赖总数 | 《栖息地指令》附件 IV |
+| 火蝾螈（*Salamandra salamandra*） | 荷兰 | 仅有指数 ([EID 2016](https://doi.org/10.3201/eid2207.160109)) | IDX | *Bsal* 真菌传入后七年内 −99.9% | 《伯尔尼公约》附录 III |
+| 欧洲泽龟（*Emys orbicularis*） | 威尼斯附近的一处湿地 | 1,009 ± 365 ([标记重捕 2021](https://doi.org/10.1080/03949370.2020.1870567)) | N，单一地点 | 无 | 《栖息地指令》附件 II 和 IV |
+| 捷蜥蜴（*Lacerta agilis*） | 荷兰，2025 年 | 指数 126（117–136），1994 年 = 100 ([CBS 2026](https://www.cbs.nl/nl-nl/nieuws/2026/45/5-van-de-7-reptielensoorten-gaan-achteruit-alleen-muurhagedis-neemt-toe)) | IDX | 高于 1994 年，但仅为 2014 年峰值 256 的一半 | 《栖息地指令》附件 IV |
+
+#### 昆虫和淡水无脊椎动物
+
+英国蝴蝶趋势的时段为 1976 年（嘎霾灰蝶为 1983 年，金堇蛱蝶为 1981 年）至 2025 年 ([JNCC 2026](https://jncc.gov.uk/our-work/official-statistic-on-abundance-of-uk-butterflies/))。欧盟的变化率是从[草地蝴蝶指数报告](https://doi.org/10.5281/zenodo.18414228)的图中读取的，因此为近似值。
+
+| 物种 | 地区和年份 | 最新估算 | 类型 | 趋势 | 政策关联 |
+|---|---|---|---|---|---|
+| 普蓝眼灰蝶（*Polyommatus icarus*） | 欧盟，2024 年；英国，2025 年 | 仅有指数 | IDX | 欧盟每年约 −1.6%；英国 −28%，不显著 | NRR 草地蝴蝶指数 |
+| 嘎霾灰蝶（大蓝蝶）（*Phengaris arion*） | 欧盟，2024 年；英国，2025 年 | 仅有指数 | IDX | 欧盟每年约 −4%；英国重引入后 +1,866% | 《栖息地指令》附件 IV；NRR 指数 |
+| 金堇蛱蝶（*Euphydryas aurinia*） | 欧盟，2024 年；英国，2025 年 | 仅有指数 | IDX | 欧盟不确定；英国 +2%；英格兰 −55% | 《栖息地指令》附件 II；NRR 指数 |
+| 墙眼蝶（*Lasiommata megera*） | 欧盟，2024 年；英国，2025 年 | 仅有指数 | IDX | 欧盟每年约 −4.5%；英国 −83% | NRR 指数 |
+| 莽眼蝶（*Maniola jurtina*） | 欧盟，2024 年；英国，2025 年 | 仅有指数 | IDX | 欧盟稳定；英国 −1% | NRR 指数 |
+| 荨麻蛱蝶（*Aglais urticae*） | 英国，2025 年 | 仅有指数 | IDX | −87%（1976–2025 年） | 无；未纳入欧盟指数 |
+| 帝王蝶（黑脉金斑蝶）（*Danaus plexippus*） | 墨西哥，2025–26 年冬季 | 占据森林 2.93 ha ([Monarch Watch 2026](https://monarchwatch.org/blog/2026/03/17/monarch-population-status-55/)) | IDX（面积） | 一年前为 1.79 ha | 不在欧盟法律范围内 |
+| 欧洲熊蜂（地熊蜂）（*Bombus terrestris*） | 大不列颠，2025 年 | 步行每公里约 1.8 只，从图中读取 ([BeeWalk 2026](https://www.bumblebeeconservation.org/wp-content/uploads/2026/03/BeeWalk-Annual-Report-2026-02.26.pdf)) | IDX | 无明显趋势（2010–2025 年） | NRR 传粉者目标 |
+| 藓状熊蜂（*Bombus muscorum*） | 大不列颠，2025 年 | 步行每公里约 0.4 只，从图中读取 ([BeeWalk 2026](https://www.bumblebeeconservation.org/wp-content/uploads/2026/03/BeeWalk-Annual-Report-2026-02.26.pdf)) | IDX，依据薄弱 | 低于 2010–2013 年水平；未作检验 | NRR 传粉者目标 |
+| 黑带食蚜蝇（*Episyrphus balteatus*） | 不列颠南部 | 每年迁徙个体多达 40 亿只，两个物种合并统计 ([埃克塞特大学 2019](https://news-archive.exeter.ac.uk/2019/june/title_720384_en.html)) | N（通量） | 约十年间相当稳定 | NRR 传粉者目标 |
+| 欧洲深山锹甲（*Lucanus cervus*） | 14 个欧洲国家 | 尚无估算；148 条样线 ([Insects 2021](https://doi.org/10.3390/insects12090813)) | 监测计划 | 未发布 | 《栖息地指令》附件 II |
+| 黄翅赤蜻（*Sympetrum flaveolum*） | 德国，1980–2016 年 | 被占用网格单元 × 0.01 ([Bowler et al. 2021](https://doi.org/10.1111/ddi.13274)) | OCC | 德国蜻蜓中降幅最大 | 无 |
+| 珍珠蚌（欧洲淡水珍珠贝）（*Margaritifera margaritifera*） | 瑞典，1990 年代 | 约 300 万或约 800 万 ([欧洲委员会](https://rm.coe.int/168074690e)) | N，较旧 | 未量化 | 《栖息地指令》附件 II 和 V |
+| 厚壳珠蚌（*Unio crassus*） | 德国一个联邦州，2007 年 | 约 150 万 ([Zettler and Jueg 2007](https://www.io-warnemuende.de/files/bio/ag-benthische-organismen/pdf/zettler_und_jueg-2007-unio-crassus.pdf)) | N，较旧 | 德国种群已丧失约 90% | 《栖息地指令》附件 II 和 IV |
+| 贵族螯虾（*Astacus astacus*） | 瑞典，2025 年 | 无种群规模数据 ([SLU 2025](https://www.slu.se/en/news/2025/07/the-noble-crayfish-in-danger/)) | 种群占比 | 自 1900 年代初以来 98% 的种群已消失 | 《栖息地指令》附件 V |
+| 白爪螯虾（*Austropotamobius pallipes*） | 英国，1994–2018 年 | 933 个被占用的 1 km 网格单元 ([JNCC 第 17 条报告](https://hub.jncc.gov.uk/jncc-assets/Art17/S1092-UK-Habitats-Directive-Art17-2019.pdf)) | DIST | 下降 | 《栖息地指令》附件 II 和 V |
+
+#### 入侵物种和植物
+
+| 物种 | 地区和年份 | 最新估算 | 类型 | 趋势 | 政策关联 |
+|---|---|---|---|---|---|
+| 麝鼠（*Ondatra zibethicus*） | 荷兰，2025 年 | 捕获 84,438 只 ([NL Times 2026](https://nltimes.nl/2026/01/30/dutch-water-boards-capture-84438-muskrats-2025-invasive-rodents-threaten-dikes)) | BAG | 比 2024 年高出 28% 以上 | 欧盟入侵物种名录 |
+| 貉（*Nyctereutes procyonoides*） | 下萨克森州，2023/24 年 | 4,193 只被猎杀或发现死亡 ([狩猎报告](https://www.ml.niedersachsen.de/download/211767/Landesjagdbericht_2023_2024.pdf)) | BAG | 最高值为 2019 年的 4,715 | 欧盟入侵物种名录 |
+| 黄脚胡蜂（*Vespa velutina*） | 英国，截至 2025 年 9 月 | 72 个巢 ([APHA 2025](https://aphascience.blog.gov.uk/2025/09/01/tracking-technology-taking-on-the-yellow-legged-hornet/)) | 发现记录 | 2024 年为 24 个巢 | 欧盟入侵物种名录 |
+| 通讯螯虾（*Pacifastacus leniusculus*） | 英格兰北部的一条溪流 | 每 m² 20.5–110.4 只 ([Chadwick et al. 2020](https://doi.org/10.1111/1365-2664.13758)) | D，单一地点 | 无；仅 2.3% 的个体大到可被标准诱捕笼捕获 | 欧盟入侵物种名录 |
+| 杓兰（*Cypripedium calceolus*） | 英国，2018 年 | 至少 2 株原生植株 ([JNCC 第 17 条报告](https://hub.jncc.gov.uk/jncc-assets/Art17/S1902-UK-Habitats-Directive-Art17-2019.pdf)) | N | 稳定（2007–2018 年） | 《栖息地指令》附件 II |
+
+是否列入欧盟入侵物种名录，依据的是 2016 年和 2017 年的条例。2025 年 7 月的更新是否改变了名录，未作核对（未经核实）。
+
+### 本目录对物种丰度 EBV 的意义
+
+- **接近该定义的物种很少。** 欧洲鲸豚类和地中海红海龟（蠵龟）有带不确定性的模型化密度。对于其他大多数物种，已发布的产品是全国总数、种群资源生物量或指数。
+- **不确定性的提供参差不齐。** 鲸豚类、鱼类种群和大多数鸟类的规模数据有区间。狼、熊、猞猁和貂熊的欧洲总数在所查阅的页面上没有区间。
+- **报告单位掩盖了占有率。** 英国第 17 条报告中大冠蝾螈和白爪螯虾的"种群"数值，是被占用的 1 km 网格单元数，属于分布而非丰度。
+- **单一的物种级趋势可能掩盖走向相反的种群。** 黑尾塍鹬在西欧迁徙路线上下降，在冰岛迁徙路线上则上升。嘎霾灰蝶在欧盟下降，在英国则在恢复。
+- **冲击快于报告。** 禽流感使英国受调查地点的北贼鸥减少了 76%，而基于截至 2020 年数据的指标仍显示达标。
+
+**建议：** 从计数、努力量和空间模型已经齐备的物种入手，建立物种级 EBV 立方体：港湾鼠海豚和短吻真海豚（SCANS）、红海龟（蠵龟）（开放的 5 km 网格），以及常见农田鸟类和草地蝴蝶（按标准规程进行的样点计数）。鱼类生物量应作为带有自身单位的独立指标存储，而不是换算为个体数。对于狼、猞猁和水獭，应先按报告单位发布带区间的总数，仅在标记重捕数据允许时再增加网格。
+
+**本目录的空缺：** 《鸟类指令》第 12 条 2019–2024 年的结果、GFCM 评估的地中海鱼类种群、2021–2023 年的爱尔兰鲸豚类调查，以及波罗的海主体海域鼠海豚的新估算，均无法获得或无法打开。
 
 ## EBV 的优先排序从 21 个全球名称收窄到 6 个欧洲试点
 
@@ -701,6 +1010,8 @@ for q in (0.6, 0.8, 0.95):
 
 | 缩略语 | 含义 |
 |---|---|
+| ACCOBAMS | 《关于养护黑海、地中海和毗连大西洋海域鲸目动物的协定》（Agreement on cetaceans of the Black Sea, Mediterranean Sea and contiguous Atlantic area） |
+| AEWA | 《非洲-欧亚迁徙水鸟协定》（African-Eurasian Migratory Waterbird Agreement） |
 | AGB | 地上生物量（Above-ground biomass） |
 | AOPC | 气候大气观测专家组（Atmospheric Observation Panel for Climate） |
 | BII | 生物多样性完整性指数（Biodiversity Intactness Index） |
@@ -709,12 +1020,16 @@ for q in (0.6, 0.8, 0.95):
 | C3S | 哥白尼气候变化服务（Copernicus Climate Change Service） |
 | CAPTAIN | 基于人工智能的保护区优先排序（Conservation Area Prioritization Through Artificial Intelligence） |
 | CBD | 生物多样性公约（Convention on Biological Diversity） |
+| CCAMLR | 南极海洋生物资源养护委员会（Commission for the Conservation of Antarctic Marine Living Resources） |
 | CDR | 气候数据记录（Climate data record） |
 | CDS | 气候数据存储库（Climate Data Store） |
 | CEOS | 地球观测卫星委员会（Committee on Earth Observation Satellites） |
 | CGMS | 气象卫星协调组（Coordination Group for Meteorological Satellites） |
+| CFP | 欧盟共同渔业政策（EU Common Fisheries Policy） |
+| CITES | 《濒危野生动植物种国际贸易公约》（Convention on International Trade in Endangered Species of Wild Fauna and Flora） |
 | CLMS | 哥白尼陆地监测服务（Copernicus Land Monitoring Service） |
 | CMEMS | 哥白尼海洋环境监测服务（Copernicus Marine Environment Monitoring Service） |
+| CV | 变异系数（Coefficient of variation） |
 | CPR | 连续浮游生物记录仪（Continuous Plankton Recorder） |
 | DOPA | 保护区数字观测站（Digital Observatory for Protected Areas，JRC） |
 | EBOCC | 欧洲生物多样性观测协调中心（European Biodiversity Observation Coordination Centre） |
@@ -735,14 +1050,20 @@ for q in (0.6, 0.8, 0.95):
 | GCOS | 全球气候观测系统（Global Climate Observing System） |
 | GEO BON | 地球观测组织生物多样性观测网络（Group on Earth Observations Biodiversity Observation Network） |
 | GOOS | 全球海洋观测系统（Global Ocean Observing System） |
+| HELCOM | 波罗的海海洋环境保护委员会（Baltic Marine Environment Protection Commission） |
 | HMSC | 物种群落分层建模（Hierarchical Modelling of Species Communities） |
+| ICCAT | 国际大西洋金枪鱼养护委员会（International Commission for the Conservation of Atlantic Tunas） |
+| ICES | 国际海洋考察理事会（International Council for the Exploration of the Sea） |
 | IOC | 政府间海洋学委员会（Intergovernmental Oceanographic Commission，联合国教科文组织） |
 | ISC | 国际科学理事会（International Science Council） |
 | KCBD | 生物多样性知识中心（Knowledge Centre for Biodiversity） |
 | LAI | 叶面积指数（Leaf area index） |
+| LCIE | 欧洲大型食肉动物倡议（Large Carnivore Initiative for Europe） |
 | LPI | 地球生命力指数（Living Planet Index） |
 | MBON | 海洋生物多样性观测网络（Marine Biodiversity Observation Network） |
 | MSFD | 海洋战略框架指令（Marine Strategy Framework Directive） |
+| NAMMCO | 北大西洋海洋哺乳动物委员会（North Atlantic Marine Mammal Commission） |
+| NASS | 北大西洋目视调查（North Atlantic Sightings Surveys） |
 | NRR | 自然恢复条例（Nature Restoration Regulation，欧盟）2024/1991 |
 | NVS | NERC 词汇服务器（NERC Vocabulary Server） |
 | OBIS | 海洋生物多样性信息系统（Ocean Biodiversity Information System） |
@@ -755,6 +1076,7 @@ for q in (0.6, 0.8, 0.95):
 | SCANS | 欧洲大西洋水域和北海小型鲸类调查（Small Cetaceans in European Atlantic waters and the North Sea） |
 | SDM | 物种分布模型（Species distribution model） |
 | SHI | 物种生境指数（Species Habitat Index） |
+| SSB | 产卵群体生物量（Spawning stock biomass） |
 | SST | 海表温度（Sea surface temperature） |
 | TOPC | 气候陆地观测专家组（Terrestrial Observation Panel for Climate） |
 | TRL | 技术成熟度等级（Technology readiness level） |
@@ -778,7 +1100,7 @@ for q in (0.6, 0.8, 0.95):
 | RAM Legacy Stock Assessment Database v4.66 | RAM Legacy | 全球已评估鱼类种群 | https://zenodo.org/records/14043031 | CC BY 4.0 |
 | ICES DATRAS | ICES | 东北大西洋拖网调查 | https://datras.ices.dk (unverified URL) | ICES 数据政策（未经核实） |
 | SCANS-IV estimates and density models | SCANS-IV consortium / TiHo Hannover | 鲸类丰度与密度，欧洲大西洋海域，2022 年夏季 | https://tethys.pnnl.gov/publications/spatial-models-cetacean-density-european-atlantic-waters-based-scans-iv-summer-2022 | 报告；数据需申请（未经核实） |
-| OSPAR Common Indicator M-3 | OSPAR Commission | 灰海豹与斑海豹的丰度和分布，QSR 2023 | https://oap.ospar.org/en/versions/2224-en-1-0-0-seal-abundance-and-distribution/ | OSPAR 条款（未经核实） |
+| OSPAR Common Indicator M-3 | OSPAR Commission | 灰海豹与港海豹的丰度和分布，QSR 2023 | https://oap.ospar.org/en/versions/2224-en-1-0-0-seal-abundance-and-distribution/ | OSPAR 条款（未经核实） |
 | CPR zooplankton (DASSH) | Marine Biological Association | 约 240 万条出现记录，299 个分类单元，1958 年以来的北大西洋 | https://obis.org/dataset/10134dbd-457e-4a97-9a89-b4e9f81482ca | 大西洋数据许可未检查；太平洋 CPR 为 CC BY-NC 4.0 |
 | EMODnet gridded copepod abundance | EMODnet Biology | 网格化 CPR 桡足类丰度，东北大西洋 | https://emodnet.ec.europa.eu/en/use-case/operational-zooplankton-data-service-long-term-monitoring-programme | EMODnet 开放条款（未经核实） |
 | GBIF and B-Cubed occurrence cubes | GBIF / B-Cubed | 分类单元 × 网格 × 时间的计数，可附带更高分类阶元的调查努力量计数 | https://www.gbif.org/occurrence-cubes | 记录许可为 CC0、CC BY、CC BY-NC |
@@ -801,6 +1123,18 @@ for q in (0.6, 0.8, 0.95):
 | MUR SST L4 analysis (GHRSST) | NASA JPL | 每日全球海表温度，0.01 度分辨率，2002 年至今 | https://doi.org/10.5067/GHGMR-4FJ04 | 开放（NASA 数据政策） |
 | EMODnet seagrass EOV composite | EMODnet Seabed Habitats | 由调查数据和 UNEP-WCMC 数据合并而成的泛欧海草多边形与点数据 | https://emodnet.ec.europa.eu/en/seabed-habitats | 开放（按各来源条款） |
 | JRC Global Surface Water | European Commission JRC | 地表水出现情况 1984–2021 年，30 m 分辨率 | https://global-surface-water.appspot.com/ | 开放，注明来源后可自由使用 |
+| ICES Stock Assessment Database | ICES | 按种群和年份列出的种群规模、捕捞压力和参考点 | https://sag.ices.dk/SAG_API/api/StockList?year=2026 | ICES 数据政策（未经核实） |
+| Mediterranean loggerhead density model | Duke University / NUWC | 海龟密度和 CV 的 5 km 网格，2003–2018 年均值 | https://seamap.env.duke.edu/models/NUWC/Med/ | 未说明 |
+| ICES Joint Cetacean Data Programme | ICES | 鲸豚类调查努力量和目击记录，包括 SCANS-II 和 SCANS-III | https://cetaceans.ices.dk/inventory | 公开记录为 CC BY 4.0 |
+| CeNoBS Black Sea aerial survey 2019 | EMODnet Biology / VLIZ | 海洋哺乳动物目击记录 | https://doi.org/10.14284/475 | 未检查 |
+| HELCOM seal data 2016–2021 | HELCOM | 三种海豹的计数和上岸点，shapefile 格式 | https://metadata.helcom.fi/geonetwork/srv/api/records/6f3204c5-dd3f-497b-b16e-2b092daba924 | CC BY |
+| NAMMCO abundance workbook | NAMMCO | 各次调查经认可的鲸豚类估算值，1987–2018 年 | https://nammco.no/wp-content/uploads/2021/03/best-abundance-estimate_all-species-_all-surveys_updated140321-gd.xlsx | 未说明 |
+| PECBMS indices and trends, version 9 | PECBMS | 各物种的年度指数和趋势，以及国家覆盖情况 | https://doi.org/10.5281/zenodo.18354395 | CC BY 4.0 |
+| Seabirds Count, 2015–2021 | JNCC | 英国和爱尔兰约 22,000 条繁殖群记录 | https://data.jncc.gov.uk/data/63f0ea40-485d-46dd-b967-150df90a7b2b/comparative-seabirds-count-dataset-revised-20240708.xlsx | 见资源页面 |
+| Birds Directive Article 12, 2013–2018 | EEA | 各国鸟类种群规模和趋势，10 km 分布 | https://www.eea.europa.eu/en/datahub/datahubitem-view/96e1b9b1-ee94-4547-ad61-8059df7240bf | 见 datahub 记录 |
+| UK butterfly trends, 2026 release | JNCC / UKBMS | 1976 至 2025 年的物种趋势 | https://jncc.gov.uk/media/3redsz0q/official-statistic-data-uk-butterfly-abundance-2026-release.xlsx | 未检查 |
+| Large carnivore distribution 2017–2022/23 | LCIE | 狼、熊、猞猁、狼獾和胡狼的 10 km 出现数据；为分布，而非丰度 | https://doi.org/10.5061/dryad.3xsj3txrc | 下载需登录 |
+| KRILLBASE | British Antarctic Survey | 磷虾和樽海鞘的网采密度，1926–2016 年 | https://doi.org/10.5285/8b00a915-94e3-4a04-a903-dd4956346439 | 未检查 |
 
 ## 网址与数据门户
 
@@ -834,6 +1168,12 @@ for q in (0.6, 0.8, 0.95):
 | Map of Life | 生物多样性指标，含 SHI 和 SPI | https://mol.org/indicators |
 | JRC DOPA | 保护地指标，含 ProtConn | https://dopa.jrc.ec.europa.eu/dopa/data-and-maps |
 | CAPTAIN project | 代码、论文与教程 | https://github.com/captain-project |
+| Waterbird Populations Portal | 迁飞路线种群规模、趋势和 1% 阈值 | https://wpp.wetlands.org/explore |
+| PECBMS | 欧洲常见鸟类的趋势 | https://pecbms.info/trends-and-indicators/species-trends/ |
+| HELCOM indicators | 波罗的海的海豹、鼠海豚、水鸟、鲑鱼和海鳟 | https://indicators.helcom.fi |
+| EU large carnivores | 狼、熊、猞猁、狼獾和胡狼的种群概况 | https://environment.ec.europa.eu/topics/nature-and-biodiversity/habitats-directive/large-carnivores/large-carnivore-populations-across-europe_en |
+| ICCAT databases | 金枪鱼和鲨鱼的渔获量、努力量和体长数据 | https://www.iccat.int/en/accesingdb.html |
+| ENETWILD | 统一整理的野生哺乳动物密度和狩猎数据 | https://enetwild.com/ |
 
 ## API 与网络服务
 
@@ -863,11 +1203,17 @@ for q in (0.6, 0.8, 0.95):
 | JRC DOPA REST | `https://rest-services.jrc.ec.europa.eu/services/d6dopa/dopa_42/get_dopa_country_all_inds?format=json` | 各国指标，含 protconn | 开放；版本段会变化（未经核实） |
 | Zenodo REST | `https://zenodo.org/api/records/14043031` and `https://zenodo.org/api/records/10680436` | 记录元数据与文件（RAM Legacy、EuropaBON 模板） | 开放；按记录许可 |
 | GOOS BioEco Portal | 未确认 | 不适用 | 未发现公开 API |
+| ICES Stock Assessment Database | `https://sag.ices.dk/SAG_API/api/SummaryTable?assessmentKey=22468`（键值来自 `/StockList?year=2026`） | 种群规模及其区间、补充量和捕捞压力的 JSON 时间序列 | 开放，无需密钥；2026 年 12 月 23 日已核实 |
+| ICES DATRAS survey index | `https://datras.ices.dk/WebServices/DATRASWebService.asmx/getIndices?survey=NS-IBTS&year=2025&quarter=1&species=126436` | 各年龄的 XML 丰度指数（此处为北海鳕鱼） | 开放，无需密钥；2026 年 12 月 23 日已核实 |
+| WoRMS REST | `https://www.marinespecies.org/rest/AphiaRecordsByName/Phocoena%20phocoena?like=false&marine_only=false` | 海洋物种的接受名和 AphiaID，JSON 格式 | 开放；2026 年 12 月 23 日已核实 |
+| GBIF species match | `https://api.gbif.org/v1/species/match?name=Canis%20lupus` | 地图所用的接受名和分类单元键值，JSON 格式 | 开放，无需密钥；2026 年 12 月 23 日已核实 |
+| EEA Article 12 map service | `https://bio.discomap.eea.europa.eu/arcgis/rest/services/Article_12/BirdsDirective_ART_12_version_2020_08_public_VM/MapServer` | 已报告的鸟类分布多边形 | 开放；2026 年 12 月 23 日已核实 |
 
 ## 参考文献
 
 - Belletti, B. et al. (2020). More than one million barriers fragment Europe's rivers. *Nature* 588: 436–441. https://doi.org/10.1038/s41586-020-3005-2
 - Bennett, J.R. et al. (2018). Value of information for monitoring decisions under limited budgets. *Journal of Applied Ecology*. https://gilbert.eeb.utoronto.ca/files/2019/11/Bennett_et_al-2018-Journal_of_Applied_Ecology.pdf （标题和 DOI 10.1111/1365-2664.13132 未经核实）
+- BirdLife International (2021). *European Red List of Birds*. Publications Office of the European Union. https://doi.org/10.2779/148326
 - Bojinski, S., Verstraete, M., Peterson, T.C., Richter, C., Simmons, A., Zemp, M. (2014). The concept of Essential Climate Variables in support of climate research, applications, and policy. *Bulletin of the American Meteorological Society* 95(9): 1431–1443. https://doi.org/10.1175/BAMS-D-13-00047.1
 - Bolam, F.C. et al. (2019). Using the value of information to improve conservation decision making. *Biological Reviews*. https://pubs.usgs.gov/publication/70202936
 - Brennan, A., Naidoo, R., Greenstreet, L., Mehrabi, Z., Ramankutty, N., Kremen, C. (2022). Functional connectivity of the world's protected areas. *Science* 376(6597). https://vivo.colorado.edu/display/pubid_327643
@@ -883,6 +1229,20 @@ for q in (0.6, 0.8, 0.95):
 - Chao, A. (1984). Nonparametric estimation of the number of classes in a population. *Scandinavian Journal of Statistics* 11(4): 265–270. https://www.jstor.org/stable/4615964
 - Collen, B., Loh, J., Whitmee, S., McRae, L., Amin, R., Baillie, J.E.M. (2009). Monitoring change in vertebrate abundance: the Living Planet Index. *Conservation Biology* 23(2): 317–327. https://doi.org/10.1111/j.1523-1739.2008.01117.x （DOI 未重新核实）
 - Cornell Lab of Ornithology: Fink, D. et al. (2025). eBird Status and Trends, Data Version 2023. https://doi.org/10.2173/WZTW8903
+- DiMatteo, A. et al. (2022). Mediterranean loggerhead turtle abundance. *Frontiers in Marine Science*. https://doi.org/10.3389/fmars.2022.930412
+- European Commission (n.d.). Large carnivore populations across Europe. https://environment.ec.europa.eu/topics/nature-and-biodiversity/habitats-directive/large-carnivores/large-carnivore-populations-across-europe_en
+- Harris, S.J. et al. (2026). *Seabird Population Trends and Causes of Change: 1986–2024*. BTO Research Report 795. https://www.bto.org/sites/default/files/bto-jncc-rspb-seabird-montoring-programme-annual-report-2024.pdf
+- ICES (2026). European eel throughout its natural range, advice for 2027. https://doi.org/10.17895/ices.advice.30932042
+- ICES/NAFO/NAMMCO (2023). WGHARP report. *ICES Scientific Reports* 5:96. https://nammco.no/wp-content/uploads/2023/10/wgharp2023.pdf
+- Kleefstra, R. et al. (2025). *Trends of migratory and wintering waterbirds in the Wadden Sea 1987/1988–2022/2023*. Common Wadden Sea Secretariat. https://stats.sovon.nl/static/publicaties/2025_Migratory_bird_trends.pdf
+- NAMMCO (2026). NASS 2024 updates, NAMMCO/33/14. https://nammco.no/wp-content/uploads/2026/03/14_nass-2024-updates_nammco33-2026.pdf
+- Owen, K. et al. (2024). A negative trend in abundance and an exceeded mortality limit call for conservation action for the Vulnerable Belt Sea harbour porpoise population. *Frontiers in Marine Science*. https://doi.org/10.3389/fmars.2024.1289808
+- Paiu, R.-M. et al. (2024). Density and abundance estimates of cetaceans in the Black Sea through aerial surveys (ASI/CeNoBS). *Frontiers in Marine Science*. https://doi.org/10.3389/fmars.2024.1248950
+- Panigada, S. et al. (2024). The ACCOBAMS survey initiative: the first synoptic assessment of cetacean abundance in the Mediterranean Sea through aerial surveys. *Frontiers in Marine Science*. https://doi.org/10.3389/fmars.2023.1270513
+- PECBMS (2026). Species trends, 2026 update. https://pecbms.info/trends-and-indicators/species-trends/
+- SCOS (2025). *Scientific advice on matters related to the management of seal populations*. Sea Mammal Research Unit. https://www.smru.st-andrews.ac.uk/files/2026/02/SCOS-2025.pdf
+- Sørensen, I.H., Germain, R.R., Koffijberg, K., van Irsel, J., Madsen, J. (2026). *Population Status and Assessment Report 2026*. EGMP Technical Report 29. https://pure.au.dk/ws/portalfiles/portal/479524047/EGMP_Population_Status_Assessment_Report_2026.pdf
+- Tremlett, C.J., Morley, N., Wilson, L.J. (2024). *UK seabird colony counts in 2023 following the 2021–22 outbreak of Highly Pathogenic Avian Influenza*. RSPB Research Report 76. https://files.pca-cpa.org/pcadocs/2024-45/2.%20The%20United%20Kingdom%27s%20Written%20Submission%20-%20Exhibits/Exhibit%20R-0113.pdf
 - van der Wel, N., Bombelli, A. (2026). The Global Climate Observing System (GCOS) and the Global Cryosphere Watch (GCW). WGMS General Assembly, Zurich, 18 June 2026 (slides). https://wgms.ch/downloads/09-03_wgms_ga-ch_international-organizations_WMO-GCOS-GCW.pdf
 - Dornelas, M. et al. (2025). BioTIME 2.0: expanding and improving a database of biodiversity time series. *Global Ecology and Biogeography* 34(5): e70003. https://doi.org/10.1111/geb.70003
 - EEA (2026). Common bird index in Europe (indicator). https://www.eea.europa.eu/en/analysis/indicators/common-bird-index-in-europe

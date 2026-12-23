@@ -68,6 +68,12 @@ def load_ui():
 
 
 UI = load_ui()
+# Species in the map pickers: scientific name, GBIF key, whether OBIS holds records, common names
+SPECIES = json.loads((HERE / "i18n" / "species.json").read_text(encoding="utf-8"))
+SPECIES_GROUPS = list(dict.fromkeys(s["group"] for s in SPECIES))
+for _s in SPECIES:
+    for _l in LANGS:
+        UI[_l]["sp." + _s["sci"]] = _s["sci"] if _s["sci"] in _s[_l] else f'{_s[_l][:1].upper() + _s[_l][1:]} ({_s["sci"]})'
 TOC_KEYS = sorted((k[4:] for k in UI["en"] if k.startswith("toc.") and k not in ("toc.title", "toc.map")),
                   key=len, reverse=True)
 
@@ -286,6 +292,7 @@ LAYERS = [
 GROUP_ORDER = ["species", "habitat", "ecv_ocean", "ecv_land", "connect"]
 PRESETS = {
     "abundance": dict(on=["obis", "gbif"], taxon="Mammalia", gbif="212", palette="rec", center=[0, 25], zoom=1.6),
+    "species": dict(on=["obis", "gbif"], taxon="Phocoena phocoena", gbif="5219173", palette="rec", center=[8, 54], zoom=3.4),
     "gaps": dict(on=["obis"], taxon="Mammalia", palette="gap", center=[0, 25], zoom=1.6),
     "habitats": dict(on=["seagrass_poly", "seagrass_pts", "euseamap"], center=[5, 48], zoom=3.8),
     "benthos": dict(on=["benthos", "euseamap"], center=[6, 56], zoom=4.3),
@@ -362,9 +369,31 @@ def render_sources():
   <div class="table-wrap"><table class="portals"><thead><tr>{pheads}</tr></thead><tbody>{prow}</tbody></table></div>"""
 
 
+def species_options(value, keep=lambda s: True):
+    """<optgroup>s of single species for a map picker; value(s) gives the option value."""
+    out = ""
+    for g in SPECIES_GROUPS:
+        opts = "".join(f'<option value="{value(s)}" data-i18n="sp.{s["sci"]}"></option>' for s in SPECIES if s["group"] == g and keep(s))
+        out += f'<optgroup data-i18n-label="spgroup.{g}">{opts}</optgroup>' if opts else ""
+    return out
+
+
+def link_species(body):
+    """Make each scientific name in the report that is in the map pickers open that species on the map."""
+    known = {s["sci"]: s for s in SPECIES}
+
+    def sub(m):
+        s = known.get(m.group(1))
+        if not s:
+            return m.group(0)
+        return (f'<a class="sp" href="#map-viewer" data-obis="{s["sci"] if s["obis"] else ""}" data-gbif="{s["gbif"]}" '
+                f'data-i18n-title="sp.show"><em>{s["sci"]}</em></a>')
+    return re.sub(r"<em>([A-Z][a-z]+(?: [a-z]+){1,2})</em>", sub, body)
+
+
 def render_map():
-    groups = "".join(f'<option value="{n}" data-i18n="taxon.{k}"></option>' for n, k in OBIS_GROUPS)
-    gbif_opts = "".join(f'<option value="{k}" data-i18n="gbif.{n}"></option>' for k, n in GBIF_TAXA)
+    groups = "".join(f'<option value="{n}" data-i18n="taxon.{k}"></option>' for n, k in OBIS_GROUPS) + species_options(lambda s: s["sci"], lambda s: s["obis"])
+    gbif_opts = "".join(f'<option value="{k}" data-i18n="gbif.{n}"></option>' for k, n in GBIF_TAXA) + species_options(lambda s: s["gbif"])
     legend = "".join(f'<span class="pl"><i class="dot {fw}"></i>{T("fw." + fw)}</span>' for fw in ("ebv", "ecv", "eov", "cross"))
     presets = "".join(f'<button class="preset" type="button" data-preset="{k}">{T("preset." + k)}</button>' for k in PRESETS)
     return f"""<section class="map-section" id="map-viewer">
@@ -423,6 +452,7 @@ function num(x){ return l => x.toLocaleString(NUM_LOCALE[l]); }
 
 function relabel(){
   document.querySelectorAll('option[data-i18n]').forEach(o=>{ o.textContent = P(o.dataset.i18n); });
+  document.querySelectorAll('optgroup[data-i18n-label]').forEach(o=>{ o.label = P(o.dataset.i18nLabel); });
   document.querySelectorAll('[data-i18n-title]').forEach(e=>{ e.title = P(e.dataset.i18nTitle); });
   document.title = PAGE_TITLE;  // the tab always shows the file name
 }
@@ -507,9 +537,23 @@ const basemaps = {
 };
 function watchSource(id, source){
   let pending = 0, errors = 0;
+  source.on('change', ()=>{ if(pending<=0) errors = 0; });
   source.on('tileloadstart', ()=>{pending++; statusSet(id,'loading','status.loading');});
   source.on('tileloadend', ()=>{pending--; if(pending<=0) statusSet(id, errors?'error':'ok', errors?'status.partial':'status.loaded');});
   source.on('tileloaderror', ()=>{pending--; errors++; statusSet(id,'error','status.error');});
+}
+// GBIF answers 204 (no content) where a species has no records: show an empty tile, not an error or the previous species
+const EMPTY_TILE = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+async function loadGbifTile(tile, src){
+  const img = tile.getImage();
+  try{
+    const r = await fetch(src);
+    if(!r.ok) throw new Error(r.status);
+    if(r.status===204){ img.src = EMPTY_TILE; return; }
+    const u = URL.createObjectURL(await r.blob());
+    img.addEventListener('load', ()=>URL.revokeObjectURL(u), {once:true});
+    img.src = u;
+  }catch(e){ tile.setState(3); }  // ol/TileState.ERROR
 }
 const GIBS_ATTR = 'NASA EOSDIS GIBS';
 LAYERS.forEach(d=>{
@@ -519,7 +563,7 @@ LAYERS.forEach(d=>{
   } else if(d.kind==='xyz'){
     source = new ol.source.XYZ({url:d.url, maxZoom:d.maxZoom, attributions: d.url.includes('gibs') ? GIBS_ATTR : (d.id==='gsw' ? 'JRC Global Surface Water' : '')});
   } else if(d.kind==='gbif'){
-    source = new ol.source.XYZ({url:d.url, maxZoom:d.maxZoom, attributions:'GBIF.org'});
+    source = new ol.source.XYZ({url:d.url, maxZoom:d.maxZoom, attributions:'GBIF.org', tileLoadFunction:loadGbifTile});
   }
   if(source){ watchSource(d.id, source); layers[d.id] = new ol.layer.Tile({source, opacity:d.opacity, visible:false}); }
 });
@@ -651,6 +695,18 @@ function applyPreset(key){
   map.getView().animate({center:fromLonLat(p.center), zoom:p.zoom, duration:600});
   document.getElementById('preset-text').innerHTML = `<p>${T('presettext.'+key)}</p>`;
 }
+// Scientific names in the report open that species on the map
+document.addEventListener('click', e=>{
+  const a = e.target.closest('a.sp'); if(!a) return;
+  const {obis, gbif} = a.dataset;
+  if(obis){ obisState.taxon = obis; document.getElementById('obis-taxon').value = obis; }
+  document.getElementById('gbif-taxon').value = gbif; setGbif(gbif);
+  document.querySelectorAll('.preset').forEach(b=>b.setAttribute('aria-pressed', false));
+  Object.keys(layers).forEach(id=>setVisible(id, id===(obis ? 'obis' : 'gbif')));
+  portalLayer.setVisible(false); document.getElementById('portals-on').checked = false;
+  map.getView().animate({center:fromLonLat([10,25]), zoom:1.6, duration:600});  // whole world: ranges differ widely
+  document.getElementById('preset-text').innerHTML = `<p>${T('sp.shown', {name: l=>I18N[l]['sp.'+a.textContent] , src: obis ? 'OBIS' : 'GBIF'})}</p>`;
+});
 document.getElementById('basemap').onchange = e=>{ Object.entries(basemaps).forEach(([k,l])=>l.setVisible(k===e.target.value)); };
 document.getElementById('portals-on').onchange = e=>portalLayer.setVisible(e.target.checked);
 
@@ -748,6 +804,9 @@ article h2{border-bottom:2px solid var(--line);padding-bottom:4px;margin-top:34p
 article h3{margin-top:24px;scroll-margin-top:16px;color:var(--accent)}
 article h4{margin-top:18px;scroll-margin-top:16px}
 article a{color:var(--accent);overflow-wrap:anywhere}
+article li{overflow-wrap:anywhere}
+a.sp{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+a.sp:hover{color:var(--accent);text-decoration-style:solid}
 article li{margin:4px 0}
 article blockquote{margin:12px 0;padding:6px 14px;border-left:4px solid var(--accent2);background:#fff8ef}
 .table-wrap{overflow-x:auto;margin:14px 0}
@@ -928,6 +987,7 @@ def check_ui_keys():
     need += [f"portal.{p[0]}.{x}" for p in PORTALS for x in ("name", "role")]
     need += [f"preset.{k}" for k in PRESETS] + [f"presettext.{k}" for k in PRESETS] + [f"group.{g}" for g in GROUP_ORDER]
     need += [f"gbif.{n}" for _, n in GBIF_TAXA] + [f"svc.{d['kind']}" for d in LAYERS]
+    need += [f"spgroup.{g}" for g in SPECIES_GROUPS] + ["sp.show", "sp.shown"]
     missing = sorted({k for k in need if k not in UI["en"]})
     if missing:
         sys.exit(f"i18n/ui.en.json lacks {len(missing)} keys: {missing}")
@@ -948,7 +1008,7 @@ def main():
         "LEAD": T("hero.lead"), "META": T("hero.meta"),
         "LANG_LABEL": T("lang.label"), "MODES": modes, "LANG_NOTE": T("lang.note"),
         "TOC_TITLE": T("toc.title"), "TOC": toc_html,
-        "BODY": body, "FOOTER": T("footer", olv=OL_VERSION),
+        "BODY": link_species(body), "FOOTER": T("footer", olv=OL_VERSION),
         "I18N": json.dumps(js_ui, ensure_ascii=False).replace("</", "<\\/"),
         "LAYERS": json.dumps(js_layers), "GROUPS": json.dumps(GROUP_ORDER), "PRESETS": json.dumps(PRESETS),
         "PORTALS": json.dumps([list(p) for p in PORTALS]),

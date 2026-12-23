@@ -6,6 +6,8 @@ Op 21 december 2026 is de Species Abundance EBV van GEO BON nauwkeurig gedefinie
 
 Dit rapport is gebaseerd op zes onderzoeksnotities die op 21 december 2026 zijn samengesteld en op een eerdere EBV-studie over zeezoogdieren. Uitspraken met een inline bronvermelding zijn geverifieerde feiten uit de aangehaalde bron. Alinea's of zinnen die beginnen met **Afleiding:** zijn de redenering van de auteur op basis van die feiten. Alinea's die beginnen met **Voorstel:** zijn nieuwe ideeën, geen gepubliceerde normen. Items gemarkeerd met **(niet geverifieerd)** komen uit achtergrondkennis of zoekfragmenten die de notities niet aan een primaire bron konden toetsen; controleer ze vóór hergebruik. Waar bronnen elkaar tegenspreken, worden beide waarden gegeven.
 
+De soortencatalogus is op 23 december 2026 toegevoegd op basis van vier extra onderzoeksnotities, telkens één voor zeezoogdieren en zeeschildpadden, vogels, vissen en mariene ongewervelden, en land- en zoetwatersoorten. Sommige bronnen zijn alleen gelezen als samenvatting, webpagina van een instantie of persbericht; de notities vermelden welke.
+
 ## Belangrijkste bevindingen
 
 - De Species Abundance EBV is gedefinieerd als het "predicted count of individuals over contiguous spatial and temporal units addressing the global extent of a species group" (voorspeld aantal individuen over aaneengesloten ruimtelijke en temporele eenheden voor de wereldwijde verspreiding van een soortgroep), en de definitie was op 21 december 2026 ongewijzigd ([GEO BON](https://geobon.org/ebvs/what-are-ebvs/)).
@@ -16,6 +18,7 @@ Dit rapport is gebaseerd op zes onderzoeksnotities die op 21 december 2026 zijn 
 - GOOS somt 36 EOV's op, waarvan 12 in Biology and Ecosystems. Elf van de 12 BioEco-specificatiebladen werden tussen oktober en december 2026 gepubliceerd; het blad over zeezoogdieren is nog een concept (v2.1, juni 2026) ([OceanExpert doclist 168](https://oceanexpert.org/doclist/168)).
 - De GCOS-ECV Marine Habitats is de unie van vier BioEco-EOV's, en de ECV Plankton combineert er twee. Dierlijke abundantie heeft geen ECV ([Martín Míguez et al. 2026](https://doi.org/10.3389/fmars.2026.1737002)).
 - Geen enkel kader publiceert numerieke eisen in GCOS-stijl voor een EBV of BioEco-EOV voor abundantie. Deze afwezigheid is zelf de belangrijkste bevinding over monitoringhiaten.
+- Een soortencatalogus omvat 174 soorten in 14 tabellen, van walvisachtigen en visbestanden tot vleermuizen en vlinders. Slechts enkele, vooral Europese walvisachtigen en de onechte karetschildpad in de Middellandse Zee, hebben een gemodelleerde dichtheid met onzekerheid; de meeste andere hebben nationale totalen, bestandsbiomassa of indexwaarden ([SCANS-IV](https://www.tiho-hannover.de/fileadmin/57_79_terr_aqua_Wildtierforschung/79_Buesum/downloads/Berichte/20230928_SCANS-IV_Report_FINAL.pdf); [DiMatteo et al. 2022](https://doi.org/10.3389/fmars.2022.930412)).
 
 ## De Species Abundance EBV is gedefinieerd maar nog een lege plek
 
@@ -70,9 +73,315 @@ De metadata van EBVCube hebben **geen speciaal veld voor onzekerheid**. Producen
 
 De vogel- en vlinderreeksen laten ook zien hoezeer kerncijfers afhangen van basisjaren: de afname van landbouwvogels werd in opeenvolgende edities gerapporteerd als −36%, dan −40% en vervolgens −42% ([EEA](https://www.eea.europa.eu/en/analysis/indicators/common-bird-index-in-europe)). **Afleiding:** EBV-metadata moeten basisjaren expliciet vastleggen. De mariene voorbeelden (SCANS-dichtheidsoppervlakken, geraste CPR-lagen) zijn de natuurlijke kandidaten voor de eerste mariene Species Abundance EBV-kubussen.
 
+Deze tabel vat groepen samen. De [soortencatalogus](#species-catalogue-which-important-species-are-counted-and-in) vermeldt 174 afzonderlijke soorten met hun laatste schattingen.
+
 ### Recente infrastructuur mist nog een abundantiepijplijn
 
 BON in a Box werd in 2026 een gepubliceerd platform. De pijplijnen zetten ruwe data om in EBV's en indicatoren en moeten open, API-gestuurd en controleerbaar zijn ([Gonzalez et al. 2026](https://academic.oup.com/bioscience/article/76/4/345/8424339)). De SDM-pijplijn voedt de Species Habitat Index, maar de notities vonden geen abundantiepijplijn. BioDT (2022–2025) bouwde tien prototypen van digitale tweelingen, waaronder realtime vogelmonitoring ([PMC12864969](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12864969/)). De workflowsjablonen van EuropaBON dekken abundantie voor wetlandvogels, terrestrische vogels en trekvogels, commerciële en trekkende vissen, geselecteerde zoogdieren, vlinders, vectoren en plagen, maar niet voor zeezoogdieren ([Zenodo 10680436](https://zenodo.org/records/10680436)).
+
+## Soortencatalogus: welke belangrijke soorten worden geteld, en in welke eenheid
+
+Geen enkele lijst definieert "belangrijke soorten". Deze catalogus gebruikt een expliciete regel. Een soort is opgenomen als zij is vermeld in EU-wetgeving voor natuur, visserij of invasieve soorten, wordt gebruikt in een indicator van OSPAR, HELCOM of de EU, wordt beoordeeld door een vast orgaan zoals ICES of NAMMCO, of wereldwijd veel wordt gebruikt als vlaggenschipsoort voor abundantiemonitoring. Het resultaat is 174 soorten: een brede selectie, geen volledige inventaris. Alle bronnen zijn op 23 december 2026 gelezen; de volledige notities, met meer populaties, tegenstrijdigheden en niet-geverifieerde punten, staan in de bestanden `research_notes/species_*.md`.
+
+Drie regels gelden voor elke tabel hieronder:
+
+- **Eenheden worden nooit gemengd.** Individuen, volwassen individuen, broedparen, nesten, pups, tonnen en indexwaarden kunnen niet worden opgeteld of vergeleken.
+- **Verschillende gebieden vormen geen trend.** Twee getallen voor één soort beschrijven meestal verschillende populaties, seizoenen of surveygebieden.
+- **Een wetenschappelijke naam die een link is, opent die soort op de [kaart](#map-viewer).** De kaart toont gemelde waarnemingen, geen abundantie.
+
+| Groep | Aantal soorten | Wat meestal wordt gemeten | Belangrijkste programma's | Afstand tot een EBV-kubus |
+|---|---|---|---|---|
+| [Walvissen, dolfijnen en bruinvissen](#whales-dolphins-and-porpoises-close-to-the-ebv-definition-in) | 19 | Individuen met onzekerheid | SCANS, ACCOBAMS-survey, NASS | Dichtbij: er bestaan dichtheidsoppervlakken |
+| [Zeehonden en andere zeezoogdieren](#seals-and-other-marine-mammals-counts-pups-and-individuals-a) | 10 | Tellingen, pups of gemodelleerde individuen | SMRU, Waddenzee, HELCOM, WGHARP | Middelgroot: beoordelingseenheden, geen rasters |
+| [Zeeschildpadden](#sea-turtles-mostly-nests-with-one-open-density-grid) | 5 | Nesten of nestelende vrouwtjes | Nationale strandprogramma's | Middelgroot: één open dichtheidsraster |
+| [Vogels](#birds-the-best-documented-group) | 45 | Volwassen individuen, paren of index | PECBMS, Art. 12, watervogeltellingen, zeevogeltellingen | Middelgroot in Europa; eBird ligt dichterbij |
+| [Vissen](#fish-well-assessed-but-in-tonnes-per-stock) | 27 | Paaibiomassa, rekrutering of index | ICES, ICCAT | Ver: bestandseenheden en tonnen |
+| [Bodemdieren, zeegrassen en plankton](#seabed-animals-seagrasses-and-plankton-area-and-density-repl) | 15 | Dichtheid, oppervlakte, bedekking of biomassa | ICES, CPR, OSPAR, CCAMLR | Wisselend: plankton dichtbij, riffen ver |
+| [Land- en zoetwatersoorten](#land-and-freshwater-animals-numbers-for-large-mammals-indice) | 53 | Individuen voor grote zoogdieren; index voor de rest | Art. 17, LCIE, vlinder- en vleermuismeetnetten | Ver, behalve waar tellingen een steekproefopzet hebben |
+
+### Walvissen, dolfijnen en bruinvissen: in Europa dicht bij de EBV-definitie
+
+De cijfers van SCANS-IV komen uit het [surveyrapport van 2022](https://www.tiho-hannover.de/fileadmin/57_79_terr_aqua_Wildtierforschung/79_Buesum/downloads/Berichte/20230928_SCANS-IV_Report_FINAL.pdf); het dekte geen wateren ten westen van Schotland of ten westen en zuiden van Ierland. De cijfers voor de Middellandse Zee komen uit de ACCOBAMS-survey van 2018 ([Panigada et al. 2024](https://doi.org/10.3389/fmars.2023.1270513)) en zijn niet gecorrigeerd voor gemiste dieren, tenzij vermeld. De cijfers voor IJsland en de Faeröer komen uit het [NAMMCO-werkboek](https://nammco.no/wp-content/uploads/2021/03/best-abundance-estimate_all-species-_all-surveys_updated140321-gd.xlsx). Alle cijfers zijn individuen; tussen haakjes staat de variatiecoëfficiënt (CV) of een 95%-interval. Alle walvisachtigen staan op Bijlage IV van de Habitatrichtlijn.
+
+| Soort | Europese Atlantische wateren, SCANS-IV 2022 | Andere gebieden en populaties | Trend | Extra beleidskaders |
+|---|---|---|---|---|
+| Bruinvis (*Phocoena phocoena*) | 409.244 (298.194–578.505); Noordzee 338.918 | Beltzee 14.403 (9.555–21.769); centrale Oostzee (Baltic Proper) 491 (71–1.105) in 2011–2013 ([Amundin et al. 2022](https://doi.org/10.1002/ece3.8554)); Zwarte Zee 93.808 of 114.637, afhankelijk van de methode ([Paiu et al. 2024](https://doi.org/10.3389/fmars.2024.1248950)) | Noordzee: geen verandering sinds 1994. Beltzee: −2,7% per jaar, 90,5% kans op afname ([Owen et al. 2024](https://doi.org/10.3389/fmars.2024.1289808)) | Habitatrichtlijn II; OSPAR-lijst; HELCOM |
+| Tuimelaar (*Tursiops truncatus*) | 126.489 (80.626–198.440) | Middellandse Zee 63.333 (45.331–88.484); Zwarte Zee 22.720 of 28.583, afhankelijk van de methode | Geen duidelijke trend; de randen van het verspreidingsgebied zijn mogelijk verschoven | Habitatrichtlijn II; OSPAR M-4 |
+| Gewone dolfijn (*Delphinus delphis*) | 439.212 (309.153–623.987) | Middellandse Zee 65.359 of 66.359, verschillend afgedrukt in één artikel; Zwarte Zee 105.867 of 108.283, afhankelijk van de methode | Vergelijkbaar met 2005/07 en 2016 | OSPAR M-4 |
+| Gestreepte dolfijn (*Stenella coeruleoalba*) | 186.825 (94.244–370.355) | Middellandse Zee 426.744 (327.944–555.310) | Wisselt sterk tussen surveys | OSPAR M-4 |
+| Witsnuitdolfijn (*Lagenorhynchus albirostris*) | 67.138 (33.978–119.349) | IJsland en Faeröer 159.000 (49.957–506.054) in 2015 | Noordzee: geen verandering sinds 1994 | OSPAR M-4 |
+| Witflankdolfijn (*Leucopleurus acutus*) | 3.504 (940–7.495) | IJsland en Faeröer 131.022 (35.251–486.981) in 2015 | Niet vergelijkbaar met 2016 | ASCOBANS |
+| Gramper (*Grampus griseus*) | 13.854 (4.887–27.867) | Middellandse Zee 26.006 (14.851–45.540) | Vergelijkbaar met 2016 | ASCOBANS |
+| Griend (*Globicephala melas*) | 3.314 (1.456–7.541) | IJsland en Faeröer 262.387 (134.027–513.681) in 2024 ([NAMMCO 2026](https://nammco.no/wp-content/uploads/2026/03/14_nass-2024-updates_nammco33-2026.pdf)); Middellandse Zee 5.540 | IJsland en Faeröer vergelijkbaar met 2015 | NAMMCO |
+| Orka (*Orcinus orca*) | Geen totaal | Iberische subpopulatie 37 in 2023 ([Esteban et al. 2026](https://doi.org/10.1111/mms.70088)); IJsland, Faeröer en Noorwegen 22.100 (15.282–32.023) in 2015 | Iberisch: stabiel op een zeer laag aantal | ACCOBAMS |
+| Potvis (*Physeter macrocephalus*) | 148 (102–786), alleen Golf van Biskaje en Iberische wateren | Middellandse Zee 2.673 (1.739–4.105) met gesleepte hydrofoons ([Boisseau et al. 2024](https://doi.org/10.3389/fmars.2024.1164026)); wereldwijd 844.761 (CV 0,21) ([Whitehead and Shin 2022](https://doi.org/10.1038/s41598-022-24107-7)) | Langzaam wereldwijd herstel | CITES I; ACCOBAMS |
+| Dolfijn van Cuvier (*Ziphius cavirostris*) | Alleen alle spitssnuitdolfijnen samen: 4.809 (3.178–7.278) | Middellandse Zee 2.929 ongecorrigeerd; 5.799 gecorrigeerd voor 1990–2016 ([Cañadas et al. 2018](https://doi.org/10.1016/j.ecolind.2017.10.021)) | Niet geschat | ACCOBAMS |
+| Dwergvinvis (*Balaenoptera acutorostrata*) | 12.417 (7.038–26.943) | Noordoostelijke Atlantische Oceaan 149.722 (CV 0,15) in 2014–2019 ([NAMMCO](https://nammco.no/common-minke-whale/)) | Noordzee: geen verandering sinds 1989 | CITES I; IWC |
+| Gewone vinvis (*Balaenoptera physalus*) | 12.764 (8.875–18.357) | Middellandse Zee 3.282, gecorrigeerd; IJsland en Faeröer 36.773 (25.811–52.392) in 2015 | Dekking verschilt tussen surveys | CITES I; IWC |
+| Bultrug (*Megaptera novaeangliae*) | Geen totaal | IJsland en Faeröer 9.867 (4.854–20.058) in 2015; Noorse Zee en Barentszzee 10.708 (4.906–23.370) in 2014–2018 | Noorwegen: meer dan het dubbele van het niveau van 1996–2001 | CITES I; IWC |
+| Blauwe vinvis (*Balaenoptera musculus*) | Geen totaal | IJsland en Faeröer 3.000 (1.377–6.534) in 2015; wereldwijd 5.000–15.000 volwassen individuen ([NAMMCO](https://nammco.no/blue-whale/)) | Toenemend | OSPAR-lijst; CITES I |
+| Noordkaper (*Eubalaena glacialis*) | Geen totaal | Hele soort 384 (375–394) begin 2024 ([NOAA 2025](https://repository.library.noaa.gov/view/noaa/72014)); 382 voor 2025 volgens de [pers](https://wbur.org/news/2026/11/16/engandered-north-atlantic-right-whale-population-drops) | Langzame groei na 2020, daarna een kleine daling | OSPAR-lijst; CITES I |
+| Groenlandse walvis (*Balaena mysticetus*) | Geen totaal | Oost-Groenland tot Barentszzee 343 (136–862) in 2015; westelijk Noordpoolgebied 15.229 in 2019 ([NOAA 2026](https://www.fisheries.noaa.gov/s3/2026-04/bowhead_whale_westernarctic_apr2026.pdf)) | Toenemend | OSPAR-lijst; CITES I |
+| Beloega (*Delphinapterus leucas*) | Geen totaal | Svalbard 549 (436–723) in 2018; West-Groenland 9.072 (4.895–16.815) in 2012 | West-Groenland: tekenen van herstel | CITES II; NAMMCO |
+| Narwal (*Monodon monoceros*) | Geen totaal | Baffinbaai 141.909 in 2013 ([COSEWIC 2024](https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/narwhal-northern-hudson-bay-baffin-bay-subpop-2024.html)); drie gebieden in Oost-Groenland 173, 138 en 3 in 2024 ([NAMMCO](https://nammco.no/narwhal/)) | Oost-Groenland: ernstige afname | CITES II; NAMMCO |
+
+De rij van de griend laat zien hoe dekking kan misleiden: 3.314 en 262.387 zijn beide geldig, voor verschillende wateren en jaren. **Afleiding:** een EBV-kubus voor walvisachtigen moet niet-onderzochte cellen als ontbrekend markeren, nooit als nul.
+
+### Zeehonden en andere zeezoogdieren: tellingen, pups en individuen zijn verschillende eenheden
+
+| Soort | Gebied en jaar | Laatste schatting en eenheid | Trend | Beleidskaders |
+|---|---|---|---|---|
+| Gewone zeehond (*Phoca vitulina*) | Verenigd Koninkrijk, grotendeels 2019–2023; Waddenzee, 2025 | 36.956 individuen (30.236–49.274) ([SCOS 2025](https://www.smru.st-andrews.ac.uk/files/2026/02/SCOS-2025.pdf)); 23.954 zeehonden geteld ([CWSS 2025](https://doi.org/10.5281/zenodo.17601011)) | Telling in de Waddenzee tijdens de verharing ongeveer −4% per jaar sinds 2020 | Habitatrichtlijn II en V; OSPAR M-3; HELCOM |
+| Grijze zeehond (*Halichoerus grypus*) | Verenigd Koninkrijk, grotendeels 2019–2023; Oostzee, 2021 | 160.012 individuen (138.435–187.613) ([SCOS 2025](https://www.smru.st-andrews.ac.uk/files/2026/02/SCOS-2025.pdf)); ongeveer 60.000 individuen op basis van 42.000 getelde dieren ([HELCOM](https://indicators.helcom.fi/indicator/grey-seal-abundance/)) | Oostzee +5,1% per jaar (2003–2021) | Habitatrichtlijn II en V; OSPAR M-3 en M-5; HELCOM |
+| Ringelrob (*Pusa hispida*) | Botnische Baai, 2016–2021; Saimaameer, 2026 | 14.602 zeehonden geteld, meer dan 20.000 geschat ([HELCOM](https://indicators.helcom.fi/indicator/ringed-seal-abundance/)); ongeveer 545 individuen ([Metsähallitus](https://www.metsa.fi/en/nature-and-heritage/species/saimaa-ringed-seal/)) | Botnische Baai niet te beoordelen na 2012; Saimaa toenemend | Habitatrichtlijn II en V; HELCOM: niet goed |
+| Zadelrob (*Pagophilus groenlandicus*) | Barentszzee en Witte Zee, 2023; noordwestelijke Atlantische Oceaan, 2024 | 1.361.993 individuen (456.582–4.161.381) ([WGHARP 2023](https://nammco.no/wp-content/uploads/2023/10/wgharp2023.pdf)); 4,4 miljoen (3,65–5,35 miljoen) ([DFO 2025](https://publications.gc.ca/site/eng/9.956359/publication.html)) | Afnemend in beide gebieden | Habitatrichtlijn V; NAMMCO |
+| Klapmuts (*Cystophora cristata*) | Groenlandzee, 2023 | 76.832 individuen (60.262–98.009) ([WGHARP 2023](https://nammco.no/wp-content/uploads/2023/10/wgharp2023.pdf)) | Lager dan de 85.790 in 2011 | Habitatrichtlijn V; NAMMCO |
+| Mediterrane monniksrob (*Monachus monachus*) | Wereldwijd, gepubliceerd in 2024 | 815–997 individuen, op basis van puptellingen ([MMC](https://www.mmc.gov/priority-topics/species-of-concern/mediterranean-monk-seal/)) | Toenemend; van Bedreigd naar Kwetsbaar in 2023 | Habitatrichtlijn II (prioritair) en IV; Verdrag van Barcelona |
+| Walrus (*Odobenus rosmarus*) | Svalbard, 2018; Stille Oceaan, 2013–2017 | 5.503 individuen (5.031–6.036) ([NAMMCO](https://nammco.no/atlantic-walrus/)); 257.193 (171.138–366.366) ([Beatty et al. 2022](https://doi.org/10.3354/meps14131)) | Svalbard gestegen vanaf 3.886 in 2012 | CITES III |
+| IJsbeer (*Ursus maritimus*) | Wereldwijd, 2016; Oost-Groenland, 2023 | 26.000 individuen (22.000–31.000) ([PBSG 2024](https://iucn-pbsg.org/wp-content/uploads/2024/11/PBSG-Status-Criteria-and-Report_Final_2024Oct7.pdf)); 2.364 (1.400–3.991) ([Range States 2026](https://polarbearagreement.org/resources/meeting-documents/pbrs-mop/2025-2026-virtual-greenland/2025-2026-mop-presentations/07-country-research-reports)) | Verschilt per subpopulatie; voor meerdere ontbreken data | CITES II |
+| Zeeotter (*Enhydra lutris*) | Zuidoost-Alaska, 2022; Californië, 2019 | 22.359 individuen (19.595–25.290) ([USFWS 2023](https://www.fws.gov/sites/default/files/documents/Northern-Sea-Otter-Stock-Assessment-Report-Southeast-Alaska-2023.pdf)); 2.962 ([MMC](https://www.mmc.gov/priority-topics/species-of-concern/southern-sea-otter/)) | Californië afnemend sinds 2016 | CITES II |
+| Doejong (*Dugong dugon*) | Alleen Australië, beoordeling van 2025 | Ongeveer 166.000 individuen (SE 21.500) ([CMS 2025](https://researchonline.jcu.edu.au/86161/1/A%20Global%20Assessment%20of%20Dugong%20Executive%20Summary.pdf)) | Regionale afnames; geen wereldtotaal gevonden | CMS |
+
+### Zeeschildpadden: vooral nesten, met één open dichtheidsraster
+
+| Soort | Gebied en jaar | Laatste schatting en eenheid | Trend | Beleidskaders |
+|---|---|---|---|---|
+| Onechte karetschildpad (*Caretta caretta*) | Middellandse Zee, 2003–2018 | 1.201.845 individuen op zee (838.864–1.548.280) ([DiMatteo et al. 2022](https://doi.org/10.3389/fmars.2022.930412)); meer dan 8.000 nesten per jaar ([IUCN 2022](https://iucn.org/sites/default/files/2022-06/conservation_of_mediterranean_turtles_in_the_mediterranean_sea_en.pdf)) | Nesttellingen nemen toe | Habitatrichtlijn II (prioritair) en IV; OSPAR-lijst |
+| Soepschildpad (*Chelonia mydas*) | Strand van Akyatan, Turkije, 2012–2021 | Gemiddeld 387 nesten per jaar (201–559) ([Yılmaz et al. 2022](https://doi.org/10.6620/zs.2022.61-53)) | Lichte toename, niet significant; geen actueel totaal voor de Middellandse Zee gevonden | Habitatrichtlijn II (prioritair) en IV |
+| Lederschildpad (*Dermochelys coriacea*) | Noordwestelijke Atlantische Oceaan, 2013–2017 | Ongeveer 23.000 nesten per jaar ([COSEWIC 2022](https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/leatherback-sea-turtle-atlantic-2022.html)) | −4,21% per jaar (1990–2017) | Habitatrichtlijn IV; OSPAR-lijst |
+| Karetschildpad (*Eretmochelys imbricata*) | 88 locaties wereldwijd, overzicht uit 2013 | 22.004–29.035 nestelende vrouwtjes per jaar ([NMFS 2013](https://repository.library.noaa.gov/view/noaa/17041/noaa_17041_DS1.pdf)) | 28 van 41 locaties afnemend | Habitatrichtlijn IV |
+| Kemps zeeschildpad (*Lepidochelys kempii*) | Mexico, 2022 | Ongeveer 17.000 nesten per jaar ([Hays et al. 2025](https://repository.library.noaa.gov/view/noaa/67176/noaa_67176_DS1.pdf)) | Gestegen vanaf 702 nesten in 1985 | Habitatrichtlijn IV |
+
+Het [mediterrane model voor de onechte karetschildpad](https://seamap.env.duke.edu/models/NUWC/Med/) biedt rasters van 5 km met dichtheid en CV als download. Het is het enige open, geraste abundantieproduct met onzekerheid op celniveau dat in de zoektocht naar zeezoogdieren en zeeschildpadden is gevonden, al is de licentie niet vermeld.
+
+### Vissen: goed beoordeeld, maar in tonnen per bestand
+
+De waarden voor commerciële bestanden zijn de paaibiomassa (SSB) in 2025 uit de [ICES Stock Assessment Database](https://sag.ices.dk/SAG_API/api/StockList?year=2026), met het interval tussen haakjes; de waarden voor 2026 zijn vaak prognoses. Blim is het niveau waaronder de voortplanting is aangetast. MSY Btrigger is het niveau waaronder de geadviseerde vangsten worden verlaagd. Biomassa is geen telling van individuen, dus geen van deze waarden is in deze vorm een Species Abundance EBV.
+
+#### Commerciële zeevissen
+
+| Soort | Bestand | SSB of index, 2025 | Status in het laatste advies | Beleidskaders |
+|---|---|---|---|---|
+| Kabeljauw (*Gadus morhua*) | Noordelijk plat (Northern Shelf), drie deelbestanden | 8.741 t; 26.779 t; 18.216 t | Twee van de drie deelbestanden onder Blim; nulvangst geadviseerd voor 2027 ([ICES 2026](https://doi.org/10.17895/ices.advice.30932018)) | GVB; KRM (MSFD) D3; OSPAR-lijst |
+| Kabeljauw (*Gadus morhua*) | Westelijke Oostzee | 0,12 relatieve SSB (0,07–0,19) | Onder Blim; nulvangst geadviseerd ([ICES 2025](https://doi.org/10.17895/ices.advice.27202560)) | GVB; Rode Lijst van HELCOM |
+| Haring (*Clupea harengus*) | Herfstpaaiers in de Noordzee | 1.682.294 t (1.403.761–2.016.094) | Boven MSY Btrigger ([ICES 2026](https://doi.org/10.17895/ices.advice.32133961)) | GVB; KRM D3 |
+| Haring (*Clupea harengus*) | Voorjaarspaaiers in de westelijke Oostzee | 110.526 t (85.439–142.978) | Onder Blim ([ICES 2026](https://doi.org/10.17895/ices.advice.32133847)) | GVB; KRM D3 |
+| Sprot (*Sprattus sprattus*) | Oostzee | 620.553 t (523.975–734.932) | Boven MSY Btrigger ([ICES 2026](https://doi.org/10.17895/ices.advice.30932426)) | GVB; KRM D3 |
+| Schelvis (*Melanogrammus aeglefinus*) | Noordzee en ten westen van Schotland | 751.318 t (642.260–878.896) | Boven MSY Btrigger ([ICES 2026](https://doi.org/10.17895/ices.advice.30932057)) | GVB; KRM D3 |
+| Wijting (*Merlangius merlangus*) | Noordzee | 341.967 t (274.264–426.381) | Boven MSY Btrigger ([ICES 2026](https://doi.org/10.17895/ices.advice.30932456)) | GVB; KRM D3 |
+| Schol (*Pleuronectes platessa*) | Noordzee en Skagerrak | 1.043.184 t (869.436–1.251.654) | Boven MSY Btrigger ([ICES 2026](https://doi.org/10.17895/ices.advice.30932264)) | GVB; KRM D3 |
+| Tong (*Solea solea*) | Noordzee | 69.198 t (61.614–76.782) | Boven MSY Btrigger ([ICES 2026](https://doi.org/10.17895/ices.advice.30932402)) | GVB; KRM D3 |
+| Makreel (*Scomber scombrus*) | Noordoostelijke Atlantische Oceaan | 3.072.051 t (2.391.464–3.946.328) | Onder MSY Btrigger; de piek was 13,4 miljoen t in 2014 ([ICES 2026](https://doi.org/10.17895/ices.advice.30932144)) | Beheer door kuststaten; KRM D3 |
+| Heek (*Merluccius merluccius*) | Noordelijk bestand | 109.006 t (88.461–134.322) | Boven MSY Btrigger ([ICES 2026](https://doi.org/10.17895/ices.advice.30932108)) | GVB; KRM D3 |
+| Ansjovis (*Engraulis encrasicolus*) | Golf van Biskaje | 122.047 t (69.722–174.372) | Boven Bpa en Blim ([ICES 2026](https://doi.org/10.17895/ices.advice.30931934)) | GVB; KRM D3 |
+| Sardine (*Sardina pilchardus*) | Atlantische Iberische wateren | 528.202 t van één jaar of ouder (379.726–676.678) | Boven MSY Btrigger ([ICES 2026](https://doi.org/10.17895/ices.advice.30932258)) | GVB; KRM D3 |
+| Noorse zandspiering (*Ammodytes marinus*) | Noordzee, gebied 3r | 91.332 t (55.901–149.219) | De waarde voor 2026, 35.045 t, ligt onder Blim en is de laagste sinds 1987 ([ICES 2026](https://doi.org/10.17895/ices.advice.31430314)) | GVB; belangrijke prooi van zeevogels |
+| Zeebaars (*Dicentrarchus labrax*) | Noordzee tot Keltische Zee | 25.743 t (20.671–31.418) | Boven MSY Btrigger; het dieptepunt was 14.648 t in 2017 ([ICES 2026](https://doi.org/10.17895/ices.advice.30931973)) | GVB; KRM D3 |
+| Blauwvintonijn (*Thunnus thynnus*) | Oostelijke Atlantische Oceaan en Middellandse Zee | Geen absolute biomassa in de gelezen tekst | Geen overbevissing; biomassastatus niet bepaald ([ICCAT](https://www.iccat.int/Documents/SCRS/ExecSum/BFT_E_ENG.pdf)) | ICCAT; OSPAR-lijst |
+
+#### Haaien, roggen en trekvissen
+
+| Soort | Gebied | Laatste schatting en eenheid | Status of trend | Beleidskaders |
+|---|---|---|---|---|
+| Doornhaai (*Squalus acanthias*) | Noordoostelijke Atlantische Oceaan, 2025 | 652.023 t totale biomassa (517.935–786.111) | Herstelt vanaf 193.963 t in 2004 ([ICES 2026](https://doi.org/10.17895/ices.advice.30932039)) | GVB; OSPAR-lijst |
+| Stekelrog (*Raja clavata*) | Noordzee, 2025 | 1,216 keer de MSY-biomassa (0,775–1,909) | Boven MSY Btrigger ([ICES 2025](https://doi.org/10.17895/ices.advice.27202827)) | GVB; OSPAR-lijst |
+| Blauwe haai (*Prionace glauca*) | Noord-Atlantische Oceaan, 2021 | 1,00 keer de MSY-biomassa (0,75–1,31) | 50,1% kans dat het bestand overbevist is ([ICCAT](https://www.iccat.int/Documents/SCRS/ExecSum/BSH_ENG.pdf)) | ICCAT |
+| Haringhaai (*Lamna nasus*) | Noordoostelijke Atlantische Oceaan, 2026 | Geen bruikbare schatting | ICES trok de modelgebaseerde status in 2026 in ([ICES 2026](https://doi.org/10.17895/ices.advice.30932303)) | OSPAR-lijst |
+| Reuzenhaai (*Cetorhinus maximus*) | Wateren rond Mull, Coll en Tiree | 985 individuen aanwezig in 2010 (494–1.683); 201 in 2011 | Kortstondige lokale samenscholingen, geen trend; geen regionale schatting ([Gore et al. 2016](https://doi.org/10.1371/journal.pone.0150160)) | OSPAR-lijst; CITES II |
+| Zee-engel (*Squatina squatina*) | Corsica, artikel uit 2025 | Effectieve populatiegrootte 290 (209–453), een genetische maat en geen telling | Verdwenen uit 90% van het historische verspreidingsgebied ([Faure et al. 2025](https://doi.org/10.1002/ece3.72275)) | OSPAR-lijst |
+| Grote vleet (flapper skate) (*Dipturus intermedius*) | Eén Schots beschermd gebied, 2019 | 848 en 524 residente dieren in twee delen | Gestegen vanaf 403 (2016) en 355 (2018) ([Marine Directorate 2024](https://blogs.gov.scot/marine-scotland/2024/05/02/targeted-protection-for-critically-endangered-flapper-skate-proves-effective/)) | OSPAR-lijst |
+| Paling (aal) (*Anguilla anguilla*) | Hele verspreidingsgebied, 2025 | Rekrutering van glasaal 1,4% (Noordzee) en 12,1% (elders) van het gemiddelde van 1960–1979 | Kritiek; nulvangst geadviseerd ([ICES 2026](https://doi.org/10.17895/ices.advice.30932042)) | EU-aalverordening; CITES II |
+| Atlantische zalm (*Salmo salar*) | Noordelijk en zuidelijk deel van de noordoostelijke Atlantische Oceaan, 2025 | 311.000 en 468.000 paaiers (medianen, geprojecteerd) | Gedaald vanaf 393.000 en 559.000 in 2019 ([ICES 2026](https://doi.org/10.17895/ices.advice.31026064)) | Habitatrichtlijn II en V; NASCO |
+| Zeeforel (*Salmo trutta*) | Oostzee | Geen enkelvoudig getal; jonge vissen per 100 m² | Niet goed in de Botnische Baai ([HELCOM](https://indicators.helcom.fi/indicator/trout-abundance/)) | HELCOM |
+| Steur (*Acipenser sturio*) | Gironde, Garonne en Dordogne | Minder dan 800 wilde volwassen vissen; er bestaat geen gedetailleerde schatting ([NOAA](https://www.fisheries.noaa.gov/species/european-sturgeon)) | Laatste natuurlijke voortplanting in 1994; uitgezet | Habitatrichtlijn II en IV; CITES I |
+| Elft (*Alosa alosa*) | Garonne en Dordogne, 2019 | Alleen tellingen bij vispassages | Met meer dan 99,5% gedaald sinds de jaren 1980 ([Boussinet et al. 2024](https://doi.org/10.1111/jfb.15647)) | Habitatrichtlijn II en V; OSPAR-lijst |
+| Zeeprik (*Petromyzon marinus*) | Garonne en Dordogne, 2019 | Alleen tellingen bij vispassages | Van tienduizenden naar bijna nul ([Boulêtreau et al. 2020](https://doi.org/10.1038/s41598-020-62916-w)) | Habitatrichtlijn II; OSPAR-lijst |
+
+### Bodemdieren, zeegrassen en plankton: oppervlakte en dichtheid vervangen tellingen
+
+| Soort | Gebied en jaar | Laatste schatting en eenheid | Status of trend | Beleidskaders |
+|---|---|---|---|---|
+| Noorse kreeft (*Nephrops norvegicus*) | Fladengronden, 2025 | 4,83 miljard individuen (4,03–5,63) op basis van onderwatervideo van holen | Boven MSY Btrigger ([ICES 2026](https://doi.org/10.17895/ices.advice.30932240)) | GVB; KRM D3 |
+| Noordse garnaal (*Pandalus borealis*) | Skagerrak en Noorse Geul, 2025 | 0,375 keer de MSY-biomassa (0,289–0,485) | Onder Blim ([ICES 2026](https://doi.org/10.17895/ices.advice.30932306)) | GVB; KRM D3 |
+| Gewone garnaal (*Crangon crangon*) | Noordzee, 2025 | Geen abundantieschatting; aanlandingen 25.627 t | Vangst per eenheid inspanning bereikte een dieptepunt in 2023 ([ICES WGCRAN 2026](https://doi.org/10.17895/ices.pub.34981849)) | KRM D3 |
+| Platte oester (*Ostrea edulis*) | Strangford Lough, 2005 | Minder dan 600.000 individuen ([Ulster Wildlife 2023](https://www.ulsterwildlife.org/sites/default/files/2023-03/Ulster%20Wildlife%20Strangford%20Lough%20Native%20Oyster%20Assessment%202021-22%20Final.pdf)) | Vanaf meer dan 1,2 miljoen in 2003; geen recente brede schatting | OSPAR-lijst |
+| Mossel (*Mytilus edulis*) | Nederlandse Waddenzee, droogvallende platen, 2025 | Ongeveer 7.000 ha aan mosselbanken ([WUR](https://www.wur.nl/en/longread/counting-shellfish-fishermen-and-birds)) | Gestegen vanaf ongeveer 2.000 ha | OSPAR-lijst |
+| Grote steekmossel (*Pinna nobilis*) | Lagune van Thau, 2024 | 1.931 levende individuen geregistreerd ([Foulquié et al. 2024](https://doi.org/10.3354/esr01357)) | Populaties in open zee door ziekte weggevaagd | Habitatrichtlijn IV; Verdrag van Barcelona |
+| Noordkromp (*Arctica islandica*) | Zuidoostelijke Noordzee, artikel uit 2003 | 7 volwassen dieren per 100 m² ([MarLIN](https://www.marlin.ac.uk/species/detail/1519)) | Verspreidingsgebied kromp in Nederlandse wateren | OSPAR-lijst |
+| Koudwaterkoraal (*Desmophyllum pertusum*) | Darwin Mounds, 2019 | Bedekking met levend koraal 1,0% op de westelijke heuvels en 0,1% op de oostelijke heuvels ([Bett et al. 2025](https://doi.org/10.1016/j.scitotenv.2025.180118)) | Geen herstel na 16 jaar zonder bodemtrawlvisserij | Habitatrichtlijn Bijlage I (riffen); OSPAR-lijst |
+| Bloedkoraal (*Corallium rubrum*) | Scandola, Corsica, 2018 | 22 kolonies per m² ([Gómez-Gras et al. 2021](https://doi.org/10.1098/rspb.2021.2384)) | 67 per m² in 2003, vóór herhaalde hittegolven | Habitatrichtlijn V; Verdrag van Barcelona |
+| Groot zeegras (*Zostera marina*) | Europa, 66 locaties, 1869–2016 | Nettoverandering −22.206 ha ([de los Santos et al. 2019](https://doi.org/10.1038/s41467-019-11340-4)) | 57% van de maximale samengestelde oppervlakte verloren | OSPAR-lijst; KRW (WFD) |
+| Neptunusgras (*Posidonia oceanica*) | Middellandse Zee, 2015 | 1.224.707 ha gekarteerd ([Telesca et al. 2015](https://doi.org/10.1038/srep12505)) | Schattingen van het verlies verschillen per bron | Habitatrichtlijn Bijlage I; KRW |
+| *Calanus finmarchicus* (koudwaterroeipootkreeft) | Greater North Sea (ruime Noordzee) | Biomassa-index uit de planktonrecorder | −70% tussen de jaren 1960 en 2010 ([ICES](https://www.ices.dk/advice/ESD/Pages/Greater-North-Sea-Pelagic-habitat.aspx)) | KRM D1 en D4 |
+| *Calanus helgolandicus* (roeipootkreeft van warmer water) | Station L4 bij Plymouth, 25 jaar | Gemiddelde abundantie verschilt tot een factor vier tussen jaren ([Maud et al. 2015](https://plymsea.ac.uk/id/eprint/6779/)) | Geen langetermijnverschuiving in timing | KRM D1 en D4 |
+| Zeevonk (*Noctiluca scintillans*) | Helgoland, 1962–2020 | Jaarlijkse maxima 80–22.500 cellen per liter | 1,65 keer zo abundant sinds de jaren 1990 ([Kordubel et al. 2024](https://doi.org/10.1016/j.hal.2024.102699)) | KRM D5 |
+| Antarctisch krill (*Euphausia superba*) | Zuidwest-Atlantische sector, 2018–19 | 62,6 miljoen t (steekproef-CV 13%) ([Krafft et al. 2021](https://doi.org/10.1093/jcbiol/ruab046)) | 60,3 miljoen t in 2000, over een ander gebied | CCAMLR |
+
+Kwallen ontbreken omdat er geen actuele reeks met een vermelde eenheid is gevonden.
+
+### Vogels: de best gedocumenteerde groep
+
+Tenzij een andere bron is gelinkt, zijn Europese populatiegroottes volwassen individuen uit de [Europese Rode Lijst van vogels 2021](https://doi.org/10.2779/148326), vooral gebaseerd op data uit 2013–2018, met de bandbreedte tussen haakjes. Percentages met de aanduiding PECBMS zijn veranderingen in een [PECBMS](https://pecbms.info/trends-and-indicators/species-trends/)-index tot en met 2025, geen populatiegroottes. Tellingen voor Groot-Brittannië en Ierland komen uit het [rapport van het Seabird Monitoring Programme](https://www.bto.org/sites/default/files/bto-jncc-rspb-seabird-montoring-programme-annual-report-2024.pdf) en gebruiken ogenschijnlijk bezette nesten, nestplaatsen, holen of territoria. Trekroutetotalen uit het [Waterbird Populations Portal](https://wpp.wetlands.org/explore) hebben op de pagina geen eenheid en worden hier als individuen gelezen.
+
+#### Zeevogels en zee-eenden
+
+| Soort | Europese populatie (bandbreedte) | Trend en recente tellingen | Beleidskoppelingen |
+|---|---|---|---|
+| Papegaaiduiker (*Fratercula arctica*) | 7.820.000 (7.400.000–8.240.000), afnemend | −24% holen op vergelijkbare Britse en Ierse locaties tussen 1998–2002 en 2015–2021 | OSPAR B1; AEWA |
+| Drieteenmeeuw (*Rissa tridactyla*) | 3.330.000 (3.250.000–3.450.000), afnemend | 241.321 nesten in Groot-Brittannië en Ierland (2015–2021), −42% sinds 1998–2002 | OSPAR B1: onder de drempel in alle beoordeelde regio's; AEWA |
+| Zeekoet (*Uria aalge*) | 3.660.000 (2.990.000–4.430.000), toenemend | 1.449.589 individuen in Britse en Ierse kolonies (2015–2021), −8% sinds 1998–2002 | OSPAR B1 gehaald; HELCOM goed |
+| Alk (*Alca torda*) | 763.000 (519.000–1.070.000), toenemend | 258.629 individuen in Britse en Ierse kolonies (2015–2021), +18% sinds 1998–2002 | OSPAR B1 gehaald; HELCOM goed |
+| Jan-van-gent (*Morus bassanus*) | 822.000 (821.000–823.000), toenemend | 360.748 nestplaatsen of nesten in Groot-Brittannië en Ierland (2015–2021); −25% op 13 locaties in het VK na vogelgriep ([RSPB 2024](https://files.pca-cpa.org/pcadocs/2024-45/2.%20The%20United%20Kingdom%27s%20Written%20Submission%20-%20Exhibits/Exhibit%20R-0113.pdf)) | OSPAR B1 gehaald, op data tot 2020 |
+| Noordse stormvogel (*Fulmarus glacialis*) | 6.790.000 (6.350.000–7.660.000), afnemend | 352.995 nestplaatsen in Groot-Brittannië en Ierland (2015–2021), −35% sinds 1998–2002 | OSPAR B1: onder de drempel in alle beoordeelde regio's |
+| Vale pijlstormvogel (*Puffinus mauretanicus*) | 5.800 (5.800–5.900), afnemend | Ongeveer 3.000 broedparen op basis van kolonies, of 7.200 of meer volgens een alternatieve schatting; −14% per jaar in een demografisch model ([OSPAR 2022](https://oap.ospar.org/en/versions/2212-en-1-0-0-balearic-shearwater/)) | Vogelrichtlijn Bijlage I; OSPAR |
+| Stormvogeltje (*Hydrobates pelagicus*) | 825.000 (810.000–848.000), trend onbekend | 147.578 nestplaatsen in Groot-Brittannië en Ierland (2015–2021); methoden veranderden tussen de tellingen | Vogelrichtlijn Bijlage I; OSPAR B1 |
+| Grote jager (*Stercorarius skua*) | 27.600 (25.800–30.000), toenemend | 10.971 territoria in Groot-Brittannië en Ierland (2015–2021); daarna −76% op 356 locaties in het VK, van 9.088 naar 2.160 territoria in 2023 ([RSPB 2024](https://files.pca-cpa.org/pcadocs/2024-45/2.%20The%20United%20Kingdom%27s%20Written%20Submission%20-%20Exhibits/Exhibit%20R-0113.pdf)) | OSPAR B1 gehaald, op data tot 2020 |
+| Noordse stern (*Sterna paradisaea*) | 1.220.000 (1.060.000–1.510.000), stabiel | 33.215 nesten in Groot-Brittannië en Ierland (2015–2021), −35% sinds 1998–2002 | Vogelrichtlijn Bijlage I; HELCOM goed |
+| Dwergstern (*Sternula albifrons*) | 81.600 (66.800–101.000), afnemend | 1.403 nesten in het VK (2015–2021) | Vogelrichtlijn Bijlage I; OSPAR B1 gehaald; HELCOM goed |
+| Grote stern (*Thalasseus sandvicensis*) | 258.000 (160.000–320.000), toenemend | 20.531 volwassen vogels dood gevonden in Noordwest-Europa in 2022, meer dan 17% van de broedpopulatie ([Knief et al. 2024](https://doi.org/10.1017/S0959270923000400)) | Vogelrichtlijn Bijlage I; OSPAR B1 gehaald; HELCOM goed |
+| Zilvermeeuw (*Larus argentatus*) | 1.130.000 (1.060.000–1.220.000), afnemend | 74.926 nesten op natuurlijke locaties in Groot-Brittannië en Ierland (2015–2021), −41% sinds 1998–2002 | OSPAR B1; HELCOM goed |
+| Eider (*Somateria mollissima*) | 1.410.000 (1.220.000–1.630.000), afnemend | Net geen 185.000 in de Waddenzee, tegen meer dan 282.000 in de jaren 1990 ([Kleefstra et al. 2025](https://stats.sovon.nl/static/publicaties/2025_Migratory_bird_trends.pdf)) | OSPAR B1 niet gehaald; HELCOM-index 0,196, niet goed |
+| Grote zee-eend (*Melanitta fusca*) | 57.100 (36.800–80.300), afnemend | Trekroute 220.000–410.000, "toenemend?" op het portaal; de bronnen spreken elkaar tegen | HELCOM-index 0,499, niet goed |
+| IJseend (*Clangula hyemalis*) | 1.120.000 overwinterend (865.000–1.610.000), afnemend | Trekroute 1.600.000, stabiel op het portaal | AEWA |
+| Keizerspinguïn (*Aptenodytes forsteri*) | Wereldwijd: 500.000 (450.000–520.000) in een [conceptbeoordeling uit 2026](https://forums.birdlife.org/wp-content/uploads/2026/02/Emperor-Penguin.pdf) | −22% in één Antarctische sector vanaf 2009, geteld op satellietbeelden ([Fretwell et al. 2025](https://doi.org/10.1038/s43247-025-02345-7)); het interval omvat nul | Buiten het EU-recht |
+| Grote albatros (*Diomedea exulans*) | Wereldwijd: ongeveer 9.616 jaarlijkse broedparen | 1.278 paren op South Georgia in 2023/24 ([ESR 57](https://doi.org/10.3354/esr01427)) | ACAP |
+
+De [vogelindicator van OSPAR](https://oap.ospar.org/en/versions/2361-en-1-0-0-marine-bird-abundance/) eindigt tussen 2016 en 2020, vóór de uitbraak van vogelgriep in 2021–2022. Grote jager, jan-van-gent en grote stern halen daardoor een drempel die tellingen uit 2023 op onderzochte locaties in het VK niet langer ondersteunen. **Afleiding:** de tijd tot publicatie is een kwaliteitskenmerk van een abundantie-EBV, net als onzekerheid.
+
+#### Steltlopers, ganzen en kraanvogels
+
+| Soort | Europese populatie (bandbreedte) | Trend en recente tellingen | Beleidskoppelingen |
+|---|---|---|---|
+| Grutto (*Limosa limosa*) | 300.000 (272.000–334.000) | PECBMS −68% (1984–2025). De West-Europese trekroute (63.000–99.000) neemt af en de IJslandse (143.000–204.000) neemt toe | Vogelrichtlijn Bijlage II; AEWA; NRR-lijst landbouwvogels |
+| Wulp (*Numenius arquata*) | 470.000 (405.000–553.000), afnemend | PECBMS −33% (1980–2025); trekroute 610.000–830.000 | Vogelrichtlijn Bijlage II; AEWA; NRR-lijst landbouwvogels |
+| Scholekster (*Haematopus ostralegus*) | 598.000 (526.000–692.000), afnemend | PECBMS −30% (1980–2025); Waddenzee ongeveer 325.000 tegen 650.000 in 1987–1995 ([Kleefstra et al. 2025](https://stats.sovon.nl/static/publicaties/2025_Migratory_bird_trends.pdf)) | Vogelrichtlijn Bijlage II; AEWA; HELCOM goed |
+| Kanoet (*Calidris canutus*) | 296.000 overwinterend (268.000–325.000), afnemend | Trekroutes: *islandica* 310.000–390.000 en *canutus* 250.000, beide afnemend | Vogelrichtlijn Bijlage II; AEWA |
+| Rosse grutto (*Limosa lapponica*) | 108.000 overwinterend (98.600–119.000), stabiel | Trekroutes: *lapponica* 150.000–180.000, stabiel; *taymyrensis* 500.000, afnemend | Vogelrichtlijn Bijlage I; AEWA |
+| Brandgans (*Branta leucopsis*) | 939.000 overwinterend (877.000–1.010.000), toenemend | Ongeveer 1,6 miljoen in één beheereenheid in juli 2024; Spitsbergenpopulatie 65.516 (55.558–76.459) in maart 2026 ([EGMP 2026](https://pure.au.dk/ws/portalfiles/portal/479524047/EGMP_Population_Status_Assessment_Report_2026.pdf)) | Vogelrichtlijn Bijlage I; AEWA-ganzenplatform |
+| Grauwe gans (*Anser anser*) | 866.000 overwinterend (797.000–975.000), toenemend | 802.320 overwinterend in Noordwest-Europa in januari 2025 ([EGMP 2026](https://pure.au.dk/ws/portalfiles/portal/479524047/EGMP_Population_Status_Assessment_Report_2026.pdf)) | Vogelrichtlijn Bijlage II; AEWA-ganzenplatform |
+| Kolgans (*Anser albifrons*) | 1.420.000 overwinterend (1.180.000–1.970.000), stabiel | Trekroute Oostzee en Noordzee 1.000.000–1.400.000, stabiel; Groenland 15.000, afnemend | Vogelrichtlijn Bijlage II; AEWA |
+| Dwerggans (*Anser erythropus*) | 420 (340–530), afnemend | Fennoscandische populatie 105–120, toenemend | Vogelrichtlijn Bijlage I; AEWA |
+| Kraanvogel (*Grus grus*) | 362.000 (309.000–423.000), toenemend | PECBMS +581% (1984–2025) | Vogelrichtlijn Bijlage I; AEWA |
+
+#### Landbouwvogels, bosvogels en roofvogels
+
+| Soort | Europese populatie (bandbreedte) | Trend en recente tellingen | Beleidskoppelingen |
+|---|---|---|---|
+| Veldleeuwerik (*Alauda arvensis*) | 106 miljoen (87,8–132 miljoen), afnemend | PECBMS −60% (1980–2025) | NRR-lijst landbouwvogels in 23 lidstaten |
+| Zomertortel (*Streptopelia turtur*) | 6.900.000 (5.020.000–9.510.000), afnemend | PECBMS −87% (1980–2025). Westelijke trekroute 2,13 miljoen paren in 2024, +40,5% sinds 2021 nadat de jacht was opgeschort ([TFRB 2025](https://operationturtledove.org/wp-content/uploads/2025/03/TFRB-25-03-02-Technical-recommendation-2025.pdf)); VK −98% (1995–2024) ([JNCC 2025](https://jncc.gov.uk/our-work/official-statistic-on-turtle-dove-population-trends)) | Vogelrichtlijn Bijlage II; NRR-lijst landbouwvogels |
+| Patrijs (*Perdix perdix*) | 2.820.000 (2.290.000–3.750.000), afnemend | PECBMS −92% (1980–2025) | Vogelrichtlijn Bijlage II; NRR-lijst landbouwvogels |
+| Kievit (*Vanellus vanellus*) | 3.820.000 (3.180.000–4.590.000), afnemend | PECBMS −72% (1980–2025) | Vogelrichtlijn Bijlage II; AEWA; NRR-lijst landbouwvogels |
+| Grauwe gors (*Emberiza calandra*) | 52,1 miljoen (42,2–67,8 miljoen), afnemend | PECBMS −71% (1980–2025) | NRR-lijst landbouwvogels |
+| Ortolaan (*Emberiza hortulana*) | 8.940.000 (7.220.000–11.300.000), afnemend | PECBMS −96% (1980–2025) | Vogelrichtlijn Bijlage I; NRR-lijst landbouwvogels |
+| Geelgors (*Emberiza citrinella*) | 45,5 miljoen (39–54 miljoen), afnemend | PECBMS −57% (1980–2025) | NRR-lijst landbouwvogels |
+| Huismus (*Passer domesticus*) | 316 miljoen (270–378 miljoen), afnemend | PECBMS −40% (1980–2025) | NRR-lijst landbouwvogels |
+| Boerenzwaluw (*Hirundo rustica*) | 66,5 miljoen (51,9–89,5 miljoen), afnemend | PECBMS −19% (1980–2025) | NRR-lijst landbouwvogels |
+| Gierzwaluw (*Apus apus*) | 41,7 miljoen (32,2–56,7 miljoen), afnemend | PECBMS −36% (1980–2025) | Alleen Vogelrichtlijn art. 12 |
+| Matkop (*Poecile montanus*) | 18,8 miljoen (14–25,4 miljoen), afnemend | PECBMS −75% (1980–2025) | PECBMS-bossoort |
+| Auerhoen (*Tetrao urogallus*) | 2.110.000 (1.590.000–3.420.000), afnemend | Geen percentage gevonden | Vogelrichtlijn Bijlage I |
+| Kleine trap (*Tetrax tetrax*) | 228.000 (194.000–280.000), afnemend | PECBMS −86% (1998–2025) | Vogelrichtlijn Bijlage I; NRR-lijst landbouwvogels (Spanje) |
+| Ooievaar (*Ciconia ciconia*) | 530.000 (502.000–563.000), toenemend | PECBMS +92% (1980–2025) | Vogelrichtlijn Bijlage I; NRR-lijst landbouwvogels |
+| Zeearend (*Haliaeetus albicilla*) | 24.500 (20.900–29.200), toenemend | Geen percentage gevonden | Vogelrichtlijn Bijlage I |
+| Rode wouw (*Milvus milvus*) | 70.300 (65.100–76.600), toenemend | Geen percentage gevonden | Vogelrichtlijn Bijlage I |
+| Vale gier (*Gyps fulvus*) | 75.700 (69.600–89.400), toenemend | Geen percentage gevonden | Vogelrichtlijn Bijlage I |
+
+### Land- en zoetwaterdieren: aantallen voor grote zoogdieren, indices voor de rest
+
+Codes voor grootheden: N is een populatiegrootte, D een dichtheid, IDX een relatieve index, BAG een aantal gedode of gevangen dieren bij jacht of bestrijding, en OCC of DIST bezetting of verspreiding. OCC, DIST en BAG zijn geen abundantie en staan er alleen waar niets beters is gevonden.
+
+#### Grote zoogdieren
+
+| Soort | Gebied en jaar | Meest recente schatting | Type | Trend | Beleidskoppelingen |
+|---|---|---|---|---|---|
+| Wolf (*Canis lupus*) | Europa, 34 landen of regio's, 2023; EU, 2023 | Ongeveer 23.000 ([Europese Commissie](https://environment.ec.europa.eu/topics/nature-and-biodiversity/habitats-directive/large-carnivores/large-carnivore-populations-across-europe_en)); ongeveer 20.300 in de EU ([Commissieanalyse 2023](https://www.euromontana.org/wp-content/uploads/2024/01/2023-12-EC-situationofthewolf.pdf)) | N | +35% sinds 2016 | Habitatrichtlijn Bijlage V, verplaatst uit Bijlage IV door [Richtlijn (EU) 2025/1237](https://eur-lex.europa.eu/eli/dir/2025/1237/oj/eng) |
+| Bruine beer (*Ursus arctos*) | Europa, 2023 | 20.500 ([Europese Commissie](https://environment.ec.europa.eu/topics/nature-and-biodiversity/habitats-directive/large-carnivores/large-carnivore-populations-across-europe_en)) | N | +17% sinds 2016 | Habitatrichtlijn II en IV |
+| Euraziatische lynx (*Lynx lynx*) | Europa, 2023 | Ongeveer 9.400 ([Europese Commissie](https://environment.ec.europa.eu/topics/nature-and-biodiversity/habitats-directive/large-carnivores/large-carnivore-populations-across-europe_en)) | N | +12% sinds 2016, maar ook beschreven als weinig veranderd | Habitatrichtlijn II en IV |
+| Pardellynx (*Lynx pardinus*) | Spanje en Portugal, 2025 | 2.663, waarvan 542 voortplantende of territoriale vrouwtjes ([MITECO 2026](https://www.miteco.gob.es/content/dam/miteco/es/prensa/junio-2026/Informe%20censo%20lince%202025_para%20web.pdf)) | N | Toenemend | Habitatrichtlijn II en IV |
+| Veelvraat (*Gulo gulo*) | Noorwegen, Zweden, Finland, 2023 | Ongeveer 1.300 ([Europese Commissie](https://environment.ec.europa.eu/topics/nature-and-biodiversity/habitats-directive/large-carnivores/large-carnivore-populations-across-europe_en)) | N | +16% sinds 2016, maar ook beschreven als stabiel | Habitatrichtlijn II |
+| Goudjakhals (*Canis aureus*) | Europa, 2023 | Minstens 150.000; volgens de bron is geen betrouwbare schatting mogelijk ([Europese Commissie](https://environment.ec.europa.eu/topics/nature-and-biodiversity/habitats-directive/large-carnivores/large-carnivore-populations-across-europe_en)) | N, zwak | Toenemend | Habitatrichtlijn V |
+| Wisent (*Bison bonasus*) | Wereld, eind 2022 | 10.536, waarvan 8.225 in het wild ([Danila 2024](https://mail.technicalgeography.org/pdf/1_2024/10_danila.pdf)) | N | 9.554 een jaar eerder | Habitatrichtlijn II en IV |
+| Wild zwijn (*Sus scrofa*) | 19 studiegebieden, vooral in Oost-Europa | 0,35–15,25 per km² ([ENETWILD 2022](https://doi.org/10.2903/sp.efsa.2022.en-7214)) | D | Geen voor dichtheid; meer dan 3,3 miljoen per jaar geschoten in 30 landen ([FACE 2025](https://www.face.eu/wp-content/uploads/2025/07/FACE-ungulate-harvest-report-2025_687f7566.pdf)) | Diergezondheidsrecht, geen natuurrecht |
+| Edelhert (*Cervus elaphus*) | Europa, begin jaren 2000 | 1,7 miljoen ([FACE 2025](https://www.face.eu/wp-content/uploads/2025/07/FACE-ungulate-harvest-report-2025_687f7566.pdf)) | N, oud | 1,1 miljoen in 1984 | Conventie van Bern III |
+| Ree (*Capreolus capreolus*) | Europa, begin jaren 2000 | 9,5 miljoen; het werkelijke aantal kan ongeveer 1,5 keer zo hoog zijn ([Burbaitė and Csányi 2009](https://doi.org/10.3176/eco.2009.3.02)) | N, oud | 6,2 miljoen in 1984 | Conventie van Bern III |
+| Alpensteenbok (*Capra ibex*) | Alpen, 2015 | 55.297 (95%-CrI 51.157–62.710) ([Brambilla et al. 2020](https://doi.org/10.1111/mam.12194)) | N | Lichte toename over ongeveer tien jaar | Habitatrichtlijn V |
+| Gems (*Rupicapra rupicapra*) | Alpen en nabijgelegen gebergten, rond 2016 | Ongeveer 440.000 ([Kanton Schwyz](https://www.sz.ch/public/upload/assets/60335/Die_Gaemse_in_der_Schweiz.pdf?fp=1)) | N, zwak | Zwitsers afschot daalde van bijna 20.000 (1994) naar 11.650 (2015) | Habitatrichtlijn V |
+| Afrikaanse savanneolifant (*Loxodonta africana*) | 18 landen, 2014–2015 | 352.271 (95%-BI 334.464–370.078) ([Chase et al. 2016](https://doi.org/10.7717/peerj.2354)) | N | Destijds ongeveer −8% per jaar | CITES I en II |
+| Tijger (*Panthera tigris*) | India, 2022; wereld, 2026 | 3.682 (3.167–3.925) in India ([PIB 2023](https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1943922)); ongeveer 5.711 wereldwijd ([PIB 2026](https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jul/doc2026728934401.pdf)) | N | +6,1% per jaar in India | CITES I |
+| Berggorilla (*Gorilla beringei beringei*) | Virunga 2015–16 en Bwindi 2018 | Minstens 1.063 ([Gorilla Fund](https://gorillafund.org/bwindi-census/)) | N | Toenemend in beide gebieden | CITES I |
+
+#### Kleine zoogdieren en vleermuizen
+
+| Soort | Gebied en jaar | Meest recente schatting | Type | Trend | Beleidskoppelingen |
+|---|---|---|---|---|---|
+| Otter (*Lutra lutra*) | Nederland, winter 2019/20 | Ongeveer 450 ([Wageningen](https://edepot.wur.nl/645860)) | N | Groeiend sinds de herintroductie in 2002 | Habitatrichtlijn II en IV |
+| Bever (*Castor fiber*) | Eurazië, 2020 | Minstens ongeveer 1,5 miljoen ([Halley et al. 2021](https://doi.org/10.1111/mam.12216)) | N | Meer dan drie keer het aantal van 1998 | Habitatrichtlijn II en IV |
+| Hamster (korenwolf) (*Cricetus cricetus*) | Elzas, 2025 | 557 burchten ([Prefectuur 2025](https://www.prefectures-regions.gouv.fr/irecontenu/telechargement/131694/967059/file/CP-ComptageHamsters-091025.pdf)) | IDX | 1.155 burchten in 2024 | Habitatrichtlijn IV |
+| Hazelmuis (*Muscardinus avellanarius*) | Groot-Brittannië, 2022 | Alleen index ([PTES 2023](https://ptes.org/press-release-hazel-dormice-have-declined-by-70-since-2000-new-report-finds/)) | IDX | −70% (2000–2022) | Habitatrichtlijn IV |
+| Eikelmuis (*Eliomys quercinus*) | Europa | Geen populatiegrootte ([review 2026](https://link.springer.com/article/10.1007/s10344-026-02063-1)) | DIST | Is mogelijk uit tot de helft van het verspreidingsgebied verdwenen in 30 jaar | Conventie van Bern III |
+| Egel (*Erinaceus europaeus*) | Groot-Brittannië, 2019 | Alleen index ([Egelrapport 2022](https://www.britishhedgehogs.org.uk/wp-content/uploads/2022/02/SoBH-2022-Final.pdf)) | IDX | Platteland −50% (1981–2019); stedelijk gebied stabiel | Conventie van Bern III |
+| Europese nerts (*Mustela lutreola*) | Frankrijk, 2014; Spanje | Minder dan 250 in Frankrijk; enkele honderden in Spanje ([EJWR 2023](https://link.springer.com/article/10.1007/s10344-023-01657-3)) | N, zwak | Niet gekwantificeerd | Habitatrichtlijn II en IV |
+| Gewone dwergvleermuis (*Pipistrellus pipistrellus*) | Groot-Brittannië, 2024 | Alleen index ([JNCC 2026](https://jncc.gov.uk/our-work/bat-monitoring-official-statistics/)) | IDX | +78,2% (1999–2024) | Habitatrichtlijn IV |
+| Kleine hoefijzerneus (*Rhinolophus hipposideros*) | Groot-Brittannië, 2024 | Alleen index ([JNCC 2026](https://jncc.gov.uk/our-work/bat-monitoring-official-statistics/)) | IDX | +130,7% (1999–2024) | Habitatrichtlijn II en IV |
+| Vale vleermuis (*Myotis myotis*) | Europa, 1.748 winterverblijven | Alleen index, samengevoegd met een tweede soort ([EEA 2013](https://www.eea.europa.eu/en/analysis/publications/european-bat-population-trends-2013)) | IDX | +2% per jaar (1993–2011) | Habitatrichtlijn II en IV |
+| Mopsvleermuis (*Barbastella barbastellus*) | Europa, 973 winterverblijven | Alleen index ([EEA 2013](https://www.eea.europa.eu/en/analysis/publications/european-bat-population-trends-2013)) | IDX | +4% per jaar (1993–2011) | Habitatrichtlijn II en IV |
+
+#### Amfibieën en reptielen
+
+| Soort | Gebied en jaar | Meest recente schatting | Type | Trend | Beleidskoppelingen |
+|---|---|---|---|---|---|
+| Kamsalamander (*Triturus cristatus*) | Verenigd Koninkrijk, 1989–2018 | 22.280 bezette cellen van 1 km ([JNCC Art. 17](https://hub.jncc.gov.uk/jncc-assets/Art17/S1166-UK-Habitats-Directive-Art17-2019.pdf)) | DIST | Gerapporteerd als stabiel | Habitatrichtlijn II en IV |
+| Gewone pad (*Bufo bufo*) | Nederland, 2025 | Alleen index ([RAVON 2025](https://www.ivn.nl/app/uploads/sites/22/2025/12/Balans-2025-los.pdf)) | IDX | Ongeveer −40% (2008–2025) | Conventie van Bern III |
+| Rugstreeppad (*Epidalea calamita*) | Ierland, 2018 | 8.250 volwassen dieren (6.597–25.597 over alle aannames) ([Reyne et al. 2019](https://www.npws.ie/sites/default/files/publications/pdf/IWM107.pdf)) | N | 9.914 in 2016 en 4.458 in 2017; de auteurs raden af op totalen te vertrouwen | Habitatrichtlijn IV |
+| Vuursalamander (*Salamandra salamandra*) | Nederland | Alleen index ([EID 2016](https://doi.org/10.3201/eid2207.160109)) | IDX | −99,9% binnen zeven jaar na de komst van de schimmel *Bsal* | Conventie van Bern III |
+| Europese moerasschildpad (*Emys orbicularis*) | Eén wetland bij Venetië | 1.009 ± 365 ([vangst-hervangst 2021](https://doi.org/10.1080/03949370.2020.1870567)) | N, één locatie | Geen | Habitatrichtlijn II en IV |
+| Zandhagedis (*Lacerta agilis*) | Nederland, 2025 | Index 126 (117–136), 1994 = 100 ([CBS 2026](https://www.cbs.nl/nl-nl/nieuws/2026/45/5-van-de-7-reptielensoorten-gaan-achteruit-alleen-muurhagedis-neemt-toe)) | IDX | Boven 1994, maar de helft van de piek in 2014 van 256 | Habitatrichtlijn IV |
+
+#### Insecten en ongewervelde zoetwaterdieren
+
+De vlindertrends voor het VK lopen van 1976 (tijmblauwtje 1983, moerasparelmoervlinder 1981) tot 2025 ([JNCC 2026](https://jncc.gov.uk/our-work/official-statistic-on-abundance-of-uk-butterflies/)). De EU-percentages zijn bij benadering, omdat ze zijn afgelezen uit een figuur in het [rapport over de Grassland Butterfly Index](https://doi.org/10.5281/zenodo.18414228).
+
+| Soort | Gebied en jaar | Meest recente schatting | Type | Trend | Beleidskoppelingen |
+|---|---|---|---|---|---|
+| Icarusblauwtje (*Polyommatus icarus*) | EU, 2024; VK, 2025 | Alleen index | IDX | EU ongeveer −1,6% per jaar; VK −28%, niet significant | NRR-graslandvlinderindex |
+| Tijmblauwtje (*Phengaris arion*) | EU, 2024; VK, 2025 | Alleen index | IDX | EU ongeveer −4% per jaar; VK +1.866% na herintroductie | Habitatrichtlijn IV; NRR-index |
+| Moerasparelmoervlinder (*Euphydryas aurinia*) | EU, 2024; VK, 2025 | Alleen index | IDX | EU onzeker; VK +2%; Engeland −55% | Habitatrichtlijn II; NRR-index |
+| Argusvlinder (*Lasiommata megera*) | EU, 2024; VK, 2025 | Alleen index | IDX | EU ongeveer −4,5% per jaar; VK −83% | NRR-index |
+| Bruin zandoogje (*Maniola jurtina*) | EU, 2024; VK, 2025 | Alleen index | IDX | EU stabiel; VK −1% | NRR-index |
+| Kleine vos (*Aglais urticae*) | VK, 2025 | Alleen index | IDX | −87% (1976–2025) | Geen; niet in de EU-index |
+| Monarchvlinder (*Danaus plexippus*) | Mexico, winter 2025–26 | 2,93 ha bezet bos ([Monarch Watch 2026](https://monarchwatch.org/blog/2026/03/17/monarch-population-status-55/)) | IDX (oppervlakte) | 1,79 ha een jaar eerder | Buiten het EU-recht |
+| Aardhommel (*Bombus terrestris*) | Groot-Brittannië, 2025 | Ongeveer 1,8 hommels per gelopen km, afgelezen uit een grafiek ([BeeWalk 2026](https://www.bumblebeeconservation.org/wp-content/uploads/2026/03/BeeWalk-Annual-Report-2026-02.26.pdf)) | IDX | Geen duidelijke trend (2010–2025) | NRR-bestuiversdoel |
+| Moshommel (*Bombus muscorum*) | Groot-Brittannië, 2025 | Ongeveer 0,4 hommels per gelopen km, afgelezen uit een grafiek ([BeeWalk 2026](https://www.bumblebeeconservation.org/wp-content/uploads/2026/03/BeeWalk-Annual-Report-2026-02.26.pdf)) | IDX, zwak | Onder het niveau van 2010–2013; niet getoetst | NRR-bestuiversdoel |
+| Snorzweefvlieg (*Episyrphus balteatus*) | Zuidelijk Groot-Brittannië | Tot 4 miljard trekkende dieren per jaar, twee soorten samengevoegd ([Exeter 2019](https://news-archive.exeter.ac.uk/2019/june/title_720384_en.html)) | N (flux) | Vrij stabiel over ongeveer tien jaar | NRR-bestuiversdoel |
+| Vliegend hert (*Lucanus cervus*) | 14 Europese landen | Nog geen schatting; 148 transecten ([Insects 2021](https://doi.org/10.3390/insects12090813)) | Programma | Geen gepubliceerd | Habitatrichtlijn II |
+| Geelvlekheidelibel (*Sympetrum flaveolum*) | Duitsland, 1980–2016 | Bezette cellen × 0,01 ([Bowler et al. 2021](https://doi.org/10.1111/ddi.13274)) | OCC | Grootste daling onder de Duitse libellen | Geen |
+| Beekparelmossel (*Margaritifera margaritifera*) | Zweden, jaren 1990 | Ongeveer 3 miljoen of ongeveer 8 miljoen ([Raad van Europa](https://rm.coe.int/168074690e)) | N, oud | Niet gekwantificeerd | Habitatrichtlijn II en V |
+| Bataafse stroommossel (*Unio crassus*) | Eén Duitse deelstaat, 2007 | Ongeveer 1,5 miljoen ([Zettler and Jueg 2007](https://www.io-warnemuende.de/files/bio/ag-benthische-organismen/pdf/zettler_und_jueg-2007-unio-crassus.pdf)) | N, oud | Ongeveer 90% van de Duitse populatie verloren | Habitatrichtlijn II en IV |
+| Europese rivierkreeft (*Astacus astacus*) | Zweden, 2025 | Geen populatiegrootte ([SLU 2025](https://www.slu.se/en/news/2025/07/the-noble-crayfish-in-danger/)) | Aandeel populaties | 98% van de populaties verloren sinds het begin van de jaren 1900 | Habitatrichtlijn V |
+| Witklauwkreeft (*Austropotamobius pallipes*) | Verenigd Koninkrijk, 1994–2018 | 933 bezette cellen van 1 km ([JNCC Art. 17](https://hub.jncc.gov.uk/jncc-assets/Art17/S1092-UK-Habitats-Directive-Art17-2019.pdf)) | DIST | Afnemend | Habitatrichtlijn II en V |
+
+#### Invasieve soorten en planten
+
+| Soort | Gebied en jaar | Meest recente schatting | Type | Trend | Beleidskoppelingen |
+|---|---|---|---|---|---|
+| Muskusrat (*Ondatra zibethicus*) | Nederland, 2025 | 84.438 gevangen ([NL Times 2026](https://nltimes.nl/2026/01/30/dutch-water-boards-capture-84438-muskrats-2025-invasive-rodents-threaten-dikes)) | BAG | Meer dan 28% boven 2024 | EU-lijst van invasieve soorten |
+| Wasbeerhond (*Nyctereutes procyonoides*) | Nedersaksen, 2023/24 | 4.193 geschoten of dood gevonden ([Jachtrapport](https://www.ml.niedersachsen.de/download/211767/Landesjagdbericht_2023_2024.pdf)) | BAG | Maximum 4.715 in 2019 | EU-lijst van invasieve soorten |
+| Aziatische hoornaar (*Vespa velutina*) | Verenigd Koninkrijk, tot september 2025 | 72 nesten ([APHA 2025](https://aphascience.blog.gov.uk/2025/09/01/tracking-technology-taking-on-the-yellow-legged-hornet/)) | Detecties | 24 nesten in 2024 | EU-lijst van invasieve soorten |
+| Californische rivierkreeft (*Pacifastacus leniusculus*) | Eén beek in Noord-Engeland | 20,5–110,4 per m² ([Chadwick et al. 2020](https://doi.org/10.1111/1365-2664.13758)) | D, één locatie | Geen; slechts 2,3% was groot genoeg voor standaardvallen | EU-lijst van invasieve soorten |
+| Vrouwenschoentje (*Cypripedium calceolus*) | Verenigd Koninkrijk, 2018 | Minstens 2 inheemse planten ([JNCC Art. 17](https://hub.jncc.gov.uk/jncc-assets/Art17/S1902-UK-Habitats-Directive-Art17-2019.pdf)) | N | Stabiel (2007–2018) | Habitatrichtlijn II |
+
+Of een soort op de EU-lijst van invasieve soorten staat, is afgelezen uit de verordeningen van 2016 en 2017. Of de actualisering van juli 2025 daar iets aan heeft veranderd, is niet gecontroleerd (niet geverifieerd).
+
+### Wat de catalogus betekent voor de Species Abundance EBV
+
+- **Weinig soorten komen dicht bij de definitie.** Europese walvisachtigen en de onechte karetschildpad in de Middellandse Zee hebben een gemodelleerde dichtheid met onzekerheid. Voor de meeste andere soorten is het gepubliceerde product een nationaal totaal, een bestandsbiomassa of een index.
+- **Onzekerheid is ongelijk verdeeld.** Schattingen voor walvisachtigen, visbestanden en de meeste vogels hebben intervallen. De Europese totalen voor wolf, beer, lynx en veelvraat hebben er geen op de gelezen pagina.
+- **Rapportage-eenheden verhullen bezetting.** De "populatie"-waarden van het VK onder artikel 17 voor kamsalamander en witklauwkreeft zijn aantallen bezette cellen van 1 km. Dat is verspreiding en geen abundantie.
+- **Eén trend op soortniveau kan tegengestelde populaties verhullen.** De grutto neemt af op de West-Europese trekroute en neemt toe op de IJslandse. Het tijmblauwtje neemt af in de EU en herstelt zich in het VK.
+- **Schokken gaan sneller dan de rapportage.** Vogelgriep verminderde de grote jager met 76% op onderzochte locaties in het VK, terwijl de indicator op basis van data tot 2020 de drempel nog steeds haalt.
+
+**Voorstel:** begin met EBV-kubussen op soortniveau waar tellingen, inspanning en een ruimtelijk model al samenkomen: bruinvis en gewone dolfijn (SCANS), onechte karetschildpad (open raster van 5 km), en algemene landbouwvogels en graslandvlinders (locatietellingen volgens een standaardprotocol). Sla visbiomassa op als een aparte metriek met een eigen eenheid in plaats van die om te rekenen naar aantallen. Publiceer voor wolf, lynx en otter eerst totalen per rapportage-eenheid, met intervallen, en voeg alleen rasters toe waar vangst-hervangstdata dat toelaten.
+
+**Hiaten in deze catalogus:** de resultaten van artikel 12 van de Vogelrichtlijn voor 2019–2024, door de GFCM beoordeelde visbestanden in de Middellandse Zee, Ierse surveys van walvisachtigen voor 2021–2023 en een nieuwe schatting voor bruinvissen in de centrale Oostzee (Baltic Proper) waren niet beschikbaar of konden niet worden geopend.
 
 ## De prioritering van EBV's versmalt van 21 wereldwijde namen tot zes Europese pilots
 
@@ -701,6 +1010,8 @@ Verschillende vragen blijven openstaan:
 
 | Afkorting | Betekenis |
 |---|---|
+| ACCOBAMS | Overeenkomst inzake walvisachtigen in de Zwarte Zee, de Middellandse Zee en het aangrenzende Atlantische gebied |
+| AEWA | Overeenkomst inzake Afrikaans-Euraziatische trekkende watervogels |
 | AGB | Bovengrondse biomassa (Above-ground biomass) |
 | AOPC | Atmospheric Observation Panel for Climate (panel voor atmosferische waarnemingen voor het klimaat) |
 | BII | Biodiversity Intactness Index (index van biodiversiteitsintegriteit) |
@@ -709,12 +1020,16 @@ Verschillende vragen blijven openstaan:
 | C3S | Copernicus Climate Change Service |
 | CAPTAIN | Conservation Area Prioritization Through Artificial Intelligence |
 | CBD | Convention on Biological Diversity (Verdrag inzake biologische diversiteit) |
+| CCAMLR | Commissie voor de instandhouding van de levende rijkdommen in de Antarctische wateren |
 | CDR | Klimaatdatarecord (Climate data record) |
 | CDS | Climate Data Store |
 | CEOS | Committee on Earth Observation Satellites |
 | CGMS | Coordination Group for Meteorological Satellites |
+| CFP | Gemeenschappelijk visserijbeleid van de EU (GVB) |
+| CITES | Overeenkomst inzake de internationale handel in bedreigde in het wild levende dier- en plantensoorten |
 | CLMS | Copernicus Land Monitoring Service |
 | CMEMS | Copernicus Marine Environment Monitoring Service |
+| CV | Variatiecoëfficiënt |
 | CPR | Continuous Plankton Recorder |
 | DOPA | Digital Observatory for Protected Areas (JRC) |
 | EBOCC | European Biodiversity Observation Coordination Centre |
@@ -735,14 +1050,20 @@ Verschillende vragen blijven openstaan:
 | GCOS | Global Climate Observing System |
 | GEO BON | Group on Earth Observations Biodiversity Observation Network |
 | GOOS | Global Ocean Observing System |
+| HELCOM | Commissie voor de bescherming van het mariene milieu van de Oostzee |
 | HMSC | Hierarchical Modelling of Species Communities |
+| ICCAT | Internationale Commissie voor de instandhouding van Atlantische tonijnen |
+| ICES | Internationale Raad voor het Onderzoek van de Zee |
 | IOC | Intergovernmental Oceanographic Commission (UNESCO) |
 | ISC | International Science Council |
 | KCBD | Knowledge Centre for Biodiversity |
 | LAI | Bladoppervlakte-index (Leaf area index) |
+| LCIE | Large Carnivore Initiative for Europe (Europees initiatief voor grote carnivoren) |
 | LPI | Living Planet Index |
 | MBON | Marine Biodiversity Observation Network |
 | MSFD | Marine Strategy Framework Directive (Kaderrichtlijn Mariene Strategie) |
+| NAMMCO | Noord-Atlantische Commissie voor zeezoogdieren |
+| NASS | North Atlantic Sightings Surveys (Noord-Atlantische zichtwaarnemingssurveys) |
 | NRR | Nature Restoration Regulation (Natuurherstelverordening) (EU) 2024/1991 |
 | NVS | NERC Vocabulary Server |
 | OBIS | Ocean Biodiversity Information System |
@@ -755,6 +1076,7 @@ Verschillende vragen blijven openstaan:
 | SCANS | Small Cetaceans in European Atlantic waters and the North Sea |
 | SDM | Soortverspreidingsmodel (Species distribution model) |
 | SHI | Species Habitat Index |
+| SSB | Paaibiomassa (spawning stock biomass) |
 | SST | Zeeoppervlaktetemperatuur (Sea surface temperature) |
 | TOPC | Terrestrial Observation Panel for Climate |
 | TRL | Technologisch gereedheidsniveau (Technology readiness level) |
@@ -801,6 +1123,18 @@ Verschillende vragen blijven openstaan:
 | MUR SST L4 analysis (GHRSST) | NASA JPL | Dagelijkse mondiale zeewateroppervlaktetemperatuur op 0.01 graad, 2002 tot heden | https://doi.org/10.5067/GHGMR-4FJ04 | Open (NASA-databeleid) |
 | EMODnet seagrass EOV composite | EMODnet Seabed Habitats | Pan-Europese zeegraspolygonen en -punten samengevoegd uit surveys en UNEP-WCMC | https://emodnet.ec.europa.eu/en/seabed-habitats | Open (voorwaarden per bron) |
 | JRC Global Surface Water | European Commission JRC | Voorkomen van oppervlaktewater 1984–2021 op 30 m | https://global-surface-water.appspot.com/ | Open, vrij gebruik met bronvermelding |
+| ICES Stock Assessment Database | ICES | Bestandsgrootte, visserijdruk en referentiepunten per bestand en jaar | https://sag.ices.dk/SAG_API/api/StockList?year=2026 | ICES-databeleid (niet geverifieerd) |
+| Mediterranean loggerhead density model | Duke University / NUWC | Rasters van 5 km met schildpaddendichtheid en CV, gemiddelde 2003–2018 | https://seamap.env.duke.edu/models/NUWC/Med/ | Niet vermeld |
+| ICES Joint Cetacean Data Programme | ICES | Surveyinspanning en waarnemingen van walvisachtigen, inclusief SCANS-II en SCANS-III | https://cetaceans.ices.dk/inventory | CC BY 4.0 voor openbare records |
+| CeNoBS Black Sea aerial survey 2019 | EMODnet Biology / VLIZ | Waarnemingen van zeezoogdieren | https://doi.org/10.14284/475 | Niet gecontroleerd |
+| HELCOM seal data 2016–2021 | HELCOM | Tellingen en rustplaatsen van drie zeehondensoorten, als shapefiles | https://metadata.helcom.fi/geonetwork/srv/api/records/6f3204c5-dd3f-497b-b16e-2b092daba924 | CC BY |
+| NAMMCO abundance workbook | NAMMCO | Goedgekeurde schattingen van walvisachtigen per survey, 1987–2018 | https://nammco.no/wp-content/uploads/2021/03/best-abundance-estimate_all-species-_all-surveys_updated140321-gd.xlsx | Niet vermeld |
+| PECBMS indices and trends, version 9 | PECBMS | Jaarlijkse index en trend per soort en landendekking | https://doi.org/10.5281/zenodo.18354395 | CC BY 4.0 |
+| Seabirds Count, 2015–2021 | JNCC | Ongeveer 22.000 kolonierecords voor Groot-Brittannië en Ierland | https://data.jncc.gov.uk/data/63f0ea40-485d-46dd-b967-150df90a7b2b/comparative-seabirds-count-dataset-revised-20240708.xlsx | Zie de bronpagina |
+| Birds Directive Article 12, 2013–2018 | EEA | Nationale populatiegroottes en trends van vogels, verspreiding op 10 km | https://www.eea.europa.eu/en/datahub/datahubitem-view/96e1b9b1-ee94-4547-ad61-8059df7240bf | Zie het datahub-record |
+| UK butterfly trends, 2026 release | JNCC / UKBMS | Soorttrends van 1976 tot 2025 | https://jncc.gov.uk/media/3redsz0q/official-statistic-data-uk-butterfly-abundance-2026-release.xlsx | Niet gecontroleerd |
+| Large carnivore distribution 2017–2022/23 | LCIE | Aanwezigheid op 10 km van wolf, beer, lynx, veelvraat en jakhals; verspreiding, geen abundantie | https://doi.org/10.5061/dryad.3xsj3txrc | Inloggen vereist voor download |
+| KRILLBASE | British Antarctic Survey | Dichtheden van krill en salpen uit netvangsten, 1926–2016 | https://doi.org/10.5285/8b00a915-94e3-4a04-a903-dd4956346439 | Niet gecontroleerd |
 
 ## URL's en dataportalen
 
@@ -834,6 +1168,12 @@ Verschillende vragen blijven openstaan:
 | Map of Life | Biodiversiteitsindicatoren, waaronder SHI en SPI | https://mol.org/indicators |
 | JRC DOPA | Indicatoren voor beschermde gebieden, waaronder ProtConn | https://dopa.jrc.ec.europa.eu/dopa/data-and-maps |
 | CAPTAIN project | Code, artikelen en handleidingen | https://github.com/captain-project |
+| Waterbird Populations Portal | Populatiegroottes per trekroute, trends en 1%-drempels | https://wpp.wetlands.org/explore |
+| PECBMS | Trends van algemene Europese vogels | https://pecbms.info/trends-and-indicators/species-trends/ |
+| HELCOM indicators | Zeehonden, bruinvis, watervogels, zalm en zeeforel in de Oostzee | https://indicators.helcom.fi |
+| EU large carnivores | Populatieoverzicht voor wolf, beer, lynx, veelvraat en jakhals | https://environment.ec.europa.eu/topics/nature-and-biodiversity/habitats-directive/large-carnivores/large-carnivore-populations-across-europe_en |
+| ICCAT databases | Vangst-, inspannings- en groottegegevens van tonijnen en haaien | https://www.iccat.int/en/accesingdb.html |
+| ENETWILD | Geharmoniseerde gegevens over dichtheid en jacht van wilde zoogdieren | https://enetwild.com/ |
 
 ## API's en webservices
 
@@ -863,11 +1203,17 @@ Verschillende vragen blijven openstaan:
 | JRC DOPA REST | `https://rest-services.jrc.ec.europa.eu/services/d6dopa/dopa_42/get_dopa_country_all_inds?format=json` | Landindicatoren, waaronder protconn | Open; versiesegment wijzigt (niet geverifieerd) |
 | Zenodo REST | `https://zenodo.org/api/records/14043031` en `https://zenodo.org/api/records/10680436` | Recordmetadata en bestanden (RAM Legacy, EuropaBON-sjablonen) | Open; licentie per record |
 | GOOS BioEco Portal | Geen bevestigd | Niet van toepassing | Geen openbare API gevonden |
+| ICES Stock Assessment Database | `https://sag.ices.dk/SAG_API/api/SummaryTable?assessmentKey=22468` (sleutels uit `/StockList?year=2026`) | JSON-tijdreeks van bestandsgrootte met interval, rekrutering en visserijdruk | Open, geen sleutel; geverifieerd op 23 dec. 2026 |
+| ICES DATRAS survey index | `https://datras.ices.dk/WebServices/DATRASWebService.asmx/getIndices?survey=NS-IBTS&year=2025&quarter=1&species=126436` | XML-abundantie-index per leeftijd (hier kabeljauw in de Noordzee) | Open, geen sleutel; geverifieerd op 23 dec. 2026 |
+| WoRMS REST | `https://www.marinespecies.org/rest/AphiaRecordsByName/Phocoena%20phocoena?like=false&marine_only=false` | JSON met geaccepteerde naam en AphiaID van mariene soorten | Open; geverifieerd op 23 dec. 2026 |
+| GBIF species match | `https://api.gbif.org/v1/species/match?name=Canis%20lupus` | JSON met geaccepteerde naam en taxonsleutel die de kaart gebruikt | Open, geen sleutel; geverifieerd op 23 dec. 2026 |
+| EEA Article 12 map service | `https://bio.discomap.eea.europa.eu/arcgis/rest/services/Article_12/BirdsDirective_ART_12_version_2020_08_public_VM/MapServer` | Polygonen van gerapporteerde vogelverspreiding | Open; geverifieerd op 23 dec. 2026 |
 
 ## Referenties
 
 - Belletti, B. et al. (2020). More than one million barriers fragment Europe's rivers. *Nature* 588: 436–441. https://doi.org/10.1038/s41586-020-3005-2
 - Bennett, J.R. et al. (2018). Value of information for monitoring decisions under limited budgets. *Journal of Applied Ecology*. https://gilbert.eeb.utoronto.ca/files/2019/11/Bennett_et_al-2018-Journal_of_Applied_Ecology.pdf (titel en DOI 10.1111/1365-2664.13132 niet geverifieerd)
+- BirdLife International (2021). *European Red List of Birds*. Publications Office of the European Union. https://doi.org/10.2779/148326
 - Bojinski, S., Verstraete, M., Peterson, T.C., Richter, C., Simmons, A., Zemp, M. (2014). The concept of Essential Climate Variables in support of climate research, applications, and policy. *Bulletin of the American Meteorological Society* 95(9): 1431–1443. https://doi.org/10.1175/BAMS-D-13-00047.1
 - Bolam, F.C. et al. (2019). Using the value of information to improve conservation decision making. *Biological Reviews*. https://pubs.usgs.gov/publication/70202936
 - Brennan, A., Naidoo, R., Greenstreet, L., Mehrabi, Z., Ramankutty, N., Kremen, C. (2022). Functional connectivity of the world's protected areas. *Science* 376(6597). https://vivo.colorado.edu/display/pubid_327643
@@ -883,6 +1229,20 @@ Verschillende vragen blijven openstaan:
 - Chao, A. (1984). Nonparametric estimation of the number of classes in a population. *Scandinavian Journal of Statistics* 11(4): 265–270. https://www.jstor.org/stable/4615964
 - Collen, B., Loh, J., Whitmee, S., McRae, L., Amin, R., Baillie, J.E.M. (2009). Monitoring change in vertebrate abundance: the Living Planet Index. *Conservation Biology* 23(2): 317–327. https://doi.org/10.1111/j.1523-1739.2008.01117.x (DOI niet opnieuw geverifieerd)
 - Cornell Lab of Ornithology: Fink, D. et al. (2025). eBird Status and Trends, Data Version 2023. https://doi.org/10.2173/WZTW8903
+- DiMatteo, A. et al. (2022). Mediterranean loggerhead turtle abundance. *Frontiers in Marine Science*. https://doi.org/10.3389/fmars.2022.930412
+- European Commission (n.d.). Large carnivore populations across Europe. https://environment.ec.europa.eu/topics/nature-and-biodiversity/habitats-directive/large-carnivores/large-carnivore-populations-across-europe_en
+- Harris, S.J. et al. (2026). *Seabird Population Trends and Causes of Change: 1986–2024*. BTO Research Report 795. https://www.bto.org/sites/default/files/bto-jncc-rspb-seabird-montoring-programme-annual-report-2024.pdf
+- ICES (2026). European eel throughout its natural range, advice for 2027. https://doi.org/10.17895/ices.advice.30932042
+- ICES/NAFO/NAMMCO (2023). WGHARP report. *ICES Scientific Reports* 5:96. https://nammco.no/wp-content/uploads/2023/10/wgharp2023.pdf
+- Kleefstra, R. et al. (2025). *Trends of migratory and wintering waterbirds in the Wadden Sea 1987/1988–2022/2023*. Common Wadden Sea Secretariat. https://stats.sovon.nl/static/publicaties/2025_Migratory_bird_trends.pdf
+- NAMMCO (2026). NASS 2024 updates, NAMMCO/33/14. https://nammco.no/wp-content/uploads/2026/03/14_nass-2024-updates_nammco33-2026.pdf
+- Owen, K. et al. (2024). A negative trend in abundance and an exceeded mortality limit call for conservation action for the Vulnerable Belt Sea harbour porpoise population. *Frontiers in Marine Science*. https://doi.org/10.3389/fmars.2024.1289808
+- Paiu, R.-M. et al. (2024). Density and abundance estimates of cetaceans in the Black Sea through aerial surveys (ASI/CeNoBS). *Frontiers in Marine Science*. https://doi.org/10.3389/fmars.2024.1248950
+- Panigada, S. et al. (2024). The ACCOBAMS survey initiative: the first synoptic assessment of cetacean abundance in the Mediterranean Sea through aerial surveys. *Frontiers in Marine Science*. https://doi.org/10.3389/fmars.2023.1270513
+- PECBMS (2026). Species trends, 2026 update. https://pecbms.info/trends-and-indicators/species-trends/
+- SCOS (2025). *Scientific advice on matters related to the management of seal populations*. Sea Mammal Research Unit. https://www.smru.st-andrews.ac.uk/files/2026/02/SCOS-2025.pdf
+- Sørensen, I.H., Germain, R.R., Koffijberg, K., van Irsel, J., Madsen, J. (2026). *Population Status and Assessment Report 2026*. EGMP Technical Report 29. https://pure.au.dk/ws/portalfiles/portal/479524047/EGMP_Population_Status_Assessment_Report_2026.pdf
+- Tremlett, C.J., Morley, N., Wilson, L.J. (2024). *UK seabird colony counts in 2023 following the 2021–22 outbreak of Highly Pathogenic Avian Influenza*. RSPB Research Report 76. https://files.pca-cpa.org/pcadocs/2024-45/2.%20The%20United%20Kingdom%27s%20Written%20Submission%20-%20Exhibits/Exhibit%20R-0113.pdf
 - van der Wel, N., Bombelli, A. (2026). The Global Climate Observing System (GCOS) and the Global Cryosphere Watch (GCW). WGMS General Assembly, Zurich, 18 juni 2026 (dia's). https://wgms.ch/downloads/09-03_wgms_ga-ch_international-organizations_WMO-GCOS-GCW.pdf
 - Dornelas, M. et al. (2025). BioTIME 2.0: expanding and improving a database of biodiversity time series. *Global Ecology and Biogeography* 34(5): e70003. https://doi.org/10.1111/geb.70003
 - EEA (2026). Common bird index in Europe (indicator). https://www.eea.europa.eu/en/analysis/indicators/common-bird-index-in-europe
